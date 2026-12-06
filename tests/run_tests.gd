@@ -15,9 +15,13 @@ func _initialize():
 	db = CardDB.new()
 	check(db.load_pack("res://content/base"), "content loads: " + str(db.errors))
 	var names = []
+	var own = 0
 	for m in get_method_list():
+		if not m["name"].begins_with("test_"):
+			continue
+		own += 1
 		# TEST_FILTER=<text> runs only the tests whose name contains it (for re-running failures)
-		if m["name"].begins_with("test_") and (OS.get_environment("TEST_FILTER") == "" or m["name"].contains(OS.get_environment("TEST_FILTER"))):
+		if in_shard(own - 1) and (OS.get_environment("TEST_FILTER") == "" or m["name"].contains(OS.get_environment("TEST_FILTER"))):
 			names.append(m["name"])
 	for n in names:
 		current = n
@@ -26,8 +30,26 @@ func _initialize():
 		# A script error aborts a test before it can set this flag.
 		check(completed, "test reached its end")
 	var ran = names.size() + _run_suites()
-	print("%d checks, %d failures, %d tests" % [checks, failures, ran])
+	print("peak memory: %d MB" % int(OS.get_static_memory_peak_usage() / 1048576.0))
+	print("%d checks, %d failures, %d tests%s" % [checks, failures, ran, "" if shard_count() == 1 else " (part %s)" % OS.get_environment("TEST_SHARD")])
 	quit(1 if failures > 0 else 0)
+
+# TEST_SHARD=<i>/<n> runs one of n parts of the whole run (i from 1). The tests in this file are dealt out one by
+# one and the suite files one file at a time, both in name order, so every part gets a fair share and the parts
+# together run every test exactly once. GitHub runs the parts side by side on separate machines: the whole run in
+# one process needs more memory than one machine has (the job was killed with exit 143, 2026-12-06).
+func shard_count() -> int:
+	var parts = OS.get_environment("TEST_SHARD").split("/")
+	return max(1, int(parts[1])) if parts.size() == 2 else 1
+
+func in_shard(index) -> bool:
+	return shard_has(index, int(OS.get_environment("TEST_SHARD").split("/")[0]), shard_count())
+
+# Is entry `index` (from 0) in part `part` (from 1) of `parts`? Pure, tested in tests/suites/test_shards.gd.
+func shard_has(index, part, parts) -> bool:
+	if parts <= 1:
+		return true
+	return index % parts == clamp(part, 1, parts) - 1
 
 # Every tests/suites/*.gd file (extends res://tests/suite.gd) is found and run in name order, so a new
 # batch of tests goes in its own file and branches never edit the same lines. Returns how many ran.
@@ -41,7 +63,10 @@ func _run_suites() -> int:
 	files.sort()
 	var filter = OS.get_environment("TEST_FILTER")
 	var ran = 0
-	for f in files:
+	for i in range(files.size()):
+		var f = files[i]
+		if not in_shard(i):
+			continue
 		var script = load(SUITES_DIR + "/" + f)
 		if script == null:
 			current = f

@@ -2246,3 +2246,11 @@ started 0.39 about two hours earlier, when 0.39 was the newest, so the next star
   deep.threshold (EFFECT_ENGINE.md). Tests tests/suites/star_rewrite.gd, tests/test_star_rewrite.py.
 - tools/star_uniqueness_pass.py now skips rewritten champions; tools/uncap_pass.py covers their star powers
   (no per-round caps except triggered draws).
+
+## Test run split into three parts on GitHub (polish thread, 2026-12-06)
+The Godot suite passed 31,000 checks and one process no longer fitted in a GitHub runner's memory: the job was killed
+(exit 143, "runner received a shutdown signal") on main and on every pull request, and once hung for 40 minutes with
+no log. tests/run_tests.gd now takes `TEST_SHARD=<part>/<parts>` (its own tests are dealt out one by one, the suite
+files one file at a time, in name order) and prints its peak memory; tests.yml runs three parts side by side
+("Godot tests (part N of 3)") and keeps the required check "Godot headless test suite" as a summary job that is green
+only when every part passed. tests/suites/test_shards.gd checks that the parts cover every entry exactly once.

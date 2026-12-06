@@ -26,9 +26,19 @@ jobs:
       - run: python tools/validate_content.py
       - run: python -m pytest -q tests
 
-  godot:
-    name: Godot headless test suite
+  # The whole Godot run in one process needs more memory than one runner has (it was killed with exit 143 once main
+  # passed about 31,000 checks), so it runs as three parts side by side: tests/run_tests.gd deals its own tests and the
+  # suite files out by TEST_SHARD=<part>/<parts>. To add a part, change the matrix and the "/3" below together.
+  godot-parts:
+    name: Godot tests (part ${{ matrix.part }} of 3)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    env:
+      TEST_SHARD: ${{ matrix.part }}/3
     steps:
       - uses: actions/checkout@v4
       - name: Cache Godot
@@ -58,5 +68,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test_output
+          name: test_output_${{ matrix.part }}
           path: test_output.txt
+
+  # The check main requires: green only when every part passed.
+  godot:
+    name: Godot headless test suite
+    needs: godot-parts
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part passed
+        run: |
+          echo "Godot test parts: ${{ needs.godot-parts.result }}"
+          if [ "${{ needs.godot-parts.result }}" != "success" ]; then echo "::error::A part of the Godot test suite did not pass"; exit 1; fi

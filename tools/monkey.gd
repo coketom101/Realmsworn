@@ -92,7 +92,8 @@ func _check_page():
 		return
 	var r = page.get_global_rect()
 	var window = ui.get_global_rect()
-	if r.position.y >= window.position.y - 1 and r.end.y <= window.end.y + 1:
+	# a shake moves the page a few pixels for a moment and puts it back: that is not a tall page
+	if r.size.y <= window.size.y + 1 and abs(r.position.y - window.position.y) <= 24:
 		return
 	var key = "page taller than the window on '%s'" % ui.screen
 	total += 1
@@ -101,9 +102,32 @@ func _check_page():
 		return
 	distinct[key] = 1
 	print("MONKEY LAYOUT at step %d: the page of screen '%s' is %s in a window of %s (its bottom is off the screen)" % [step, ui.screen, r, window.size])
+	print("  tallest parts: " + " > ".join(PackedStringArray(_tall_chain(page, window.size.y))))
 	print("  last steps:")
 	for h in history.slice(max(0, history.size() - 8)):
 		print("    " + h)
+
+# The controls that ask for the height, from the page down: at each level the child that asks for the most.
+func _tall_chain(node, limit) -> Array:
+	var out = []
+	var at = node
+	while at != null and out.size() < 12:
+		out.append("%s %s (%d)" % [at.get_class(), at.name, at.get_combined_minimum_size().y])
+		var next = null
+		for c in at.get_children():
+			if c is Control and c.visible and (next == null or c.get_combined_minimum_size().y > next.get_combined_minimum_size().y):
+				next = c
+		if next == null or next.get_combined_minimum_size().y <= limit * 0.25:
+			# no single tall child: the height is a sum, so name the parts of it
+			var parts = []
+			for c in at.get_children():
+				if c is Control and c.visible and c.get_combined_minimum_size().y > 0:
+					parts.append("%s %d" % [c.name if not str(c.name).begins_with("@") else c.get_class(), c.get_combined_minimum_size().y])
+			if parts.size() > 1:
+				out.append("[" + ", ".join(PackedStringArray(parts)) + "]")
+			next = null
+		at = next
+	return out
 
 func _collect():
 	for e in catcher.errors:

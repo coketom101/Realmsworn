@@ -1100,18 +1100,42 @@ static func _quake(target, strength, at):
 		var old = target.get_meta("quake_tween") if target.has_meta("quake_tween") else null
 		if old != null and old.is_valid():
 			old.kill()
-		var home = target.get_meta("quake_home") if target.has_meta("quake_home") else target.position
-		target.set_meta("quake_home", home)
-		target.position = home
 		var t = _tween(target)
 		target.set_meta("quake_tween", t)
 		var k = strength
+		var from = Vector2.ZERO
 		for i in range(6):
-			var dir = Vector2(1, 0).rotated(i * 2.4 + 0.5)
-			t.tween_property(target, "position", home + dir * k, 0.035)
+			var to = Vector2(1, 0).rotated(i * 2.4 + 0.5) * k
+			t.tween_method(func(v): shift_page(target, "quake", v), from, to, 0.035)
+			from = to
 			k *= 0.62
-		t.tween_property(target, "position", home, 0.05)
-		t.tween_callback(func(): target.remove_meta("quake_home")))
+		t.tween_method(func(v): shift_page(target, "quake", v), from, Vector2.ZERO, 0.05))
+
+# Moves a page by the sum of its named shifts (the slide-in of a new screen, a shake) and puts it back exactly
+# where its layout had it when the last one ends. Only the offsets move, all four by the same amount, so the
+# page keeps its size. Never set `position` on a full-screen page: that writes its size at that moment into the
+# offsets, and a page that was once taller than the window then stays that tall on every later screen, with its
+# bottom buttons below the screen (0.39: the slide-in did it; the shake did the same until 0.40).
+static func shift_page(c, key, by):
+	if not is_instance_valid(c):
+		return
+	var s = c.get_meta("page_shifts") if c.has_meta("page_shifts") else {"home": [c.offset_left, c.offset_top, c.offset_right, c.offset_bottom], "by": {}}
+	if by == Vector2.ZERO:
+		s["by"].erase(key)
+	else:
+		s["by"][key] = by
+	var d = Vector2.ZERO
+	for k in s["by"]:
+		d += s["by"][k]
+	var home = s["home"]
+	c.offset_left = home[0] + d.x
+	c.offset_top = home[1] + d.y
+	c.offset_right = home[2] + d.x
+	c.offset_bottom = home[3] + d.y
+	if s["by"].is_empty():
+		c.remove_meta("page_shifts")
+	else:
+		c.set_meta("page_shifts", s)
 
 # Hit-stop: time nearly freezes for a moment as a big hit lands. Overlapping stops share one restore.
 static var _stops = 0

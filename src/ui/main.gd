@@ -68,7 +68,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.39"
+const VERSION = "0.40"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -1777,7 +1777,8 @@ func _fade_in():
 	if not is_inside_tree() or UITheme.reduced_motion or effects_level() == "off":
 		return
 	screen_root.modulate.a = 0.0
-	var t = create_tween()
+	# the page owns its tween: a battle redraw swaps and frees the page, and the tween must stop with it
+	var t = screen_root.create_tween()
 	t.tween_property(screen_root, "modulate:a", 1.0, 0.2 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	# and slides in a little from the right, the way card roguelikes move between map, battle and rewards
 	# (PoC feel part 5); the screen always ends where its layout put it. Only the left and right offsets move:
@@ -1785,14 +1786,8 @@ func _fade_in():
 	# that was once taller than the window kept that height for every later screen and pushed bottom buttons
 	# (EMBARK, Leave shop) off the screen (0.39, Thomas's phone).
 	var root = screen_root
-	var home = Vector2(root.offset_left, root.offset_right)
-	_slide_offset(root, home, SLIDE_IN)
-	t.parallel().tween_method(func(v): _slide_offset(root, home, v), SLIDE_IN, 0.0, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-static func _slide_offset(c, home, dx):
-	if is_instance_valid(c):
-		c.offset_left = home.x + dx
-		c.offset_right = home.y + dx
+	BattleFx.shift_page(root, "slide", Vector2(SLIDE_IN, 0))
+	t.parallel().tween_method(func(v): BattleFx.shift_page(root, "slide", Vector2(v, 0)), SLIDE_IN, 0.0, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
@@ -2279,6 +2274,7 @@ func _build_right(box):
 	var prompt = _add_label(box, _prompt(), 13, PROMPT_COLOR)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.custom_minimum_size.x = RIGHT_W
+	fit_prompt(prompt, RIGHT_W)
 	prompt_label = prompt
 	var stack_text = _stack_line()
 	if stack_text.strip_edges() != "":
@@ -2315,6 +2311,23 @@ func _build_right(box):
 	box.add_child(gap)
 	_deck_pile(box, ME)   # your deck in the bottom-right corner, under your mana (the enemy's is top right)
 	_spacer(box, 6)
+
+# The right column has room for four lines of prompt above its buttons. A longer prompt (or bigger text from the
+# settings) gets smaller letters instead of making the battle page taller than the screen: on the phone layout
+# the page has 4 px to spare, and a five-line prompt pushed its bottom edge off the screen (0.40).
+const PROMPT_H = 76
+static func fit_prompt(label, width, max_h = PROMPT_H) -> int:
+	var font = label.get_theme_font("font")
+	var gap = label.get_theme_constant("line_spacing")
+	var size = label.get_theme_font_size("font_size")
+	while size > 9:
+		var line = font.get_height(size)
+		var lines = round(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y / line)
+		if lines * line + (lines - 1) * gap <= max_h:
+			break
+		size -= 1
+	label.add_theme_font_size_override("font_size", size)
+	return size
 
 var prompt_label = null
 var token_widgets = [null, null]   # each side's attack-token moon beside its mana
@@ -3278,10 +3291,11 @@ func _build_controls(box):
 	if not _defending() and game.can_attack(ME):
 		var all = _bar_button(box, "Select all", _on_select_all)
 		all.tooltip_text = "Choose every unit that can attack"
-		if not attack_group.is_empty():
-			_bar_button(box, "Pass instead", _on_clear_and_pass)
+	# Clear goes beside Select all: with Pass instead between them each button took a row of its own on phones
 	if not blocks.is_empty() or not attack_group.is_empty():
 		_bar_button(box, "Clear", _on_clear)
+	if not _defending() and game.can_attack(ME) and not attack_group.is_empty():
+		_bar_button(box, "Pass instead", _on_clear_and_pass)
 
 func _on_clear_and_pass():
 	attack_group = {}

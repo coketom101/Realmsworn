@@ -786,11 +786,28 @@
       "keywords": [
         "astra_torment:spite"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "crown",
         "hue": 345
-      }
+      },
+      "text": "When summoned: Deal 1 to both Nexuses."
     },
     {
       "id": "astra_torment:bitter_courtier",
@@ -831,11 +848,28 @@
         "astra_torment:spite",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "crown",
         "hue": 340
-      }
+      },
+      "text": "When summoned: Deal 1 to your Nexus and to all enemies."
     },
     {
       "id": "astra_torment:vengeful_knight",
@@ -848,11 +882,42 @@
         "astra_torment:spite",
         "quick_attack"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "mul": [
+                      {
+                        "nexus": "own"
+                      },
+                      2
+                    ]
+                  },
+                  "op": "<=",
+                  "right": {
+                    "nexus_max": "own"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "blade",
         "hue": 345
-      }
+      },
+      "text": "When summoned: If your Nexus is at half health or less, grant me +2|+2."
     },
     {
       "id": "astra_torment:open_the_gates",
@@ -1524,11 +1589,23 @@
       "keywords": [
         "astra_torment:execute"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "blade",
         "hue": 20
-      }
+      },
+      "text": "When summoned: Deal 1 to the weakest enemy."
     },
     {
       "id": "astra_torment:hooded_brute",
@@ -1541,11 +1618,23 @@
         "astra_torment:execute",
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "text": "When summoned: Deal 1 to all enemies."
     },
     {
       "id": "astra_torment:the_scaffold",

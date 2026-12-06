@@ -130,15 +130,28 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 2,
+      "health": 1,
       "keywords": [
         "astra_rev:gestate"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "helix",
         "hue": 265
-      }
+      },
+      "text": "When summoned: Grant the costliest unit in your hand +1|+1."
     },
     {
       "id": "astra_rev:comet_hatchling",
@@ -150,11 +163,22 @@
       "keywords": [
         "astra_rev:gestate"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "helix",
         "hue": 275
-      }
+      },
+      "text": "When summoned: Draw 1."
     },
     {
       "id": "astra_rev:void_shepherd",
@@ -237,11 +261,24 @@
         "astra_rev:gestate",
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "helix",
         "hue": 270
-      }
+      },
+      "text": "When summoned: Grant the units in your hand +1|+1."
     },
     {
       "id": "astra_rev:star_seed_spell",
@@ -1204,15 +1241,29 @@
       "type": "unit",
       "cost": 3,
       "power": 2,
-      "health": 6,
+      "health": 5,
       "keywords": [
         "astra_rev:invert"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "mirror",
         "hue": 185
-      }
+      },
+      "text": "When summoned: Grant your weakest other ally +0|+2."
     },
     {
       "id": "astra_rev:topple",
@@ -1248,11 +1299,25 @@
       "keywords": [
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "mirror",
         "hue": 195
-      }
+      },
+      "text": "When summoned: Grant your other allies +0|+2."
     },
     {
       "id": "astra_rev:mirror_pool",
@@ -1465,11 +1530,23 @@
       "keywords": [
         "astra_rev:endure"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 255
-      }
+      },
+      "text": "When summoned: Deal 1 to the weakest enemy."
     },
     {
       "id": "astra_rev:void_monk",
@@ -1481,11 +1558,23 @@
       "keywords": [
         "astra_rev:endure"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "text": "When summoned: Deal 1 to the strongest enemy."
     },
     {
       "id": "astra_rev:stillness_warden",
@@ -1498,11 +1587,22 @@
         "astra_rev:endure",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 250
-      }
+      },
+      "text": "When summoned: Stun the strongest enemy."
     },
     {
       "id": "astra_rev:ageless_watcher",
@@ -1594,11 +1694,23 @@
         "astra_rev:endure",
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 255
-      }
+      },
+      "text": "When summoned: Deal 2 to all enemies."
     },
     {
       "id": "astra_rev:heat_death",

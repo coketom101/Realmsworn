@@ -348,13 +348,13 @@
         "base:sorvane": 2,
         "base:dominion_recruiter": 3,
         "base:spend_the_ranks": 3,
-        "base:legion_muster": 1,
         "base:war_camp": 3,
         "base:mourner": 3,
         "base:bolt": 3,
         "base:sworn_second": 3,
         "base:shieldwall_recruit": 3,
-        "base:legion_tribune": 1
+        "base:legion_tribune": 1,
+        "base:decimate_the_ranks": 1
       }
     },
     {

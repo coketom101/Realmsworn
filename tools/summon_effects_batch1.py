@@ -2,13 +2,14 @@
 """Summon effects for keyword-only units (gameplay overhaul, Thomas 2026-12-06: more cards with play/summon effects;
 before this 249 player units had keywords and nothing else).
 
-Gives 94 of those units a small "When summoned:" effect that fits their keywords and set, then trims a stat point
+Gives 94 of those units (base, Expansion 1, Worlds Beyond) and 25 Astralab court units a small "When summoned:" effect that fits their keywords and set, then trims a stat point
 or two where the card would sit far above the power curve (tools/card_curve.py: at most CAP x curve, or the card's
 old ratio when it was already higher). Cards that tests, tools or other cards name by id were left out, so engine
 tests keep their numbers.
 
 Edits the card JSON in place by id and only touches a card that still has no abilities, so it is safe to re-run
-after a batch script rewrites a card file (re-run tools/card_wording.py --check after it).
+after a batch script rewrites a card file, including tools/astralab_court.py (re-run tools/card_wording.py --check
+after it).
 
   python tools/summon_effects_batch1.py          apply
   python tools/summon_effects_batch1.py --dry    list what would change
@@ -23,6 +24,7 @@ from card_power_pass import write_json       # noqa: E402
 
 CAP = 1.35
 MAX_CUT = 2
+ASTRA_SLACK = 0.2    # the court cards were already tuned above the curve to match Thomas's packs; trim them less
 
 
 def dmg(target, amount=1):
@@ -69,6 +71,17 @@ def iff(cond, effects):
     return [{"op": "sequence", "conditions": [cond], "effects": effects}]
 
 
+def buff_hand(cards, p, h):
+    return {"op": "buff_hand", "cards": cards, "power": p, "health": h}
+
+
+def when(cond, effect):
+    """A condition on one effect (the Astralab exporter translates these; it has no sequence op)."""
+    return dict(effect, conditions=[cond])
+
+
+SMALL_HAND = {"type": "compare", "left": {"count": "hand"}, "op": "<=", "right": 2}
+HALF_NEXUS = {"type": "compare", "left": {"mul": [{"nexus": "own"}, 2]}, "op": "<=", "right": {"nexus_max": "own"}}
 CHAMPION_OUT = {"type": "champion_on_board"}
 ALLY_DIED = {"type": "counter_at_least", "counter": "allies_died", "value": 1}
 
@@ -179,6 +192,37 @@ EFFECTS = {
     "beyond:wailing_wraith": ("Deal 1 to the strongest enemy.", [dmg("strongest_enemy")]),
     "beyond:express_car": ("Draw 1.", [draw()]),
     "beyond:bell_tower_guardian": ("Grant your other allies +0|+1.", [buff("other_allies", 0, 1)]),
+    # ---------------------------------------------------------------- Astralab court (Thomas 2026-12-06: the
+    # Astralab packs get every overhaul change too). Only words tools/export_astralab.py can translate (no
+    # sequence/add_counter), so the .astrapack exports carry the same effects. Units whose own keyword already
+    # works when summoned (Anoint, Petrify, Doom, Despair, Strings, Hexcraft) are left alone.
+    "astra_elight:banner_page": ("Grant your other allies +1|+0 this round.", [buff("other_allies", 1, 0, "round")]),
+    "astra_elight:barefoot_novice": ("If your hand has 2 or fewer cards, grant me +1|+1.", [when(SMALL_HAND, buff("self", 1, 1))]),
+    "astra_elight:font_keeper": ("Heal your Nexus 2.", [heal("own_nexus", 2)]),
+    "astra_elight:oathsworn_militia": ("If your Nexus is at half health or less, grant me +1|+1.",
+                                       [when(HALF_NEXUS, buff("self", 1, 1))]),
+    "astra_elight:almoner": ("Grant the units in your hand +0|+1.", [buff_hand("hand_units", 0, 1)]),
+    "astra_elight:bulwark_knight": ("Grant your other allies +0|+1.", [buff("other_allies", 0, 1)]),
+    "astra_elight:mendicant_knight": ("Deal 2 to the strongest enemy.", [dmg("strongest_enemy", 2)]),
+    "astra_elight:siege_veteran": ("Grant your other allies +1|+0.", [buff("other_allies", 1, 0)]),
+    "astra_elight:choir_angel": ("Heal your Nexus 3.", [heal("own_nexus", 3)]),
+    "astra_elight:unbroken_line": ("Grant your other allies +1|+1.", [buff("other_allies", 1, 1)]),
+    "astra_elight:chrism_giant": ("Grant the units in your hand +1|+1.", [buff_hand("hand_units", 1, 1)]),
+    "astra_rev:eternal_ember": ("Deal 1 to the weakest enemy.", [dmg("weakest_enemy")]),
+    "astra_rev:nebula_larva": ("Grant the costliest unit in your hand +1|+1.", [buff_hand("costliest_hand_unit", 1, 1)]),
+    "astra_rev:comet_hatchling": ("Draw 1.", [draw()]),
+    "astra_rev:void_monk": ("Deal 1 to the strongest enemy.", [dmg("strongest_enemy")]),
+    "astra_rev:mirror_knight": ("Grant your weakest other ally +0|+2.", [buff("weakest_other_ally", 0, 2)]),
+    "astra_rev:stillness_warden": ("Stun the strongest enemy.", [{"op": "stun", "target": "strongest_enemy"}]),
+    "astra_rev:sky_anchor": ("Grant your other allies +0|+2.", [buff("other_allies", 0, 2)]),
+    "astra_rev:moon_leviathan": ("Grant the units in your hand +1|+1.", [buff_hand("hand_units", 1, 1)]),
+    "astra_rev:the_last_star": ("Deal 2 to all enemies.", [dmg("all_enemies", 2)]),
+    "astra_torment:spiteful_page": ("Deal 1 to both Nexuses.", [dmg("own_nexus"), dmg("enemy_nexus")]),
+    "astra_torment:headsmans_guard": ("Deal 1 to the weakest enemy.", [dmg("weakest_enemy")]),
+    "astra_torment:thorn_crowned_guard": ("Deal 1 to your Nexus and to all enemies.", [dmg("own_nexus"), dmg("all_enemies")]),
+    "astra_torment:vengeful_knight": ("If your Nexus is at half health or less, grant me +2|+2.",
+                                      [when(HALF_NEXUS, buff("self", 2, 2))]),
+    "astra_torment:hooded_brute": ("Deal 1 to all enemies.", [dmg("all_enemies")]),
 }
 
 
@@ -204,6 +248,8 @@ def apply(dry):
         old_text = (c.get("text") or "").strip()
         new["text"] = (old_text + " " if old_text else "") + "When summoned: " + sentence
         cap = max(CAP, old_ratio)
+        if cid.startswith("astra_"):
+            cap += ASTRA_SLACK
         cuts = 0
         while ratio(sc, new) > cap and cuts < MAX_CUT:
             p, h = new.get("power", 0), new.get("health", 1)

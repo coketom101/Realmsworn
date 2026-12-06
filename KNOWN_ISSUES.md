@@ -331,3 +331,11 @@
 - GitHub allows 60 unauthenticated API calls an hour per address; the game checks at most every 6 hours (Check now
   can hit the limit and then says so).
 - A Windows game folder that the game can't write to (for example under Program Files) can't update in place.
+
+## Pages a little taller than a phone screen (0.40 release checks)
+- Found by tools/monkey.gd's page check on the phone layout (1778x800), not yet fixed: the Battles page in one of its
+  tabs asks for 12 px more height than the screen has, and one Studio tab for 11 px (a long wrapping label). While
+  such a page is open its bottom edge is cut by that much; since 0.40 the next screen is the right height again.
+  Each needs its tall part moved into the page's scroll list. Re-run `godot --headless --path . -s tools/monkey.gd --
+  steps=2500 seed=801 phone` a few times (the walk differs from run to run) and read "tallest parts".
+

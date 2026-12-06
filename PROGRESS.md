@@ -2032,3 +2032,26 @@ redundant; he wants the champion first, then its Journey or any adventure, editi
   then every adventure it can take (Choose; the next leg's adventure counts as the leg). Relics, Stars, Mark and
   Gameplan tabs on the same page. The Champions page has an Adventure button, and its Journey legs' "Set out"
   became "Get ready", which opens the same page with that leg chosen.
+
+## Release 0.40 (polish thread, 2026-12-06)
+Hotfix for 0.39, version 0.40: PR 134 (EMBARK off the screen, champion first). Notes docs/releases/0.40.md. First
+release that reaches Thomas through the in-game updater.
+- Why the 0.39 release checks missed it: scroll_check and shop_check open each screen in a fresh session, and the bug
+  needed one tall screen earlier in the same session. tools/monkey.gd now measures the page on every step ("MONKEY
+  LAYOUT ... taller than the window", counted as an error). On 0.39's code it reports within 50 steps at PC size and
+  150 at phone size; on 0.40: 0 in 2,500 steps each.
+- Release routine from now on: tools/adventure_start_check.gd at phone and PC sizes, and the monkeys with at least
+  2,500 steps at both sizes, besides the sweeps.
+- The new page check then found three more things on main, fixed in the release PR:
+  - The battle shake (BattleFx._quake) set `position` on the page as well, so a shake while the battle page was
+    too tall could leave every later screen that tall: the same bug as 0.39 by another door. The slide-in and the
+    shake now both go through BattleFx.shift_page(page, key, by): offsets only, the shifts add up, and the page
+    ends exactly where its layout had it (tests/suites/page_shift.gd).
+  - PR 134's slide tween belonged to main and kept running after a battle redraw freed the page it moved ("Lambda
+    capture at index 0 was freed", 19 engine errors in one phone run; harmless). The page owns the tween now.
+  - On the phone layout the battle page has 4 px to spare, and choosing attackers put Select all, Pass instead and
+    Clear on three rows: the page grew 21 px taller than the screen (46 px with the Challenger hint). Clear now sits
+    beside Select all, and main.fit_prompt gives a prompt of more than four lines smaller letters.
+    tools/battle_fit_check.gd measures the real page in four states (0 failures at five sizes).
+- Still open (KNOWN_ISSUES.md): two phone pages that ask for about 12 px more than the screen has.
+

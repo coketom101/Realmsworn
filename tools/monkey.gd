@@ -4,7 +4,8 @@ extends SceneTree
 #   godot --headless --path . --audio-driver Dummy -s tools/monkey.gd -- [steps=3000] [seed=1] [phone] [-v]
 # "phone" lays the game out at 1778x800 with touch input, as on a 20:9 phone. Saves and packs go to user://monkey_profiles/s<seed>
 # (wiped first, so different seeds can run side by side). Prints "MONKEY ERROR ..." blocks and ends with "monkey: N errors (M distinct) in S steps";
-# the exit code is the number of distinct errors. Also reports a screen that stays without buttons ("stuck").
+# the exit code is the number of distinct errors. Also reports a screen that stays without buttons ("stuck") and a
+# page that is taller than the window ("MONKEY LAYOUT": its bottom buttons are off the screen).
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -77,8 +78,56 @@ func _process(_delta):
 		_finish()
 		return true
 	step += 1
+	_check_page()
 	_act()
 	return false
+
+# A page taller than the window has lost its bottom buttons: nothing can reach them. In 0.39 every screen opened
+# after one tall screen kept that height (the slide-in wrote the old size into the page's offsets), and EMBARK sat
+# below the screen on Thomas's phone, while each screen opened on its own was fine. Only a walk through many screens
+# in one session shows that, so the page is measured on every step, and reported once per screen.
+func _check_page():
+	var page = ui.screen_root
+	if page == null or not is_instance_valid(page) or not page.is_inside_tree():
+		return
+	var r = page.get_global_rect()
+	var window = ui.get_global_rect()
+	# a shake moves the page a few pixels for a moment and puts it back: that is not a tall page
+	if r.size.y <= window.size.y + 1 and abs(r.position.y - window.position.y) <= 24:
+		return
+	var key = "page taller than the window on '%s'" % ui.screen
+	total += 1
+	if distinct.has(key):
+		distinct[key] += 1
+		return
+	distinct[key] = 1
+	print("MONKEY LAYOUT at step %d: the page of screen '%s' is %s in a window of %s (its bottom is off the screen)" % [step, ui.screen, r, window.size])
+	print("  tallest parts: " + " > ".join(PackedStringArray(_tall_chain(page, window.size.y))))
+	print("  last steps:")
+	for h in history.slice(max(0, history.size() - 8)):
+		print("    " + h)
+
+# The controls that ask for the height, from the page down: at each level the child that asks for the most.
+func _tall_chain(node, limit) -> Array:
+	var out = []
+	var at = node
+	while at != null and out.size() < 12:
+		out.append("%s %s (%d)" % [at.get_class(), at.name, at.get_combined_minimum_size().y])
+		var next = null
+		for c in at.get_children():
+			if c is Control and c.visible and (next == null or c.get_combined_minimum_size().y > next.get_combined_minimum_size().y):
+				next = c
+		if next == null or next.get_combined_minimum_size().y <= limit * 0.25:
+			# no single tall child: the height is a sum, so name the parts of it
+			var parts = []
+			for c in at.get_children():
+				if c is Control and c.visible and c.get_combined_minimum_size().y > 0:
+					parts.append("%s %d" % [c.name if not str(c.name).begins_with("@") else c.get_class(), c.get_combined_minimum_size().y])
+			if parts.size() > 1:
+				out.append("[" + ", ".join(PackedStringArray(parts)) + "]")
+			next = null
+		at = next
+	return out
 
 func _collect():
 	for e in catcher.errors:

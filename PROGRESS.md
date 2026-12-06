@@ -2356,3 +2356,12 @@ keyword givers and twists, items that grant Siege, and game-breaking legendaries
 - Icons: 400 OpenAI pictures at low quality ($10.12, ledger art/openai_run/items_batch2_ledger.jsonl), shrunk to
   art/items/<pack>--<item>.jpg. Two looks were re-worded after moderation blocks (word weapons as objects softly).
 
+## Tests give their memory back (polish thread, 2026-12-06)
+Where the 14 GB went: tests run outside the scene tree and never see a frame, so every page a test's UI redrew
+(queue_free waits for a frame) and every UI a test left behind stayed until the end of the run. tests/run_tests.gd now
+frees every node that hangs on nothing after each test (free_leftovers: Node.get_orphan_node_ids, the ones from before
+the first test are kept). Measured here, same checks and 0 failures before and after: part 1 of 3 from 7.1 GB to
+1.4 GB, part 2 from 4.2 to 1.0, part 3 from 7.1 to 1.3; the whole suite in one process 1.9 GB (31,731 checks, 959
+tests, 9 minutes). The three parts stay (they finish in 3 minutes side by side); the memory guard now warns from
+3 GB and stops from 6 GB. A frame between tests was tried first and dropped: it also runs every deferred call the
+UIs queued, which changed what two tests saw.

@@ -23,12 +23,15 @@ func _initialize():
 		# TEST_FILTER=<text> runs only the tests whose name contains it (for re-running failures)
 		if in_shard(own - 1) and (OS.get_environment("TEST_FILTER") == "" or m["name"].contains(OS.get_environment("TEST_FILTER"))):
 			names.append(m["name"])
+	for id in Node.get_orphan_node_ids():
+		_kept_nodes[id] = true
 	for n in names:
 		current = n
 		completed = false
 		call(n)
 		# A script error aborts a test before it can set this flag.
 		check(completed, "test reached its end")
+		free_leftovers()
 	var ran = names.size() + _run_suites()
 	print("peak memory: %d MB" % int(OS.get_static_memory_peak_usage() / 1048576.0))
 	print("%d checks, %d failures, %d tests%s" % [checks, failures, ran, "" if shard_count() == 1 else " (part %s)" % OS.get_environment("TEST_SHARD")])
@@ -83,7 +86,21 @@ func _run_suites() -> int:
 			suite.call(n)
 			check(suite.completed, "test reached its end")
 			ran += 1
+			suite = null
+			free_leftovers()
 	return ran
+
+# Tests run outside the scene tree and never see a frame, so every page a test's UI redrew (queue_free waits for a
+# frame) and every UI a test left behind stayed in memory until the end of the run: a third of the suite held 7 GB.
+# After each test every node that hangs on nothing is freed (the ones from before the first test are kept).
+var _kept_nodes = {}
+func free_leftovers():
+	for id in Node.get_orphan_node_ids():
+		if _kept_nodes.has(id):
+			continue
+		var n = instance_from_id(id)
+		if is_instance_valid(n) and n is Node and n.get_parent() == null:
+			n.free()
 
 func check(ok, label):
 	checks += 1

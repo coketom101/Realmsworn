@@ -48,6 +48,7 @@ func test_adventure_battle_intro():
 	check(p[0]["champions"].has(ui.db.base_of(str(ui.run.state["champion"]))), "your side shows your champion")
 	check(p[1]["name"] == ui.battle_name and p[1]["champions"].size() >= 1, "the enemy side shows the stop and its biggest cards")
 	check(p[0]["picture"] != "" and p[1]["picture"] != "", "both halves have a picture")
+	ui.saves.delete_run(ui.PROFILE)   # the test profiles are shared: never leave a run for later tests
 	ui.free()
 	completed = true
 

@@ -48,6 +48,10 @@ NODE_IDS = ("b_blessing", "b_bounty", "b_discovery", "b_wonder", "b_legends")
 LEGEND_ID = "b_legends"   # the Legend node keeps its old id
 
 
+# Thomas (2026-12-06): triggered draws keep a once-a-round limit (uncapped draws decked champions out).
+ONCE = {"per_round": 1}
+
+
 def _ab(trigger, effects, **extra):
     a = {"trigger": trigger, "effects": effects}
     a.update(extra)
@@ -93,9 +97,9 @@ WONDER = {
                 [_ab("ally_summoned", [grant("event_unit", "scout")]),
                  _ab("ally_strikes_nexus", [{"op": "damage", "target": "enemy_nexus", "amount": 1}])],
                 "a charging banner trailing comet fire"),
-    "evasion": ("Veilwalk", "Round Start: Grant your strongest ally Elusive this round. When an ally strikes the enemy Nexus, draw 1.",
+    "evasion": ("Veilwalk", "Round Start: Grant your strongest ally Elusive this round. Once a round, when an ally strikes the enemy Nexus, draw 1.",
                 [_ab("round_start", [grant("strongest_ally", "elusive", "round")]),
-                 _ab("ally_strikes_nexus", [{"op": "draw", "amount": 1}])],
+                 _ab("ally_strikes_nexus", [{"op": "draw", "amount": 1}], restriction=ONCE)],
                 "a hooded shadow stepping through a veil of stars"),
     "removal": ("Falling Stars", "Round Start: Deal 2 to the strongest enemy. When an enemy dies, grant your strongest ally +1|+0.",
                 [_ab("round_start", [{"op": "damage", "target": "strongest_enemy", "amount": 2}]),
@@ -119,8 +123,8 @@ WONDER = {
                   [_ab("round_start", [{"op": "advance_countdown", "target": "all_ally_landmarks", "amount": 1}]),
                    _ab("ally_countdown_completes", [buff("all_allies", 1, 1)])],
                   "a stone monument crowned with a star"),
-    "thievery": ("Pilfered Stars", "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round.",
-                 [_ab("you_steal", [{"op": "draw", "amount": 1}, buff("all_allies", 1, 0, "round")])],
+    "thievery": ("Pilfered Stars", "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round (once each round).",
+                 [_ab("you_steal", [{"op": "draw", "amount": 1}, buff("all_allies", 1, 0, "round")], restriction=ONCE)],
                  "a gloved hand plucking a star from the sky"),
 }
 
@@ -173,8 +177,8 @@ DISCOVERY = {
                       abilities=[_ab("on_attack", [buff("self", 1, 0)])]),
                  spell("War Sigil", "Also grant all allies +1|+0 this round.", effects=[buff("all_allies", 1, 0, "round")])],
                 "a spearhead blazing like a comet"),
-    "evasion": ([unit("Shadowstep Star", "When I strike the enemy Nexus: Draw 1.",
-                      abilities=[_ab("on_nexus_strike", [{"op": "draw", "amount": 1}])]),
+    "evasion": ([unit("Shadowstep Star", "When I strike the enemy Nexus: Draw 1 (once each round).",
+                      abilities=[_ab("on_nexus_strike", [{"op": "draw", "amount": 1}], restriction=ONCE)]),
                  spell("Veil Sigil", "Also grant your strongest ally Elusive this round.", effects=[grant("strongest_ally", "elusive", "round")])],
                 "a dark hooded cloak clasp with a star"),
     "removal": ([unit("Hunter's Star", "When summoned: Deal 2 to the weakest enemy.",
@@ -190,8 +194,8 @@ DISCOVERY = {
                spell("Soul Sigil", "Also revive your most recently dead ally as Ephemeral.",
                      effects=[{"op": "revive", "count": 1, "ephemeral": True}])],
               "a pale lantern hanging from a grave marker"),
-    "engine": ([unit("Scholar's Star", "When summoned: Foresee 1 and draw 1.",
-                     abilities=[_ab("on_summon", [{"op": "foresee", "amount": 1}, {"op": "draw", "amount": 1}])]),
+    "engine": ([unit("Scholar's Star", "When summoned: Foresee 1 and draw 1 (once each round).",
+                     abilities=[_ab("on_summon", [{"op": "foresee", "amount": 1}, {"op": "draw", "amount": 1}], restriction=ONCE)]),
                 spell("Insight Sigil", "Also draw 1 and Foresee 1.", effects=[{"op": "draw", "amount": 1}, {"op": "foresee", "amount": 1}])],
                "a scholar's quill writing a star"),
     "discard": ([unit("Ember Star", "When summoned: Discard your cheapest card, then deal 2 to the enemy Nexus.",
@@ -221,8 +225,8 @@ LEGEND = {
     "control": ("Warden's Star", "+1|+3 and Tough. When summoned: Frostbite the strongest enemy.",
                 dict(power=1, health=3, keywords=["tough"], abilities=[_ab("on_summon", [{"op": "frostbite", "target": "strongest_enemy"}])]),
                 "a warden's key ring with a cold blue star"),
-    "combo": ("Schemer's Star", "Costs 1 less. When summoned: Draw 1.",
-              dict(cost=-1, abilities=[_ab("on_summon", [{"op": "draw", "amount": 1}])]), "a folded letter sealed with a star"),
+    "combo": ("Schemer's Star", "Costs 1 less. When summoned: Draw 1 (once each round).",
+              dict(cost=-1, abilities=[_ab("on_summon", [{"op": "draw", "amount": 1}], restriction=ONCE)]), "a folded letter sealed with a star"),
     "tempo": ("Duelist's Star", "+1|+1, Challenger and Quick Attack.", dict(power=1, health=1, keywords=["challenger", "quick_attack"]),
               "two crossed rapiers under a star"),
     "ramp": ("Colossus Star", "+3|+3 and Overwhelm.", dict(power=3, health=3, keywords=["overwhelm"]), "a giant's crown with a star jewel"),

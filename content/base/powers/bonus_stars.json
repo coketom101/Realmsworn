@@ -255,7 +255,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Grant your strongest ally Elusive this round. When an ally strikes the enemy Nexus, draw 1.",
+   "text": "Round Start: Grant your strongest ally Elusive this round. Once a round, when an ally strikes the enemy Nexus, draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -275,7 +275,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -461,7 +464,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round.",
+   "text": "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round (once each round).",
    "abilities": [
     {
      "trigger": "you_steal",
@@ -477,7 +480,10 @@
        "health": 0,
        "duration": "round"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   }

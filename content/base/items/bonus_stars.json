@@ -352,7 +352,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When I strike the enemy Nexus: Draw 1.",
+   "text": "When I strike the enemy Nexus: Draw 1 (once each round).",
    "abilities": [
     {
      "trigger": "on_nexus_strike",
@@ -361,7 +361,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -508,7 +511,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Foresee 1 and draw 1.",
+   "text": "When summoned: Foresee 1 and draw 1 (once each round).",
    "abilities": [
     {
      "trigger": "on_summon",
@@ -521,7 +524,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -768,7 +774,7 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "Costs 1 less. When summoned: Draw 1.",
+   "text": "Costs 1 less. When summoned: Draw 1 (once each round).",
    "cost": -1,
    "abilities": [
     {
@@ -778,7 +784,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },

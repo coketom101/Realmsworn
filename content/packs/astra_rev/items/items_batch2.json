@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "astra_rev:item_waking_bell",
+      "name": "Waking Bell",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "When summoned: Awakening 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_rev:rev_eternus",
+              "deck": true,
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_rev:champ_rev_eternus"
+      ]
+    },
+    {
+      "id": "astra_rev:item_womb_stone",
+      "name": "Womb Stone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "Gestate.",
+      "keywords": [
+        "astra_rev:gestate"
+      ],
+      "champions": [
+        "astra_rev:champ_ilyth"
+      ]
+    },
+    {
+      "id": "astra_rev:item_ash_urn",
+      "name": "Ash Urn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Petrify.",
+      "keywords": [
+        "astra_rev:petrify"
+      ],
+      "champions": [
+        "astra_rev:champ_azrakel"
+      ]
+    },
+    {
+      "id": "astra_rev:item_hourglass_of_doom",
+      "name": "Hourglass of Doom",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "Doom, Tough.",
+      "keywords": [
+        "astra_rev:doom",
+        "tough"
+      ],
+      "champions": [
+        "astra_rev:champ_vaeth"
+      ]
+    },
+    {
+      "id": "astra_rev:item_upside_coin",
+      "name": "Upside Coin",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Invert the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "swap_stats",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_rev:champ_thessilune"
+      ]
+    },
+    {
+      "id": "astra_rev:item_endless_patience",
+      "name": "Endless Patience",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+1|+1, Endure.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "astra_rev:endure"
+      ],
+      "champions": [
+        "astra_rev:champ_morvath"
+      ]
+    },
+    {
+      "id": "astra_rev:item_petrifying_gaze",
+      "name": "Petrifying Gaze",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Petrify.",
+      "keywords": [
+        "astra_rev:petrify"
+      ]
+    },
+    {
+      "id": "astra_rev:item_endure_sigil",
+      "name": "Endure Sigil",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "Endure, Tough.",
+      "keywords": [
+        "astra_rev:endure",
+        "tough"
+      ]
+    },
+    {
+      "id": "astra_rev:item_gestation_pod",
+      "name": "Gestation Pod",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "Gestate.",
+      "keywords": [
+        "astra_rev:gestate"
+      ]
+    },
+    {
+      "id": "astra_rev:item_doomsday_bell",
+      "name": "Doomsday Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "+0|+1, Doom.",
+      "health": 1,
+      "keywords": [
+        "astra_rev:doom"
+      ]
+    },
+    {
+      "id": "astra_rev:item_upturned_hourglass",
+      "name": "Upturned Hourglass",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Invert.",
+      "keywords": [
+        "astra_rev:invert"
+      ]
+    },
+    {
+      "id": "astra_rev:item_revelation_glyph",
+      "name": "Revelation Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Costs 1 less.",
+      "cost": -1,
+      "keywords": [
+        "siege"
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "astra_rev:item_long_night_lantern",
+      "name": "Long Night Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "empower",
+      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:item_void_shard",
+      "name": "Void Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:item_crown_of_endless_night",
+      "name": "Crown of Endless Night",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "Round End: Every enemy gets -1|-1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": -1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:item_heralds_trumpet",
+      "name": "Herald's Trumpet",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Heralds +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "herald"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "herald"
+      ],
+      "requires": [
+        {
+          "deck": "herald",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:item_final_scroll",
+      "name": "Final Scroll",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round End: Deal 1 to the enemy Nexus for each allied Herald.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "subtype_count": "herald"
+              }
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "herald",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "herald",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "astra_rev:item_void_egg",
+      "name": "Void Egg",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Summon the first Voidborn costing 3 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 3,
+              "subtype": "voidborn"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "voidborn"
+      ],
+      "requires": [
+        {
+          "deck": "voidborn",
+          "at_least": 4
+        }
+      ]
+    }
+  ]
+}

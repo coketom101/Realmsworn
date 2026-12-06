@@ -1,0 +1,708 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_torment:dread_tithe_taker",
+   "name": "Dread Tithe-Taker",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1,
+       "side": "enemy"
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your opponent draws 1. Grant me +1|+1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_torment_king",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:unwanted_visions",
+   "name": "Unwanted Visions",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 2,
+     "side": "enemy"
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 1
+    }
+   ],
+   "text": "Your opponent draws 2. Deal 1 to the enemy Nexus.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_torment_king",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:throne_warden",
+   "name": "Throne Warden",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When your opponent plays a card, grant me +1|+0.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_torment_king",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:reign_of_agony",
+   "name": "Reign of Agony",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 2,
+     "side": "enemy"
+    },
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    }
+   ],
+   "text": "Your opponent draws 2. Deal 2 to all enemies.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_torment_king",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:grief_maid",
+   "name": "Grief Maid",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "astra_torment:despair"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_sorrowyn",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:hollow_hands",
+   "name": "Hollow Hands",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "enemy",
+     "pick": "random"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Your opponent discards 1 at random. Draw 1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_sorrowyn",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:lament_widow",
+   "name": "Lament Widow",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "astra_torment:despair"
+   ],
+   "abilities": [
+    {
+     "trigger": "enemy_discards",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When your opponent discards a card, deal 1 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_sorrowyn",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:drowning_grief",
+   "name": "Drowning Grief",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 2,
+     "side": "enemy",
+     "pick": "random"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Your opponent discards 2 at random. Draw 1.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_sorrowyn",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:string_puller",
+   "name": "String Puller",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "astra_torment:strings"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_casimir",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:little_dance",
+   "name": "Little Dance",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": -2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Give an enemy -2|-0 this round. Draw 1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_casimir",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:theatre_owner",
+   "name": "Theatre Owner",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +1|+0.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_casimir",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:grand_performance",
+   "name": "Grand Performance",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "strongest_enemy_follower",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    },
+    {
+     "op": "steal_unit",
+     "target": "strongest_enemy_follower",
+     "until": "round_end"
+    }
+   ],
+   "text": "Take the strongest enemy follower until Round End. Grant it +1|+1.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_casimir",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:grudge_squire",
+   "name": "Grudge Squire",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "astra_torment:spite"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor",
+    "knight"
+   ],
+   "support_of": "astra_torment:champ_ysgarde",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:bitter_oath",
+   "name": "Bitter Oath",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "own_nexus",
+     "amount": 1
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 2
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 1 to your Nexus and 2 to the enemy Nexus. Draw 1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_ysgarde",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:vengeance_knight",
+   "name": "Vengeance Knight",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "astra_torment:spite",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When your Nexus takes damage, grant me +1|+0.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor",
+    "knight"
+   ],
+   "support_of": "astra_torment:champ_ysgarde",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:open_wounds",
+   "name": "Old Grudges",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_units",
+     "amount": 1
+    },
+    {
+     "op": "damage",
+     "target": "own_nexus",
+     "amount": 1
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 2
+    }
+   ],
+   "text": "Deal 1 to all units and both Nexuses. Draw 2.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_ysgarde",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:cauldron_stirrer",
+   "name": "Cauldron Stirrer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "astra_torment:hexcraft"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "witch"
+   ],
+   "support_of": "astra_torment:champ_grizelda",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:evil_omen",
+   "name": "Evil Omen",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 2
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 2 to the enemy Nexus. Draw 1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_grizelda",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:coven_elder",
+   "name": "Coven Elder",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "astra_torment:hexcraft"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "witch"
+   ],
+   "support_of": "astra_torment:champ_grizelda",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:witch_curse",
+   "name": "Witch's Curse",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 2
+    }
+   ],
+   "text": "Deal 3 to an enemy and 2 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_grizelda",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:block_apprentice",
+   "name": "Block Apprentice",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "astra_torment:execute"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_brask",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:sentencing",
+   "name": "Sentencing",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 2 to an enemy. Draw 1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_brask",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:grim_headsman",
+   "name": "Grim Headsman",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "astra_torment:execute"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the weakest enemy.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_brask",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:public_execution",
+   "name": "Gallows Day",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 1
+    },
+    {
+     "op": "kill",
+     "target": "weakest_enemy"
+    }
+   ],
+   "text": "Deal 1 to all enemies. Kill the weakest enemy.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "support_of": "astra_torment:champ_brask",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  }
+ ]
+}

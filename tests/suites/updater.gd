@@ -92,8 +92,10 @@ func test_offer_skip_and_check_timing():
 	check(not Updater.offer({"latest": rel, "skipped": "0.38"}, "0.37").is_empty(), "skipping one version does not hide the next")
 	var now = 1_800_000_000
 	check(Updater.should_auto_check({}, now, true, "windows_zip"), "first start checks")
-	check(not Updater.should_auto_check({"last_check": now - 3600}, now, true, "android"), "not again within the hours")
-	check(Updater.should_auto_check({"last_check": now - Updater.CHECK_HOURS * 3600}, now, true, "android"), "again after them")
+	check(not Updater.should_auto_check({"last_check": now - 300}, now, true, "android"), "not again within minutes")
+	check(Updater.should_auto_check({"last_check": now - Updater.CHECK_MINUTES * 60}, now, true, "android"), "again after them")
+	# 0.39 waited 6 hours: a game started two hours after its last check heard nothing of 0.40
+	check(Updater.should_auto_check({"last_check": now - 2 * 3600}, now, true, "android"), "two hours after the last check: asks again")
 	check(not Updater.should_auto_check({}, now, false, "windows_zip"), "setting off: never")
 	check(not Updater.should_auto_check({}, now, true, "store") and not Updater.should_auto_check({}, now, true, "none"), "Store and editor builds never check")
 	Updater.save_state({"skipped": "0.39", "latest": rel})
@@ -317,6 +319,69 @@ func test_one_home_notice_at_a_time():
 	DirAccess.remove_absolute("user://test_updater_art_manifest.json")
 	Updater.remove_tree("user://test_updater_art")
 	ui.updater.free()
+	ui.free()
+	_done()
+	completed = true
+
+# 0.40: Thomas opened 0.39 two hours after its first check; 0.40 was out, and the main menu showed nothing until he
+# pressed Check now in Settings. The check now runs at start-up and on every menu visit (at most every
+# CHECK_MINUTES), without a word, and the menu is only redrawn when the check found something.
+func test_menu_visits_check_quietly():
+	var u = _service("android", "")
+	var now = 1_800_000_000
+	check(u.auto_check_due(true, now), "nothing known yet: a check is due")
+	check(not u.auto_check_due(false, now), "not with the setting off")
+	check(not u.auto_check(true), "outside the game window nothing is asked (tests, tools)")
+	u._last_try = now - 20
+	check(not u.auto_check_due(true, now), "not again right after a try that failed (offline)")
+	check(u.auto_check_due(true, now + 60), "a minute later it may try again")
+	u._last_try = -1000000.0
+	Updater.save_state({"last_check": now - 2 * 3600})
+	check(u.auto_check_due(true, now), "two hours after the last check: due (0.39 waited six)")
+	Updater.save_state({"last_check": now - 120})
+	check(not u.auto_check_due(true, now), "two minutes after the last check: not yet")
+	Updater.save_state({"last_check": 0})
+	for busy_phase in ["checking", "downloading", "unpacking", "ready", "error"]:
+		u.phase = busy_phase
+		check(not u.auto_check_due(true, now), "never while the updater is %s" % busy_phase)
+	u.phase = "idle"
+	# the quiet check shows nothing on the menu and does not redraw it
+	var ui = make_ui(8)
+	ui.updater = u
+	ui.show_menu()
+	check(not _has(ui, "UpdateOffer"), "nothing to offer: no panel")
+	var drawn = ui.render_count
+	u._manual = false
+	u.phase = "checking"
+	u.message = "Checking for a new version..."
+	check(u.quiet() and not ui.menus.wants_update_offer(), "a quiet check shows no panel")
+	ui.menus.refresh_update_box()
+	check(ui.render_count == drawn, "and does not redraw the menu")
+	u.phase = "idle"
+	u.message = ""
+	ui.menus.refresh_update_box()
+	check(ui.render_count == drawn, "nothing found: still no redraw")
+	# it finds 0.39: the menu is redrawn once, with the offer
+	Updater.save_state({"latest": Updater.parse_release(_github_release("0.39")), "last_check": now})
+	ui.menus.refresh_update_box()
+	check(ui.render_count == drawn + 1 and _has(ui, "UpdateOffer") and _has(ui, "UpdateNow"), "a newer version found: the menu shows the offer")
+	# a later quiet check keeps the offer as it is
+	u.phase = "checking"
+	u.message = "Checking for a new version..."
+	ui.menus.refresh_update_box()
+	check(ui.render_count == drawn + 1, "the offer stays put during the next quiet check")
+	ui.show_menu()
+	var heading = ""
+	for l in _live(ui, "UpdateBox").get_children():
+		if l is Label and heading == "":
+			heading = l.text
+	check(heading == "UPDATE AVAILABLE" and _has(ui, "UpdateNow"), "and still reads UPDATE AVAILABLE (%s)" % heading)
+	# a check the player asked for is shown
+	u._manual = true
+	check(not u.quiet() and ui.menus.wants_update_offer(), "Check now is not quiet")
+	u.phase = "idle"
+	ui.updater = null
+	u.free()
 	ui.free()
 	_done()
 	completed = true

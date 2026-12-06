@@ -191,6 +191,7 @@ func show_menu():
 	# One notice at a time under the list (more would run off a phone screen): a card art download in progress, else
 	# a new version (it brings its own art), else the card art offer.
 	var art_busy = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
+	_update_sig = update_signature()
 	if wants_update_offer() and not art_busy:
 		_update_offer(left)
 	elif wants_art_offer():
@@ -222,6 +223,10 @@ func show_menu():
 	cr.add_theme_color_override("font_color", UITheme.FAINT)
 	_pin_bottom(cr, 860)
 	ui.render_count += 1
+	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
+	# the game open for days, so asking only at start-up would miss releases.
+	if ui.updater != null:
+		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
 
 # The home list (pure data, tested): [{key, title, caption, tip, kids}]. Entries with kids are groups that open in
 # place (menu_group); the rest go straight to their screen.
@@ -2484,11 +2489,20 @@ func _corner(parent) -> VBoxContainer:
 		parent.add_child(col)
 	return col
 
+# What the main menu shows about updates. The menu is only rebuilt when this changes, so the quiet check that runs
+# each time the menu opens never redraws it under the player's finger unless it found something.
+var _update_sig = []
+func update_signature() -> Array:
+	var u = ui.updater
+	if u == null:
+		return []
+	return [wants_update_offer(), "idle" if u.quiet() else u.phase, u.message if not u.quiet() else "", u.notice, str(u.offer().get("version", ""))]
+
 func wants_update_offer() -> bool:
 	var u = ui.updater
 	if u == null:
 		return false
-	if u.busy() or u.phase in ["ready", "error"] or u.notice != "":
+	if (u.busy() and not u.quiet()) or u.phase in ["ready", "error"] or u.notice != "":
 		return true
 	return not ui.update_offer_hidden and Updater.can_install(u.kind) and not u.offer().is_empty() and \
 		Updater.asset_name(u.offer(), u.kind) != ""
@@ -2514,7 +2528,7 @@ func update_box(parent, in_settings):
 		_releases_button(v)
 		return
 	var title = "UPDATES"
-	match u.phase:
+	match "idle" if u.quiet() and not in_settings else u.phase:
 		"checking":
 			title = "CHECKING FOR UPDATES"
 		"downloading", "unpacking":
@@ -2625,7 +2639,8 @@ func _wrapped(parent, text, colour = null, size = 14):
 # The update service changed: rebuild what shows it.
 func refresh_update_box():
 	if ui.screen == "menu":
-		show_menu()
+		if update_signature() != _update_sig:
+			show_menu()
 	elif ui.screen == "settings" and settings_screen != null and settings_screen.tab == "updates":
 		show_settings()
 

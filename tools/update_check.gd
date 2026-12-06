@@ -1,6 +1,8 @@
 extends SceneTree
 # Tries the in-game updater (src/update/) against the real GitHub release page, without a build:
 #   godot --headless --path . -s tools/update_check.gd -- [as=0.37] [kind=windows_zip|android] [download] [unpack]
+#   ... -- as=0.39 kind=android auto=120    the automatic check (start-up, main menu) of a game that last checked 120
+#                                           minutes ago and knew of nothing newer: prints whether it asks and offers
 # "as" pretends the game is that version, so the latest release is offered. "download" fetches and checks the file
 # (in user://update_check/), "unpack" also unpacks a Windows zip there (a fake game folder). Uses HTTPS_PROXY and
 # CA_BUNDLE (or ~/.ccr/ca-bundle.crt) when set, for cloud containers. Prints what a player would see.
@@ -33,10 +35,19 @@ func _run():
 			u.tls_options = TLSOptions.client(cert)
 	root_node().add_child(u)
 	u.changed.connect(func(): print("[%s] %s" % [u.phase, u.message]))
-	u.check(true)
+	if args.has("auto"):
+		Updater.save_state({"last_check": Time.get_unix_time_from_system() - float(args["auto"]) * 60.0})
+		var started = u.auto_check(true)
+		print("automatic check %s minutes after the last one: %s" % [args["auto"], "asks GitHub (quiet: %s)" % u.quiet() if started else "not due, nothing asked"])
+	else:
+		u.check(true)
 	while u.busy():
 		await process_frame
 	var rel = u.offer(true)
+	if args.has("auto"):
+		print("main menu offer: ", "none" if u.offer().is_empty() else "UPDATE AVAILABLE, Realmsworn " + str(u.offer()["version"]))
+		quit(0)
+		return
 	print("offer: ", "none" if rel.is_empty() else "%s, file %s, notes:\n%s" % [rel["version"], Updater.asset_name(rel, u.kind), Updater.notes_preview(rel["notes"])])
 	if args.has("download") and not rel.is_empty():
 		var t0 = Time.get_ticks_msec()

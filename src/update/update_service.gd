@@ -4,8 +4,9 @@ extends Node
 # menu's update panel and Settings > Updates show it (menu_screens.update_box).
 #
 # phase: "idle", "checking", "downloading", "unpacking", "ready" (Windows: restart to update; Android: install),
-# "error". Every change emits `changed`. Nothing here runs unless asked: start-up calls startup(), which only checks
-# when Updater.should_auto_check says so, and a failed check at start-up says nothing (the game is offline-first).
+# "error". Every change emits `changed`. Nothing here runs unless asked: start-up calls startup() and the main menu
+# calls auto_check() each time it opens; both only check when Updater.should_auto_check says so, and such a check
+# is quiet(): it shows nothing while it runs and says nothing when it fails (the game is offline-first).
 signal changed
 
 const Updater = preload("res://src/update/updater.gd")
@@ -28,6 +29,8 @@ var _asset = ""
 var _thread: Thread = null
 var _unpack_result = {}
 var _manual = false
+var _last_try = -1000000.0    # when the last automatic check was started (unix time)
+const RETRY_SECONDS = 60.0    # an automatic check that failed (offline) is not tried again sooner than this
 
 func _init(game_version = "", build_kind = ""):
 	version = game_version
@@ -52,10 +55,26 @@ func startup(auto_check_on):
 		get_tree().create_timer(10.0).timeout.connect(func():
 			if phase == "idle" or phase == "error":
 				Updater.remove_tree(Updater.stage_root(install_dir)))
-	if Updater.should_auto_check(st, Time.get_unix_time_from_system(), auto_check_on, kind):
-		check(false)
-	elif notice != "":
+	if not auto_check(auto_check_on) and notice != "":
 		changed.emit()
+
+# Is an automatic check due now? Only while nothing else is going on, and not right after one that failed.
+func auto_check_due(auto_check_on, now) -> bool:
+	if phase != "idle" or float(now) - _last_try < RETRY_SECONDS:
+		return false
+	return Updater.should_auto_check(state(), now, auto_check_on, kind)
+
+# Start-up and every opening of the main menu: checks without a word when one is due. True when a check started.
+func auto_check(auto_check_on) -> bool:
+	var now = Time.get_unix_time_from_system()
+	if not is_inside_tree() or not auto_check_due(auto_check_on, now):
+		return false
+	_last_try = now
+	return check(false)
+
+# An automatic check is running: the main menu shows nothing for it (only what it finds).
+func quiet() -> bool:
+	return phase == "checking" and not _manual
 
 func busy() -> bool:
 	return phase in ["checking", "downloading", "unpacking"]

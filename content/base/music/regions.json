@@ -13,7 +13,8 @@
       ],
       "region_slots": [
         "map"
-      ]
+      ],
+      "start": 0.62
     },
     {
       "id": "base:music_crimson_reach_battle",
@@ -27,7 +28,8 @@
       ],
       "region_slots": [
         "battle"
-      ]
+      ],
+      "loop_end": 73.38
     },
     {
       "id": "base:music_iron_dominion_battle",
@@ -37,7 +39,8 @@
       "source_url": "https://opengameart.org/content/some-militaristic-tune",
       "file": "regions/iron_dominion_battle.ogg",
       "regions": [
-        "Iron Dominion"
+        "Iron Dominion",
+        "Ashfall Keep"
       ],
       "region_slots": [
         "battle"
@@ -83,7 +86,8 @@
       ],
       "region_slots": [
         "map"
-      ]
+      ],
+      "start": 0.15
     },
     {
       "id": "base:music_cinderholt_battle",
@@ -97,7 +101,8 @@
       ],
       "region_slots": [
         "battle"
-      ]
+      ],
+      "start": 0.94
     },
     {
       "id": "base:music_hollowfen_map",
@@ -153,7 +158,9 @@
       ],
       "region_slots": [
         "battle"
-      ]
+      ],
+      "start": 0.22,
+      "loop_end": 124.9
     },
     {
       "id": "base:music_thornwild_map",
@@ -167,7 +174,8 @@
       ],
       "region_slots": [
         "map"
-      ]
+      ],
+      "loop_end": 68.49
     },
     {
       "id": "base:music_thornwild_battle",
@@ -181,7 +189,66 @@
       ],
       "region_slots": [
         "battle"
+      ],
+      "start": 0.32,
+      "loop_end": 41.19
+    },
+    {
+      "id": "base:music_frostmere_battle",
+      "name": "Viking Tales: Vikings at Shore",
+      "author": "Eldritch Grim",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/viking-tales",
+      "file": "regions/frostmere_battle.ogg",
+      "regions": [
+        "Frostmere"
+      ],
+      "region_slots": [
+        "battle"
       ]
+    },
+    {
+      "id": "base:music_hollowfen_battle",
+      "name": "Evil Battle",
+      "author": "KarateStudios",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/evil-battle",
+      "file": "regions/hollowfen_battle.ogg",
+      "regions": [
+        "Hollowfen"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_saltspire_battle",
+      "name": "Pirate Adventure",
+      "author": "Eldritch Grim",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/pirate-adventure",
+      "file": "regions/saltspire_battle.ogg",
+      "regions": [
+        "Saltspire"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_rift_battle",
+      "name": "Dark Bishop",
+      "author": "ARoachIFoundOnMyPillow",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/dark-bishop",
+      "file": "regions/rift_battle.ogg",
+      "regions": [
+        "The Rift"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 62.6
     },
     {
       "id": "base:music_starfall_map",
@@ -223,7 +290,9 @@
       ],
       "region_slots": [
         "map"
-      ]
+      ],
+      "start": 1.17,
+      "loop_end": 137.9
     },
     {
       "id": "base:music_moonward_battle",
@@ -237,7 +306,8 @@
       ],
       "region_slots": [
         "battle"
-      ]
+      ],
+      "loop_end": 98.53
     },
     {
       "id": "base:music_hikari_map",
@@ -279,7 +349,8 @@
       ],
       "region_slots": [
         "map"
-      ]
+      ],
+      "loop_end": 80.79
     },
     {
       "id": "base:music_ashfall_battle",
@@ -293,7 +364,8 @@
       ],
       "region_slots": [
         "battle"
-      ]
+      ],
+      "loop_end": 102.14
     },
     {
       "id": "base:music_gaslit_map",
@@ -335,7 +407,8 @@
       ],
       "region_slots": [
         "map"
-      ]
+      ],
+      "loop_end": 55.44
     },
     {
       "id": "base:music_necropolis_battle",

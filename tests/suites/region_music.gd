@@ -16,25 +16,26 @@ func test_every_region_has_map_music():
 		check(maps.has(t), "%s's map plays its own music (%s)" % [region, t])
 		for id in maps:
 			check(lib.stream(id) != null, "%s loads" % id)
-	for region in BEYOND_SETS + ["Crimson Reach", "Gearhaven", "Cinderholt", "Starweald", "Thornwild", "Iron Dominion"]:
+	for region in BASE_REGIONS + BEYOND_SETS:
 		check(not lib.regional({"region": region}, "", "battle").is_empty(), "%s has battle music" % region)
 	completed = true
 
-func test_region_battles_alternate_with_the_battle_pool():
+func test_every_region_battle_plays_its_own_music():
 	var lib = MusicLibrary.new(db)
 	var adv = {"id": "t:reach", "region": "Crimson Reach"}
-	var picks = []
-	for i in range(4):
-		picks.append(lib.track_for({"slot": "battle", "adventure": adv}))
-	check(picks[0] == "base:music_crimson_reach_battle" and picks[2] == "base:music_crimson_reach_battle", "every other battle in the Reach plays its battle track: " + str(picks))
-	check(lib.pool("battle").has(picks[1]) and lib.pool("battle").has(picks[3]), "the battles between use the normal battle pool")
+	for i in range(3):
+		check(lib.track_for({"slot": "battle", "adventure": adv}) == "base:music_crimson_reach_battle", "every battle in the Reach plays its battle track (%d)" % i)
 	check(not lib.regional(adv, "", "map").has("base:music_crimson_reach_battle"), "battle tracks stay off the map")
-	check(lib.pool("battle").has(lib.track_for({"slot": "battle", "adventure": {"id": "t:fm", "region": "Frostmere"}})), "a region without battle music uses the pool")
+	for region in BASE_REGIONS + BEYOND_SETS + ["The Rift", "Ashfall Keep"]:
+		var t = lib.track_for({"slot": "battle", "adventure": {"id": "t:" + region, "region": region}})
+		check(lib.regional({"region": region}, "", "battle").has(t), "%s battles play %s's own battle music (%s)" % [region, region, t])
+		check(lib.stream(t) != null, "%s loads" % t)
 	var boss = lib.track_for({"slot": "boss", "adventure": adv})
 	check(lib.pool("boss").has(boss), "bosses keep the boss music")
 	# Outside an adventure the battle's own region decides; an adventure's region wins over it.
 	check(lib.track_for({"slot": "battle", "region": "Hikari Academy"}) == "base:music_hikari_battle", "a Play local battle against a Hikari champion plays Hikari music")
 	check(lib.track_for({"slot": "battle", "adventure": {"id": "t:reach2", "region": "Crimson Reach"}, "region": "The Starfall"}) == "base:music_crimson_reach_battle", "the adventure's region wins over the champion's")
+	check(lib.pool("battle").has(lib.track_for({"slot": "battle", "region": "Nowhere"})), "a battle with no region uses the battle pool")
 	completed = true
 
 func test_main_passes_the_battle_region():

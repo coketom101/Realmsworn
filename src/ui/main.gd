@@ -163,6 +163,7 @@ func _ready():
 	add_child(sound)
 	music = MusicPlayer.new()
 	add_child(music)
+	music.stinger_ended.connect(func(_key): _queue_music())
 	var bg = Starfield.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
@@ -1597,7 +1598,17 @@ func _battle_region() -> String:
 	return ""
 
 # What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.
+# Once a victory/defeat stinger has ended on a screen that stays (a battle's result, a finished run), the map or
+# menu music comes back instead of silence.
 func music_request() -> Dictionary:
+	var req = _music_moment()
+	if music != null and music.done_key != "" and req["key"] == music.done_key:
+		var adv = run.adventure() if run != null else {}
+		var slot = "map" if not adv.is_empty() else "menu"
+		return {"key": "after:" + req["key"], "ctx": {"slot": slot, "adventure": adv}, "wait": false}
+	return req
+
+func _music_moment() -> Dictionary:
 	var adv = run.adventure() if run != null else {}
 	var aid = str(adv.get("id", run.state.get("adventure", "") if run != null else ""))
 	if screen == "combat" and game != null:

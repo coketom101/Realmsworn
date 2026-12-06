@@ -651,10 +651,13 @@ func _music(m):
 		_err("loop must be true or false")
 	if m.has("loop_offset") and (not typeof(m["loop_offset"]) in [TYPE_INT, TYPE_FLOAT] or float(m["loop_offset"]) < 0.0 or float(m["loop_offset"]) > 3600.0):
 		_err("loop_offset must be 0 to 3600 seconds")
+	for k in ["start", "loop_end"]:
+		if m.has(k) and (not typeof(m[k]) in [TYPE_INT, TYPE_FLOAT] or float(m[k]) < 0.0 or float(m[k]) > 3600.0):
+			_err("%s must be 0 to 3600 seconds" % k)
 	if m.has("volume_db") and (not typeof(m["volume_db"]) in [TYPE_INT, TYPE_FLOAT] or abs(float(m["volume_db"])) > 24.0):
 		_err("volume_db must be -24 to 24")
 	for key in m:
-		if not key in ["id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "region_slots", "loop", "loop_offset", "volume_db", "notes"]:
+		if not key in ["id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "region_slots", "loop", "loop_offset", "start", "loop_end", "volume_db", "notes"]:
 			_err("unknown field " + str(key))
 
 # An encounter, map node or adventure slot picks music by track id or by slot name ("boss" uses the boss pool).

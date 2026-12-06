@@ -61,6 +61,15 @@ TRACKS = [
      "beautiful-forest-orchestra", "beautiful_forest_16bit_44.1khz_1.ogg", None),
     ("thornwild_battle", "Thornwild", "battle", "Celtic Loop", "stereoscopic",
      "celtic-loop", "celtic_0.mp3", None),
+    # batch 2 (2026-12-06, Thomas: every region needs its own battle music)
+    ("frostmere_battle", "Frostmere", "battle", "Viking Tales: Vikings at Shore", "Eldritch Grim",
+     "viking-tales", "vikings_at_shore.wav", None),
+    ("hollowfen_battle", "Hollowfen", "battle", "Evil Battle", "KarateStudios",
+     "evil-battle", "Battle- Reborn.flac", None),
+    ("saltspire_battle", "Saltspire", "battle", "Pirate Adventure", "Eldritch Grim",
+     "pirate-adventure", "pirate_adventure.wav", None),
+    ("rift_battle", "The Rift", "battle", "Dark Bishop", "ARoachIFoundOnMyPillow",
+     "dark-bishop", "dark_bishop.ogg", None),
     # ---- Worlds Beyond sets ----
     ("starfall_map", "The Starfall", "map", "Galactic Temple", "yd",
      "galactic-temple", "GalacticTemple.zip", "GalacticTemple.ogg"),
@@ -87,6 +96,8 @@ TRACKS = [
     ("necropolis_battle", "The Gilded Necropolis", "battle", "Hidden Temple", "Eldritch Grim",
      "hidden-temple", "hidden_temple_0.wav", None),
 ]
+# Older adventure regions that share a track with one of the nine.
+EXTRA_REGIONS = {"iron_dominion_battle": ["Ashfall Keep"]}
 QUALITY = "0"       # libvorbis -q:a (the first batch used 1)
 LOUDNESS = "loudnorm=I=-16:TP=-1.5:LRA=11"
 
@@ -95,7 +106,7 @@ def entry(t):
     key, region, use, title, author, page, _file, _member = t
     return {"id": "base:music_" + key, "name": title, "author": author, "license": "CC0",
             "source_url": "https://opengameart.org/content/" + page, "file": "regions/%s.ogg" % key,
-            "regions": [region], "region_slots": [use]}
+            "regions": [region] + EXTRA_REGIONS.get(key, []), "region_slots": [use]}
 
 
 def fetch(url, dest):
@@ -157,6 +168,9 @@ def main(argv):
         print("%-24s %6.0f KB" % (t[0], dest.stat().st_size / 1024))
     FRAGMENT.parent.mkdir(parents=True, exist_ok=True)
     doc = {"schema_version": 1, "music": [entry(t) for t in TRACKS]}
+    import loop_points   # start / loop_end so silences at either end never play (tools/music/loop_points.py)
+    for e in doc["music"]:
+        e.update(loop_points.points(ROOT / "assets/music" / e["file"]))
     FRAGMENT.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     if keep is None:
         shutil.rmtree(work, ignore_errors=True)

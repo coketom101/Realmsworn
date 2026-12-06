@@ -8,7 +8,15 @@ extends Node
 # starts when the stinger ends, while a new battle cuts it short.
 # Audio only runs in the running game (not headless, inside the scene tree); the state below is kept either way,
 # so tests can check what would play.
+# Looping (2026-12-06, Thomas heard music "cut off"): the player loops tracks itself. A little before a track's
+# loop_end (MusicLibrary.loop_end: where its sound ends, so trailing silence never plays) it crossfades into the same
+# track at its loop point (loop_offset, else the end of its leading silence), so ends that do not join up never jump
+# or go quiet. Each player keeps its own fade tween, killed before the player is reused: an old fade-out used to
+# stop a track that had just started on that player when screens changed quickly.
+signal stinger_ended(key)  # a stinger finished and nothing was waiting: main asks again what should play
+
 const FADE = 1.5          # seconds of crossfade between tracks
+const LOOP_FADE = 1.2     # seconds of crossfade where a track loops
 const BASE_DB = -6.0      # music sits under the sound effects
 
 var library = null        # MusicLibrary
@@ -19,11 +27,17 @@ var current_track = ""
 var one_shot_busy = false # a stinger is playing and waiting requests are held back
 var pending = {}          # {key, track}: the request waiting for the stinger to end
 var played = []           # track ids started, newest last (tests read it)
+var loops_made = 0        # how many times a track looped (tests and tools/music_check.gd read it)
+var done_key = ""         # the key of the last stinger that ended with nothing waiting
 var _players = []
+var _tweens = [null, null]
 var _active = 0
+var _loop_at = -1.0       # playback position where the active track loops (-1: it does not)
+var _loop_to = 0.0        # where the loop starts again
 
 func _ready():
 	enabled = DisplayServer.get_name() != "headless"
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in range(2):
 		var p = AudioStreamPlayer.new()
 		p.volume_db = -80.0
@@ -69,6 +83,7 @@ func request(key, track_id, wait = false):
 func _start(key, track_id):
 	current_key = key
 	pending = {}
+	done_key = ""
 	var one_shot = track_id != "" and library != null and not library.loops(track_id)
 	if track_id == current_track and track_id != "" and not one_shot and not one_shot_busy:
 		return
@@ -81,31 +96,75 @@ func _start(key, track_id):
 	if _can_play():
 		_play(track_id, FADE if not one_shot else 0.6)
 
-# Crossfade: the old player fades out and stops, the other one fades the new track in.
-func _play(track_id, fade):
-	var old = _players[_active]
+# Crossfade: the old player fades out and stops, the other one fades the new track in (from `from` seconds, else
+# from the track's start).
+func _play(track_id, fade, from = -1.0):
+	var old_i = _active
+	var old = _players[old_i]
 	_active = 1 - _active
 	var p = _players[_active]
+	_kill_tween(_active)
 	var s = library.stream(track_id) if library != null and track_id != "" else null
 	if old.playing:
-		var t_out = create_tween()
-		t_out.tween_property(old, "volume_db", -80.0, fade)
-		t_out.tween_callback(old.stop)
+		_fade(old_i, -80.0, fade, true)
+	else:
+		_kill_tween(old_i)
+	_loop_at = -1.0
 	if s == null:
 		p.stop()
 		return
+	var looping = library.loops(track_id)
+	if looping and s is AudioStreamOggVorbis:
+		s.loop = false   # the player loops it (below), with a crossfade
 	p.stop()
 	p.stream = s
 	p.volume_db = -40.0
-	p.play()
-	var t_in = create_tween()
-	t_in.tween_property(p, "volume_db", _target_db(track_id), fade).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	p.play(from if from >= 0.0 else library.start_of(track_id))
+	_fade(_active, _target_db(track_id), fade, false)
+	if looping:
+		_loop_to = library.loop_to(track_id)
+		_loop_at = max(_loop_to + 2.0, library.loop_end(track_id, s.get_length()) - LOOP_FADE)
+
+func _kill_tween(i):
+	if _tweens[i] != null and _tweens[i].is_valid():
+		_tweens[i].kill()
+	_tweens[i] = null
+
+func _fade(i, to_db, time, stop_after):
+	_kill_tween(i)
+	var p = _players[i]
+	var t = create_tween()
+	_tweens[i] = t
+	if stop_after:
+		t.tween_property(p, "volume_db", to_db, time)
+		t.tween_callback(p.stop)
+	else:
+		t.tween_property(p, "volume_db", to_db, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func _process(_delta):
+	if _loop_at < 0.0 or one_shot_busy or current_track == "" or not _can_play():
+		return
+	var p = _players[_active]
+	if p.playing and p.get_playback_position() >= _loop_at:
+		loop_now()
+
+# The active track turns round: crossfade into its loop point.
+func loop_now():
+	loops_made += 1
+	if _can_play():
+		_play(current_track, LOOP_FADE, _loop_to)
 
 func _on_player_finished(i):
-	if i == _active:
+	if i != _active:
+		return
+	if one_shot_busy:
 		stinger_done()
+	elif current_track != "" and library != null and library.loops(current_track):
+		loops_made += 1   # the end came before the crossfade (a frame hitch): start again at once
+		_play(current_track, 0.3, _loop_to)
 
-# The stinger has ended: start whatever was waiting for it (tests call this directly).
+# The stinger has ended: start whatever was waiting for it (tests call this directly). With nothing waiting, tell
+# main, which picks what plays next (the map or menu music) instead of leaving the screen silent.
 func stinger_done():
 	if not one_shot_busy:
 		return
@@ -113,3 +172,6 @@ func stinger_done():
 	if not pending.is_empty():
 		var next = pending
 		_start(next["key"], next["track"])
+	else:
+		done_key = current_key
+		stinger_ended.emit(current_key)

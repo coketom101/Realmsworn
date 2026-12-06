@@ -8,9 +8,10 @@ extends RefCounted
 #   "regions": adventure regions whose map plays it (matched to the adventure's "region", ignoring case)
 #   "adventures": adventure ids whose map plays it
 #   "region_slots": where a regional track plays in its region: "map" (the default) and/or "battle". A region's
-#       battle tracks take every other normal battle there (bosses keep the boss pools); outside an adventure the
+#       battle tracks play every normal battle there (bosses keep the boss pools); outside an adventure the
 #       battle's region is the enemy champion's (main._battle_region), so Worlds Beyond sets get their own music.
 #   "loop" (default true; stingers set false), "loop_offset" (seconds: an intro plays once, the loop restarts there),
+#   "start" / "loop_end" (seconds: silence at either end that never plays, tools/music/loop_points.py),
 #   "volume_db" (a per-track adjustment).
 # Adventures choose their own music with "music": {"<slot>": track id or list, "region": "<region tag>"};
 # an encounter or a map node can set "music" to a track id or a slot name ("boss").
@@ -91,7 +92,7 @@ static func battle_slot(adv, node) -> String:
 # The track for a moment of play. ctx: {"slot", "adventure" (dict), "node" (dict), "encounter" (dict),
 # "region" (the battle's region when there is no adventure)}.
 # Order: the node's or encounter's own music, then the adventure's choice for the slot, then the regional music
-# (map: always; normal battles: every other one), then the slot's pool. Returns "" when nothing fits.
+# (map and normal battles), then the slot's pool. Returns "" when nothing fits.
 func track_for(ctx) -> String:
 	var slot = str(ctx.get("slot", "menu"))
 	for key in ["node", "encounter"]:
@@ -122,19 +123,26 @@ func track_for(ctx) -> String:
 		var tag = str(am.get("region", ""))
 		if tag == "" and str(adv.get("region", "")) == "":
 			tag = str(ctx.get("region", ""))
-		var local = regional(adv, tag, "battle")
-		if not local.is_empty():
-			var key = "region_battle|%s|%s" % [aid, tag]
-			var n = int(_cursor.get(key + "|turn", 0))
-			_cursor[key + "|turn"] = n + 1
-			if n % 2 == 0:
-				var hit = pick(local, key)
-				if hit != "":
-					return hit
+		var hit = pick(regional(adv, tag, "battle"), "region_battle|%s|%s" % [aid, tag])
+		if hit != "":
+			return hit
 	return pick(pool(slot), slot)
 
 func loops(id) -> bool:
 	return bool(track(id).get("loop", true))
+
+# Loop points (tools/music/loop_points.py): "start" skips silence at the beginning, "loop_end" is where the sound
+# ends; the loop goes back to loop_offset when the track has an intro, else to its start.
+func start_of(id) -> float:
+	return float(track(id).get("start", 0.0))
+
+func loop_end(id, length = 0.0) -> float:
+	var e = float(track(id).get("loop_end", 0.0))
+	return e if e > 0.0 and (length <= 0.0 or e <= length) else length
+
+func loop_to(id) -> float:
+	var o = float(track(id).get("loop_offset", 0.0))
+	return o if o > 0.0 else start_of(id)
 
 # Where a track's file is: a pack track's resolved file, else the base music folder.
 func file_of(id) -> String:

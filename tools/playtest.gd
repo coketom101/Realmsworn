@@ -87,15 +87,18 @@ func _route():
 	s["effects"] = "full"
 	ui.saves.save(ui.PROFILE, ui.profile)
 	ui.apply_settings()
+	await _route_steps()
+	_say("playtest: %d errors" % errors.size())
+	for e in errors:
+		_say("  " + e)
+	quit(errors.size())
+
+func _route_steps():
 	for step in ["oldsave", "tutorial", "menus", "codex", "duo", "beyond"]:
 		if only.is_empty() or only.has(step):
 			_say("== " + step)
 			await call("_" + step)
 			_collect()
-	_say("playtest: %d errors" % errors.size())
-	for e in errors:
-		_say("  " + e)
-	quit(errors.size())
 
 # ---------- the route ----------
 func _oldsave():

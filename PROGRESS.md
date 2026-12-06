@@ -1723,3 +1723,11 @@ their levels on one view.
 - No art, no AI spend. Tools: tools/card_zoom_shot.gd -- <screenshot scenario> <card id|under|none> <out.png> [WxH]
   [frames] ("under" right-clicks the first card through the real input path; frames N saves N pictures 0.4 s apart).
 - Tests: tests/suites/card_zoom.gd.
+
+
+## Music that never cuts off (2026-12-06, thread "Find royalty-free music for each region")
+- Thomas: "each region will need their own battle music and not cut off when playing; test all areas where music does not work".
+- Every region has its own battle music now, played in every normal battle there (no longer every other one; bosses keep the boss pools): four more CC0 OpenGameArt tracks for Frostmere, Hollowfen, Saltspire and The Rift (tools/music/region_music.py batch 2); Iron Dominion's also plays in Ashfall Keep.
+- Why music cut off: (1) many tracks had silence at their ends (Medieval: Battle 7.6 s, several 1-2 s), so loops went quiet and jumped; (2) a fast screen change could let an old fade-out tween stop the track that had just started on the same player; (3) after a victory/defeat stinger on a screen that stays (a battle's result, a finished run) nothing played.
+- Fixes: tools/music/loop_points.py writes `start` / `loop_end` per track; MusicPlayer loops tracks itself with a 1.2 s crossfade before loop_end back to loop_offset/start (and restarts at once if a track ends first), keeps one fade tween per player and kills it before reuse, and emits stinger_ended so main.music_request hands back to the map or menu music ("after:<key>").
+- Checks: tests/suites/music_flow.gd (loop points, looping, stinger hand-back, every menu screen and run stop has a track that loads), tests/suites/region_music.gd (every region's battles play its own battle music). tools/music_check.gd plays the playtest route in the real game (Dummy audio plays in real time) and reports every stretch over 2 s without music; `loops` jumps every track to just before its loop point and listens through the loop.

@@ -536,6 +536,8 @@ def validate_duos(duos, power_ids, champ_ids):
 def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), adv_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
+    if "foes" in adv and not (isinstance(adv["foes"], bool) or adv["foes"] == "region"):
+        errs.append(f"{aid}: foes must be true, false or \"region\"")
     for key in ("id", "name", "champions", "start", "nodes", "pools"):
         if key not in adv:
             errs.append(f"{aid}: missing {key}")

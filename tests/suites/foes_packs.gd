@@ -91,3 +91,28 @@ func test_every_pack_foe_plays_a_battle():
 			bad.append("%s: %s" % [ids[i], g.error if g.error != "" else "did not finish"])
 	check(bad.is_empty(), "every pack foe finishes a bot battle: %s" % str(bad.slice(0, 3)))
 	completed = true
+
+func test_region_roads_meet_only_their_own_foes():
+	var d = runner.bundled_db()
+	var adv = d.adventures["base:adv_iron_march"].duplicate(true)
+	adv["id"] = "beyond:adv_test_road"
+	adv["region"] = "The Starfall"
+	adv["foes"] = "region"
+	d.adventures[adv["id"]] = adv
+	var met = {}
+	for s in range(12):
+		var run = AdventureRun.new(d)
+		run.start(adv["id"], "base:champ_veyra", 500 + s)
+		for n in run.adventure()["nodes"]:
+			if typeof(n.get("enemy")) == TYPE_DICTIONARY and n["enemy"].has("foe"):
+				met[str(n["enemy"]["foe"])] = true
+	check(not met.is_empty(), "the road meets foes")
+	check(met.keys().all(func(id): return d.foes[id].get("regions", []).has("The Starfall")), "only Starfall foes: %s" % str(met.keys()))
+	# A region with no foes of its own falls back to the pack's foes.
+	adv["region"] = "Nowhere Yet"
+	var pool = AdventureRun.new(d).foes().pool(adv, "elite")
+	check(not pool.is_empty() and pool.all(func(id): return id.begins_with("beyond:")), "no region foes: the pack's own foes")
+	adv["foes"] = true
+	check(AdventureRun.new(d).foes().pool(adv, "elite").any(func(id): return id.begins_with("base:")), "an open adventure meets every pack's foes")
+	d.adventures.erase(adv["id"])
+	completed = true

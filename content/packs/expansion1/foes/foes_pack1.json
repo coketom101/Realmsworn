@@ -43,6 +43,13 @@
     "base:echo_duelist",
     "expansion1:wisp_procession",
     "expansion1:looking_glass_lancer"
+   ],
+   "regions": [
+    "Gallowmere",
+    "Hollowfen",
+    "Saltspire",
+    "Starweald",
+    "Veilspire"
    ]
   },
   {
@@ -88,6 +95,13 @@
     "expansion1:courtier_of_smoke",
     "base:storm_of_edges",
     "expansion1:looking_glass_lancer"
+   ],
+   "regions": [
+    "Gallowmere",
+    "Hollowfen",
+    "Saltspire",
+    "Starweald",
+    "Veilspire"
    ]
   },
   {
@@ -132,6 +146,11 @@
     "base:bolt",
     "base:greyhollow_sentinel",
     "expansion1:crowds_roar"
+   ],
+   "regions": [
+    "Crimson Reach",
+    "Frostmere",
+    "Iron Dominion"
    ]
   },
   {
@@ -177,6 +196,11 @@
     "expansion1:second_wave_lancer",
     "expansion1:high_roller",
     "expansion1:hoard_sentinel"
+   ],
+   "regions": [
+    "Crimson Reach",
+    "Frostmere",
+    "Iron Dominion"
    ]
   },
   {
@@ -221,6 +245,11 @@
     "expansion1:dead_or_alive",
     "expansion1:lucky_hound",
     "expansion1:anchor_line"
+   ],
+   "regions": [
+    "Hollowfen",
+    "Iron Dominion",
+    "Saltspire"
    ]
   },
   {
@@ -266,6 +295,11 @@
     "base:troll",
     "expansion1:hedge_charmwife",
     "expansion1:anchor_line"
+   ],
+   "regions": [
+    "Hollowfen",
+    "Iron Dominion",
+    "Saltspire"
    ]
   },
   {
@@ -310,6 +344,10 @@
     "expansion1:inkblade_duelist",
     "base:scribe",
     "expansion1:doorframe_golem"
+   ],
+   "regions": [
+    "Gearhaven",
+    "Starweald"
    ]
   },
   {
@@ -355,6 +393,10 @@
     "base:scribe",
     "expansion1:kitted_veteran",
     "expansion1:doorframe_golem"
+   ],
+   "regions": [
+    "Gearhaven",
+    "Starweald"
    ]
   },
   {
@@ -399,6 +441,13 @@
     "expansion1:rootstock_guard",
     "expansion1:tithemarket_bailiff",
     "base:troll"
+   ],
+   "regions": [
+    "Cinderforge",
+    "Cinderholt",
+    "Hollowfen",
+    "Thornhollow",
+    "Thornwild"
    ]
   },
   {
@@ -444,6 +493,13 @@
     "base:cinder_ram",
     "base:heartwood_giant",
     "expansion1:hundred_branch_tree"
+   ],
+   "regions": [
+    "Cinderforge",
+    "Cinderholt",
+    "Hollowfen",
+    "Thornhollow",
+    "Thornwild"
    ]
   },
   {
@@ -488,6 +544,12 @@
     "base:hive_tyrant",
     "base:knight_errant",
     "base:arena_champion"
+   ],
+   "regions": [
+    "Greywall",
+    "Mirelight Fens",
+    "Oakhallow",
+    "Varrow Marches"
    ]
   },
   {
@@ -533,6 +595,12 @@
     "base:knight_errant",
     "base:arena_champion",
     "base:call_to_colours"
+   ],
+   "regions": [
+    "Greywall",
+    "Mirelight Fens",
+    "Oakhallow",
+    "Varrow Marches"
    ]
   }
  ]

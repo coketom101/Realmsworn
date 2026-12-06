@@ -451,6 +451,8 @@ def main():
                    "stops": STOPS[tier], "personality": g["personality"], "powers": pw, "cards": cards}
             if "region" in g:
                 foe["regions"] = [g["region"]]
+            else:   # theme groups: the regions of their champions (pack roads with "foes": "region" use them)
+                foe["regions"] = sorted({ch["region"] for ch in CHAMPS if ch["name"] in g["champions"]})
             foes.append(foe)
     for pack, (foes, powers) in out.items():
         base = os.path.join(ROOT, "content/packs", pack)

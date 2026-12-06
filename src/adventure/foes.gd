@@ -15,7 +15,8 @@ extends RefCounted
 # the generated map), so a saved run keeps its foes whatever later content does. The stop keeps its Nexus, enemy
 # effect, boss loot and authored powers; the foe brings its deck, AI, starting state and its own powers.
 # A stop is never rolled when its enemy says "fixed": true, when it names a foe ("foe": id, always that foe), when it
-# is a secret stop, or when the adventure says "foes": false (the guided tutorial does).
+# is a secret stop, or when the adventure says "foes": false (the guided tutorial does). "foes": "region" keeps a
+# pack road to its own region's (or pack's) foes (pool()).
 const Rng = preload("res://src/engine/rng.gd")
 
 const STOP_TYPES = ["encounter", "elite"]
@@ -59,12 +60,21 @@ func fits(foe, tier, stop_type) -> bool:
 		and foe.get("stops", STOP_TYPES).has(stop_type)
 
 # Foe ids that fit this adventure and stop type, sorted (the order the roll walks).
+# An adventure with "foes": "region" (a pack's own road) meets only foes of its region, or when none fit, foes of its
+# own pack (the id prefix); with neither, its stops keep their authored enemies.
 func pool(adv, stop_type) -> Array:
 	var tier = tier_of(adv)
 	var out = []
 	for id in db.foes:
 		if fits(db.foes[id], tier, stop_type):
 			out.append(id)
+	if str(adv.get("foes", "")) == "region":
+		var region = str(adv.get("region", ""))
+		var mine = out.filter(func(id): return region != "" and db.foes[id].get("regions", []).has(region))
+		if mine.is_empty():
+			var pack = str(adv.get("id", "")).get_slice(":", 0) + ":"
+			mine = out.filter(func(id): return id.begins_with(pack))
+		out = mine
 	out.sort()
 	return out
 

@@ -913,6 +913,8 @@ func _loops(id, nodes, key, state):
 func _adventure(a, extra):
 	if not _int_range(a.get("difficulty", 1), 0, 10):
 		_err("difficulty must be 0 to 10")
+	if a.has("foes") and typeof(a["foes"]) != TYPE_BOOL and str(a["foes"]) != "region":
+		_err("foes must be true, false or \"region\" (only foes of the adventure's region or pack)")
 	var req = a.get("unlock", {})
 	if typeof(req) != TYPE_DICTIONARY:
 		_err("unlock must be an object")

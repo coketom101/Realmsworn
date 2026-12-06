@@ -112,9 +112,9 @@ func start_bonuses(champ_id, fixed = {}):
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id) if not fixed.has("stars") else fixed_constellation_effects(champ_id, int(fixed["stars"]), fixed.get("bonus_nodes", false)))
 	# A bound Champion Mark (src/progression/marks.gd) adds its power; trials with fixed stars leave marks out.
-	var mark = Marks.new(db, self).power_for(champ_id) if not fixed.has("stars") else ""
-	if mark != "":
-		sources.append({"powers": [mark]})
+	var marks = Marks.new(db, self).powers_for(champ_id) if not fixed.has("stars") else []
+	if not marks.is_empty():
+		sources.append({"powers": marks})
 	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).

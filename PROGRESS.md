@@ -2083,3 +2083,9 @@ content threads can write to it:
 - New op keyword_rule and Combat.kw_bonus (EFFECT_ENGINE.md "Keyword rules"): about 15 core keywords can be twisted per
   side by relics, powers and items (Corrupted hurts more, Impact hits harder, Gloom from 15 Nexus, more stacks of any
   stacking keyword, your spells deal more...). Validator, studio and schema know it. Tests: tests/suites/overhaul_rules3.gd.
+
+## Overhaul Phase 1, part 4: two Mark slots (2026-12-06)
+- Every champion has a 3-star and a 6-star Mark slot (src/progression/marks.gd SLOTS, slot_of, bound6, powers_for);
+  both bound powers join adventures. Old saves keep their mark in the 3-star slot. The Marks tab shows the 6-star slot
+  once a champion has a 6-star mark (content comes with the Marks rework). tools/champion_marks.py writes 6-star marks
+  from rows with "stars": 6. Tests: tests/suites/overhaul_rules4.gd, tests/test_champion_marks.py.

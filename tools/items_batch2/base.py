@@ -181,7 +181,7 @@ def items():
         I("titans_girdle", "Titan's Girdle", "epic", UC, "+1|+2, Titanic.",
           "an enormous stone-plated belt sized for a giant", "giants", power=1, health=2, keywords=["titanic"]),
         I("brash_knuckles", "Brash Knuckles", "common", U, "+2|+0, Brash.",
-          "a set of dented brass knuckles", "assault", power=2, keywords=["brash"]),
+          "a pair of dented leather fist wraps with brass studs", "assault", power=2, keywords=["brash"]),
         I("impact_studs", "Impact Studs", "common", UC, "+1|+0, Impact.",
           "heavy iron studs hammered into a leather gauntlet", "assault", power=1, keywords=["impact"]),
         I("regrowth_moss", "Regrowth Moss", "rare", UC, "+0|+2, Regeneration.",

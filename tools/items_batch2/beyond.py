@@ -196,7 +196,7 @@ def ashfall():
           "a glyph of a dynamite stick with a burning fuse", "siege", keywords=["siege"], fits=["enemy_target", "damage"],
           effects=[dmg("strongest_enemy", 2)]),
         I("golden_revolver", "Golden Revolver", "legendary", UC, "When summoned: Give me Rounds 6.",
-          "a gleaming golden revolver with an engraved barrel", "removal",
+          "an ornate gilded frontier heirloom in a velvet display case, engraved with suns", "removal",
           abilities=[ab("on_summon", stacks("self", k("rounds"), 6))]),
     ]
 

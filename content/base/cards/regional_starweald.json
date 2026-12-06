@@ -165,13 +165,10 @@
        "op": "draw",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
-   "text": "When you Foresee, draw 1. Once each round.",
+   "text": "When you Foresee, draw 1.",
    "rarity": "rare",
    "region": "Starweald",
    "art": {
@@ -564,7 +561,7 @@
    "name": "The Mirror Pool",
    "type": "landmark",
    "cost": 2,
-   "text": "When you cast a spell, grant a random ally +2|+2. Once each round.",
+   "text": "When you cast a spell, grant a random ally +2|+2.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -576,10 +573,7 @@
        "health": 2,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
    "rarity": "rare",

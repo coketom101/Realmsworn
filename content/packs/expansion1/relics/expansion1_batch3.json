@@ -5,7 +5,7 @@
       "id": "expansion1:relic_cracked_war_horn",
       "name": "Cracked War Horn",
       "rarity": "epic",
-      "text": "Dagny only. Game Start: Summon a Horn-Bearer. The first time an ally attacks in your second attack of a round, draw 1.",
+      "text": "Dagny only. Game Start: Summon a Horn-Bearer. When an ally attacks in your second attack of a round, draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -33,10 +33,7 @@
               "op": ">=",
               "right": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "expansion1:champ_dagny"

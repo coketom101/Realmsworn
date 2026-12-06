@@ -185,7 +185,7 @@
       "rarity": "common",
       "archetype": "self_damage",
       "universal": true,
-      "text": "When an ally survives damage, grant it +0|+2. Twice per round.",
+      "text": "When an ally survives damage, grant it +0|+2.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -197,10 +197,7 @@
               "health": 2,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "synergy": {
@@ -215,7 +212,7 @@
       "rarity": "common",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast a spell, grant your weakest ally +2|+0 this round. Once per round.",
+      "text": "When you cast a spell, grant your weakest ally +2|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -227,10 +224,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "synergy": {
@@ -269,7 +263,7 @@
       "rarity": "common",
       "archetype": "landmarks",
       "universal": true,
-      "text": "When you play a landmark, advance your landmarks 1. Once per round.",
+      "text": "When you play a landmark, advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -285,10 +279,7 @@
               "type": "event_card_type",
               "card_type": "landmark"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -410,7 +401,7 @@
       "rarity": "common",
       "archetype": "heal",
       "universal": true,
-      "text": "When you heal, grant your weakest ally +0|+2. Twice per round.",
+      "text": "When you heal, grant your weakest ally +0|+2.",
       "abilities": [
         {
           "trigger": "you_heal",
@@ -422,10 +413,7 @@
               "health": 2,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "synergy": {
@@ -659,7 +647,7 @@
       "rarity": "common",
       "archetype": "last_breath",
       "universal": true,
-      "text": "When an ally with Last Breath dies, draw 1. Once per round.",
+      "text": "When an ally with Last Breath dies, draw 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -674,10 +662,7 @@
               "type": "event_unit_has_keyword",
               "keyword": "last_breath"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -844,7 +829,7 @@
       "rarity": "rare",
       "archetype": "wither",
       "universal": true,
-      "text": "Round Start from round 4: Give the strongest enemy 1 Wither.",
+      "text": "Round Start: Give the strongest enemy 1 Wither.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -854,12 +839,6 @@
               "target": "strongest_enemy",
               "keyword": "wither",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 4
             }
           ]
         }
@@ -871,7 +850,7 @@
       "rarity": "rare",
       "archetype": "pickpocket",
       "universal": true,
-      "text": "The first time each round an ally strikes the enemy Nexus, Filch 1 (steal the top card of the enemy deck).",
+      "text": "When an ally strikes the enemy Nexus, Filch 1 (steal the top card of the enemy deck).",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -881,10 +860,7 @@
               "from": "deck",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -894,7 +870,7 @@
       "rarity": "rare",
       "archetype": "barrier",
       "universal": true,
-      "text": "When you summon your first ally each round, grant it Barrier this round.",
+      "text": "When you summon an ally, grant it Barrier this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -905,10 +881,7 @@
               "keyword": "barrier",
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -951,7 +924,7 @@
       "rarity": "rare",
       "archetype": "equipment",
       "universal": true,
-      "text": "When you equip an ally, Forge it 2. Once per round.",
+      "text": "When you equip an ally, Forge it 2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -961,10 +934,7 @@
               "target": "event_unit",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -980,7 +950,7 @@
       "rarity": "rare",
       "archetype": "lifesteal",
       "universal": true,
-      "text": "Game Start: Create a Charm in hand. When an ally with Lifesteal strikes the enemy Nexus, draw 1. Once per round.",
+      "text": "Game Start: Create a Charm in hand. When an ally with Lifesteal strikes the enemy Nexus, draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1004,10 +974,7 @@
               "type": "event_unit_has_keyword",
               "keyword": "lifesteal"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -1049,7 +1016,7 @@
       "rarity": "rare",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast a spell, reduce the cost of a random card in your hand by 1. Once per round.",
+      "text": "When you cast a spell, reduce the cost of a random card in your hand by 1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1059,10 +1026,7 @@
               "cards": "random_hand_card",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -1078,7 +1042,7 @@
       "rarity": "rare",
       "archetype": "frostbite",
       "universal": true,
-      "text": "When you Frostbite an enemy, draw 1. Once per round.",
+      "text": "When you Frostbite an enemy, draw 1.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -1087,10 +1051,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "synergy": {
@@ -1105,7 +1066,7 @@
       "rarity": "rare",
       "archetype": "landmarks",
       "universal": true,
-      "text": "When an allied countdown ends, draw 1. Once per round.",
+      "text": "When an allied countdown ends, draw 1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1114,10 +1075,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -1165,7 +1123,7 @@
       "rarity": "rare",
       "archetype": "revive",
       "universal": true,
-      "text": "Round End from round 4: Revive your most recently dead ally. Once per battle.",
+      "text": "Round End: Revive your most recently dead ally. Once per battle.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1177,8 +1135,12 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 4
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             },
             {
               "type": "compare",
@@ -1201,7 +1163,7 @@
       "rarity": "rare",
       "archetype": "deck_burn",
       "universal": true,
-      "text": "When an ally strikes the enemy Nexus, the enemy discards the top 2 cards of their deck. Once per round.",
+      "text": "When an ally strikes the enemy Nexus, the enemy discards the top 2 cards of their deck.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -1211,10 +1173,7 @@
               "amount": 2,
               "side": "enemy"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -1224,7 +1183,7 @@
       "rarity": "rare",
       "archetype": "discard",
       "universal": true,
-      "text": "When you discard a card, grant your weakest ally +2|+2. Twice per round.",
+      "text": "When you discard a card, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1236,10 +1195,7 @@
               "health": 2,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "requires": [
@@ -1370,7 +1326,7 @@
       "rarity": "rare",
       "archetype": "created",
       "universal": true,
-      "text": "When you create a card, grant your weakest ally +2|+0. Twice per round.",
+      "text": "When you create a card, grant your weakest ally +2|+0.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -1382,10 +1338,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "synergy": {
@@ -1432,7 +1385,7 @@
       "rarity": "rare",
       "archetype": "last_breath",
       "universal": true,
-      "text": "When an ally dies, grant your strongest ally +2|+0. Twice per round.",
+      "text": "When an ally dies, grant your strongest ally +2|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1444,10 +1397,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ]
     },
@@ -1556,7 +1506,7 @@
       "rarity": "epic",
       "archetype": "stun",
       "universal": true,
-      "text": "Round Start from round 4: Stun the strongest enemy.",
+      "text": "Round Start: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1564,12 +1514,6 @@
             {
               "op": "stun",
               "target": "strongest_enemy"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 4
             }
           ]
         }
@@ -1581,19 +1525,13 @@
       "rarity": "epic",
       "archetype": "spells",
       "universal": true,
-      "text": "From round 4, the first spell you cast each round is cast again.",
+      "text": "The first spell you cast each round is cast again.",
       "abilities": [
         {
           "trigger": "spell_cast",
           "effects": [
             {
               "op": "copy_spell"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 4
             }
           ],
           "restriction": {
@@ -1614,7 +1552,7 @@
       "rarity": "epic",
       "archetype": "aggro",
       "universal": true,
-      "text": "The first two times each round an ally attacks, grant it +2|+0 and Overwhelm this round.",
+      "text": "When an ally attacks, grant it +2|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1632,10 +1570,7 @@
               "keyword": "overwhelm",
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ]
     },
@@ -1667,7 +1602,7 @@
       "rarity": "epic",
       "archetype": "equipment",
       "universal": true,
-      "text": "When you equip an ally, grant it +2|+2 and draw 1. Once per round.",
+      "text": "When you equip an ally, grant it +2|+2 and draw 1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1683,10 +1618,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -1702,7 +1634,7 @@
       "rarity": "epic",
       "archetype": "revive",
       "universal": true,
-      "text": "Round End from round 3: Revive your most recently dead ally. Twice per battle.",
+      "text": "Round End: Revive your most recently dead ally. Twice per battle.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1714,8 +1646,12 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 3
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             },
             {
               "type": "compare",
@@ -1839,7 +1775,7 @@
       "rarity": "epic",
       "archetype": "brood",
       "universal": true,
-      "text": "When an allied Broodling dies, deal 2 to the enemy Nexus. Three times per round.",
+      "text": "When an allied Broodling dies, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1855,10 +1791,7 @@
               "type": "event_card_is",
               "card": "base:broodling"
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
       "requires": [
@@ -1919,7 +1852,7 @@
       "rarity": "epic",
       "archetype": "volley",
       "universal": true,
-      "text": "When an ally attacks, Volley 1 (summon an attacking Spectral Blade). Once per round.",
+      "text": "When an ally attacks, Volley 1 (summon an attacking Spectral Blade).",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1928,10 +1861,7 @@
               "op": "volley",
               "count": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -2050,7 +1980,7 @@
       "rarity": "legendary",
       "archetype": "frostbite",
       "universal": true,
-      "text": "When you Frostbite an enemy, give it 1 Wither and deal 2 to the enemy Nexus. Twice per round.",
+      "text": "When you Frostbite an enemy, give it 1 Wither and deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -2066,10 +1996,7 @@
               "target": "enemy_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "requires": [
@@ -2191,7 +2118,7 @@
       "rarity": "legendary",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast a spell, grant all allies +2|+0 this round and draw 1. Once per round.",
+      "text": "When you cast a spell, grant all allies +2|+0 this round and draw 1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2207,10 +2134,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -2275,10 +2199,7 @@
               "op": ">=",
               "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -2407,7 +2328,7 @@
       "rarity": "legendary",
       "archetype": "pickpocket",
       "universal": true,
-      "text": "Round Start from round 3: Filch the enemy's top card. When you steal, allies get +2|+0 this round (once a round).",
+      "text": "Round Start: Filch the enemy's top card. When you steal, allies get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2416,12 +2337,6 @@
               "op": "steal_card",
               "from": "deck",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ]
         },
@@ -2435,10 +2350,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -2448,7 +2360,7 @@
       "rarity": "legendary",
       "archetype": "volley",
       "universal": true,
-      "text": "When an ally attacks, Volley 2 with +1|+0 blades. Once per round.",
+      "text": "When an ally attacks, Volley 2 with +1|+0 blades.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2458,10 +2370,7 @@
               "count": 2,
               "power": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -2554,7 +2463,7 @@
       "rarity": "rare",
       "archetype": "momentum",
       "universal": true,
-      "text": "The first time an ally attacks each round, grant it Momentum.",
+      "text": "When an ally attacks, grant it Momentum.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2565,10 +2474,7 @@
               "keyword": "momentum",
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -2622,7 +2528,7 @@
       "rarity": "rare",
       "archetype": "spellbound",
       "universal": true,
-      "text": "When you cast your first spell each round, grant your strongest ally Spellbound.",
+      "text": "When you cast a spell, grant your strongest ally Spellbound.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2633,10 +2539,7 @@
               "keyword": "spellbound",
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -2652,7 +2555,7 @@
       "rarity": "common",
       "archetype": "omen",
       "universal": true,
-      "text": "When you summon an ally with Omen, draw 1. Once per round.",
+      "text": "When you summon an ally with Omen, draw 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2667,10 +2570,7 @@
               "type": "event_unit_has_keyword",
               "keyword": "omen"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "requires": [
@@ -2812,7 +2712,7 @@
       "rarity": "rare",
       "archetype": "brimming",
       "universal": true,
-      "text": "When you summon your first ally each round, grant it Brimming.",
+      "text": "When you summon an ally, grant it Brimming.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2823,10 +2723,7 @@
               "keyword": "brimming",
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },

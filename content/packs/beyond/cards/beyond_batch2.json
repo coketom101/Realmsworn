@@ -277,13 +277,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "beyond:infest"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Infest a random enemy. When an infested enemy dies, grant me +1|+1 and draw 1 (once a round). Level up: 10 infested enemies have hatched.",
+      "text": "Round Start: Infest a random enemy. When an infested enemy dies, grant me +1|+1 and draw 1. Level up: 10 infested enemies have hatched.",
       "champion": true,
       "token": true,
       "level_up": {

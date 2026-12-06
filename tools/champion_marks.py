@@ -14,6 +14,7 @@ reports problems (tests/test_champion_marks.py runs the same audit in CI): every
 marks share a name, rules text or the same abilities, and every power exists.
 """
 import json
+import os
 import pathlib
 import sys
 
@@ -26,6 +27,10 @@ COST6 = {"stardust": 500, "gemstones": 150}
 
 
 # ---------- tiny effect helpers ----------
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uncap_pass  # noqa: E402
+
+
 def ab(trigger, *effects, cond=None, per_round=None, per_game=None):
     a = {"trigger": trigger, "effects": list(effects)}
     if cond:
@@ -615,6 +620,9 @@ def build():
                  "kind": "mark", "text": m["text"], "abilities": m["abilities"]}
         entry = {"id": f"{prefix}:mark_{key}", "name": m["name"], "champion": m["champion"], "power": power["id"],
                  "stars": stars, "cost": dict(COST6 if stars >= 6 else COST), "text": m["flavour"]}
+        # no round gates or per-round caps (overhaul Phase 1, tools/uncap_pass.py)
+        power["abilities"] = json.loads(json.dumps(power["abilities"]))
+        uncap_pass.process(power, "powers")
         by_pack.setdefault(d, ([], []))
         by_pack[d][0].append(entry)
         by_pack[d][1].append(power)

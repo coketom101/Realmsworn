@@ -339,13 +339,10 @@
        "health": 1,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ],
-   "text": "When an ally strikes the enemy Nexus, grant it +1|+1. Twice each round.",
+   "text": "When an ally strikes the enemy Nexus, grant it +1|+1.",
    "rarity": "epic",
    "region": "Saltspire",
    "art": {
@@ -585,7 +582,7 @@
    "name": "Smugglers' Cove",
    "type": "landmark",
    "cost": 1,
-   "text": "When an ally strikes the enemy Nexus, draw 1. Once each round.",
+   "text": "When an ally strikes the enemy Nexus, draw 1.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -594,10 +591,7 @@
        "op": "draw",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
    "rarity": "rare",

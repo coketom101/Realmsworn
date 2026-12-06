@@ -71,7 +71,7 @@
       "id": "base:relic_recruiting_drum",
       "name": "Recruiting Drum",
       "rarity": "rare",
-      "text": "Round Start from round 3: Recruit a unit that costs 2 or less. Once per battle.",
+      "text": "Round Start: Recruit a unit that costs 2 or less. Once per battle.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -80,12 +80,6 @@
               "op": "recruit",
               "count": 1,
               "max_cost": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ],
           "restriction": {

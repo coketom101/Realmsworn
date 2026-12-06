@@ -128,10 +128,7 @@
               "target": "all_enemies",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -329,7 +326,7 @@
           ]
         }
       ],
-      "text": "Spells deal 1 to all enemies (twice a round) and add 1 Harmony. Chord (unit + spell in a round): draw 1. Round End: Switch to Crescendo unless Held. Level up: 12 Harmony.",
+      "text": "Spells deal 1 to all enemies and add 1 Harmony. Chord (unit + spell in a round): draw 1. Round End: Switch to Crescendo unless Held. Level up: 12 Harmony.",
       "champion": true,
       "token": true,
       "art": {

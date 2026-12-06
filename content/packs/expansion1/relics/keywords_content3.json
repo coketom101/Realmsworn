@@ -33,7 +33,7 @@
       "id": "expansion1:relic_amber_clutch",
       "name": "Amber Clutch",
       "rarity": "epic",
-      "text": "Vessa only. The first time an ally dies each round, summon a Broodling.",
+      "text": "Vessa only. When an ally dies, summon a Broodling.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -42,10 +42,7 @@
               "op": "summon",
               "card": "base:broodling"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "archetype": "brood",

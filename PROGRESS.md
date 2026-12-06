@@ -2091,3 +2091,13 @@ content threads can write to it:
   from rows with "stars": 6. Tests: tests/suites/overhaul_rules4.gd, tests/test_champion_marks.py.
 - One legendary relic per champion (Progression.is_legendary_relic in why_cannot_equip; the signature slot counts;
   an old save holding two takes only the first into adventures; sandbox may stack them).
+
+## Overhaul Phase 1, part 5: no round gates or per-round caps (2026-12-06)
+- tools/uncap_pass.py removes per-round caps from player cards, keywords, relics and powers (Astralab included) and
+  "from round N" gates from relics and powers; star powers (the star rewrite owns them) and enemy powers keep theirs.
+  A cap stays where the ability fires itself again (spell copies, copy-to-hand, rally, countdown advance: 13 left).
+  A once/twice-per-battle ability that lost its gate now waits for a dead ally or an enemy, so round 1 never wastes it.
+  Rules text is rewritten with it (hand fixes in TEXT_FIXES). tools/champion_marks.py runs it on the marks it writes;
+  re-run the pass after batch scripts (after balance_astralab.py and power_level_pass.py, before card_wording.py --fix).
+  tools/card_power_pass.py re-run: three enemy starter copies swapped a card. Tests: tests/test_uncap_pass.py; old
+  once-a-round tests now expect every trigger to pay.

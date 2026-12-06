@@ -220,7 +220,8 @@ func test_red_harvest_once_per_round():
 	g.players[0]["hand"] = ["base:spark", "base:spark"]
 	for i in range(2):
 		g.apply({"type": "play", "player": 0, "index": 0, "target": u["uid"]})
-	check(g.power_of(u) == 6 and g.players[1]["nexus"] == 16, "buff and drain exactly once")
+	# no per-round cap since the overhaul (tools/uncap_pass.py): every survival pays
+	check(g.power_of(u) == 9 and g.players[1]["nexus"] == 12, "buff and drain each time: %d, %d" % [g.power_of(u), g.players[1]["nexus"]])
 	completed = true
 
 func test_effect_loop_is_stopped():
@@ -1308,7 +1309,7 @@ func test_describe_generates_text():
 	var t = Describe.entry_text(db, db.cards["base:riposte"])
 	check(t.contains("Deal") and t.contains("health of the chosen target"), "riposte described: " + t)
 	var a = Describe.ability(db, db.powers["base:power_red_harvest"]["abilities"][0])
-	check(a.begins_with("When an ally survives damage") and a.contains("1 times per round"), "power described: " + a)
+	check(a.begins_with("When an ally survives damage") and a.contains("Drain 4"), "power described: " + a)
 	for id in db.cards:
 		check(not Describe.entry_text(db, db.cards[id]).contains("?"), "no unknown parts in " + id)
 	completed = true
@@ -3746,13 +3747,13 @@ func test_play_and_draw_counters_and_triggers():
 	check(gm.players[1]["nexus"] == before - 1, "Torment hits when the opponent draws")
 	gm.draw_card(1)
 	gm._resolve_events()
-	check(gm.players[1]["nexus"] == before - 1, "Torment hits only the first draw each round")
+	check(gm.players[1]["nexus"] == before - 2, "Torment hits every draw (no per-round cap since the overhaul)")
 	gm.players[1]["hand"] = []
 	for i in range(10):
 		gm.players[1]["hand"].append("base:recruit")
 	gm.draw_card(1)
 	gm._resolve_events()
-	check(gm.players[1]["nexus"] == before - 2, "Torment hits on an overdraw")
+	check(gm.players[1]["nexus"] <= before - 3, "Torment hits on an overdraw: %d" % (before - gm.players[1]["nexus"]))
 	gm.players[1]["hand"] = []
 	gm._end_round()
 	check(not gm.players[0]["counters"].has("enemy_cards_played_round") and gm.players[0]["counters"].get("enemy_cards_played", 0) == 1, "round counters reset, battle counters stay")
@@ -5094,7 +5095,7 @@ func test_relic_batch1_in_battle():
 	g.frostbit_enemy(0, t["uid"])
 	g.frostbit_enemy(0, t["uid"])
 	g._settle()
-	check(g.health_of(t) == 3, "Rime Pin dealt 2 once: %d" % g.health_of(t))
+	check(g.health_of(t) == 1, "Rime Pin dealt 2 each time (no per-round cap): %d" % g.health_of(t))
 	# Bramble Clasp: allies surviving damage hit the enemy Nexus, twice per round.
 	g = make_game(["base:relic_bramble_clasp"])
 	var a = put(g, 0, "base:troll")
@@ -5102,7 +5103,7 @@ func test_relic_batch1_in_battle():
 	for i in range(3):
 		g.damage_unit(a, 1, true)
 		g._settle()
-	check(g.players[1]["nexus"] == nx - 4, "Bramble Clasp: 2 of 3 counted: %d" % (nx - g.players[1]["nexus"]))
+	check(g.players[1]["nexus"] == nx - 6, "Bramble Clasp: all 3 counted: %d" % (nx - g.players[1]["nexus"]))
 	# Crown of Echoes: the first spell each round is cast again (a 3-damage bolt kills a 5-health unit).
 	g = make_game(["base:relic_crown_of_echoes"])
 	var e = put(g, 1, "base:troll")
@@ -5125,7 +5126,7 @@ func test_relic_batch1_in_battle():
 	nx = g.players[1]["nexus"]
 	g.discard(0, 3)
 	g._settle()
-	check(g.players[1]["nexus"] == nx - 4, "Tinderbox dealt 2 twice")
+	check(g.players[1]["nexus"] == nx - 6, "Tinderbox dealt 2 for each of 3 discards: %d" % (nx - g.players[1]["nexus"]))
 	# Skyroad Map only counts Elusive allies.
 	g = make_game(["base:relic_skyroad_map"])
 	var plain = put(g, 0, "base:recruit")
@@ -5161,11 +5162,9 @@ func test_relic_batch1_deck_burn_and_revive():
 		g.damage_unit(u, 5, true)
 		g._settle()
 	check(g.players[0]["board"].is_empty(), "both allies died")
-	for r in range(3):
-		end_round(g)
-	check(g.players[0]["board"].is_empty(), "nothing before round 5 (round %d)" % g.round_num)
+	# no round gate since the overhaul: the next Round Start brings them back
 	end_round(g)
-	check(g.round_num == 5 and g.players[0]["board"].size() == 2, "revived 2 in round 5: %d" % g.players[0]["board"].size())
+	check(g.round_num == 2 and g.players[0]["board"].size() == 2, "revived 2 in round 2: %d" % g.players[0]["board"].size())
 	for u in g.players[0]["board"].duplicate():
 		g.damage_unit(u, 5, true)
 	g._settle()
@@ -7639,7 +7638,7 @@ func test_kwc2_relics():
 	gm._resolve_events()
 	var b = gm.summon(0, "base:recruit")
 	gm._resolve_events()
-	check(gm.stacks_of(a, "thorns") == 1 and gm.stacks_of(b, "thorns") == 0, "Briar Bracer: once per round")
+	check(gm.stacks_of(a, "thorns") == 1 and gm.stacks_of(b, "thorns") == 1, "Briar Bracer: every ally (no per-round cap)")
 	completed = true
 
 # ---------- keywords content 3 (Dain, Vessa, Hallam, Ebba; with_keyword targets) ----------

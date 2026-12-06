@@ -59,10 +59,7 @@
               "target": "own_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_edmund"

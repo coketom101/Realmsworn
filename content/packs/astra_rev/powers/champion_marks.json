@@ -50,7 +50,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an enemy dies, deal 1 to the enemy Nexus. Twice per round.",
+   "text": "When an enemy dies, deal 1 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -60,10 +60,7 @@
        "target": "enemy_nexus",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -73,7 +70,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: From round 5, grant all allies +1|+1.",
+   "text": "Round Start: Grant all allies +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -84,12 +81,6 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "round_at_least",
-       "value": 5
       }
      ]
     }
@@ -128,7 +119,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: From round 3, deal 1 to all enemies.",
+   "text": "Round End: Deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -137,12 +128,6 @@
        "op": "damage",
        "target": "all_enemies",
        "amount": 1
-      }
-     ],
-     "conditions": [
-      {
-       "type": "round_at_least",
-       "value": 3
       }
      ]
     }

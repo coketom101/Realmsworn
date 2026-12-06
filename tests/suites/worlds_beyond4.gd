@@ -76,7 +76,7 @@ func test_beyond4_embrace_raises_thralls():
 	check(mine.size() == 1 and gm.has_kw(mine[0], "ephemeral"), "the dead recruit rises on Morwen's side as an Ephemeral thrall")
 	check(gm.players[0]["counters"].get("thralls", 0) == 1, "1 thrall counted")
 	kill(gm, put(gm, 1, "base:recruit"))
-	check(gm.players[0]["counters"].get("thralls", 0) == 1, "Embrace works once a round")
+	check(gm.players[0]["counters"].get("thralls", 0) == 2, "Embrace raises every dead enemy follower (no per-round cap)")
 	completed = true
 
 func test_beyond4_morwen_final_form_keeps_thralls():

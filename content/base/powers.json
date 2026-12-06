@@ -5,7 +5,7 @@
       "id": "base:power_red_harvest",
       "name": "Red Harvest",
       "rarity": "epic",
-      "text": "Once a round, when an ally survives non-combat damage: it gets +3|+3, drain 4 from the enemy Nexus; champion: draw 1.",
+      "text": "When an ally survives non-combat damage: it gets +3|+3, drain 4 from the enemy Nexus; champion: draw 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -14,9 +14,6 @@
               "type": "damage_is_noncombat"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          },
           "effects": [
             {
               "op": "buff",
@@ -64,13 +61,10 @@
       "id": "base:power_tempered_steel",
       "name": "Tempered Steel",
       "rarity": "rare",
-      "text": "The first time each round you equip an ally, grant it +2|+2.",
+      "text": "When you equip an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
-          "restriction": {
-            "per_round": 1
-          },
           "effects": [
             {
               "op": "buff",

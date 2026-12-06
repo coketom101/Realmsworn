@@ -119,13 +119,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When a unit crosses over to your side, draw 1 (once a round).",
+      "text": "When a unit crosses over to your side, draw 1.",
       "art": {
         "motif": "lantern",
         "hue": 120
@@ -506,13 +503,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Your Fickle units never leave you. Round Start: Weakest and strongest enemies get Fickle; summon them a Bog Mite. Units that cross over get +3|+3 (once a round, draw 1).",
+      "text": "Your Fickle units never leave you. Round Start: Weakest and strongest enemies get Fickle; summon them a Bog Mite. Units that cross over get +3|+3 and you draw 1.",
       "champion": true,
       "token": true,
       "fickle_anchor": true,

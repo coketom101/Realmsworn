@@ -84,7 +84,7 @@
       "name": "First Blood",
       "rarity": "common",
       "archetype": "aggro",
-      "text": "The first time an ally strikes the enemy Nexus each round, deal 2 more to it.",
+      "text": "When an ally strikes the enemy Nexus, deal 2 more to it.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -94,10 +94,7 @@
               "target": "enemy_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -106,7 +103,7 @@
       "name": "Watchful Eye",
       "rarity": "common",
       "archetype": "defence",
-      "text": "When an ally blocks, grant it +0|+3 this round. Once per round.",
+      "text": "When an ally blocks, grant it +0|+3 this round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -118,10 +115,7 @@
               "health": 3,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -151,7 +145,7 @@
       "name": "Cold Snap",
       "rarity": "common",
       "archetype": "frostbite",
-      "text": "Round Start from round 4, twice per battle: Frostbite the strongest enemy.",
+      "text": "Round Start, twice per battle: Frostbite the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -163,8 +157,12 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 4
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ],
           "restriction": {
@@ -178,7 +176,7 @@
       "name": "Scarred Resolve",
       "rarity": "common",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, grant it +2|+0. Once per round.",
+      "text": "When an ally survives damage, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -190,10 +188,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -220,7 +215,7 @@
       "name": "Call to Arms",
       "rarity": "common",
       "archetype": "swarm",
-      "text": "Round Start from round 4, twice per battle: Summon an Ashen Recruit.",
+      "text": "Round Start, twice per battle: Summon an Ashen Recruit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -228,12 +223,6 @@
             {
               "op": "summon",
               "card": "base:recruit"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 4
             }
           ],
           "restriction": {
@@ -247,7 +236,7 @@
       "name": "Grave Whispers",
       "rarity": "common",
       "archetype": "revive",
-      "text": "When an ally dies, heal your Nexus 2. Once per round.",
+      "text": "When an ally dies, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -257,10 +246,7 @@
               "target": "own_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -344,7 +330,7 @@
       "name": "Twin Fangs",
       "rarity": "rare",
       "archetype": "aggro",
-      "text": "When an ally attacks, grant it +2|+0 this round. Twice per round.",
+      "text": "When an ally attacks, grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -356,10 +342,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ]
     },
@@ -408,10 +391,7 @@
               "target": "enemy_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -420,7 +400,7 @@
       "name": "Smith's Tithe",
       "rarity": "rare",
       "archetype": "equipment",
-      "text": "When you equip an ally, Forge it by 2 and draw 1. Once per round.",
+      "text": "When you equip an ally, Forge it by 2 and draw 1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -434,10 +414,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -446,7 +423,7 @@
       "name": "Hoarfrost Veil",
       "rarity": "rare",
       "archetype": "frostbite",
-      "text": "When you Frostbite an enemy, grant your weakest ally +2|+2. Once per round.",
+      "text": "When you Frostbite an enemy, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -458,10 +435,7 @@
               "health": 2,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -470,7 +444,7 @@
       "name": "Bloodletter",
       "rarity": "rare",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, deal 2 to a random enemy. Twice per round.",
+      "text": "When an ally survives damage, deal 2 to a random enemy.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -480,10 +454,7 @@
               "target": "random_enemy",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ]
     },
@@ -511,7 +482,7 @@
       "name": "Muster Drums",
       "rarity": "rare",
       "archetype": "swarm",
-      "text": "When you summon an ally, grant it +2|+0. Once per round.",
+      "text": "When you summon an ally, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -523,10 +494,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -553,7 +521,7 @@
       "name": "Ink Drinker",
       "rarity": "rare",
       "archetype": "deck_burn",
-      "text": "When an enemy dies, the enemy discards the top card of their deck. Twice per round.",
+      "text": "When an enemy dies, the enemy discards the top card of their deck.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -563,10 +531,7 @@
               "amount": 1,
               "side": "enemy"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ]
     },
@@ -575,7 +540,7 @@
       "name": "Rummage Sale",
       "rarity": "rare",
       "archetype": "discard",
-      "text": "Round Start from round 2, three times per battle: Discard your cheapest card, then draw 2.",
+      "text": "Round Start, three times per battle: Discard your cheapest card, then draw 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -590,12 +555,6 @@
               "amount": 2
             }
           ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 2
-            }
-          ],
           "restriction": {
             "per_game": 3
           }
@@ -607,7 +566,7 @@
       "name": "Lantern of Plenty",
       "rarity": "rare",
       "archetype": "draw",
-      "text": "Round Start from round 3: Draw 1.",
+      "text": "Round Start: Draw 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -615,12 +574,6 @@
             {
               "op": "draw",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ]
         }
@@ -671,7 +624,7 @@
       "name": "Storm of Blades",
       "rarity": "epic",
       "archetype": "aggro",
-      "text": "When an ally strikes the enemy Nexus, grant all other allies +2|+0 this round. Once per round.",
+      "text": "When an ally strikes the enemy Nexus, grant all other allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -683,10 +636,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -783,7 +733,7 @@
       "name": "White Silence",
       "rarity": "epic",
       "archetype": "frostbite",
-      "text": "Round Start from round 3: Frostbite the strongest enemy. Your first Frostbite each round deals 2 to the enemy Nexus.",
+      "text": "Round Start: Frostbite the strongest enemy. Your first Frostbite each round deals 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -791,12 +741,6 @@
             {
               "op": "frostbite",
               "target": "strongest_enemy"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ]
         },
@@ -808,10 +752,7 @@
               "target": "enemy_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -868,7 +809,7 @@
       "name": "Endless Column",
       "rarity": "epic",
       "archetype": "swarm",
-      "text": "Round Start from round 3, three times per battle: Summon a Legion Soldier. Your Legion Soldiers have Challenger.",
+      "text": "Round Start, three times per battle: Summon a Legion Soldier. Your Legion Soldiers have Challenger.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -876,12 +817,6 @@
             {
               "op": "summon",
               "card": "base:legion_soldier"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ],
           "restriction": {
@@ -912,7 +847,7 @@
       "name": "Restless Dead",
       "rarity": "epic",
       "archetype": "revive",
-      "text": "Round Start from round 3, twice per battle: Revive your most recently dead ally.",
+      "text": "Round Start, twice per battle: Revive your most recently dead ally.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -924,8 +859,12 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 3
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ],
           "restriction": {
@@ -939,7 +878,7 @@
       "name": "Unwritten End",
       "rarity": "epic",
       "archetype": "deck_burn",
-      "text": "Round Start from round 3: The enemy discards the top 2 cards of their deck.",
+      "text": "Round Start: The enemy discards the top 2 cards of their deck.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -948,12 +887,6 @@
               "op": "mill",
               "amount": 2,
               "side": "enemy"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ]
         }
@@ -1045,7 +978,7 @@
       "name": "Everwinter",
       "rarity": "legendary",
       "archetype": "frostbite",
-      "text": "Round Start from round 2: Frostbite all enemies.",
+      "text": "Round Start: Frostbite all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1053,12 +986,6 @@
             {
               "op": "frostbite",
               "target": "all_enemies"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 2
             }
           ]
         }

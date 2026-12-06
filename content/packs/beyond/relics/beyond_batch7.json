@@ -5,7 +5,7 @@
       "id": "beyond:relic_listening_shell",
       "name": "Listening Shell",
       "rarity": "epic",
-      "text": "Ul-Shen only. When you summon an ally, Study the weakest enemy (once a round).",
+      "text": "Ul-Shen only. When you summon an ally, Study the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -29,10 +29,7 @@
               "op": ">=",
               "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_ulshen"

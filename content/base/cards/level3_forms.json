@@ -33,13 +33,10 @@
               "health": 1,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
-      "text": "Round Start: Deal 1 to all allies. When an ally survives damage, grant it +1|+1 (three times each round).",
+      "text": "Round Start: Deal 1 to all allies. When an ally survives damage, grant it +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -86,13 +83,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Grant your equipped allies +2|+1. When you equip an ally, grant it Quick Attack; the first time each round, also draw 1.",
+      "text": "Round Start: Grant your equipped allies +2|+1. When you equip an ally, grant it Quick Attack and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -130,13 +124,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When I kill a unit, heal me fully. The first time each round, also draw 1.",
+      "text": "When I kill a unit, heal me fully and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -236,13 +227,10 @@
               "op": "create",
               "card": "base:frost_obelisk"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Frostbite the strongest enemy, advance your landmarks 1. When your countdown ends, deal 2 to each Frostbitten enemy (once a round, create a Frost Obelisk).",
+      "text": "Round Start: Frostbite the strongest enemy, advance your landmarks 1. When your countdown ends, deal 2 to each Frostbitten enemy and create a Frost Obelisk.",
       "champion": true,
       "token": true,
       "art": {
@@ -285,13 +273,10 @@
               "op": "create",
               "card": "base:ticking_shard"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
-      "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus. Twice each round, also create a Ticking Shard in hand.",
+      "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus and create a Ticking Shard in hand.",
       "champion": true,
       "token": true,
       "art": {
@@ -328,10 +313,7 @@
               "target": "own_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -343,7 +325,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0; twice each round, also heal your Nexus 1. Round End: Revive your 2 most recently dead allies.",
+      "text": "When an ally dies, grant me +1|+0 and heal your Nexus 1. Round End: Revive your 2 most recently dead allies.",
       "champion": true,
       "token": true,
       "art": {
@@ -384,13 +366,10 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp and drain 1 from the enemy Nexus. Three times per round.",
+      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp and drain 1 from the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -685,13 +664,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Foresee 2, then Conjure a spell that costs 4 or less; it costs 2 less. When you Foresee, draw 1 (once per round).",
+      "text": "Round Start: Foresee 2, then Conjure a spell that costs 4 or less; it costs 2 less. When you Foresee, draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -833,13 +809,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
-      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Twice each round, also draw 1.",
+      "text": "When you discard a card, grant me +1|+1, deal 1 to the enemy Nexus and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1357,10 +1330,7 @@
               "target": "all_enemies",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -1479,7 +1449,7 @@
           ]
         }
       ],
-      "text": "Sings both parts. When you play a unit, grant it +1|+1. When you cast a spell, deal 1 to all enemies (twice a round). Chord (unit + spell in a round): Rally and draw 1.",
+      "text": "Sings both parts. When you play a unit, grant it +1|+1. When you cast a spell, deal 1 to all enemies. Chord (unit + spell in a round): Rally and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1524,10 +1494,7 @@
               "target": "strongest_enemy",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -1586,7 +1553,7 @@
           ]
         }
       ],
-      "text": "Round Start: 3 Charge. Spells add 1 Charge (twice a round, also 1 to the strongest enemy). Round End: At 8+, deal it all to all enemies, half (max 6) to the enemy Nexus.",
+      "text": "Round Start: 3 Charge. Spells add 1 Charge and deal 1 to the strongest enemy. Round End: At 8+, deal it all to all enemies, half (max 6) to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -2050,10 +2017,7 @@
               "cards": "newest_hand_card",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -2070,7 +2034,7 @@
           ]
         }
       ],
-      "text": "When you create a card, reduce its cost by 1 (three times each round). Round Start: Conjure a unit that costs 4 or less and create a Loose Thread in hand.",
+      "text": "When you create a card, reduce its cost by 1. Round Start: Conjure a unit that costs 4 or less and create a Loose Thread in hand.",
       "champion": true,
       "token": true,
       "art": {
@@ -2095,10 +2059,7 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -2116,7 +2077,7 @@
           ]
         }
       ],
-      "text": "When you heal, deal 1 to the enemy Nexus (three times each round). Round End: Heal all allies 3 and your Nexus 2.",
+      "text": "When you heal, deal 1 to the enemy Nexus. Round End: Heal all allies 3 and your Nexus 2.",
       "champion": true,
       "token": true,
       "art": {

@@ -689,13 +689,10 @@
               "op": ">=",
               "right": 3
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you play your 3rd card in a round: grant me +2|+1, draw 1 and add 1 Flurry (once a round). Level up: 3 Flurries.",
+      "text": "When you play your 3rd card in a round: grant me +2|+1, draw 1 and add 1 Flurry. Level up: 3 Flurries.",
       "champion": true,
       "level_up": {
         "counter": "flurries",
@@ -743,10 +740,7 @@
               "op": ">=",
               "right": 3
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "card_played",

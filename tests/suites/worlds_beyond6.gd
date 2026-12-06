@@ -76,6 +76,6 @@ func test_beyond6_kessa_clones_first_follower():
 	check(trolls.size() == 2, "it is cloned: " + str(trolls.size()))
 	check(trolls.filter(func(u): return gm.has_kw(u, "ephemeral")).size() == 1, "the clone is Ephemeral")
 	check(play(gm, "base:recruit"), "a second follower played")
-	check(gm.players[0]["board"].filter(func(u): return u["card"] == "base:recruit").size() == 1, "only the first follower each round is cloned")
-	check(gm.players[0]["counters"].get("clones", 0) == 1, "1 clone counted")
+	check(gm.players[0]["board"].filter(func(u): return u["card"] == "base:recruit").size() == 2, "every follower is cloned (no per-round cap)")
+	check(gm.players[0]["counters"].get("clones", 0) == 2, "2 clones counted")
 	completed = true

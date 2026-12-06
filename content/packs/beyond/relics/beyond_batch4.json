@@ -31,7 +31,7 @@
       "id": "beyond:relic_mourning_locket",
       "name": "Mourning Locket",
       "rarity": "epic",
-      "text": "Ottilie only. When an ally dies, grant your weakest ally +1|+0 (once a round).",
+      "text": "Ottilie only. When an ally dies, grant your weakest ally +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -43,10 +43,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_ottilie"

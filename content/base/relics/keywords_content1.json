@@ -69,7 +69,7 @@
       "id": "base:relic_oathstone_ring",
       "name": "Oathstone Ring",
       "rarity": "common",
-      "text": "The first time your champion attacks each round, grant your allies +2|+0 this round.",
+      "text": "When your champion attacks, grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -86,10 +86,7 @@
             {
               "type": "event_unit_is_champion"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "archetype": "oathbound"

@@ -1138,10 +1138,7 @@
               "cards": "newest_hand_card",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -1154,7 +1151,7 @@
           ]
         }
       ],
-      "text": "When you create a card, reduce its cost by 1 (twice each round). Round Start: Conjure a unit that costs 3 or less. Level up: you have created 16 cards.",
+      "text": "When you create a card, reduce its cost by 1. Round Start: Conjure a unit that costs 3 or less. Level up: you have created 16 cards.",
       "champion": true,
       "token": true,
       "art": {

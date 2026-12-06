@@ -609,13 +609,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Hold three Seances. When an ally dies, draw 1 (once a round).",
+      "text": "Round Start: Hold three Seances. When an ally dies, draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -716,13 +713,10 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0 (once a round).",
+      "text": "When an ally dies, grant me +1|+0.",
       "art": {
         "motif": "moon",
         "hue": 115

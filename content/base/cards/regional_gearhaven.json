@@ -83,13 +83,10 @@
        "target": "random_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ],
-   "text": "When you cast a spell, deal 1 to a random enemy. Twice each round.",
+   "text": "When you cast a spell, deal 1 to a random enemy.",
    "rarity": "rare",
    "region": "Gearhaven",
    "art": {
@@ -115,13 +112,10 @@
        "op": "create",
        "card": "base:spark"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
-   "text": "When you discard a card, create a Spark in hand. Once each round.",
+   "text": "When you discard a card, create a Spark in hand.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {

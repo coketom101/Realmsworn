@@ -24,7 +24,7 @@
       "id": "base:set_deep_winter_3",
       "name": "Deep Winter (3)",
       "rarity": "epic",
-      "text": "When you Frostbite an enemy, deal 1 to the enemy Nexus. Twice per round.",
+      "text": "When you Frostbite an enemy, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -34,10 +34,7 @@
               "amount": 1,
               "target": "enemy_nexus"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -74,7 +71,7 @@
       "id": "base:set_crimson_covenant_3",
       "name": "Crimson Covenant (3)",
       "rarity": "epic",
-      "text": "When an ally survives damage, deal 1 to the enemy Nexus and heal your Nexus 1. Twice per round.",
+      "text": "When an ally survives damage, deal 1 to the enemy Nexus and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -89,10 +86,7 @@
               "amount": 1,
               "target": "own_nexus"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -102,7 +96,7 @@
       "id": "base:set_inkbound_library_2",
       "name": "Inkbound Library (2)",
       "rarity": "rare",
-      "text": "When you cast a spell, grant your weakest ally +1|+1. Once per round.",
+      "text": "When you cast a spell, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -114,10 +108,7 @@
               "duration": "permanent",
               "target": "weakest_ally"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -127,7 +118,7 @@
       "id": "base:set_inkbound_library_3",
       "name": "Inkbound Library (3)",
       "rarity": "epic",
-      "text": "When you cast a spell, draw 1. Once per round.",
+      "text": "When you cast a spell, draw 1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -136,10 +127,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -290,7 +278,7 @@
       "id": "base:set_mourners_vigil_2",
       "name": "Mourners' Vigil (2)",
       "rarity": "rare",
-      "text": "When an ally dies, grant your strongest ally +1|+1. Once per round.",
+      "text": "When an ally dies, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -302,10 +290,7 @@
               "duration": "permanent",
               "target": "strongest_ally"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -315,7 +300,7 @@
       "id": "base:set_mourners_vigil_3",
       "name": "Mourners' Vigil (3)",
       "rarity": "epic",
-      "text": "Round Start from round 4: Revive your most recently dead ally. Once per battle.",
+      "text": "Round Start: Revive your most recently dead ally. Once per battle.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -327,8 +312,12 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 4
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ],
           "restriction": {
@@ -383,7 +372,7 @@
       "id": "base:set_tinkers_satchel_2",
       "name": "Tinker's Satchel (2)",
       "rarity": "rare",
-      "text": "When you discard a card, grant your weakest ally +1|+1. Once per round.",
+      "text": "When you discard a card, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -395,10 +384,7 @@
               "duration": "permanent",
               "target": "weakest_ally"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -408,7 +394,7 @@
       "id": "base:set_tinkers_satchel_3",
       "name": "Tinker's Satchel (3)",
       "rarity": "epic",
-      "text": "When you discard a card, draw 1. Once per round.",
+      "text": "When you discard a card, draw 1.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -417,10 +403,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -430,7 +413,7 @@
       "id": "base:set_mistwalkers_garb_2",
       "name": "Mistwalker's Garb (2)",
       "rarity": "rare",
-      "text": "When an ally strikes the enemy Nexus, draw 1. Once per round.",
+      "text": "When an ally strikes the enemy Nexus, draw 1.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -439,10 +422,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -522,7 +502,7 @@
       "id": "base:set_light_fingers_2",
       "name": "Light Fingers (2)",
       "rarity": "rare",
-      "text": "When an ally strikes the enemy Nexus, steal the top card of the enemy deck. Once per round.",
+      "text": "When an ally strikes the enemy Nexus, steal the top card of the enemy deck.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -532,10 +512,7 @@
               "from": "deck",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,
@@ -631,7 +608,7 @@
       "id": "base:set_pit_trophies_2",
       "name": "Pit Trophies (2)",
       "rarity": "rare",
-      "text": "When an ally kills a unit, heal your Nexus 2. Once per round.",
+      "text": "When an ally kills a unit, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -641,10 +618,7 @@
               "amount": 2,
               "target": "own_nexus"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "set_bonus": true,

@@ -1242,13 +1242,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When an allied countdown ends, draw 1. Once per round."
+      "text": "When an allied countdown ends, draw 1."
     },
     {
       "id": "base:ysolde",
@@ -1457,13 +1454,10 @@
               "op": "create",
               "card": "base:ticking_shard"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Once per round for the Shard. Level up: cast 8 spells.",
+      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Level up: cast 8 spells.",
       "champion": true,
       "token": true,
       "art": {
@@ -1515,13 +1509,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When an ally dies, draw 1. Once per round."
+      "text": "When an ally dies, draw 1."
     },
     {
       "id": "base:soul_harvest",
@@ -4035,13 +4026,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Foresee 2, then Conjure a spell that costs 3 or less. When you Foresee, draw 1 (once per round). Level up: you have Foreseen 10 times.",
+      "text": "Round Start: Foresee 2, then Conjure a spell that costs 3 or less. When you Foresee, draw 1. Level up: you have Foreseen 10 times.",
       "champion": true,
       "token": true,
       "art": {

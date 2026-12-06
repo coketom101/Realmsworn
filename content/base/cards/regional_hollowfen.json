@@ -164,13 +164,10 @@
        "keyword": "corrupted",
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
-   "text": "When an ally dies, Corrupt a random enemy. Once each round.",
+   "text": "When an ally dies, Corrupt a random enemy.",
    "rarity": "rare",
    "region": "Hollowfen",
    "art": {
@@ -196,13 +193,10 @@
        "keyword": "wither",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ],
-   "text": "When an ally dies, give a random enemy Wither 1. Twice each round.",
+   "text": "When an ally dies, give a random enemy Wither 1.",
    "rarity": "rare",
    "region": "Hollowfen",
    "art": {
@@ -245,13 +239,10 @@
        "type": "event_unit_has_keyword",
        "keyword": "corrupted"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
-   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1. Once each round.",
+   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1.",
    "rarity": "common",
    "region": "Hollowfen",
    "art": {

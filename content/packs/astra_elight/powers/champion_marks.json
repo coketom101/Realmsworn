@@ -7,7 +7,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you draw a card, drain 1 from the enemy Nexus. Twice per round.",
+   "text": "When you draw a card, drain 1 from the enemy Nexus.",
    "abilities": [
     {
      "trigger": "card_drawn",
@@ -17,10 +17,7 @@
        "target": "enemy_nexus",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -114,7 +111,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Heal your Nexus 1. When you heal your Nexus past full, deal 1 to all enemies (once per round).",
+   "text": "Round Start: Heal your Nexus 1. When you heal your Nexus past full, deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -134,10 +131,7 @@
        "target": "all_enemies",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },

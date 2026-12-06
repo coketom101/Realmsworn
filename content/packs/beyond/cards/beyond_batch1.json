@@ -448,13 +448,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you capture a unit, draw 1 (once a round).",
+      "text": "When you capture a unit, draw 1.",
       "art": {
         "motif": "gear",
         "hue": 160
@@ -585,13 +582,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant me +1|+1 and draw 1 (once a round). Level up: you've captured 7 units.",
+      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant me +1|+1 and draw 1. Level up: you've captured 7 units.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -643,13 +637,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant your allies +1|+1 and draw 1 (once a round).",
+      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant your allies +1|+1 and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1610,7 +1601,7 @@
       "name": "Dojo of Still Rain",
       "type": "landmark",
       "cost": 2,
-      "text": "When an ally blocks, deal 2 to the enemy Nexus and draw 1 (once a round).",
+      "text": "When an ally blocks, deal 2 to the enemy Nexus and draw 1.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1629,10 +1620,7 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "art": {
@@ -2277,7 +2265,7 @@
       "name": "Moonless Hideout",
       "type": "landmark",
       "cost": 2,
-      "text": "When an ally attacks, grant the units in your hand +2|+0 (once a round).",
+      "text": "When an ally attacks, grant the units in your hand +2|+0.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2288,10 +2276,7 @@
               "power": 2,
               "health": 0
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "art": {
@@ -3241,10 +3226,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -3305,10 +3287,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -3370,10 +3349,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -3433,10 +3409,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "on_summon",
@@ -3527,10 +3500,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -3612,10 +3582,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_start",

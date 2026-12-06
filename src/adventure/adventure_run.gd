@@ -10,6 +10,7 @@ const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Synergies = preload("res://src/content/synergies.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -333,6 +334,8 @@ func draft_suggest():
 		var score = own.get(opts[i], 0.0)
 		if regions.has(region_of(opts[i])):
 			score += 1.5
+		if card_fits_run(opts[i]):
+			score += 1.0
 		score += 0.5 * (target.get(cost, 1) - curve.get(cost, 0))
 		if c.get("type", "") == "unit":
 			score += 1.0 if unit_share < 0.6 else -0.5
@@ -1467,6 +1470,8 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 	else:
 		rng.shuffle(candidates)
 		out = candidates.slice(0, count)
+		if kind == "champion":
+			out = _favour_support_synergy(candidates, count)
 		if kind == "card":
 			out = _favour_regions(candidates, count)
 			# A Treasury card (boss loot claimed in an earlier run) may take the last slot.
@@ -1493,19 +1498,117 @@ func region_of(card_id):
 		_library = CardLibrary.new(db)
 	return _library.region_of(card_id)
 
-# Card offers favour the run's regions: up to `regional_offers` cards of each offer (adventure setting, default 2)
-# come from the champions' regions, the rest from anywhere in the pool. `shuffled` is already in random order.
+# Card offers favour the run's regions and synergy buckets. Up to `regional_offers` cards of each offer (adventure
+# setting, default 2) come from the champions' regions and up to `synergy_offers` (default 2) fit one of the run's
+# synergy buckets (run_synergies); cards that do both come first, so a 3-card offer usually holds 2 fitting cards
+# from home and one wild card. When the two quotas don't both fit, the regional one is kept. `shuffled` is
+# already in random order.
 func _favour_regions(shuffled, count):
-	var wanted = int(adventure().get("regional_offers", 2))
+	var want_region = int(adventure().get("regional_offers", 2))
 	var regions = run_regions()
-	if wanted <= 0 or regions.is_empty():
+	if regions.is_empty():
+		want_region = 0
+	var want_syn = int(adventure().get("synergy_offers", 2))
+	var buckets = run_synergies()
+	if buckets.is_empty():
+		want_syn = 0
+	want_region = clampi(want_region, 0, count)
+	want_syn = clampi(want_syn, 0, count)
+	if want_region == 0 and want_syn == 0:
 		return shuffled.slice(0, count)
-	var out = []
+	var home = {}
+	var fit = {}
+	var mains = run_main_synergies()
 	for id in shuffled:
-		if out.size() >= min(wanted, count):
+		home[id] = want_region > 0 and regions.has(region_of(id))
+		fit[id] = want_syn > 0 and Synergies.fits(db, id, buckets)
+	# The first fitting card is one that fits a champion's main bucket when there is one; the next may fit any.
+	var main_fit = {}
+	for id in shuffled:
+		main_fit[id] = fit[id] and Synergies.fits(db, id, mains)
+	var out = []
+	var tally = func(table): return out.filter(func(x): return table[x]).size()
+	var picks = func(need_home):
+		var wants_main = tally.call(main_fit) == 0
+		var order = []
+		for pass_main in ([true, false] if wants_main else [false]):
+			for id in shuffled:
+				if fit[id] and (main_fit[id] or not pass_main) and (home[id] or not need_home) and not out.has(id) and not order.has(id):
+					order.append(id)
+		return order
+	# 1. cards that are from home and fit the run's synergies
+	while tally.call(fit) < want_syn and tally.call(home) < want_region:
+		var next = picks.call(true)
+		if next.is_empty():
 			break
-		if regions.has(region_of(id)):
+		out.append(next[0])
+	# 2. more fitting cards, leaving room for the regional quota
+	while tally.call(fit) < want_syn and count - out.size() > max(0, want_region - tally.call(home)):
+		var next = picks.call(false)
+		if next.is_empty():
+			break
+		out.append(next[0])
+	# 3. the rest of the regional quota, then anything
+	for id in shuffled:
+		if tally.call(home) >= want_region or out.size() >= count:
+			break
+		if home[id] and not out.has(id):
 			out.append(id)
+	for id in shuffled:
+		if out.size() >= count:
+			break
+		if not out.has(id):
+			out.append(id)
+	return out
+
+# ---------- synergy buckets ----------
+# The synergy buckets of the run's champion (and the double-mode second champion), main bucket first.
+func run_synergies():
+	var out = []
+	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:
+		if cid != "" and db.champions.has(cid):
+			for sid in Synergies.of_champion(db, cid):
+				if not out.has(sid):
+					out.append(sid)
+	return out
+
+# The main (first) bucket of the run's champion and of the double-mode second champion.
+func run_main_synergies():
+	var out = []
+	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:
+		if cid != "" and db.champions.has(cid):
+			var own = Synergies.of_champion(db, cid)
+			if not own.is_empty() and not out.has(own[0]):
+				out.append(own[0])
+	return out
+
+# Does an offered card fit the run's synergy buckets? (reward and shop screens mark it)
+func card_fits_run(card_id):
+	return Synergies.fits(db, card_id, run_synergies())
+
+# The run's buckets a support champion shares (reward screen shows them).
+func support_fit(champ_id):
+	var mine = run_synergies()
+	return Synergies.of_champion(db, champ_id).filter(func(s): return mine.has(s))
+
+# Support champion offers favour champions that share a synergy bucket with the run's champion: up to
+# `support_synergy_offers` (adventure setting, default 2) of each offer, the rest from anyone. Champions whose
+# main bucket is one of the run's buckets go first.
+func _favour_support_synergy(shuffled, count):
+	var wanted = clampi(int(adventure().get("support_synergy_offers", 2)), 0, count)
+	if wanted == 0 or run_synergies().is_empty():
+		return shuffled.slice(0, count)
+	var mine = run_synergies()
+	var out = []
+	for main_only in [true, false]:
+		for id in shuffled:
+			if out.size() >= wanted:
+				break
+			var theirs = Synergies.of_champion(db, id)
+			if out.has(id) or theirs.is_empty():
+				continue
+			if (main_only and mine.has(theirs[0])) or (not main_only and not support_fit(id).is_empty()):
+				out.append(id)
 	for id in shuffled:
 		if out.size() >= count:
 			break

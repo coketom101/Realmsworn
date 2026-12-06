@@ -126,7 +126,11 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_swarm"
+      ]
     },
     {
       "id": "expansion1:champ_quenna",
@@ -253,7 +257,11 @@
       "themes": [
         "removal"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_lockdown"
+      ]
     },
     {
       "id": "expansion1:champ_juniper",
@@ -380,7 +388,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_swarm"
+      ]
     }
   ]
 }

@@ -113,7 +113,11 @@
         "sacrifice",
         "growth"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_orla",
@@ -226,7 +230,11 @@
       "themes": [
         "equipment"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_kael",
@@ -341,7 +349,11 @@
         "growth"
       ],
       "difficulty": "beginner",
-      "signature_relic": "base:relic_pit_hunters_fang"
+      "signature_relic": "base:relic_pit_hunters_fang",
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "base:champ_ysolde",
@@ -454,7 +466,11 @@
       "themes": [
         "removal"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_landmarks"
+      ]
     },
     {
       "id": "base:champ_tamsin",
@@ -567,7 +583,11 @@
       "themes": [
         "spells"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "base:champ_corvin",
@@ -683,7 +703,11 @@
         "death",
         "growth"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_death",
+        "base:syn_swarm"
+      ]
     },
     {
       "id": "base:champ_nerra",
@@ -798,7 +822,11 @@
       "themes": [
         "evasion"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "base:champ_kaito",
@@ -912,7 +940,11 @@
         "growth",
         "defence"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_healing"
+      ]
     },
     {
       "id": "base:champ_varek",
@@ -1027,7 +1059,11 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_removal"
+      ]
     },
     {
       "id": "base:champ_gorm",
@@ -1143,7 +1179,11 @@
         "swarm",
         "growth"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_death"
+      ]
     },
     {
       "id": "base:champ_sorvane",
@@ -1259,7 +1299,11 @@
         "swarm",
         "sacrifice"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_death"
+      ]
     },
     {
       "id": "base:champ_specimen_v",
@@ -1375,7 +1419,11 @@
         "growth",
         "death"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_death",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_grask",
@@ -1491,7 +1539,11 @@
         "sacrifice",
         "growth"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_death"
+      ]
     },
     {
       "id": "base:champ_velzhar",
@@ -1607,7 +1659,11 @@
         "removal",
         "death"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
+      ]
     },
     {
       "id": "base:champ_hessa",
@@ -1720,7 +1776,11 @@
       "themes": [
         "equipment"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_bulwark"
+      ]
     },
     {
       "id": "base:champ_mirela",
@@ -1834,7 +1894,11 @@
         "removal",
         "engine"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_spells"
+      ]
     },
     {
       "id": "base:champ_lio",
@@ -1949,7 +2013,11 @@
       "themes": [
         "spells"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_rhoswen",
@@ -2064,7 +2132,11 @@
       "themes": [
         "defence"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_tova",
@@ -2179,7 +2251,11 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "base:champ_skarn",
@@ -2294,7 +2370,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_discard",
+        "base:syn_engine"
+      ]
     },
     {
       "id": "base:champ_oren",
@@ -2407,7 +2487,11 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "base:champ_brisa",
@@ -2520,7 +2604,12 @@
       "themes": [
         "defence"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_healing",
+        "base:syn_spells",
+        "base:syn_bulwark"
+      ]
     },
     {
       "id": "base:champ_idris",
@@ -2634,7 +2723,11 @@
         "alt_win",
         "removal"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_discard",
+        "base:syn_engine"
+      ]
     },
     {
       "id": "base:champ_sefa",
@@ -2747,7 +2840,11 @@
       "themes": [
         "death"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_death",
+        "base:syn_swarm"
+      ]
     }
   ]
 }

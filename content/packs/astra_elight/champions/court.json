@@ -115,6 +115,10 @@
           },
           "text": "Your Chrism Giants start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_healing"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Bulwark Knights start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Almoners start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_healing",
+        "base:syn_empower"
       ]
     },
     {
@@ -463,6 +475,10 @@
           },
           "text": "Your Dawn Choristers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_healing",
+        "base:syn_removal"
       ]
     },
     {
@@ -579,6 +595,10 @@
           },
           "text": "Your Veterans of the Siege start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_bulwark"
       ]
     }
   ]

@@ -115,6 +115,10 @@
           },
           "text": "Your Ink Tigers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_swarm"
       ]
     },
     {
@@ -230,6 +234,10 @@
           },
           "text": "Your Oni Drummers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_assault"
       ]
     },
     {
@@ -346,6 +354,10 @@
           },
           "text": "Your Kite Runners start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_evasion"
       ]
     }
   ]

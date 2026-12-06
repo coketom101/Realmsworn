@@ -115,6 +115,10 @@
           },
           "text": "Your Temple Oracles start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_lockdown"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Priests of the Night Hours start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_removal"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Bronze Temple Cats start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_swarm"
       ]
     }
   ]

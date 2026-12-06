@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "synergies": [
+    {"id": "base:syn_swarm", "name": "Swarm", "description": "Fills the board with many cheap allies and tokens.",
+     "rules": [
+       {"ops": ["summon", "summon_copy", "recruit"]},
+       {"ops": ["create"], "types": ["unit"]},
+       {"triggers": ["ally_summoned", "ally_joins"]},
+       {"keywords": ["brood", "muster", "beyond:hive", "beyond:council", "beyond:clone"]},
+       {"types": ["unit"], "max_cost": 1}
+     ]},
+    {"id": "base:syn_empower", "name": "Empower", "description": "Buffs allies and grows units round after round.",
+     "rules": [
+       {"ops": ["buff", "buff_hand"], "targets": ["all_allies", "other_allies", "chosen", "strongest_ally", "weakest_ally", "ally_champions", "event_unit", "weakest_other_ally", "all_equipped_allies", "attacking_allies", "random_ally"]},
+       {"ops": ["add_stacks", "inherit"]},
+       {"keywords": ["augment", "evolve", "astra_elight:anoint", "beyond:inked"]}
+     ]},
+    {"id": "base:syn_giants", "name": "Giants and ramp", "description": "Gains mana and plays huge, costly units.",
+     "rules": [
+       {"ops": ["gain_gem", "refill_mana", "gain_spell_mana"]},
+       {"types": ["unit"], "min_cost": 6},
+       {"keywords": ["titanic", "overwhelm"]},
+       {"ops": ["reduce_cost"]}
+     ]},
+    {"id": "base:syn_spells", "name": "Spellcraft", "description": "Casts many spells and gains from every cast.",
+     "rules": [
+       {"types": ["spell"]},
+       {"triggers": ["spell_cast"]},
+       {"ops": ["copy_spell", "copy_to_hand", "knot", "conjure"]}
+     ]},
+    {"id": "base:syn_equipment", "name": "Equipment", "description": "Forges, equips and upgrades gear.",
+     "rules": [
+       {"types": ["equipment"]},
+       {"ops": ["forge", "outfit", "hone", "graft"]},
+       {"triggers": ["on_equip", "ally_equipped", "ally_honed", "ally_grafted"]}
+     ]},
+    {"id": "base:syn_healing", "name": "Healing and lifesteal", "description": "Heals, drains and gains from life.",
+     "rules": [
+       {"ops": ["heal", "drain"]},
+       {"keywords": ["lifesteal", "regeneration"]},
+       {"triggers": ["you_heal", "nexus_overheals"]}
+     ]},
+    {"id": "base:syn_bulwark", "name": "Bulwark", "description": "Tough walls that block, shield and survive damage.",
+     "rules": [
+       {"keywords": ["tough", "barrier", "spellshield", "formidable", "thorns", "astra_elight:aegis", "beyond:vigil"]},
+       {"triggers": ["on_block", "ally_blocks", "on_survive_damage", "ally_survives_damage", "ally_barrier_breaks"]}
+     ]},
+    {"id": "base:syn_assault", "name": "Assault", "description": "Attacks early and often to race the enemy Nexus.",
+     "rules": [
+       {"keywords": ["quick_attack", "double_attack", "fury", "scout", "impact", "brash", "challenger"]},
+       {"ops": ["rally"]},
+       {"triggers": ["on_attack", "ally_attacks", "on_nexus_strike", "ally_strikes_nexus", "on_strike"]},
+       {"ops": ["damage"], "targets": ["enemy_nexus"]}
+     ]},
+    {"id": "base:syn_evasion", "name": "Evasion", "description": "Slips past blockers to strike the Nexus.",
+     "rules": [
+       {"keywords": ["elusive", "fearsome", "lurk", "beyond:shroud"]},
+       {"triggers": ["on_nexus_strike", "ally_strikes_nexus"]}
+     ]},
+    {"id": "base:syn_removal", "name": "Removal", "description": "Deals damage to enemies and kills their units.",
+     "rules": [
+       {"ops": ["damage"], "targets": ["chosen", "all_enemies", "weakest_enemy", "strongest_enemy", "random_enemy", "all_units"]},
+       {"ops": ["kill", "execute", "volley", "duel", "destroy_landmark"]},
+       {"triggers": ["enemy_dies", "on_kill", "ally_kills"]}
+     ]},
+    {"id": "base:syn_lockdown", "name": "Frost and stun", "description": "Freezes, stuns, silences and sends enemies away.",
+     "rules": [
+       {"ops": ["frostbite", "stun", "silence", "recall", "capture", "tax", "shatter_gem", "remove_keyword", "swap_stats"]},
+       {"ops": ["grant_keyword"], "targets": ["strongest_enemy", "weakest_enemy", "all_enemies", "random_enemy"]},
+       {"ops": ["buff"], "targets": ["strongest_enemy", "all_enemies"]},
+       {"triggers": ["enemy_frostbitten", "you_capture"]}
+     ]},
+    {"id": "base:syn_death", "name": "Death and revival", "description": "Gains when allies die, sacrifices them and brings them back.",
+     "rules": [
+       {"keywords": ["last_breath", "deathless", "spirit", "ephemeral", "gloom", "beyond:rebirth", "beyond:carrion", "beyond:seance"]},
+       {"triggers": ["ally_dies", "on_death", "ally_refuses_death"]},
+       {"ops": ["revive"]},
+       {"ops": ["kill", "damage"], "targets": ["self", "all_allies", "other_allies", "strongest_ally", "weakest_other_ally", "event_unit"]}
+     ]},
+    {"id": "base:syn_engine", "name": "Card engine", "description": "Draws, creates and predicts cards to stay ahead.",
+     "rules": [
+       {"ops": ["draw", "foresee", "create_copy", "conjure", "copy_to_hand"]},
+       {"ops": ["create"], "types": ["spell"]},
+       {"triggers": ["card_created", "foreseen", "card_played"]}
+     ]},
+    {"id": "base:syn_discard", "name": "Discard and Toss", "description": "Discards, tosses and mills for value.",
+     "rules": [
+       {"ops": ["discard", "toss", "mill", "shuffle_into_deck"]},
+       {"triggers": ["card_discarded", "enemy_discards"]},
+       {"keywords": ["deep"]}
+     ]},
+    {"id": "base:syn_landmarks", "name": "Landmarks and countdown", "description": "Builds landmarks and speeds up their countdowns.",
+     "rules": [
+       {"types": ["landmark"]},
+       {"ops": ["advance_countdown"]},
+       {"triggers": ["on_countdown", "ally_countdown_completes"]}
+     ]},
+    {"id": "base:syn_thievery", "name": "Thievery", "description": "Steals cards and units from the enemy.",
+     "rules": [
+       {"ops": ["steal_unit", "steal_card", "capture"]},
+       {"keywords": ["pickpocket"]},
+       {"triggers": ["you_steal", "you_capture"]}
+     ]}
+  ]
+}

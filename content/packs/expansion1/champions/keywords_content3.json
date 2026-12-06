@@ -125,7 +125,11 @@
       "themes": [
         "removal"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "expansion1:champ_vessa",
@@ -251,7 +255,11 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "expansion1:champ_hallam",
@@ -377,7 +385,11 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_assault"
+      ]
     },
     {
       "id": "expansion1:champ_ebba",
@@ -503,7 +515,11 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_assault"
+      ]
     }
   ]
 }

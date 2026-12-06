@@ -115,6 +115,10 @@
           },
           "text": "Your Veiled Weepers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_discard",
+        "base:syn_engine"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Crowd-Pleasers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_removal"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Bitter Courtiers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_removal"
       ]
     },
     {
@@ -463,6 +475,10 @@
           },
           "text": "Your Crows of Omens start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_removal"
       ]
     },
     {
@@ -578,6 +594,10 @@
           },
           "text": "Your Headsman's Guards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_lockdown"
       ]
     }
   ]

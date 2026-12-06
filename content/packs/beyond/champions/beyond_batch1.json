@@ -114,6 +114,10 @@
           },
           "text": "Your Thorn Duelists start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_landmarks",
+        "base:syn_empower"
       ]
     },
     {
@@ -229,6 +233,10 @@
           },
           "text": "Your Tractor Saucers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_lockdown"
       ]
     },
     {
@@ -344,6 +352,10 @@
           },
           "text": "Your Hive Sires start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_bulwark"
       ]
     },
     {
@@ -459,6 +471,10 @@
           },
           "text": "Your Dojo Masters start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_assault"
       ]
     },
     {
@@ -575,6 +591,10 @@
           },
           "text": "Your Hanami Ronin start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_death"
       ]
     },
     {
@@ -691,6 +711,10 @@
           },
           "text": "Your Night-Watch Ambushers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_removal"
       ]
     },
     {
@@ -807,6 +831,10 @@
           },
           "text": "Your Library Golems start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_engine"
       ]
     },
     {
@@ -923,6 +951,10 @@
           },
           "text": "Your Rivals Turned Friends start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
       ]
     },
     {
@@ -1039,6 +1071,10 @@
           },
           "text": "Your Dawn Vanguards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_death"
       ]
     }
   ]

@@ -1019,6 +1019,12 @@ def validate_pack(pack):
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
 
+def check_synergies():
+    """Synergy buckets (tools/synergy_buckets.py): every bundled champion names 1-3 known buckets."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import synergy_buckets
+    return ["synergies: " + line for line in synergy_buckets.check()]
+
 def check_card_curve():
     """The card power curve (tools/card_curve.py) over base and every bundled pack: player cards at or above the
     floor, enemy-only cards under the ceiling."""
@@ -1030,5 +1036,6 @@ if __name__ == "__main__":
     found = validate_pack(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "content/base")
     if len(sys.argv) <= 1:
         found += check_card_curve()
+        found += check_synergies()
     print("\n".join(found) or "Content OK")
     sys.exit(1 if found else 0)

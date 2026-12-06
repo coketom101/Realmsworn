@@ -115,6 +115,10 @@
           },
           "text": "Your Hoard Sentinels start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_engine"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Feint Captains start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_removal"
       ]
     }
   ]

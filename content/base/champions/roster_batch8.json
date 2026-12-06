@@ -127,7 +127,11 @@
         "sacrifice",
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_healing"
+      ]
     },
     {
       "id": "base:champ_mordaunt",
@@ -254,7 +258,11 @@
       "themes": [
         "removal"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_lockdown"
+      ]
     },
     {
       "id": "base:champ_corra",
@@ -381,7 +389,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_bulwark"
+      ]
     },
     {
       "id": "base:champ_liesl",
@@ -506,7 +518,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_spells"
+      ]
     }
   ]
 }

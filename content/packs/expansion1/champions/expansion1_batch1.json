@@ -126,7 +126,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_spells"
+      ]
     },
     {
       "id": "expansion1:champ_twins",
@@ -257,7 +261,11 @@
       "themes": [
         "defence"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_evasion"
+      ]
     },
     {
       "id": "expansion1:champ_orrin",
@@ -384,7 +392,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ]
     }
   ]
 }

@@ -14,6 +14,7 @@ const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
+const Synergies = preload("res://src/content/synergies.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -768,12 +769,48 @@ func _build_reward_row(parent, offer, scale, wrap):
 			continue
 		var info = ui._card_info(id) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
+		var fits = synergy_names(id) if is_card else ""
+		if fits != "":
+			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
 		var b = ui._card_widget(row, info, "playable", card, false, _on_reward.bind(i), detail)
 		_hover(b, detail)
+		if fits != "":
+			_synergy_badge(b, scale)
 		faces.append(b)
 	_reward_faces = faces
 	_settle_labels(row)
 	return row
+
+# The names of the run's synergy buckets an offered card fits ("" when it fits none).
+func synergy_names(card_id) -> String:
+	if run() == null:
+		return ""
+	var mine = run().run_synergies()
+	var names = []
+	for sid in Synergies.of_card(db(), card_id):
+		if mine.has(sid):
+			names.append(Synergies.name_of(db(), sid))
+	return ", ".join(PackedStringArray(names))
+
+# A small gold "SYNERGY" ribbon across the top of an offered card that fits the run's synergy buckets.
+func _synergy_badge(widget, scale = 1.0):
+	var tag = Label.new()
+	tag.name = "SynergyBadge"
+	tag.text = "SYNERGY"
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITheme.heading(tag, max(9, int(round(11 * scale))), UITheme.GOLD_BRIGHT, 2, 800)
+	var st = StyleBoxFlat.new()
+	st.bg_color = Color(0.05, 0.04, 0.02, 0.85)
+	st.border_color = UITheme.GOLD_DIM
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(4)
+	st.content_margin_left = 6
+	st.content_margin_right = 6
+	tag.add_theme_stylebox_override("normal", st)
+	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	tag.position.y = -10
+	widget.add_child(tag)
 
 # The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
 func _reveal_rewards(offer, faces):
@@ -845,6 +882,18 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0)
 	if region != "":
 		var r = ui._add_label(col, region, 11, UITheme.DIM)
 		r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Its synergy buckets; the ones it shares with your champion in gold.
+	var shared = run().support_fit(champ_id) if run() != null else []
+	var names = []
+	for sid in Synergies.of_champion(db(), champ_id):
+		names.append(Synergies.name_of(db(), sid))
+	if not names.is_empty():
+		var syn = ui._add_label(col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 11,
+			UITheme.GOLD if not shared.is_empty() else UITheme.DIM)
+		syn.name = "SupportSynergy"
+		syn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		syn.custom_minimum_size.x = small.x * 2 + 12
 	# The champion card, with how many copies join.
 	var top = VBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1279,13 +1328,17 @@ func _build_wares(parent, offer, scale, wrap):
 			b = _item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon)
 		else:
 			# Same header height as an item offer, so every card in the row lines up.
-			var head = ui._add_label(col, ("CARD" if is_card else "POWER"), 14)
-			UITheme.heading(head, 14, UITheme.FAINT, 2, 800)
+			var fits = synergy_names(item["id"]) if is_card else ""
+			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else "POWER")), 14)
+			head.name = "WareHead"
+			UITheme.heading(head, 14, UITheme.GOLD if fits != "" else UITheme.FAINT, 2, 800)
 			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			if scale >= 0.9:
 				ui._add_label(col, " ", 12)
 			var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
 			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
+			if fits != "":
+				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
 			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
 			_hover(b, detail)
 		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))

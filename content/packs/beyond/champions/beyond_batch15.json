@@ -115,6 +115,10 @@
           },
           "text": "Your Grieving Widows start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_removal"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Bell Ringers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_healing"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Churchyard Ravens start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_removal"
       ]
     },
     {
@@ -463,6 +475,10 @@
           },
           "text": "Your Cathedral Sentinels start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
       ]
     }
   ]

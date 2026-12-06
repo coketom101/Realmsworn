@@ -114,7 +114,11 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_ilse",
@@ -240,7 +244,11 @@
         "engine",
         "growth"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_spells"
+      ]
     },
     {
       "id": "base:champ_kettu",
@@ -367,7 +375,11 @@
       "themes": [
         "defence"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_bulwark"
+      ]
     }
   ]
 }

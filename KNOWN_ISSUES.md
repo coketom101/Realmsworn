@@ -304,3 +304,7 @@
   boards keep their own drags, so a finger drag that starts on them does not scroll the form.
 - The Large and Largest text sizes were not swept.
 
+## Synergy buckets (2026-12-06)
+- The studio champion editor does not edit "synergies" yet (the field is kept and validated; custom champions without it get a guess from their starting deck).
+- Thievery (14 cards) and Landmarks (22) have few cards in the base offer pool; the overhaul's 300 new general cards should add some. Spellcraft (every spell) and Empower are broad, so champions led by them see a wider mix.
+

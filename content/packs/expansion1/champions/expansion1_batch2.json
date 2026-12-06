@@ -127,7 +127,11 @@
         "growth",
         "sacrifice"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_engine"
+      ]
     },
     {
       "id": "expansion1:champ_nim",
@@ -254,7 +258,11 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_death"
+      ]
     },
     {
       "id": "expansion1:champ_sola",
@@ -381,7 +389,11 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_empower"
+      ]
     }
   ]
 }

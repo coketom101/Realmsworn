@@ -114,6 +114,10 @@
           },
           "text": "Your Star Forwards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_empower"
       ]
     },
     {
@@ -229,6 +233,10 @@
           },
           "text": "Your Ace Pilots start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_giants"
       ]
     },
     {
@@ -345,6 +353,10 @@
           },
           "text": "Your Loop Knights start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_engine"
       ]
     }
   ]

@@ -5,16 +5,16 @@
       "id": "astra_torment:relic_vial_of_tears",
       "name": "Vial of Tears",
       "rarity": "epic",
-      "text": "Sorrowyn only. Round Start: Your opponent discards a random card.",
+      "text": "Sorrowyn only. Round End: Your opponent discards their costliest card.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "discard",
               "side": "enemy",
               "amount": 1,
-              "pick": "random"
+              "pick": "costliest"
             }
           ]
         }
@@ -104,10 +104,10 @@
       "id": "astra_torment:relic_executioners_hood",
       "name": "Executioner's Hood",
       "rarity": "epic",
-      "text": "Brask only. Round Start: Deal 1 to the weakest enemy.",
+      "text": "Brask only. When an ally kills a unit, deal 1 to the weakest enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_kills",
           "effects": [
             {
               "op": "damage",

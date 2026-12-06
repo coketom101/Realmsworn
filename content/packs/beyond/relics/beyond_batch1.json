@@ -5,18 +5,8 @@
       "id": "beyond:relic_crater_glass",
       "name": "Crater Glass",
       "rarity": "epic",
-      "text": "Ixa only. Round Start: Advance your landmarks 1. When an allied countdown ends, create a Fleeting Tuning Shard in hand.",
+      "text": "Ixa only. When an allied countdown ends, create a Fleeting Tuning Shard in hand and heal your Nexus 2.",
       "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "advance_countdown",
-              "target": "all_ally_landmarks",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "ally_countdown_completes",
           "effects": [
@@ -25,6 +15,11 @@
               "card": "beyond:tuning_shard",
               "count": 1,
               "fleeting": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }
@@ -216,15 +211,15 @@
       "id": "beyond:relic_moonless_kunai",
       "name": "Moonless Kunai",
       "rarity": "epic",
-      "text": "Kuroha only. Round Start: Grant the units in your hand +1|+1.",
+      "text": "Kuroha only. Round Start: Grant the costliest unit in your hand +2|+1.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "buff_hand",
-              "cards": "hand_units",
-              "power": 1,
+              "cards": "costliest_hand_unit",
+              "power": 2,
               "health": 1
             }
           ]

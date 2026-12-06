@@ -5,27 +5,25 @@
       "id": "expansion1:relic_cracked_war_horn",
       "name": "Cracked War Horn",
       "rarity": "epic",
-      "text": "Dagny only. Game Start: Summon a Horn-Bearer. When an ally attacks, grant it +1|+0 this round.",
+      "text": "Dagny only. Round Start: If you have the attack token, summon a Horn-Bearer.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "summon",
               "card": "expansion1:horn_bearer",
               "count": 1
             }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

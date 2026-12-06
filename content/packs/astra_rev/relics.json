@@ -3,14 +3,14 @@
     {
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 2
+              "amount": 1
             }
           ]
         }
@@ -19,7 +19,7 @@
       "id": "astra_rev:relic_sealbreaker_key",
       "name": "Sealbreaker Key",
       "rarity": "epic",
-      "text": "Eternus only. Round Start: Awakening 2."
+      "text": "Eternus only. When you summon an ally, Awakening 1."
     }
   ],
   "schema_version": 1

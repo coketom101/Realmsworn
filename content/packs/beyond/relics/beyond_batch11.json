@@ -5,14 +5,14 @@
       "id": "beyond:relic_black_book",
       "name": "Little Black Book",
       "rarity": "epic",
-      "text": "Ayame only. Round Start: Give the strongest enemy Detention.",
+      "text": "Ayame only. Round Start: Give a random enemy Detention.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "strongest_enemy",
+              "target": "random_enemy",
               "keyword": "beyond:detention",
               "duration": "permanent"
             },

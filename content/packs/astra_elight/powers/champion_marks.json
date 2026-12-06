@@ -69,16 +69,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Vow.",
+   "text": "When an ally with Vow attacks, grant it +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "grant_keyword",
+       "op": "buff",
        "target": "event_unit",
-       "keyword": "astra_elight:vow",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "astra_elight:vow"
       }
      ]
     }

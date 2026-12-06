@@ -351,16 +351,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Iai.",
+   "text": "When an ally with Iai blocks, grant it +2|+0 this round.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_blocks",
      "effects": [
       {
-       "op": "grant_keyword",
+       "op": "buff",
        "target": "event_unit",
-       "keyword": "beyond:iai",
-       "duration": "permanent"
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:iai"
       }
      ]
     }
@@ -456,16 +463,26 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Inked.",
+   "text": "When you cast a spell, grant your weakest ally Inked.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally",
        "keyword": "beyond:inked",
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -571,7 +588,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally survives damage, grant it +1|+0.",
+   "text": "When an ally survives damage, grant it +0|+2.",
    "abilities": [
     {
      "trigger": "ally_survives_damage",
@@ -579,8 +596,8 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
-       "health": 0,
+       "power": 0,
+       "health": 2,
        "duration": "permanent"
       }
      ]
@@ -819,16 +836,24 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Council.",
+   "text": "When a Council ally attacks, grant your Council allies +1|+0 this round.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "beyond:council",
-       "duration": "permanent"
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:council"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:council"
       }
      ]
     }
@@ -920,16 +945,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Prospect.",
+   "text": "When an ally with Prospect attacks, grant it +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "grant_keyword",
+       "op": "buff",
        "target": "event_unit",
-       "keyword": "beyond:prospect",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:prospect"
       }
      ]
     }
@@ -1233,16 +1265,26 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Clue.",
+   "text": "Round Start: Grant your strongest ally Clue.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "strongest_ally",
        "keyword": "beyond:clue",
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1344,16 +1386,33 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Vigil.",
+   "text": "Round Start: Grant your weakest ally Vigil and +0|+2.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally",
        "keyword": "beyond:vigil",
        "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -2056,19 +2115,8 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Duel. When an ally wins a duel, heal your Nexus 2.",
+   "text": "When an ally wins a duel, heal your Nexus 2 and grant all allies +1|+0.",
    "abilities": [
-    {
-     "trigger": "ally_summoned",
-     "effects": [
-      {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "beyond:duel",
-       "duration": "permanent"
-      }
-     ]
-    },
     {
      "trigger": "ally_wins_duel",
      "effects": [
@@ -2076,6 +2124,13 @@
        "op": "heal",
        "target": "own_nexus",
        "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -2497,10 +2552,10 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your Council allies +1|+1.",
+   "text": "When you summon a Council ally, grant your Council allies +1|+1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "buff",
@@ -2509,6 +2564,12 @@
        "health": 1,
        "duration": "permanent",
        "with_keyword": "beyond:council"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:council"
       }
      ]
     }
@@ -3217,20 +3278,30 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell, deal 1 to all enemies and heal your Nexus 1.",
+   "text": "When you cast a spell, deal 2 to the strongest enemy and heal your Nexus 2.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
        "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
+       "target": "strongest_enemy",
+       "amount": 2
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 1
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

@@ -5,14 +5,14 @@
       "id": "expansion1:relic_gallows_lockpick",
       "name": "Gallows Lockpick",
       "rarity": "epic",
-      "text": "Tansy only. Round Start: Filch 1 from the top of the enemy deck.",
+      "text": "Tansy only. When you steal a card or unit, deal 1 to the enemy Nexus.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "you_steal",
           "effects": [
             {
-              "op": "steal_card",
-              "from": "deck",
+              "op": "damage",
+              "target": "enemy_nexus",
               "amount": 1
             }
           ]

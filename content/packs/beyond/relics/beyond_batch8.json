@@ -25,16 +25,33 @@
       "id": "beyond:relic_storm_drumstick",
       "name": "Storm Drumstick",
       "rarity": "epic",
-      "text": "Daigo only. When an ally attacks, Beat 1 on it.",
+      "text": "Daigo only. Round Start: Beat 1 on your strongest ally and grant it +1|+0.",
       "abilities": [
         {
-          "trigger": "ally_attacks",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "event_unit",
+              "target": "strongest_ally",
               "keyword": "beyond:drumbeat",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

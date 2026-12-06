@@ -39,15 +39,27 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your opponent discards a card, deal 1 to the enemy Nexus.",
+   "text": "When your opponent discards a card, grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "enemy_discards",
      "effects": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 1
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -155,14 +167,19 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your opponent draws a card, deal 1 to the strongest enemy.",
+   "text": "When your opponent draws a card, deal 1 to the weakest enemy and heal your Nexus 1.",
    "abilities": [
     {
      "trigger": "enemy_draws",
      "effects": [
       {
        "op": "damage",
-       "target": "strongest_enemy",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
        "amount": 1
       }
      ],
@@ -259,17 +276,22 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When a Hex you planted goes off, plant another among the top 6 cards of their deck.",
+   "text": "When a Hex you planted goes off, deal 2 to the enemy Nexus and grant all allies +1|+0.",
    "abilities": [
     {
      "trigger": "hex_bursts",
      "effects": [
       {
-       "op": "shuffle_into_deck",
-       "side": "enemy",
-       "card": "astra_torment:hex",
-       "count": 1,
-       "within": 6
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -281,14 +303,23 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Kill each enemy with 2 Health or less.",
+   "text": "Round Start: Kill each enemy with 2 Health or less, and grant all allies +1|+0 for each.",
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "execute",
-       "amount": 2
+       "amount": 2,
+       "per_kill": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent"
+        }
+       ]
       }
      ]
     }

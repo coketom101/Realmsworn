@@ -94,14 +94,14 @@
       "id": "beyond:relic_ninth_vial",
       "name": "The Ninth Vial",
       "rarity": "epic",
-      "text": "Kessa-9 only. When you summon an Ephemeral ally, grant it +1|+1.",
+      "text": "Kessa-9 only. When an Ephemeral ally dies, grant your strongest ally +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
+              "target": "strongest_ally",
               "power": 1,
               "health": 1,
               "duration": "permanent"
@@ -111,6 +111,14 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "ephemeral"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

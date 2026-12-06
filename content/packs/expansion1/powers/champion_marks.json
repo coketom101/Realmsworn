@@ -404,14 +404,27 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a Knot, refill 1 mana.",
+   "text": "When you play a Knot, grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "knot_played",
      "effects": [
       {
-       "op": "refill_mana",
-       "amount": 1
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -588,16 +601,22 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, give it 1 Bloom.",
+   "text": "When an ally with Bloom attacks, give it 1 more Bloom.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "add_stacks",
        "target": "event_unit",
        "keyword": "bloom",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "bloom"
       }
      ]
     }
@@ -864,16 +883,22 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Graft, grant all allies +1|+1.",
+   "text": "When you Graft, grant the receiver Lifesteal and all allies +1|+0.",
    "abilities": [
     {
      "trigger": "ally_grafted",
      "effects": [
       {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      },
+      {
        "op": "buff",
        "target": "all_allies",
        "power": 1,
-       "health": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ]

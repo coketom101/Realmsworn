@@ -38,16 +38,33 @@
       "id": "beyond:relic_queens_comb",
       "name": "Queen's Comb",
       "rarity": "epic",
-      "text": "Vrell only. When you summon an ally, grant it Hive.",
+      "text": "Vrell only. Round Start: Grant your weakest ally Hive and +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "event_unit",
+              "target": "weakest_ally",
               "keyword": "beyond:hive",
               "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

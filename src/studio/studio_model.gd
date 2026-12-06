@@ -305,12 +305,14 @@ func export_to(path, only = {}):
 			if only.is_empty() or only.get(kind, []).has(id):
 				list.append(pack[kind][id])
 		bundle["content"][kind] = list
-	# Pictures the cards use travel inside the file (base64), so a shared pack keeps its art.
+	# Pictures the entries use (card art, relic/power/item/keyword pictures) travel inside the file (base64), so a
+	# shared pack keeps its art.
 	var images = {}
-	for e in bundle["content"]["cards"]:
-		var img = image_of(e)
-		if img != "" and FileAccess.file_exists("%s/%s" % [dir(), img]):
-			images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [dir(), img]))
+	for kind in KINDS:
+		for e in bundle["content"][kind]:
+			var img = image_of(e)
+			if img != "" and FileAccess.file_exists("%s/%s" % [dir(), img]):
+				images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [dir(), img]))
 	if not images.is_empty():
 		bundle["images"] = images
 	return _write(path, bundle)

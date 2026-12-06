@@ -14,7 +14,7 @@ static func value(db, v) -> String:
 	if v.has("stat"):
 		return "[%s of %s]" % [v["stat"], Vocab.TARGETS.get(v.get("of", "event_unit"), "?")]
 	if v.has("subtype_count"):
-		return "[number of %s %s]" % [str(v["subtype_count"]).replace("_", " "), "in hand" if v.get("in", "board") == "hand" else "allies"]
+		return "[number of %s %s]" % [_subtype_name(db, v["subtype_count"]), SUBTYPE_PLACES.get(str(v.get("in", "board")), "allies")]
 	if v.has("round"):
 		return "[round number]"
 	if v.has("stacks"):
@@ -58,6 +58,19 @@ static func _extra(kind, id) -> String:
 static func _kw_name(db, id) -> String:
 	return db.keywords[id]["name"] if db.keywords.has(id) else _extra("keywords", id)
 
+# How a subtype count names its place (Effects.subtype_count "in").
+const SUBTYPE_PLACES = {"board": "allies", "enemies": "enemies", "hand": "cards in hand", "deck": "cards in deck", "dead": "allies that died"}
+
+static func _subtype_name(db, sub) -> String:
+	var e = db.subtypes.get(str(sub), {}) if db != null else {}
+	return str(e.get("name", str(sub).replace("_", " ")))
+
+# Which hand cards an effect changes: Vocab.HAND_CARDS, or "hand_subtype:<id>" (the cards of that subtype).
+static func hand(db, v) -> String:
+	if str(v).begins_with("hand_subtype:"):
+		return "the %s cards in your hand" % _subtype_name(db, str(v).get_slice(":", 1))
+	return Vocab.HAND_CARDS.get(v, "?")
+
 static func effect(db, e) -> String:
 	if not Vocab.OPS.has(e.get("op", "")):
 		return "(unknown effect)"
@@ -82,7 +95,7 @@ static func effect(db, e) -> String:
 			"card", "unit_card", "board_card":
 				shown = _card_name(db, v)
 			"hand":
-				shown = Vocab.HAND_CARDS.get(v, "?")
+				shown = hand(db, v)
 			"pick":
 				shown = Vocab.PICKS.get(v if v != null else "cheapest", "?")
 			"zone":

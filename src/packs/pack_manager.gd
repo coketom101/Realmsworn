@@ -6,7 +6,10 @@ extends RefCounted
 # Rules: entries in pack X must have ids starting with "X:" (so packs never clash by accident). A pack changes
 # content it does not own only through overrides.json; when two packs patch the same field, the later pack in
 # the load order wins and the conflict is reported. Everything is validated; nothing is executed.
-const KINDS = ["music", "keywords", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
+const CardDB = preload("res://src/engine/card_db.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
+# Every kind a pack can hold, in the order CardDB.load_user_pack reads them (foes, journeys, marks... too).
+const KINDS = CardDB.USER_KINDS
 const CONFIG = "packs.json"
 const BACKUPS = "_backups"
 const MAX_BACKUPS = 10
@@ -16,6 +19,7 @@ var root = "user://packs"
 var bundled_root = ""   # read-only packs that ship with the game (res://content/packs); "" for none
 var problems = []
 var conflicts = []
+var last_export = {}   # what the last export_pack carried: {"pictures": n, "music": n}
 
 func _init(packs_root = "user://packs", bundled = ""):
 	root = packs_root
@@ -73,9 +77,9 @@ func manifest(id):
 func entry_counts(id):
 	var out = {}
 	for kind in KINDS:
-		var data = _read("%s/%s.json" % [pack_dir(id), kind])
-		if typeof(data) == TYPE_DICTIONARY and typeof(data.get(kind)) == TYPE_ARRAY and not data[kind].is_empty():
-			out[kind] = data[kind].size()
+		var n = entries(id, kind).size()
+		if n > 0:
+			out[kind] = n
 	var ov = _read("%s/overrides.json" % pack_dir(id))
 	if typeof(ov) == TYPE_DICTIONARY:
 		var n = 0
@@ -84,6 +88,15 @@ func entry_counts(id):
 				n += ov[kind].size()
 		if n > 0:
 			out["overrides"] = n
+	return out
+
+# A pack's entries of one kind: <kind>.json, then its fragment files <kind>/*.json in name order (as CardDB loads them).
+func entries(id, kind) -> Array:
+	var out = []
+	for path in CardDB.content_files(pack_dir(id), kind):
+		var data = _read(path)
+		if typeof(data) == TYPE_DICTIONARY and typeof(data.get(kind)) == TYPE_ARRAY:
+			out.append_array(data[kind])
 	return out
 
 func settings():
@@ -229,24 +242,106 @@ static func image_of(e) -> String:
 	var look = e.get("art", {})
 	return str(look.get("image", "")) if typeof(look) == TYPE_DICTIONARY else ""
 
-func export_pack(id, path):
+# Writes a pack as one file that Import installs anywhere: every kind (fragment files merged), overrides, and its
+# pictures and music as base64. With `with_art`, pictures the game finds for the pack's cards, relics, powers, items
+# and keywords in an art folder (bundled packs keep theirs in the game's art/) travel too: each is stored under
+# images/ and the entry names it ("art.image" or "image"), so the installed copy shows the same art.
+const ART_KINDS = {"cards": "card", "relics": "relic", "powers": "power", "items": "item", "keywords": "keyword"}
+const MAX_MUSIC_BYTES = 16 * 1024 * 1024
+func export_pack(id, path, with_art = true):
 	var bundle = {"format": "poc-pack", "schema_version": 1, "id": id, "manifest": manifest(id), "content": {}}
 	for kind in KINDS:
-		var data = _read("%s/%s.json" % [pack_dir(id), kind])
-		bundle["content"][kind] = data[kind] if typeof(data) == TYPE_DICTIONARY and typeof(data.get(kind)) == TYPE_ARRAY else []
+		bundle["content"][kind] = entries(id, kind)
 	var ov = _read("%s/overrides.json" % pack_dir(id))
 	if typeof(ov) == TYPE_DICTIONARY:
 		bundle["overrides"] = ov
+	# Pictures and music are listed first (name -> source file) and read one at a time while writing, so even a
+	# pack with a thousand pictures never holds more than one of them in memory.
 	var images = {}
 	for kind in bundle["content"]:
 		for e in bundle["content"][kind]:
 			var img = image_of(e) if typeof(e) == TYPE_DICTIONARY else ""
 			if img != "" and Validator.valid_image_path(img) and FileAccess.file_exists("%s/%s" % [pack_dir(id), img]):
-				images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [pack_dir(id), img]))
-	if not images.is_empty():
-		bundle["images"] = images
+				images[img] = {"file": "%s/%s" % [pack_dir(id), img]}
+			elif with_art and ART_KINDS.has(kind) and typeof(e) == TYPE_DICTIONARY and typeof(e.get("id")) == TYPE_STRING:
+				_carry_art(kind, e, images)
+	var files = {}
+	for m in bundle["content"].get("music", []):
+		var f = str(m.get("file", "")) if typeof(m) == TYPE_DICTIONARY else ""
+		var full = "%s/%s" % [pack_dir(id), f]
+		if Validator.valid_music_path(f) and FileAccess.file_exists(full):
+			files[f] = {"file": full}
+	last_export = {"pictures": 0, "music": 0}
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	return _write(path, bundle)
+	var out = FileAccess.open(path, FileAccess.WRITE)
+	if out == null:
+		return false
+	var head = JSON.stringify(bundle, "  ")
+	out.store_string(head.substr(0, head.rfind("}")).strip_edges(false, true))
+	last_export["pictures"] = _store_media(out, "images", images)
+	last_export["music"] = _store_media(out, "files", files)
+	out.store_string("\n}\n")
+	out.close()
+	return true
+
+# Writes `"key": {name: base64, ...}` (after the bundle's other fields) from {name: {"file"} or {"image"}} sources;
+# a picture with no file of its own ("image": an art path to load and save again as JPEG) is encoded here.
+# Returns how many were written.
+func _store_media(out, key, sources) -> int:
+	var n = 0
+	for name in sources:
+		var src = sources[name]
+		var bytes = PackedByteArray()
+		if src.has("file"):
+			bytes = FileAccess.get_file_as_bytes(src["file"])
+		else:
+			var img = ArtFolder.load_image(src["image"])
+			bytes = img.save_jpg_to_buffer(0.9) if img != null else PackedByteArray()
+		if bytes.is_empty() or bytes.size() > (MAX_MUSIC_BYTES if key == "files" else MAX_PICTURE_BYTES):
+			continue
+		out.store_string((",\n  %s: {\n    " % JSON.stringify(key)) if n == 0 else ",\n    ")
+		out.store_string("%s: \"%s\"" % [JSON.stringify(name), Marshalls.raw_to_base64(bytes)])
+		n += 1
+	if n > 0:
+		out.store_string("\n  }")
+	return n
+
+# Lists the art-folder picture of entry `e` in `images` and points the entry at it. Imported pictures (the Android
+# build has textures, not files) are saved again as JPEG when written. Pictures too big to import are left out.
+func _carry_art(kind, e, images):
+	var src = ArtFolder.find(kind, e["id"])
+	if src == "":
+		return
+	var ext = src.get_extension().to_lower()
+	var own_file = FileAccess.file_exists(src) and ext in ["png", "jpg", "jpeg", "webp"]
+	if own_file:
+		var f = FileAccess.open(src, FileAccess.READ)
+		if f == null or f.get_length() > MAX_PICTURE_BYTES:
+			return
+	var name = art_name(kind, e["id"], ext if own_file else "jpg", images)
+	images[name] = {"file": src} if own_file else {"image": src}
+	if kind == "cards":
+		var look = e.get("art", {})
+		look = look.duplicate() if typeof(look) == TYPE_DICTIONARY else {}
+		look["image"] = name
+		e["art"] = look
+	else:
+		e["image"] = name
+
+const MAX_PICTURE_BYTES = 8 * 1024 * 1024   # the same limit StudioModel.MAX_IMAGE_BYTES puts on imports
+# A pack image path for an entry's picture: images/<kind>-<id after the pack prefix>.<ext>, only a-z 0-9 _ -,
+# at most 80 characters (Validator.valid_image_path), never one already taken.
+static func art_name(kind, id, ext, taken = {}) -> String:
+	var slug = ""
+	for ch in str(id).get_slice(":", 1 if ":" in str(id) else 0).to_lower():
+		slug += ch if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") or ch == "_" or ch == "-" else "-"
+	var stem = "%s-%s" % [ART_KINDS.get(kind, "art"), slug.left(56)]
+	var name = "images/%s.%s" % [stem, ext]
+	var n = 2
+	while taken.has(name):
+		name = "images/%s-%d.%s" % [stem, n, ext]
+		n += 1
+	return name
 
 # Installs a bundle as its own pack. An existing pack with the same id is only replaced when `replace` is
 # true (it is backed up first). Returns {ok, id, error}.
@@ -261,6 +356,13 @@ func import_pack(path, replace = false):
 		if not replace:
 			return {"ok": false, "id": id, "error": "A pack called %s is installed already. Use Update to replace it." % id}
 		backup(id)
+		# The file holds every entry, so the old copy's fragment files (<kind>/*.json) would add them twice.
+		for kind in KINDS:
+			var sub = "%s/%s" % [own_dir(id), kind]
+			if DirAccess.dir_exists_absolute(sub):
+				for f in DirAccess.get_files_at(sub):
+					if f.ends_with(".json"):
+						DirAccess.remove_absolute("%s/%s" % [sub, f])
 	DirAccess.make_dir_recursive_absolute(own_dir(id))
 	var m = data.get("manifest", {})
 	if typeof(m) != TYPE_DICTIONARY:
@@ -274,10 +376,14 @@ func import_pack(path, replace = false):
 	_write("%s/pack.json" % own_dir(id), m)
 	for kind in KINDS:
 		var list = data["content"].get(kind, [])
-		_write("%s/%s.json" % [own_dir(id), kind], {"schema_version": 1, kind: list if typeof(list) == TYPE_ARRAY else []})
+		if typeof(list) == TYPE_ARRAY and not list.is_empty():
+			_write("%s/%s.json" % [own_dir(id), kind], {"schema_version": 1, kind: list})
+		elif FileAccess.file_exists("%s/%s.json" % [own_dir(id), kind]):
+			_write("%s/%s.json" % [own_dir(id), kind], {"schema_version": 1, kind: []})
 	if typeof(data.get("overrides")) == TYPE_DICTIONARY:
 		_write("%s/overrides.json" % own_dir(id), data["overrides"])
 	_write_images(id, data.get("images", {}))
+	_write_music(id, data.get("files", {}))
 	return {"ok": true, "id": id, "error": ""}
 
 # Pictures carried in a pack file (base64, see StudioModel.export_as_pack): only images/<name>.png|jpg|jpeg|webp
@@ -293,6 +399,23 @@ func _write_images(id, images):
 		if bytes.is_empty() or bytes.size() > StudioModel.MAX_IMAGE_BYTES or not StudioModel._is_picture(bytes, str(path).get_extension()):
 			continue
 		DirAccess.make_dir_recursive_absolute("%s/images" % own_dir(id))
+		var f = FileAccess.open("%s/%s" % [own_dir(id), path], FileAccess.WRITE)
+		if f != null:
+			f.store_buffer(bytes)
+			f.close()
+
+# Music carried in a pack file ("files": {path: base64}): only valid .ogg paths (Validator.valid_music_path), at most
+# 16 MB, and only bytes that start like an Ogg file. Anything else is left out; nothing is run.
+func _write_music(id, files):
+	if typeof(files) != TYPE_DICTIONARY:
+		return
+	for path in files:
+		if not Validator.valid_music_path(path) or typeof(files[path]) != TYPE_STRING:
+			continue
+		var bytes = Marshalls.base64_to_raw(files[path])
+		if bytes.size() < 4 or bytes.size() > MAX_MUSIC_BYTES or bytes.slice(0, 4).get_string_from_ascii() != "OggS":
+			continue
+		DirAccess.make_dir_recursive_absolute(("%s/%s" % [own_dir(id), path]).get_base_dir())
 		var f = FileAccess.open("%s/%s" % [own_dir(id), path], FileAccess.WRITE)
 		if f != null:
 			f.store_buffer(bytes)

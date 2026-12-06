@@ -341,9 +341,16 @@ func _economy(e, extra):
 		_err("default_rewards must be an object")
 	else:
 		_outcomes(d, "default", extra)
-	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback"]:
+	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback", "curses"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
+	# What curse heat pays (RunExtras.DEFAULT_PAY) and the duo partner's XP share.
+	if typeof(e.get("curses", {})) == TYPE_DICTIONARY:
+		for k in e.get("curses", {}):
+			if not k in ["reward_percent_per_heat", "max_reward_percent", "gold_per_win_per_heat", "partner_xp_percent"]:
+				_err("curses has reward_percent_per_heat, max_reward_percent, gold_per_win_per_heat and partner_xp_percent")
+			elif not _int_range(e["curses"][k], 0, 1000):
+				_err("curses %s must be 0 to 1000" % k)
 	# Flawless victories (no Nexus damage taken in a won adventure battle) pay adventure gold (main.flawless_gold).
 	if e.has("flawless"):
 		var fl = e["flawless"]
@@ -388,6 +395,10 @@ func _economy(e, extra):
 	if typeof(e.get("relic_upgrades", {})) == TYPE_DICTIONARY and e.get("relic_upgrades", {}).has("max_rank") \
 			and not _int_range(e["relic_upgrades"]["max_rank"], 1, 5):
 		_err("relic_upgrades max_rank must be 1 to 5")
+	if typeof(e.get("relic_upgrades", {})) == TYPE_DICTIONARY and e.get("relic_upgrades", {}).has("scale"):
+		var scale = e["relic_upgrades"]["scale"]
+		if typeof(scale) != TYPE_ARRAY or scale.is_empty() or scale.any(func(x): return not typeof(x) in [TYPE_INT, TYPE_FLOAT] or x < 1 or x > 5):
+			_err("relic_upgrades scale must be a list of numbers from 1 to 5")
 	var per = e.get("adventure_rewards", {})
 	if typeof(per) != TYPE_DICTIONARY:
 		_err("adventure_rewards must be an object")
@@ -401,7 +412,7 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
-				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless"]:
+				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

@@ -545,6 +545,11 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
         return errs
     errs += [f"{aid}: unlock needs unknown adventure {x}" for x in adv.get("unlock", {}).get("completed", []) if x not in adv_ids]
     errs += [f"{aid}: node_effect_pool has unknown power {p}" for p in adv.get("node_effect_pool", []) if p not in power_ids]
+    for outcome, bundle in adv.get("rewards", {}).items():
+        if outcome not in ("win", "loss") or not isinstance(bundle, dict):
+            errs.append(f"{aid}: rewards must be {{win: {{...}}, loss: {{...}}}}")
+            continue
+        errs += [f"{aid}: rewards {outcome} has unknown currency {k}" for k in bundle if k not in CURRENCIES and not (k == "relics" and outcome == "win")]
     if "node_effects" in adv and not isinstance(adv["node_effects"], bool):
         errs.append(f"{aid}: node_effects must be true or false")
     if "stop_tiers" in adv and not isinstance(adv["stop_tiers"], bool):
@@ -864,8 +869,8 @@ def validate_modes(modes, power_ids, adv_ids=None, relic_ids=frozenset()):
             errs += validate_world(m, adv_ids, relic_ids)
         if m.get("kind") not in MODE_KINDS:
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
-        if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 12:
-            errs.append(f"{mid}: difficulty 1-5 and columns 5-12")
+        if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 28:
+            errs.append(f"{mid}: difficulty 1-5 and columns 5-28")
         if m.get("seed", "") not in ("", "day", "week", "month"):
             errs.append(f"{mid}: seed must be day, week or month")
         for key in ("enemy_power_pool", "player_power_pool"):

@@ -716,7 +716,10 @@ func apply_run(run_state):
 		if add_to_treasury(card_id):
 			result["treasury"] = result.get("treasury", []) + [card_id]
 	if not eco.is_empty():
-		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], eco.get("default_rewards", {}))
+		# Economy entry first, then the adventure's own "rewards" (pack adventures: base economy can't name them).
+		var own = db.adventures.get(run_state["adventure"], {}).get("rewards", {})
+		var fallback = own if typeof(own) == TYPE_DICTIONARY and not own.is_empty() else eco.get("default_rewards", {})
+		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], fallback)
 		var gains = table.get("win" if won else "loss", {}).duplicate()
 		# World adventures pay their chapter bank, plus the world's own win reward (src/adventure/world.gd).
 		if typeof(run_state.get("world")) == TYPE_DICTIONARY:

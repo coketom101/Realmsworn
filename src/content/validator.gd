@@ -924,6 +924,11 @@ func _adventure(a, extra):
 		for other in _ids_list(req.get("completed", []), "unlock completed"):
 			if not _has(null, other, extra, "adventures") and other != a.get("id", ""):
 				_err("unlock needs unknown adventure " + str(other))
+	if a.has("rewards"):
+		if typeof(a["rewards"]) != TYPE_DICTIONARY:
+			_err("rewards must be an object")
+		else:
+			_outcomes(a["rewards"], "rewards", extra)
 	if a.has("music"):
 		_adventure_music(a["music"], extra)
 	for n in a.get("nodes", []) if typeof(a.get("nodes")) == TYPE_ARRAY else []:

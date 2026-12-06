@@ -146,7 +146,7 @@ func _initialize():
 			run.state["power_fantasy"] = power
 			run.state["enemy_strength"] = enemy_strength
 			var guard = 0
-			while not run.is_over() and guard < (400 if kind == "endless" else 60):
+			while not run.is_over() and guard < (400 if kind == "endless" else 200):
 				guard += 1
 				match run.state["status"]:
 					"map":

@@ -6,7 +6,7 @@
       "name": "The Ashen Road",
       "difficulty": 1,
       "stop_tiers": false,
-      "description": "A short first adventure: a starting power, an ally, a shop, a healer, a mid-boss and the Iron Warden at the end.",
+      "description": "A first adventure: a starting power, an ally, shops, healers, a mid-boss and the Iron Warden at the end of a long road.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -889,7 +889,6 @@
           "next": [
             "e1",
             "e2",
-            "hidden_trail",
             "hidden_cache"
           ]
         },
@@ -900,7 +899,8 @@
           "x": 7,
           "y": 0,
           "next": [
-            "f1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "heal": 8
         },
@@ -911,7 +911,8 @@
           "x": 7,
           "y": 2,
           "next": [
-            "f1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "enemy": {
             "deck": "base:deck_kael",
@@ -929,7 +930,7 @@
           "id": "f1",
           "type": "boss",
           "name": "The Iron Warden",
-          "x": 8,
+          "x": 12,
           "y": 1,
           "next": [],
           "enemy": {
@@ -972,7 +973,7 @@
           "id": "hidden_trail",
           "type": "elite",
           "name": "Hidden Trail",
-          "x": 7,
+          "x": 11,
           "y": 5,
           "next": [
             "hidden_boss"
@@ -1000,7 +1001,7 @@
           "id": "hidden_boss",
           "type": "boss",
           "name": "The Cinder Pretender",
-          "x": 8,
+          "x": 12,
           "y": 5,
           "next": [],
           "secret": {
@@ -1048,6 +1049,175 @@
           },
           "tier": "epic",
           "description": "A cache someone hid off the road. It appeared because you met its condition."
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Charcoal Burners",
+          "description": "Woodcutters who burn more than wood.",
+          "enemy": {
+            "deck": "base:foe_starter_kael",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 8,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Ash Wolves",
+          "description": "Grey wolves that follow the smoke.",
+          "enemy": {
+            "deck": "base:foe_starter_grask",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 8,
+          "y": 2,
+          "next": [
+            "ext_1_1",
+            "ext_1_0"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Tinker's Wagon",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 9,
+          "y": 0,
+          "next": [
+            "ext_2_0"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 9,
+          "y": 2,
+          "next": [
+            "ext_2_1"
+          ]
+        },
+        {
+          "id": "ext_2_0",
+          "type": "encounter",
+          "name": "Toll Bridge",
+          "description": "Someone has claimed the bridge and wants paying.",
+          "enemy": {
+            "deck": "base:foe_starter_veyra",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 10,
+          "y": 0,
+          "next": [
+            "ext_3_0",
+            "ext_3_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_2_1",
+          "type": "encounter",
+          "name": "Smoking Barrows",
+          "description": "The old graves are warm.",
+          "enemy": {
+            "deck": "base:foe_starter_aldous",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "item"
+          },
+          "x": 10,
+          "y": 2,
+          "next": [
+            "ext_3_1",
+            "ext_3_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "healer",
+          "name": "Roadside Well",
+          "heal": 12,
+          "x": 11,
+          "y": 0,
+          "next": [
+            "f1"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "shop",
+          "name": "Crossroads Stall",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 11,
+          "y": 2,
+          "next": [
+            "f1"
+          ]
         }
       ],
       "xp": {
@@ -1064,7 +1234,7 @@
       "name": "Frostmere Crossing",
       "difficulty": 2,
       "region": "Frostmere",
-      "description": "Cross the frozen lake to the Rime Matron's hall. A mid-boss, two elites and a boss who calls the cold.",
+      "description": "Cross the frozen lake to the Rime Matron's hall. A mid-boss, elites on the ice and a boss who calls the cold.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -2182,7 +2352,8 @@
           "x": 9,
           "y": 1,
           "next": [
-            "h1",
+            "ext_0_0",
+            "ext_0_1",
             "s1"
           ],
           "heal": 10
@@ -2191,7 +2362,7 @@
           "id": "h1",
           "type": "boss",
           "name": "The Rime Matron",
-          "x": 10,
+          "x": 14,
           "y": 1,
           "next": [],
           "enemy": {
@@ -2218,7 +2389,7 @@
           "id": "s1",
           "type": "boss",
           "name": "The Pale Sovereign",
-          "x": 10,
+          "x": 14,
           "y": 2,
           "next": [],
           "secret": {
@@ -2306,8 +2477,234 @@
           "x": 9,
           "y": 4,
           "next": [
-            "h1",
+            "ext_0_0",
+            "ext_0_1",
             "s1"
+          ]
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Ice Fishers",
+          "description": "They fish with spears and do not share the hole.",
+          "enemy": {
+            "deck": "base:foe_starter_ysolde",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 8
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 10,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Snow Wolves",
+          "description": "White coats, red mouths.",
+          "enemy": {
+            "deck": "base:foe_starter_garrow",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 8
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 10,
+          "y": 2,
+          "next": [
+            "ext_1_1",
+            "ext_1_0"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Ice Fair",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 11,
+          "y": 0,
+          "next": [
+            "ext_2_0"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 11,
+          "y": 2,
+          "next": [
+            "ext_2_1"
+          ]
+        },
+        {
+          "id": "ext_2_0",
+          "type": "encounter",
+          "name": "Rime Pilgrims",
+          "description": "They walk to the hall to be frozen in honour.",
+          "enemy": {
+            "nexus": 8,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:mourner",
+              "base:mourner",
+              "base:mourner",
+              "base:moth",
+              "base:moth",
+              "base:moth",
+              "base:horror",
+              "base:horror",
+              "base:horror",
+              "base:leech",
+              "base:leech",
+              "base:leech",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:siphon",
+              "base:siphon",
+              "base:siphon",
+              "base:chill",
+              "base:chill",
+              "base:chill",
+              "base:spark",
+              "base:spark",
+              "base:spark",
+              "base:scribe",
+              "base:scribe",
+              "base:scribe"
+            ]
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 12,
+          "y": 0,
+          "next": [
+            "ext_3_0",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_2_1",
+          "type": "elite",
+          "name": "The Hailmaker",
+          "description": "Elite: a shaman who throws the storm.",
+          "enemy": {
+            "nexus": 9,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_shield_wall"
+            ],
+            "personality": "aggressive",
+            "cards": [
+              "base:steppe_hound",
+              "base:steppe_hound",
+              "base:steppe_hound",
+              "base:scarred_veteran",
+              "base:scarred_veteran",
+              "base:scarred_veteran",
+              "base:war_howl",
+              "base:war_howl",
+              "base:war_howl",
+              "base:trial_pit",
+              "base:trial_pit",
+              "base:troll",
+              "base:troll",
+              "base:brute",
+              "base:brute",
+              "base:sanguine_rite",
+              "base:sanguine_rite",
+              "base:blood_tithe",
+              "base:blood_tithe",
+              "base:recruit",
+              "base:recruit",
+              "base:skirmisher",
+              "base:skirmisher"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 12,
+          "y": 2,
+          "next": [
+            "ext_3_1",
+            "ext_3_0"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "healer",
+          "name": "Sauna Hut",
+          "heal": 12,
+          "x": 13,
+          "y": 0,
+          "next": [
+            "h1"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "shop",
+          "name": "Sled Merchant",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 13,
+          "y": 2,
+          "next": [
+            "h1"
           ]
         }
       ],
@@ -2325,7 +2722,7 @@
       "name": "Gearhaven Undercity",
       "difficulty": 3,
       "region": "Gearhaven",
-      "description": "Below the clock city the Brass Foreman keeps the machines running at any cost. A mid-run miniboss guards the way.",
+      "description": "Below the clock city the Brass Foreman keeps the machines running at any cost. Two minibosses guard the way down.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -3337,8 +3734,7 @@
           "y": 0,
           "next": [
             "g1",
-            "wf_event",
-            "hidden_trail"
+            "wf_event"
           ],
           "heal": 10
         },
@@ -3350,8 +3746,7 @@
           "y": 2,
           "next": [
             "g1",
-            "wf_event",
-            "hidden_trail"
+            "wf_event"
           ],
           "enemy": {
             "nexus": 8,
@@ -3395,7 +3790,8 @@
           "x": 8,
           "y": 1,
           "next": [
-            "h1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "reward": {
             "gold": 35
@@ -3405,7 +3801,7 @@
           "id": "h1",
           "type": "boss",
           "name": "The Brass Foreman",
-          "x": 9,
+          "x": 16,
           "y": 1,
           "next": [],
           "enemy": {
@@ -3464,14 +3860,15 @@
           "x": 8,
           "y": 4,
           "next": [
-            "h1"
+            "ext_0_0",
+            "ext_0_1"
           ]
         },
         {
           "id": "hidden_trail",
           "type": "elite",
           "name": "Hidden Trail",
-          "x": 8,
+          "x": 15,
           "y": 5,
           "next": [
             "hidden_boss"
@@ -3522,7 +3919,7 @@
           "id": "hidden_boss",
           "type": "boss",
           "name": "The Clockless Saint",
-          "x": 9,
+          "x": 16,
           "y": 5,
           "next": [],
           "secret": {
@@ -3571,6 +3968,305 @@
           },
           "tier": "epic",
           "description": "A cache someone hid off the road. It appeared because you met its condition."
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Steam Rats",
+          "description": "Rats with brass teeth.",
+          "enemy": {
+            "deck": "base:foe_starter_tamsin",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 9
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 9,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Pipe Fitters",
+          "description": "They fit pipes. And fists.",
+          "enemy": {
+            "deck": "base:foe_starter_skarn",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 9
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 9,
+          "y": 2,
+          "next": [
+            "ext_1_1",
+            "ext_1_0"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Gear Swap",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 10,
+          "y": 0,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 10,
+          "y": 2,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_2_boss",
+          "type": "boss",
+          "name": "The Valve Master",
+          "description": "Mid-boss: she holds the pressure of the whole undercity. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_tamsin",
+            "nexus": 12,
+            "powers": [
+              "base:boss_legion_prefect"
+            ],
+            "personality": "combo"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 11,
+          "y": 1,
+          "next": [
+            "ext_3_0",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "healer",
+          "name": "Coolant Bath",
+          "heal": 12,
+          "x": 12,
+          "y": 0,
+          "next": [
+            "ext_4_0"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "shop",
+          "name": "Brass Bazaar",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 12,
+          "y": 2,
+          "next": [
+            "ext_4_1"
+          ]
+        },
+        {
+          "id": "ext_4_0",
+          "type": "encounter",
+          "name": "Runaway Cart",
+          "description": "The cart is full of angry automatons.",
+          "enemy": {
+            "nexus": 9,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:lab_drone",
+              "base:lab_drone",
+              "base:lab_drone",
+              "base:vat_automaton",
+              "base:vat_automaton",
+              "base:vat_automaton",
+              "base:assimilate",
+              "base:assimilate",
+              "base:assimilate",
+              "base:gene_splice",
+              "base:gene_splice",
+              "base:smith",
+              "base:smith",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:spark",
+              "base:spark",
+              "base:spark",
+              "base:scribe",
+              "base:scribe",
+              "base:scribe"
+            ]
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 13,
+          "y": 0,
+          "next": [
+            "ext_5_0",
+            "ext_5_1"
+          ]
+        },
+        {
+          "id": "ext_4_1",
+          "type": "elite",
+          "name": "The Overseer's Drones",
+          "description": "Elite: drones that never blink.",
+          "enemy": {
+            "nexus": 10,
+            "powers": [
+              "base:elite_shield_wall"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:apprentice_smith",
+              "base:apprentice_smith",
+              "base:apprentice_smith",
+              "base:quench",
+              "base:quench",
+              "base:quench",
+              "base:hearthsteel_hammer",
+              "base:hearthsteel_hammer",
+              "base:hearthsteel_hammer",
+              "base:hearth_smith",
+              "base:hearth_smith",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:oath_plate",
+              "base:oath_plate",
+              "base:oathstone_golem",
+              "base:oathstone_golem",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 13,
+          "y": 2,
+          "next": [
+            "ext_5_1",
+            "ext_5_0"
+          ]
+        },
+        {
+          "id": "ext_5_0",
+          "type": "item",
+          "name": "Tinker's Stall",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 14,
+          "y": 0,
+          "next": [
+            "ext_6_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_5_1",
+          "type": "power",
+          "name": "Tesla Coil",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 14,
+          "y": 2,
+          "next": [
+            "ext_6_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_6_0",
+          "type": "healer",
+          "name": "Clinic Pipe",
+          "heal": 12,
+          "x": 15,
+          "y": 0,
+          "next": [
+            "h1"
+          ]
+        },
+        {
+          "id": "ext_6_1",
+          "type": "power",
+          "name": "Prototype Lab",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 15,
+          "y": 2,
+          "next": [
+            "h1"
+          ]
         }
       ],
       "xp": {
@@ -4559,8 +5255,7 @@
           "y": 0,
           "next": [
             "h1",
-            "h2",
-            "hidden_trail"
+            "h2"
           ],
           "enemy": {
             "nexus": 9,
@@ -4605,8 +5300,7 @@
           "y": 2,
           "next": [
             "h1",
-            "h2",
-            "hidden_trail"
+            "h2"
           ]
         },
         {
@@ -4616,7 +5310,8 @@
           "x": 9,
           "y": 0,
           "next": [
-            "i1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "shop": {
             "cards": 3,
@@ -4630,7 +5325,8 @@
           "x": 9,
           "y": 2,
           "next": [
-            "i1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "heal": 12
         },
@@ -4638,7 +5334,7 @@
           "id": "i1",
           "type": "boss",
           "name": "The Hollow King",
-          "x": 10,
+          "x": 17,
           "y": 1,
           "next": [],
           "enemy": {
@@ -4725,7 +5421,7 @@
           "id": "hidden_trail",
           "type": "elite",
           "name": "Hidden Trail",
-          "x": 9,
+          "x": 16,
           "y": 5,
           "next": [
             "hidden_boss"
@@ -4777,7 +5473,7 @@
           "id": "hidden_boss",
           "type": "boss",
           "name": "The Crown Beneath",
-          "x": 10,
+          "x": 17,
           "y": 5,
           "next": [],
           "secret": {
@@ -4826,6 +5522,282 @@
           },
           "tier": "epic",
           "description": "A cache someone hid off the road. It appeared because you met its condition."
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Bone Sentries",
+          "description": "They stand where they fell.",
+          "enemy": {
+            "deck": "base:foe_starter_mordaunt",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 10
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 10,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Rift Moths",
+          "description": "Drawn to your light.",
+          "enemy": {
+            "deck": "base:foe_starter_gorm",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 10
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 10,
+          "y": 2,
+          "next": [
+            "ext_1_1",
+            "ext_1_0"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Shade Market",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 11,
+          "y": 0,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 11,
+          "y": 2,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_2_boss",
+          "type": "boss",
+          "name": "The Rift Herald",
+          "description": "Mid-boss: the Hollow King's voice in the dark. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_velzhar",
+            "nexus": 13,
+            "powers": [
+              "base:boss_legion_prefect"
+            ],
+            "personality": "control"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 12,
+          "y": 1,
+          "next": [
+            "ext_3_0",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "healer",
+          "name": "Candle Chapel",
+          "heal": 12,
+          "x": 13,
+          "y": 0,
+          "next": [
+            "ext_4_0"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "shop",
+          "name": "Gravekeeper's Stall",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 13,
+          "y": 2,
+          "next": [
+            "ext_4_1"
+          ]
+        },
+        {
+          "id": "ext_4_0",
+          "type": "encounter",
+          "name": "Hollow Knights",
+          "description": "Empty armour that still marches.",
+          "enemy": {
+            "deck": "base:foe_starter_velzhar",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 10
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          },
+          "x": 14,
+          "y": 0,
+          "next": [
+            "ext_5_0",
+            "ext_5_1"
+          ]
+        },
+        {
+          "id": "ext_4_1",
+          "type": "elite",
+          "name": "The King's Gaolers",
+          "description": "Elite: they keep the dead locked in.",
+          "enemy": {
+            "nexus": 11,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_shield_wall"
+            ],
+            "personality": "aggressive",
+            "cards": [
+              "base:gluttonous_grub",
+              "base:gluttonous_grub",
+              "base:gluttonous_grub",
+              "base:feast",
+              "base:feast",
+              "base:feast",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:leech",
+              "base:leech",
+              "base:leech",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 14,
+          "y": 2,
+          "next": [
+            "ext_5_1",
+            "ext_5_0"
+          ]
+        },
+        {
+          "id": "ext_5_0",
+          "type": "item",
+          "name": "Spectral Smith",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 15,
+          "y": 0,
+          "next": [
+            "ext_6_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_5_1",
+          "type": "power",
+          "name": "Rift Crystal",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 15,
+          "y": 2,
+          "next": [
+            "ext_6_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_6_0",
+          "type": "healer",
+          "name": "Spirit Spring",
+          "heal": 12,
+          "x": 16,
+          "y": 0,
+          "next": [
+            "i1"
+          ]
+        },
+        {
+          "id": "ext_6_1",
+          "type": "power",
+          "name": "Soul Lantern",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 16,
+          "y": 2,
+          "next": [
+            "i1"
+          ]
         }
       ],
       "xp": {
@@ -4845,7 +5817,7 @@
       "name": "Crown of Ash",
       "difficulty": 5,
       "region": "Ashfall Keep",
-      "description": "Storm the Ash Tyrant's keep. Two minibosses and a Titanic final boss.",
+      "description": "Storm the Ash Tyrant's keep. Three minibosses and a Titanic final boss.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -5906,8 +6878,7 @@
           "x": 10,
           "y": 1,
           "next": [
-            "j1",
-            "hidden_trail"
+            "j1"
           ],
           "shop": {
             "cards": 3,
@@ -5921,7 +6892,8 @@
           "x": 11,
           "y": 1,
           "next": [
-            "k1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "heal": 15
         },
@@ -5929,7 +6901,7 @@
           "id": "k1",
           "type": "boss",
           "name": "The Ash Tyrant",
-          "x": 12,
+          "x": 19,
           "y": 1,
           "next": [],
           "enemy": {
@@ -6003,7 +6975,7 @@
           "id": "hidden_trail",
           "type": "elite",
           "name": "Hidden Trail",
-          "x": 11,
+          "x": 18,
           "y": 5,
           "next": [
             "hidden_boss"
@@ -6056,7 +7028,7 @@
           "id": "hidden_boss",
           "type": "boss",
           "name": "The Last Ember",
-          "x": 12,
+          "x": 19,
           "y": 5,
           "next": [],
           "secret": {
@@ -6106,6 +7078,306 @@
           },
           "tier": "epic",
           "description": "A cache someone hid off the road. It appeared because you met its condition."
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Moat Lurkers",
+          "description": "Something lives in the moat.",
+          "enemy": {
+            "deck": "base:foe_starter_sorvane",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 12,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Wall Archers",
+          "description": "They shoot from the arrow slits.",
+          "enemy": {
+            "deck": "base:foe_starter_tova",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 12,
+          "y": 2,
+          "next": [
+            "ext_1_2",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Quartermaster's Store",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 13,
+          "y": 0,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 13,
+          "y": 1,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_1_2",
+          "type": "item",
+          "name": "Royal Smithy",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 13,
+          "y": 2,
+          "next": [
+            "ext_2_boss"
+          ]
+        },
+        {
+          "id": "ext_2_boss",
+          "type": "boss",
+          "name": "The Castellan",
+          "description": "Mid-boss: keeper of the inner wall. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_sorvane",
+            "nexus": 14,
+            "powers": [
+              "base:boss_legion_prefect"
+            ],
+            "personality": "defensive"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 14,
+          "y": 1,
+          "next": [
+            "ext_3_0",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "healer",
+          "name": "Chapel Infirmary",
+          "heal": 12,
+          "x": 15,
+          "y": 0,
+          "next": [
+            "ext_4_0"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "shop",
+          "name": "Smuggler's Tunnel",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 15,
+          "y": 2,
+          "next": [
+            "ext_4_1"
+          ]
+        },
+        {
+          "id": "ext_4_0",
+          "type": "encounter",
+          "name": "Gate Ram Crew",
+          "description": "They have a ram and they will use it on you.",
+          "enemy": {
+            "deck": "base:foe_starter_varek",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 16,
+          "y": 0,
+          "next": [
+            "ext_5_0",
+            "ext_5_1"
+          ]
+        },
+        {
+          "id": "ext_4_1",
+          "type": "elite",
+          "name": "The Tyrant's Hounds",
+          "description": "Elite: the tyrant's own pack.",
+          "enemy": {
+            "nexus": 13,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_shield_wall"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 16,
+          "y": 2,
+          "next": [
+            "ext_5_2",
+            "ext_5_1"
+          ]
+        },
+        {
+          "id": "ext_5_0",
+          "type": "power",
+          "name": "Throne Shard",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 17,
+          "y": 0,
+          "next": [
+            "ext_6_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_5_1",
+          "type": "treasure",
+          "name": "Hidden Armoury",
+          "x": 17,
+          "y": 1,
+          "next": [
+            "ext_6_0",
+            "ext_6_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_5_2",
+          "type": "healer",
+          "name": "Courtyard Well",
+          "heal": 10,
+          "x": 17,
+          "y": 2,
+          "next": [
+            "ext_6_1",
+            "ext_6_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_6_0",
+          "type": "healer",
+          "name": "Servants' Hall",
+          "heal": 12,
+          "x": 18,
+          "y": 0,
+          "next": [
+            "k1"
+          ]
+        },
+        {
+          "id": "ext_6_1",
+          "type": "power",
+          "name": "War Room",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 18,
+          "y": 2,
+          "next": [
+            "k1"
+          ]
         }
       ],
       "xp": {
@@ -7007,7 +8279,6 @@
           "next": [
             "e1",
             "e2",
-            "hidden_trail",
             "hidden_cache"
           ]
         },
@@ -7018,7 +8289,8 @@
           "x": 7,
           "y": 0,
           "next": [
-            "f1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "heal": 8
         },
@@ -7029,7 +8301,8 @@
           "x": 7,
           "y": 2,
           "next": [
-            "f1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "enemy": {
             "deck": "base:deck_kael",
@@ -7047,7 +8320,7 @@
           "id": "f1",
           "type": "boss",
           "name": "The Iron Warden",
-          "x": 8,
+          "x": 25,
           "y": 1,
           "next": [],
           "enemy": {
@@ -7090,7 +8363,7 @@
           "id": "hidden_trail",
           "type": "elite",
           "name": "Hidden Trail",
-          "x": 7,
+          "x": 24,
           "y": 5,
           "next": [
             "hidden_boss"
@@ -7118,7 +8391,7 @@
           "id": "hidden_boss",
           "type": "boss",
           "name": "The Cinder Pretender, Crowned",
-          "x": 8,
+          "x": 25,
           "y": 5,
           "next": [],
           "secret": {
@@ -7166,6 +8439,727 @@
           },
           "tier": "epic",
           "description": "A cache someone hid off the road. It appeared because you met its condition."
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Charcoal Burners",
+          "description": "Woodcutters who burn more than wood.",
+          "enemy": {
+            "deck": "base:foe_starter_kael",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 8,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Ash Wolves",
+          "description": "Grey wolves that follow the smoke.",
+          "enemy": {
+            "deck": "base:foe_starter_grask",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 8,
+          "y": 2,
+          "next": [
+            "ext_1_2",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Tinker's Wagon",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 9,
+          "y": 0,
+          "next": [
+            "ext_2_0"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 9,
+          "y": 1,
+          "next": [
+            "ext_2_0",
+            "ext_2_1"
+          ]
+        },
+        {
+          "id": "ext_1_2",
+          "type": "item",
+          "name": "Travelling Smith",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 9,
+          "y": 2,
+          "next": [
+            "ext_2_1",
+            "ext_2_0"
+          ]
+        },
+        {
+          "id": "ext_2_0",
+          "type": "encounter",
+          "name": "Toll Bridge",
+          "description": "Someone has claimed the bridge and wants paying.",
+          "enemy": {
+            "deck": "base:foe_starter_veyra",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 10,
+          "y": 0,
+          "next": [
+            "ext_3_0",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_2_1",
+          "type": "elite",
+          "name": "The Pyre Captain",
+          "description": "Elite: a captain who keeps his torches lit.",
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 13,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_shield_wall"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 10,
+          "y": 2,
+          "next": [
+            "ext_3_2",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "power",
+          "name": "Ember Shrine",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 11,
+          "y": 0,
+          "next": [
+            "ext_4_boss"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "treasure",
+          "name": "Buried Strongbox",
+          "x": 11,
+          "y": 1,
+          "next": [
+            "ext_4_boss"
+          ]
+        },
+        {
+          "id": "ext_3_2",
+          "type": "healer",
+          "name": "Roadside Well",
+          "heal": 10,
+          "x": 11,
+          "y": 2,
+          "next": [
+            "ext_4_boss"
+          ]
+        },
+        {
+          "id": "ext_4_boss",
+          "type": "boss",
+          "name": "The Smoke Matron",
+          "description": "Mid-boss: she rules the burning hills from a cart of embers, and in the nightmare the hills burn back. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_vesna",
+            "nexus": 11,
+            "powers": [
+              "base:boss_legion_prefect"
+            ],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 12,
+          "y": 1,
+          "next": [
+            "ext_5_0",
+            "ext_5_1"
+          ]
+        },
+        {
+          "id": "ext_5_0",
+          "type": "healer",
+          "name": "Shepherd's Hut",
+          "heal": 12,
+          "x": 13,
+          "y": 0,
+          "next": [
+            "ext_6_0"
+          ]
+        },
+        {
+          "id": "ext_5_1",
+          "type": "shop",
+          "name": "Crossroads Stall",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 13,
+          "y": 2,
+          "next": [
+            "ext_6_1"
+          ]
+        },
+        {
+          "id": "ext_6_0",
+          "type": "encounter",
+          "name": "Smoking Barrows",
+          "description": "The old graves are warm.",
+          "enemy": {
+            "deck": "base:foe_starter_aldous",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "x": 14,
+          "y": 0,
+          "next": [
+            "ext_7_0",
+            "ext_7_1"
+          ]
+        },
+        {
+          "id": "ext_6_1",
+          "type": "encounter",
+          "name": "Cinder Pilgrims",
+          "description": "They walk the road barefoot and do not like company.",
+          "enemy": {
+            "deck": "base:foe_starter_vesna",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 14,
+          "y": 2,
+          "next": [
+            "ext_7_2",
+            "ext_7_1"
+          ]
+        },
+        {
+          "id": "ext_7_0",
+          "type": "relic",
+          "name": "Wayside Reliquary",
+          "x": 15,
+          "y": 0,
+          "next": [
+            "ext_8_0"
+          ]
+        },
+        {
+          "id": "ext_7_1",
+          "type": "upgrade",
+          "name": "Whetstone Mill",
+          "description": "Upgrade a card in your deck.",
+          "x": 15,
+          "y": 1,
+          "next": [
+            "ext_8_0",
+            "ext_8_1"
+          ]
+        },
+        {
+          "id": "ext_7_2",
+          "type": "event",
+          "name": "The Gambler's Cup",
+          "description": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+          "event": {
+            "text": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Bet 30 gold",
+                "cost": {
+                  "gold": 30
+                },
+                "outcomes": [
+                  {
+                    "weight": 45,
+                    "label": "win 80 gold",
+                    "text": "The coin was under your cup!",
+                    "reward": {
+                      "gold": 80
+                    }
+                  },
+                  {
+                    "weight": 40,
+                    "label": "get 10 back",
+                    "text": "Close. He tosses you a few coins for your trouble.",
+                    "reward": {
+                      "gold": 10
+                    }
+                  },
+                  {
+                    "weight": 15,
+                    "label": "a relic instead",
+                    "text": "He pays in trinkets instead of coin.",
+                    "reward": {
+                      "choose": "relic",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 15,
+          "y": 2,
+          "next": [
+            "ext_8_1",
+            "ext_8_0"
+          ]
+        },
+        {
+          "id": "ext_8_0",
+          "type": "encounter",
+          "name": "Ember Thieves",
+          "description": "Quick hands and quicker knives.",
+          "enemy": {
+            "deck": "base:starter_hessa",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 13
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 16,
+          "y": 0,
+          "next": [
+            "ext_9_0",
+            "ext_9_1"
+          ]
+        },
+        {
+          "id": "ext_8_1",
+          "type": "elite",
+          "name": "Ash-Cloaked Hunters",
+          "description": "Elite: hunters who wear the ash.",
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 14,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_bloodthirst"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 16,
+          "y": 2,
+          "next": [
+            "ext_9_2",
+            "ext_9_1"
+          ]
+        },
+        {
+          "id": "ext_9_0",
+          "type": "removal",
+          "name": "Bonfire",
+          "description": "Remove cards you no longer want from your deck.",
+          "x": 17,
+          "y": 0,
+          "next": [
+            "ext_10_boss"
+          ]
+        },
+        {
+          "id": "ext_9_1",
+          "type": "power",
+          "name": "Lit Beacon",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 17,
+          "y": 1,
+          "next": [
+            "ext_10_boss"
+          ]
+        },
+        {
+          "id": "ext_9_2",
+          "type": "gold",
+          "name": "Toll Coffer",
+          "reward": {
+            "gold": 35
+          },
+          "x": 17,
+          "y": 2,
+          "next": [
+            "ext_10_boss"
+          ]
+        },
+        {
+          "id": "ext_10_boss",
+          "type": "boss",
+          "name": "The Grey Reeve",
+          "description": "Mid-boss: the road's old lawkeeper, who never forgave a debt. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_aldous",
+            "nexus": 11,
+            "powers": [
+              "base:boss_pass_warden"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 18,
+          "y": 1,
+          "next": [
+            "ext_11_0",
+            "ext_11_1"
+          ]
+        },
+        {
+          "id": "ext_11_0",
+          "type": "healer",
+          "name": "Wayfarer's Rest",
+          "heal": 12,
+          "x": 19,
+          "y": 0,
+          "next": [
+            "ext_12_0"
+          ]
+        },
+        {
+          "id": "ext_11_1",
+          "type": "power",
+          "name": "Forgotten Shrine",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 19,
+          "y": 2,
+          "next": [
+            "ext_12_1"
+          ]
+        },
+        {
+          "id": "ext_12_0",
+          "type": "encounter",
+          "name": "Scorched Mill",
+          "description": "The miller kept his guards when the grain ran out.",
+          "enemy": {
+            "deck": "base:starter_orla",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 13
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 20,
+          "y": 0,
+          "next": [
+            "ext_13_0",
+            "ext_13_1"
+          ]
+        },
+        {
+          "id": "ext_12_1",
+          "type": "encounter",
+          "name": "Road Wardens",
+          "description": "The road's own wardens, long unpaid.",
+          "enemy": {
+            "deck": "base:deck_hollow",
+            "nexus": 13,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "x": 20,
+          "y": 2,
+          "next": [
+            "ext_13_2",
+            "ext_13_1"
+          ]
+        },
+        {
+          "id": "ext_13_0",
+          "type": "shop",
+          "name": "Ash Fair",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 21,
+          "y": 0,
+          "next": [
+            "ext_14_0"
+          ]
+        },
+        {
+          "id": "ext_13_1",
+          "type": "event",
+          "name": "The Hanged Key",
+          "description": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+          "event": {
+            "text": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Take the key (a locked vault may open later)",
+                "flags": [
+                  "brass_key"
+                ],
+                "text": "The key is warm in your hand.",
+                "reward": {
+                  "gold": 5
+                }
+              },
+              {
+                "label": "Melt it down (15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          },
+          "x": 21,
+          "y": 1,
+          "next": [
+            "ext_14_0",
+            "ext_14_1"
+          ]
+        },
+        {
+          "id": "ext_13_2",
+          "type": "item",
+          "name": "Farrier's Forge",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 21,
+          "y": 2,
+          "next": [
+            "ext_14_1",
+            "ext_14_0"
+          ]
+        },
+        {
+          "id": "ext_14_0",
+          "type": "encounter",
+          "name": "Burnt Caravan",
+          "description": "Its guards never stopped guarding.",
+          "enemy": {
+            "deck": "base:deck_kael",
+            "nexus": 13,
+            "personality": "aggressive",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 22,
+          "y": 0,
+          "next": [
+            "ext_15_0",
+            "ext_15_1"
+          ]
+        },
+        {
+          "id": "ext_14_1",
+          "type": "elite",
+          "name": "The Coal Baron's Guard",
+          "description": "Elite: hired steel, well fed.",
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 14,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_undertow"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "relic"
+          },
+          "x": 22,
+          "y": 2,
+          "next": [
+            "ext_15_2",
+            "ext_15_1"
+          ]
+        },
+        {
+          "id": "ext_15_0",
+          "type": "power",
+          "name": "Ancient Altar",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 23,
+          "y": 0,
+          "next": [
+            "ext_16_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_15_1",
+          "type": "treasure",
+          "name": "Fallen Wagon",
+          "x": 23,
+          "y": 1,
+          "next": [
+            "ext_16_0",
+            "ext_16_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_15_2",
+          "type": "healer",
+          "name": "Old Bathhouse",
+          "heal": 10,
+          "x": 23,
+          "y": 2,
+          "next": [
+            "ext_16_1",
+            "ext_16_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_16_0",
+          "type": "healer",
+          "name": "Campfire",
+          "heal": 12,
+          "x": 24,
+          "y": 0,
+          "next": [
+            "f1"
+          ]
+        },
+        {
+          "id": "ext_16_1",
+          "type": "treasure",
+          "name": "Hidden Cellar",
+          "x": 24,
+          "y": 2,
+          "next": [
+            "f1"
+          ]
         }
       ],
       "xp": {
@@ -7207,7 +9201,7 @@
       "name": "Nightmare: Crown of Ash",
       "difficulty": 10,
       "region": "Ashfall Keep",
-      "description": "The keep at full strength. Enemies have +6 Nexus, +1|+1 on every unit and Whetstones on their recruits; the dark bites from round 6.",
+      "description": "The keep at full strength. Enemies have +6 Nexus, +1|+1 on every unit and Whetstones on their recruits; the dark bites from round 6. Five bosses hold the walls.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -8268,8 +10262,7 @@
           "x": 10,
           "y": 1,
           "next": [
-            "j1",
-            "hidden_trail"
+            "j1"
           ],
           "shop": {
             "cards": 3,
@@ -8283,7 +10276,8 @@
           "x": 11,
           "y": 1,
           "next": [
-            "k1"
+            "ext_0_0",
+            "ext_0_1"
           ],
           "heal": 15
         },
@@ -8291,7 +10285,7 @@
           "id": "k1",
           "type": "boss",
           "name": "The Ash Tyrant",
-          "x": 12,
+          "x": 27,
           "y": 1,
           "next": [],
           "enemy": {
@@ -8397,7 +10391,7 @@
           "id": "hidden_trail",
           "type": "elite",
           "name": "Hidden Trail",
-          "x": 11,
+          "x": 26,
           "y": 5,
           "next": [
             "hidden_boss"
@@ -8449,7 +10443,7 @@
           "id": "hidden_boss",
           "type": "boss",
           "name": "The Last Ember, Rekindled",
-          "x": 12,
+          "x": 27,
           "y": 5,
           "next": [],
           "secret": {
@@ -8498,6 +10492,696 @@
           },
           "tier": "epic",
           "description": "A cache someone hid off the road. It appeared because you met its condition."
+        },
+        {
+          "id": "ext_0_0",
+          "type": "encounter",
+          "name": "Moat Lurkers",
+          "description": "Something lives in the moat.",
+          "enemy": {
+            "deck": "base:foe_starter_sorvane",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 12,
+          "y": 0,
+          "next": [
+            "ext_1_0",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_0_1",
+          "type": "encounter",
+          "name": "Wall Archers",
+          "description": "They shoot from the arrow slits.",
+          "enemy": {
+            "deck": "base:foe_starter_tova",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 12,
+          "y": 2,
+          "next": [
+            "ext_1_2",
+            "ext_1_1"
+          ]
+        },
+        {
+          "id": "ext_1_0",
+          "type": "shop",
+          "name": "Quartermaster's Store",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 13,
+          "y": 0,
+          "next": [
+            "ext_2_0"
+          ]
+        },
+        {
+          "id": "ext_1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 13,
+          "y": 1,
+          "next": [
+            "ext_2_0",
+            "ext_2_1"
+          ]
+        },
+        {
+          "id": "ext_1_2",
+          "type": "item",
+          "name": "Royal Smithy",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 13,
+          "y": 2,
+          "next": [
+            "ext_2_1",
+            "ext_2_0"
+          ]
+        },
+        {
+          "id": "ext_2_0",
+          "type": "encounter",
+          "name": "Gate Ram Crew",
+          "description": "They have a ram and they will use it on you.",
+          "enemy": {
+            "deck": "base:foe_starter_varek",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 14,
+          "y": 0,
+          "next": [
+            "ext_3_0",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_2_1",
+          "type": "elite",
+          "name": "The Tyrant's Hounds",
+          "description": "Elite: the tyrant's own pack.",
+          "enemy": {
+            "nexus": 12,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_shield_wall"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 14,
+          "y": 2,
+          "next": [
+            "ext_3_2",
+            "ext_3_1"
+          ]
+        },
+        {
+          "id": "ext_3_0",
+          "type": "power",
+          "name": "Throne Shard",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 15,
+          "y": 0,
+          "next": [
+            "ext_4_boss"
+          ]
+        },
+        {
+          "id": "ext_3_1",
+          "type": "treasure",
+          "name": "Hidden Armoury",
+          "x": 15,
+          "y": 1,
+          "next": [
+            "ext_4_boss"
+          ]
+        },
+        {
+          "id": "ext_3_2",
+          "type": "healer",
+          "name": "Chapel Infirmary",
+          "heal": 10,
+          "x": 15,
+          "y": 2,
+          "next": [
+            "ext_4_boss"
+          ]
+        },
+        {
+          "id": "ext_4_boss",
+          "type": "boss",
+          "name": "The Castellan",
+          "description": "Mid-boss: keeper of the inner wall. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_sorvane",
+            "nexus": 14,
+            "powers": [
+              "base:boss_legion_prefect"
+            ],
+            "personality": "defensive"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 16,
+          "y": 1,
+          "next": [
+            "ext_5_0",
+            "ext_5_1"
+          ]
+        },
+        {
+          "id": "ext_5_0",
+          "type": "healer",
+          "name": "Courtyard Well",
+          "heal": 12,
+          "x": 17,
+          "y": 0,
+          "next": [
+            "ext_6_0"
+          ]
+        },
+        {
+          "id": "ext_5_1",
+          "type": "shop",
+          "name": "Smuggler's Tunnel",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 17,
+          "y": 2,
+          "next": [
+            "ext_6_1"
+          ]
+        },
+        {
+          "id": "ext_6_0",
+          "type": "encounter",
+          "name": "Kitchen Brawlers",
+          "description": "The cooks have cleavers.",
+          "enemy": {
+            "deck": "base:foe_starter_vesna",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "x": 18,
+          "y": 0,
+          "next": [
+            "ext_7_0",
+            "ext_7_1"
+          ]
+        },
+        {
+          "id": "ext_6_1",
+          "type": "encounter",
+          "name": "Stable Guard",
+          "description": "The horses are on their side.",
+          "enemy": {
+            "deck": "base:starter_hessa",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 11
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 18,
+          "y": 2,
+          "next": [
+            "ext_7_2",
+            "ext_7_1"
+          ]
+        },
+        {
+          "id": "ext_7_0",
+          "type": "relic",
+          "name": "Royal Reliquary",
+          "x": 19,
+          "y": 0,
+          "next": [
+            "ext_8_0"
+          ]
+        },
+        {
+          "id": "ext_7_1",
+          "type": "upgrade",
+          "name": "Weapon Master",
+          "description": "Upgrade a card in your deck.",
+          "x": 19,
+          "y": 1,
+          "next": [
+            "ext_8_0",
+            "ext_8_1"
+          ]
+        },
+        {
+          "id": "ext_7_2",
+          "type": "event",
+          "name": "The Gambler's Cup",
+          "description": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+          "event": {
+            "text": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Bet 30 gold",
+                "cost": {
+                  "gold": 30
+                },
+                "outcomes": [
+                  {
+                    "weight": 45,
+                    "label": "win 80 gold",
+                    "text": "The coin was under your cup!",
+                    "reward": {
+                      "gold": 80
+                    }
+                  },
+                  {
+                    "weight": 40,
+                    "label": "get 10 back",
+                    "text": "Close. He tosses you a few coins for your trouble.",
+                    "reward": {
+                      "gold": 10
+                    }
+                  },
+                  {
+                    "weight": 15,
+                    "label": "a relic instead",
+                    "text": "He pays in trinkets instead of coin.",
+                    "reward": {
+                      "choose": "relic",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 19,
+          "y": 2,
+          "next": [
+            "ext_8_1",
+            "ext_8_0"
+          ]
+        },
+        {
+          "id": "ext_8_0",
+          "type": "encounter",
+          "name": "Chapel Zealots",
+          "description": "They pray loudly and hit harder.",
+          "enemy": {
+            "deck": "base:starter_orla",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 20,
+          "y": 0,
+          "next": [
+            "ext_9_boss"
+          ]
+        },
+        {
+          "id": "ext_8_1",
+          "type": "elite",
+          "name": "The Iron Chamberlain",
+          "description": "Elite: he runs the keep, and its guard.",
+          "enemy": {
+            "nexus": 13,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_bloodthirst"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 20,
+          "y": 2,
+          "next": [
+            "ext_9_boss"
+          ]
+        },
+        {
+          "id": "ext_9_boss",
+          "type": "boss",
+          "name": "The Ember Marshal",
+          "description": "Mid-boss: the tyrant's general, burning with loyalty. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:foe_starter_tova",
+            "nexus": 14,
+            "powers": [
+              "base:boss_pass_warden"
+            ],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 21,
+          "y": 1,
+          "next": [
+            "ext_10_0",
+            "ext_10_1"
+          ]
+        },
+        {
+          "id": "ext_10_0",
+          "type": "healer",
+          "name": "Servants' Hall",
+          "heal": 12,
+          "x": 22,
+          "y": 0,
+          "next": [
+            "ext_11_0",
+            "ext_11_1"
+          ]
+        },
+        {
+          "id": "ext_10_1",
+          "type": "power",
+          "name": "War Room",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 22,
+          "y": 2,
+          "next": [
+            "ext_11_1",
+            "ext_11_0"
+          ]
+        },
+        {
+          "id": "ext_11_0",
+          "type": "encounter",
+          "name": "Dungeon Keepers",
+          "description": "Keys on their belts, chains in their hands.",
+          "enemy": {
+            "deck": "base:foe_starter_kael",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 23,
+          "y": 0,
+          "next": [
+            "ext_12_0",
+            "ext_12_1"
+          ]
+        },
+        {
+          "id": "ext_11_1",
+          "type": "encounter",
+          "name": "Ash Sappers",
+          "description": "They mine under the walls.",
+          "enemy": {
+            "deck": "base:foe_starter_grask",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "x": 23,
+          "y": 2,
+          "next": [
+            "ext_12_2"
+          ]
+        },
+        {
+          "id": "ext_12_0",
+          "type": "removal",
+          "name": "Oubliette",
+          "description": "Remove cards you no longer want from your deck.",
+          "x": 24,
+          "y": 0,
+          "next": [
+            "ext_13_0",
+            "ext_13_1"
+          ]
+        },
+        {
+          "id": "ext_12_1",
+          "type": "power",
+          "name": "Forgotten Shrine",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 24,
+          "y": 1,
+          "next": [
+            "ext_13_0"
+          ]
+        },
+        {
+          "id": "ext_12_2",
+          "type": "gold",
+          "name": "Tax Ledgers",
+          "reward": {
+            "gold": 35
+          },
+          "x": 24,
+          "y": 2,
+          "next": [
+            "ext_13_1"
+          ]
+        },
+        {
+          "id": "ext_13_0",
+          "type": "encounter",
+          "name": "Barracks Brawl",
+          "description": "The off-duty guard, awake and angry.",
+          "enemy": {
+            "deck": "base:foe_starter_veyra",
+            "personality": "midrange",
+            "powers": [],
+            "nexus": 12
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 25,
+          "y": 0,
+          "next": [
+            "ext_14_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_13_1",
+          "type": "elite",
+          "name": "The Ash Knights",
+          "description": "Elite: knights sworn in fire.",
+          "enemy": {
+            "nexus": 13,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_undertow"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "relic"
+          },
+          "x": 25,
+          "y": 2,
+          "next": [
+            "ext_14_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "ext_14_0",
+          "type": "healer",
+          "name": "Tower Hideaway",
+          "heal": 12,
+          "x": 26,
+          "y": 0,
+          "next": [
+            "k1"
+          ]
+        },
+        {
+          "id": "ext_14_1",
+          "type": "treasure",
+          "name": "Treasury Vault",
+          "x": 26,
+          "y": 2,
+          "next": [
+            "k1"
+          ]
         }
       ],
       "xp": {

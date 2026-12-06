@@ -353,3 +353,8 @@
   balance pass.
 - Pack foes are not exported to the .astrapack files (Astralab has no enemy line-ups or powers; tools/export_astralab.py
   only carries cards and champions). Studio Champions (an exported pack) has no foes.
+
+## Pack adventures (2026-12-06)
+- Sims at level 30 with all stars: The Thorned Throne (8) is harder than The End of Days (10): 68 vs 84 wins of 145.
+  The Phase 3 balance pass should even them out.
+- Pack adventures carry "foes": "region", which does nothing until PR 139 (pack-themed run-time foes) is merged.

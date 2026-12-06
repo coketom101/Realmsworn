@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:boss_council_decree",
+      "name": "Council Decree",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Your weakest ally gets +1|+1. At half health: Summon a Council Vice President and Hall Monitor.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:council_vice_president"
+            },
+            {
+              "op": "summon",
+              "card": "beyond:hall_monitor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:boss_rain_on_the_blade",
+      "name": "Rain on the Blade",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Deal 1 to the weakest enemy. At half health: Grant all allies Quick Attack and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:boss_mothership_hum",
+      "name": "The Mothership Hums",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Summon a Probe Drone. At half health: Summon a Tractor Saucer. Allies get SpellShield.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:probe_drone"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tractor_saucer"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:boss_high_noon",
+      "name": "High Noon",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Deal 1 to the strongest enemy. At half health: Deal 1 to all enemies. Allies get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:boss_last_waltz",
+      "name": "The Last Waltz",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Revive your last dead ally (Ephemeral). At half health: Allies get Lifesteal. Heal 4 Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:boss_tithe_of_sands",
+      "name": "Tithe of the Sands",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Your weakest ally gets +0|+3. At half health: Summon a Great Sphinx. Heal your Nexus 5.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:great_sphinx"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

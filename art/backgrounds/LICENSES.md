@@ -22,6 +22,19 @@ need no credit and carry no third-party licence. Full-size originals: /mnt/proje
 | rift_below.jpg | The Rift Below |
 | crown_of_ash.jpg | Crown of Ash |
 | nightmare.jpg | Nightmare: The Ashen Road, Nightmare: Crown of Ash |
+| beyond_hikari_festival.jpg | The Hikari School Festival (Hikari Academy) |
+| beyond_moonward_pilgrimage.jpg | Pilgrimage of the Moonward Isles (The Moonward Isles) |
+| beyond_starfall_crash.jpg | The Starfall Crash Site (The Starfall) |
+| beyond_ashfall_last_train.jpg | The Last Train Through Ashfall (The Ashfall Frontier) |
+| beyond_gaslit_masquerade.jpg | The Gaslit Masquerade (The Gaslit Veil) |
+| beyond_necropolis_descent.jpg | Into the Gilded Necropolis (The Gilded Necropolis) |
+| expansion1_uncharted_marches.jpg | The Uncharted Marches (Varrow Marches) |
+| astra_elight_dawn_crusade.jpg | The Dawn Crusade (Order of the Eternal Light) |
+| astra_torment_thorned_throne.jpg | Nightmare: The Thorned Throne (Reign of Torment) |
+| astra_rev_end_of_days.jpg | Nightmare: The End of Days (The Final Revelation) |
+
+The ten pack adventure pictures (2026-12-06, prompts tools/art/art_list/pack_adventures.csv, placed by
+`python tools/pack_adventures.py --art`) are also cut down to the map tiles in art/adventures/.
 
 Found art may be added later (CC0, public domain or the Pixabay Content Licence only; CC-BY only with a
 Credits line). Give such an entry "license", "artist" and "source_url" in backgrounds.json: the Credits screen

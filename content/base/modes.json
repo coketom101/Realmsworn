@@ -8,7 +8,7 @@
       "order": 1,
       "description": "A new random map every time: battles, shops, events and a boss drawn from every adventure you can play.",
       "difficulty": 2,
-      "columns": 7
+      "columns": 10
     },
     {
       "id": "base:mode_daily",
@@ -19,7 +19,7 @@
       "attempts": 1,
       "description": "Everyone gets the same map, battles and rule twist today. One attempt per day; your best result is kept.",
       "difficulty": 3,
-      "columns": 8,
+      "columns": 11,
       "unlock": {
         "adventures_won": 1
       },
@@ -116,7 +116,7 @@
       "seed": "week",
       "description": "A harder map that changes every Monday, with enemy twists picked for the week.",
       "difficulty": 3,
-      "columns": 9,
+      "columns": 13,
       "unlock": {
         "adventures_won": 2
       },
@@ -135,7 +135,7 @@
       "attempts": 3,
       "description": "A long, hard map that changes on the 1st of each month. Enemies play on Hard with two curses picked for the month, and you get one legendary blessing. Three attempts a month.",
       "difficulty": 5,
-      "columns": 10,
+      "columns": 16,
       "unlock": {
         "adventures_won": 3
       },
@@ -218,7 +218,7 @@
       "seed": "week",
       "description": "One of the Nightmare adventures, picked for the week, open to every champion even before you unlock it. Its map and bosses stay as they are; you get one blessing to help.",
       "difficulty": 5,
-      "columns": 9,
+      "columns": 18,
       "unlock": {
         "adventures_won": 3
       },
@@ -263,7 +263,7 @@
       "order": 8,
       "description": "Start with only your champion and build the deck yourself: pick one of three cards, 22 times, then take on a random map. Each offer has one of your champion's own cards and one from its region; you can spend rerolls on new offers.",
       "difficulty": 2,
-      "columns": 7,
+      "columns": 10,
       "picks": 22,
       "champion_copies": 3,
       "unlock": {
@@ -280,7 +280,7 @@
       "champion_offers": 3,
       "description": "Champion draft: the road offers three champions at random and you lead one of them. Then draft the deck card by card, as in the Draft Road. A new set of champions after every run.",
       "difficulty": 2,
-      "columns": 7,
+      "columns": 10,
       "picks": 22,
       "champion_copies": 3,
       "start": {
@@ -298,7 +298,7 @@
       "order": 10,
       "description": "Two champions share one deck: your second champion and its signature cards replace the most common cards of the first.",
       "difficulty": 4,
-      "columns": 9,
+      "columns": 13,
       "unlock": {
         "adventures_won": 2
       }
@@ -309,7 +309,7 @@
       "kind": "trial",
       "description": "Constellation challenge: every champion plays at level 30 with all six stars and every bonus star of the constellation you chose for them, including your own variants. Enemies play on Hard, with more Nexus, and their units enter stronger.",
       "difficulty": 5,
-      "columns": 9,
+      "columns": 13,
       "level": 30,
       "stars": 6,
       "bonus_nodes": true,
@@ -331,7 +331,7 @@
       "kind": "trial",
       "description": "Constellation challenge: no stars, no level rewards and no relics. Just the champion's starter deck on a gentle random map.",
       "difficulty": 1,
-      "columns": 7,
+      "columns": 10,
       "level": 1,
       "stars": 0,
       "relics": false,

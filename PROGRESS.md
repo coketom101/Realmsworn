@@ -2160,3 +2160,51 @@ Gameplay overhaul, Phase 2 content. Thomas: one copy of each champion on the boa
   make_art_list.py), shrunk into art/cards. They ship in the phone art pack like all card art.
 - Tests: tests/suites/champion_spells_all.gd (every champion has a spell in its deck; every spell plays on a plain
   board and calls its champion).
+
+## Longer adventures (2026-12-06, thread "Make adventures longer", gameplay overhaul)
+Thomas asked for much longer adventures, using the inspiration game's lengths per difficulty as the yardstick (it does
+not publish stop counts; its XP per adventure grows about 15x from 1 to 5 stars, and its long maps have a mid-boss at
+about the halfway mark plus extra bosses at the top end).
+- tools/adventure_length.py puts a new stretch of stops (ids `ext_*`) in front of every base adventure's final boss:
+  battle columns (an encounter and, from 2 stars, an elite to pick between), stop columns (2, or 3 from 5 stars, of
+  shop, event, champion item, power, treasure, healer, relic, upgrade, removal, gold), extra mid-bosses (champion item +
+  power, each followed by a rest column) and a rest column before the final boss. The hidden trail and secret boss move
+  to the new end of the road with their tuned enemies kept. Re-runnable (it takes out its own stops first); run it
+  after adventures_batch3 -> wayfarers_batch1 -> run_extras_batch1.
+- Stops on one walk, before -> after: 1 star 9 -> 13, 2 stars 11 -> 15, 3 stars 10 -> 17, 4 stars 11 -> 18,
+  5 stars 13 -> 20, 6 stars 10 -> 21, 7 stars 12 -> 23, Nightmares 9-13 -> 26-28 (four or five bosses on the road).
+  Stops on a whole map: 16-23 -> 24-55.
+- New battle stops reuse enemies of that adventure plus the region's enemy starter decks (least-used first); the enemies
+  thread's foes (PR 139) roll on top at run time. Names and flavour per adventure live in the script (T).
+- Generated maps: MapGenerator takes up to 28 columns and puts a second mid-boss on long maps; mode lengths in
+  modes.json went up (random 10, daily 11, weekly 13, monthly 16, nightmare week 18, drafts 10, double 13, trials 13/10).
+- tools/map_shot.gd draws a whole map zoomed out; tools/simulate_adventure.gd allows 200 steps per run.
+- Sims (enemy=weaker): max-star Nightmares at level 30, old -> new wins of 290: Nightmare Ashen Road 248 -> 235,
+  Ninefold Gauntlet 216 -> 199. Level 1 bots of 580: Ashen Road 230 -> 159, Crown of Ash 208 -> 184, Undercity 42 -> 25.
+  The Phase 3 balance pass tunes these together with the new foes and Nexus.
+
+## Pack adventures (2026-12-06, thread "Make adventures longer", gameplay overhaul part 2)
+Thomas: new content goes to every pack. No bundled pack had an adventure, so tools/pack_adventures.py writes one long
+adventure per Worlds Beyond set, Expansion 1 and each Astralab pack (Studio Champions is not a bundled pack):
+- The Hikari School Festival (2 stars, 15 stops on a walk), Pilgrimage of the Moonward Isles (3, 17), The Starfall
+  Crash (4, 18), The Last Train Through Ashfall (5, 20), The Gaslit Masquerade (6, 21), Descent into the Necropolis
+  (7, 23), The Uncharted Marches (Expansion 1, 5, 20), The Dawn Crusade (Eternal Light, 6, 21), Nightmare: The Thorned
+  Throne (Torment, 8, 26) and Nightmare: The End of Days (Revelation, 10, 28). Maps hold 28-56 stops.
+- Every pack adventure has "foes": "region" (PR 139 rolls run-time foes of its own region, then its pack).
+- Standard structure (power, forced battle, armed support, mid-bosses with item + power, item stops), a trader and
+  library event, a hidden trail with a secret boss, the pack's champions as mid-bosses and final boss, and one new
+  final-boss power per adventure (round-start effect plus a half-health phase; <pack>/powers/pack_adventures.json).
+- Enemy lists: each pack champion's starting deck without champion cards, champion spells and tokens, cut from the
+  strongest card down to the card curve line (1.0, Torment 0.9; a deck of only strong cards, Eternus, borrows its
+  pack's weakest cards). Small packs rotate battles through the mid-bosses' lists. ENEMY_SKIP keeps Malachar's
+  "your opponent draws, then their Nexus burns" cards out of enemy hands.
+- Completion rewards: an adventure may carry its own `rewards` {win, loss}; Progression.apply_run uses it when the
+  economy has no entry for that adventure (a base economy entry cannot name a pack adventure). Validators check it.
+  Unlocks are by wins only, so a pack never names another pack's adventure (packs can be turned off one by one).
+- Pictures: 10 OpenAI paintings ($0.35, medium), cut to map tiles (art/adventures/<pack>--<adv>.jpg) and used as
+  the adventure's screen background (backgrounds.json; the Worlds Beyond ones also cover their region).
+  `python tools/pack_adventures.py --art` places them.
+- Sims (145 champions, level 30, all stars, enemy=weaker): the eight normal adventures 144-145 wins of 145;
+  The End of Days 84; The Thorned Throne 42 at first, 68 after ENEMY_SKIP, deck line 0.9 and 12-point healers.
+- Tests: tests/suites/pack_adventures.gd (structure, walk length, pictures, own rewards, boss powers, a battle of
+  each kind in every adventure).

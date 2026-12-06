@@ -1,0 +1,2093 @@
+{
+  "schema_version": 1,
+  "adventures": [
+    {
+      "id": "expansion1:adv_uncharted_marches",
+      "name": "The Uncharted Marches",
+      "difficulty": 5,
+      "region": "Varrow Marches",
+      "description": "Beyond the nine regions lie the marches no map has finished. Gamblers, glassmakers and a winter that sings wait on the road to the edge.",
+      "any_champion": true,
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa",
+        "base:champ_hollis",
+        "base:champ_vesna",
+        "base:champ_caius",
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu",
+        "base:champ_aldous",
+        "base:champ_mordaunt",
+        "base:champ_corra",
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "boon0"
+        ]
+      },
+      "healer_amount": 8,
+      "foes": "region",
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 5,
+        "rare": 3,
+        "epic": 2,
+        "legendary": 1
+      },
+      "pools": {
+        "cards": [
+          "expansion1:marsh_lantern",
+          "expansion1:bog_gift",
+          "expansion1:wisp_procession",
+          "expansion1:wisp_herder",
+          "expansion1:whispered_promise",
+          "expansion1:midsummer_reveller",
+          "expansion1:hoarfrost_shepherd",
+          "expansion1:turn_of_the_year",
+          "expansion1:spring_sower",
+          "expansion1:harvest_feast",
+          "expansion1:feint_captain",
+          "expansion1:read_the_field",
+          "expansion1:bait_banner",
+          "expansion1:called_shot",
+          "expansion1:pike_sergeant",
+          "expansion1:horn_bearer",
+          "expansion1:steppe_outrider",
+          "expansion1:second_wave_lancer",
+          "expansion1:call_the_riders",
+          "expansion1:sound_the_horn",
+          "expansion1:silvered_footman",
+          "expansion1:mirror_polisher",
+          "expansion1:glass_gaze",
+          "expansion1:shatterpoint",
+          "expansion1:looking_glass_lancer",
+          "expansion1:hall_of_mirrors",
+          "expansion1:apprentice_fitter",
+          "expansion1:kitted_veteran",
+          "expansion1:grindstone_cart",
+          "expansion1:masters_seal",
+          "expansion1:quartermasters_crate",
+          "expansion1:spare_cog",
+          "expansion1:clockspring",
+          "expansion1:wind_up_sparrow",
+          "expansion1:gearwork_tinkerer",
+          "expansion1:overclock",
+          "expansion1:warband_drummer",
+          "expansion1:hammer_the_skins",
+          "expansion1:change_of_tempo",
+          "expansion1:pit_brawler",
+          "expansion1:crowds_roar",
+          "expansion1:kiln_lesson",
+          "expansion1:clay_apprentice",
+          "expansion1:unfired_golem",
+          "expansion1:mirror_glaze",
+          "expansion1:sculptors_patience",
+          "expansion1:wet_ink",
+          "expansion1:inkblade_duelist",
+          "expansion1:salve_seal",
+          "expansion1:ash_seal",
+          "expansion1:doorframe_golem",
+          "expansion1:bead_stringer",
+          "expansion1:four_leaf_pouch",
+          "expansion1:lucky_hound",
+          "expansion1:hedge_charmwife",
+          "expansion1:lucky_streak",
+          "expansion1:wanted_poster",
+          "expansion1:tracker_hound",
+          "expansion1:snare_line",
+          "expansion1:dead_or_alive",
+          "expansion1:bounty_collector",
+          "expansion1:courtier_of_smoke",
+          "expansion1:veiled_duelist",
+          "expansion1:gilded_mask",
+          "expansion1:mask_maker",
+          "expansion1:curtain_call",
+          "expansion1:pact_of_blades",
+          "expansion1:pact_of_plenty",
+          "expansion1:pact_of_stone",
+          "expansion1:tithemarket_bailiff",
+          "expansion1:settle_accounts",
+          "expansion1:grafting_knife",
+          "expansion1:budding_sapling",
+          "expansion1:rootstock_guard",
+          "expansion1:orchard_hound",
+          "expansion1:hundred_branch_tree",
+          "expansion1:netmender",
+          "expansion1:sheepshank_snare",
+          "expansion1:anchor_line",
+          "expansion1:bowline_drill",
+          "expansion1:fishers_gamble",
+          "expansion1:deckhand_twins",
+          "expansion1:call_of_the_twins",
+          "expansion1:half_crown_vow",
+          "expansion1:twin_arrows",
+          "expansion1:twinholt_shieldmaiden",
+          "expansion1:hunt_sworn_ranger",
+          "expansion1:tiptoe_courier",
+          "expansion1:snowfield_decoy",
+          "expansion1:avalanche_horn",
+          "expansion1:quiet_theft",
+          "expansion1:rime_prowler",
+          "expansion1:wyrm_bell",
+          "expansion1:hoard_sentinel",
+          "expansion1:loaded_bone",
+          "expansion1:double_or_nothing",
+          "expansion1:fold",
+          "expansion1:bonecaster_apprentice",
+          "expansion1:high_roller",
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth",
+          "base:waymarker_stone",
+          "base:masons_apprentice",
+          "base:scaffold_crew",
+          "base:foundation_rite",
+          "base:beacon_spire",
+          "base:burn_the_notes",
+          "base:ashreader",
+          "base:kindled_script",
+          "base:cinder_hound",
+          "base:feed_the_flame",
+          "base:glint_dart",
+          "base:lens_adept",
+          "base:glassblower",
+          "base:shatterlight",
+          "base:facet_ward",
+          "base:burrow_scout",
+          "base:whistle_up",
+          "base:burrow_warren",
+          "base:thicket_elder",
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call",
+          "base:ferry_fare",
+          "base:greyward_pilgrim",
+          "base:duskmarrow_collector",
+          "base:ledger_of_years",
+          "base:last_coin",
+          "base:fog_lamb",
+          "base:fog_lullaby",
+          "base:moor_hound",
+          "base:shepherds_crook",
+          "base:herd_the_nightmares",
+          "base:pawn_ticket",
+          "base:keepsake_peddler",
+          "base:heap_of_heirlooms",
+          "base:rainy_day_fund",
+          "base:magpie_fence",
+          "base:interest_due",
+          "base:loose_thread",
+          "base:pattern_apprentice",
+          "base:dream_weft",
+          "base:tapestry_golem",
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden",
+          "base:veincut_initiate",
+          "base:pit_cur",
+          "base:scabmail_knight",
+          "base:bloodsworn_duelist",
+          "base:blood_pledge_squire",
+          "base:gloomsworn_reaver",
+          "base:lash_matron",
+          "base:marrow_drinker",
+          "base:sandpit_veteran",
+          "base:crimson_hemomancer",
+          "base:last_stand_berserker",
+          "base:red_tide_warlord",
+          "base:scarlet_paragon",
+          "base:open_vein",
+          "base:red_oath",
+          "base:bleed_them_dry",
+          "base:blood_price",
+          "base:crimson_frenzy",
+          "base:bleeding_ring",
+          "base:thorned_gauntlet",
+          "base:bloodmad_thrall",
+          "base:grudgeholder",
+          "base:gorebull",
+          "base:wound_for_wound",
+          "base:sworn_second",
+          "base:shieldwall_recruit",
+          "base:dominion_drummer",
+          "base:pikeline_lancer",
+          "base:honor_guard",
+          "base:duel_marshal",
+          "base:banner_captain",
+          "base:legion_quartermaster",
+          "base:twin_blade_adept",
+          "base:dominion_centurion",
+          "base:oathkeeper_knight",
+          "base:legion_tribune",
+          "base:grand_marshal",
+          "base:hold_the_line",
+          "base:gauntlet_thrown",
+          "base:veterans_honor",
+          "base:iron_discipline",
+          "base:sound_the_charge",
+          "base:drill_yard",
+          "base:legion_standard",
+          "base:shield_brother",
+          "base:line_captain",
+          "base:volunteers",
+          "base:siege_ballista",
+          "base:rimeling",
+          "base:hailstone_slinger",
+          "base:rime_totem",
+          "base:frostfang_wolf",
+          "base:rime_stalker",
+          "base:cairn_keeper",
+          "base:glacier_ox",
+          "base:hoarfrost_bulwark",
+          "base:moraine_druid",
+          "base:avalanche_ram",
+          "base:rimebound_watcher",
+          "base:barrow_giant",
+          "base:glacier_matriarch",
+          "base:frozen_grasp",
+          "base:shield_of_rime",
+          "base:hibernate",
+          "base:longest_night",
+          "base:rimefall",
+          "base:hollow_of_winter",
+          "base:glacier_shield",
+          "base:rime_idol",
+          "base:blizzard_phantom",
+          "base:shardhide_mammoth",
+          "base:oath_of_the_pass",
+          "base:brass_mite",
+          "base:formula_student",
+          "base:brass_turret",
+          "base:junkyard_tinkerer",
+          "base:vat_homunculus",
+          "base:scrapheap_construct",
+          "base:arc_lancer",
+          "base:piston_brawler",
+          "base:lexicon_automaton",
+          "base:prototype_seven",
+          "base:clockwork_colossus",
+          "base:tune_up",
+          "base:chain_spark",
+          "base:strip_for_parts",
+          "base:experimental_serum",
+          "base:index_the_archive",
+          "base:grand_calculation",
+          "base:grand_orrery",
+          "base:tinkers_harness",
+          "base:clockwork_footman",
+          "base:gyro_scout",
+          "base:pressure_cannon",
+          "base:ward_matrix",
+          "base:spark_whelp",
+          "base:kiln_guard",
+          "base:hammerhand_courier",
+          "base:molten_charger",
+          "base:lantern_warden",
+          "base:kilnmother",
+          "base:cinder_scholar",
+          "base:furnace_golem",
+          "base:tempered_duelist",
+          "base:steelsworn_breaker",
+          "base:slag_colossus",
+          "base:eternal_flamekeeper",
+          "base:temper",
+          "base:bank_the_coals",
+          "base:kindle_the_vault",
+          "base:masterwork",
+          "base:molten_spill",
+          "base:hammerfall",
+          "base:undying_forge",
+          "base:emberbrand",
+          "base:ashen_votary",
+          "base:cinderfist_raider",
+          "base:anvilback_guardian",
+          "base:flare_up",
+          "base:cinder_spirit",
+          "base:bog_lantern",
+          "base:witherroot_crawler",
+          "base:rot_hound",
+          "base:fen_haunt",
+          "base:nightmare_foal",
+          "base:gibbet_lantern",
+          "base:marrow_witch",
+          "base:blight_leech",
+          "base:gloomcaller",
+          "base:swamp_broodmother",
+          "base:barrow_wight",
+          "base:mourning_bride",
+          "base:drowned_king",
+          "base:bitter_offering",
+          "base:night_terrors",
+          "base:black_bile",
+          "base:rot_and_ruin",
+          "base:bone_choir",
+          "base:charnel_pit",
+          "base:gravebinders_chain",
+          "base:spectral_hound",
+          "base:rotfly_swarm",
+          "base:mire_lurker",
+          "base:wisp_caller",
+          "base:gull_thief",
+          "base:pearl_diver",
+          "base:bilge_rat",
+          "base:brine_swimmer",
+          "base:abyssal_diver",
+          "base:harbor_bruiser",
+          "base:riptide_smuggler",
+          "base:wavebreaker_corsair",
+          "base:tidal_wrangler",
+          "base:barnacle_brute",
+          "base:storm_corsair_captain",
+          "base:trench_leviathan",
+          "base:salvage_the_wreck",
+          "base:harbor_fog",
+          "base:wash_overboard",
+          "base:raid_the_hold",
+          "base:tidal_surge",
+          "base:smugglers_cove",
+          "base:grappling_hook",
+          "base:deckhand_cutthroat",
+          "base:masked_privateer",
+          "base:star_touched_acolyte",
+          "base:ascetic_pilgrim",
+          "base:mirror_sprite",
+          "base:dawnbell_disciple",
+          "base:celestial_cartographer",
+          "base:constellation_seer",
+          "base:mirror_twin",
+          "base:mirrorblade_monk",
+          "base:astral_guardian",
+          "base:starfall_herald",
+          "base:last_astrologer",
+          "base:guiding_star",
+          "base:read_the_heavens",
+          "base:starlance",
+          "base:mirror_image",
+          "base:starlit_veil",
+          "base:meteor_shower",
+          "base:mirror_pool",
+          "base:starforged_circlet",
+          "base:night_owl",
+          "base:cloudstep_monk",
+          "base:heavenly_judgment",
+          "base:moonwell_statue",
+          "base:bramble_shrew",
+          "base:dew_sprite",
+          "base:mossback_toad",
+          "base:herbwife",
+          "base:hedgerow_archer",
+          "base:briar_guardian",
+          "base:root_warden",
+          "base:stonewright",
+          "base:greatantler_stag",
+          "base:warren_matriarch",
+          "base:glenwood_guardian",
+          "base:oakheart_ancient",
+          "base:hearthgreen_elder",
+          "base:overgrowth",
+          "base:shared_supper",
+          "base:bramble_snare",
+          "base:raise_the_hall",
+          "base:wild_hunt",
+          "base:wildflower_meadow",
+          "base:antler_mask",
+          "base:thornback_boar",
+          "base:gnarlwood_sentinel",
+          "base:old_scarecrow",
+          "base:harvest_festival",
+          "base:hedge_wisp",
+          "base:light_fingers",
+          "base:cutpurse",
+          "base:alley_fence",
+          "base:sleight_of_hand",
+          "base:rooftop_lookout",
+          "base:grand_heist",
+          "base:glinting_cut",
+          "base:storm_of_edges",
+          "base:blade_initiate",
+          "base:edge_warden",
+          "base:echo_duelist",
+          "base:veil_squire",
+          "base:stoke",
+          "base:bellows_hand",
+          "base:slagbreaker",
+          "base:let_it_roar",
+          "base:anvil_oath",
+          "base:cinder_ram",
+          "base:seedling_sprite",
+          "base:rot_whisper",
+          "base:verdant_rite",
+          "base:blight_tender",
+          "base:spring_cleansing",
+          "base:heartwood_giant",
+          "base:road_crier",
+          "base:gate_trumpeter",
+          "base:heralds_summons",
+          "base:saga_singer",
+          "base:chronicle_warden",
+          "base:heir_of_the_fallen",
+          "base:last_standard",
+          "base:war_drummer",
+          "base:howling_vanguard",
+          "base:votive_acolyte",
+          "base:ashen_sworn",
+          "base:hope_torchbearer",
+          "base:rally_captain",
+          "base:starlit_witness",
+          "base:dawn_choir",
+          "base:mirror_dancer",
+          "base:phantom_lancer",
+          "base:fading_double",
+          "base:pocket_sage",
+          "base:bookwyrm",
+          "base:tide_warden",
+          "base:riptide_colossus",
+          "base:grieving_blade",
+          "base:vengeful_ironclad",
+          "base:charging_boar",
+          "base:avalanche_rider",
+          "base:bramble_hog",
+          "base:thornback_brute",
+          "base:briar_coat",
+          "base:carrion_crow",
+          "base:bone_picker",
+          "base:smoke_reader",
+          "base:star_chart_sibyl",
+          "base:runeblade_novice",
+          "base:glyph_knight",
+          "base:bitter_contender",
+          "base:feud_hound",
+          "base:sworn_challenger",
+          "base:arena_champion",
+          "base:call_out",
+          "base:blood_feud",
+          "base:burrow_tick",
+          "base:brood_warden",
+          "base:skittering_matron",
+          "base:hive_tyrant",
+          "base:lay_eggs",
+          "base:hatching_swarm",
+          "base:oathsworn_page",
+          "base:order_veteran",
+          "base:knight_errant",
+          "base:banner_of_oaths",
+          "base:oath_renewed",
+          "base:raw_levy",
+          "base:drill_yard_sergeant",
+          "base:levy_captain",
+          "base:garrison_commander",
+          "base:muster_horn",
+          "base:call_to_colours"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well",
+          "base:power_hearthfire",
+          "base:power_sharpened_spears",
+          "base:power_padded_gambeson",
+          "base:power_loose_sparks",
+          "base:power_first_blood",
+          "base:power_watchful_eye",
+          "base:power_spare_whetstone",
+          "base:power_cold_snap",
+          "base:power_scarred_resolve",
+          "base:power_winding_key",
+          "base:power_call_to_arms",
+          "base:power_grave_whispers",
+          "base:power_leaking_satchel",
+          "base:power_light_pockets",
+          "base:power_map_of_the_road",
+          "base:power_rallying_horn",
+          "base:power_twin_fangs",
+          "base:power_living_bulwark",
+          "base:power_arcane_reserve",
+          "base:power_smiths_tithe",
+          "base:power_hoarfrost_veil",
+          "base:power_bloodletter",
+          "base:power_gearwound_heart",
+          "base:power_muster_drums",
+          "base:power_second_wind",
+          "base:power_ink_drinker",
+          "base:power_rummage_sale",
+          "base:power_lantern_of_plenty",
+          "base:power_heralds_banner",
+          "base:power_deep_pockets",
+          "base:power_storm_of_blades",
+          "base:power_unbreaking_oath",
+          "base:power_echoing_verse",
+          "base:power_masterwork_kit",
+          "base:power_white_silence",
+          "base:power_covenant_of_scars",
+          "base:power_hastened_hours",
+          "base:power_endless_column",
+          "base:power_restless_dead",
+          "base:power_unwritten_end",
+          "base:power_cartographers_luck",
+          "base:power_overflowing_well",
+          "base:power_crown_of_conquest",
+          "base:power_everwinter",
+          "base:power_phoenix_ember",
+          "base:power_library_of_ages",
+          "base:power_titans_stride",
+          "base:power_star_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard",
+          "base:relic_rime_pin",
+          "base:relic_glacier_shard",
+          "base:relic_winters_hold",
+          "base:relic_scar_salve",
+          "base:relic_bramble_clasp",
+          "base:relic_martyrs_brand",
+          "base:relic_chalk_circle",
+          "base:relic_inkwell_of_sparks",
+          "base:relic_crown_of_echoes",
+          "base:relic_leather_strap",
+          "base:relic_bellows",
+          "base:relic_starforged_anvil",
+          "base:relic_masons_level",
+          "base:relic_cracked_sundial",
+          "base:relic_ashen_hourglass",
+          "base:relic_rally_whistle",
+          "base:relic_warren_lantern",
+          "base:relic_drowned_bell",
+          "base:relic_grave_lily",
+          "base:relic_mourning_veil",
+          "base:relic_emberheart_reliquary",
+          "base:relic_motheaten_page",
+          "base:relic_silent_quill",
+          "base:relic_unbound_index",
+          "base:relic_tinkers_pouch",
+          "base:relic_scrap_sack",
+          "base:relic_tinderbox",
+          "base:relic_feather_charm",
+          "base:relic_mist_cloak_clasp",
+          "base:relic_skyroad_map",
+          "base:relic_stoneroot_heart",
+          "base:relic_thiefs_glove",
+          "base:relic_borrowed_purse",
+          "base:relic_phantom_quiver",
+          "base:relic_oathstone_ring",
+          "base:relic_banked_coals",
+          "base:relic_splitting_maul",
+          "base:relic_gardeners_shears",
+          "base:relic_rotting_censer",
+          "base:relic_heralds_horn",
+          "base:relic_saga_medallion",
+          "base:relic_briar_bracer",
+          "base:relic_grief_token",
+          "base:relic_omen_candle",
+          "base:relic_scavengers_sack",
+          "base:relic_duelists_tally",
+          "base:relic_brood_jar",
+          "base:relic_order_charter",
+          "base:relic_recruiting_drum"
+        ]
+      },
+      "unlock": {
+        "adventures_won": 3
+      },
+      "xp": {
+        "per_win": 80,
+        "completion": 700
+      },
+      "rewards": {
+        "win": {
+          "fragments": 40,
+          "gemstones": 90,
+          "stardust": 150,
+          "star_crystals": 1
+        },
+        "loss": {
+          "fragments": 4,
+          "gemstones": 15
+        }
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 120
+      },
+      "nodes": [
+        {
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 0,
+          "y": 1,
+          "next": [
+            "a1",
+            "a2"
+          ]
+        },
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Border Stones",
+          "description": "Someone moved them.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:bog_gift",
+              "expansion1:bog_gift",
+              "expansion1:marsh_lantern",
+              "expansion1:marsh_lantern",
+              "expansion1:marsh_lantern",
+              "expansion1:whispered_promise",
+              "expansion1:whispered_promise",
+              "expansion1:whispered_promise",
+              "expansion1:wisp_herder",
+              "expansion1:wisp_herder",
+              "expansion1:wisp_procession",
+              "expansion1:wisp_procession"
+            ],
+            "nexus": 7,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          },
+          "x": 1,
+          "y": 0,
+          "next": [
+            "ally0"
+          ]
+        },
+        {
+          "id": "a2",
+          "type": "encounter",
+          "name": "Masked Fair",
+          "description": "Everyone is in costume.",
+          "enemy": {
+            "cards": [
+              "base:anvil_oath",
+              "base:anvil_oath",
+              "base:brute",
+              "base:brute",
+              "base:brute",
+              "base:cinder_ram",
+              "base:let_it_roar",
+              "base:let_it_roar",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:slagbreaker",
+              "base:slagbreaker",
+              "base:slagbreaker",
+              "base:smith",
+              "base:stoke",
+              "base:stoke",
+              "base:stoke",
+              "expansion1:bog_gift",
+              "expansion1:bog_gift"
+            ],
+            "nexus": 7,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          },
+          "x": 1,
+          "y": 2,
+          "next": [
+            "ally0"
+          ]
+        },
+        {
+          "id": "ally0",
+          "type": "champion",
+          "name": "Sworn Ally",
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          },
+          "x": 2,
+          "y": 1,
+          "next": [
+            "p0_0",
+            "p0_1"
+          ]
+        },
+        {
+          "id": "p0_0",
+          "type": "encounter",
+          "name": "Clay Pits",
+          "description": "Golems in the making.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:troll",
+              "expansion1:horn_bearer",
+              "expansion1:horn_bearer",
+              "expansion1:horn_bearer",
+              "expansion1:second_wave_lancer",
+              "expansion1:second_wave_lancer",
+              "expansion1:second_wave_lancer",
+              "expansion1:sound_the_horn",
+              "expansion1:sound_the_horn",
+              "expansion1:steppe_outrider",
+              "expansion1:steppe_outrider"
+            ],
+            "nexus": 10,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 3,
+          "y": 0,
+          "next": [
+            "p1_0",
+            "p1_1"
+          ]
+        },
+        {
+          "id": "p0_1",
+          "type": "encounter",
+          "name": "Windmill Hill",
+          "description": "The sails cut.",
+          "enemy": {
+            "cards": [
+              "base:arena_champion",
+              "base:ash_guard",
+              "base:ash_guard",
+              "base:bitter_contender",
+              "base:bitter_contender",
+              "base:bitter_contender",
+              "base:blood_feud",
+              "base:blood_feud",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:feud_hound",
+              "base:feud_hound",
+              "base:feud_hound",
+              "base:riposte",
+              "base:sworn_challenger",
+              "base:sworn_challenger",
+              "base:sworn_challenger",
+              "expansion1:bog_gift",
+              "expansion1:bog_gift"
+            ],
+            "nexus": 10,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "x": 3,
+          "y": 2,
+          "next": [
+            "p1_2"
+          ]
+        },
+        {
+          "id": "p1_0",
+          "type": "shop",
+          "name": "Pedlar's Fair",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 4,
+          "y": 0,
+          "next": [
+            "p2_0",
+            "p2_1"
+          ]
+        },
+        {
+          "id": "p1_1",
+          "type": "event",
+          "name": "Duelist's Circle",
+          "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+          "event": {
+            "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Step into the ring (a battle for a rare power)",
+                "fight": {
+                  "name": "The Undefeated",
+                  "enemy": {
+                    "deck": "base:deck_sennet",
+                    "nexus": 10,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "midrange"
+                  },
+                  "reward": {
+                    "gold": 20,
+                    "choose": "power",
+                    "min_rarity": "rare"
+                  }
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 4,
+          "y": 1,
+          "next": [
+            "p2_0"
+          ]
+        },
+        {
+          "id": "p1_2",
+          "type": "item",
+          "name": "Village Smith",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 4,
+          "y": 2,
+          "next": [
+            "p2_1"
+          ]
+        },
+        {
+          "id": "p2_0",
+          "type": "encounter",
+          "name": "Orchard Raid",
+          "description": "Hounds in the apple trees.",
+          "enemy": {
+            "cards": [
+              "base:call_to_colours",
+              "base:call_to_colours",
+              "base:drill_yard_sergeant",
+              "base:drill_yard_sergeant",
+              "base:drill_yard_sergeant",
+              "base:duelist",
+              "base:duelist",
+              "base:garrison_commander",
+              "base:levy_captain",
+              "base:levy_captain",
+              "base:levy_captain",
+              "base:muster_horn",
+              "base:muster_horn",
+              "base:raw_levy",
+              "base:raw_levy",
+              "base:raw_levy",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:skirmisher"
+            ],
+            "nexus": 10,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 5,
+          "y": 0,
+          "next": [
+            "p3_0",
+            "p3_1"
+          ]
+        },
+        {
+          "id": "p2_1",
+          "type": "elite",
+          "name": "The Kitted Veterans",
+          "description": "Elite: soldiers who carry everything.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:apprentice_fitter",
+              "expansion1:apprentice_fitter",
+              "expansion1:apprentice_fitter",
+              "expansion1:grindstone_cart",
+              "expansion1:grindstone_cart",
+              "expansion1:kitted_veteran",
+              "expansion1:kitted_veteran",
+              "expansion1:masters_seal",
+              "expansion1:masters_seal",
+              "expansion1:masters_seal",
+              "expansion1:quartermasters_crate",
+              "expansion1:quartermasters_crate"
+            ],
+            "nexus": 11,
+            "personality": "midrange",
+            "powers": [
+              "base:elite_shield_wall"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 5,
+          "y": 2,
+          "next": [
+            "wf_trader"
+          ]
+        },
+        {
+          "id": "p3_0",
+          "type": "power",
+          "name": "Standing Stone",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 6,
+          "y": 0,
+          "next": [
+            "p4_boss"
+          ]
+        },
+        {
+          "id": "p3_1",
+          "type": "treasure",
+          "name": "Smuggler's Stash",
+          "x": 6,
+          "y": 1,
+          "next": [
+            "p4_boss"
+          ]
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "Wandering Quartermaster",
+          "trader": "base:trader_quartermaster",
+          "description": "An old soldier with a mule full of supplies, and no questions.",
+          "x": 6,
+          "y": 2,
+          "next": [
+            "p4_boss"
+          ]
+        },
+        {
+          "id": "p4_boss",
+          "type": "boss",
+          "name": "Corisande Pike",
+          "description": "Mid-boss: she bets on every fight, and she cheats. Beat it for a champion item and a power.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:troll",
+              "expansion1:bait_banner",
+              "expansion1:bait_banner",
+              "expansion1:called_shot",
+              "expansion1:called_shot",
+              "expansion1:corisande",
+              "expansion1:corisande",
+              "expansion1:feint_captain",
+              "expansion1:feint_captain",
+              "expansion1:feint_captain",
+              "expansion1:pike_sergeant",
+              "expansion1:pike_sergeant",
+              "expansion1:pike_sergeant",
+              "expansion1:read_the_field",
+              "expansion1:read_the_field",
+              "expansion1:read_the_field"
+            ],
+            "nexus": 13,
+            "powers": [
+              "base:boss_legion_prefect"
+            ],
+            "personality": "boss"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 7,
+          "y": 1,
+          "next": [
+            "p5_0",
+            "p5_1"
+          ]
+        },
+        {
+          "id": "p5_0",
+          "type": "healer",
+          "name": "Way Inn",
+          "heal": 12,
+          "x": 8,
+          "y": 0,
+          "next": [
+            "p6_0",
+            "p6_1"
+          ]
+        },
+        {
+          "id": "p5_1",
+          "type": "shop",
+          "name": "Border Market",
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          },
+          "x": 8,
+          "y": 2,
+          "next": [
+            "p6_1",
+            "p6_0"
+          ]
+        },
+        {
+          "id": "p6_0",
+          "type": "encounter",
+          "name": "Riverboat Gamble",
+          "description": "The dice are loaded.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:edge_warden",
+              "base:edge_warden",
+              "base:knight_errant",
+              "base:oath_renewed",
+              "base:oath_renewed",
+              "base:order_veteran",
+              "base:order_veteran",
+              "base:order_veteran",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:veil_squire",
+              "expansion1:bog_gift",
+              "expansion1:bog_gift"
+            ],
+            "nexus": 10,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 9,
+          "y": 0,
+          "next": [
+            "p7_0",
+            "p7_1"
+          ]
+        },
+        {
+          "id": "p6_1",
+          "type": "encounter",
+          "name": "Hedge Witches",
+          "description": "Charms for sale, curses for free.",
+          "enemy": {
+            "cards": [
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:scribe",
+              "base:scribe",
+              "base:spark",
+              "base:spark",
+              "base:spark",
+              "base:troll",
+              "base:troll",
+              "expansion1:clockspring",
+              "expansion1:gearwork_tinkerer",
+              "expansion1:gearwork_tinkerer",
+              "expansion1:gearwork_tinkerer",
+              "expansion1:overclock",
+              "expansion1:overclock",
+              "expansion1:spare_cog",
+              "expansion1:spare_cog",
+              "expansion1:spare_cog",
+              "expansion1:wind_up_sparrow",
+              "expansion1:wind_up_sparrow",
+              "expansion1:wind_up_sparrow"
+            ],
+            "nexus": 10,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 9,
+          "y": 2,
+          "next": [
+            "p7_2"
+          ]
+        },
+        {
+          "id": "p7_0",
+          "type": "relic",
+          "name": "Border Chapel",
+          "x": 10,
+          "y": 0,
+          "next": [
+            "p8_0",
+            "p8_1"
+          ]
+        },
+        {
+          "id": "p7_1",
+          "type": "upgrade",
+          "name": "Drill Field",
+          "description": "Upgrade a card in your deck.",
+          "x": 10,
+          "y": 1,
+          "next": [
+            "p8_0"
+          ]
+        },
+        {
+          "id": "p7_2",
+          "type": "event",
+          "name": "The Gambler's Cup",
+          "description": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+          "event": {
+            "text": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Bet 30 gold",
+                "cost": {
+                  "gold": 30
+                },
+                "outcomes": [
+                  {
+                    "weight": 45,
+                    "label": "win 80 gold",
+                    "text": "The coin was under your cup!",
+                    "reward": {
+                      "gold": 80
+                    }
+                  },
+                  {
+                    "weight": 40,
+                    "label": "get 10 back",
+                    "text": "Close. He tosses you a few coins for your trouble.",
+                    "reward": {
+                      "gold": 10
+                    }
+                  },
+                  {
+                    "weight": 15,
+                    "label": "a relic instead",
+                    "text": "He pays in trinkets instead of coin.",
+                    "reward": {
+                      "choose": "relic",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 10,
+          "y": 2,
+          "next": [
+            "p8_1"
+          ]
+        },
+        {
+          "id": "p8_0",
+          "type": "encounter",
+          "name": "Glassworks",
+          "description": "Hot glass and cold hearts.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:troll",
+              "expansion1:change_of_tempo",
+              "expansion1:change_of_tempo",
+              "expansion1:crowds_roar",
+              "expansion1:crowds_roar",
+              "expansion1:hammer_the_skins",
+              "expansion1:hammer_the_skins",
+              "expansion1:hammer_the_skins",
+              "expansion1:pit_brawler",
+              "expansion1:pit_brawler",
+              "expansion1:pit_brawler",
+              "expansion1:warband_drummer",
+              "expansion1:warband_drummer",
+              "expansion1:warband_drummer"
+            ],
+            "nexus": 11,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "x": 11,
+          "y": 0,
+          "next": [
+            "p9_0",
+            "p9_1"
+          ]
+        },
+        {
+          "id": "p8_1",
+          "type": "elite",
+          "name": "The High Rollers",
+          "description": "Elite: they play for your life.",
+          "enemy": {
+            "cards": [
+              "base:ash_guard",
+              "base:ash_guard",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:bog_gift",
+              "expansion1:bog_gift",
+              "expansion1:kiln_lesson",
+              "expansion1:mirror_glaze",
+              "expansion1:mirror_glaze",
+              "expansion1:sculptors_patience",
+              "expansion1:sculptors_patience"
+            ],
+            "nexus": 12,
+            "personality": "midrange",
+            "powers": [
+              "base:elite_bloodthirst"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "x": 11,
+          "y": 2,
+          "next": [
+            "p9_2"
+          ]
+        },
+        {
+          "id": "p9_0",
+          "type": "removal",
+          "name": "River Ford",
+          "description": "Remove cards you no longer want from your deck.",
+          "x": 12,
+          "y": 0,
+          "next": [
+            "p10_boss"
+          ]
+        },
+        {
+          "id": "p9_1",
+          "type": "power",
+          "name": "Wishing Tree",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 12,
+          "y": 1,
+          "next": [
+            "p10_boss"
+          ]
+        },
+        {
+          "id": "p9_2",
+          "type": "gold",
+          "name": "Toll House",
+          "reward": {
+            "gold": 35
+          },
+          "x": 12,
+          "y": 2,
+          "next": [
+            "p10_boss"
+          ]
+        },
+        {
+          "id": "p10_boss",
+          "type": "boss",
+          "name": "Dorrit Glasswright",
+          "description": "Mid-boss: every piece of glass she makes is a mirror of you. Beat it for a champion item and a power.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:dorrit",
+              "expansion1:dorrit",
+              "expansion1:glass_gaze",
+              "expansion1:glass_gaze",
+              "expansion1:hall_of_mirrors",
+              "expansion1:looking_glass_lancer",
+              "expansion1:looking_glass_lancer",
+              "expansion1:mirror_polisher",
+              "expansion1:mirror_polisher",
+              "expansion1:shatterpoint",
+              "expansion1:shatterpoint",
+              "expansion1:silvered_footman",
+              "expansion1:silvered_footman",
+              "expansion1:silvered_footman"
+            ],
+            "nexus": 14,
+            "powers": [
+              "base:boss_pass_warden"
+            ],
+            "personality": "boss"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 13,
+          "y": 1,
+          "next": [
+            "p11_0",
+            "p11_1"
+          ]
+        },
+        {
+          "id": "p11_0",
+          "type": "healer",
+          "name": "Herb Garden",
+          "heal": 12,
+          "x": 14,
+          "y": 0,
+          "next": [
+            "p12_0",
+            "p12_1"
+          ]
+        },
+        {
+          "id": "p11_1",
+          "type": "power",
+          "name": "Forgotten Shrine",
+          "reward": {
+            "choose": "power"
+          },
+          "x": 14,
+          "y": 2,
+          "next": [
+            "p12_1",
+            "p12_0"
+          ]
+        },
+        {
+          "id": "p12_0",
+          "type": "encounter",
+          "name": "Border Stones II",
+          "description": "Someone moved them.",
+          "enemy": {
+            "cards": [
+              "base:blight_tender",
+              "base:blight_tender",
+              "base:blight_tender",
+              "base:heartwood_giant",
+              "base:ranger",
+              "base:ranger",
+              "base:rot_whisper",
+              "base:rot_whisper",
+              "base:rot_whisper",
+              "base:seedling_sprite",
+              "base:seedling_sprite",
+              "base:seedling_sprite",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:spring_cleansing",
+              "base:spring_cleansing",
+              "base:troll",
+              "base:troll",
+              "base:troll"
+            ],
+            "nexus": 11,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 15,
+          "y": 0,
+          "next": [
+            "p13_0",
+            "p13_1"
+          ]
+        },
+        {
+          "id": "p12_1",
+          "type": "encounter",
+          "name": "Masked Fair II",
+          "description": "Everyone is in costume.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:scribe",
+              "base:scribe",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:spark",
+              "base:spark",
+              "base:troll",
+              "base:troll",
+              "expansion1:ash_seal",
+              "expansion1:doorframe_golem",
+              "expansion1:inkblade_duelist",
+              "expansion1:inkblade_duelist",
+              "expansion1:inkblade_duelist",
+              "expansion1:salve_seal",
+              "expansion1:salve_seal",
+              "expansion1:salve_seal",
+              "expansion1:wet_ink",
+              "expansion1:wet_ink",
+              "expansion1:wet_ink"
+            ],
+            "nexus": 11,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 15,
+          "y": 2,
+          "next": [
+            "p13_2"
+          ]
+        },
+        {
+          "id": "p13_0",
+          "type": "shop",
+          "name": "Wagon Shop",
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          },
+          "x": 16,
+          "y": 0,
+          "next": [
+            "p14_0",
+            "p14_1"
+          ]
+        },
+        {
+          "id": "p13_1",
+          "type": "event",
+          "name": "The Hanged Key",
+          "description": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+          "event": {
+            "text": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Take the key (a locked vault may open later)",
+                "flags": [
+                  "brass_key"
+                ],
+                "text": "The key is warm in your hand.",
+                "reward": {
+                  "gold": 5
+                }
+              },
+              {
+                "label": "Melt it down (15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          },
+          "x": 16,
+          "y": 1,
+          "next": [
+            "p14_0"
+          ]
+        },
+        {
+          "id": "p13_2",
+          "type": "item",
+          "name": "Tinker's Wagon",
+          "description": "Choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          },
+          "x": 16,
+          "y": 2,
+          "next": [
+            "p14_1"
+          ]
+        },
+        {
+          "id": "p14_0",
+          "type": "encounter",
+          "name": "Clay Pits II",
+          "description": "Golems in the making.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:bead_stringer",
+              "expansion1:bead_stringer",
+              "expansion1:bead_stringer",
+              "expansion1:four_leaf_pouch",
+              "expansion1:four_leaf_pouch",
+              "expansion1:four_leaf_pouch",
+              "expansion1:hedge_charmwife",
+              "expansion1:hedge_charmwife",
+              "expansion1:lucky_hound",
+              "expansion1:lucky_hound",
+              "expansion1:lucky_streak",
+              "expansion1:lucky_streak"
+            ],
+            "nexus": 11,
+            "personality": "midrange",
+            "powers": []
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "x": 17,
+          "y": 0,
+          "next": [
+            "p15_0",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "p14_1",
+          "type": "elite",
+          "name": "The Looking-Glass Lancers",
+          "description": "Elite: knights from the other side of the mirror.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:bounty_collector",
+              "expansion1:bounty_collector",
+              "expansion1:dead_or_alive",
+              "expansion1:dead_or_alive",
+              "expansion1:snare_line",
+              "expansion1:snare_line",
+              "expansion1:tracker_hound",
+              "expansion1:tracker_hound",
+              "expansion1:tracker_hound"
+            ],
+            "nexus": 12,
+            "personality": "midrange",
+            "powers": [
+              "base:elite_undertow"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "relic"
+          },
+          "x": 17,
+          "y": 2,
+          "next": [
+            "p15_1",
+            "hidden_trail"
+          ]
+        },
+        {
+          "id": "p15_0",
+          "type": "healer",
+          "name": "Mill Pond",
+          "heal": 12,
+          "x": 18,
+          "y": 0,
+          "next": [
+            "final"
+          ]
+        },
+        {
+          "id": "p15_1",
+          "type": "treasure",
+          "name": "Old Cellar",
+          "x": 18,
+          "y": 2,
+          "next": [
+            "final"
+          ]
+        },
+        {
+          "id": "final",
+          "type": "boss",
+          "name": "Wenna Hushfoot",
+          "description": "Boss: the hush of the last winter, and the wyrm that sleeps in it.",
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "expansion1:avalanche_horn",
+              "expansion1:avalanche_horn",
+              "expansion1:hoard_sentinel",
+              "expansion1:hoard_sentinel",
+              "expansion1:quiet_theft",
+              "expansion1:quiet_theft",
+              "expansion1:quiet_theft",
+              "expansion1:rime_prowler",
+              "expansion1:rime_prowler",
+              "expansion1:snowfield_decoy",
+              "expansion1:snowfield_decoy",
+              "expansion1:tiptoe_courier",
+              "expansion1:tiptoe_courier",
+              "expansion1:tiptoe_courier",
+              "expansion1:wenna",
+              "expansion1:wenna",
+              "expansion1:wyrm_bell",
+              "expansion1:wyrm_bell"
+            ],
+            "nexus": 17,
+            "powers": [
+              "expansion1:boss_wyrm_stirs"
+            ],
+            "personality": "boss"
+          },
+          "reward": {
+            "gold": 60,
+            "choose": "relic"
+          },
+          "x": 19,
+          "y": 1,
+          "next": []
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 18,
+          "y": 3,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "wins": 7
+          },
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:bounty_collector",
+              "expansion1:bounty_collector",
+              "expansion1:dead_or_alive",
+              "expansion1:dead_or_alive",
+              "expansion1:snare_line",
+              "expansion1:snare_line",
+              "expansion1:tracker_hound",
+              "expansion1:tracker_hound",
+              "expansion1:tracker_hound"
+            ],
+            "nexus": 14,
+            "personality": "midrange",
+            "powers": [
+              "base:elite_undertow",
+              "base:secret_trail_warden"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "Almer of the Turning Wheel",
+          "x": 19,
+          "y": 3,
+          "next": [],
+          "secret": {
+            "wins": 7,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "cards": [
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "expansion1:almer",
+              "expansion1:almer",
+              "expansion1:hoarfrost_shepherd",
+              "expansion1:hoarfrost_shepherd",
+              "expansion1:midsummer_reveller",
+              "expansion1:midsummer_reveller",
+              "expansion1:turn_of_the_year",
+              "expansion1:turn_of_the_year",
+              "expansion1:turn_of_the_year"
+            ],
+            "nexus": 19,
+            "powers": [
+              "base:secret_old_tide"
+            ],
+            "personality": "boss"
+          },
+          "reward": {
+            "gold": 110,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: he turns the seasons, and the wheel turns against you. Beat it for an epic relic and a legendary power."
+        }
+      ]
+    }
+  ]
+}

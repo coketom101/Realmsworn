@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_elight:boss_dawn_everlasting",
+      "name": "Dawn Everlasting",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Your weakest ally gets Barrier. At half health: Summon a Choir Angel. Allies get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:choir_angel"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

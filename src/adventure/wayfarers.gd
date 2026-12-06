@@ -385,7 +385,7 @@ func pick(option) -> bool:
 		run.state["fight"] = {"enemy": f.get("enemy", {}).duplicate(true), "reward": f.get("reward", {}).duplicate(true),
 			"name": f.get("name", option.get("label", "Battle"))}
 		run.state["status"] = "combat"
-		run.state["combat"] = {"seed": run.rng.next_int(0x7fffffff), "history": []}
+		run.state["combat"] = {"seed": run.rng.next_int(0x7fffffff), "history": [], "rules": preload("res://src/engine/combat.gd").RULES}
 		run._log("Battle: " + run.state["fight"]["name"])
 		run._sync_rng()
 		return true

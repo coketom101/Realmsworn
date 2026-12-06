@@ -4,7 +4,7 @@
     {
       "id": "beyond:riddle",
       "name": "Riddle",
-      "text": "When summoned: Foresee 2.",
+      "text": "When summoned, Foresee 2, then draw 1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -12,10 +12,28 @@
             {
               "op": "foresee",
               "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_summon",
+            "effects": [
+              {
+                "op": "foresee",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "beyond:sandglass",

@@ -829,6 +829,13 @@ def validate_power_levels(levels, keyword_ids):
                 if k in POWER_NUMBERS:
                     if not isinstance(v, (int, float)) or not 0.1 <= v <= 10:
                         errs.append(f"{lid} {side}: {k} must be a number from 0.1 to 10")
+                elif k == "keyword_rules":
+                    if not isinstance(v, dict):
+                        errs.append(f"{lid} {side}: keyword_rules must be an object")
+                        continue
+                    for rk, rv in v.items():
+                        if rk.count(".") != 1 or not isinstance(rv, int):
+                            errs.append(f"{lid} {side}: keyword rule {rk} must look like \"impact.damage\": 1")
                 elif k == "level_up":
                     for kw in v.get("keywords", []):
                         if kw not in keyword_ids:

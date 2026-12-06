@@ -1467,7 +1467,7 @@ func _attackers(c, p):
 		for d in c.players[foe]["board"]:
 			if pulled.has(d["uid"]) or not c.can_be_pulled(d) or not (c.has_kw(u, "challenger") or c.has_kw(d, "vulnerable")):
 				continue
-			var out = CMath.duel(c, u, d)
+			var out = CMath.duel(c, u, d, Vector2i.ZERO, Vector2i.ZERO, true)
 			var gain = (worth[d["uid"]] if out["blk_dies"] else 0.0) - (worth[u["uid"]] if out["att_dies"] else 0.0)
 			if gain > best_gain:
 				best_gain = gain

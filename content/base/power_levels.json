@@ -5,9 +5,10 @@
       "id": "base:power_story",
       "name": "Story",
       "order": -1,
-      "description": "The relaxed way to play: a sturdier Nexus, stronger champions and spells, faster level-ups, and enemies a little weaker. The default.",
+      "description": "The relaxed way to play: a sturdier Nexus, stronger champions, spells and keywords, faster level-ups, and enemies a little weaker. The default.",
       "player": {"champion_stats": 1.25, "effects": 1.25, "nexus": 1.5, "level_up_needed": 0.75,
-        "level_up": {"power": 1, "health": 1}},
+        "level_up": {"power": 1, "health": 1},
+        "keyword_rules": {"impact.damage": 1, "lifesteal.extra": 1, "overwhelm.extra": 1}},
       "enemy": {"unit_stats": 0.85, "champion_stats": 0.85, "nexus": 0.8}
     },
     {
@@ -24,7 +25,8 @@
       "order": 1,
       "description": "Your champions and cards hit much harder. Enemies grow too, so every fight is bigger.",
       "player": {"unit_stats": 1.5, "champion_stats": 2.0, "effects": 1.5, "power_effects": 1.3333, "nexus": 1.5,
-        "level_up_needed": 0.75, "level_up": {"power": 2, "health": 2, "heal": true}},
+        "level_up_needed": 0.75, "level_up": {"power": 2, "health": 2, "heal": true},
+        "keyword_rules": {"impact.damage": 1, "lifesteal.extra": 1, "overwhelm.extra": 1, "fury.power": 1, "barrier.power": 1, "gloom.power": 1}},
       "enemy": {"unit_stats": 1.2, "champion_stats": 1.2, "effects": 1.2, "nexus": 1.25}
     },
     {
@@ -33,7 +35,9 @@
       "order": 2,
       "description": "A true power fantasy: towering champions, huge spells and star powers, and level-ups that change the battle. Enemies are mighty too.",
       "player": {"unit_stats": 2.0, "champion_stats": 3.0, "effects": 2.0, "power_effects": 1.5, "nexus": 2.0,
-        "level_up_needed": 0.5, "level_up": {"power": 4, "health": 4, "keywords": ["overwhelm"], "heal": true}},
+        "level_up_needed": 0.5, "level_up": {"power": 4, "health": 4, "keywords": ["overwhelm"], "heal": true},
+        "keyword_rules": {"impact.damage": 1, "lifesteal.extra": 1, "overwhelm.extra": 1, "fury.power": 1, "barrier.power": 1,
+          "gloom.power": 1, "tough.amount": 1, "regeneration.grow": 1, "ephemeral.power": 1, "deep.threshold": 5}},
       "enemy": {"unit_stats": 1.4, "champion_stats": 1.4, "effects": 1.4, "nexus": 1.5}
     }
   ]

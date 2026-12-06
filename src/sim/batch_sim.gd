@@ -80,7 +80,8 @@ func _begin(m):
 	var sides = [m["a"], m["b"]]
 	var seats = [sides[_seat_side[0]], sides[_seat_side[1]]]
 	_game = Combat.new(db, seed_value)
-	_game.setup({"player": {"deck": seats[0]["deck"], "nexus": m["nexus"]}, "enemy": {"deck": seats[1]["deck"], "nexus": m["nexus"]}})
+	# Bot games are never replayed, so they always play the current rules (Combat.RULES).
+	_game.setup({"rules": Combat.RULES, "player": {"deck": seats[0]["deck"], "nexus": m["nexus"]}, "enemy": {"deck": seats[1]["deck"], "nexus": m["nexus"]}})
 	_bots = [AIPlayer.new(seats[0].get("style", "midrange"), seats[0].get("level", "normal")),
 		AIPlayer.new(seats[1].get("style", "midrange"), seats[1].get("level", "normal"))]
 	_steps = 0

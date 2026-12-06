@@ -156,14 +156,21 @@ func validate(kind, entry, extra = {}) -> Array:
 					_err("abilities must be a list")
 				else:
 					_abilities(entry["abilities"], extra)
+			if entry.has("abilities_before"):
+				var old = entry["abilities_before"]
+				if typeof(old) != TYPE_DICTIONARY or not old.has("rules") or typeof(old.get("abilities")) != TYPE_ARRAY:
+					_err("abilities_before must be {rules, abilities}")
+				else:
+					_abilities(old["abilities"], extra)
 		_:
 			_err("this content type cannot be checked in game yet")
 	return errors
 
 # id, name, text, abilities; stacking (a count on the unit), harmful (Cleanse removes it),
 # ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}),
-# board_fx (the look a unit with it shows on the board, src/ui/keyword_fx.gd).
-const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth"]
+# board_fx (the look a unit with it shows on the board, src/ui/keyword_fx.gd); abilities_before {rules, abilities}:
+# the abilities it had before that rules version (Combat.keyword_abilities replays older battles with them).
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth", "abilities_before"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)

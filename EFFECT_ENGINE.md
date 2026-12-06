@@ -108,6 +108,24 @@ Added in 0.15 (our own rules, not official ones):
 - support: when attacking, runs its on_support abilities on the ally attacking to its right.
 Keyword texts are our own wording (content/base/keywords.json).
 
+### Keyword buffs (rules version 4 = Combat.KW_RULES, overhaul Phase 3, 2026-12-06)
+tools/keyword_sim.gd measured every keyword in bot battles (each follower of a champion's deck gets the keyword, against
+reference rows of +1|+0 ... +2|+2); the ones far below what cards pay for them got stronger. Battles started under
+rules 1-3 keep the old rules (Combat.rules; engine checks `rules >= KW_RULES` (4); an ability keyword's `abilities_before`).
+Engine-run (combat.gd): Challenger strikes the enemy it pulled first (challenger_first); Fearsome needs blockers with
+4+ Power and Brash 4+ Health (BLOCK_NEEDS_3); Overwhelm adds 1 to every hit on the enemy Nexus (overwhelm_extra);
+Fated grows every time you target it; Hallowed gives the other allies +1|+0 for good; Lurk grows in hand and deck;
+Gloom wakes at 10 or at half the Nexus maximum, whichever is higher (gloom_line); Augment +1|+1; Evolve counts its
+own keywords and needs 5 (EVOLVE_KEYWORDS_3); Attune gives 2 spell mana; Regeneration also grows +0|+1; Fury +2|+2;
+Formidable grows +0|+1 each strike; Vulnerable takes 1 more damage.
+Ability keywords (tools/keyword_buffs.py writes text, abilities and abilities_before in every pack's keyword files):
+Scout +1|+0 when it attacks, Warcry for good, Oathbound +1|+0 when it joins, Mantle takes any ally's keywords,
+Martyr/Inspire also reach champions in hand, Echo of Legend +3|+3, Spellbound +1|+1, Grudge +1|+1, Momentum +1|+1,
+Afterimage copy is not Ephemeral, Undertow returns any blocked follower, Pickpocket steals when it attacks, Omen draws
+1 after Foresee 2; Worlds Beyond Iai 3, Psi -3|-0, Vigil +2|+2, Carrion +2|+0, Riddle as Omen.
+Power Fantasy levels can also give one side keyword rules (`keyword_rules` in power_levels.json, same keys as the
+keyword_rule op): Story makes your Impact, Lifesteal and Overwhelm 1 stronger, Heroic and Mythic more.
+
 ## Keywords batch 1 (stacking, champion keywords, steal, recruit, volley)
 Our own keywords and rules (names, rules and wording are original):
 - Stacking keywords (keywords.json `"stacking": true`) have a count on the unit, shown as "Sunder 3". Counts live in `u["stacks"]`; a card prints them with `"stacks": {"sunder": 2}` (a stacking keyword in `keywords` alone is 1 stack). A permanent `grant_keyword` adds stacks (`amount`, default 1); a temporary or equipment grant adds one while it lasts. Silence clears stacks; transform takes the new card's. `stat_per_stack` ({power, health}) gives stats per stack; `harmful` marks curses that `cleanse` removes; `ai_value` is what the AI thinks one keyword (or stack) is worth.

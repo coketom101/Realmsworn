@@ -239,6 +239,8 @@ class Scorer:
     def __init__(self, db):
         self.db = db
         self.cache = {}
+        self.busy = set()          # cards being scored right now (a card that makes itself scores 0 the second time)
+        self.guard_hits = 0
         self.ally_chosen = False   # the card being scored targets one of your own units
 
     def amount(self, v, notes):
@@ -376,17 +378,25 @@ class Scorer:
 
     def score(self, c, depth=0):
         """(points, notes). Notes name the parts the scorer guessed at."""
-        key = (c["id"], depth > 0)
+        key = (c["id"], depth)   # the depth matters: deeper cards stop scoring what they make
         if key in self.cache:
             return self.cache[key]
-        self.cache[key] = (0.0, set())   # recursion guard
+        if key in self.busy:   # recursion guard
+            self.guard_hits += 1
+            return 0.0, set()
+        self.busy.add(key)
+        hits = self.guard_hits
         outer = self.ally_chosen
         self.ally_chosen = c.get("target") in ("ally_unit",)
         try:
             v, notes = self._score(c, depth)
         finally:
             self.ally_chosen = outer
-        self.cache[key] = (v, notes)
+            self.busy.discard(key)
+        # A score that met the recursion guard depends on which card started the chain, so it is only kept when
+        # this card started it (2026-12-06: a cached partial score made a foe list's average depend on file order).
+        if self.guard_hits == hits or not self.busy:
+            self.cache[key] = (v, notes)
         return v, notes
 
     def _score(self, c, depth):

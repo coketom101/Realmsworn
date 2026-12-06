@@ -43,6 +43,11 @@ const GLOOM_NEXUS = 10
 const EVOLVE_KEYWORDS = 6
 const LEGACY_CAP = 10    # Legacy remembers at most this much extra Power and Health per card
 const VOLLEY_CARD = "base:volley_blade"
+# Rules version. Battles are rebuilt from their seed and moves (resume, undo, match replays), so a battle keeps
+# the rules it started with: config "rules" (missing = 1, the rules before versioning). Raise RULES when a rule
+# change would make old saved moves replay differently, and gate the new behaviour with rules_at_least(n).
+const RULES = 1
+var rules = RULES
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
 const DIN_WAKE = 20      # Din: the sleeping Wyrm wakes when the Din reaches this
 const WYRM_BITE = 6      # ...and deals this much to the Nexus of the player whose card woke it
@@ -56,10 +61,13 @@ func _init(card_db, seed_value = 1):
 	db = card_db
 	rng = Rng.new(seed_value)
 
+func rules_at_least(n) -> bool:
+	return rules >= n
+
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -92,6 +100,7 @@ func setup(config):
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
+	rules = clamp(int(config.get("rules", 1)), 1, RULES)
 	if players[0]["pf"]["level"] != "":
 		_log("Power Fantasy: " + players[0]["pf"]["name"])
 	# config "first": 0 (you, the default), 1 (the enemy) or "random" (decided by the seed)

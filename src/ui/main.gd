@@ -491,6 +491,9 @@ func start_run_battle():
 		run.state["combat"]["power_fantasy"] = power_fantasy()
 	if not run.state["combat"].has("enemy_strength"):
 		run.state["combat"]["enemy_strength"] = enemy_strength()
+	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
+	if not run.state["combat"].has("rules"):
+		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
 	var cfg = run.encounter_config()
 	game = Combat.new(db, run.state["combat"]["seed"])
 	game.setup(cfg)

@@ -158,9 +158,11 @@
     },
     {
       "id": "expansion1:star_wynn_1",
-      "name": "Lucky Start I",
+      "name": "Lucky Start",
       "rarity": "legendary",
-      "text": "Game Start: Add 6 Fortune.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn",
+      "text": "Game Start: Add 5 Fortune. When you cast a spell, add 1 Fortune.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -168,19 +170,29 @@
             {
               "op": "add_counter",
               "counter": "fortune",
-              "amount": 6
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wynn"
+      ]
     },
     {
       "id": "expansion1:star_wynn_3",
       "name": "Lucky Start III",
       "rarity": "legendary",
-      "text": "Game Start: Add 8 Fortune and create a Loaded Bone in hand.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn",
+      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your champions +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -189,42 +201,48 @@
               "op": "add_counter",
               "counter": "fortune",
               "amount": 8
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": 1
             },
             {
-              "op": "create",
-              "card": "expansion1:loaded_bone"
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wynn"
+      ]
     },
     {
       "id": "expansion1:star_wynn_6",
-      "name": "Close Enough",
+      "name": "Double Down",
       "rarity": "legendary",
-      "text": "Round End: If your Fortune is 19 or 20, deal 3 to the enemy Nexus and set Fortune to 0.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn",
+      "text": "Every Jackpot counts twice: Round End: At exactly 21 Fortune, add 1 more Jackpot and deal 5 more to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 3
+              "op": "add_counter",
+              "counter": "jackpots",
+              "amount": 1
             },
             {
-              "op": "add_counter",
-              "counter": "fortune",
-              "amount": {
-                "sub": [
-                  0,
-                  {
-                    "counter": "fortune"
-                  }
-                ]
-              }
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 5
             }
           ],
           "conditions": [
@@ -233,36 +251,28 @@
               "left": {
                 "counter": "fortune"
               },
-              "op": ">=",
-              "right": 19
-            },
-            {
-              "type": "compare",
-              "left": {
-                "counter": "fortune"
-              },
-              "op": "<=",
-              "right": 20
+              "op": "==",
+              "right": 21
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wynn"
+      ]
     },
     {
       "id": "expansion1:star_twins_1",
-      "name": "Twin Bond I",
+      "name": "Twin Bond",
       "rarity": "legendary",
-      "text": "Game Start: Draw Ilka from your deck and add 1 Hunt.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins",
+      "text": "Game Start: Add 1 Guard and 1 Hunt. When an ally blocks, grant your champions +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1,
-              "card": "expansion1:ilka"
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -270,29 +280,36 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_twins"
+      ]
     },
     {
       "id": "expansion1:star_twins_3",
       "name": "Twin Bond III",
       "rarity": "legendary",
-      "text": "Game Start: Draw Corwen and Ilka from your deck and add 2 Hunt.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins",
+      "text": "Game Start: Add 2 Guard and 2 Hunt. When an ally blocks, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1,
-              "card": "expansion1:corwen"
-            },
-            {
-              "op": "draw",
-              "amount": 1,
-              "card": "expansion1:ilka"
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 2
             },
             {
               "op": "add_counter",
@@ -300,16 +317,28 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_twins"
+      ]
     },
     {
       "id": "expansion1:star_twins_6",
       "name": "One Crown",
       "rarity": "legendary",
-      "text": "Round Start: If both twins are on the board, grant them +2|+2.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins",
+      "text": "Round Start: If both twins are on the board, grant your champions +2|+2 and Double Attack this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -320,26 +349,15 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "double_attack",
+              "duration": "round"
             }
           ],
           "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:ilka"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:ilka_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:ilka_3"
-                }
-              ]
-            },
             {
               "type": "any",
               "conditions": [
@@ -356,12 +374,27 @@
                   "card": "expansion1:corwen_3"
                 }
               ]
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
+                }
+              ]
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_twins"
+      ]
     },
     {
       "id": "expansion1:power_the_door",
@@ -552,9 +585,11 @@
     },
     {
       "id": "expansion1:star_orrin_1",
-      "name": "Open Door I",
+      "name": "Open Door",
       "rarity": "legendary",
-      "text": "Game Start: Begin the Door and mark a random sigil.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin",
+      "text": "Game Start: Begin the Door and mark a random sigil. When you cast a spell, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -794,16 +829,26 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_orrin"
+      ]
     },
     {
       "id": "expansion1:star_orrin_3",
       "name": "Open Door III",
       "rarity": "legendary",
-      "text": "Game Start: Begin the Door and mark 2 random sigils.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin",
+      "text": "Game Start: Begin the Door and mark 2 random sigils. When you cast a spell, heal your Nexus 1 and grant your champions +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1272,25 +1317,40 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_orrin"
+      ]
     },
     {
       "id": "expansion1:star_orrin_6",
-      "name": "The Door Opens",
+      "name": "The Door Opens Wide",
       "rarity": "legendary",
-      "text": "Round Start: If 12 or more marks are set, grant your champions Barrier this round.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin",
+      "text": "Round End: If 11 or more marks are set and Orrin is on the board, you win.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "ally_champions",
-              "keyword": "barrier",
-              "duration": "round"
+              "op": "win_game",
+              "reason": "the door opens wide"
             }
           ],
           "conditions": [
@@ -1300,13 +1360,28 @@
                 "counter": "marks"
               },
               "op": ">=",
-              "right": 12
+              "right": 11
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:orrin"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:orrin_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:orrin_3"
+                }
+              ]
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_orrin"
+      ]
     }
   ]
 }

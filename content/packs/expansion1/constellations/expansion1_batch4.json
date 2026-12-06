@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Fresh Stock I",
+          "name": "1 Star: Fresh Stock",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Proven Gear",
+          "name": "4 Stars: Night Shift",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Full Kit",
+          "name": "5 Stars: Kitted Out",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:quartermasters_crate"
-            ],
             "powers": [
               "expansion1:star_gilda_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:gilda",
+                "item": "expansion1:sig_gilda"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Lucky Stitch I",
+          "name": "1 Star: Lucky Stitch",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Safety Net",
+          "name": "2 Stars: Charm Pouch",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Jackpot",
+          "name": "4 Stars: Second Roll",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Silver Lining",
+          "name": "5 Stars: Good Omens",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:lucky_streak"
-            ],
             "powers": [
               "expansion1:star_peregrine_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:peregrine",
+                "item": "expansion1:sig_peregrine"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Twice Blessed",
+          "name": "6 Stars: Born Lucky",
           "kind": "star",
           "star": 6,
           "x": 5,

@@ -194,3 +194,88 @@ func test_signature_items_are_never_offered():
 				completed = true
 				return
 	completed = true
+
+# ---------- Expansion 1 (tools/star_rewrite_exp1.py) ----------
+func _bundled_game(d, powers):
+	var g = Combat.new(d, 7)
+	var filler = []
+	for i in range(30):
+		filler.append("base:recruit")
+	g.setup({"player": {"cards": filler, "powers": powers}, "enemy": {"cards": filler}})
+	g.apply({"type": "mulligan", "player": 0, "indices": []})
+	g.apply({"type": "mulligan", "player": 1, "indices": []})
+	for pl in g.players:
+		pl["hand"] = []
+		pl["gems"] = 10
+		pl["mana"] = 10
+	return g
+
+func test_exp1_every_champion_has_a_signature_item():
+	var d = runner.bundled_db()
+	var prog = Progression.new(d, SaveSystem.new().new_profile("t"))
+	var n = 0
+	for champ in d.champions:
+		if not champ.begins_with("expansion1:"):
+			continue
+		n += 1
+		var card = d.champions[champ]["card"]
+		var c = prog.active_constellation(champ)
+		var ids = []
+		for nd in d.constellations[c]["nodes"]:
+			if nd["kind"] == "star":
+				ids.append(nd["id"])
+		prog.profile["constellations"][c] = ids
+		var found = prog.start_bonuses(champ)["items"].filter(func(p): return p.get("card", "") == card and d.items.has(p["item"]) and d.items[p["item"]].get("archetype", "") == "star_signature")
+		check(found.size() == 1, champ + " carries one signature item at 5 stars")
+	check(n == 27, "all 27 Expansion 1 champions checked (%d)" % n)
+	completed = true
+
+func test_exp1_wynn_card_sharp_and_double_down():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["expansion1:star_wynn_4"])
+	g.players[0]["counters"]["fortune"] = 24
+	fire(g, 0, "round_end")
+	check(int(g.players[0]["counters"]["fortune"]) == 18, "Card Sharp: over 21 drops to 18 (%s)" % g.players[0]["counters"]["fortune"])
+	var h = _bundled_game(d, ["expansion1:star_wynn_6"])
+	h.players[0]["counters"]["fortune"] = 21
+	var nexus = h.players[1]["nexus"]
+	fire(h, 0, "round_end")
+	check(int(h.players[0]["counters"].get("jackpots", 0)) == 1 and h.players[1]["nexus"] == nexus - 5, "Double Down: an extra Jackpot and 5 damage at 21")
+	completed = true
+
+func test_exp1_juniper_and_kesh_rules():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["expansion1:star_juniper_4"])
+	check(int(g.players[0]["counters"].get("cards_played_round", 0)) == 1, "Wound Tight: round 1 starts one card in")
+	runner.end_round(g)
+	check(int(g.players[0]["counters"].get("cards_played_round", 0)) == 1, "and so does the next round")
+	var k = _bundled_game(d, ["expansion1:star_kesh_6"])
+	check(k.would_be_on_beat(0, d.cards["base:recruit"]), "The Whole Pit Sings: any card is On the Beat")
+	completed = true
+
+func test_exp1_quenna_hunted_and_open_season():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["expansion1:star_quenna_4", "expansion1:star_quenna_6"])
+	var e = runner.put(g, 1, "base:troll")
+	fire(g, 0, "round_start")
+	check(g.has_kw(e, "vulnerable"), "Open Season: every enemy is marked")
+	run_effect(g, {"op": "damage", "target": "chosen", "amount": 1}, {"target": e["uid"]})
+	check(e["damage"] == 2, "Hunted: a marked enemy takes 1 more (%d)" % e["damage"])
+	completed = true
+
+func test_exp1_nim_shares_learned_keywords():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["expansion1:star_nim_3", "expansion1:star_nim_6"])
+	var u = runner.put(g, 0, "base:recruit")
+	fire(g, 0, "round_start")
+	check(g.has_kw(u, "tough") and g.has_kw(u, "quick_attack") and g.has_kw(u, "overwhelm"), "Graduation: allies get the keywords Nim learned")
+	check(not g.has_kw(u, "elusive"), "but not ones Nim never learned")
+	completed = true
+
+func test_exp1_ebba_grand_muster():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["expansion1:star_ebba_6"])
+	g.players[0]["board"].clear()
+	fire(g, 0, "round_start")
+	check(g.players[0]["board"].size() == 5, "Grand Muster: recruits up to 5 allies (%d)" % g.players[0]["board"].size())
+	completed = true

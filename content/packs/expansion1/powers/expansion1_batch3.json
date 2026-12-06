@@ -3,33 +3,11 @@
   "powers": [
     {
       "id": "expansion1:star_dagny_1",
-      "name": "Horn Call I",
+      "name": "Horn Call",
       "rarity": "legendary",
-      "text": "Game Start: Summon a Horn-Bearer and add 1 Gallop.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "summon",
-              "card": "expansion1:horn_bearer"
-            },
-            {
-              "op": "add_counter",
-              "counter": "gallops",
-              "amount": 1
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "expansion1:champ_dagny"
-    },
-    {
-      "id": "expansion1:star_dagny_3",
-      "name": "Horn Call III",
-      "rarity": "legendary",
-      "text": "Game Start: Summon a Horn-Bearer and a Steppe Outrider and add 1 Gallop. When an ally attacks, grant it +1|+0 this round (twice each round).",
+      "champion": "expansion1:champ_dagny",
+      "text": "Game Start: Summon a Horn-Bearer and add 1 Gallop. When an ally attacks, grant it +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -37,10 +15,6 @@
             {
               "op": "summon",
               "card": "expansion1:horn_bearer"
-            },
-            {
-              "op": "summon",
-              "card": "expansion1:steppe_outrider"
             },
             {
               "op": "add_counter",
@@ -59,20 +33,53 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_dagny_3",
+      "name": "Horn Call III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_dagny"
+      "champion": "expansion1:champ_dagny",
+      "text": "Game Start: Summon a Horn-Bearer and add 1 Gallop. When an ally attacks, grant it +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:horn_bearer"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expansion1:star_dagny_6",
       "name": "Endless Charge",
       "rarity": "legendary",
-      "text": "When an ally attacks in your second attack of a round, grant it +2|+1 and Overwhelm. The first time an ally strikes the enemy Nexus each round, add 1 Gallop.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dagny",
+      "text": "When an ally attacks, grant it +1|+0 this round for each Gallop you have.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -80,49 +87,32 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "overwhelm",
-              "duration": "permanent"
+              "power": {
+                "counter": "gallops"
+              },
+              "health": 0,
+              "duration": "round"
             }
           ],
           "conditions": [
             {
               "type": "compare",
               "left": {
-                "counter": "attacks_round"
+                "counter": "gallops"
               },
               "op": ">=",
-              "right": 2
+              "right": 1
             }
           ]
-        },
-        {
-          "trigger": "ally_strikes_nexus",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "gallops",
-              "amount": 1
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_dagny"
+      ]
     },
     {
       "id": "expansion1:star_quenna_1",
-      "name": "Price on Their Heads I",
+      "name": "Price on Their Heads",
       "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna",
       "text": "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold.",
       "abilities": [
         {
@@ -150,15 +140,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_quenna"
+      ]
     },
     {
       "id": "expansion1:star_quenna_3",
       "name": "Price on Their Heads III",
       "rarity": "legendary",
-      "text": "Game Start: Add 1 Bounty and create a Dead or Alive in hand. When a marked enemy dies, gain 1 adventure gold and draw 1 (once each round).",
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna",
+      "text": "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -167,15 +157,6 @@
               "op": "add_counter",
               "counter": "bounties",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:dead_or_alive"
             }
           ]
         },
@@ -212,123 +193,76 @@
             "per_round": 1
           }
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_quenna"
+      ]
     },
     {
       "id": "expansion1:star_quenna_6",
       "name": "Open Season",
       "rarity": "legendary",
-      "text": "Round Start: Mark the strongest and the weakest enemy, then deal 1 to each marked enemy.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna",
+      "text": "Round Start: Mark every enemy. When a marked enemy dies, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "strongest_enemy",
-              "keyword": "vulnerable",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "weakest_enemy",
-              "keyword": "vulnerable",
-              "duration": "permanent"
-            },
-            {
-              "op": "damage",
               "target": "all_enemies",
-              "amount": 1,
-              "with_keyword": "vulnerable"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_quenna"
-    },
-    {
-      "id": "expansion1:star_juniper_1",
-      "name": "Tinker's Kit I",
-      "rarity": "legendary",
-      "text": "Game Start: Add 1 Flurry and create a Spare Cog in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "flurries",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "expansion1:spare_cog"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_juniper"
-    },
-    {
-      "id": "expansion1:star_juniper_3",
-      "name": "Tinker's Kit III",
-      "rarity": "legendary",
-      "text": "Game Start: Add 1 Flurry and create a Spare Cog and a Clockspring in hand. Round Start: Create a Spare Cog in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "flurries",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "expansion1:spare_cog"
-            },
-            {
-              "op": "create",
-              "card": "expansion1:clockspring"
+              "keyword": "vulnerable",
+              "duration": "permanent"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_juniper_1",
+      "name": "Tinker's Kit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_juniper",
+      "text": "Game Start: Add 1 Flurry and create a Spare Cog in hand. When you play your 2nd card in a round, grant your champions +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "expansion1:spare_cog"
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_juniper"
-    },
-    {
-      "id": "expansion1:star_juniper_6",
-      "name": "Perpetual Motion",
-      "rarity": "legendary",
-      "text": "When you play your 4th card in a round, refill 2 mana and grant your allies +1|+1 (once a round). The clock never winds down.",
-      "abilities": [
+        },
         {
           "trigger": "card_played",
           "effects": [
             {
-              "op": "refill_mana",
-              "amount": 2
-            },
-            {
               "op": "buff",
-              "target": "all_allies",
+              "target": "ally_champions",
               "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "health": 0,
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -337,17 +271,96 @@
               "left": {
                 "counter": "cards_played_round"
               },
-              "op": ">=",
-              "right": 4
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_juniper_3",
+      "name": "Tinker's Kit III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_juniper",
+      "text": "Game Start: Add 2 Flurries and create a Spare Cog in hand. When you play your 2nd card in a round, grant your champions +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:spare_cog"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_juniper_6",
+      "name": "Perpetual Motion",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_juniper"
+      "champion": "expansion1:champ_juniper",
+      "text": "When you play your 5th card in a round, refill 3 mana, deal 3 to the enemy Nexus and draw 2.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 3
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 5
+            }
+          ]
+        }
+      ]
     }
   ]
 }

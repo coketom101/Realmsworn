@@ -88,60 +88,6 @@ func test_six_star_eternus_malachar_scaling():
 	check(m.players[1]["nexus"] == mn - 3, "Reckoning: 1 for each card the opponent played this round")
 	completed = true
 
-func test_six_star_expansion1():
-	var d = bundled_db()
-	var g = _bundled(d, ["expansion1:star_tansy_6"])
-	g.summon(0, "expansion1:tansy_2")
-	g.events.clear()
-	g.players[1]["deck"].push_front("base:colossus")
-	g.players[1]["deck"].push_front("base:colossus")   # the enemy draws one at Round Start, Tansy filches the next
-	end_round(g)
-	var stolen = g.players[0]["hand"].filter(func(id): return CardDB.base_of(id) == "base:colossus")
-	var total = 0
-	for id in stolen:
-		total += g.card(id)["cost"]
-	# Both steal triggers resolve after both steals, so the reductions land on the newest card (see KNOWN_ISSUES).
-	check(stolen.size() == 2 and total == 14 - 6, "Grand Larceny: levelled Tansy filches from the deck too, and each steal takes 2 off (%d)" % total)
-	var s = _bundled(d, ["expansion1:star_seren_6"])
-	var list = []
-	for i in range(2):
-		list.append({"attacker": put(s, 0, "base:recruit")["uid"]})
-	s.players[0]["attack_token"] = true
-	s.apply({"type": "attack", "player": 0, "attackers": list})
-	check(s.players[0]["board"].filter(func(u): return u["card"] == "base:volley_blade").size() == 2, "Storm of Edges: one blade per attacker")
-	var o = _bundled(d, ["expansion1:star_oriel_6"])
-	var ally = put(o, 0, "base:recruit")
-	var foe = put(o, 1, "base:colossus")
-	end_round(o)
-	end_round(o)
-	check(o.stacks_of(ally, "bloom") == 3 and o.stacks_of(foe, "wither") == 3, "The Long Season: stacks compound (%d, %d)" % [o.stacks_of(ally, "bloom"), o.stacks_of(foe, "wither")])
-	var v = _bundled(d, ["expansion1:star_vessa_6"])
-	run_effect(v, {"op": "summon", "card": "base:broodling"})
-	var b = v.players[0]["board"][0]
-	check(v.stacks_of(b, "brood") == 1 and v.power_of(b) == 2, "Endless Hive: Broodlings get Brood 1 and +1|+0")
-	run_effect(v, {"op": "kill", "target": "chosen"}, {"target": b["uid"]})
-	check(v.players[0]["board"].size() == 1 and v.players[0]["board"][0]["card"] == "base:broodling", "a dying Broodling hatches another")
-	var dn = _bundled(d, ["expansion1:star_dain_6"])
-	dn.players[0]["counters"]["rivals_defeated"] = 6
-	end_round(dn)
-	check(dn.phase == "over" and dn.winner == 0, "Blood Feud: 6 Rivals defeated win")
-	var h = _bundled(d, ["expansion1:star_hallam_6"])
-	var hr = put(h, 0, "base:recruit")
-	end_round(h)
-	check(h.has_kw(hr, "oathbound"), "Oath Eternal: allies get Oathbound")
-	var e = _bundled(d, ["expansion1:star_ebba_6"])
-	e.players[0]["deck"] = ["base:colossus", "base:recruit"]
-	var dead = put(e, 0, "base:brute")
-	run_effect(e, {"op": "kill", "target": "chosen"}, {"target": dead["uid"]})
-	check(e.players[0]["board"].size() == 1 and e.players[0]["board"][0]["card"] == "base:recruit", "The Line Holds: a 4-cost death recruits a cheaper unit")
-	var br = _bundled(d, ["expansion1:star_brannoc_6"])
-	var bu = put(br, 0, "base:recruit")
-	br._broadcast(0, "ally_strikes_nexus", {"event_unit": bu["uid"]})
-	br._broadcast(0, "ally_strikes_nexus", {"event_unit": bu["uid"]})
-	br._resolve_events()
-	check(br.stacks_of(bu, "sunder") == 1, "Wildfire: the first Nexus strike each round arms all allies with Sunder")
-	completed = true
-
 func _bundled(d, powers):
 	var gm = Combat.new(d, 7)
 	var filler = []

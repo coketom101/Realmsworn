@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "expansion1:sig_agathe",
+      "name": "Wickmere Shawl",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_agathe",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Fearsome.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fearsome"
+      ]
+    },
+    {
+      "id": "expansion1:sig_almer",
+      "name": "Pressed Leaf Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_almer",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "expansion1:sig_brannoc",
+      "name": "Coal Gauntlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_brannoc",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "expansion1:sig_corisande",
+      "name": "Reader's Monocle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_corisande",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Challenger.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "challenger"
+      ]
+    },
+    {
+      "id": "expansion1:sig_dagny",
+      "name": "Warhorn Strap",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_dagny",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_dain",
+      "name": "Feud Ring",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_dain",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Fearsome.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fearsome"
+      ]
+    },
+    {
+      "id": "expansion1:sig_dorrit",
+      "name": "Silvered Lens",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_dorrit",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "expansion1:sig_ebba",
+      "name": "Marshal's Sash",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ebba",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "expansion1:sig_gilda",
+      "name": "Master Rivet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_gilda",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "expansion1:sig_hallam",
+      "name": "Oak Signet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_hallam",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Challenger.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "challenger"
+      ]
+    },
+    {
+      "id": "expansion1:sig_juniper",
+      "name": "Mainspring Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_juniper",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "expansion1:sig_kesh",
+      "name": "Pit Drumstick",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_kesh",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_nim",
+      "name": "Kiln Mark",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_nim",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Fury.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fury"
+      ]
+    },
+    {
+      "id": "expansion1:sig_oriel",
+      "name": "Acorn Locket",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_oriel",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "expansion1:sig_orrin",
+      "name": "Seventh Key",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_orrin",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "expansion1:sig_peregrine",
+      "name": "Lucky Thread",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_peregrine",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "expansion1:sig_quenna",
+      "name": "Brass Badge",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_quenna",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_sabine",
+      "name": "Star-Court Fan",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_sabine",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "expansion1:sig_seren",
+      "name": "Mirrorsteel Edge",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_seren",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "expansion1:sig_severine",
+      "name": "Red Quill",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_severine",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Fearsome.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fearsome"
+      ]
+    },
+    {
+      "id": "expansion1:sig_sola",
+      "name": "Grafting Twine",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_sola",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "expansion1:sig_tansy",
+      "name": "Pickpocket's Glove",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_tansy",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_tessaly",
+      "name": "Bowline Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_tessaly",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_twins",
+      "name": "Twin Circlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_twins",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "expansion1:sig_vessa",
+      "name": "Amber Clasp",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_vessa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "expansion1:sig_wenna",
+      "name": "Wyrmscale Cloak",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_wenna",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "expansion1:sig_wynn",
+      "name": "Gambler's Coin",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_wynn",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    }
+  ]
+}

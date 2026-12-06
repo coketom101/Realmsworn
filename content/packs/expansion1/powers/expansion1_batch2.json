@@ -278,9 +278,11 @@
     },
     {
       "id": "expansion1:star_severine_1",
-      "name": "Signed in Red I",
+      "name": "Signed in Red",
       "rarity": "legendary",
-      "text": "Game Start: Create a Pact of Blades in hand and count 1 Oath kept toward Severine's level-up.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine",
+      "text": "Game Start: Create a Pact of Blades in hand and count 1 Oath toward my level-up. Round Start: If you owe a Debt, grant your champions +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -295,16 +297,48 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_severine"
+      ]
     },
     {
       "id": "expansion1:star_severine_3",
       "name": "Signed in Red III",
       "rarity": "legendary",
-      "text": "Game Start: Create a random Pact in hand and count 1 Oath kept toward Severine's level-up. Round Start: If you owe 1 or more Debts, gain 1 spell mana and grant your champions +1|+1 this round.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine",
+      "text": "Game Start: Create a random Pact in hand and count 1 Oath toward my level-up. Round Start: If you owe a Debt, gain 1 spell mana and grant your champions +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -375,15 +409,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_severine"
+      ]
     },
     {
       "id": "expansion1:star_severine_6",
-      "name": "Compound Interest",
+      "name": "All Debts Due",
       "rarity": "legendary",
-      "text": "Round End: Deal 2 to the enemy Nexus for each Debt you owe.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine",
+      "text": "Round End: If you owe all three Debts, deal 7 to the enemy Nexus and grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -391,24 +425,14 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": {
-                "mul": [
-                  2,
-                  {
-                    "add": [
-                      {
-                        "counter": "owes_blood"
-                      },
-                      {
-                        "counter": "owes_hunger"
-                      },
-                      {
-                        "counter": "owes_stone"
-                      }
-                    ]
-                  }
-                ]
-              }
+              "amount": 7
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -428,19 +452,19 @@
                 ]
               },
               "op": ">=",
-              "right": 1
+              "right": 3
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_severine"
+      ]
     },
     {
       "id": "expansion1:star_nim_1",
-      "name": "First Lesson I",
+      "name": "First Lesson",
       "rarity": "legendary",
-      "text": "Game Start: Nim learns Tough (if it doesn't know it yet).",
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim",
+      "text": "Game Start: Nim learns Tough. When an enemy dies, grant your champions +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -479,16 +503,28 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_nim"
+      ]
     },
     {
       "id": "expansion1:star_nim_3",
       "name": "First Lesson III",
       "rarity": "legendary",
-      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm (if it doesn't know them yet).",
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim",
+      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm. When an enemy dies, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -593,19 +629,288 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_nim"
+      ]
     },
     {
       "id": "expansion1:star_nim_6",
-      "name": "Graduate",
+      "name": "Graduation",
       "rarity": "legendary",
-      "text": "Round Start: If Nim has learned 6 or more keywords this adventure, grant all allies +1|+1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim",
+      "text": "Round Start: Your allies get every keyword Nim has learned this round.",
       "abilities": [
         {
           "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_barrier",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "challenger",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_challenger",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_elusive",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "fearsome",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_fearsome",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "lifesteal",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_lifesteal",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_overwhelm",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_quick_attack",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "regeneration",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_regeneration",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "spellshield",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_spellshield",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sola_1",
+      "name": "Grafter's Kit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola",
+      "text": "Game Start: Create a Grafting Knife in hand and add 1 Graft. When you Graft, grant the receiver +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:grafting_knife"
+            },
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sola_3",
+      "name": "Grafter's Kit III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola",
+      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:grafting_knife"
+            },
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sola_6",
+      "name": "Hundred Branches",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola",
+      "text": "When you Graft, grant all allies +1|+1 and draw 1 (draw once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
           "effects": [
             {
               "op": "buff",
@@ -613,109 +918,6 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "add": [
-                  {
-                    "counter": "learned_barrier",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_elusive",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_overwhelm",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_quick_attack",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_lifesteal",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_tough",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_regeneration",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_spellshield",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_fearsome",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_challenger",
-                    "scope": "adventure"
-                  }
-                ]
-              },
-              "op": ">=",
-              "right": 6
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_nim"
-    },
-    {
-      "id": "expansion1:star_sola_1",
-      "name": "Grafter's Kit I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Grafting Knife in hand and add 1 Graft.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:grafting_knife"
-            },
-            {
-              "op": "add_counter",
-              "counter": "grafts",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sola"
-    },
-    {
-      "id": "expansion1:star_sola_3",
-      "name": "Grafter's Kit III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Grafting Knife in hand, summon a Budding Sapling and add 1 Graft. When you Graft, draw 1 (once each round).",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:grafting_knife"
-            },
-            {
-              "op": "summon",
-              "card": "expansion1:budding_sapling"
-            },
-            {
-              "op": "add_counter",
-              "counter": "grafts",
-              "amount": 1
             }
           ]
         },
@@ -731,37 +933,7 @@
             "per_round": 1
           }
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sola"
-    },
-    {
-      "id": "expansion1:star_sola_6",
-      "name": "Six Fruits",
-      "rarity": "legendary",
-      "text": "Round End: Grant your strongest ally +2|+2 and Regeneration.",
-      "abilities": [
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "regeneration",
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sola"
+      ]
     }
   ]
 }

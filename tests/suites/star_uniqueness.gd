@@ -306,31 +306,3 @@ func test_stars_rin_checkmate():
 	gm._settle()
 	check(gm.winner == 0, "6-star: 12 promotions is checkmate")
 	completed = true
-
-func test_stars_expansion1_capstones():
-	var d = runner.bundled_db()
-	# Agathe: a bigger enemy board loses its weakest unit to you.
-	var gm = game(d, ["expansion1:star_agathe_6"])
-	var a = put(gm, 1, "base:recruit")
-	put(gm, 1, "base:duelist")
-	runner.end_round(gm)
-	gm._settle()
-	check(gm.players[0]["board"].any(func(u): return u["uid"] == a["uid"]), "6-star: the weakest enemy wandered over")
-	# Juniper: the 4th card refills 2 mana and grows everyone.
-	gm = game(d, ["expansion1:star_juniper_6"])
-	var ally = put(gm, 0, "base:duelist")
-	var pw = gm.power_of(ally)
-	for i in range(4):
-		check(play(gm, "base:recruit"), "card %d" % (i + 1))
-		gm._settle()
-	check(gm.power_of(ally) == pw + 1, "6-star: +1|+1 on the 4th card: " + str(gm.power_of(ally) - pw))
-	# Almer: every turn of the Wheel grows the team.
-	gm = game(d, ["expansion1:star_almer_6"])
-	ally = put(gm, 0, "base:duelist")
-	pw = gm.power_of(ally)
-	check(play(gm, "expansion1:turn_of_the_year"), "Turn of the Year")
-	if not gm.stack.is_empty():
-		gm.apply({"type": "pass", "player": 1})
-	gm._settle()
-	check(gm.power_of(ally) == pw + 1, "6-star: the Wheel started and the team grew: " + str(gm.power_of(ally) - pw))
-	completed = true

@@ -3,57 +3,11 @@
   "powers": [
     {
       "id": "expansion1:star_tessaly_1",
-      "name": "Spare Rope I",
+      "name": "Spare Rope",
       "rarity": "legendary",
-      "text": "Game Start: Create a Netmender in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:netmender"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "expansion1:champ_tessaly"
-    },
-    {
-      "id": "expansion1:star_tessaly_2",
-      "name": "Fair Wind",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you play a Knot, heal your Nexus 2.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "knot_played",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tessaly"
-    },
-    {
-      "id": "expansion1:star_tessaly_3",
-      "name": "Spare Rope III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Netmender and a Bowline Drill in hand.",
+      "champion": "expansion1:champ_tessaly",
+      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -63,46 +17,75 @@
               "card": "expansion1:netmender"
             },
             {
+              "op": "add_counter",
+              "counter": "knots_played",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tessaly_2",
+      "name": "Fair Wind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tessaly",
+      "text": "Game Start: Gain 1 mana gem and create a Bowline Drill in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
               "op": "create",
               "card": "expansion1:bowline_drill"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tessaly"
+      ]
     },
     {
-      "id": "expansion1:star_tessaly_4",
-      "name": "Sailor's Luck",
+      "id": "expansion1:star_tessaly_3",
+      "name": "Spare Rope III",
       "rarity": "legendary",
-      "text": "The first time you play a Knot each round, draw 1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tessaly",
+      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+0 this round.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:netmender"
+            },
+            {
+              "op": "add_counter",
+              "counter": "knots_played",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "knot_played",
           "effects": [
             {
-              "op": "draw",
+              "op": "refill_mana",
               "amount": 1
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tessaly"
-    },
-    {
-      "id": "expansion1:star_tessaly_5",
-      "name": "Taut Line",
-      "rarity": "legendary",
-      "text": "When you play a Knot, grant your allies +1|+0 this round.",
-      "abilities": [
-        {
-          "trigger": "knot_played",
-          "effects": [
+            },
             {
               "op": "buff",
               "target": "all_allies",
@@ -112,18 +95,18 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tessaly"
+      ]
     },
     {
-      "id": "expansion1:star_tessaly_6",
-      "name": "Never Undone",
+      "id": "expansion1:star_tessaly_4",
+      "name": "Running Line",
       "rarity": "legendary",
-      "text": "Round Start: Knot your two cheapest cards in hand.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tessaly",
+      "text": "Round End: Knot your two cheapest cards in hand.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "knot",
@@ -131,63 +114,55 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_tessaly_5",
+      "name": "Taut Line",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_tessaly"
+      "champion": "expansion1:champ_tessaly",
+      "text": "Tessaly carries Bowline Charm (+1|+1, Quick Attack). When you play a Knot, deal 2 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tessaly_6",
+      "name": "Never Undone",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tessaly",
+      "text": "Your \"when you play a Knot\" effects go off twice.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "echo",
+              "trigger": "knot_played",
+              "amount": 1
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expansion1:star_sabine_1",
-      "name": "Guest List I",
+      "name": "Guest List",
       "rarity": "legendary",
-      "text": "Game Start: Create a Courtier of Smoke in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:courtier_of_smoke"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "expansion1:champ_sabine"
-    },
-    {
-      "id": "expansion1:star_sabine_2",
-      "name": "Powdered Glass",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When one of your Masks shatters, heal your Nexus 1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "mask_shatters",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sabine"
-    },
-    {
-      "id": "expansion1:star_sabine_3",
-      "name": "Guest List III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Courtier of Smoke and a Gilded Mask in hand.",
+      "champion": "expansion1:champ_sabine",
+      "text": "Game Start: Create a Courtier of Smoke in hand and add 1 Ruse. When one of your Masks shatters, grant the real unit +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -197,43 +172,71 @@
               "card": "expansion1:courtier_of_smoke"
             },
             {
+              "op": "add_counter",
+              "counter": "ruses",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabine_2",
+      "name": "Powdered Glass",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabine",
+      "text": "Game Start: Gain 1 mana gem and create a Gilded Mask in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
               "op": "create",
               "card": "expansion1:gilded_mask"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sabine"
+      ]
     },
     {
-      "id": "expansion1:star_sabine_4",
-      "name": "Whispers",
+      "id": "expansion1:star_sabine_3",
+      "name": "Guest List III",
       "rarity": "legendary",
-      "text": "The first time a Mask of yours shatters each round, draw 1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabine",
+      "text": "Game Start: Create a Courtier of Smoke in hand and add 2 Ruses. When one of your Masks shatters, grant the real unit +1|+1.",
       "abilities": [
         {
-          "trigger": "mask_shatters",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "create",
+              "card": "expansion1:courtier_of_smoke"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ruses",
+              "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sabine"
-    },
-    {
-      "id": "expansion1:star_sabine_5",
-      "name": "Unmasked",
-      "rarity": "legendary",
-      "text": "When one of your Masks shatters, grant the real unit +1|+1.",
-      "abilities": [
+          ]
+        },
         {
           "trigger": "mask_shatters",
           "effects": [
@@ -246,29 +249,76 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_sabine_4",
+      "name": "Slippery Guests",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_sabine"
+      "champion": "expansion1:champ_sabine",
+      "text": "Your Masks have Elusive.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "mask"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabine_5",
+      "name": "Applause",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabine",
+      "text": "Sabine carries Star-Court Fan (+1|+1, Elusive). When one of your Masks shatters, grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expansion1:star_sabine_6",
       "name": "The Dance Goes On",
       "rarity": "legendary",
-      "text": "Round Start: Your strongest ally summons a Mask of itself.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabine",
+      "text": "Round Start: Every ally summons a Mask of itself.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "masquerade",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "count": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_sabine"
+      ]
     }
   ]
 }

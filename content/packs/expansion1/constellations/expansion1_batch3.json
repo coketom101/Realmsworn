@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Horn Call I",
+          "name": "1 Star: Horn Call",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Stampede",
+          "name": "4 Stars: Thundering Line",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Thunder of the Steppe",
+          "name": "5 Stars: Steppe Blood",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:sound_the_horn"
-            ],
             "powers": [
               "expansion1:star_dagny_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:dagny",
+                "item": "expansion1:sig_dagny"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Price on Their Heads I",
+          "name": "1 Star: Price on Their Heads",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Dead or Alive",
+          "name": "4 Stars: Hunted",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Every Name Collected",
+          "name": "5 Stars: The Posse",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,11 +351,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:wanted_poster"
-            ],
             "powers": [
               "expansion1:star_quenna_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:quenna",
+                "item": "expansion1:sig_quenna"
+              }
             ]
           }
         },
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Tinker's Kit I",
+          "name": "1 Star: Tinker's Kit",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: The Mainspring",
+          "name": "5 Stars: Clockwork Crew",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,11 +596,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:overclock"
-            ],
             "powers": [
               "expansion1:star_juniper_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:juniper",
+                "item": "expansion1:sig_juniper"
+              }
             ]
           }
         },

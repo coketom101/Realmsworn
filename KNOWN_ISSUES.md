@@ -24,7 +24,7 @@
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
 - Packs: overrides replace whole fields (no partial merges inside effect lists). (A Browse button was added in 0.23.)
 - Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.
-- Graph editors: nodes snap to a grid (constellations x 0-40, y 0-20; maps x 0-60, y 0-20). Map playtests use the adventure's first champion. Economy reward tables (economy.json) are still edited as JSON.
+- Graph editors: nodes snap to a grid (constellations x 0-40, y 0-20; maps x 0-60, y 0-20). Map playtests use the adventure's first champion.
 - Roster batch 1 (0.11) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each): Veyra 13, Ysolde 10, Orla 9, Nerra 6, Kael 4, Corvin 3, Tamsin 3 wins. The AI plays spell-heavy decks (Tamsin) and sacrifice decks (Corvin) poorly, so these numbers understate them.
 - Roster batch 2 (0.12) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each, after one tuning pass): Kaito 9, Grask 9, Sorvane 8, Specimen V 5, Vel'Zhar 4, Gorm 3, Varek 2 wins (batch 1 and the first three in the same range, 2-13). The AI picks challenge targets and sacrifice spells (Feast, Assimilate, Spend the Ranks) simply, so Varek and Gorm look weaker here than they may be.
 - Card items (0.13): a card's rules text is not rewritten for its items (except the countdown number); item names and gems show on the card and full item text in the details. The AI-only simulation always takes the first item offer. There are no item removal or upgrade stops yet, and the AI opponent does not choose items (enemy items are set per battle).
@@ -36,7 +36,7 @@
 - Deckbuilder (0.25): the 40-card, 3-copy and 6-champion limits apply to cards you add; a copied deck keeps whatever it had. Decks that use cards from a pack need that pack enabled and loaded before your own pack (packs load in name order by default, and "custom" comes after the bundled packs). Saving a deck also saves any unsaved studio edits.
 - Cards library (0.24): base cards have no rarity set, so they show as Common; regions come from the champion that owns each card. Only the first 400 matching cards are drawn at once.
 - Astralab packs (0.23): the three bundled packs are much stronger than base content (Aurelian won 20 of 20 simulated Ashen Road runs), because they were balanced against each other in Astralab. Imported champions have no star powers or relics (a plain six-star path of Nexus, gold and healing); add them in the studio. The importer cannot convert passive abilities, castSpell, per-unit counters, filtered journal counts or Fleeting, and lists what it dropped in import_report.txt. The AI does not see abilities that come from pack keywords when it values a card.
-- Pack export (poc-pack JSON) does not carry images; copy the pack folder to share a pack with art. A Windows export must include content/packs (JSON and images) in its export filter.
+- Pack export (2026-12-06) carries every kind, fragment files merged, pictures (the pack's own and the art-folder pictures of its cards, relics, powers, items and keywords) and music. Adventure tiles, backgrounds and scene pictures are not carried (packs have no field for them). Exporting a large pack with art makes a large file (Worlds Beyond: 240 MB, 1,501 pictures; importing it takes about 11 s on a desktop because every picture is checked); "Export without art" makes a small file. A Windows export must include content/packs (JSON and images) in its export filter.
 - The studio edits base content and the user pack only; entries that refer to bundled pack cards are not offered in its pickers.
 - Rules words (0.15): only the effect list that asked for a Foresee or Conjure waits for the choice; other triggers already queued resolve first. Hand changes are lost if a card goes back to the deck. Copies of spells use the original target and fizzle if it is gone. Conjure's pool is every collectible card (no champions or tokens), including champion-specific followers.
 - Balance (0.16): in AI-only simulations Rhoswen wins about half her runs while Tova and Mirela rarely finish; the simulated AI plays both sides, so these numbers only show which champions to look at first.
@@ -342,7 +342,6 @@
 
 ## Overhaul Phase 1 part 1 (2026-12-06)
 - No bundled card uses Siege, Fleeting or the new subtype words yet; the Phase 2 content threads add them.
-- The studio value editor has no form for `subtype_count` and its hand picker no `hand_subtype:` entry (both validate and run).
 
 
 ## Foes and enemy tuning 2 (2026-12-06)

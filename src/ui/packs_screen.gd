@@ -145,10 +145,14 @@ func _pack_row(list, id, order):
 	actions.add_theme_constant_override("h_separation", 6)
 	actions.add_theme_constant_override("v_separation", 6)
 	v.add_child(actions)
-	_small(actions, "Export", func():
-		var ok = pm().export_pack(id, io_path)
-		note = ("Exported %s to %s." % [m["name"], io_path]) if ok else "Could not write %s." % io_path
-		show())
+	# Export carries the pack's pictures and music; "without art" makes a small file of the content alone.
+	for with_art in [true, false]:
+		_small(actions, "Export" if with_art else "Export without art", func():
+			var ok = pm().export_pack(id, io_path, with_art)
+			var got = pm().last_export
+			note = ("Exported %s to %s (%d pictures, %d music files)." % [m["name"], io_path, got.get("pictures", 0), got.get("music", 0)]) \
+				if ok else "Could not write %s." % io_path
+			show()).tooltip_text = "Pictures and music travel in the file" if with_art else "Only the content: a much smaller file"
 	_small(actions, "Duplicate", func():
 		var new_id = _free_id(id + "_copy")
 		_changed(("Copied to %s." % new_id) if pm().duplicate_pack(id, new_id) else "Could not copy the pack."))

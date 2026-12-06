@@ -88,6 +88,32 @@ func test_marks_tab_shows_the_6_star_slot():
 	ui.menus.champion_tab = "relics"
 	completed = true
 
+# One legendary relic per champion (Thomas 2026-12-06): legendaries are game-breaking and carried one at a time.
+func test_one_legendary_relic_per_champion():
+	var prog = Progression.new(db, SaveSystem.new().new_profile("t"))
+	var kael = "base:champ_kael"
+	prog.add_xp(kael, prog.total_xp_for_level(kael, 50))
+	check(prog.loadout(kael).size() == 3, "three free slots")
+	var a = "base:relic_crown_of_echoes"
+	var b = "base:relic_stoneroot_heart"
+	check(db.relics[a]["rarity"] == "legendary" and db.relics[b]["rarity"] == "legendary", "two legendary relics")
+	for rid in [a, b, "base:relic_whetstone"]:
+		prog.grant_relic(rid)
+	check(prog.equip_relic(kael, 0, a), "one legendary equips")
+	check(prog.why_cannot_equip(kael, 1, b) == "Only one legendary relic per champion.", "a second one is refused")
+	check(prog.equip_relic(kael, 1, "base:relic_whetstone"), "other relics still fit beside it")
+	check(prog.equip_relic(kael, 0, b), "a legendary can replace the legendary in its own slot")
+	# an old save that already holds two: only the first goes on adventures
+	prog.profile["loadouts"][kael] = [a, b, ""]
+	var legend = 0
+	for r in prog.equipped_relics(kael):
+		if str(r).begins_with(a) or str(r).begins_with(b):
+			legend += 1
+	check(legend == 1, "only one legendary goes along: %s" % [prog.equipped_relics(kael)])
+	prog.profile["sandbox"] = true
+	check(prog.why_cannot_equip(kael, 1, b) == "", "sandbox may stack them")
+	completed = true
+
 func _named(node, wanted) -> Variant:
 	if node.name == wanted:
 		return node

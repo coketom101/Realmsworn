@@ -2089,3 +2089,5 @@ content threads can write to it:
   both bound powers join adventures. Old saves keep their mark in the 3-star slot. The Marks tab shows the 6-star slot
   once a champion has a 6-star mark (content comes with the Marks rework). tools/champion_marks.py writes 6-star marks
   from rows with "stars": 6. Tests: tests/suites/overhaul_rules4.gd, tests/test_champion_marks.py.
+- One legendary relic per champion (Progression.is_legendary_relic in why_cannot_equip; the signature slot counts;
+  an old save holding two takes only the first into adventures; sandbox may stack them).

@@ -3,28 +3,41 @@
   "powers": [
     {
       "id": "beyond:star_ulshen_1",
-      "name": "First Contact I",
+      "name": "Field Notes",
       "rarity": "legendary",
-      "text": "Game Start: Create a Probe Drone in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: The newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:probe_drone"
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ulshen"
+      ]
     },
     {
       "id": "beyond:star_ulshen_2",
-      "name": "Careful Notes",
+      "name": "Sample Capsule",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. Round End: If you've Studied 3 or more enemies, heal your Nexus 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen",
+      "text": "Game Start: Gain 1 mana gem and create a Sample Capsule in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,42 +45,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "counter_at_least",
-              "counter": "studied",
-              "value": 3
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ulshen"
-    },
-    {
-      "id": "beyond:star_ulshen_3",
-      "name": "First Contact III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Probe Drone and a Sample Capsule in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:probe_drone"
             },
             {
               "op": "create",
@@ -75,41 +52,86 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ulshen"
+      ]
     },
     {
-      "id": "beyond:star_ulshen_4",
-      "name": "Dissection Notes",
+      "id": "beyond:star_ulshen_3",
+      "name": "Field Notes III",
       "rarity": "legendary",
-      "text": "When you create a unit card, it costs 1 less.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The newest card in your hand costs 2 less.",
       "abilities": [
         {
-          "trigger": "card_created",
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
           "effects": [
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ulshen_4",
+      "name": "Deep Scan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen",
+      "text": "When you summon an Alien ally, Study the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
               "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "event_card_type",
-              "card_type": "unit"
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ulshen"
+      ]
     },
     {
       "id": "beyond:star_ulshen_5",
-      "name": "Improved Copies",
+      "name": "Survey Team",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +1|+0 if you've Studied 5 or more enemies.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen",
+      "text": "Ul-Shen carries Probe Lens (+1|+1, Elusive). When you summon an Alien ally, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -124,42 +146,37 @@
           ],
           "conditions": [
             {
-              "type": "counter_at_least",
-              "counter": "studied",
-              "value": 5
+              "type": "event_card_subtype",
+              "subtype": "alien"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ulshen"
+      ]
     },
     {
       "id": "beyond:star_ulshen_6",
-      "name": "Know Thy Enemy",
+      "name": "Total Assimilation",
       "rarity": "legendary",
-      "text": "Round Start: Silence the strongest enemy and Study it; the copy costs 0.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen",
+      "text": "Round Start: Study the strongest enemy. The copy costs 0.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "silence",
+              "op": "create_copy",
               "target": "strongest_enemy"
             },
             {
-              "op": "create_copy",
-              "target": "strongest_enemy"
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 99
             },
             {
               "op": "add_counter",
               "counter": "studied",
               "amount": 1
-            },
-            {
-              "op": "reduce_cost",
-              "cards": "newest_hand_card",
-              "amount": 9
             }
           ],
           "conditions": [
@@ -173,95 +190,26 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ulshen"
+      ]
     },
     {
       "id": "beyond:star_vrell_1",
-      "name": "First Brood I",
+      "name": "Drone Link",
       "rarity": "legendary",
-      "text": "Game Start: Create a Spine Drone in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:spine_drone"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_vrell"
-    },
-    {
-      "id": "beyond:star_vrell_2",
-      "name": "Royal Jelly",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Hive ally, grant it +0|+1.",
+      "champion": "beyond:champ_vrell",
+      "text": "Game Start: Count 1 toward my level-up. When you summon a Drone ally, grant it Hive.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "inherited",
               "amount": 1
             }
           ]
         },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:hive"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_vrell"
-    },
-    {
-      "id": "beyond:star_vrell_3",
-      "name": "First Brood III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Spine Drone and a Carapace Drone in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:spine_drone"
-            },
-            {
-              "op": "create",
-              "card": "beyond:carapace_drone"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_vrell"
-    },
-    {
-      "id": "beyond:star_vrell_4",
-      "name": "One Mind",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it Hive (when it dies, every ally inherits its keywords).",
-      "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -274,103 +222,20 @@
           ],
           "conditions": [
             {
-              "type": "not",
-              "condition": {
-                "type": "event_unit_has_keyword",
-                "keyword": "beyond:hive"
-              }
+              "type": "event_card_subtype",
+              "subtype": "drone"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_vrell"
+      ]
     },
     {
-      "id": "beyond:star_vrell_5",
-      "name": "Sting",
+      "id": "beyond:star_vrell_2",
+      "name": "Carapace Drone",
       "rarity": "legendary",
-      "text": "When a Hive ally dies, deal 1 to the weakest enemy.",
-      "abilities": [
-        {
-          "trigger": "ally_dies",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:hive"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_vrell"
-    },
-    {
-      "id": "beyond:star_vrell_6",
-      "name": "Swarm Tide",
-      "rarity": "legendary",
-      "text": "When a Hive ally dies, summon a Spine Drone and grant your allies +1|+0 (three times a round).",
-      "abilities": [
-        {
-          "trigger": "ally_dies",
-          "effects": [
-            {
-              "op": "summon",
-              "card": "beyond:spine_drone"
-            },
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:hive"
-            }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_vrell"
-    },
-    {
-      "id": "beyond:star_aunee_1",
-      "name": "First Step I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Star Acolyte in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:star_acolyte"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_aunee"
-    },
-    {
-      "id": "beyond:star_aunee_2",
-      "name": "Gentle Light",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. Round End: If your strongest ally has 6+ Power, heal your Nexus 2.",
+      "champion": "beyond:champ_vrell",
+      "text": "Game Start: Gain 1 mana gem and summon a Carapace Drone.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -378,91 +243,45 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
+            },
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "stat": "power",
-                "of": "strongest_ally"
-              },
-              "op": ">=",
-              "right": 6
+              "op": "summon",
+              "card": "beyond:carapace_drone"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_aunee"
+      ]
     },
     {
-      "id": "beyond:star_aunee_3",
-      "name": "First Step III",
+      "id": "beyond:star_vrell_3",
+      "name": "Drone Link III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Star Acolyte and a Lift Up in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell",
+      "text": "Game Start: Count 2 toward my level-up. When you summon a Drone ally, grant it Hive and +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:star_acolyte"
-            },
-            {
-              "op": "create",
-              "card": "beyond:lift_up"
+              "op": "add_counter",
+              "counter": "inherited",
+              "amount": 2
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_aunee"
-    },
-    {
-      "id": "beyond:star_aunee_4",
-      "name": "Born Bright",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +1|+0.",
-      "abilities": [
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
+              "keyword": "beyond:hive",
               "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_aunee"
-    },
-    {
-      "id": "beyond:star_aunee_5",
-      "name": "Constellation",
-      "rarity": "legendary",
-      "text": "Round End: If your strongest ally has 6+ Power, its light spreads: grant your allies +1|+1.",
-      "abilities": [
-        {
-          "trigger": "round_end",
-          "effects": [
+            },
             {
               "op": "buff",
-              "target": "all_allies",
+              "target": "event_unit",
               "power": 1,
               "health": 1,
               "duration": "permanent"
@@ -470,36 +289,228 @@
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "stat": "power",
-                "of": "strongest_ally"
-              },
-              "op": ">=",
-              "right": 6
+              "type": "event_card_subtype",
+              "subtype": "drone"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_aunee"
+      ]
     },
     {
-      "id": "beyond:star_aunee_6",
-      "name": "Shooting Star",
+      "id": "beyond:star_vrell_4",
+      "name": "Shared Mind",
       "rarity": "legendary",
-      "text": "Round End: If your strongest ally has 8 or more Power, it shines down on the enemy: deal damage equal to its Power to the enemy Nexus.",
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell",
+      "text": "Every ally you summon has Hive.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:hive",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vrell_5",
+      "name": "Drone Swarm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell",
+      "text": "Vrell carries Hive Crown (+1|+1, SpellShield). When an ally with Hive dies, grant your Drone allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drone"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vrell_6",
+      "name": "The Swarm Remembers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell",
+      "text": "When an ally with Hive dies, every ally inherits its keywords and gets +1|+0, even without Vrell.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "inherit",
+              "target": "all_allies"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "inherited",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_aunee_1",
+      "name": "Guiding Star",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascended",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_aunee_2",
+      "name": "Lift Up",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee",
+      "text": "Game Start: Gain 1 mana gem and create a Lift Up in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:lift_up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_aunee_3",
+      "name": "Guiding Star III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally +1|+1 and your strongest +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascended",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_aunee_4",
+      "name": "Starlit Path",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee",
+      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+2).",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": {
-                "stat": "power",
-                "of": "strongest_ally"
-              }
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "elusive",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:ascended",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ascended",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -509,14 +520,79 @@
                 "stat": "power",
                 "of": "strongest_ally"
               },
-              "op": ">=",
-              "right": 8
+              "op": "==",
+              "right": 5
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_aunee_5",
+      "name": "Choir of Stars",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_aunee"
+      "champion": "beyond:champ_aunee",
+      "text": "Aunee carries Star-Woven Halo (+1|+1, SpellShield). Round Start: Your Ascended allies get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:ascended"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_aunee_6",
+      "name": "Constellation",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee",
+      "text": "Round Start: Your Ascended allies get +2|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:ascended"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round",
+              "with_keyword": "beyond:ascended"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "counter": "ascended"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "ascended",
+              "value": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,140 +1,145 @@
 {
   "powers": [
     {
+      "id": "astra_rev:star_eternus_1",
+      "name": "Revelation Dawns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_rev_eternus",
+      "text": "Game Start: Awakening 6. Round Start: Awakening 1.",
       "abilities": [
         {
+          "trigger": "game_start",
           "effects": [
             {
-              "amount": 6,
+              "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "op": "reduce_cost"
+              "amount": 6
             }
-          ],
-          "trigger": "game_start"
-        }
-      ],
-      "champion": "astra_rev:champ_rev_eternus",
-      "id": "astra_rev:star_eternus_1",
-      "kind": "star_power",
-      "name": "Patient Vigil I",
-      "rarity": "legendary",
-      "text": "Game Start: Awakening 6."
-    },
-    {
-      "abilities": [
-        {
-          "effects": [
-            {
-              "amount": 1,
-              "op": "gain_gem"
-            }
-          ],
-          "trigger": "game_start"
+          ]
         },
         {
+          "trigger": "round_start",
           "effects": [
             {
-              "amount": 2,
+              "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "op": "reduce_cost"
+              "amount": 1
             }
-          ],
-          "trigger": "ally_dies"
+          ]
         }
-      ],
-      "champion": "astra_rev:champ_rev_eternus",
-      "id": "astra_rev:star_eternus_2",
-      "kind": "star_power",
-      "name": "Martyr's Due",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, Awakening 2."
+      ]
     },
     {
+      "id": "astra_rev:star_eternus_2",
+      "name": "Ancient Prayer",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_rev_eternus",
+      "text": "Game Start: Gain 1 mana gem and create an Ancient Prayer in hand.",
       "abilities": [
         {
+          "trigger": "game_start",
           "effects": [
             {
-              "amount": 12,
-              "card": "astra_rev:rev_eternus",
-              "cards": "hand",
-              "deck": true,
-              "op": "reduce_cost"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
-              "card": "astra_rev:rev_prayer",
-              "op": "create"
+              "op": "create",
+              "card": "astra_rev:rev_prayer"
             }
-          ],
-          "trigger": "game_start"
+          ]
         }
-      ],
-      "champion": "astra_rev:champ_rev_eternus",
-      "id": "astra_rev:star_eternus_3",
-      "kind": "star_power",
-      "name": "Patient Vigil III",
-      "rarity": "legendary",
-      "text": "Game Start: Awakening 12 and create an Ancient Prayer in hand."
+      ]
     },
     {
+      "id": "astra_rev:star_eternus_3",
+      "name": "Revelation Dawns III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_rev_eternus",
+      "text": "Game Start: Awakening 12. Round Start: Awakening 2.",
       "abilities": [
         {
+          "trigger": "game_start",
           "effects": [
             {
-              "amount": 3,
+              "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "op": "reduce_cost"
+              "amount": 12
             }
-          ],
-          "trigger": "round_end"
-        }
-      ],
-      "champion": "astra_rev:champ_rev_eternus",
-      "id": "astra_rev:star_eternus_4",
-      "kind": "star_power",
-      "name": "Turning Ages",
-      "rarity": "legendary",
-      "text": "Round End: Awakening 3."
-    },
-    {
-      "abilities": [
-        {
-          "effects": [
-            {
-              "amount": 1,
-              "card": "astra_rev:rev_eternus",
-              "op": "draw"
-            }
-          ],
-          "trigger": "game_start"
+          ]
         },
         {
+          "trigger": "round_start",
           "effects": [
             {
-              "duration": "permanent",
-              "health": 2,
-              "op": "buff",
-              "power": 1,
-              "target": "event_unit"
+              "op": "reduce_cost",
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_eternus_4",
+      "name": "The Faithful Fall",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_rev_eternus",
+      "text": "When an ally dies, Awakening 2.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_eternus_5",
+      "name": "Heralds of the End",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_rev_eternus",
+      "text": "Eternus carries Seal of Ending (+1|+1, Lifesteal). When you summon a Herald ally, Awakening 2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "amount": 2
             }
           ],
-          "restriction": {
-            "per_round": 1
-          },
-          "trigger": "ally_summoned"
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            }
+          ]
         }
-      ],
-      "champion": "astra_rev:champ_rev_eternus",
-      "id": "astra_rev:star_eternus_5",
-      "kind": "star_power",
-      "name": "Wardens of the Seal",
-      "rarity": "legendary",
-      "text": "Game Start: Draw an Eternus from your deck. The first time you summon an ally each round, grant it +1|+2."
+      ]
     },
     {
       "abilities": [

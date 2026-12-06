@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "astra_torment:sig_brask",
+      "name": "Headsman's Hood",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_brask",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_casimir",
+      "name": "Gilded Strings",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_casimir",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_grizelda",
+      "name": "Hag's Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_grizelda",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_sorrowyn",
+      "name": "Mourning Brooch",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_sorrowyn",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_torment_king",
+      "name": "Crown of Thorns",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_torment_king",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_ysgarde",
+      "name": "Thorned Pauldron",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_ysgarde",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    }
+  ]
+}

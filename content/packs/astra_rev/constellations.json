@@ -17,7 +17,7 @@
           },
           "id": "s1",
           "kind": "star",
-          "name": "1 Star: Patient Vigil I",
+          "name": "1 Star: Revelation Dawns",
           "requires": [],
           "star": 1,
           "x": 0,
@@ -35,7 +35,7 @@
           },
           "id": "s2",
           "kind": "star",
-          "name": "2 Stars: Martyr's Due",
+          "name": "2 Stars: Ancient Prayer",
           "requires": [
             "s1"
           ],
@@ -55,7 +55,7 @@
           },
           "id": "s3",
           "kind": "star",
-          "name": "3 Stars: Patient Vigil III",
+          "name": "3 Stars: Revelation Dawns III",
           "replaces": "s1",
           "requires": [
             "s2"
@@ -77,7 +77,7 @@
           },
           "id": "s4",
           "kind": "star",
-          "name": "4 Stars: Turning Ages",
+          "name": "4 Stars: The Faithful Fall",
           "requires": [
             "s3"
           ],
@@ -91,16 +91,19 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_rev:rev_shatter"
-            ],
             "powers": [
               "astra_rev:star_eternus_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:rev_eternus",
+                "item": "astra_rev:sig_rev_eternus"
+              }
             ]
           },
           "id": "s5",
           "kind": "star",
-          "name": "5 Stars: Wardens of the Seal",
+          "name": "5 Stars: Heralds of the End",
           "requires": [
             "s4"
           ],

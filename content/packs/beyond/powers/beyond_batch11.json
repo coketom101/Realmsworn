@@ -3,34 +3,18 @@
   "powers": [
     {
       "id": "beyond:star_ayame_1",
-      "name": "Tardy Notice I",
+      "name": "Roll Call",
       "rarity": "legendary",
-      "text": "Game Start: Create a Late Slip in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:late_slip"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_ayame"
-    },
-    {
-      "id": "beyond:star_ayame_2",
-      "name": "Order in the Halls",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
+      "champion": "beyond:champ_ayame",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Give the strongest enemy Detention.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "detentions",
               "amount": 1
             }
           ]
@@ -39,28 +23,44 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ayame"
+      ]
     },
     {
-      "id": "beyond:star_ayame_3",
-      "name": "Tardy Notice III",
+      "id": "beyond:star_ayame_2",
+      "name": "Hall Monitor",
       "rarity": "legendary",
-      "text": "Game Start: Create a Late Slip and a Hall Monitor in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ayame",
+      "text": "Game Start: Gain 1 mana gem and create a Hall Monitor in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:late_slip"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -68,16 +68,26 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ayame"
+      ]
     },
     {
-      "id": "beyond:star_ayame_4",
-      "name": "Hall Pass Revoked",
+      "id": "beyond:star_ayame_3",
+      "name": "Roll Call III",
       "rarity": "legendary",
-      "text": "Round Start: Give the strongest enemy Detention.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ayame",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Give the strongest and the weakest enemy Detention.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 2
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -86,19 +96,138 @@
               "target": "strongest_enemy",
               "keyword": "beyond:detention",
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_ayame_4",
+      "name": "Strict Rules",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_ayame"
+      "champion": "beyond:champ_ayame",
+      "text": "When an enemy is Stunned, it takes 2 damage.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "stun",
+              "rule": "damage",
+              "amount": 2,
+              "on": "enemies"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_ayame_5",
-      "name": "Zero Tolerance",
+      "name": "Class Rep",
       "rarity": "legendary",
-      "text": "Round Start: The strongest enemy gets -1|-0 this round.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ayame",
+      "text": "Ayame carries Prefect's Armband (+1|+1, SpellShield). When you summon a Student ally, give a random enemy Detention.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ayame_6",
+      "name": "Permanent Record",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ayame",
+      "text": "Round End: Every Stunned enemy gets Detention again and takes 1 damage.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "stunned_enemies",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "stunned_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kyo_1",
+      "name": "Mind Reader",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kyo",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: The strongest enemy gets -1|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "psi",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -111,54 +240,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ayame"
-    },
-    {
-      "id": "beyond:star_ayame_6",
-      "name": "Expelled",
-      "rarity": "legendary",
-      "text": "Round End: Deal 4 to each Stunned enemy. Detention hurts.",
-      "abilities": [
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "stunned_enemies",
-              "amount": 4
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ayame"
-    },
-    {
-      "id": "beyond:star_kyo_1",
-      "name": "Sixth Sense I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Psychic Novice in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:psychic_novice"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_kyo"
+      ]
     },
     {
       "id": "beyond:star_kyo_2",
-      "name": "Focus",
+      "name": "Mind over Matter",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Psi ally, grant it +0|+1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_kyo",
+      "text": "Game Start: Gain 1 mana gem and create a Mind over Matter in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -166,43 +256,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:psi"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_kyo"
-    },
-    {
-      "id": "beyond:star_kyo_3",
-      "name": "Sixth Sense III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Psychic Novice and a Mind over Matter in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:psychic_novice"
             },
             {
               "op": "create",
@@ -210,72 +263,64 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_kyo"
+      ]
     },
     {
-      "id": "beyond:star_kyo_4",
-      "name": "Mind Lock",
+      "id": "beyond:star_kyo_3",
+      "name": "Mind Reader III",
       "rarity": "legendary",
-      "text": "When you summon a Psi ally, the strongest enemy can't block this round.",
+      "kind": "star_power",
+      "champion": "beyond:champ_kyo",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0 and the weakest -1|-0 this round.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_enemy",
-              "keyword": "cant_block",
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:psi"
+              "op": "add_counter",
+              "counter": "psi",
+              "amount": 2
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_kyo"
-    },
-    {
-      "id": "beyond:star_kyo_5",
-      "name": "Migraine",
-      "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the strongest enemy.",
-      "abilities": [
+        },
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "damage",
+              "op": "buff",
               "target": "strongest_enemy",
-              "amount": 1
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_kyo"
+      ]
     },
     {
-      "id": "beyond:star_kyo_6",
-      "name": "Hive Mind",
+      "id": "beyond:star_kyo_4",
+      "name": "Lasting Impression",
       "rarity": "legendary",
-      "text": "Psi reaches every mind: when you summon a Psi ally, all enemies get -2|-0 this round.",
+      "kind": "star_power",
+      "champion": "beyond:champ_kyo",
+      "text": "When you summon an ally with Psi, the strongest enemy also gets -1|-0 for good.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
-              "target": "all_enemies",
-              "power": -2,
+              "target": "strongest_enemy",
+              "power": -1,
               "health": 0,
-              "duration": "round"
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -285,41 +330,89 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_kyo"
+      ]
     },
     {
-      "id": "beyond:star_reiko_1",
-      "name": "Appointment I",
+      "id": "beyond:star_kyo_5",
+      "name": "Psychic Club",
       "rarity": "legendary",
-      "text": "Game Start: Create a Council Treasurer in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_kyo",
+      "text": "Kyo carries Focus Headband (+1|+1, Elusive). When you summon a Student ally, the strongest enemy gets -1|-0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:council_treasurer"
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_reiko"
+      ]
     },
     {
-      "id": "beyond:star_reiko_2",
-      "name": "Minutes Taken",
+      "id": "beyond:star_kyo_6",
+      "name": "Mind Crush",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Council ally, heal your Nexus 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_kyo",
+      "text": "When you summon an ally with Psi, Stun the strongest enemy and deal 2 to it.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:psi"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_reiko_1",
+      "name": "Campaign Trail",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_reiko",
+      "text": "Game Start: Count 2 toward my level-up. When you summon a Council ally, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
-              "amount": 1
+              "op": "add_counter",
+              "counter": "votes",
+              "amount": 2
             }
           ]
         },
@@ -327,9 +420,11 @@
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -339,22 +434,22 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_reiko"
+      ]
     },
     {
-      "id": "beyond:star_reiko_3",
-      "name": "Appointment III",
+      "id": "beyond:star_reiko_2",
+      "name": "Council Secretary",
       "rarity": "legendary",
-      "text": "Game Start: Create a Council Treasurer and a Council Secretary in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_reiko",
+      "text": "Game Start: Gain 1 mana gem and create a Council Secretary in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:council_treasurer"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -362,58 +457,33 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_reiko"
+      ]
     },
     {
-      "id": "beyond:star_reiko_4",
-      "name": "Motion Seconded",
+      "id": "beyond:star_reiko_3",
+      "name": "Campaign Trail III",
       "rarity": "legendary",
-      "text": "The first time you summon a Council ally each round, summon a Council Treasurer too.",
+      "kind": "star_power",
+      "champion": "beyond:champ_reiko",
+      "text": "Game Start: Count 3 toward my level-up. When you summon a Council ally, grant your champions +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:council_treasurer"
+              "op": "add_counter",
+              "counter": "votes",
+              "amount": 3
             }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:council"
-            },
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_card_is",
-                "card": "beyond:council_treasurer"
-              }
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_reiko"
-    },
-    {
-      "id": "beyond:star_reiko_5",
-      "name": "Quorum",
-      "rarity": "legendary",
-      "text": "When you summon a Council ally, grant it +0|+1.",
-      "abilities": [
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 0,
+              "target": "ally_champions",
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -425,33 +495,72 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_reiko"
+      ]
     },
     {
-      "id": "beyond:star_reiko_6",
-      "name": "Unanimous",
+      "id": "beyond:star_reiko_4",
+      "name": "Motion Carried",
       "rarity": "legendary",
-      "text": "When you summon a Council ally, draw 1 (once a round). When your Council allies have grown 30 times in a battle, the motion passes: you win.",
+      "kind": "star_power",
+      "champion": "beyond:champ_reiko",
+      "text": "Every ally you summon joins the Council.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:council",
+              "duration": "permanent"
             }
-          ],
-          "conditions": [
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_reiko_5",
+      "name": "Council Session",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_reiko",
+      "text": "Reiko carries President's Gavel (+1|+1, SpellShield). Round Start: Your Council allies get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:council"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:council"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_reiko_6",
+      "name": "Unanimous Vote",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_reiko",
+      "text": "Round Start: Grant your Council allies +1|+1. When your Council allies have grown 25 times, you win.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:council"
+            }
+          ]
         },
         {
           "trigger": "ally_summoned",
@@ -465,29 +574,11 @@
             {
               "type": "counter_at_least",
               "counter": "votes",
-              "value": 30
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "win_game",
-              "reason": "a unanimous vote"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "counter_at_least",
-              "counter": "votes",
-              "value": 30
+              "value": 25
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_reiko"
+      ]
     }
   ]
 }

@@ -3,28 +3,43 @@
   "powers": [
     {
       "id": "beyond:star_hekau_1",
-      "name": "First Question I",
+      "name": "Ask Again",
       "rarity": "legendary",
-      "text": "Game Start: Create a Novice of Riddles in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau",
+      "text": "Game Start: Count 1 toward my level-up. When you Foresee, grant your strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:riddle_novice"
+              "op": "add_counter",
+              "counter": "foresees",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hekau"
+      ]
     },
     {
       "id": "beyond:star_hekau_2",
-      "name": "Patient Stone",
+      "name": "Answer Wrongly",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau",
+      "text": "Game Start: Gain 1 mana gem and create an Answer Wrongly in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,37 +47,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hekau"
-    },
-    {
-      "id": "beyond:star_hekau_3",
-      "name": "First Question III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Novice of Riddles and an Answer Wrongly in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:riddle_novice"
             },
             {
               "op": "create",
@@ -70,111 +54,168 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_hekau_3",
+      "name": "Ask Again III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_hekau"
+      "champion": "beyond:champ_hekau",
+      "text": "Game Start: Count 2 toward my level-up. When you Foresee, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "foresees",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_hekau_4",
-      "name": "Riddle of the Sphinx",
+      "name": "Riddling Guard",
       "rarity": "legendary",
-      "text": "When you summon an ally with Riddle, Stun the weakest enemy (once a round). It can't answer.",
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau",
+      "text": "When you summon a Sentinel ally, Foresee 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "stun",
-              "target": "weakest_enemy"
+              "op": "foresee",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:riddle"
-            },
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_card_subtype",
+              "subtype": "sentinel"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hekau"
+      ]
     },
     {
       "id": "beyond:star_hekau_5",
-      "name": "Knowing Gaze",
+      "name": "Wrong Answer",
       "rarity": "legendary",
-      "text": "Round Start: Foresee 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau",
+      "text": "Hekau carries Sphinx Circlet (+1|+2, SpellShield). When you Foresee, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hekau_6",
+      "name": "The Final Riddle",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau",
+      "text": "Round Start: Foresee 2. When you have Foreseen 15 times, you win.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "foresee",
-              "amount": 1
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the final riddle"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "foresees",
+              "value": 15
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hekau"
-    },
-    {
-      "id": "beyond:star_hekau_6",
-      "name": "Turned to Stone",
-      "rarity": "legendary",
-      "text": "When you attack, every Stunned enemy turns to stone: kill it.",
-      "abilities": [
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "kill",
-              "target": "stunned_enemies"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hekau"
+      ]
     },
     {
       "id": "beyond:star_ourin_1",
-      "name": "First Hour I",
+      "name": "Turn the Glass",
       "rarity": "legendary",
-      "text": "Game Start: Create a Watcher of the Hours in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Give your strongest other ally 1 Sandglass.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:hour_watcher"
+              "op": "add_counter",
+              "counter": "hours",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_other_ally",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ourin"
+      ]
     },
     {
       "id": "beyond:star_ourin_2",
-      "name": "Patient Watch",
+      "name": "Hour Watcher",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin",
+      "text": "Game Start: Gain 1 mana gem and summon an Hour Watcher.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,95 +223,63 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
+            },
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "op": "summon",
+              "card": "beyond:hour_watcher"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ourin"
+      ]
     },
     {
       "id": "beyond:star_ourin_3",
-      "name": "First Hour III",
+      "name": "Turn the Glass III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Watcher of the Hours and a Turn the Glass in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Give your strongest other ally 2 Sandglass.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:hour_watcher"
-            },
-            {
-              "op": "create",
-              "card": "beyond:turn_the_glass"
+              "op": "add_counter",
+              "counter": "hours",
+              "amount": 2
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ourin"
-    },
-    {
-      "id": "beyond:star_ourin_4",
-      "name": "Quickened Hours",
-      "rarity": "legendary",
-      "text": "When you summon an ally, give it 1 Sandglass.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "event_unit",
-              "keyword": "beyond:sandglass",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ourin"
-    },
-    {
-      "id": "beyond:star_ourin_5",
-      "name": "Falling Sand",
-      "rarity": "legendary",
-      "text": "Round Start: Give your strongest ally 1 Sandglass.",
-      "abilities": [
+        },
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "strongest_ally",
+              "target": "strongest_other_ally",
               "keyword": "beyond:sandglass",
-              "amount": 1
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_ourin"
+      ]
     },
     {
-      "id": "beyond:star_ourin_6",
-      "name": "Midnight",
+      "id": "beyond:star_ourin_4",
+      "name": "Sands of Time",
       "rarity": "legendary",
-      "text": "When an ally attacks, the hour tolls: deal 1 to the enemy Nexus, and the ally turns its glass (it gains 2 Sandglass for its next attack).",
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin",
+      "text": "When an ally with Sandglass attacks, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -279,43 +288,128 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 1
-            },
+            }
+          ],
+          "conditions": [
             {
-              "op": "add_stacks",
-              "target": "event_unit",
-              "keyword": "beyond:sandglass",
-              "amount": 2
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:sandglass"
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_ourin_5",
+      "name": "Timekeepers",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_ourin"
+      "champion": "beyond:champ_ourin",
+      "text": "Ourin carries Gilded Hourglass (+1|+1, Quick Attack). When an ally with Sandglass attacks, grant it +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:sandglass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ourin_6",
+      "name": "The Last Hour",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin",
+      "text": "Round Start: Give every ally 1 Sandglass. Round End: Deal 1 to the enemy Nexus for every 3 hours struck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "hours"
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "hours",
+              "value": 3
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_abaket_1",
-      "name": "First Hunt I",
+      "name": "Temple Cats",
       "rarity": "legendary",
-      "text": "Game Start: Create a Temple Kitten in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally Pounce.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:temple_kitten"
+              "op": "add_counter",
+              "counter": "pounces",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:pounce",
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_abaket"
+      ]
     },
     {
       "id": "beyond:star_abaket_2",
-      "name": "Soft Paws",
+      "name": "Nine Lives",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket",
+      "text": "Game Start: Gain 1 mana gem and create a Nine Lives in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -323,37 +417,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_abaket"
-    },
-    {
-      "id": "beyond:star_abaket_3",
-      "name": "First Hunt III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Temple Kitten and a Nine Lives in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:temple_kitten"
             },
             {
               "op": "create",
@@ -361,15 +424,78 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_abaket_3",
+      "name": "Temple Cats III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_abaket"
+      "champion": "beyond:champ_abaket",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally and a random ally Pounce.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pounces",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:pounce",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_ally",
+              "keyword": "beyond:pounce",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_abaket_4",
-      "name": "Pack Hunters",
+      "name": "Sharpened Claws",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it Pounce.",
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket",
+      "text": "When an ally with Pounce attacks, deal 1 more to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:pounce"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_abaket_5",
+      "name": "Sacred Litter",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket",
+      "text": "Abaket carries Golden Collar (+1|+1, Elusive). Your Beast allies have Pounce.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -378,70 +504,35 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "beyond:pounce",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_unit_has_keyword",
-                "keyword": "beyond:pounce"
-              }
+              "duration": "permanent",
+              "with_subtype": "beast"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_abaket"
-    },
-    {
-      "id": "beyond:star_abaket_5",
-      "name": "Big Cats",
-      "rarity": "legendary",
-      "text": "When you summon an ally with Pounce, grant it +1|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:pounce"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_abaket"
+      ]
     },
     {
       "id": "beyond:star_abaket_6",
-      "name": "Hunting Season",
+      "name": "Sacred Hunt",
       "rarity": "legendary",
-      "text": "When an ally with Pounce attacks, it pounces on the enemy Nexus too (deal 1) and gets Overwhelm this round.",
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket",
+      "text": "When an ally with Pounce attacks, grant your allies +1|+0 this round and deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 1
-            },
-            {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "overwhelm",
-              "duration": "round"
             }
           ],
           "conditions": [
@@ -451,9 +542,7 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_abaket"
+      ]
     }
   ]
 }

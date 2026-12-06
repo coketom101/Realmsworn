@@ -366,6 +366,4 @@
   finds it at once. Versions after 0.40 ask on every visit to the main menu (at most every 10 minutes).
 
 ## Star powers rebuilt (2026-12-06)
-- Base champions' new stars are not balanced by sims yet (overhaul Phase 3 balance pass). Expansion 1, Worlds Beyond
-  and Astralab champions still have their old stars until their batches land.
-- The new star powers have no pictures yet: icons are painted after every batch is written.
+- The new stars of all 145 champions are not balanced by sims yet (overhaul Phase 3 balance pass).

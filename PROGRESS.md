@@ -2260,6 +2260,14 @@ wanted Journeys shown the same way, with background art, after setting up his ch
   deep.threshold (EFFECT_ENGINE.md). Tests tests/suites/star_rewrite.gd, tests/test_star_rewrite.py.
 - tools/star_uniqueness_pass.py now skips rewritten champions; tools/uncap_pass.py covers their star powers
   (no per-round caps except triggered draws).
+- Batch 2 (PR 152): Expansion 1, tools/star_rewrite_exp1.py (27). Batches 3 and 4: Worlds Beyond
+  (tools/star_rewrite_beyond.py, 60) and Astralab (tools/star_rewrite_astra.py, 18, game only, no .astrapack export).
+  All 145 champions now use the new style. Signature item keywords must be base keywords (the pack loader refuses
+  pack keywords on items; star_rewrite.py reports it). tests/suites/star_uniqueness.gd is gone (all its tests were for
+  the old Worlds Beyond stars); star_rewrite.gd fires all six stars of every Worlds Beyond and Astralab champion.
+- Icons: every star power (870) and signature item (145) has a new picture (OpenAI low, $25.80, spend_log.csv).
+  Prompts come from tools/art/star_motifs.json (one emblem motif per base, Expansion 1 and Astralab champion; Worlds
+  Beyond keep themed_star_motifs.json) + the star's name, what it does and a rim by star number (make_art_list.star_prompt).
 
 ## Test run split into three parts on GitHub (polish thread, 2026-12-06)
 The Godot suite passed 31,000 checks and one process no longer fitted in a GitHub runner's memory: the job was killed

@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Seed I",
+          "name": "1 Star: Seed Spitter",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Compost",
+          "name": "2 Stars: Spore Lance",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Seed III",
+          "name": "3 Stars: Seed Spitter III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Root Rot",
+          "name": "4 Stars: Brood Burst",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Burrowing Young",
+          "name": "5 Stars: Spore Carriers",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:spore_tide"
-            ],
             "powers": [
               "beyond:star_seskra_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:seskra",
+                "item": "beyond:sig_seskra"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Spore Burst",
+          "name": "6 Stars: Hive World",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Bow I",
+          "name": "1 Star: Crane Stance",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Honoured Victor",
+          "name": "2 Stars: Thrown Gauntlet",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Bow III",
+          "name": "3 Stars: Crane Stance III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Open Challenge",
+          "name": "4 Stars: Honour Bound",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Unbroken Guard",
+          "name": "5 Stars: Dojo",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:crane_wing_strike"
-            ],
             "powers": [
               "beyond:star_tomoe_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:tomoe",
+                "item": "beyond:sig_tomoe"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Thousand Duels",
+          "name": "6 Stars: Undefeated",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Move I",
+          "name": "1 Star: Opening Move",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Tempo",
+          "name": "2 Stars: Knight's Leap",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Move III",
+          "name": "3 Stars: Opening Move III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Castling",
+          "name": "4 Stars: Back Rank",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Open Files",
+          "name": "5 Stars: Chess Club",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:opening_move"
-            ],
             "powers": [
               "beyond:star_rin_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:rin",
+                "item": "beyond:sig_rin"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Endgame",
+          "name": "6 Stars: Checkmate",
           "kind": "star",
           "star": 6,
           "x": 5,

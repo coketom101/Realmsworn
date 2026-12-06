@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Blessing I",
+          "name": "1 Star: Holy Oil",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Patient Faith",
+          "name": "2 Stars: Oil Flask",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Blessing III",
+          "name": "3 Stars: Holy Oil III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Reliquary",
+          "name": "4 Stars: Blessed Hands",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Oil Lamp",
+          "name": "5 Stars: Sanctuary",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_elight:pour_the_oil"
-            ],
             "powers": [
               "astra_elight:star_celestine_5"
+            ],
+            "items": [
+              {
+                "card": "astra_elight:celestine",
+                "item": "astra_elight:sig_celestine"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Crowned in Light",
+          "name": "6 Stars: Grand Anointing",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Shining Plate I",
+          "name": "1 Star: Shieldwall",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Tempered Shields",
+          "name": "2 Stars: Knight's Challenge",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Shining Plate III",
+          "name": "3 Stars: Shieldwall III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bright Shields",
+          "name": "4 Stars: Pass the Shield",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Holy Bulwark",
+          "name": "5 Stars: Order of the Aegis",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_elight:raise_the_shield"
-            ],
             "powers": [
               "astra_elight:star_aldwin_5"
+            ],
+            "items": [
+              {
+                "card": "astra_elight:aldwin",
+                "item": "astra_elight:sig_aldwin"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Shatterlight",
+          "name": "6 Stars: Wall of Light",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Light Pack I",
+          "name": "1 Star: Empty Satchel",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Nothing Held Back",
+          "name": "2 Stars: Swift Pilgrim",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Light Pack III",
+          "name": "3 Stars: Empty Satchel III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Full Heart",
+          "name": "4 Stars: Pilgrim's Path",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Holy Poverty",
+          "name": "5 Stars: Road Companions",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_elight:saints_march"
-            ],
             "powers": [
               "astra_elight:star_mirabel_5"
+            ],
+            "items": [
+              {
+                "card": "astra_elight:mirabel",
+                "item": "astra_elight:sig_mirabel"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Pilgrim's March",
+          "name": "6 Stars: Nothing Held Back",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -736,7 +745,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Halo I",
+          "name": "1 Star: Morning Light",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -753,7 +762,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Warm Light",
+          "name": "2 Stars: Veil of Grace",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -773,7 +782,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Halo III",
+          "name": "3 Stars: Morning Light III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -794,7 +803,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Burning Halo",
+          "name": "4 Stars: Overflowing Grace",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -820,7 +829,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Grace Received",
+          "name": "5 Stars: Host of Heaven",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -833,17 +842,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_elight:overflow"
-            ],
             "powers": [
               "astra_elight:star_seraphine_5"
+            ],
+            "items": [
+              {
+                "card": "astra_elight:seraphine",
+                "item": "astra_elight:sig_seraphine"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Dawnbreak",
+          "name": "6 Stars: Sunburst",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -979,7 +991,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Scarred Banner I",
+          "name": "1 Star: Last Stand",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -996,7 +1008,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Second Wind",
+          "name": "2 Stars: Battle Fury",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1016,7 +1028,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Scarred Banner III",
+          "name": "3 Stars: Last Stand III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1037,7 +1049,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Banner Held High",
+          "name": "4 Stars: Valiant Charge",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1063,7 +1075,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Undying Charge",
+          "name": "5 Stars: Blood of Heroes",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1076,17 +1088,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_elight:rally_to_the_banner"
-            ],
             "powers": [
               "astra_elight:star_halvard_5"
+            ],
+            "items": [
+              {
+                "card": "astra_elight:halvard",
+                "item": "astra_elight:sig_halvard"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: No Retreat",
+          "name": "6 Stars: Never Yield",
           "kind": "star",
           "star": 6,
           "x": 5,

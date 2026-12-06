@@ -279,3 +279,227 @@ func test_exp1_ebba_grand_muster():
 	fire(g, 0, "round_start")
 	check(g.players[0]["board"].size() == 5, "Grand Muster: recruits up to 5 allies (%d)" % g.players[0]["board"].size())
 	completed = true
+
+# ---------- Worlds Beyond (batch 3)
+func test_beyond_every_champion_has_a_signature_item():
+	var d = runner.bundled_db()
+	var prog = Progression.new(d, SaveSystem.new().new_profile("t"))
+	var n = 0
+	for champ in d.champions:
+		if not champ.begins_with("beyond:"):
+			continue
+		n += 1
+		var card = d.champions[champ]["card"]
+		var c = prog.active_constellation(champ)
+		var ids = []
+		for nd in d.constellations[c]["nodes"]:
+			if nd["kind"] == "star":
+				ids.append(nd["id"])
+		prog.profile["constellations"][c] = ids
+		var found = prog.start_bonuses(champ)["items"].filter(func(p): return p.get("card", "") == card and d.items.has(p["item"]) and d.items[p["item"]].get("archetype", "") == "star_signature")
+		check(found.size() == 1, champ + " carries one signature item at 5 stars")
+	check(n == 60, "all 60 Worlds Beyond champions checked (%d)" % n)
+	completed = true
+
+# Every Worlds Beyond champion's six stars together, through the triggers they listen to: no engine error.
+func test_beyond_all_six_stars_run_without_errors():
+	var d = runner.bundled_db()
+	var n = 0
+	for champ in d.champions:
+		if not champ.begins_with("beyond:"):
+			continue
+		n += 1
+		var slug = champ.trim_prefix("beyond:champ_")
+		var powers = []
+		for s in range(1, 7):
+			powers.append("beyond:star_%s_%d" % [slug, s])
+		var g = _bundled_game(d, powers)
+		put(g, 0, d.champions[champ]["card"])
+		put(g, 0, "base:recruit")
+		put(g, 1, "base:recruit")
+		put(g, 1, "base:troll")
+		for t in ["round_start", "round_end", "spell_cast", "card_played", "ally_attacks", "ally_blocks", "ally_kills",
+				"ally_strikes_nexus", "you_capture", "foreseen", "ally_countdown_completes", "ally_wins_duel", "enemy_plays"]:
+			var u = g.players[0]["board"][0] if not g.players[0]["board"].is_empty() else null
+			fire(g, 0, t, {"event_unit": u["uid"] if u != null else -1, "event_card": u["card"] if u != null else "base:recruit"})
+		var ally = g.summon(0, "base:recruit")
+		g._resolve_events()
+		g._check_deaths()
+		g._settle()
+		for e in g.players[1]["board"].duplicate():
+			e["doomed"] = true
+		g._check_deaths()
+		g._resolve_events()
+		g._settle()
+		check(g.error == "", champ + " stars run cleanly (" + g.error + ")")
+	check(n == 60, "all 60 Worlds Beyond champions ran (%d)" % n)
+	completed = true
+
+func test_beyond_ayame_permanent_record():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["beyond:star_ayame_6"])
+	var e = put(g, 1, "base:troll")
+	e["stunned"] = true
+	var hp = g.health_of(e)
+	fire(g, 0, "round_end")
+	check(g.has_kw(e, "beyond:detention"), "a Stunned enemy gets Detention again")
+	check(g.health_of(e) == hp - 1, "and takes 1 damage")
+	completed = true
+
+func test_beyond_velorrun_crush_collapses():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["beyond:star_velorrun_1"])
+	var e = put(g, 1, "base:recruit")
+	e["power"] = 1
+	fire(g, 0, "round_start")
+	check(e["doomed"] or not g.players[1]["board"].has(e), "Graviton Pulse: a weakest enemy crushed to 0 Power collapses")
+	check(int(g.players[0]["counters"].get("crushed", 0)) >= 2, "crushes count toward the level-up")
+	completed = true
+
+func test_beyond_ezra_lawmen_capture():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["beyond:star_ezra_4"])
+	put(g, 1, "base:recruit")
+	var lawman = ""
+	for id in d.cards:
+		if str(id).begins_with("beyond:") and d.cards[id].get("type", "") == "unit" and d.cards[id].get("subtypes", []).has("lawman") and d.cards[id].get("supertype", "") != "champion" and not d.cards[id].get("keywords", []).has("beyond:lockup"):
+			lawman = id
+			break
+	check(lawman != "", "a Lawman follower exists")
+	g.summon(0, lawman)
+	g._resolve_events()
+	g._settle()
+	check(g.players[1]["board"].is_empty(), "Life Sentence: the Lawman captures the weakest enemy")
+	completed = true
+
+func test_beyond_kessa_perfect_copy():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["beyond:star_kessa_6"])
+	var u = put(g, 0, "base:recruit")
+	u["keywords"].append("ephemeral")
+	fire(g, 0, "round_end")
+	check(not g.has_kw(u, "ephemeral"), "Perfect Copy: allies lose Ephemeral at Round End")
+	completed = true
+
+func test_beyond_tsubaki_ghost_fire_and_daigo_drums():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["beyond:star_tsubaki_4"])
+	var e = put(g, 1, "base:troll")
+	var other = put(g, 1, "base:recruit")
+	g.add_stacks(e, "beyond:foxfire", 2)
+	fire(g, 0, "round_end")
+	check(g.stacks_of(e, "beyond:foxfire") == 3, "Ghost Fire: an enemy with Foxfire gets 1 more (%d)" % g.stacks_of(e, "beyond:foxfire"))
+	check(g.stacks_of(other, "beyond:foxfire") == 0, "an enemy without Foxfire gets none")
+	g = _bundled_game(d, ["beyond:star_daigo_4"])
+	var a = put(g, 0, "base:recruit")
+	g.add_stacks(a, "beyond:drumbeat", 1)
+	check(g.stacks_of(a, "beyond:drumbeat") == 2, "Thunder Drums: each Beat adds 1 more (%d)" % g.stacks_of(a, "beyond:drumbeat"))
+	completed = true
+
+func test_beyond_hettie_brews_on_tonics_and_ixa_first_contact():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["beyond:star_hettie_4"])
+	fire(g, 0, "spell_cast", {"event_card": "beyond:bitter_tonic"})
+	check(g.players[0]["hand"].size() == 1 and d.cards[g.db.base_of(g.players[0]["hand"][0])].get("subtypes", []).has("tonic"), "Bottomless Bottle: a Tonic Brews another")
+	g = _bundled_game(d, ["beyond:star_ixa_6"])
+	g.players[0]["counters"]["countdowns_completed"] = 6
+	fire(g, 0, "ally_countdown_completes")
+	check(g.phase == "over" and g.winner == 0, "First Contact: 6 countdowns win")
+	completed = true
+
+# ---------- batch 4: Astralab ----------
+func _astra_champs(d):
+	var out = []
+	for champ in d.champions:
+		if str(champ).begins_with("astra_"):
+			out.append(champ)
+	return out
+
+func test_astra_every_champion_has_a_signature_item():
+	var d = runner.bundled_db()
+	var prog = Progression.new(d, SaveSystem.new().new_profile("t"))
+	var champs = _astra_champs(d)
+	for champ in champs:
+		var card = d.champions[champ]["card"]
+		var c = prog.active_constellation(champ)
+		var ids = []
+		for nd in d.constellations[c]["nodes"]:
+			if nd["kind"] == "star":
+				ids.append(nd["id"])
+		prog.profile["constellations"][c] = ids
+		var found = prog.start_bonuses(champ)["items"].filter(func(p): return p.get("card", "") == card and d.items.has(p["item"]) and d.items[p["item"]].get("archetype", "") == "star_signature")
+		check(found.size() == 1, champ + " carries one signature item at 5 stars")
+	check(champs.size() == 18, "all 18 Astralab champions checked (%d)" % champs.size())
+	completed = true
+
+# Every Astralab champion's six stars together, through the triggers they listen to: no engine error.
+func test_astra_all_six_stars_run_without_errors():
+	var d = runner.bundled_db()
+	var champs = _astra_champs(d)
+	for champ in champs:
+		var powers = []
+		for c in d.constellations:
+			if d.constellations[c].get("champion", "") != champ:
+				continue
+			for nd in d.constellations[c]["nodes"]:
+				if nd["kind"] == "star":
+					powers.append_array(nd.get("effect", {}).get("powers", []))
+		check(powers.size() == 6, champ + " has six star powers (%d)" % powers.size())
+		var g = _bundled_game(d, powers)
+		put(g, 0, d.champions[champ]["card"])
+		put(g, 0, "base:recruit")
+		put(g, 1, "base:recruit")
+		put(g, 1, "base:troll")
+		for t in ["round_start", "round_end", "spell_cast", "card_played", "ally_attacks", "ally_blocks", "ally_kills",
+				"ally_strikes_nexus", "enemy_plays", "enemy_draws", "enemy_discards", "nexus_damaged", "you_invert",
+				"hex_bursts", "nexus_overheals", "enemy_dies"]:
+			var u = g.players[0]["board"][0] if not g.players[0]["board"].is_empty() else null
+			fire(g, 0, t, {"event_unit": u["uid"] if u != null else -1, "event_card": u["card"] if u != null else "base:recruit", "amount": 2})
+		g.draw_card(1)
+		g.summon(0, "base:recruit")
+		g._resolve_events()
+		g._check_deaths()
+		g._settle()
+		for e in g.players[1]["board"].duplicate():
+			e["doomed"] = true
+		g._check_deaths()
+		g._resolve_events()
+		g._settle()
+		check(g.error == "", champ + " stars run cleanly (" + g.error + ")")
+	check(champs.size() == 18, "all 18 Astralab champions ran (%d)" % champs.size())
+	completed = true
+
+func test_astra_ysgarde_eye_for_an_eye():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["astra_torment:star_ysgarde_6"])
+	var en = g.players[1]["nexus"]
+	run_effect(g, {"op": "damage", "target": "own_nexus", "amount": 2})
+	g._resolve_events()
+	run_effect(g, {"op": "damage", "target": "own_nexus", "amount": 3})
+	g._resolve_events()
+	fire(g, 0, "round_end")
+	check(g.players[1]["nexus"] == en - 2 - 3, "Round End: the enemy Nexus takes what yours took this round (%d)" % (en - g.players[1]["nexus"]))
+	fire(g, 0, "round_end")
+	check(g.players[1]["nexus"] == en - 2 - 3, "the count starts again next round")
+	completed = true
+
+func test_astra_brask_chopping_block():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["astra_torment:star_brask_6"])
+	put(g, 1, "base:recruit")
+	put(g, 1, "base:recruit")
+	var big = put(g, 1, "base:troll")
+	var en = g.players[1]["nexus"]
+	fire(g, 0, "round_end")
+	check(g.players[1]["board"].size() == (1 if g.health_of(big) > 3 else 0), "Round End: enemies at 3 Health or less are executed")
+	check(g.players[1]["nexus"] <= en - 2, "each execution deals 1 to the enemy Nexus (%d)" % (en - g.players[1]["nexus"]))
+	completed = true
+
+func test_astra_vaeth_the_end_is_here():
+	var d = runner.bundled_db()
+	var g = _bundled_game(d, ["astra_rev:star_vaeth_6"])
+	g.round_num = 6
+	var en = g.players[1]["nexus"]
+	fire(g, 0, "round_start")
+	check(g.players[1]["nexus"] == en - 3, "round 6: 3 damage to the enemy Nexus (%d)" % (en - g.players[1]["nexus"]))
+	completed = true

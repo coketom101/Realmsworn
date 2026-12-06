@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Sealed Away I",
+          "name": "1 Star: Embalmer's Kit",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Linen Wraps",
+          "name": "2 Stars: Embalmer Apprentice",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sealed Away III",
+          "name": "3 Stars: Embalmer's Kit III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Every Tomb Has a Jar",
+          "name": "4 Stars: Sealed Jars",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Heart Scarab",
+          "name": "5 Stars: Burial Rites",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_long_preparation"
-            ],
             "powers": [
               "beyond:star_mereku_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:mereku",
+                "item": "beyond:sig_mereku"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Weighing of the Heart",
+          "name": "6 Stars: Return from the Tomb",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -252,7 +255,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Drifting Sand I",
+          "name": "1 Star: Linen Wrap",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -269,7 +272,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Hardened Skin",
+          "name": "2 Stars: Sand Wraith",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -289,7 +292,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Drifting Sand III",
+          "name": "3 Stars: Linen Wrap III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -310,7 +313,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Sandstorm",
+          "name": "4 Stars: Dust Storm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -336,7 +339,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Grit in the Eyes",
+          "name": "5 Stars: Tomb Guard",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -349,17 +352,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_great_sandstorm"
-            ],
             "powers": [
               "beyond:star_ashenti_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ashenti",
+                "item": "beyond:sig_ashenti"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Buried Alive",
+          "name": "6 Stars: Eternal Sandstorm",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Foundations I",
+          "name": "1 Star: Foundation Stone",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -511,7 +517,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Mortar and Stone",
+          "name": "2 Stars: Little Obelisk",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -531,7 +537,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Foundations III",
+          "name": "3 Stars: Foundation Stone III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,7 +558,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Scaffolding",
+          "name": "4 Stars: Great Works",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -578,7 +584,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Gilded Capstones",
+          "name": "5 Stars: Stonemasons",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -591,17 +597,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:raise_the_obelisk"
-            ],
             "powers": [
               "beyond:star_nebkhet_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:nebkhet",
+                "item": "beyond:sig_nebkhet"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: A City of Stone",
+          "name": "6 Stars: Wonder of the Sands",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -736,7 +745,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Light I",
+          "name": "1 Star: Dawn Hymn",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -753,7 +762,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Warm Robes",
+          "name": "2 Stars: Sun Acolyte",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -773,7 +782,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Light III",
+          "name": "3 Stars: Dawn Hymn III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -794,7 +803,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Burning Prayer",
+          "name": "4 Stars: Zenith",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -820,7 +829,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Sunlit Path",
+          "name": "5 Stars: Sun Choir",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -833,17 +842,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:blazing_zenith"
-            ],
             "powers": [
               "beyond:star_saphiri_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:saphiri",
+                "item": "beyond:sig_saphiri"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: High Noon",
+          "name": "6 Stars: Eye of the Sun",
           "kind": "star",
           "star": 6,
           "x": 5,

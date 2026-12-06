@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Lantern I",
+          "name": "1 Star: Will-o'-Wisp",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Warm Lanterns",
+          "name": "2 Stars: Fox Kit",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Lantern III",
+          "name": "3 Stars: Will-o'-Wisp III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Fox Feast",
+          "name": "4 Stars: Ghost Fire",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Spreading Flame",
+          "name": "5 Stars: Fox Spirits",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:foxfire_bloom"
-            ],
             "powers": [
               "beyond:star_tsubaki_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:tsubaki",
+                "item": "beyond:sig_tsubaki"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Kitsune Pyre",
+          "name": "6 Stars: Foxfire Night",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Cup I",
+          "name": "1 Star: Still Water",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Warm Welcome",
+          "name": "2 Stars: Whisked Matcha",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Cup III",
+          "name": "3 Stars: Still Water III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Second Cup",
+          "name": "4 Stars: Patient Blade",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Quiet Strength",
+          "name": "5 Stars: Tea House",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_long_ceremony"
-            ],
             "powers": [
               "beyond:star_hanae_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hanae",
+                "item": "beyond:sig_hanae"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Long Ceremony",
+          "name": "6 Stars: Harmony",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Cut I",
+          "name": "1 Star: Garden Shears",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Strong Roots",
+          "name": "2 Stars: Careful Cut",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Cut III",
+          "name": "3 Stars: Garden Shears III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Graft the Cutting",
+          "name": "4 Stars: Bonsai",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Healing Sap",
+          "name": "5 Stars: Tended Garden",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:thousand_year_tree"
-            ],
             "powers": [
               "beyond:star_kenzo_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:kenzo",
+                "item": "beyond:sig_kenzo"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Thousand-Year Tree",
+          "name": "6 Stars: Ancient Grove",
           "kind": "star",
           "star": 6,
           "x": 5,

@@ -401,6 +401,9 @@ def apply(check=False):
             else:
                 want_powers[ids[n]] = power_entry(c, n, ids[n], champs, names)
                 want_nodes[ids[n]] = (n, c.stars[n].name, c if n == 5 else None)
+        for k in c.item["keywords"]:
+            if ":" in k:
+                problems.append("%s: signature item keyword %s must be a base keyword (packs refuse pack keywords on items)" % (cid, k))
         want_items.setdefault(pack_of(cid), []).append(item_entry(c, champs, names))
     # star powers, in place
     for path in _files("powers"):

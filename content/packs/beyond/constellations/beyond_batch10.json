@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Kick-Off I",
+          "name": "1 Star: Warm-Up Lap",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Team Spirit",
+          "name": "2 Stars: Quick Pass",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Kick-Off III",
+          "name": "3 Stars: Warm-Up Lap III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Give and Go",
+          "name": "4 Stars: Fast Break",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Fast Break",
+          "name": "5 Stars: Relay Team",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:final_whistle"
-            ],
             "powers": [
               "beyond:star_koharu_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:koharu",
+                "item": "beyond:sig_koharu"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Hat Trick",
+          "name": "6 Stars: Personal Best",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Sortie I",
+          "name": "1 Star: Hangar Access",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Spare Parts Bin",
+          "name": "2 Stars: Cadet Pilot",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Sortie III",
+          "name": "3 Stars: Hangar Access III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Pilot Licence",
+          "name": "4 Stars: Spare Frames",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Reinforced Plating",
+          "name": "5 Stars: Sortie",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:launch_sequence"
-            ],
             "powers": [
               "beyond:star_takumi_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:takumi",
+                "item": "beyond:sig_takumi"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Full Squadron",
+          "name": "6 Stars: Final Form",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Again I",
+          "name": "1 Star: Second Chance",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Remembered Steps",
+          "name": "2 Stars: Hourglass Flip",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Again III",
+          "name": "3 Stars: Second Chance III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Déjà Vu",
+          "name": "4 Stars: Time Loop",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Hindsight",
+          "name": "5 Stars: Lost Time",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:one_more_time"
-            ],
             "powers": [
               "beyond:star_tokiko_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:tokiko",
+                "item": "beyond:sig_tokiko"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Rewind the Day",
+          "name": "6 Stars: Endless Loop",
           "kind": "star",
           "star": 6,
           "x": 5,

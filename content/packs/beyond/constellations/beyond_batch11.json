@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Tardy Notice I",
+          "name": "1 Star: Roll Call",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Order in the Halls",
+          "name": "2 Stars: Hall Monitor",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Tardy Notice III",
+          "name": "3 Stars: Roll Call III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Hall Pass Revoked",
+          "name": "4 Stars: Strict Rules",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Zero Tolerance",
+          "name": "5 Stars: Class Rep",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:school_lockdown"
-            ],
             "powers": [
               "beyond:star_ayame_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ayame",
+                "item": "beyond:sig_ayame"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Expelled",
+          "name": "6 Stars: Permanent Record",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Sixth Sense I",
+          "name": "1 Star: Mind Reader",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Focus",
+          "name": "2 Stars: Mind over Matter",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sixth Sense III",
+          "name": "3 Stars: Mind Reader III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Mind Lock",
+          "name": "4 Stars: Lasting Impression",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Migraine",
+          "name": "5 Stars: Psychic Club",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:psychic_storm"
-            ],
             "powers": [
               "beyond:star_kyo_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:kyo",
+                "item": "beyond:sig_kyo"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Hive Mind",
+          "name": "6 Stars: Mind Crush",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Appointment I",
+          "name": "1 Star: Campaign Trail",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Minutes Taken",
+          "name": "2 Stars: Council Secretary",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Appointment III",
+          "name": "3 Stars: Campaign Trail III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Motion Seconded",
+          "name": "4 Stars: Motion Carried",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Quorum",
+          "name": "5 Stars: Council Session",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:unanimous_vote"
-            ],
             "powers": [
               "beyond:star_reiko_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:reiko",
+                "item": "beyond:sig_reiko"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Unanimous",
+          "name": "6 Stars: Unanimous Vote",
           "kind": "star",
           "star": 6,
           "x": 5,

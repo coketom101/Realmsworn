@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "astra_elight:sig_aldwin",
+      "name": "Aegis Crest",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_aldwin",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Tough.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "astra_elight:sig_celestine",
+      "name": "Chrism Vial",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_celestine",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "astra_elight:sig_elight_aurelian",
+      "name": "Sunlit Halo",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "astra_elight:sig_halvard",
+      "name": "Battle Standard",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_halvard",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "astra_elight:sig_mirabel",
+      "name": "Pilgrim's Staff",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_mirabel",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "astra_elight:sig_seraphine",
+      "name": "Seraph Feather",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_seraphine",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    }
+  ]
+}

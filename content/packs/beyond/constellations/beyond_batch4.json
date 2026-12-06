@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Invitation I",
+          "name": "1 Star: Nightborn Court",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Sanguine Toast",
+          "name": "2 Stars: Velvet Kiss",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Invitation III",
+          "name": "3 Stars: Nightborn Court III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: The Invitation",
+          "name": "4 Stars: Royal Blood",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Blood Oath",
+          "name": "5 Stars: Court of Night",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_long_night"
-            ],
             "powers": [
               "beyond:star_morwen_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:morwen",
+                "item": "beyond:sig_morwen"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Ball Never Ends",
+          "name": "6 Stars: Night Eternal",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Sitting I",
+          "name": "1 Star: Table Rapping",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Kind Spirits",
+          "name": "2 Stars: Planchette",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Sitting III",
+          "name": "3 Stars: Table Rapping III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Spirit Guide",
+          "name": "4 Stars: Restless Dead",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Restless Dead",
+          "name": "5 Stars: Spirit Circle",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:grand_seance"
-            ],
             "powers": [
               "beyond:star_ottilie_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ottilie",
+                "item": "beyond:sig_ottilie"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Possession",
+          "name": "6 Stars: Grand Seance",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Fresh Supplies I",
+          "name": "1 Star: Grave Robbing",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -511,7 +517,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Bedside Manner",
+          "name": "2 Stars: Lightning Rod",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -531,7 +537,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fresh Supplies III",
+          "name": "3 Stars: Grave Robbing III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,7 +558,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bigger Stitches",
+          "name": "4 Stars: Extra Stitches",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -578,7 +584,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Overcharge",
+          "name": "5 Stars: Body Shop",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -591,17 +597,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:galvanic_battery"
-            ],
             "powers": [
               "beyond:star_pike_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:pike",
+                "item": "beyond:sig_pike"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: It Lives! Again!",
+          "name": "6 Stars: It's Alive!",
           "kind": "star",
           "star": 6,
           "x": 5,

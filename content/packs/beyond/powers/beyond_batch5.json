@@ -3,28 +3,47 @@
   "powers": [
     {
       "id": "beyond:star_teremun_1",
-      "name": "First Assessment I",
+      "name": "Royal Levy",
       "rarity": "legendary",
-      "text": "Game Start: Create a Tax Collector in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_teremun",
+      "text": "Game Start: Count 1 toward my level-up. When you summon a Mummy ally, Tithe.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:tax_collector"
+              "op": "add_counter",
+              "counter": "tithed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "mummy"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_teremun"
+      ]
     },
     {
       "id": "beyond:star_teremun_2",
-      "name": "Interest",
+      "name": "Royal Decree",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Tithe (a random card in the enemy's hand costs 1 more).",
+      "kind": "star_power",
+      "champion": "beyond:champ_teremun",
+      "text": "Game Start: Gain 1 mana gem and create a Royal Decree in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,11 +51,35 @@
             {
               "op": "gain_gem",
               "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:royal_decree"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_teremun_3",
+      "name": "Royal Levy III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_teremun",
+      "text": "Game Start: Count 2 toward my level-up. When you summon an ally, Tithe.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tithed",
+              "amount": 2
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "tax",
@@ -45,152 +88,98 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_teremun"
-    },
-    {
-      "id": "beyond:star_teremun_3",
-      "name": "First Assessment III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Tax Collector and a Royal Decree in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:tax_collector"
-            },
-            {
-              "op": "create",
-              "card": "beyond:royal_decree"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_teremun"
+      ]
     },
     {
       "id": "beyond:star_teremun_4",
-      "name": "Confiscation",
+      "name": "Crushing Taxes",
       "rarity": "legendary",
-      "text": "First Round Start: Shatter an enemy mana gem.",
+      "kind": "star_power",
+      "champion": "beyond:champ_teremun",
+      "text": "When the enemy plays a card, Tithe.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_teremun_5",
+      "name": "Court Ledger",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_teremun",
+      "text": "Vizier carries Crook of Office (+1|+1, SpellShield). When the enemy plays a card that costs 5 or more, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_teremun_6",
+      "name": "Toll of Ages",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_teremun",
+      "text": "When an ally strikes the enemy Nexus, shatter an enemy mana gem and deal 1 more.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
               "op": "shatter_gem",
               "amount": 1
-            }
-          ],
-          "restriction": {
-            "per_game": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_teremun"
-    },
-    {
-      "id": "beyond:star_teremun_5",
-      "name": "Royal Audit",
-      "rarity": "legendary",
-      "text": "When you summon Teremun, every card in the enemy's hand costs 1 more.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "tax",
-              "cards": "hand",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is_champion"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_teremun"
-    },
-    {
-      "id": "beyond:star_teremun_6",
-      "name": "Debts Come Due",
-      "rarity": "legendary",
-      "text": "Round End: Once you've tithed 3 cards, the enemy pays interest: deal 1 to the enemy Nexus for each card left in their hand (up to 4).",
-      "abilities": [
-        {
-          "trigger": "round_end",
-          "effects": [
+            },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": {
-                "min": [
-                  {
-                    "count": "enemy_hand"
-                  },
-                  4
-                ]
-              }
-            }
-          ],
-          "conditions": [
-            {
-              "type": "counter_at_least",
-              "counter": "tithed",
-              "value": 3
-            },
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemy_hand"
-              },
-              "op": ">=",
-              "right": 1
+              "amount": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_teremun"
+      ]
     },
     {
       "id": "beyond:star_nefrekka_1",
-      "name": "Burial Goods I",
+      "name": "Embalming Rite",
       "rarity": "legendary",
-      "text": "Game Start: Create a Tomb Sphinx in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:tomb_sphinx"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_nefrekka"
-    },
-    {
-      "id": "beyond:star_nefrekka_2",
-      "name": "Sweet Myrrh",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When an ally refuses to die, heal your Nexus 1.",
+      "champion": "beyond:champ_nefrekka",
+      "text": "Game Start: Count 1 toward my level-up. When an ally refuses to die, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "refused_death",
               "amount": 1
             }
           ]
@@ -199,28 +188,30 @@
           "trigger": "ally_refuses_death",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_nefrekka"
+      ]
     },
     {
-      "id": "beyond:star_nefrekka_3",
-      "name": "Burial Goods III",
+      "id": "beyond:star_nefrekka_2",
+      "name": "Linen Wrappings",
       "rarity": "legendary",
-      "text": "Game Start: Create a Tomb Sphinx and Linen Wrappings in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_nefrekka",
+      "text": "Game Start: Gain 1 mana gem and create a Linen Wrappings in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:tomb_sphinx"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -228,112 +219,135 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_nefrekka"
+      ]
     },
     {
-      "id": "beyond:star_nefrekka_4",
-      "name": "Eternal Guard",
+      "id": "beyond:star_nefrekka_3",
+      "name": "Embalming Rite III",
       "rarity": "legendary",
-      "text": "Round Start: Grant the weakest ally Deathless.",
+      "kind": "star_power",
+      "champion": "beyond:champ_nefrekka",
+      "text": "Game Start: Count 2 toward my level-up. When an ally refuses to die, grant it +1|+2 and Tough.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "game_start",
           "effects": [
             {
+              "op": "add_counter",
+              "counter": "refused_death",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
               "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "deathless",
+              "target": "event_unit",
+              "keyword": "tough",
               "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_nefrekka"
+      ]
     },
     {
-      "id": "beyond:star_nefrekka_5",
-      "name": "Spite of the Dead",
+      "id": "beyond:star_nefrekka_4",
+      "name": "Rise Whole",
       "rarity": "legendary",
-      "text": "When an ally refuses to die, deal 1 to the weakest enemy.",
+      "kind": "star_power",
+      "champion": "beyond:champ_nefrekka",
+      "text": "When an ally refuses to die, heal it fully.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 99
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_nefrekka"
+      ]
     },
     {
-      "id": "beyond:star_nefrekka_6",
-      "name": "Dynasty Without End",
+      "id": "beyond:star_nefrekka_5",
+      "name": "Tomb Kings",
       "rarity": "legendary",
-      "text": "When an ally refuses to die, it is wrapped again: it gets Deathless back and +1|+1 (twice a round). Your dead just won't stay dead.",
+      "kind": "star_power",
+      "champion": "beyond:champ_nefrekka",
+      "text": "Queen carries Golden Death Mask (+1|+1, SpellShield). Your Mummy allies have Deathless.",
       "abilities": [
         {
-          "trigger": "ally_refuses_death",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "deathless",
-              "duration": "permanent"
-            },
+              "duration": "permanent",
+              "with_subtype": "mummy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_nefrekka_6",
+      "name": "Undying Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_nefrekka",
+      "text": "When a champion of yours refuses to die, it gets +1|+1 and Deathless again.",
+      "abilities": [
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
             {
               "op": "buff",
               "target": "event_unit",
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless",
+              "duration": "permanent"
             }
           ],
-          "restriction": {
-            "per_round": 2
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_nefrekka"
-    },
-    {
-      "id": "beyond:star_takharu_1",
-      "name": "First Light I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Beetle Priest in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
+          "conditions": [
             {
-              "op": "create",
-              "card": "beyond:beetle_priest"
+              "type": "event_unit_is_champion"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takharu"
+      ]
     },
     {
-      "id": "beyond:star_takharu_2",
-      "name": "Warm Sand",
+      "id": "beyond:star_takharu_1",
+      "name": "Beetle Rites",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When a Sacred Scarab dies, heal your Nexus 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_takharu",
+      "text": "Game Start: Count 1 toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "scarabs_reborn",
               "amount": 1
             }
           ]
@@ -342,85 +356,10 @@
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is",
-              "card": "beyond:sacred_scarab"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takharu"
-    },
-    {
-      "id": "beyond:star_takharu_3",
-      "name": "First Light III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Beetle Priest and a Dawn of Wings in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:beetle_priest"
-            },
-            {
-              "op": "create",
-              "card": "beyond:dawn_of_wings"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takharu"
-    },
-    {
-      "id": "beyond:star_takharu_4",
-      "name": "Burning Wings",
-      "rarity": "legendary",
-      "text": "When a Sacred Scarab dies, it bursts into sparks: deal 1 to the enemy Nexus.",
-      "abilities": [
-        {
-          "trigger": "ally_dies",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is",
-              "card": "beyond:sacred_scarab"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takharu"
-    },
-    {
-      "id": "beyond:star_takharu_5",
-      "name": "Gilded Shells",
-      "rarity": "legendary",
-      "text": "When you summon a Sacred Scarab, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
               "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],
@@ -431,26 +370,55 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takharu"
+      ]
     },
     {
-      "id": "beyond:star_takharu_6",
-      "name": "The Sun Always Rises",
+      "id": "beyond:star_takharu_2",
+      "name": "Dawn of Wings",
       "rarity": "legendary",
-      "text": "When a Sacred Scarab dies, a new one hatches at once with +1|+1 (summon a Sacred Scarab, twice a round). The dawn never ends.",
+      "kind": "star_power",
+      "champion": "beyond:champ_takharu",
+      "text": "Game Start: Gain 1 mana gem and create a Dawn of Wings in hand.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:dawn_of_wings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_takharu_3",
+      "name": "Beetle Rites III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_takharu",
+      "text": "Game Start: Count 2 toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "scarabs_reborn",
+              "amount": 2
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:sacred_scarab"
-            },
-            {
               "op": "buff",
-              "target": "summoned",
+              "target": "strongest_ally",
               "power": 1,
               "health": 1,
               "duration": "permanent"
@@ -461,14 +429,118 @@
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_takharu_4",
+      "name": "Endless Swarm",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_takharu"
+      "champion": "beyond:champ_takharu",
+      "text": "When a Sacred Scarab dies, another one crawls out: summon a Sacred Scarab.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_takharu_5",
+      "name": "Scarab Priests",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_takharu",
+      "text": "Takharu carries Scarab Amulet (+1|+1, Regeneration). When you summon a Sacred Scarab, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_takharu_6",
+      "name": "Sunrise Swarm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_takharu",
+      "text": "Round Start: Summon a Sacred Scarab for every 4 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab",
+              "count": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "scarabs_reborn"
+                      },
+                      4
+                    ]
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "scarabs_reborn",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -133,7 +133,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "astra_torment:sentence_of_thorns",
+                "item": "base:item_spark_rune"
+              }
+            ]
           },
           "id": "b_blessing",
           "kind": "bonus",
@@ -149,7 +154,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
           },
           "id": "b_bounty",
           "kind": "bonus",
@@ -165,7 +173,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_lockdown",
+                "item": "base:bonus_item_lockdown_unit"
+              },
+              {
+                "bucket": "base:syn_lockdown",
+                "item": "base:bonus_item_lockdown_spell"
+              }
+            ]
           },
           "id": "b_discovery",
           "kind": "bonus",
@@ -182,7 +199,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_thick_hide"
+              "base:bonus_wonder_removal"
             ]
           },
           "id": "b_wonder",
@@ -199,7 +216,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:torment_king",
+                "item": "base:bonus_legend_control"
+              }
+            ]
           },
           "id": "b_legends",
           "kind": "bonus",

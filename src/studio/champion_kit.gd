@@ -19,9 +19,11 @@ const FILLER = {"base:recruit": 3, "base:shieldbearer": 3, "base:troll": 2, "bas
 const STAR_COSTS = [{"fragments": 10}, {"fragments": 25}, {"fragments": 50, "star_crystals": 1}, {"fragments": 80, "star_crystals": 2},
 	{"fragments": 120, "star_crystals": 3}, {"fragments": 200, "nova_crystals": 1}]
 # Bonus stars of a new constellation: [id, name, after star, x, y, gemstones, effect].
-const BONUS_STARS = [["b_blessing", "Blessing Star", "s2", 1, 0, 40, {"max_nexus": 2}], ["b_bounty", "Bounty Star", "s3", 2, 2, 60, {"start_gold": 15}],
-	["b_discovery", "Discovery Star", "s4", 3, 0, 80, {"heal_bonus": 2}], ["b_wonder", "Wonder Star", "s5", 4, 2, 100, {"rerolls": 1}],
-	["b_legends", "Legend Star", "s6", 5, 0, 150, {"max_nexus": 3}]]
+const BONUS_STARS = [["b_blessing", "Blessing Star", "s2", 1, 0, 40, {"perks": {"card_options": 1}}],
+	["b_bounty", "Bounty Star", "s3", 2, 2, 60, {"rerolls": 1, "perks": {"shop_discount": 25}}],
+	["b_discovery", "Discovery Star", "s4", 3, 0, 80, {"acquire_items": [{"bucket": "base:syn_empower", "item": "base:bonus_item_empower_unit"}, {"bucket": "base:syn_empower", "item": "base:bonus_item_empower_spell"}]}],
+	["b_wonder", "Wonder Star", "s5", 4, 2, 100, {"powers": ["base:bonus_wonder_empower"]}],
+	["b_legends", "Legend Star", "s6", 5, 0, 150, {"support_items": ["base:bonus_legend_midrange"]}]]
 # Level reward kinds the editor offers: whole numbers, then lists of ids.
 const REWARD_NUMBERS = {"max_nexus": "Max Nexus health", "start_gold": "Starting gold", "heal_bonus": "Healing bonus",
 	"relic_slots": "Relic slots", "revives": "Revives", "rerolls": "Rerolls"}
@@ -197,7 +199,7 @@ static func star_nodes(effects, titles = []):
 			node["replaces"] = "s1"
 		nodes.append(node)
 	for b in BONUS_STARS:
-		nodes.append({"id": b[0], "name": b[1], "kind": "bonus", "x": b[3], "y": b[4], "requires": [b[2]], "cost": {"gemstones": b[5]}, "effect": b[6].duplicate()})
+		nodes.append({"id": b[0], "name": b[1], "kind": "bonus", "x": b[3], "y": b[4], "requires": [b[2]], "cost": {"gemstones": b[5]}, "effect": b[6].duplicate(true)})
 	return nodes
 
 # ---------- the parts of a champion ----------

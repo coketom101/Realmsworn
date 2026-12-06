@@ -18,6 +18,7 @@ const RelicSets = preload("res://src/content/relic_sets.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const Synergies = preload("res://src/content/synergies.gd")
+const StarEffects = preload("res://src/progression/star_effects.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -895,11 +896,14 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
 			continue
-		var info = ui._card_info(id) if is_card else power_info(id)
+		var info = ui._card_info(arrival(id)) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
 		var fits = synergy_names(id) if is_card else ""
 		if fits != "":
 			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+		var note = arrival_note(id) if is_card else ""
+		if note != "":
+			detail = "%s\n\n%s" % [note, detail]
 		var b = ui._card_widget(row, info, "playable", card, false, _on_reward.bind(i), detail)
 		_hover(b, detail)
 		if fits != "":
@@ -908,6 +912,23 @@ func _build_reward_row(parent, offer, scale, wrap):
 	_reward_faces = faces
 	_settle_labels(row)
 	return row
+
+# An offered card as it will join the deck: bonus stars (Discovery Star) may put items on gained cards.
+func arrival(card_id) -> String:
+	if run() == null:
+		return card_id
+	return StarEffects.on_acquire(db(), card_id, run().state.get("acquire_items", []))
+
+# "Arrives with X (text)" for each item a bonus star adds to an offered card ("" when none).
+func arrival_note(card_id) -> String:
+	var with = arrival(card_id)
+	if with == card_id:
+		return ""
+	var lines = []
+	for it in db().items_on(with):
+		if not db().items_on(card_id).has(it) and db().items.has(it):
+			lines.append("Arrives with %s: %s" % [db().items[it]["name"], db().items[it].get("text", "")])
+	return "\n".join(PackedStringArray(lines))
 
 # The names of the run's synergy buckets an offered card fits ("" when it fits none).
 func synergy_names(card_id) -> String:
@@ -1494,10 +1515,13 @@ func _build_wares(parent, offer, scale, wrap):
 			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			if scale >= 0.9:
 				ui._add_label(col, " ", 12)
-			var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
+			var info = ui._card_info(arrival(item["id"])) if is_card else power_info(item["id"])
 			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
 			if fits != "":
 				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+			var note = arrival_note(item["id"]) if is_card else ""
+			if note != "":
+				detail = "%s\n\n%s" % [note, detail]
 			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
 			_hover(b, detail)
 		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))

@@ -13,6 +13,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const StarEffects = preload("res://src/progression/star_effects.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -131,6 +132,13 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
 	cast_foes()
 	_relic_start_bonuses()
+	# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards and support champions, perks.
+	if not bonuses.get("acquire_items", []).is_empty():
+		state["acquire_items"] = bonuses["acquire_items"].duplicate(true)
+	if not bonuses.get("support_items", []).is_empty():
+		state["support_items"] = bonuses["support_items"].duplicate()
+	if not bonuses.get("perks", {}).is_empty():
+		state["perks"] = bonuses["perks"].duplicate()
 	if mode != "":
 		state["mode"] = mode
 		state["mode_opts"] = mode_opts.duplicate(true)
@@ -352,7 +360,7 @@ func draft_pick(index):
 	if state["status"] != "draft" or index < 0 or index >= state["draft"]["options"].size():
 		return false
 	var id = state["draft"]["options"][index]
-	state["deck"].append(id)
+	state["deck"].append(_star_item_card(id))
 	state["draft"]["left"] = int(state["draft"]["left"]) - 1
 	state["draft"]["picked"] = int(state["draft"].get("picked", 0)) + 1
 	if state["draft"]["left"] <= 0 or _draft_pool().is_empty():
@@ -548,6 +556,7 @@ func _grant(reward):
 		var count = int(reward.get("count", 3))
 		if curse_run("reward_options") != 0 and count >= 2:
 			count = max(2, count + curse_run("reward_options"))   # curse Narrow Roads
+		count += perk({"card": "card_options", "power": "power_options", "item": "item_options", "champion": "support_options"}.get(choose, ""))
 		var options = _roll_choices(choose, count, reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
 		if not options.is_empty():
 			state["status"] = "reward"
@@ -560,7 +569,7 @@ func _grant(reward):
 			if choose == "upgrade":
 				state["offer"]["versions"] = _versions
 			if choose == "champion":
-				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS))
+				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS)) + perk("support_item_bonus")
 				state["offer"]["support_items"] = _roll_support_items(options, state["offer"]["items_per_card"])
 			if typeof(reward.get("then")) == TYPE_DICTIONARY:
 				state["offer"]["then"] = reward["then"].duplicate(true)
@@ -1194,7 +1203,14 @@ func _support_candidates(pool_name):
 # `items`: [[card id, item id], ...] rolled with the offer (_roll_support_items); each goes on one added copy.
 func _add_support(champ_id, copies, items = []):
 	var todo = items.duplicate(true)
+	var champ_card = db.champions[champ_id]["card"]
 	for id in support_cards(champ_id, copies):
+		if id == champ_card:
+			for it in state.get("support_items", []):
+				var with_star = db.with_item(id, it)
+				if with_star != "":
+					id = with_star
+					state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
 		for i in range(todo.size()):
 			if todo[i][0] == id:
 				var with = db.with_item(id, todo[i][1])
@@ -1249,7 +1265,9 @@ func _pool(kind, pool_name):
 	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics", "item": "items", "upgrade": "upgrades"}[kind]
 	if kind in ["item", "upgrade"] and not pools.has(key):
 		# by default upgrade stops use the items marked "archetype": "upgrade", and item rewards everything else
-		var all = db.items.keys().filter(func(id): return (db.items[id].get("archetype", "") == "upgrade") == (kind == "upgrade"))
+		# bonus-star items (archetype "bonus_star") only come from bonus stars
+		var all = db.items.keys().filter(func(id): return (db.items[id].get("archetype", "") == "upgrade") == (kind == "upgrade") \
+			and db.items[id].get("archetype", "") != "bonus_star")
 		all.sort()
 		return all
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
@@ -1747,9 +1765,22 @@ func choose_reward(index):
 	return true
 
 func _add_card(card_id):
-	state["deck"].append(card_id)
+	state["deck"].append(_star_item_card(card_id))
 	state["stats"]["cards_added"] += 1
 	_log("Added card: " + db.cards[card_id]["name"])
+
+# A gained card with the items the run's bonus stars put on cards of their bucket (state "acquire_items").
+func _star_item_card(card_id):
+	var entries = state.get("acquire_items", [])
+	if entries.is_empty():
+		return card_id
+	var id = StarEffects.on_acquire(db, card_id, entries)
+	if id != card_id:
+		state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + db.items_on(id).size() - db.items_on(card_id).size()
+	return id
+
+func perk(name) -> int:
+	return StarEffects.perk(state.get("perks", {}), name)
 
 func _add_power(power_id):
 	var p = db.powers.get(power_id, {})
@@ -1764,6 +1795,7 @@ func _add_power(power_id):
 # ---------- shop ----------
 func _make_shop(cfg, mult = 1.0):
 	var items = []
+	mult *= 1.0 - perk("shop_discount") / 100.0   # bonus-star perk
 	var prices = adventure().get("prices", {}).duplicate()
 	if mult != 1.0:
 		for k in prices:

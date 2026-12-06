@@ -229,7 +229,10 @@ def check_power_rules(p, power_ids):
     return errs
 
 
-LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"}
+LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items",
+                     "acquire_items", "support_items", "perks"}
+# Bonus-star run perks (src/progression/star_effects.gd PERKS): name -> max
+STAR_PERKS = {"card_options": 3, "power_options": 3, "item_options": 3, "support_options": 3, "support_item_bonus": 3, "shop_discount": 50}
 
 def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs = []
@@ -240,6 +243,9 @@ def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs += [f"{where}: unknown card {x}" for x in r.get("cards", []) if x not in cards]
     errs += [f"{where}: unknown power {x}" for x in r.get("powers", []) if x not in power_ids]
     errs += [f"{where}: unknown relic {x}" for x in r.get("relics", []) if x not in relic_ids]
+    for k, v in r.get("perks", {}).items():
+        if k not in STAR_PERKS or not isinstance(v, int) or not 0 <= v <= STAR_PERKS[k]:
+            errs.append(f"{where}: perk {k} must be one of {sorted(STAR_PERKS)} from 0 to its maximum")
     return errs
 
 CURRENCIES = {"fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"}
@@ -702,6 +708,13 @@ def validate_item_refs(item_ids, items_by_id, cards, champions, constellations, 
     for con in constellations:
         for n in con.get("nodes", []):
             pairs(n.get("effect", {}).get("items", []), f"{con['id']}/{n['id']}")
+            eff = n.get("effect", {})
+            for a in eff.get("acquire_items", []):
+                if a.get("item") not in item_ids:
+                    errs.append(f"{con['id']}/{n['id']}: acquire_items has unknown item {a.get('item')}")
+            errs += [f"{con['id']}/{n['id']}: support_items has unknown item {i}" for i in eff.get("support_items", []) if i not in item_ids]
+            errs += [f"{con['id']}/{n['id']}: support item {i} must fit a champion" for i in eff.get("support_items", [])
+                     if i in item_ids and "champion" not in items_by_id[i].get("applies_to", [])]
     for enc in encounters:
         for side in ("player", "enemy"):
             pairs(enc[side].get("items", []), f"{enc['id']} {side}")

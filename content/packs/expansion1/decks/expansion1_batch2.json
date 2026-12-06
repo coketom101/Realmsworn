@@ -13,9 +13,11 @@
         "expansion1:pact_of_stone": 1,
         "expansion1:tithemarket_bailiff": 3,
         "expansion1:settle_accounts": 2,
-        "base:duelist": 3,
         "base:ash_guard": 2,
-        "expansion1:read_the_small_print": 2
+        "expansion1:read_the_small_print": 2,
+        "expansion1:debt_collector": 1,
+        "expansion1:fine_print": 1,
+        "expansion1:market_witch": 1
       }
     },
     {
@@ -30,9 +32,11 @@
         "expansion1:unfired_golem": 1,
         "expansion1:mirror_glaze": 2,
         "expansion1:sculptors_patience": 2,
-        "base:duelist": 3,
         "base:ash_guard": 2,
-        "expansion1:borrowed_face": 2
+        "expansion1:borrowed_face": 2,
+        "expansion1:glazed_guardian": 1,
+        "expansion1:hard_lesson": 1,
+        "expansion1:kiln_tutor": 1
       }
     },
     {
@@ -46,9 +50,12 @@
         "expansion1:budding_sapling": 3,
         "expansion1:rootstock_guard": 3,
         "expansion1:orchard_hound": 3,
-        "base:recruit": 2,
-        "base:skirmisher": 3,
-        "expansion1:cleft_and_bind": 2
+        "expansion1:cleft_and_bind": 2,
+        "expansion1:budding_sprout": 1,
+        "expansion1:grafted_hound": 1,
+        "expansion1:orchard_keeper": 1,
+        "expansion1:splice_and_bind": 1,
+        "expansion1:hundred_branch_tree": 1
       }
     }
   ]

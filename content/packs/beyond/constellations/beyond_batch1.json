@@ -1624,7 +1624,7 @@
             "items": [
               {
                 "card": "beyond:wardens_decree",
-                "item": "base:item_rime_rune"
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -1644,7 +1644,7 @@
           "effect": {
             "rerolls": 1,
             "perks": {
-              "power_options": 1
+              "card_options": 1
             }
           }
         },
@@ -1687,7 +1687,7 @@
           },
           "effect": {
             "powers": [
-              "base:bonus_wonder_lockdown"
+              "base:bonus_wonder_removal"
             ]
           }
         },

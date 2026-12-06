@@ -120,7 +120,6 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "base:bolt",
         "base:hibernate",
         "base:oath_of_the_pass",
         "base:pass_collapse",
@@ -260,7 +259,6 @@
       "reward_cards": [
         "base:constellation_seer",
         "base:dawnbell_disciple",
-        "base:duelist",
         "base:long_shadow"
       ]
     },

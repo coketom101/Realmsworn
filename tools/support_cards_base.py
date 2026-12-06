@@ -563,8 +563,8 @@ B.spell("first_light", "First Light", 1, "burst", "Draw 1. If this is the first 
         [draw(1), when(draw(1), cmp({"counter": "cards_played_round"}, "==", 1))], "common",
         "the first ray of dawn striking a bell tower")
 B.unit("matins_warden", "Matins Warden", 3, 3, 4, [],
-       "Round Start: Grant me +1|+0.",
-       [ab("round_start", [perm("self", 1, 0)])], "rare", ["monk"],
+       "When you play your first card each round, grant me +1|+1.",
+       [ab("card_played", [when(perm("self", 1, 1), cmp({"counter": "cards_played_round"}, "==", 1))])], "rare", ["monk"],
        "a warrior-monk standing in morning prayer, golden light on her staff")
 B.spell("sunrise_oath", "Sunrise Oath", 2, "fast", "Grant an ally +2|+2. Add 1 Dawn.",
         [perm("chosen", 2, 2), ctr("dawns")], "common",

@@ -76,19 +76,236 @@
         "spell"
       ],
       "archetype": "spells",
-      "text": "Also heal your Nexus 1 and grant your champions +1|+0.",
+      "text": "Also mark a random sigil on the Door.",
       "effects": [
         {
-          "op": "heal",
-          "target": "own_nexus",
-          "amount": 1
-        },
-        {
-          "op": "buff",
-          "target": "ally_champions",
-          "power": 1,
-          "health": 0,
-          "duration": "permanent"
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_blood"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_blood",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_blood"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ward"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_ward",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ward"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ember"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_ember",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ember"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_tide"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_tide",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_tide"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_crown"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_crown",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_crown"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_star"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_star",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_star"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ash"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_ash",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ash"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ]
+          ]
         }
       ],
       "champions": [

@@ -13,9 +13,11 @@
         "expansion1:anchor_line": 2,
         "expansion1:bowline_drill": 3,
         "expansion1:fishers_gamble": 1,
-        "base:duelist": 3,
         "base:bolt": 3,
-        "expansion1:sailors_hitch": 2
+        "expansion1:sailors_hitch": 2,
+        "expansion1:cast_off": 1,
+        "expansion1:double_hitch": 1,
+        "expansion1:knot_master": 1
       }
     },
     {
@@ -30,9 +32,11 @@
         "expansion1:gilded_mask": 3,
         "expansion1:mask_maker": 1,
         "expansion1:curtain_call": 1,
-        "base:duelist": 3,
-        "base:bolt": 3,
-        "expansion1:masked_ball": 2
+        "expansion1:masked_ball": 2,
+        "expansion1:ball_hostess": 2,
+        "expansion1:false_faces": 2,
+        "expansion1:masked_dancer": 1,
+        "expansion1:unmasking": 1
       }
     }
   ]

@@ -54,8 +54,8 @@ CHAMPIONS = [
     Champ("base:champ_grask", ("War Totem", 1, 1, ["regeneration"]), sub="bloodsworn", stars={
         1: S("Battle Scars", "Game Start: Add 1 Rage. When an ally survives damage, grant it +1|+0 this round.",
              GS(ctr("rage", 1)), A("ally_survives_damage", temp("event_unit", 1, 0))),
-        2: S("War Paint", "Game Start: Gain 1 mana gem. Round Start: Grant your champions +2|+0 this round.",
-             GS(gem()), RS(temp("ally_champions", 2, 0))),
+        2: S("War Paint", "Game Start: Gain 1 mana gem. When an ally dies, grant your champions +1|+0 this round.",
+             GS(gem()), A("ally_dies", temp("ally_champions", 1, 0))),
         3: S("Battle Scars III", "Game Start: Add 2 Rage. When an ally survives damage, grant it +1|+1.",
              GS(ctr("rage", 2)), A("ally_survives_damage", buff("event_unit", 1, 1))),
         4: S("Red Mist", "Every ally that survives damage adds 1 Rage, not just me.",
@@ -66,7 +66,7 @@ CHAMPIONS = [
              RS(buff("all_allies", 1, 1), dmg("all_allies", 1)),
              RS(temp("all_allies", 3, 0), tkw("all_allies", "overwhelm"), cond=at_least("rage", 10))),
     }),
-    Champ("base:champ_aldous", ("Grey Ledger", 1, 1, ["overwhelm"]), sub="bloodsworn", stars={
+    Champ("base:champ_aldous", ("Grey Ledger", 1, 1, ["lifesteal"]), sub="bloodsworn", stars={
         1: S("Old Debts", "Game Start: Add 2 Toll. When you pay from your Nexus, grant your strongest ally +1|+0.",
              GS(ctr("toll", 2)), A("nexus_damaged", buff("strongest_ally", 1, 0))),
         2: S("Grey Cloaks", "Game Start: Gain 1 mana gem. When you summon an ally, grant it Gloom.",
@@ -290,7 +290,7 @@ CHAMPIONS = [
              A("ally_equipped", kw("event_unit", "tough")),
              A("ally_equipped", dmg("weakest_enemy", {"stat": "power", "of": "event_unit"}), cond=ENEMY_UP)),
     }),
-    Champ("base:champ_hessa", ("Bellows Brand", 1, 1, ["quick_attack"]), sub="smith", stars={
+    Champ("base:champ_hessa", ("Bellows Brand", 1, 1, ["tough"]), sub="smith", stars={
         1: S("Bright Anvil", "Game Start: Count 2 Forges toward my level-up. Round Start: Forge your strongest ally 1.",
              GS(ctr("forges", 2)), RS(op("forge", target="strongest_ally", amount=1))),
         2: S("Fresh Steel", "Game Start: Gain 1 mana gem and create a Hearthsteel Hammer in hand.",
@@ -379,7 +379,7 @@ CHAMPIONS = [
         6: S("Rift Bloom", "Round Start: Corrupt all enemies. When a Corrupted enemy dies, drain 2 from the enemy Nexus.",
              RS(kw("all_enemies", "corrupted")), A("enemy_dies", drain("enemy_nexus", 2), cond=has_kw("corrupted"))),
     }),
-    Champ("base:champ_mordaunt", ("Shepherd's Lantern", 1, 1, ["overwhelm"]), sub="wraith", stars={
+    Champ("base:champ_mordaunt", ("Shepherd's Lantern", 1, 1, ["fearsome"]), sub="wraith", stars={
         1: S("Fog Shepherd", "Game Start: Add 1 Dread and create a Fog Lullaby in hand. Round Start: Stun the strongest enemy.",
              GS(ctr("dread", 1), create("base:fog_lullaby")), RS(stun("strongest_enemy"))),
         2: S("Lullaby Hum", "Game Start: Gain 1 mana gem. Fog Lullabies cost 1 less.",
@@ -411,7 +411,7 @@ CHAMPIONS = [
              A("card_played", buff("event_unit", 1, 1), cond=[card_type("unit"), here("base:rosalind")])),
     }),
     # ---------------------------------------------------------------- Saltspire
-    Champ("base:champ_nerra", ("Tide Compass", 1, 1, ["lifesteal"]), sub="pirate", stars={
+    Champ("base:champ_nerra", ("Tide Compass", 1, 1, ["elusive"]), sub="pirate", stars={
         1: S("Undertow", "Game Start: Count 1 Nexus strike toward my level-up. When an ally strikes the enemy Nexus, deal 1 more to it.",
              GS(ctr("nexus_strikes", 1)), A("ally_strikes_nexus", dmg("enemy_nexus", 1))),
         2: S("Fair Winds", "Game Start: Gain 1 mana gem. Round Start: Grant your weakest ally Elusive.",
@@ -544,15 +544,15 @@ CHAMPIONS = [
     Champ("base:champ_ilse", ("Lark Feather", 1, 1, ["quick_attack"]), sub="monk", stars={
         1: S("Morning Star", "Game Start: Add 1 Dawn. Round Start: The costliest card in your hand costs 1 less.",
              GS(ctr("dawns", 1)), RS(op("reduce_cost", cards="costliest_hand_card", amount=1))),
-        2: S("Early Riser", "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+0 this round.",
-             GS(gem()), RS(temp("ally_champions", 1, 0))),
+        2: S("Early Riser", "Game Start: Gain 1 mana gem and create a Lark's Call in hand.",
+             GS(gem(), create("base:larks_call"))),
         3: S("Morning Star III", "Game Start: Add 2 Dawns. Round Start: The costliest card in your hand costs 1 less. Your first card each round draws 1.",
              GS(ctr("dawns", 2)), RS(op("reduce_cost", cards="costliest_hand_card", amount=1)),
              A("card_played", draw(1), cond=cmp(C("cards_played_round"), "==", 1), once_round=True)),
         4: S("Morning Chorus", "Your first card each round also grants all allies +1|+1 this round.",
              A("card_played", temp("all_allies", 1, 1), cond=cmp(C("cards_played_round"), "==", 1))),
-        5: S("Morning Bell", "Round Start: Grant your strongest ally Quick Attack this round.",
-             RS(tkw("strongest_ally", "quick_attack"))),
+        5: S("Morning Bell", "When you play your first card each round, grant your strongest ally Quick Attack this round.",
+             A("card_played", tkw("strongest_ally", "quick_attack"), cond=cmp(C("cards_played_round"), "==", 1))),
         6: S("Second Light", "When you play your first card each round (not a champion), create a copy of it in hand.",
              A("card_played", op("copy_to_hand", count=1, amount=0),
                cond=[cmp(C("cards_played_round"), "==", 1), not_({"type": "event_card_is_champion"})])),
@@ -578,8 +578,8 @@ CHAMPIONS = [
         1: S("Many Faces", "Game Start: Add 2 masks worn. Round Start: Grant your strongest ally Quick Attack, Elusive or Tough this round.",
              GS(ctr("masks_worn", 2)),
              RS(op("choose_random", options=[[tkw("strongest_ally", "quick_attack")], [tkw("strongest_ally", "elusive")], [tkw("strongest_ally", "tough")]]))),
-        2: S("Spirit Paint", "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+1 this round.",
-             GS(gem()), RS(temp("ally_champions", 1, 1))),
+        2: S("Spirit Paint", "Game Start: Gain 1 mana gem and create a Wear Every Face in hand.",
+             GS(gem(), create("base:wear_every_face"))),
         3: S("Many Faces III", "Game Start: Add 3 masks worn. Round Start: Grant your strongest ally +1|+1 and Quick Attack, Elusive or Tough this round.",
              GS(ctr("masks_worn", 3)),
              RS(temp("strongest_ally", 1, 1),

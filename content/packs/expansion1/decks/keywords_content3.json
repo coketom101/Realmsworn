@@ -61,8 +61,10 @@
         "base:levy_captain": 3,
         "base:muster_horn": 2,
         "base:call_to_colours": 2,
-        "base:recruit": 3,
-        "expansion1:ring_the_market_bell": 2
+        "expansion1:ring_the_market_bell": 2,
+        "expansion1:call_for_hands": 1,
+        "expansion1:market_levy": 1,
+        "expansion1:militia_captain": 1
       }
     }
   ]

@@ -15,8 +15,8 @@
         "beyond:porcelain_guard": 2,
         "beyond:music_box": 1,
         "beyond:dolls_tea_party": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:doll_maker": 1,
+        "beyond:doll_parade": 1
       }
     },
     {
@@ -33,8 +33,8 @@
         "beyond:consulting_detective": 2,
         "beyond:case_room": 1,
         "beyond:the_reveal": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:case_closed": 1,
+        "beyond:deduction": 1
       }
     },
     {
@@ -51,8 +51,8 @@
         "beyond:pack_alpha": 2,
         "beyond:full_moon": 1,
         "beyond:howl_at_the_moon": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:alpha_wolf": 1,
+        "beyond:black_moor_hound": 1
       }
     }
   ]

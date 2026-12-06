@@ -58,6 +58,7 @@ func _all(n, out = []):
 	return out
 
 func shot(name):
+	DirAccess.make_dir_recursive_absolute(out_dir)
 	root.get_texture().get_image().save_png(out_dir.path_join(name))
 
 func _process(_delta):
@@ -117,8 +118,13 @@ func _process(_delta):
 			tapped = playable
 			wait_until = frame + 5
 		5:
+			# Since 0.50 a tap on a hand card opens the full card view with PLAY (Settings > Controls); PLAY plays it.
+			var go = ui.card_zoom.find_child("ZoomAction", true, false) if ui.card_zoom != null else null
+			check(go != null, "a quick tap opens the card with its PLAY button")
+			if go != null:
+				go.pressed.emit()
 			var played = ui.game.players[ui.ME]["hand"].size() < hand_before
-			check(played or ui.selected_hand == tapped, "a quick tap plays or selects the card (played: %s, selected: %d)" % [played, ui.selected_hand])
+			check(ui.card_zoom == null and (played or ui.selected_hand == tapped), "PLAY plays or selects the card (played: %s, selected: %d)" % [played, ui.selected_hand])
 			ui.menus.show_settings()
 			wait_until = frame + 3
 		6:

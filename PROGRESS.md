@@ -2078,3 +2078,8 @@ content threads can write to it:
 - New battles get the current rules: main.start_config fills config "rules", AdventureRun.encounter_config uses the
   current rules for a battle not started yet (so sims play them too); saved battles and match replays without a
   "rules" field keep rules 1. Tests: tests/suites/overhaul_rules2.gd.
+
+## Overhaul Phase 1, part 3: keyword rules (2026-12-06)
+- New op keyword_rule and Combat.kw_bonus (EFFECT_ENGINE.md "Keyword rules"): about 15 core keywords can be twisted per
+  side by relics, powers and items (Corrupted hurts more, Impact hits harder, Gloom from 15 Nexus, more stacks of any
+  stacking keyword, your spells deal more...). Validator, studio and schema know it. Tests: tests/suites/overhaul_rules3.gd.

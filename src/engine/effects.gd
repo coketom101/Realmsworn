@@ -397,6 +397,9 @@ static func run(c, effect, ctx, depth = 0):
 	var amount = value(c, effect.get("amount", 0), ctx)
 	if SCALED_OPS.has(effect["op"]):
 		amount = c.effect_amount(p, amount, ctx)
+	# keyword rules spells.damage / gloom.spell_damage: your spells hit harder
+	if ctx.get("spell", false) and effect["op"] in ["damage", "drain"] and amount > 0:
+		amount += c.spell_bonus(p)
 	match effect["op"]:
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
@@ -455,6 +458,10 @@ static func run(c, effect, ctx, depth = 0):
 					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
 		"rally":
 			c.players[p]["attack_token"] = true
+		"keyword_rule":
+			# Twists how a keyword works for this side (Combat.KEYWORD_RULES): on "allies" (your units, default) or
+			# "enemies" (units of the other side), for the rest of the battle.
+			c.add_keyword_rule(p, "%s.%s" % [effect["keyword"], effect["rule"]], amount, effect.get("on", "allies"))
 		"mill":
 			# Removes cards from the top of a deck. An empty deck loses at its next draw.
 			var side = 1 - p if effect.get("side", "enemy") == "enemy" else p
@@ -771,11 +778,15 @@ static func _on_target(c, effect, t, ctx, amount):
 			u["frozen"] = true
 			if u["owner"] != p:
 				c.frostbit_enemy(p, u["uid"])
+			if c.kw_bonus(u, "frostbite.damage") > 0:
+				c.damage_unit(u, c.kw_bonus(u, "frostbite.damage"), true)
 		"stun":
 			if c.has_kw(u, "titanic"):
 				return
 			u["stunned"] = true
 			c.remove_from_combat(u["uid"])
+			if c.kw_bonus(u, "stun.damage") > 0:
+				c.damage_unit(u, c.kw_bonus(u, "stun.damage"), true)
 		"forge":
 			c.forge(u, max(1, amount))
 		"kill":

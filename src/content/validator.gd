@@ -1370,6 +1370,10 @@ func _effects(list, extra, depth, card_target):
 				_err("'chosen' needs a spell with a target")
 			elif aim in ["chosen2", "chosen3", "all_chosen"] and _picks < {"chosen2": 2, "chosen3": 3, "all_chosen": 2}[aim]:
 				_err("'%s' needs a spell with that many targets" % aim)
+		if e["op"] == "keyword_rule":
+			var rules = Vocab.KEYWORD_RULES.get(str(e.get("keyword", "")), [])
+			if not rules.has(str(e.get("rule", ""))) and not (str(e.get("rule", "")) == "stacks" and _is_keyword(e.get("keyword", ""), extra)):
+				_err("%s has no keyword rule %s" % [str(e.get("keyword", "")), str(e.get("rule", ""))])
 		_conditions(e.get("conditions", []), extra, depth)
 
 func _conditions(list, extra, depth):
@@ -1445,6 +1449,12 @@ func _param(kind, v, extra, depth):
 		"string":
 			if typeof(v) != TYPE_STRING:
 				_err("expected text")
+		"rule_keyword":
+			if not Vocab.KEYWORD_RULES.has(v) and not _is_keyword(v, extra):
+				_err("unknown keyword " + str(v))
+		"rule_side":
+			if not v in ["allies", "enemies"]:
+				_err("on must be allies or enemies")
 		"subtype":
 			if typeof(v) != TYPE_STRING or not _subtype_name(v):
 				_err("subtype %s must be a lowercase word (a-z, 0-9, _)" % str(v))

@@ -248,3 +248,13 @@ Words added for the fifteen court champions of the Torment, Eternal Light and Re
   `target_subtype` (a unit pick only takes units of that subtype), and the existing `event_card_subtype` condition,
   Recruit and Conjure. `Combat.has_subtype(u, id)`. The studio picks subtypes from a list (param kind "subtype").
   `python tools/validate_content.py` refuses any subtype a bundled card or effect uses that is not listed.
+
+## Keyword rules (overhaul Phase 1 part 3, 2026-12-06)
+`{"op": "keyword_rule", "keyword": k, "rule": r, "amount": n, "on": "allies"|"enemies"}` twists how a keyword works
+for one side for the rest of the battle (relics, powers and items fire it at Game Start or on summon). It adds n to
+`players[p]["kw_rules"][on]["k.r"]`; the engine reads `Combat.kw_bonus(u, "k.r")` = the owner's "allies" rule plus
+the other side's "enemies" rule. Rules (vocabulary.gd KEYWORD_RULES): impact.damage, corrupted.damage, wither.amount,
+gloom.power / threshold / spell_damage, tough.amount, fury.power / health, lifesteal.extra, regeneration.grow,
+overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage, ephemeral.power, barrier.power,
+`<any stacking keyword>.stacks` (each time stacks are added, n more), and spells.damage (your spells' damage and
+drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.

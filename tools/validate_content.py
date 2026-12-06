@@ -138,6 +138,9 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                         errors.append(f"{enc['id']}: {cid} cannot start on the board")
     relic_ids = set()
     champ_ids = {c["id"] for c in champions}
+    for c in cards.values():
+        if "support_of" in c and c["support_of"] not in champ_ids:
+            errors.append(f"{c['id']}: support_of must name a champion")
     for r in relics:
         if r["id"] in relic_ids or r["id"] in power_ids:
             errors.append(f"{r['id']}: duplicate relic or power id")

@@ -55,3 +55,43 @@ func test_champion_choice_shows_portraits():
 		check(locked[0].tooltip_text != "", "a locked one says why")
 	ui.free()
 	completed = true
+
+# The tidy home list (2026-12-06, Thomas: "main menu does look cluttered ... have a exit button for pc and phones").
+func test_home_list_is_short_and_grouped():
+	var ui = make_ui(84)
+	ui.menus.menu_group = ""
+	var plan = ui.menus.menu_plan()
+	var keys = plan.map(func(e): return e["key"])
+	check(keys == ["collection", "battles", "create", "tutorial", "settings", "exit"], "six entries: %s" % str(keys))
+	var kids = []
+	for e in plan:
+		for k in e.get("kids", []):
+			kids.append(k["key"])
+	check(kids == ["cards", "codex", "cache", "studio", "sandbox", "packs"], "every old entry is still one tap inside a group")
+	ui.menus.show_menu()
+	check(_newest(ui, "Menu_collection") != null and _newest(ui, "Menu_exit") != null, "groups and EXIT are on the list")
+	check(_newest(ui, "Menu_codex") == null or not _newest(ui, "Menu_codex").is_visible_in_tree(), "groups start closed")
+	ui.menus.toggle_menu_group("collection")
+	for k in ["cards", "codex", "cache"]:
+		check(_newest(ui, "Menu_" + k) != null, "opening COLLECTION shows %s" % k)
+	ui.menus.toggle_menu_group("collection")
+	check(ui.menus.menu_group == "", "and pressing it again closes it")
+	ui.free()
+	completed = true
+
+func test_exit_asks_then_quits():
+	var ui = make_ui(85)
+	ui.menus.show_menu()
+	check(_newest(ui, "Menu_exit").get_meta("back", false), "the back gesture on the home screen asks to leave")
+	ui.menus.open_exit_confirm()
+	var box = _newest(ui, "ExitConfirm")
+	check(box != null, "EXIT asks first")
+	var stay = box.find_child("ExitStay", true, false)
+	check(stay != null and stay.get_meta("back", false), "STAY is the panel's back button")
+	stay.pressed.emit()
+	check(not box.visible, "STAY closes it")
+	ui.menus.open_exit_confirm()
+	_newest(ui, "ExitConfirm").find_child("ExitGame", true, false).pressed.emit()
+	check(ui.quit_asked, "EXIT GAME closes the game")
+	ui.free()
+	completed = true

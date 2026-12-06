@@ -42,6 +42,9 @@ const BattleMenu = preload("res://src/ui/battle_menu.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
 const StackView = preload("res://src/ui/stack_view.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
+const Motion = preload("res://src/ui/astral_motion.gd")
+const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
+var mulligan_shown = -1   # battle_serial whose opening hand has risen in (once per battle)
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
@@ -2253,6 +2256,8 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	if game.phase == "mulligan":
+		orb.modulate = MULLIGAN_DIM   # astralab dims the table while you choose your opening hand
 	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
 	var nid = game.nexus_id(side)
 	target_widgets[nid] = orb
@@ -2438,6 +2443,8 @@ func _deck_pile(box, side):
 	pile.custom_minimum_size = Vector2(50, 66)
 	row.add_child(pile)
 	deck_piles[side] = pile
+	if game.phase == "mulligan":
+		row.modulate = MULLIGAN_DIM
 	for i in range(min(3, pl["deck"].size())):
 		var w = CardWidget.new()
 		w.custom_minimum_size = Vector2(44, 60)
@@ -3876,6 +3883,20 @@ func _fill_hand(box):
 			# the part above the screen's edge names the card (hidden while it is lifted and shows whole)
 			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
 			w.add_child(peek)
+	if game.phase == "mulligan" and n > 0 and mulligan_shown != battle_serial:
+		# astralab's choice cards rise in: 0.34 s each, 28 px up, 0.9 -> 1 with a little overshoot, one after another
+		mulligan_shown = battle_serial
+		if is_inside_tree() and effects_level() == "full":
+			for i in range(hand_widgets.size()):
+				var w = hand_widgets[i]
+				var home = w.position
+				var mt = w.create_tween().set_parallel(true)
+				w.modulate.a = 0.0
+				w.pivot_offset = w.size / 2.0 if w.size.x > 0 else card_size / 2.0
+				Motion.prop(mt, w, "position", home + Vector2(0, 28), home, 0.34, Motion.CHOICE, 0.12 + i * 0.06)
+				Motion.prop(mt, w, "scale", Vector2.ONE * 0.9, Vector2.ONE, 0.34, Motion.CHOICE, 0.12 + i * 0.06)
+				mt.tween_property(w, "modulate:a", 1.0, 0.22).set_delay(0.12 + i * 0.06)
+				mt.chain().tween_callback(func(): if is_instance_valid(w): w.pivot_offset = Vector2(card_size.x / 2, card_size.y))
 	if game.phase == "mulligan" and n > 0:
 		# a heading over the opening hand saying what to do
 		var head = TableMoments.mulligan_heading(mulligan_pick.size())

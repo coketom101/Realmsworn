@@ -8,6 +8,9 @@ var fill = Color("#080d24")    # the band's base colour (board look: "back_bg" /
 var back = true                # back row (bench) or attack lane
 var edge_down = false          # the centre line is below this band (the enemy's bands)
 
+const FOE_RIM = Color("#3f9fd6")
+const OWN_RIM = Color("#dcae52")
+
 func setup(tint_value, fill_value, is_back, centre_below):
 	tint = tint_value
 	fill = fill_value
@@ -28,12 +31,14 @@ func _draw():
 		return
 	var box = StyleBoxFlat.new()
 	box.bg_color = Color(fill.lerp(Color("#0a1434"), 0.5), 0.62)
-	box.border_color = Color(tint.lerp(Color("#6f9dff"), 0.55), 0.62)
+	# astralab rims the enemy's row in sky blue and yours in gold (the board look's colour shows through a little)
+	var rim = tint.lerp(FOE_RIM if edge_down else OWN_RIM, 0.92)
+	box.border_color = Color(rim, 0.85)
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(8)
-	box.shadow_color = Color(0, 0, 0, 0.35)
-	box.shadow_size = 8
+	box.shadow_color = Color(rim, 0.16)   # a faint glow of the rim colour
+	box.shadow_size = 10
 	draw_style_box(box, Rect2(Vector2.ZERO, size))
 	# a brighter line on the edge that faces the centre line
 	var ey = h - 1.5 if edge_down else 1.5
-	draw_line(Vector2(10, ey), Vector2(w - 10, ey), Color(tint.lerp(Color("#8fb4ff"), 0.5), 0.55), 1.5, true)
+	draw_line(Vector2(10, ey), Vector2(w - 10, ey), Color(rim.lightened(0.25), 0.6), 1.5, true)

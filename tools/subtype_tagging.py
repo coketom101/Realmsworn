@@ -475,6 +475,8 @@ def run(write=True):
         for c in data["cards"]:
             if c["type"] != "unit":
                 continue
+            if c.get("subtypes") and c["id"] not in OVERRIDES and c["id"] not in forms:
+                continue   # a card that prints its own subtypes keeps them
             want = pick(c, forms)
             for s in want:
                 assert s in known, "unknown subtype %s on %s" % (s, c["id"])

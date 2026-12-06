@@ -1,6 +1,6 @@
 # Art list
 
-4642 pictures: 1787 cards, 502 relics, 1674 powers, 653 items, 26 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+4777 pictures: 1922 cards, 502 relics, 1674 powers, 653 items, 26 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -257,6 +257,8 @@
   heroic character portrait of a pale oracle woman with long white hair frozen into icicles, layered blue furs, a staff of blue crystal, ice obelisks rising from a frozen lake behind her, final form, one single scene (not a before and after): hovering above a frozen sea in a storm of snow, a ring of ice obelisks rising around her, enemies frozen mid-stride, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ysolde, Winter's Mouth** (champion) - `art/cards/base--ysolde_2.png`
   heroic character portrait of a pale oracle woman with long white hair frozen into icicles, layered blue furs, a staff of blue crystal, ice obelisks rising from a frozen lake behind her, ascended form: her mouth exhaling a blizzard, eyes glowing ice blue, the frozen lake cracking around her, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ashforged Glaive** (equipment) - `art/cards/base--ashforged_glaive.png`
+  a long glaive with an ash-black blade and glowing orange runes resting on a smith's rack, lunging with swift motion, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bloodglass Charm** (equipment) - `art/cards/base--charm.png`
   fantasy item study of bloodglass charm, a weapon or piece of gear resting on dark stone, dramatic spotlight, crimson blood magic swirling, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Carved Antler Mask** (equipment) - `art/cards/base--antler_mask.png`
@@ -299,6 +301,8 @@
   fantasy item study of tinker's harness, a weapon or piece of gear resting on dark stone, dramatic spotlight, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Banner of the Iron Crown** (landmark) - `art/cards/base--loot_iron_crown_banner.png`
   wide environment painting of a huge black and gold war banner bearing an iron crown crest planted on a fortress battlement, ranks of armoured soldiers below, storm sky, legendary treasure, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Barracks Yard** (landmark) - `art/cards/base--barracks_yard.png`
+  a walled barracks courtyard where soldiers drill in neat rows under fluttering banners, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Beacon Pyre** (landmark) - `art/cards/base--pyre.png`
   wide environment painting of a fantasy place: beacon pyre, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Beacon Spire** (landmark) - `art/cards/base--beacon_spire.png`
@@ -309,6 +313,8 @@
   wide environment painting of a fantasy place: charnel pit, standing in a dramatic landscape, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cinder Obelisk** (landmark) - `art/cards/base--obelisk.png`
   wide environment painting of a fantasy place: cinder obelisk, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Contraband Grotto** (landmark) - `art/cards/base--contraband_grotto.png`
+  a hidden sea cave with a lantern-lit jetty, rowboats loaded with stolen crates, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dominion War Camp** (landmark) - `art/cards/base--war_camp.png`
   wide environment painting of a fantasy place: dominion war camp, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Drill Yard** (landmark) - `art/cards/base--drill_yard.png`
@@ -323,30 +329,42 @@
   wide environment painting of a fantasy place: glacier cairn, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Growth Vat** (landmark) - `art/cards/base--growth_vat.png`
   wide environment painting of a fantasy place: growth vat, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hollow Oak Den** (landmark) - `art/cards/base--hollow_oak_den.png`
+  a huge hollow oak with tiny round doors and lantern-lit windows in its roots, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hollow of Winter** (landmark) - `art/cards/base--hollow_of_winter.png`
   wide environment painting of a fantasy place: hollow of winter, standing in a dramatic landscape, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Last Watch Bell** (landmark) - `art/cards/base--last_watch_bell.png`
   wide environment painting of a fantasy place: last watch bell, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mending Shrine** (landmark) - `art/cards/base--shrine.png`
   wide environment painting of a fantasy place: mending shrine, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Old Watchtower** (landmark) - `art/cards/base--old_watchtower.png`
+  a ruined stone watchtower on a hill with a great signal fire blazing at its top, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rift Gate** (landmark) - `art/cards/base--rift_gate.png`
   wide environment painting of a fantasy place: rift gate, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Smugglers' Cove** (landmark) - `art/cards/base--smugglers_cove.png`
   wide environment painting of a fantasy place: smugglers' cove, standing in a dramatic landscape, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Star Chart** (landmark) - `art/cards/base--star_chart.png`
   wide environment painting of a fantasy place: star chart, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Starwatch Orrery** (landmark) - `art/cards/base--starwatch_orrery.png`
+  a giant brass orrery of rotating planets in an open-roofed observatory tower, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Stonebloom** (landmark) - `art/cards/base--stonebloom.png`
   wide environment painting of giant stone flowers opening on a windswept steppe, glowing blue light at their centres, radiant sunlight, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Summit Dojo** (landmark) - `art/cards/base--summit_dojo.png`
   wide environment painting of a fantasy place: summit dojo, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Bleeding Ring** (landmark) - `art/cards/base--bleeding_ring.png`
   wide environment painting of a fantasy place: the bleeding ring, standing in a dramatic landscape, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Bloodsand Ring** (landmark) - `art/cards/base--bloodsand_ring.png`
+  a sunken circular fighting arena of red sand ringed by tiers of torchlit stone seats, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Drowned Lantern** (landmark) - `art/cards/base--loot_drowned_lantern.png`
   wide environment painting of an old barnacled iron lantern hanging on a post rising from black marsh water, its green flame lighting pale figures rising from below, legendary treasure, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Grand Orrery** (landmark) - `art/cards/base--grand_orrery.png`
   wide environment painting of a fantasy place: the grand orrery, standing in a dramatic landscape, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Long Cairn** (landmark) - `art/cards/base--the_long_cairn.png`
+  a long line of enormous standing stones half-buried in snow, giants' handprints carved into them, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Mirror Pool** (landmark) - `art/cards/base--mirror_pool.png`
   wide environment painting of a fantasy place: the mirror pool, standing in a dramatic landscape, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Mourning Bell** (landmark) - `art/cards/base--the_mourning_bell.png`
+  a cracked iron bell hanging from a dead tree over a misty graveyard, ghosts gathering at its toll, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Perpetual Engine** (landmark) - `art/cards/base--loot_perpetual_engine.png`
   wide environment painting of a vast brass clockwork engine of turning rings and pistons filling an underground hall, a blue-white core burning at its centre, legendary treasure, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Undying Forge** (landmark) - `art/cards/base--undying_forge.png`
@@ -355,6 +373,8 @@
   wide environment painting of a fantasy place: ticking shard, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tinker's Bench** (landmark) - `art/cards/base--tinker_bench.png`
   wide environment painting of a fantasy place: tinker's bench, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tinker's Workshop** (landmark) - `art/cards/base--tinkers_workshop.png`
+  a cluttered inventor's workshop full of half-built automatons, workbenches and hanging lamps, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Trial Pit** (landmark) - `art/cards/base--trial_pit.png`
   wide environment painting of a fantasy place: trial pit, standing in a dramatic landscape, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **War Drum** (landmark) - `art/cards/base--war_drum.png`
@@ -363,12 +383,16 @@
   wide environment painting of a tall stone cairn in a narrow mountain pass with a watchfire burning on top, snow falling, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Waymarker Stone** (landmark) - `art/cards/base--waymarker_stone.png`
   wide environment painting of a single carved waymarker stone on a misty moorland path, a faint amber rune pointing the way, radiant sunlight, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wayshrine of Hours** (landmark) - `art/cards/base--wayshrine_of_hours.png`
+  a small roadside shrine with an hourglass carved in stone, candles burning before it, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wildflower Meadow** (landmark) - `art/cards/base--wildflower_meadow.png`
   wide environment painting of a fantasy place: wildflower meadow, standing in a dramatic landscape, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Answer the Challenge** (spell) - `art/cards/base--answer_the_challenge.png`
   a proud duelist in ash-grey armour pointing his sabre at a rival across a ruined courtyard, embers drifting, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Anvil Oath** (spell) - `art/cards/base--anvil_oath.png`
   spell illustration evoking 'Anvil Oath', a warrior surging with empowering light, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Arc Discharge** (spell) - `art/cards/base--arc_discharge.png`
+  a forked arc of lightning leaping from a copper coil to a foe, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ash Ledger** (spell) - `art/cards/base--ash_ledger.png`
   a scholar burning handwritten notes in a kiln, the ash erupting into a wave of embers toward the enemy, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ashen Lance** (spell) - `art/cards/base--ashen_lance.png`
@@ -415,6 +439,8 @@
   a pawnbroker behind a crowded counter of keepsakes, ghostly hands reaching out of the shelves to pay their debts, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call Out** (spell) - `art/cards/base--call_out.png`
   a soldier pointing his sword across a muddy field straight at an enemy knight, both glaring, everyone else stepping back, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Call the Burrows** (spell) - `art/cards/base--call_the_burrows.png`
+  dozens of thistle-haired hedge folk swarming out of burrows under a hill, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call to Colours** (spell) - `art/cards/base--call_to_colours.png`
   a great courtyard filling with soldiers forming ranks under blue-grey banners, a marshal on the steps raising her baton, war banners, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call: Attack** (token) - `art/cards/base--call_attack.png`
@@ -425,6 +451,8 @@
   a carved war-table token shaped like a swirling rune, glowing violet on a dark map, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call: Unit** (token) - `art/cards/base--call_unit.png`
   a carved war-table token shaped like a standing soldier, glowing amber on a dark map, war banners, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cannon Volley** (spell) - `art/cards/base--cannon_volley.png`
+  a broadside of ship cannons firing through powder smoke at night, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Catch the Bolt** (spell) - `art/cards/base--catch_the_bolt.png`
   spell illustration evoking 'Catch the Bolt', an arcane spell being cast, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chain Spark** (spell) - `art/cards/base--chain_spark.png`
@@ -435,8 +463,12 @@
   spell illustration evoking 'Chant of Echoes', glowing scrolls and pages swirling out of an open tome, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cinder Bolt** (spell) - `art/cards/base--bolt.png`
   spell illustration evoking 'Cinder Bolt', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cinder Storm** (spell) - `art/cards/base--cinder_storm.png`
+  a whirlwind of burning cinders sweeping over a battlefield, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Clear the Clutter** (spell) - `art/cards/base--clear_the_clutter.png`
   spell illustration evoking 'Clear the Clutter', loose pages blown away by the wind, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Close the Ranks** (spell) - `art/cards/base--close_the_ranks.png`
+  a wall of interlocked shields closing as arrows rain down on it, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crimson Frenzy** (spell) - `art/cards/base--crimson_frenzy.png`
   spell illustration evoking 'Crimson Frenzy', a searing bolt of magic striking a foe, embers and fire, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Decimate the Ranks** (spell) - `art/cards/base--decimate_the_ranks.png`
@@ -487,8 +519,12 @@
   a lighthouse keeper on a stormy tower catching lightning on a copper rod, the great lamp blazing, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gauntlet Thrown** (spell) - `art/cards/base--gauntlet_thrown.png`
   spell illustration evoking 'Gauntlet Thrown', a warrior blessed by a floating magical sigil, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gear Overdrive** (spell) - `art/cards/base--gear_overdrive.png`
+  a brass automaton surging with crackling blue power as its gears spin red-hot, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gene Splice** (spell) - `art/cards/base--gene_splice.png`
   spell illustration evoking 'Gene Splice', a warrior surging with empowering light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacial Shatter** (spell) - `art/cards/base--glacial_shatter.png`
+  frozen warriors cracking apart into ice shards under a blow of blue light, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glass Ward** (spell) - `art/cards/base--ward.png`
   spell illustration evoking 'Glass Ward', a warrior blessed by a floating magical sigil, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glimpse** (spell) - `art/cards/base--glimpse.png`
@@ -501,12 +537,16 @@
   spell illustration evoking 'Grand Calculation', glowing scrolls and pages swirling out of an open tome, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grand Heist** (spell) - `art/cards/base--grand_heist.png`
   spell illustration evoking 'Grand Heist', an arcane spell being cast, imperial regalia, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Grand Larceny** (spell) - `art/cards/base--grand_larceny.png`
+  a masked thief lifting three glowing cards out of a locked vault in moonlight, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grand Refrain** (spell) - `art/cards/base--grand_refrain.png`
   a travelling fiddler playing on a stage half lit for a wedding and half shadowed for a wake, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grave Call** (spell) - `art/cards/base--grave_call.png`
   spell illustration evoking 'Grave Call', a fallen warrior rising from the grave in pale light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Guiding Star** (spell) - `art/cards/base--guiding_star.png`
   spell illustration evoking 'Guiding Star', a warrior surging with empowering light, radiant sunlight, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gutting Lunge** (spell) - `art/cards/base--gutting_lunge.png`
+  a duelist lunging through a foe with a long crimson-glowing blade, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Haggle** (spell) - `art/cards/base--haggle.png`
   spell illustration evoking 'Haggle', golden coins dissolving into light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hammerfall** (spell) - `art/cards/base--hammerfall.png`
@@ -557,6 +597,8 @@
   spell illustration evoking 'Kindle the Vault', a fallen warrior rising from the grave in pale light, a glowing lantern, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Kindled Script** (spell) - `art/cards/base--kindled_script.png`
   spell illustration evoking 'Kindled Script', a searing bolt of magic striking a foe, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lance Charge** (spell) - `art/cards/base--lance_charge.png`
+  a knight's lance shattering a shield wall in a burst of splinters, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Binding** (spell) - `art/cards/base--lantern_binding.png`
   spell illustration evoking 'Lantern Binding', an arcane spell being cast, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Vigil** (spell) - `art/cards/base--lantern_vigil.png`
@@ -607,6 +649,8 @@
   spell illustration evoking 'Mirror Image', an arcane spell being cast, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Molten Spill** (spell) - `art/cards/base--molten_spill.png`
   spell illustration evoking 'Molten Spill', torn pages scattering into flames, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Moonlit Insight** (spell) - `art/cards/base--moonlit_insight.png`
+  an open book of star charts glowing under the full moon, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mountain Herb** (spell) - `art/cards/base--mountain_herb.png`
   spell illustration evoking 'Mountain Herb', warm healing light washing over a wounded warrior, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Muster Horn** (spell) - `art/cards/base--muster_horn.png`
@@ -645,6 +689,8 @@
   spell illustration evoking 'Quake Stride', a searing bolt of magic striking a foe, rusted scrap and claws, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quench** (spell) - `art/cards/base--quench.png`
   spell illustration evoking 'Quench', a hammer striking a glowing blade on an anvil, sparks flying, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Quench and Temper** (spell) - `art/cards/base--quench_and_temper.png`
+  a red-hot blade hissing in a quenching trough, steam billowing around the smith's gloves, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quiet Study** (spell) - `art/cards/base--study.png`
   spell illustration evoking 'Quiet Study', glowing scrolls and pages swirling out of an open tome, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Raid the Hold** (spell) - `art/cards/base--raid_the_hold.png`
@@ -659,12 +705,16 @@
   glass laboratory vats full of green fluid, mechanical drones climbing out of them under flickering lab lights, alchemical vats and glass tubes, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Red Oath** (spell) - `art/cards/base--red_oath.png`
   spell illustration evoking 'Red Oath', a warrior surging with empowering light, war banners, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Red Wager** (spell) - `art/cards/base--red_wager.png`
+  a fighter clenching a fist around a blade so blood runs down, red power flaring up her arm, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rift Bloom** (spell) - `art/cards/base--rift_bloom.png`
   a violet rift tearing open in the sky above a marsh, purple corruption raining down onto distant figures, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rift Touch** (spell) - `art/cards/base--rift_touch.png`
   spell illustration evoking 'Rift Touch', a warrior blessed by a floating magical sigil, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rime Lance** (spell) - `art/cards/base--rime_lance.png`
   spell illustration evoking 'Rime Lance', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rime Lash** (spell) - `art/cards/base--rime_lash.png`
+  a whip of freezing wind lashing a warrior and coating him in frost, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rime Vigil** (spell) - `art/cards/base--rime_vigil.png`
   a pale oracle raising a staff of ice as frost races across a battlefield, a jagged ice obelisk glowing blue behind her, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rimefall** (spell) - `art/cards/base--rimefall.png`
@@ -715,6 +765,8 @@
   spell illustration evoking 'Sleight of Hand', glowing scrolls and pages swirling out of an open tome, shimmering mirrors, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Soul Harvest** (spell) - `art/cards/base--soul_harvest.png`
   spell illustration evoking 'Soul Harvest', a fatal strike in shadowy light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Soul Toll** (spell) - `art/cards/base--soul_toll.png`
+  ghostly fingers pulling a glowing thread of life out of a struggling warrior, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sound the Charge** (spell) - `art/cards/base--sound_the_charge.png`
   spell illustration evoking 'Sound the Charge', a war horn sounding as troops charge, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spark** (spell) - `art/cards/base--spark.png`
@@ -729,6 +781,8 @@
   a healer at a steaming bathhouse spring, scalding healing water rising in a wave around wounded soldiers, crashing sea waves, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Stand Together** (spell) - `art/cards/base--stand_together.png`
   spell illustration evoking 'Stand Together', a warrior blessed by a floating magical sigil, radiant sunlight, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Starfall Lance** (spell) - `art/cards/base--starfall_lance.png`
+  a lance of white starlight falling from the heavens onto a battlefield, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Starlance** (spell) - `art/cards/base--starlance.png`
   spell illustration evoking 'Starlance', a searing bolt of magic striking a foe, radiant sunlight, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Starlit Answer** (spell) - `art/cards/base--starlit_answer.png`
@@ -737,6 +791,8 @@
   spell illustration evoking 'Starlit Veil', a warrior blessed by a floating magical sigil, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Static Burst** (spell) - `art/cards/base--static_burst.png`
   spell illustration evoking 'Static Burst', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sticky Fingers** (spell) - `art/cards/base--sticky_fingers.png`
+  a pirate's quick hands lifting two glowing cards off a rival captain's table, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Stoke** (spell) - `art/cards/base--stoke.png`
   spell illustration evoking 'Stoke', an arcane spell being cast, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Storm of Edges** (spell) - `art/cards/base--storm_of_edges.png`
@@ -815,10 +871,14 @@
   a smith hammering a glowing white-hot blade on an anvil, sparks showering over a row of armed soldiers, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wild Conjuring** (spell) - `art/cards/base--wild_conjuring.png`
   spell illustration evoking 'Wild Conjuring', a sorcerer pulling a glowing token out of thin air, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wild Growth** (spell) - `art/cards/base--wild_growth.png`
+  vines and blossoms bursting from a warrior's armour as she grows stronger, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wild Stampede** (spell) - `art/cards/base--wild_stampede.png`
   spell illustration evoking 'Wild Stampede', a searing bolt of magic striking a foe, horned beast mask motif, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wind the Mainspring** (spell) - `art/cards/base--wind_the_mainspring.png`
   brass gloved hands winding a huge clockwork key as small ticking crystal shards hover and spark around a workbench, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Withering Hex** (spell) - `art/cards/base--withering_hex.png`
+  a purple hex sigil burning into a soldier's armour as it rusts and crumbles, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wound for Wound** (spell) - `art/cards/base--wound_for_wound.png`
   spell illustration evoking 'Wound for Wound', a searing bolt of magic striking a foe, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Abyss Lurker** (unit) - `art/cards/base--abyss_lurker.png`
@@ -827,6 +887,10 @@
   full-body character illustration of a abyssal diver, a deepkin, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Alley Fence** (unit) - `art/cards/base--alley_fence.png`
   full-body character illustration of a alley fence, a pirate, a great watching eye, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Alley Magpie** (unit) - `art/cards/base--alley_magpie.png`
+  a sleek black-and-white magpie flying off a rooftop with a stolen glowing card in its beak, shadowy and half-visible, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Anvil Warden** (unit) - `art/cards/base--anvil_warden.png`
+  a broad-shouldered warden smith guarding a great black anvil with a hammer across her chest, heavily armoured, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Anvilback Guardian** (unit) - `art/cards/base--anvilback_guardian.png`
   full-body character illustration of a anvilback guardian, a smith, heavily armoured, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Apprentice Smith** (unit) - `art/cards/base--apprentice_smith.png`
@@ -835,6 +899,8 @@
   full-body character illustration of a arc lancer, a construct, lunging with swift motion, alchemical vats and glass tubes, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Arena Champion** (unit) - `art/cards/base--arena_champion.png`
   full-body character illustration of a arena champion, a gladiator, in a dueling stance, pointing a weapon, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Arena Tyro** (unit) - `art/cards/base--arena_tyro.png`
+  an eager young pit fighter with a net and trident pointing at a rival across the sand, in a dueling stance, pointing a weapon, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ascetic Pilgrim** (unit) - `art/cards/base--ascetic_pilgrim.png`
   full-body character illustration of a ascetic pilgrim, a monk, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ash Guard** (unit) - `art/cards/base--ash_guard.png`
@@ -849,6 +915,8 @@
   full-body character illustration of a ashen votary, a acolyte, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ashreader** (unit) - `art/cards/base--ashreader.png`
   full-body character illustration of a ashreader, a mage, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Assembly Foreman** (unit) - `art/cards/base--assembly_foreman.png`
+  a goggled foreman with a megaphone directing clanking automatons off an assembly line, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Astral Guardian** (unit) - `art/cards/base--astral_guardian.png`
   full-body character illustration of a astral guardian, a celestial, warded by floating runes, behind a shimmering shield of light, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Avalanche Ram** (unit) - `art/cards/base--avalanche_ram.png`
@@ -859,6 +927,8 @@
   full-body character illustration of a banner captain, a soldier, standing protectively beside an ally, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Banner Squire** (unit) - `art/cards/base--banner_squire.png`
   full-body character illustration of a banner squire, a knight, standing protectively beside an ally, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Banneret of the Ninth** (unit) - `art/cards/base--banneret_of_the_ninth.png`
+  a commanding knight-banneret raising a great numbered standard as rank after rank of soldiers cheer, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Barnacle Brute** (unit) - `art/cards/base--barnacle_brute.png`
   full-body character illustration of a barnacle brute, a deepkin, heavily armoured, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Barnacled Abbot** (unit) - `art/cards/base--barnacled_abbot.png`
@@ -883,6 +953,8 @@
   full-body character illustration of a bitter contender, a gladiator, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blade Initiate** (unit) - `art/cards/base--blade_initiate.png`
   full-body character illustration of a blade initiate, gleaming blades, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bleedtide Berserker** (unit) - `art/cards/base--bleedtide_berserker.png`
+  a wild-eyed berserker with blood-red war paint howling, red tide water churning at his feet, draped in dark mist, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blight Leech** (unit) - `art/cards/base--blight_leech.png`
   full-body character illustration of a blight leech, a vermin, crimson blood magic swirling, a gaping fanged maw, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blight Tender** (unit) - `art/cards/base--blight_tender.png`
@@ -907,6 +979,8 @@
   full-body character illustration of a long scaled dragon coiled around towering shelves of old books in a candlelit library, spectacles on its snout, heavily armoured, a gaping fanged maw, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bramble Hog** (unit) - `art/cards/base--bramble_hog.png`
   full-body character illustration of a bramble hog, a beast, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bramble Kit** (unit) - `art/cards/base--bramble_kit.png`
+  two tiny thistle-haired hedge folk tumbling out of a bramble bush together, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bramble Shrew** (unit) - `art/cards/base--bramble_shrew.png`
   full-body character illustration of a bramble shrew, a thistling, with a ghostly afterglow, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Brass Mite** (unit) - `art/cards/base--brass_mite.png`
@@ -915,6 +989,8 @@
   full-body character illustration of a brass turret, a construct, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Briar Guardian** (unit) - `art/cards/base--briar_guardian.png`
   full-body character illustration of a briar guardian, a treant, heavily armoured, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Briar Stag** (unit) - `art/cards/base--briar_stag.png`
+  a great stag with antlers of thorny briar leading a herd through a dark forest, in a dueling stance, pointing a weapon, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Brine Swimmer** (unit) - `art/cards/base--brine_swimmer.png`
   full-body character illustration of a brine swimmer, a deepkin, shadowy and half-visible, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Brood Warden** (unit) - `art/cards/base--brood_warden.png`
@@ -929,6 +1005,8 @@
   full-body character illustration of a translucent pale-blue ghostly soldier in old scale armour holding a spear, stepping out of a stone cairn in a snowy mountain pass at night, translucent and spectral, horned beast mask motif, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cairn-Keeper** (unit) - `art/cards/base--cairn_keeper.png`
   full-body character illustration of a cairn-keeper, a rimeborn, wreathed in pale immortal light, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Calibrator Savant** (unit) - `art/cards/base--calibrator_savant.png`
+  a young inventor adjusting dials on a humming crystal device while automatons hum to life, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Carrion Crow** (unit) - `art/cards/base--carrion_crow.png`
   full-body character illustration of a carrion crow, a beast, shadowy and half-visible, rusted scrap and claws, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Celestial Cartographer** (unit) - `art/cards/base--celestial_cartographer.png`
@@ -953,12 +1031,22 @@
   full-body character illustration of a clockwork footman, a construct soldier, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cloudstep Monk** (unit) - `art/cards/base--cloudstep_monk.png`
   full-body character illustration of a cloudstep monk, shadowy and half-visible, gleaming blades, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Comet Acolyte** (unit) - `art/cards/base--comet_acolyte.png`
+  a star-robed acolyte calling down a small blazing comet onto a distant foe, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Constellation Seer** (unit) - `art/cards/base--constellation_seer.png`
   full-body character illustration of a constellation seer, a celestial, a great watching eye, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Corsair Quartermaster** (unit) - `art/cards/base--corsair_quartermaster.png`
+  a one-eyed quartermaster counting stolen cargo crates by lantern light in a ship's hold, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cragborn Titan** (unit) - `art/cards/base--cragborn_titan.png`
+  a mountain-sized titan of ice and black rock rising from a glacier, frost blasting outward, colossal, massive and towering, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crimson Acolyte** (unit) - `art/cards/base--leech.png`
   full-body character illustration of a crimson acolyte, a bloodsworn, crimson blood magic swirling, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Crimson Cantor** (unit) - `art/cards/base--crimson_cantor.png`
+  a hooded war-singer with ritual scars down her arms, chanting as red mist rises from warriors around her, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crimson Hemomancer** (unit) - `art/cards/base--crimson_hemomancer.png`
   full-body character illustration of a crimson hemomancer, a bloodsworn, crimson blood magic swirling, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Crucible Drake** (unit) - `art/cards/base--crucible_drake.png`
+  a great drake with scales like cooling iron breathing a jet of liquid fire over a forge city, massive and towering, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dawn Choir** (unit) - `art/cards/base--dawn_choir.png`
   a choir of white-robed singers on a mountain temple terrace at sunrise, golden light pouring around them, warded by floating runes, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dawnbell Disciple** (unit) - `art/cards/base--dawnbell_disciple.png`
@@ -975,6 +1063,8 @@
   full-body character illustration of a dominion drummer, a soldier, standing protectively beside an ally, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dominion Recruiter** (unit) - `art/cards/base--dominion_recruiter.png`
   full-body character illustration of a dominion recruiter, a soldier, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Drift Giant** (unit) - `art/cards/base--drift_giant.png`
+  a towering snow-covered giant striding through a blizzard, snowdrifts pouring off its shoulders, massive and towering, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Drill Sergeant** (unit) - `art/cards/base--drill_sergeant.png`
   full-body character illustration of a drill sergeant, a soldier, standing protectively beside an ally, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Drill-Yard Sergeant** (unit) - `art/cards/base--drill_yard_sergeant.png`
@@ -997,10 +1087,14 @@
   full-body character illustration of a echo scribe, a mage, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Edge Warden** (unit) - `art/cards/base--edge_warden.png`
   full-body character illustration of a edge warden, a blade, heavily armoured, war banners, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Elder Grovekeeper** (unit) - `art/cards/base--elder_grovekeeper.png`
+  an ancient towering tree spirit lifting its roots as tiny thistle folk pour out from beneath, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Pilgrim** (unit) - `art/cards/base--ember_pilgrim.png`
   full-body character illustration of a ember pilgrim, a elemental, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fen Haunt** (unit) - `art/cards/base--fen_haunt.png`
   full-body character illustration of a fen haunt, a wraith, translucent and spectral, a glowing spirit, with a ghostly afterglow, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Fen Matriarch** (unit) - `art/cards/base--fen_matriarch.png`
+  a tall bog witch raising her arms as a drowned warrior claws up out of black water, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fen Revenant** (unit) - `art/cards/base--fen_revenant.png`
   full-body character illustration of a fen revenant, a wraith, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Feud Hound** (unit) - `art/cards/base--feud_hound.png`
@@ -1009,6 +1103,8 @@
   full-body character illustration of a flicker moth, a beast, shadowy and half-visible, with a ghostly afterglow, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fog Lamb** (unit) - `art/cards/base--fog_lamb.png`
   full-body character illustration of an eerie woolly lamb made of drifting grey fog with glowing pale eyes, standing on a misty moor, terrifying and menacing, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Forgehand Journeyman** (unit) - `art/cards/base--forgehand_journeyman.png`
+  a soot-covered journeyman smith hammering a glowing blade on an anvil, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Formula Student** (unit) - `art/cards/base--formula_student.png`
   full-body character illustration of a formula student, a inventor, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Frostfang Wolf** (unit) - `art/cards/base--frostfang_wolf.png`
@@ -1027,6 +1123,8 @@
   full-body character illustration of a gear sprite, a construct, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gibbet Lantern** (unit) - `art/cards/base--gibbet_lantern.png`
   full-body character illustration of a gibbet lantern, a wraith, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacier Hauler** (unit) - `art/cards/base--glacier_hauler.png`
+  a hulking blue-skinned giant dragging a sledge of ice blocks across a frozen pass, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glacier Matriarch** (unit) - `art/cards/base--glacier_matriarch.png`
   full-body character illustration of a glacier matriarch, a giant, colossal, massive and towering, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glacier Ox** (unit) - `art/cards/base--glacier_ox.png`
@@ -1051,6 +1149,8 @@
   full-body character illustration of a grand marshal of the iron road, a soldier, in a dueling stance, pointing a weapon, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grave Mourner** (unit) - `art/cards/base--mourner.png`
   full-body character illustration of a grave mourner, a wraith, with a ghostly afterglow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gravelight Wisp** (unit) - `art/cards/base--gravelight_wisp.png`
+  a pale green will-o'-wisp drifting over a sunken grave in the marsh mist, a glowing spirit, with a ghostly afterglow, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Greatantler Stag** (unit) - `art/cards/base--greatantler_stag.png`
   full-body character illustration of a greatantler stag, a beast, horned beast mask motif, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Greyhollow Sentinel** (unit) - `art/cards/base--greyhollow_sentinel.png`
@@ -1071,8 +1171,12 @@
   full-body character illustration of a hammerhand courier, a smith, lunging with swift motion, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Harbor Bruiser** (unit) - `art/cards/base--harbor_bruiser.png`
   full-body character illustration of a harbor bruiser, a pirate, a forge and anvil, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Harbour Pickpocket** (unit) - `art/cards/base--harbour_pickpocket.png`
+  a barefoot harbour urchin slipping a purse off a sailor's belt on a crowded dock, shadowy and half-visible, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Heap of Heirlooms** (unit) - `art/cards/base--heap_of_heirlooms.png`
   full-body character illustration of a lumbering golem made of piled antique chests, clocks, candlesticks and picture frames, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hearth Drakeling** (unit) - `art/cards/base--hearth_drakeling.png`
+  a small ember-scaled drake curled on a warm hearthstone, smoke curling from its nostrils, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hearth Guard** (unit) - `art/cards/base--hearth_guard.png`
   full-body character illustration of a hearth guard, a soldier, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hearth Smith** (unit) - `art/cards/base--hearth_smith.png`
@@ -1081,12 +1185,16 @@
   full-body character illustration of a hearthgreen elder, a treant, covered in living healing vines, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Heartwood Giant** (unit) - `art/cards/base--heartwood_giant.png`
   full-body character illustration of a heartwood giant, a treant, heavily armoured, horned beast mask motif, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hedge Piper** (unit) - `art/cards/base--hedge_piper.png`
+  a little thistle-haired piper playing a reed pipe on a mushroom while tiny folk gather, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hedgerow Archer** (unit) - `art/cards/base--hedgerow_archer.png`
   full-body character illustration of a hedgerow archer, a thistling hunter, a swift scout, gleaming blades, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Heir of the Fallen** (unit) - `art/cards/base--heir_of_the_fallen.png`
   full-body character illustration of a heir of the fallen, a knight, war banners, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Herbwife** (unit) - `art/cards/base--herbwife.png`
   full-body character illustration of a herbwife, a witch, standing protectively beside an ally, a glowing lantern, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hexbound Crone** (unit) - `art/cards/base--hexbound_crone.png`
+  a hunched crone binding a knotted hex doll with black thread, eyes glowing violet, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hive Tyrant** (unit) - `art/cards/base--hive_tyrant.png`
   full-body character illustration of a hive tyrant, a broodling, massive and towering, a gaping fanged maw, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hoarfrost Bulwark** (unit) - `art/cards/base--hoarfrost_bulwark.png`
@@ -1121,6 +1229,8 @@
   full-body character illustration of a knight-errant, in a dueling stance, pointing a weapon, imperial regalia, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lab Drone** (unit) - `art/cards/base--lab_drone.png`
   full-body character illustration of a lab drone, a construct inventor, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lament Bearer** (unit) - `art/cards/base--lament_bearer.png`
+  a veiled ghostly mourner carrying a lantern through a funeral procession in the fog, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lamp Warden** (unit) - `art/cards/base--lamp_warden.png`
   full-body character illustration of a broad lighthouse guard in a storm cape holding a blazing glass lantern shield on a rain-lashed gallery, a glowing lantern, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Ghost** (unit) - `art/cards/base--lantern_ghost.png`
@@ -1129,6 +1239,8 @@
   full-body character illustration of a lantern keeper, a wraith, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Moth** (unit) - `art/cards/base--moth.png`
   full-body character illustration of a lantern moth, a beast, shadowy and half-visible, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lantern Revenant** (unit) - `art/cards/base--lantern_revenant.png`
+  a skeletal knight holding up a lantern whose ghost-light pulls fallen soldiers from their graves, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Warden** (unit) - `art/cards/base--lantern_warden.png`
   full-body character illustration of a lantern warden, a elemental, with a ghostly afterglow, a glowing lantern, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lash Matron** (unit) - `art/cards/base--lash_matron.png`
@@ -1151,6 +1263,10 @@
   full-body character illustration of a lexicon automaton, a construct, warded by floating runes, a great watching eye, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Line Captain** (unit) - `art/cards/base--line_captain.png`
   full-body character illustration of a line captain, a soldier, a swift scout, standing protectively beside an ally, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lotus Adept** (unit) - `art/cards/base--lotus_adept.png`
+  a serene monk balancing on one foot on a lotus leaf, glowing petals circling her, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Magma Hound** (unit) - `art/cards/base--magma_hound.png`
+  a hound of cracked black rock with molten veins, embers trailing from its jaws as it runs, lunging with swift motion, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Magpie Fence** (unit) - `art/cards/base--magpie_fence.png`
   full-body character illustration of a sly thin man in a patched velvet coat lined with stolen silver spoons, a magpie on his shoulder, rusted scrap and claws, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Margin Scribbler** (unit) - `art/cards/base--margin_scribbler.png`
@@ -1197,14 +1313,22 @@
   full-body character illustration of a morsel, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mossback Toad** (unit) - `art/cards/base--mossback_toad.png`
   full-body character illustration of a mossback toad, a beast, covered in living healing vines, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mossbark Treant** (unit) - `art/cards/base--mossbark_treant.png`
+  a moss-covered treant with flowers blooming along its bark arms in a misty glade, covered in living healing vines, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mountain Abbot** (unit) - `art/cards/base--mountain_abbot.png`
+  an old abbot with a long white beard ringing a temple bell on a misty mountain peak, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mourning Knight** (unit) - `art/cards/base--mourning_knight.png`
   full-body character illustration of a mourning knight, a wraith, draped in dark mist, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Night Owl** (unit) - `art/cards/base--night_owl.png`
   full-body character illustration of a night owl, a beast, a swift scout, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Nightmare Foal** (unit) - `art/cards/base--nightmare_foal.png`
   full-body character illustration of a nightmare foal, a wraith beast, terrifying and menacing, horned beast mask motif, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Novice Stargazer** (unit) - `art/cards/base--novice_stargazer.png`
+  a young stargazer with a brass spyglass on a rooftop, constellations shining above, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Oakheart Ancient** (unit) - `art/cards/base--oakheart_ancient.png`
   full-body character illustration of a oakheart ancient, a treant, heavily armoured, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Oath Lancer** (unit) - `art/cards/base--oath_lancer.png`
+  an armoured knight on a barded warhorse lowering a pennoned lance for the charge, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Oathkeeper Knight** (unit) - `art/cards/base--oathkeeper_knight.png`
   full-body character illustration of a oathkeeper knight, heavily armoured, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Oathstone Golem** (unit) - `art/cards/base--oathstone_golem.png`
@@ -1215,6 +1339,8 @@
   full-body character illustration of a old scarecrow, a treant, a great watching eye, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Omen Reader** (unit) - `art/cards/base--omen_reader.png`
   full-body character illustration of a omen reader, a witch, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Orbit Wyrm** (unit) - `art/cards/base--orbit_wyrm.png`
+  a serpentine star dragon coiling through the night sky, its scales full of galaxies, shadowy and half-visible, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Oren, Bear Mask** (token) - `art/cards/base--oren_bear.png`
   full-body character illustration of a oren, bear mask, heavily armoured, in a dueling stance, pointing a weapon, horned beast mask motif, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Oren, Great Bear** (token) - `art/cards/base--oren_2_bear.png`
@@ -1227,18 +1353,26 @@
   full-body character illustration of a oren, serpent mask, shadowy and half-visible, horned beast mask motif, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Oren, Stag Mask** (token) - `art/cards/base--oren_stag.png`
   full-body character illustration of a oren, stag mask, massive and towering, horned beast mask motif, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Patchwork Golem** (unit) - `art/cards/base--patchwork_golem.png`
+  a lumbering golem of mismatched plates and pipes, small drones clinging to its back, with a ghostly afterglow, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pattern Apprentice** (unit) - `art/cards/base--pattern_apprentice.png`
   full-body character illustration of a young weaver girl holding glowing silver threads that float around her like ribbons, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pearl Diver** (unit) - `art/cards/base--pearl_diver.png`
   full-body character illustration of a pearl diver, a deepkin, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Phantom Lancer** (unit) - `art/cards/base--phantom_lancer.png`
   full-body character illustration of a phantom lancer, a wraith, lunging with swift motion, gleaming blades, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Pike-Drill Recruit** (unit) - `art/cards/base--pike_drill_recruit.png`
+  a nervous recruit in an oversized helmet bracing a long pike in a drilled line of spears, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pikeline Lancer** (unit) - `art/cards/base--pikeline_lancer.png`
   full-body character illustration of a pikeline lancer, a soldier, a swift scout, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Piston Brawler** (unit) - `art/cards/base--piston_brawler.png`
   full-body character illustration of a piston brawler, a construct, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pit Cur** (unit) - `art/cards/base--pit_cur.png`
   full-body character illustration of a pit cur, a beast gladiator, roaring with rage, lunging with swift motion, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Pitside Bookmaker** (unit) - `art/cards/base--pitside_bookmaker.png`
+  a grinning bookmaker in a stained waistcoat chalking odds on a slate beside a sand fighting pit, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Plank Runner** (unit) - `art/cards/base--plank_runner.png`
+  a pirate sprinting down a gangplank with a cutlass in her teeth during a boarding raid, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pocket Sage** (unit) - `art/cards/base--pocket_sage.png`
   full-body character illustration of a tiny old scholar with bulging coat pockets stuffed with scrolls and cards, perched on a stack of books, a great watching eye, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Powder Imp** (unit) - `art/cards/base--powder_imp.png`
@@ -1265,6 +1399,8 @@
   full-body character illustration of a reedback colossus, a giant, colossal, massive and towering, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Reef Runner** (unit) - `art/cards/base--reef_runner.png`
   full-body character illustration of a reef runner, a pirate, shadowy and half-visible, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Reefborn Lurker** (unit) - `art/cards/base--reefborn_lurker.png`
+  a coral-crusted deep creature with lantern eyes rising from a sunken reef, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Reflection** (token) - `art/cards/base--reflection.png`
   a pale translucent glass copy of a soldier standing on a battlefield, cracks running through its mirrored surface, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rift Fiend** (unit) - `art/cards/base--rift_fiend.png`
@@ -1279,6 +1415,8 @@
   full-body character illustration of a rime thrall, a rimeborn, heavily armoured, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rime Totem** (unit) - `art/cards/base--rime_totem.png`
   full-body character illustration of a rime totem, a rimeborn, heavily armoured, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rimeborn Elder** (unit) - `art/cards/base--rimeborn_elder.png`
+  an ancient frost-bearded elder seated on an ice throne, breath freezing in the air before him, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rimebound Colossus** (token) - `art/cards/base--frost_colossus.png`
   full-body character illustration of a rimebound colossus, a giant rimeborn, heavily armoured, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rimebound Watcher** (unit) - `art/cards/base--rimebound_watcher.png`
@@ -1289,6 +1427,8 @@
   full-body character illustration of a riptide colossus, a deepkin giant, heavily armoured, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Riptide Smuggler** (unit) - `art/cards/base--riptide_smuggler.png`
   full-body character illustration of a riptide smuggler, a pirate, shadowy and half-visible, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Riveted Sentinel** (unit) - `art/cards/base--riveted_sentinel.png`
+  a squat riveted iron guard automaton with a glowing furnace chest standing in a doorway, behind a shimmering shield of light, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Road Crier** (unit) - `art/cards/base--road_crier.png`
   full-body character illustration of a road crier, a soldier, war banners, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rooftop Lookout** (unit) - `art/cards/base--rooftop_lookout.png`
@@ -1315,10 +1455,14 @@
   a small wooden crate of glittering sea salt on a wet pier, a faint blue glow rising from it, a forge and anvil, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sandpit Veteran** (unit) - `art/cards/base--sandpit_veteran.png`
   full-body character illustration of a sandpit veteran, a gladiator, roaring with rage, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sapling Warden** (unit) - `art/cards/base--sapling_warden.png`
+  a young slender treant guarding a ring of saplings, green light in its knotholes, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scabmail Knight** (unit) - `art/cards/base--scabmail_knight.png`
   full-body character illustration of a scabmail knight, a bloodsworn, covered in living healing vines, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scaffold Crew** (unit) - `art/cards/base--scaffold_crew.png`
   full-body character illustration of three sturdy masons on wooden scaffolding hauling a carved stone block with ropes, a forge and anvil, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Scarred Pitlord** (unit) - `art/cards/base--scarred_pitlord.png`
+  a massive scarred arena champion raising a chained axe as the crowd above the pit roars, in a dueling stance, pointing a weapon, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scarred Veteran** (unit) - `art/cards/base--scarred_veteran.png`
   full-body character illustration of a scarred veteran, a soldier, heavily armoured, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scrapheap Construct** (unit) - `art/cards/base--scrapheap_construct.png`
@@ -1339,6 +1483,10 @@
   full-body character illustration of a shield-brother, a soldier, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shieldwall Recruit** (unit) - `art/cards/base--shieldwall_recruit.png`
   full-body character illustration of a shieldwall recruit, a soldier, heavily armoured, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Shieldwall Veteran** (unit) - `art/cards/base--shieldwall_veteran.png`
+  a grizzled soldier locking a heavy tower shield with the shields of the line beside him, heavily armoured, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Shroud Reaper** (unit) - `art/cards/base--shroud_reaper.png`
+  a tattered spectral reaper with a rusted scythe drinking the soul of a fallen ally, terrifying and menacing, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Siege Ballista** (unit) - `art/cards/base--siege_ballista.png`
   full-body character illustration of a siege ballista, a construct soldier, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Skittering Matron** (unit) - `art/cards/base--skittering_matron.png`
@@ -1347,8 +1495,12 @@
   full-body character illustration of a sky monk, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Slag Colossus** (unit) - `art/cards/base--slag_colossus.png`
   full-body character illustration of a slag colossus, a giant elemental, heavily armoured, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Slagborn Elemental** (unit) - `art/cards/base--slagborn_elemental.png`
+  a towering elemental of flowing slag rising from a smelter, heat waves warping the air, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Slagbreaker** (unit) - `art/cards/base--slagbreaker.png`
   full-body character illustration of a slagbreaker, a smith, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sleetcaller** (unit) - `art/cards/base--sleetcaller.png`
+  a pale shaman in white furs calling a stinging sleet storm down with an antler staff, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Smoke Reader** (unit) - `art/cards/base--smoke_reader.png`
   full-body character illustration of a smoke reader, a mage, a great watching eye, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Snowbound Seer** (unit) - `art/cards/base--snowbound_seer.png`
@@ -1361,16 +1513,24 @@
   full-body character illustration of a spectral hound, a wraith beast, translucent and spectral, terrifying and menacing, rusted scrap and claws, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spring Warden** (unit) - `art/cards/base--spring_warden.png`
   full-body character illustration of a stout bath-house guard in a steam-damp linen tunic holding a round copper shield, hot springs behind, heavily armoured, crashing sea waves, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sprocket Hatchling** (unit) - `art/cards/base--sprocket_hatchling.png`
+  a tiny clockwork beetle hatching from a brass egg, sparks crackling from its antennae, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Standard Drummer** (unit) - `art/cards/base--standard_drummer.png`
+  a drummer boy beating a marching drum under a grey-blue legion banner, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Star Novice** (unit) - `art/cards/base--star_novice.png`
   full-body character illustration of a star novice, a monk celestial, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Star-Chart Sibyl** (unit) - `art/cards/base--star_chart_sibyl.png`
   full-body character illustration of a star-chart sibyl, a celestial, a great watching eye, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Star-Touched Acolyte** (unit) - `art/cards/base--star_touched_acolyte.png`
   full-body character illustration of a star-touched acolyte, a celestial, radiant sunlight, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Starborn Warden** (unit) - `art/cards/base--starborn_warden.png`
+  a tall warden in silver armour patterned with constellations, a star-map shield on her arm, warded by floating runes, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Starfall Herald** (unit) - `art/cards/base--starfall_herald.png`
   full-body character illustration of a starfall herald, a celestial, a glowing spirit, radiant sunlight, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Starlit Witness** (unit) - `art/cards/base--starlit_witness.png`
   full-body character illustration of a robed young pilgrim gazing up at a falling star, starlight gathering in her open hands, radiant sunlight, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Steamforged Juggernaut** (unit) - `art/cards/base--steamforged_juggernaut.png`
+  a colossal steam-powered war machine venting white steam as it crushes through a barricade, massive and towering, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Steelsworn Breaker** (unit) - `art/cards/base--steelsworn_breaker.png`
   full-body character illustration of a steelsworn breaker, a smith, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Steppe Hound** (unit) - `art/cards/base--steppe_hound.png`
@@ -1383,6 +1543,8 @@
   full-body character illustration of a storm-corsair captain, a pirate, lunging with swift motion, shadowy and half-visible, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sunrise Vigil** (unit) - `art/cards/base--sunrise_vigil.png`
   full-body character illustration of an armoured monastery guardian with a tall halberd standing watch on a sea-cliff wall as the sun rises behind, a small novice beside them, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Supply Sergeant** (unit) - `art/cards/base--supply_sergeant.png`
+  a stout sergeant with a ledger and supply crates waving recruits forward through a camp gate, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Swamp Broodmother** (unit) - `art/cards/base--swamp_broodmother.png`
   full-body character illustration of a swamp broodmother, a broodling, a gaping fanged maw, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sworn Challenger** (unit) - `art/cards/base--sworn_challenger.png`
@@ -1435,6 +1597,8 @@
   full-body character illustration of a thornwild elk, a beast, massive and towering, horned beast mask motif, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tidal Wrangler** (unit) - `art/cards/base--tidal_wrangler.png`
   full-body character illustration of a tidal wrangler, a deepkin, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tide Siren** (unit) - `art/cards/base--tide_siren.png`
+  a sea siren on a wave-washed rock singing a sailor overboard into a pulling tide, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tide Warden** (unit) - `art/cards/base--tide_warden.png`
   full-body character illustration of a tide warden, a deepkin, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tide-Cell Novice** (unit) - `art/cards/base--tidecell_novice.png`
@@ -1445,6 +1609,8 @@
   full-body character illustration of a tidepool mimic, a deepkin, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tinker Apprentice** (unit) - `art/cards/base--tinker_apprentice.png`
   full-body character illustration of a tinker apprentice, a inventor, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Trench Behemoth** (unit) - `art/cards/base--trench_behemoth.png`
+  a vast barnacled sea behemoth breaching from a dark ocean trench beside a tiny ship, massive and towering, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Trench Leviathan** (unit) - `art/cards/base--trench_leviathan.png`
   full-body character illustration of a trench leviathan, a deepkin giant, massive and towering, a gaping fanged maw, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Twin-Blade Adept** (unit) - `art/cards/base--twin_blade_adept.png`
@@ -1459,6 +1625,8 @@
   full-body character illustration of a veil squire, a knight, war banners, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Vein-Cut Initiate** (unit) - `art/cards/base--veincut_initiate.png`
   full-body character illustration of a vein-cut initiate, a bloodsworn, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Vein-Oath Squire** (unit) - `art/cards/base--vein_oath_squire.png`
+  a young squire in red-lacquered armour drawing a thin blade across her own palm, blood glowing on the steel, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Vengeful Ironclad** (unit) - `art/cards/base--vengeful_ironclad.png`
   full-body character illustration of a vengeful ironclad, a knight, heavily armoured, imperial regalia, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Veteran of the Oak** (unit) - `art/cards/base--order_veteran.png`
@@ -1477,6 +1645,8 @@
   full-body character illustration of a watchful sentry, a soldier, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wavebreaker Corsair** (unit) - `art/cards/base--wavebreaker_corsair.png`
   full-body character illustration of a wavebreaker corsair, a pirate, gleaming blades, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Whiteout Stalker** (unit) - `art/cards/base--whiteout_stalker.png`
+  a white-cloaked hunter vanishing into a whiteout, only her pale eyes visible, shadowy and half-visible, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Will-o'-the-Hedge** (unit) - `art/cards/base--hedge_wisp.png`
   full-body character illustration of a will-o'-the-hedge, a thistling, translucent and spectral, shadowy and half-visible, a glowing lantern, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wisp** (token) - `art/cards/base--wisp.png`
@@ -8288,6 +8458,10 @@
   heroic character portrait of a sharp-featured woman fortune-teller in her fifties with silver-streaked black hair in a long braid, a scarf of coins over a dusty travelling coat, tossing carved knucklebones onto a caravan tabletop by lantern light, ascended form: the knucklebones frozen mid-air and glowing gold, coins and gemstones spilling across the table, her grin wide, bones and grave mist, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wynn, the Loaded Hand** (champion) - `art/cards/expansion1--wynn_3.png`
   heroic character portrait of a sharp-featured woman fortune-teller in her fifties with silver-streaked black hair in a long braid, a scarf of coins over a dusty travelling coat, tossing carved knucklebones onto a caravan tabletop by lantern light, final form, one single scene (not a before and after): at a gambling table in a smoky tavern, every knucklebone in the air landing on its winning face, a pile of gold before her, bones and grave mist, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Clockwork Gauntlet** (equipment) - `art/cards/expansion1--clockwork_gauntlet.png`
+  an articulated brass gauntlet with ticking gears on the knuckles, lying on a workbench, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Slagcleaver** (equipment) - `art/cards/expansion1--slagcleaver.png`
+  a heavy cleaver of black slag-iron with molten cracks, leaning on an anvil, massive and towering, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bait Banner** (landmark) - `art/cards/expansion1--bait_banner.png`
   a lone war banner planted in an open field as bait, hidden pikemen lying in the tall grass around it, war banners, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grindstone Cart** (landmark) - `art/cards/expansion1--grindstone_cart.png`
@@ -8302,6 +8476,8 @@
   a soldier blowing a huge curled horn on a mountain ridge, a wall of snow breaking loose below, horned beast mask motif, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Banked Coals** (spell) - `art/cards/expansion1--banked_coals.png`
   a broad-jawed smith blowing on glowing coals as embers settle onto the shoulders of waiting warriors, embers and fire, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bitter Winds** (spell) - `art/cards/expansion1--bitter_winds.png`
+  a howling wall of freezing wind sweeping over an enemy army, turning it white, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bog Gift** (spell) - `art/cards/expansion1--bog_gift.png`
   a wicker basket of glowing marsh beetles left on the doorstep of an enemy camp at dusk, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Borrowed Face** (spell) - `art/cards/expansion1--borrowed_face.png`
@@ -8314,12 +8490,16 @@
   spell illustration evoking 'Call the Riders', allies stepping out of a glowing summoning circle, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Called Shot** (spell) - `art/cards/expansion1--called_shot.png`
   an archer pointing at a distant target before loosing an arrow, the arrow already halfway there, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Called Vendetta** (spell) - `art/cards/expansion1--vendetta_call.png`
+  two sworn enemies clashing blades in a ring of torches, sparks flying, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Change of Tempo** (spell) - `art/cards/expansion1--change_of_tempo.png`
   a drummer spinning a mallet between his fingers mid-beat, motion trails of light looping around the drum, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cleft and Bind** (spell) - `art/cards/expansion1--cleft_and_bind.png`
   an orchard knight binding two living vines together with twine, the joined branch bursting into blossom, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Clockspring** (spell) - `art/cards/expansion1--clockspring.png`
   spell illustration evoking 'Clockspring', a fountain of blue mana, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Constellation Map** (spell) - `art/cards/expansion1--constellation_map.png`
+  an unrolled star map glowing with connected constellations, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Copy the Door** (spell) - `art/cards/expansion1--copy_the_door.png`
   a scribe painting glowing sigils onto a tall doorframe that stands alone in a field of stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crowd's Roar** (spell) - `art/cards/expansion1--crowds_roar.png`
@@ -8332,6 +8512,8 @@
   a commander moving a carved piece on a war map while the enemy's hidden plan shows as a ghostly overlay, a great watching eye, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Double or Nothing** (spell) - `art/cards/expansion1--double_or_nothing.png`
   spell illustration evoking 'Double or Nothing', glowing scrolls and pages swirling out of an open tome, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Drill to Perfection** (spell) - `art/cards/expansion1--drill_to_perfection.png`
+  rows of soldiers drilling in perfect formation under a sergeant's barked orders, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Drum Circle** (spell) - `art/cards/expansion1--drum_circle.png`
   warriors pounding war drums in a circle around a fighting pit, the sand jumping to the beat, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Final Fitting** (spell) - `art/cards/expansion1--final_fitting.png`
@@ -8348,10 +8530,14 @@
   a soldier staring into a tall standing mirror as his reflection steps out the other side onto a battlefield, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grafting Knife** (spell) - `art/cards/expansion1--grafting_knife.png`
   spell illustration evoking 'Grafting Knife', an arcane spell being cast, gleaming blades, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Grave Bargain** (spell) - `art/cards/expansion1--grave_bargain.png`
+  a cloaked figure handing a coin to a skeletal ferryman at a misty gravestone, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Half-Crown Vow** (spell) - `art/cards/expansion1--half_crown_vow.png`
   spell illustration evoking 'Half-Crown Vow', a warrior surging with empowering light, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hall of Glass** (spell) - `art/cards/expansion1--hall_of_glass.png`
   a glassblower's hall of tall mirrors, each mirror showing a warrior's reflection that cracks and shatters, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hammer and Tongs** (spell) - `art/cards/expansion1--hammer_and_tongs.png`
+  a smith's hammer and tongs gripping a glowing horseshoe over an anvil, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hammer the Skins** (spell) - `art/cards/expansion1--hammer_the_skins.png`
   two heavy mallets slamming down on a war drum, a shockwave of dust bursting outward and knocking a soldier back, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Harvest Feast** (spell) - `art/cards/expansion1--harvest_feast.png`
@@ -8390,6 +8576,8 @@
   spell illustration evoking 'Pact of Stone', a warrior surging with empowering light, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pick Every Lock** (spell) - `art/cards/expansion1--pick_every_lock.png`
   a nimble thief in a hood picking a lock with one hand and lifting a purse with the other on a rooftop, rusted scrap and claws, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Plunder the Hold** (spell) - `art/cards/expansion1--plunder_the_hold.png`
+  pirates hauling glowing treasure chests out of an enemy ship's hold by lamplight, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pocketful of Cogs** (spell) - `art/cards/expansion1--pocketful_of_cogs.png`
   a tinkerer girl with screws in her mouth tossing a handful of tiny clockwork cogs into the air, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quartermaster's Crate** (spell) - `art/cards/expansion1--quartermasters_crate.png`
@@ -8408,6 +8596,8 @@
   spell illustration evoking 'Salve Seal', warm healing light washing over a wounded warrior, a glowing lantern, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sculptor's Patience** (spell) - `art/cards/expansion1--sculptors_patience.png`
   spell illustration evoking 'Sculptor's Patience', a warrior surging with empowering light, alchemical vats and glass tubes, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Seasonal Bloom** (spell) - `art/cards/expansion1--seasonal_bloom.png`
+  a meadow bursting into flower around a warband in a single breath, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Second Charge** (spell) - `art/cards/expansion1--second_charge.png`
   mounted riders wheeling around for a second charge across a grassy steppe, a war horn blowing, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Settle Accounts** (spell) - `art/cards/expansion1--settle_accounts.png`
@@ -8426,6 +8616,8 @@
   a beekeeper in a veil among swirling bees, moths and beetles rising from hives and egg sacs, alchemical vats and glass tubes, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Talisman** (token) - `art/cards/expansion1--talisman.png`
   spell illustration evoking 'Talisman', an arcane spell being cast, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tinker's Gambit** (spell) - `art/cards/expansion1--tinkers_gambit.png`
+  a tinker flipping a switch as a drone whirs to life on her workbench, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Turn of the Garden** (spell) - `art/cards/expansion1--turn_of_the_garden.png`
   a gardener in a moss cloak, half her garden blooming bright and the other half withering to grey, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Turn of the Year** (spell) - `art/cards/expansion1--turn_of_the_year.png`
@@ -8452,34 +8644,68 @@
   a huge sailor hauling a ship's anchor on a thick knotted rope over his shoulder, waves crashing, a forge and anvil, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Apprentice Fitter** (unit) - `art/cards/expansion1--apprentice_fitter.png`
   full-body character illustration of a apprentice fitter, a soldier, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bargain Shade** (unit) - `art/cards/expansion1--bargain_shade.png`
+  a shadowy figure holding out a contract written in glowing ink, its smile too wide, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bead-Stringer** (unit) - `art/cards/expansion1--bead_stringer.png`
   full-body character illustration of a bead-stringer, a witch, a crescent moon and stars, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bellows Keeper** (unit) - `art/cards/expansion1--bellows_keeper.png`
+  a smith pumping great leather bellows so the forge fire roars white, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bog Mite** (token) - `art/cards/expansion1--bog_mite.png`
   a tiny round marsh beetle with a faintly glowing back, wandering across a mossy log toward a distant lantern, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bog Sovereign** (unit) - `art/cards/expansion1--bog_sovereign.png`
+  a towering bog witch crowned with antlers and reeds, pointing a withered finger at her prey, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bogfire Lure** (unit) - `art/cards/expansion1--marsh_lure.png`
+  a ghostly lantern bobbing over the marsh, luring a lost soldier toward the water, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bonecaster Apprentice** (unit) - `art/cards/expansion1--bonecaster_apprentice.png`
   full-body character illustration of a nervous young apprentice in a coin-scarf shaking carved knucklebones in a cup, a great watching eye, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bounty Collector** (unit) - `art/cards/expansion1--bounty_collector.png`
   full-body character illustration of a broad bounty hunter in a long salt-stained coat with manacles and a sheaf of wanted posters, heavily armoured, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bounty Shark** (unit) - `art/cards/expansion1--bounty_shark.png`
+  a huge scarred shark with a bounty poster nailed to its fin, circling a shipwreck, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Brood Beetle** (unit) - `art/cards/expansion1--brood_beetle.png`
+  a fat green beetle carrying a cluster of glowing eggs on its back, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Budding Sapling** (unit) - `art/cards/expansion1--budding_sapling.png`
   full-body character illustration of a tiny walking sapling creature with leaf ears and bark skin, a green bud on its head, alchemical vats and glass tubes, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Charmwife's Apprentice** (unit) - `art/cards/expansion1--charmwife_apprentice.png`
+  a young witch's apprentice stitching a charm into a cloth pouch by candlelight, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Clay Apprentice** (unit) - `art/cards/expansion1--clay_apprentice.png`
   full-body character illustration of a small child-sized clay figure with a half-smoothed blank face, holding a tiny potter's tool, alchemical vats and glass tubes, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Clay Mimic** (unit) - `art/cards/expansion1--clay_mimic.png`
+  a faceless clay figure whose surface ripples into the shape of whatever it faces, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Clockwork Matriarch** (unit) - `art/cards/expansion1--clockwork_matriarch.png`
+  a large brass spider automaton laying ticking clockwork eggs that crack open with sparks, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Courtier of Smoke** (unit) - `art/cards/expansion1--courtier_of_smoke.png`
   a slim masked courtier in grey silks dissolving at the edges into drifting smoke in a candlelit hall, a great watching eye, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Deckhand Pair** (unit) - `art/cards/expansion1--deckhand_twins.png`
   two young deckhands, a brother and sister, swinging on ropes across a ship's rigging together, crashing sea waves, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Dice-Bone Gambler** (unit) - `art/cards/expansion1--dicebone_gambler.png`
+  a grinning gambler rolling carved knucklebones on a drumhead, red smoke rising from the dice, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Dockside Haggler** (unit) - `art/cards/expansion1--dockside_haggler.png`
+  a sly haggler at a dockside stall weighing stolen jewels on brass scales, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Doorframe Golem** (unit) - `art/cards/expansion1--doorframe_golem.png`
   full-body character illustration of a towering stone golem shaped like an ancient carved doorframe, sigils glowing on it, heavily armoured, a forge and anvil, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Feint Captain** (unit) - `art/cards/expansion1--feint_captain.png`
   a smirking armoured captain pretending to retreat while her soldiers wait in ambush behind a ridge, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fen Wisp** (token) - `art/cards/expansion1--fen_wisp.png`
   a small pale-green will-o-wisp spirit with a wispy tail drifting over dark fen water at night, a glowing lantern, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Furnace Hearthguard** (unit) - `art/cards/expansion1--furnace_hearthguard.png`
+  an armoured guard whose cracked breastplate glows like a furnace door, heavily armoured, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gearwork Tinkerer** (unit) - `art/cards/expansion1--gearwork_tinkerer.png`
   full-body character illustration of a goggled young tinkerer with a tool belt and a satchel of spare cogs, sparks from a tiny device, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gearwright Prodigy** (unit) - `art/cards/expansion1--gearwright_prodigy.png`
+  a young prodigy with crackling copper gloves holding up a coil of lightning, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glass-Eyed Lookout** (unit) - `art/cards/expansion1--glass_eyed_lookout.png`
+  a pirate lookout with a glass eye peering through a spyglass from a crow's nest, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Graft Gardener** (unit) - `art/cards/expansion1--graft_gardener.png`
+  a knight-gardener grafting a glowing branch onto a young tree with a silver knife, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Halo Duelist** (unit) - `art/cards/expansion1--halo_duelist.png`
+  a duelist with a ring of starlight above her head striking twice in a blur, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hedge Charmwife** (unit) - `art/cards/expansion1--hedge_charmwife.png`
   full-body character illustration of a hedge charmwife, a witch, a great watching eye, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **High Roller** (unit) - `art/cards/expansion1--high_roller.png`
   full-body character illustration of a big grinning gambler in a gold-trimmed coat with a heap of coins under one arm, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hive Keeper** (unit) - `art/cards/expansion1--hive_keeper.png`
+  a hulking beetle-armoured keeper with a buzzing hive in its chest, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hoard Sentinel** (unit) - `art/cards/expansion1--hoard_sentinel.png`
   an armoured guard in white fur standing watch over a frozen treasure hoard in an ice cave, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hoarfrost Shepherd** (unit) - `art/cards/expansion1--hoarfrost_shepherd.png`
@@ -8490,6 +8716,10 @@
   full-body character illustration of a giant walking tree with many different grafted branches, each bearing a different fruit, covered in living healing vines, alchemical vats and glass tubes, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hunt-Sworn Ranger** (unit) - `art/cards/expansion1--hunt_sworn_ranger.png`
   full-body character illustration of a hooded ranger slipping through tall grass with a short bow, a silver feather token, shadowy and half-visible, rusted scrap and claws, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hushfoot Thief** (unit) - `art/cards/expansion1--hushfoot_thief.png`
+  a soft-footed thief creeping over a sleeping ice wyrm's hoard without a sound, shadowy and half-visible, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Icewall Matron** (unit) - `art/cards/expansion1--icewall_matron.png`
+  a stern giantess raising a wall of ice in front of a column of soldiers, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ilka Brightwater** (unit) - `art/cards/expansion1--ilka.png`
   full-body character illustration of a lean young woman archer with long fair hair in a single braid, light leather armour and a recurve bow, wearing one jagged half of a silver crown, riding out of a fortress gate at dawn, lunging with swift motion, rusted scrap and claws, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ilka, Rider of the Gate** (token) - `art/cards/expansion1--ilka_2.png`
@@ -8500,48 +8730,84 @@
   full-body character illustration of a small wispy shadow figure made of spilled black ink, glowing faint blue eyes, translucent and spectral, bones and grave mist, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Inkblade Duelist** (unit) - `art/cards/expansion1--inkblade_duelist.png`
   full-body character illustration of a scribe-duelist in ink-stained robes holding a slender rapier dripping black ink, in a dueling stance, pointing a weapon, gleaming blades, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Kit Bearer** (unit) - `art/cards/expansion1--kit_bearer.png`
+  a soldier hauling a heavy pack of shields and armour plates up to the front line, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Kitted Veteran** (unit) - `art/cards/expansion1--kitted_veteran.png`
   full-body character illustration of a kitted veteran, a soldier, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Knotwork Sailor** (unit) - `art/cards/expansion1--knotwork_sailor.png`
+  a tattooed sailor tying an intricate glowing knot in a rope on deck, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Legacy Banneret** (unit) - `art/cards/expansion1--legacy_banneret.png`
+  an old knight carrying an heirloom banner stitched with the names of past heroes, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Looking-Glass Lancer** (unit) - `art/cards/expansion1--looking_glass_lancer.png`
   full-body character illustration of a looking-glass lancer, a mage, in a dueling stance, pointing a weapon, gleaming blades, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lucky Hound** (unit) - `art/cards/expansion1--lucky_hound.png`
   full-body character illustration of a lucky hound, a beast, rusted scrap and claws, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Marsh Lantern** (unit) - `art/cards/expansion1--marsh_lantern.png`
   full-body character illustration of a marsh lantern, a wraith, a glowing lantern, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Marsh Revenant** (unit) - `art/cards/expansion1--marsh_revenant.png`
+  a drowned revenant draped in weeds rising from black marsh water, with a ghostly afterglow, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mask-Maker** (unit) - `art/cards/expansion1--mask_maker.png`
   a small old craftsman painting a porcelain mask at a cluttered workbench full of masks, a great watching eye, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Midsummer Reveller** (unit) - `art/cards/expansion1--midsummer_reveller.png`
   a sun-tanned reveller in a flower crown swinging a scythe in a blazing golden midsummer field, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mirror Polisher** (unit) - `art/cards/expansion1--mirror_polisher.png`
   full-body character illustration of a mirror polisher, a mage, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mirrorblade Initiate** (unit) - `art/cards/expansion1--mirrorblade_initiate.png`
+  a young sword-dancer whose blade throws mirrored reflections of floating swords, lunging with swift motion, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Muster Clerk** (unit) - `art/cards/expansion1--muster_clerk.png`
+  a bespectacled clerk reading names off a muster roll as recruits step forward, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Netmender** (unit) - `art/cards/expansion1--netmender.png`
   an old fisherwoman mending a big net on a dock, quick fingers tying knots, gulls overhead, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Oathsworn Pikeman** (unit) - `art/cards/expansion1--oathsworn_pikeman.png`
+  a pikeman kneeling to swear an oath on a banner before a great hall, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Orchard Hound** (unit) - `art/cards/expansion1--orchard_hound.png`
   full-body character illustration of a lean hound with mossy fur and apple-blossom petals caught in its coat, bounding between fruit trees, massive and towering, rusted scrap and claws, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Orchard Ram** (unit) - `art/cards/expansion1--orchard_ram.png`
+  a big-horned ram charging through an orchard, apples flying, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pike Sergeant** (unit) - `art/cards/expansion1--pike_sergeant.png`
   a stern veteran sergeant with a long pike, grey moustache and dented helmet, drilling recruits, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pit Brawler** (unit) - `art/cards/expansion1--pit_brawler.png`
   a scarred bare-knuckle brawler in a red sash roaring in a sand fighting pit as the crowd cheers above, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Pit Drum Caller** (unit) - `art/cards/expansion1--pit_drum_caller.png`
+  a bare-chested drummer pounding a huge war drum at the edge of a fighting pit, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rime Prowler** (unit) - `art/cards/expansion1--rime_prowler.png`
   a lean white snow lynx with frost on its whiskers creeping silently along an icy ledge, shadowy and half-visible, rusted scrap and claws, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rival Spearwife** (unit) - `art/cards/expansion1--rival_spearwife.png`
+  a fierce spearwoman in a red sash pointing her spear at one marked rival across a battlefield, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rootstock Guard** (unit) - `art/cards/expansion1--rootstock_guard.png`
   full-body character illustration of a stout guard whose armour is living bark, roots twisting around a round wooden shield, heavily armoured, war banners, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sanguine Duelmaster** (unit) - `art/cards/expansion1--sanguine_duelmaster.png`
+  a duelmaster in blood-red silks saluting with a rapier over a fallen opponent, in a dueling stance, pointing a weapon, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Second-Wave Lancer** (unit) - `art/cards/expansion1--second_wave_lancer.png`
   full-body character illustration of an armoured lancer on a heavy warhorse charging through dust behind a first line of riders, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sigil Scribe** (unit) - `art/cards/expansion1--sigil_scribe.png`
+  a scribe painting a glowing sigil in the air with a long brush, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Silvered Footman** (unit) - `art/cards/expansion1--silvered_footman.png`
   full-body character illustration of a silvered footman, a mage, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Snowblind Scout** (unit) - `art/cards/expansion1--snowblind_scout.png`
+  a scout in white furs with snow goggles throwing a frost-rune dart through a blizzard, a swift scout, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Snowfield Decoy** (unit) - `art/cards/expansion1--snowfield_decoy.png`
   a straw-and-fur decoy soldier standing in deep snow, a real scout slipping away behind it, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spring Sower** (unit) - `art/cards/expansion1--spring_sower.png`
   a young farmer scattering glowing seeds across a spring field, tiny sprouts popping up where they land, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Spring-Coil Mouse** (unit) - `art/cards/expansion1--spring_coil_mouse.png`
+  a tiny clockwork mouse with a spring tail scurrying between gears, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Star-Court Dancer** (unit) - `art/cards/expansion1--star_court_dancer.png`
+  a masked dancer twirling in a ballroom of stars, her gown trailing light, shadowy and half-visible, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Steppe Outrider** (unit) - `art/cards/expansion1--steppe_outrider.png`
   full-body character illustration of a light cavalry scout on a shaggy pony galloping across open grassland, a short spear lowered, a swift scout, rusted scrap and claws, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Steppe Reaver** (unit) - `art/cards/expansion1--steppe_reaver.png`
+  a lean horse-raider galloping across a red steppe at dawn with a curved blade raised, a swift scout, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tidebreaker Hulk** (unit) - `art/cards/expansion1--tidebreaker_hulk.png`
+  a hulking barnacle-armoured sea brute smashing a wave onto a ship's deck, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tiptoe Courier** (unit) - `art/cards/expansion1--tiptoe_courier.png`
   a small cloaked messenger tiptoeing across a snowfield past a huge sleeping ice wyrm's closed eye, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tithemarket Bailiff** (unit) - `art/cards/expansion1--tithemarket_bailiff.png`
   full-body character illustration of a stern night-market bailiff in a crimson tabard holding a ledger and an iron-tipped staff, lanterns behind, a great watching eye, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tracker Hound** (unit) - `art/cards/expansion1--tracker_hound.png`
   full-body character illustration of a lean brindled tracking hound with its nose to the cobbles of a foggy harbour street, rusted scrap and claws, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Twin-Shield Sentry** (unit) - `art/cards/expansion1--twin_shield_sentry.png`
+  a sentry knight bracing two round shields against a charging foe, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Twinholt Shieldmaiden** (unit) - `art/cards/expansion1--twinholt_shieldmaiden.png`
   full-body character illustration of a sturdy young shieldmaiden in blue-steel scale armour behind a tall kite shield, heavily armoured, war banners, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Unfired Golem** (unit) - `art/cards/expansion1--unfired_golem.png`
@@ -8552,10 +8818,14 @@
   a muscular warband drummer pounding a big hide drum at the edge of a dusty fighting pit, warriors charging past, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wheel Sprout** (token) - `art/cards/expansion1--wheel_sprout.png`
   a small green sprout creature with a leaf hat and twig arms hopping out of fresh soil, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wind-Up Soldier** (unit) - `art/cards/expansion1--wind_up_soldier.png`
+  a toy-like clockwork soldier with a big wind-up key marching with a tin musket, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wind-Up Sparrow** (unit) - `art/cards/expansion1--wind_up_sparrow.png`
   full-body character illustration of a small clockwork sparrow of brass and copper with a wind-up key in its back, mid-flight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wisp Herder** (unit) - `art/cards/expansion1--wisp_herder.png`
   full-body character illustration of a wisp herder, a wraith, a glowing lantern, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wyrmscale Guardian** (unit) - `art/cards/expansion1--wyrmscale_guardian.png`
+  a pale frost drake with armoured scales coiled around a glacier cave entrance, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 
 ## Relics (generate at 1024x1024)
 

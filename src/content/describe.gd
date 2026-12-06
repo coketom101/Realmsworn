@@ -13,6 +13,8 @@ static func value(db, v) -> String:
 		return "[number of %s]" % str(v["count"]).replace("_", " ")
 	if v.has("stat"):
 		return "[%s of %s]" % [v["stat"], Vocab.TARGETS.get(v.get("of", "event_unit"), "?")]
+	if v.has("subtype_count"):
+		return "[number of %s %s]" % [str(v["subtype_count"]).replace("_", " "), "in hand" if v.get("in", "board") == "hand" else "allies"]
 	if v.has("round"):
 		return "[round number]"
 	if v.has("stacks"):

@@ -18,6 +18,7 @@ const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
 const ROUND_BANNER = 1.3    # seconds the round banner stays up
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
+const Moments = preload("res://src/ui/keyword_moments.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 
 # Settings (main.apply_settings, settings_model.gd): animation speed (2.0 = twice as fast), screen shakes and
@@ -208,6 +209,8 @@ static func plan(before, after, events, level):
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
+	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
+	Moments.extra(before, after, events, full, out, {"gap": STRIKE_GAP, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck})
 	# Health that comes with a stat buff is not healing: the buff chip says it
 	var grown = {}
 	for st in out:
@@ -298,6 +301,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
+	Moments.speed = speed
+	Moments.flashes = flashes
+	Moments.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
 	for s in steps:
@@ -334,6 +340,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		var a = s["anim"]
 		var at = float(s["at"])
 		match a:
+			"kw":
+				Moments.play_step(layer, s, widgets, old_rects, orbs, more)
 			"lunge":
 				var w = widgets.get(s["uid"])
 				var to = Vector2.ZERO

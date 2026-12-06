@@ -1674,3 +1674,26 @@ impact) is in docs/designs/poc_feel_gap_list.md. This first part is the battle t
 - The turn button has a colour per kind of move (PassRing.tone): blue Pass, violet End round, orange Attack/Fight,
   teal Block, gold Keep/Continue, dull red ENEMY TURN (was WAIT).
 - Screenshot scenario "battle_menu". Tests: tests/suites/poc_battle_layout.gd.
+
+## PoC look and feel, part 2: keyword moments (2026-12-06, thread "Match the Path of Champions look and feel")
+Thomas asked for combat animations that make keyword interactions and the game feel strong. Until now a keyword
+only showed a small tag when a unit gained it; nothing showed when it did its job in a fight.
+- src/ui/keyword_moments.gd: `extra()` (pure data, tested) adds steps {"anim": "kw", "what"} to BattleFx.plan from the
+  strikes and the before/after snapshots; `play_step()` draws them; `sound_times()` schedules their sounds.
+  Barrier bursts (dome cracks, shards, "BLOCKED"), SpellShield (rune dome, "SPELL BLOCKED"), Tough (clang badge
+  "-1"), Formidable, Quick Attack (speed lines as it charges in first), Double Attack (crossed slash on the second
+  blow, "DOUBLE STRIKE"), Overwhelm (a spear of force from the blocker into the Nexus), Lifesteal (red motes
+  streaming home into its owner's Nexus), Impact (shockwave rings on the Nexus), Fury (roar ring and swell on a
+  kill), Regeneration (green rise at Round Start), Deathless (gold ring, "DEATHLESS"), Frostbite (ice creeping in
+  from the corners), Stun (stars circling), Ephemeral (burns away in violet) and Last Breath (a soul rising).
+- Every keyword with an ability of its own (Bloom, Thorns, Sunder, Grudge, Momentum, pack keywords...) pops its
+  icon in its own colour (from its keyword_fx look) whenever that ability goes off. The engine reports it with a
+  UI-only fx entry {"t": "keyword", "uid", "kw"} in Combat._resolve_events (keys "k<uid>:..."). At most 8 pops per
+  move, one per unit and keyword.
+- Reduced effects keep the flashes, badges and words and drop the moving pieces (blur, slash, drain, spear).
+- Sounds: 12 new clips made in code (Sound.KW_NAMES: glass, rune, clang, boom, drain, whoosh, roar, heal, soul,
+  frost, stun, pop); no files, so nothing is added to the APK. At most six per move.
+- The Nexus cracks as it loses health (HudWidgets.crack_level: none above 3/4, glowing hot near the end).
+- tools/keyword_moments_frames.gd records a fight with Barrier, Tough, Overwhelm, Lifesteal, Quick Attack, Double
+  Attack and Fury as PNG frames. Tests: tests/suites/keyword_moments.gd.
+- Does not touch the paused Volley blade work (branch claude/project-thread-el42wk): that adds its own steps.

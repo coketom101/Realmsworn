@@ -19,7 +19,7 @@ Ordered by impact on feel. Status in brackets.
 9. Mulligan: bigger cards, clear swap mark, Confirm.
 10. Victory/defeat: full-screen banner, champion XP bar filling, then rewards.
 11. (Thomas, 2026-12-06) Keyword interactions: every keyword gets a stronger combat moment (trigger flash, impact,
-    sound) and the whole hit feel is stronger.
+    sound) and the whole hit feel is stronger. [done, part 2: src/ui/keyword_moments.gd, Nexus cracks]
 
 ## Adventure
 12. Map: full-screen painted map with the champion's portrait as a token walking between stops; deck and powers

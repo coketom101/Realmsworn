@@ -375,3 +375,8 @@
   3-star Mark, Liesl's relic). The Phase 3 balance pass should re-run tools/mark_sim.gd with more battles.
 - The star power rewrite (tools/star_rewrite.py, another thread) lands separately; re-check each champion's kit
   for repeats once it merges.
+
+## Save export on Android (2026-12-06)
+- Settings > Saves > Save to file on Android uses the system "create document" picker and writes to the content://
+  path it returns. Reading such paths works (Packs > Browse), writing has not been tried on a real phone yet. If it
+  fails, the tab says so and Copy as code moves the same save through the clipboard.

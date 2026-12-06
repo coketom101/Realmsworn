@@ -316,3 +316,18 @@
 - A CI-artifact APK (not a release) points at the release page of its version, whose pack is a different build, so
   its Download says the file does not match: install the .pck from the same CI artifact with "Install from file".
 - Each new release with changed art means a full new download (about 40 MB); there are no partial updates.
+
+## In-game updates (2026-12-06)
+- Only versions from the first one with the updater can update themselves: 0.38 and older must be downloaded by hand
+  once more.
+- Not yet tried on a real phone or by a player on Windows. The Windows swap runs in CI on a real Windows runner
+  (build-windows.yml), but the Android hand-off to the system installer (FileProvider + REQUEST_INSTALL_PACKAGES)
+  has never been seen on a device.
+- The updater trusts GitHub over HTTPS plus the release's SHA256SUMS.txt (both come from the same release). It does
+  not check the build-provenance attestation or a signature, so it is exactly as safe as downloading from the
+  releases page by hand.
+- A Windows antivirus could still dislike a program that replaces its own files. The swap uses no scripts, and every
+  release is Defender-scanned before publishing; if a player reports a flag, see docs/SECURITY_WARNINGS.md.
+- GitHub allows 60 unauthenticated API calls an hour per address; the game checks at most every 6 hours (Check now
+  can hit the limit and then says so).
+- A Windows game folder that the game can't write to (for example under Program Files) can't update in place.

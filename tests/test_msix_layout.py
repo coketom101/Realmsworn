@@ -91,3 +91,17 @@ def test_one_game_exe_required(tmp_path):
 	(game / "Other.exe").write_bytes(b"MZ")
 	with pytest.raises(ValueError):
 		msix.find_executable(game)
+
+
+def test_layout_marks_store_build(tmp_path):
+	"""The in-game updater skips Store copies: it looks for the marker file beside the .exe."""
+	game = tmp_path / "game"
+	game.mkdir()
+	(game / "Realmsworn.exe").write_bytes(b"MZ")
+	(game / "Realmsworn.pck").write_bytes(b"GDPC")
+	layout = tmp_path / "layout"
+	msix.make_layout(game, layout, ROOT / "tools/windows/msix/store_identity.json", version="0.38", test=True)
+	assert (layout / msix.STORE_MARKER).is_file()
+	updater = (ROOT / "src/update/updater.gd").read_text(encoding="utf-8")
+	assert 'const STORE_MARKER = "%s"' % msix.STORE_MARKER in updater
+

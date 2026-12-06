@@ -4,6 +4,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const GameInfo = preload("res://src/game_info.gd")
+const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
@@ -187,7 +188,9 @@ func show_menu():
 				sub_item.add_theme_font_size_override("font_size", 17)
 				sub_item.custom_minimum_size.y = 28
 	if wants_art_offer():
-		_art_offer(page)
+		_art_offer(left)
+	if wants_update_offer():
+		_update_offer(left)
 	if saved != null:
 		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
 		ab.name = "AbandonRun"
@@ -2363,14 +2366,11 @@ func wants_art_offer() -> bool:
 	var downloading = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
 	return downloading or (ui.ArtPack.status() in ["missing", "outdated"] and not ui.art_offer_hidden)
 
-func _art_offer(page):
+func _art_offer(parent):
 	var panel = PanelContainer.new()
 	panel.name = "ArtOffer"
 	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
-	panel.position = Vector2(680, 18)
-	panel.custom_minimum_size.x = 540
-	panel.z_index = 5
-	page.add_child(panel)
+	_corner(parent).add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
@@ -2431,6 +2431,168 @@ func _pick_art_file():
 	dialog.canceled.connect(func(): dialog.queue_free())
 	ui.add_child(dialog)
 	dialog.popup_centered()
+
+# ---------- in-game updates (src/update/) ----------
+# Notices on the home screen (updates; one column so several never overlap). They sit under the menu list in the
+# left column, so they push nothing and cover no picture tile.
+func _corner(parent) -> VBoxContainer:
+	var col = parent.get_node_or_null("CornerOffers")
+	if col == null:
+		col = VBoxContainer.new()
+		col.name = "CornerOffers"
+		col.custom_minimum_size.x = 500
+		col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		col.add_theme_constant_override("separation", 10)
+		var gap = Control.new()
+		gap.custom_minimum_size.y = 14
+		col.add_child(gap)
+		parent.add_child(col)
+	return col
+
+func wants_update_offer() -> bool:
+	var u = ui.updater
+	if u == null:
+		return false
+	if u.busy() or u.phase in ["ready", "error"] or u.notice != "":
+		return true
+	return not ui.update_offer_hidden and Updater.can_install(u.kind) and not u.offer().is_empty() and \
+		Updater.asset_name(u.offer(), u.kind) != ""
+
+func _update_offer(parent):
+	var panel = PanelContainer.new()
+	panel.name = "UpdateOffer"
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
+	_corner(parent).add_child(panel)
+	update_box(panel, false)
+
+# The update panel's contents, shared by the main menu and Settings > Updates (`in_settings`).
+func update_box(parent, in_settings):
+	var u = ui.updater
+	var v = VBoxContainer.new()
+	v.name = "UpdateBox"
+	v.add_theme_constant_override("separation", 6)
+	parent.add_child(v)
+	var rel = u.offer(in_settings) if u != null else {}
+	if u == null:
+		UITheme.heading(ui._add_label(v, "UPDATES", 14), 14, UITheme.GOLD, 3, 700)
+		_wrapped(v, "This is Realmsworn %s. Updates are checked in the installed game (Windows download and Android). This copy runs from the Godot editor or a tool, so it never updates itself." % ui.VERSION)
+		_releases_button(v)
+		return
+	var title = "UPDATES"
+	match u.phase:
+		"checking":
+			title = "CHECKING FOR UPDATES"
+		"downloading", "unpacking":
+			title = "UPDATING"
+		"ready":
+			title = "UPDATE READY"
+		"error":
+			title = "UPDATE PROBLEM"
+		_:
+			if u.notice != "" and not in_settings:
+				title = "UPDATED" if u.notice.begins_with("Updated") else "UPDATE PROBLEM"
+			elif not rel.is_empty():
+				title = "UPDATE AVAILABLE"
+	UITheme.heading(ui._add_label(v, title, 14), 14, UITheme.GOLD, 3, 700)
+	if u.notice != "" and not in_settings and not u.busy() and u.phase != "ready":
+		_wrapped(v, u.notice)
+		ui._add_button(v, "OK", func():
+			u.notice = ""
+			show_menu()).name = "UpdateNoticeOk"
+		return
+	if u.phase in ["downloading", "unpacking"]:
+		var text = _wrapped(v, u.status_text())
+		text.name = "UpdateStatus"
+		var bar = ProgressBar.new()
+		bar.name = "UpdateProgress"
+		bar.custom_minimum_size = Vector2(0, 14)
+		bar.show_percentage = false
+		bar.max_value = 1.0
+		bar.value = max(0.0, u.progress())
+		v.add_child(bar)
+		if u.phase == "downloading":
+			var cancel = ui._add_button(v, "Cancel", u.cancel)
+			cancel.name = "UpdateCancel"
+			cancel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		var timer = Timer.new()
+		timer.wait_time = 0.25
+		timer.autostart = true
+		timer.timeout.connect(func():
+			text.text = u.status_text()
+			bar.value = max(0.0, u.progress()))
+		v.add_child(timer)
+		return
+	if u.phase == "ready":
+		_wrapped(v, u.message)
+		var go = UITheme.primary(ui._add_button(v, "Restart and update" if u.kind == "windows_zip" else "Install update", u.install))
+		go.name = "UpdateInstall"
+		go.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		return
+	if u.phase == "error" or (u.message != "" and in_settings):
+		var l = _wrapped(v, u.message)
+		l.name = "UpdateMessage"
+		if u.phase == "error":
+			l.add_theme_color_override("font_color", Color(1.0, 0.6, 0.55))
+	if in_settings:
+		_wrapped(v, "This is Realmsworn %s (%s)." % [ui.VERSION, _build_name(u.kind)], UITheme.DIM)
+	if u.kind == "store":
+		_wrapped(v, "Updates come from the Microsoft Store.", UITheme.DIM)
+		return
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	if not rel.is_empty():
+		var asset = Updater.asset_name(rel, u.kind)
+		_wrapped(v, "Realmsworn %s is out (you have %s).%s" % [rel["version"], ui.VERSION,
+			" You skipped it earlier." if in_settings and str(u.state().get("skipped", "")) == str(rel["version"]) else ""])
+		var notes = Updater.notes_preview(rel.get("notes", ""), 8 if in_settings else 3)
+		if notes != "":
+			_wrapped(v, notes, UITheme.DIM, 12).name = "UpdateNotes"
+		v.add_child(row)
+		if asset != "":
+			var mb = max(1, int(round(int(rel["assets"][asset]["size"]) / 1000000.0)))
+			UITheme.primary(ui._add_button(row, "Update now (%d MB)" % mb, u.download)).name = "UpdateNow"
+		if not in_settings:
+			ui._add_button(row, "Later", func():
+				ui.update_offer_hidden = true
+				show_menu()).name = "UpdateLater"
+			ui._add_button(row, "Skip version", u.skip.bind(rel["version"])).name = "UpdateSkip"
+	else:
+		v.add_child(row)
+	if in_settings or u.phase == "error":
+		if u.phase == "error" and not rel.is_empty():
+			ui._add_button(row, "Try again", u.download).name = "UpdateRetry"
+		else:
+			ui._add_button(row, "Check now", u.check.bind(true)).name = "UpdateCheck"
+		_releases_button(row)
+
+func _build_name(kind) -> String:
+	match kind:
+		"windows_zip":
+			return "Windows download"
+		"android":
+			return "Android"
+		"store":
+			return "Microsoft Store"
+	return "not an installed build"
+
+func _releases_button(parent):
+	var b = ui._add_button(parent, "Releases page", func(): OS.shell_open(Updater.RELEASES_PAGE))
+	b.name = "UpdateReleases"
+	b.tooltip_text = Updater.RELEASES_PAGE
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+func _wrapped(parent, text, colour = null, size = 14):
+	var l = ui._add_label(parent, text, size, colour if colour != null else ui.TEXT_COLOR)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 440
+	return l
+
+# The update service changed: rebuild what shows it.
+func refresh_update_box():
+	if ui.screen == "menu":
+		show_menu()
+	elif ui.screen == "settings" and settings_screen != null and settings_screen.tab == "updates":
+		show_settings()
 
 func show_tutorials():
 	ui.screen = "tutorials"

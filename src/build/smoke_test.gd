@@ -33,6 +33,7 @@ func run(main):
 		OS.get_name(), not OS.has_feature("editor")])
 	print("SMOKE executable: " + OS.get_executable_path())
 	print("SMOKE user data: " + OS.get_user_data_dir())
+	print("SMOKE update kind: " + load("res://src/update/updater.gd").install_kind())   # windows_zip, store, android or none
 	var db = main.db
 	check("base content", db != null and db.cards.size() > 100 and db.champions.size() > 10,
 		"%d cards, %d champions, %d adventures" % [db.cards.size(), db.champions.size(), db.adventures.size()] if db != null else "no database")

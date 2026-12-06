@@ -1,20 +1,36 @@
 # Realmsworn Privacy Policy
 
-Last updated: 5 December 2026
+Last updated: 6 December 2026
 
-Realmsworn is a single-player, fully offline card game published by Last Bit Of Cola Productions. This policy covers
-the Windows version (Microsoft Store and direct download) and the Android version.
+Realmsworn is a single-player card game published by Last Bit Of Cola Productions. This policy covers the Windows
+version (Microsoft Store and direct download) and the Android version.
 
 ## The short version
 
-Realmsworn does not collect, store, send or share any personal information. The game never connects to the
-internet.
+Realmsworn does not collect, store, send or share any personal information. The game plays fully offline. The
+only time it goes online is to look for a newer version of the game, or to download one (or its card pictures)
+when you ask it to, and all of that comes from GitHub, where the game is published.
+
+## What goes over the internet, and when
+
+- **Update check.** The Windows download and the Android version ask GitHub (api.github.com) whether a newer
+  version of Realmsworn is out: when the game starts, at most every few hours, and when you press Check now. You can
+  turn the start-up check off in Settings > Updates. The request only names the game and its version; it carries no
+  account, no identifier and nothing about you or your saves. The Microsoft Store version never does this (the
+  Store updates it).
+- **Downloading an update.** Only when you press Update now, the game downloads the new version and its checksum
+  list from the game's GitHub release page (github.com and GitHub's download servers). On Android it then opens
+  Android's own installer, which asks you to confirm.
+- **Card pictures on Android.** Only when you choose Download, the Android version fetches its card picture pack from
+  the same release page.
+
+As with visiting any website, GitHub sees your device's internet address when these requests reach it, under
+GitHub's own privacy statement. Realmsworn receives nothing from these requests and runs no server of its own.
+Without a connection the game works exactly the same; it just cannot update itself.
 
 ## What the game does not do
 
 - No account, sign-in or registration.
-- No internet connection: the game contains no networking code, and the Android version does not request the
-  internet permission.
 - No analytics, telemetry, crash reporting or tracking.
 - No advertising and no third-party advertising or tracking software.
 - No in-app purchases or payments.
@@ -31,7 +47,12 @@ by removing the game's save folder or uninstalling the game:
 
 If you import a content pack or export one, the game reads or writes only the file you choose.
 
-On Android the game asks for the vibration permission, used only for touch feedback.
+## Android permissions
+
+- Internet: only for the update check and the downloads above.
+- Install apps (REQUEST_INSTALL_PACKAGES): only to hand a downloaded update to Android's installer. Android asks you
+  to allow this, and to confirm each install.
+- Vibration: used only for touch feedback.
 
 ## Stores
 

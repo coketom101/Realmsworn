@@ -1915,3 +1915,36 @@ Thomas: the Volley keyword's blades did not animate hitting the Nexus or units.
     Attune, Oathbound, Hallowed.
   - Recording: tools/anim_frames.gd -- <dir> full effects (main.fx_demo_step 15-17). Tests:
     tests/suites/effect_fx.gd.
+
+## In-game updates on PC and phone (2026-12-06, thread "Add an in-game updater for PC and phone")
+Thomas asked for the game to update itself instead of him downloading each version from the releases page.
+- src/update/updater.gd (rules and file work, no UI, no network; tested) + src/update/update_service.gd (main.updater:
+  the GitHub requests, download progress, unpacking thread, install). Menu: an UPDATE AVAILABLE panel in the main
+  menu's top right column (menu_screens._corner "CornerOffers"; Update now / Later / Skip this version, release
+  notes preview); Settings > Updates (Check for updates on start, on by default; Check now; Releases page).
+- Check: the public GitHub API (releases/latest of coketom101/Realmsworn, no account or key; drafts and pre-releases
+  never offered), at start at most every 6 hours, only in exported Windows-zip and Android builds. Offline = nothing
+  is said and nothing changes.
+- Download: the build's own asset (realmsworn-<v>-windows.zip / -android.apk) and SHA256SUMS.txt from the release;
+  the file is used only when its size and SHA-256 match.
+- Windows (zip builds): unpacked into <game folder>/_update/new, then the NEW exe runs
+  `--headless -- --apply-update <game folder> <pid>` (main._ready, before anything loads) and the old game quits.
+  The applier waits until the old .exe can be opened for writing (Godot can't watch processes it didn't start),
+  moves every new file over the old one (old ones to _update/previous; all put back if any step fails; its own
+  running exe and pck are copied), records the outcome in user://update_state.json and starts the game again; the
+  next start shows "Updated to Realmsworn <v>" and removes _update/. Player files such as drop-in art/ pictures stay.
+  No scripts or PowerShell, and the files never pass through a browser (so no SmartScreen prompt). A game folder the
+  game can't write to (Program Files) gets "download it from the releases page" instead.
+- Android: the APK is saved in the app's own storage and opened with OS.shell_open (Godot's FileProvider) in the
+  system installer; the preset adds REQUEST_INSTALL_PACKAGES (custom permission) and INTERNET. Android asks to
+  confirm, and the first time to allow "Install unknown apps" for Realmsworn. Same package id and key: saves stay.
+- Microsoft Store copies never check (marker file STORE_BUILD beside the exe, written by make_msix_layout.py, or a
+  WindowsApps path): the Store updates them.
+- Checks: tests/suites/updater.gd (versions, release parsing, checksums, zip unpacking incl. path escapes, the file
+  swap and its roll-back, the applier's outcome, menu and settings panels), tests/test_updater_release.py (release
+  names agree), tests/test_android.py, tests/test_msix_layout.py; build-windows.yml now runs the real swap on a
+  Windows runner while an "old" copy is still running. tools/update_check.gd tries it against the real release page
+  (`-- as=0.37 kind=windows_zip download unpack`): the 0.38 APK (95 MB) and Windows zip (519 MB, 2831 files)
+  downloaded, matched SHA256SUMS and unpacked in the cloud.
+- Keep the `--apply-update <folder> <pid>` arguments the same in every version (the version being installed runs
+  them), and keep the release asset names and SHA256SUMS.txt (tests/test_updater_release.py).

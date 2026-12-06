@@ -1,0 +1,3042 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:power_bloodsworn_pact",
+   "name": "Bloodsworn Pact",
+   "rarity": "rare",
+   "archetype": "bloodsworn",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_assault"
+   ],
+   "text": "When a Bloodsworn ally survives damage, grant it +2|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "bloodsworn"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "bloodsworn",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "bloodsworn",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_pit_roar",
+   "name": "Arena Roar",
+   "rarity": "rare",
+   "archetype": "gladiator",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "When a Gladiator ally kills a unit, grant it +1|+1 and heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "gladiator"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gladiator"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "gladiator",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "gladiator",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_drill_sergeant",
+   "name": "Drill Whistle",
+   "rarity": "common",
+   "archetype": "soldier",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_empower"
+   ],
+   "text": "When you summon a Soldier, grant your Soldiers +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "soldier"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "soldier"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "soldier",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "soldier",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_lance_and_pennant",
+   "name": "Lance and Pennant",
+   "rarity": "rare",
+   "archetype": "knight",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a Knight, grant it Challenger. When a Knight attacks, grant it +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
+       "duration": "permanent",
+       "with_subtype": "knight"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "round",
+       "with_subtype": "knight"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "knight",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "knight",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_hoarfrost_kin",
+   "name": "Hoarfrost Kin",
+   "rarity": "rare",
+   "archetype": "rimeborn",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "When you summon a Rimeborn, Frostbite the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "rimeborn"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "rimeborn",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "rimeborn",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_earthshaker_stride",
+   "name": "Earthshaker Stride",
+   "rarity": "epic",
+   "archetype": "giant",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_removal"
+   ],
+   "text": "When you summon a Giant, deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "giant"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "giant",
+     "at_least": 2
+    }
+   ],
+   "synergy": {
+    "deck": "giant",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_spare_cogs",
+   "name": "Spare Cogs",
+   "rarity": "common",
+   "archetype": "construct",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_death"
+   ],
+   "text": "When a Construct ally dies, grant your Constructs +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "construct",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "construct",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_patent_office",
+   "name": "Patent Office",
+   "rarity": "rare",
+   "archetype": "inventor",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine",
+    "base:syn_giants"
+   ],
+   "text": "When you summon an Inventor, the costliest card in your hand costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "inventor"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "inventor",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "inventor",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_smithy_bellows",
+   "name": "Smithy Bellows",
+   "rarity": "rare",
+   "archetype": "smith",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_empower"
+   ],
+   "text": "When you summon a Smith, Forge your strongest ally 1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "strongest_ally",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "smith"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "smith",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "smith",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_living_ember",
+   "name": "Living Ember",
+   "rarity": "common",
+   "archetype": "elemental",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_assault"
+   ],
+   "text": "When you summon an Elemental, give it 2 Ember.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "ember",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "elemental"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "elemental",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "elemental",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_restless_marsh",
+   "name": "Restless Marsh",
+   "rarity": "rare",
+   "archetype": "wraith",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_removal"
+   ],
+   "text": "When a Wraith ally dies, deal 1 to the weakest enemy and the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "wraith"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "wraith",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "wraith",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_coven_circle",
+   "name": "Coven Circle",
+   "rarity": "rare",
+   "archetype": "witch",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "When you summon a Witch, give the strongest enemy 1 Wither.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "witch"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "witch",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "witch",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_plunder_share",
+   "name": "Plunder Share",
+   "rarity": "common",
+   "archetype": "pirate",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery",
+    "base:syn_assault"
+   ],
+   "text": "When a Pirate ally strikes the enemy Nexus, grant it +1|+0 and gain 2 gold (paid if you win).",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "pirate"
+      },
+      {
+       "op": "gain_gold",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "pirate"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "pirate",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "pirate",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_sunken_hymn",
+   "name": "Sunken Hymn",
+   "rarity": "rare",
+   "archetype": "deepkin",
+   "universal": true,
+   "synergies": [
+    "base:syn_discard",
+    "base:syn_giants"
+   ],
+   "text": "Round Start: If your deck has 15 or fewer cards, grant your Deepkin +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "deepkin"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": "<=",
+       "right": 15
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "deepkin",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "deepkin",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_still_water_form",
+   "name": "Still Water Form",
+   "rarity": "rare",
+   "archetype": "monk",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_empower"
+   ],
+   "text": "When you cast a spell, grant your Monks +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "round",
+       "with_subtype": "monk"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "monk"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "monk",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "monk",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_star_chart",
+   "name": "Stargazer's Map",
+   "rarity": "epic",
+   "archetype": "celestial",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine",
+    "base:syn_empower"
+   ],
+   "text": "When you summon a Celestial, grant it +1|+1 and Foresee 2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "celestial"
+      },
+      {
+       "op": "foresee",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "celestial"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "celestial",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "celestial",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_thistle_tide",
+   "name": "Thistle Tide",
+   "rarity": "common",
+   "archetype": "thistling",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Round End: If you have 3 or more Thistlings, summon a Thistling.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "thistling"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "base:thistling",
+     "at_least": 2
+    }
+   ],
+   "synergy": {
+    "deck": "thistling",
+    "at_least": 4,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_rootbed_rite",
+   "name": "Rootbed Rite",
+   "rarity": "rare",
+   "archetype": "treant",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a Treant, give it 2 Bloom.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "bloom",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "treant"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "treant",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "treant",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_pack_instinct",
+   "name": "Pack Instinct",
+   "rarity": "common",
+   "archetype": "beast",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_empower"
+   ],
+   "text": "When you summon a Beast, grant it +1|+1 for each other Beast you have.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": {
+        "sub": [
+         {
+          "subtype_count": "beast"
+         },
+         1
+        ]
+       },
+       "health": {
+        "sub": [
+         {
+          "subtype_count": "beast"
+         },
+         1
+        ]
+       },
+       "duration": "permanent",
+       "with_subtype": "beast"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beast",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "beast",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_drake_hoard",
+   "name": "Drake Hoard",
+   "rarity": "epic",
+   "archetype": "drake",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_removal"
+   ],
+   "text": "When you summon a Drake, grant it Overwhelm and deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent",
+       "with_subtype": "drake"
+      },
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "drake",
+     "at_least": 2
+    }
+   ],
+   "synergy": {
+    "deck": "drake",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_shrine_bells",
+   "name": "Shrine Bells",
+   "rarity": "rare",
+   "archetype": "acolyte",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_empower"
+   ],
+   "text": "When you summon an Acolyte, heal your Nexus 2 and grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "acolyte"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "acolyte",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "acolyte",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_apprentice_circle",
+   "name": "Apprentice Circle",
+   "rarity": "epic",
+   "archetype": "mage",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_removal"
+   ],
+   "text": "When you cast a spell, deal 1 to the strongest enemy for each Mage you have.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": {
+        "subtype_count": "mage"
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "mage"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "mage",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "mage",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_plague_tide",
+   "name": "Plague Tide",
+   "rarity": "common",
+   "archetype": "vermin",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_lockdown"
+   ],
+   "text": "When a Vermin ally dies, give a random enemy 1 Wither.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "random_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "vermin"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "vermin",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "vermin",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_trackers_mark",
+   "name": "Tracker's Mark",
+   "rarity": "rare",
+   "archetype": "hunter",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_assault"
+   ],
+   "text": "When you summon a Hunter, deal 1 to the weakest enemy and give it Vulnerable this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "vulnerable",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "hunter"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "hunter",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "hunter",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_clutch_mother",
+   "name": "Clutch Mother",
+   "rarity": "rare",
+   "archetype": "broodling",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_death"
+   ],
+   "text": "When you summon a Broodling, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "broodling"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "brood",
+     "at_least": 2
+    }
+   ],
+   "synergy": {
+    "deck": "brood",
+    "at_least": 4,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_feast_table",
+   "name": "Feast Table",
+   "rarity": "rare",
+   "archetype": "morsel",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_empower"
+   ],
+   "text": "When a Morsel ally dies, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "morsel"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "base:morsel",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "base:power_dancing_steel",
+   "name": "Dancing Steel",
+   "rarity": "rare",
+   "archetype": "blade",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon a Blade, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "blade"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "volley",
+     "at_least": 2
+    }
+   ],
+   "synergy": {
+    "deck": "volley",
+    "at_least": 4,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_exposed_weakness",
+   "name": "Exposed Weakness",
+   "rarity": "rare",
+   "archetype": "vulnerable",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_assault"
+   ],
+   "text": "Vulnerable enemies take 1 more damage. Round Start: Give the strongest enemy Vulnerable this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "vulnerable",
+       "rule": "damage",
+       "amount": 1,
+       "on": "enemies"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "vulnerable",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_hair_trigger",
+   "name": "Hair Trigger",
+   "rarity": "common",
+   "archetype": "quick_attack",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon an ally with 2 or less Power, grant it Quick Attack.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_twinned_fangs",
+   "name": "Twinned Fangs",
+   "rarity": "epic",
+   "archetype": "double_attack",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Grant your strongest ally Double Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "double_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_verdant_pulse",
+   "name": "Verdant Pulse",
+   "rarity": "rare",
+   "archetype": "regeneration",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon an ally with 5 or more Health, grant it Regeneration. Regeneration allies grow +1|+0 each Round End.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "regeneration",
+       "rule": "grow",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "regeneration",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "health",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_rune_lattice",
+   "name": "Rune Lattice",
+   "rarity": "common",
+   "archetype": "spellshield",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a champion, grant it SpellShield.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "spellshield",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_hammerfall",
+   "name": "Falling Hammer",
+   "rarity": "rare",
+   "archetype": "impact",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_giants"
+   ],
+   "text": "Impact deals 1 more. When you summon an ally with 4 or more Power, grant it Impact.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "impact",
+       "rule": "damage",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "impact",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_creeping_rot",
+   "name": "Creeping Rot",
+   "rarity": "epic",
+   "archetype": "corrupted",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "Corrupted enemies take 1 more each Round Start. Round Start: Corrupt the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "corrupted",
+       "rule": "damage",
+       "amount": 1,
+       "on": "enemies"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_bulwark_doctrine",
+   "name": "Bulwark Doctrine",
+   "rarity": "rare",
+   "archetype": "formidable",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon an ally with more Health than Power, grant it Formidable.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "formidable",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "health",
+        "of": "event_unit"
+       },
+       "op": ">",
+       "right": {
+        "stat": "power",
+        "of": "event_unit"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mountains_blood",
+   "name": "Mountain's Blood",
+   "rarity": "epic",
+   "archetype": "titanic",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants"
+   ],
+   "text": "When you summon an ally that costs 6 or more, grant it Titanic and +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "titanic",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_swagger",
+   "name": "Swagger",
+   "rarity": "common",
+   "archetype": "brash",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon an ally with Brash, grant it +2|+0. Round Start: Grant your strongest ally Brash this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "brash"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "brash",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_grave_refusal",
+   "name": "Grave Refusal",
+   "rarity": "epic",
+   "archetype": "deathless",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a champion, grant it Deathless. When an ally refuses death, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "deathless",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_refuses_death",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_lingering_wisps",
+   "name": "Lingering Wisps",
+   "rarity": "epic",
+   "archetype": "ephemeral",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_swarm"
+   ],
+   "text": "Your Ephemeral allies have +2|+0. Round Start: Summon a Wisp.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "ephemeral",
+       "rule": "power",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_dusk_pact",
+   "name": "Dusk Pact",
+   "rarity": "rare",
+   "archetype": "gloom",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_assault"
+   ],
+   "text": "Gloom works at 15 Nexus or less, and Gloom allies get +1|+0 more.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "gloom",
+       "rule": "threshold",
+       "amount": 5
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "gloom",
+       "rule": "power",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "gloom",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "base:power_tinkers_rush",
+   "name": "Tinker's Rush",
+   "rarity": "rare",
+   "archetype": "augment",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Create a Fleeting Spark. When you create a card, grant your Augment allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark",
+       "fleeting": true
+      }
+     ]
+    },
+    {
+     "trigger": "card_created",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "augment"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "augment",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "base:power_briar_hauberk",
+   "name": "Briar Hauberk",
+   "rarity": "rare",
+   "archetype": "thorns",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "Each time an ally gains Thorns, it gains 1 more. Round Start: Give your weakest ally 1 Thorns.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "thorns",
+       "rule": "stacks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_ally",
+       "keyword": "thorns",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_blight_bloom",
+   "name": "Blight Bloom",
+   "rarity": "epic",
+   "archetype": "wither",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "Withered enemies lose 1 more each Round Start. When an enemy dies, give a random enemy 1 Wither.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "wither",
+       "rule": "amount",
+       "amount": 1,
+       "on": "enemies"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "random_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_forge_breath",
+   "name": "Forge Breath",
+   "rarity": "rare",
+   "archetype": "ember",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_assault"
+   ],
+   "text": "Each time an ally gains Ember, it gains 1 more. When you summon an ally that costs 3 or more, give it 1 Ember.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "ember",
+       "rule": "stacks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_bloodhound_frenzy",
+   "name": "Bloodhound Frenzy",
+   "rarity": "rare",
+   "archetype": "fury",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "Fury allies gain +1|+1 more when they kill. When an ally kills a unit, grant it Fury.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "fury",
+       "rule": "power",
+       "amount": 1
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "fury",
+       "rule": "health",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "fury",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_sanguine_font",
+   "name": "Sanguine Font",
+   "rarity": "rare",
+   "archetype": "lifesteal",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "Lifesteal heals your Nexus 1 more. When you summon a champion, grant it Lifesteal.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "lifesteal",
+       "rule": "extra",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_gleaming_aegis",
+   "name": "Gleaming Aegis",
+   "rarity": "rare",
+   "archetype": "barrier",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_empower"
+   ],
+   "text": "Allies with Barrier have +2|+0. Round Start: Grant your weakest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "barrier",
+       "rule": "power",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_bitter_cold",
+   "name": "Bitter Cold",
+   "rarity": "rare",
+   "archetype": "frostbite",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "When you Frostbite or Stun an enemy, deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "frostbite",
+       "rule": "damage",
+       "amount": 1,
+       "on": "enemies"
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "stun",
+       "rule": "damage",
+       "amount": 1,
+       "on": "enemies"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "frostbite",
+    "at_least": 2,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_hagglers_ledger",
+   "name": "Haggler's Ledger",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Shop prices are 10% lower.",
+   "abilities": [],
+   "run": {
+    "price_percent": -10
+   },
+   "stack": 2
+  },
+  {
+   "id": "base:power_merchants_seal",
+   "name": "Merchant's Seal",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Shop prices are 20% lower.",
+   "abilities": [],
+   "run": {
+    "price_percent": -20
+   }
+  },
+  {
+   "id": "base:power_wide_roads",
+   "name": "Wide Roads",
+   "rarity": "epic",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Rewards that let you choose show 1 more option.",
+   "abilities": [],
+   "run": {
+    "reward_options": 1
+   }
+  },
+  {
+   "id": "base:power_field_surgeon",
+   "name": "Field Surgeon",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "Healers heal 50% more.",
+   "abilities": [],
+   "run": {
+    "heal_percent": 50
+   }
+  },
+  {
+   "id": "base:power_bounty_board",
+   "name": "Bounty Board",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Gold rewards give 25% more.",
+   "abilities": [],
+   "run": {
+    "gold_percent": 25
+   }
+  },
+  {
+   "id": "base:power_elite_tally",
+   "name": "Elite Tally",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "After you win an elite fight, gain 30 gold and a reroll.",
+   "abilities": [],
+   "after_elite": {
+    "gold": 30,
+    "rerolls": 1
+   },
+   "stack": 2
+  },
+  {
+   "id": "base:power_trophy_wall",
+   "name": "Trophy Hall",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "After you win a boss fight, gain 5 max Nexus health and heal 5.",
+   "abilities": [],
+   "after_boss": {
+    "max_nexus": 5,
+    "heal": 5
+   }
+  },
+  {
+   "id": "base:power_spare_lifeline",
+   "name": "Spare Lifeline",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_death"
+   ],
+   "text": "When you take this, gain a revive.",
+   "abilities": [],
+   "on_gain": {
+    "revives": 1
+   }
+  },
+  {
+   "id": "base:power_loaded_dice",
+   "name": "Weighted Bones",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "When you take this, gain 3 rerolls.",
+   "abilities": [],
+   "on_gain": {
+    "rerolls": 3
+   }
+  },
+  {
+   "id": "base:power_pilgrims_flask",
+   "name": "Pilgrim's Flask",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "After each battle you win, heal 3.",
+   "abilities": [],
+   "after_win": {
+    "heal": 3
+   },
+   "stack": 2
+  },
+  {
+   "id": "base:power_loan_shark",
+   "name": "Loan Shark",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery"
+   ],
+   "text": "When you take this, gain 120 gold. Shop prices are 15% higher.",
+   "abilities": [],
+   "on_gain": {
+    "gold": 120
+   },
+   "run": {
+    "price_percent": 15
+   }
+  },
+  {
+   "id": "base:power_treasure_map",
+   "name": "Treasure Map",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery"
+   ],
+   "text": "After you win an elite fight, gain 50 gold.",
+   "abilities": [],
+   "after_elite": {
+    "gold": 50
+   }
+  },
+  {
+   "id": "base:power_lucky_coin",
+   "name": "Lucky Coin",
+   "rarity": "epic",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "After each battle you win, gain a reroll.",
+   "abilities": [],
+   "after_win": {
+    "rerolls": 1
+   }
+  },
+  {
+   "id": "base:power_kings_ransom",
+   "name": "King's Ransom",
+   "rarity": "epic",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery"
+   ],
+   "text": "After you win a boss fight, gain 100 gold and 2 rerolls.",
+   "abilities": [],
+   "after_boss": {
+    "gold": 100,
+    "rerolls": 2
+   }
+  },
+  {
+   "id": "base:power_hearthstone_ring",
+   "name": "Hearthstone Ring",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "When you take this, gain 6 max Nexus health. Healers heal 25% more.",
+   "abilities": [],
+   "on_gain": {
+    "max_nexus": 6,
+    "heal": 6
+   },
+   "run": {
+    "heal_percent": 25
+   }
+  },
+  {
+   "id": "base:power_war_chest",
+   "name": "Campaign Chest",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "After each battle you win, gain 12 gold.",
+   "abilities": [],
+   "after_win": {
+    "gold": 12
+   },
+   "stack": 2
+  },
+  {
+   "id": "base:power_battlefield_salvage",
+   "name": "Battlefield Salvage",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "After you win an elite fight, heal 6 and gain 2 max Nexus health.",
+   "abilities": [],
+   "after_elite": {
+    "heal": 6,
+    "max_nexus": 2
+   }
+  },
+  {
+   "id": "base:power_guild_charter",
+   "name": "Guild Charter",
+   "rarity": "epic",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Shop prices are 15% lower and gold rewards give 15% more.",
+   "abilities": [],
+   "run": {
+    "price_percent": -15,
+    "gold_percent": 15
+   }
+  },
+  {
+   "id": "base:power_iron_rations",
+   "name": "Hardtack Tin",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "After you win a boss fight, gain a revive.",
+   "abilities": [],
+   "after_boss": {
+    "revives": 1
+   }
+  },
+  {
+   "id": "base:power_gold_teeth",
+   "name": "Gold Teeth",
+   "rarity": "common",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When an enemy dies, gain 1 gold (paid if you win).",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "gain_gold",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_heavy_purse",
+   "name": "Heavy Purse",
+   "rarity": "rare",
+   "archetype": "economy",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "After each battle you win, gain 10 gold. Gold rewards give 15% more. (Needs Coin Purse.)",
+   "abilities": [],
+   "requires": [
+    {
+     "power": "base:power_coin_purse"
+    }
+   ],
+   "after_win": {
+    "gold": 10
+   },
+   "run": {
+    "gold_percent": 15
+   }
+  },
+  {
+   "id": "base:power_wildfire",
+   "name": "Grassfire",
+   "rarity": "rare",
+   "archetype": "ember",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_assault"
+   ],
+   "text": "Round Start: Give all allies 1 Ember. (Needs Tinderbox.)",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_tinderbox"
+    }
+   ]
+  },
+  {
+   "id": "base:power_overgrown_garden",
+   "name": "Overgrown Garden",
+   "rarity": "rare",
+   "archetype": "bloom",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_swarm"
+   ],
+   "text": "Round Start: Give your weakest ally 1 Bloom. (Needs Seed Packet.)",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_ally",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_seed_packet"
+    }
+   ]
+  },
+  {
+   "id": "base:power_glacier_heart",
+   "name": "Glacier Heart",
+   "rarity": "epic",
+   "archetype": "frostbite",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_empower"
+   ],
+   "text": "When you Frostbite an enemy, grant your weakest ally +1|+1. (Needs Rime Breath.)",
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_rime_breath"
+    }
+   ]
+  },
+  {
+   "id": "base:power_war_parade",
+   "name": "War Parade",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_assault"
+   ],
+   "text": "When you summon an ally that costs 1 or less, grant all allies +1|+0 this round. (Needs Little Drums.)",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_little_drums"
+    }
+   ]
+  },
+  {
+   "id": "base:power_illuminated_codex",
+   "name": "Illuminated Codex",
+   "rarity": "epic",
+   "archetype": "spells",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_empower"
+   ],
+   "text": "When you cast a spell, grant all allies +1|+0 this round. (Needs Wet Ink.)",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_wet_ink"
+    }
+   ]
+  },
+  {
+   "id": "base:power_grand_tourney",
+   "name": "Grand Tourney",
+   "rarity": "epic",
+   "archetype": "challenger",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "When an ally with Challenger attacks, grant it +2|+0 and Barrier this round. (Needs Thrown Gauntlet.)",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "challenger"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_thrown_gauntlet"
+    }
+   ]
+  },
+  {
+   "id": "base:power_apothecary",
+   "name": "Apothecary",
+   "rarity": "rare",
+   "archetype": "heal",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_empower"
+   ],
+   "text": "When you heal an ally, grant it +1|+0. (Needs Herb Satchel.)",
+   "abilities": [
+    {
+     "trigger": "you_heal",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "base:power_herb_satchel"
+    }
+   ]
+  },
+  {
+   "id": "base:power_undying_ember",
+   "name": "Undying Ember",
+   "rarity": "legendary",
+   "archetype": "defence",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_bulwark"
+   ],
+   "text": "When your Nexus first falls to half health, heal it 15 and Stun all enemies.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 15
+      },
+      {
+       "op": "stun",
+       "target": "all_enemies"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_crown_of_edges",
+   "name": "Crown of Edges",
+   "rarity": "legendary",
+   "archetype": "keywords",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_bulwark"
+   ],
+   "text": "Your Impact, Tough, Lifesteal, Fury, Barrier and Overwhelm are each one step stronger.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "impact",
+       "rule": "damage",
+       "amount": 1
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "tough",
+       "rule": "amount",
+       "amount": 1
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "lifesteal",
+       "rule": "extra",
+       "amount": 1
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "fury",
+       "rule": "power",
+       "amount": 1
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "fury",
+       "rule": "health",
+       "amount": 1
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "barrier",
+       "rule": "power",
+       "amount": 2
+      },
+      {
+       "op": "keyword_rule",
+       "keyword": "overwhelm",
+       "rule": "extra",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_echoing_choir",
+   "name": "Echoing Choir",
+   "rarity": "legendary",
+   "archetype": "spells",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_engine"
+   ],
+   "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Once per round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "copy_to_hand",
+       "count": 1,
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_mana_wellspring",
+   "name": "Mana Wellspring",
+   "rarity": "legendary",
+   "archetype": "ramp",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_spells"
+   ],
+   "text": "Round Start: Refill 2 mana and gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "refill_mana",
+       "amount": 2
+      },
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_thousand_banners",
+   "name": "Thousand Banners",
+   "rarity": "legendary",
+   "archetype": "swarm",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Summon a Legion Soldier and grant your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_sundial_of_ruin",
+   "name": "Sundial of Ruin",
+   "rarity": "legendary",
+   "archetype": "aggro",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Deal damage to the enemy Nexus equal to the round number.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": {
+        "round": true
+       }
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_sovereigns_decree",
+   "name": "Sovereign's Decree",
+   "rarity": "legendary",
+   "archetype": "lockdown",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "Round Start: Stun the strongest enemy and Frostbite the weakest.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_gilded_ascension",
+   "name": "Gilded Ascension",
+   "rarity": "legendary",
+   "archetype": "champion",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_engine"
+   ],
+   "text": "When your champion levels up, grant all allies +3|+3 and draw 2. Once per round.",
+   "abilities": [
+    {
+     "trigger": "champion_levels_up",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_endless_horde",
+   "name": "Endless Horde",
+   "rarity": "legendary",
+   "archetype": "death",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_swarm"
+   ],
+   "text": "When an ally that isn't a Wisp dies, summon a Wisp.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_card_is",
+        "card": "base:wisp"
+       }
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_colossus_engine",
+   "name": "Colossus Engine",
+   "rarity": "legendary",
+   "archetype": "ramp",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants"
+   ],
+   "text": "Round Start: Units in your hand cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_units",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_hundred_blade_storm",
+   "name": "Hundred-Blade Storm",
+   "rarity": "legendary",
+   "archetype": "removal",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_assault"
+   ],
+   "text": "Round Start: Deal 1 to all enemies. When an enemy dies, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_pantheon_gate",
+   "name": "Pantheon Gate",
+   "rarity": "legendary",
+   "archetype": "champion",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a champion, grant all allies +2|+2 and Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_infinite_library",
+   "name": "Infinite Library",
+   "rarity": "legendary",
+   "archetype": "draw",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine",
+    "base:syn_spells"
+   ],
+   "text": "Round Start: Draw 1. The newest card in your hand costs 2 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_blood_moon_pact",
+   "name": "Blood Moon Pact",
+   "rarity": "legendary",
+   "archetype": "self_damage",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_assault"
+   ],
+   "text": "When an ally survives damage, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  }
+ ]
+}

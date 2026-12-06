@@ -1,0 +1,1571 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "expansion1:power_sworn_vanguard",
+   "name": "Sworn Vanguard",
+   "rarity": "common",
+   "archetype": "oathbound",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon an ally that costs 2 or less, grant it Oathbound.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "oathbound",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_cutpurse_lessons",
+   "name": "Cutpurse Lessons",
+   "rarity": "rare",
+   "archetype": "pickpocket",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery",
+    "base:syn_evasion"
+   ],
+   "text": "When you summon an ally with Elusive, grant it Pickpocket.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "pickpocket",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "elusive"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_blood_feud",
+   "name": "Sworn Enemies",
+   "rarity": "rare",
+   "archetype": "rivalry",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_assault"
+   ],
+   "text": "When you summon an ally with 4 or more Power, grant it Rivalry.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "rivalry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_war_horns",
+   "name": "Brass Warcry",
+   "rarity": "rare",
+   "archetype": "warcry",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon an ally that costs 2 or less, grant it Warcry.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "warcry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mirror_wake",
+   "name": "Mirror Wake",
+   "rarity": "epic",
+   "archetype": "afterimage",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a follower that costs 4 or more, grant it Afterimage.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "afterimage",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      },
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_old_grudges",
+   "name": "Old Grudges",
+   "rarity": "common",
+   "archetype": "grudge",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally that costs 3 or less, grant it Grudge.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "grudge",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_running_start",
+   "name": "Fleet Footing",
+   "rarity": "common",
+   "archetype": "momentum",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon an ally with Quick Attack or Scout, grant it Momentum.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "momentum",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "any",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "quick_attack"
+        },
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "scout"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_martyrs_song",
+   "name": "Martyrs' Song",
+   "rarity": "rare",
+   "archetype": "martyr",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally that costs 1, grant it Martyr.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "martyr",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_carrion_feast",
+   "name": "Crow's Share",
+   "rarity": "rare",
+   "archetype": "scavenger",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Grant your weakest ally Scavenger.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "scavenger",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_spellbinding",
+   "name": "Spellbinding",
+   "rarity": "common",
+   "archetype": "spellbound",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_empower"
+   ],
+   "text": "When you cast a spell, grant your weakest ally Spellbound.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "spellbound",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_legends_echo",
+   "name": "Legend's Echo",
+   "rarity": "rare",
+   "archetype": "echo_of_legend",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon a follower while you have a champion on the board, grant it Echo of Legend.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "echo_of_legend",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      },
+      {
+       "type": "champion_on_board"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_inheritance",
+   "name": "Inheritance",
+   "rarity": "epic",
+   "archetype": "mantle",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_empower"
+   ],
+   "text": "When you summon a champion, grant your weakest follower Mantle and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally_follower",
+       "keyword": "mantle",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally_follower",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_riptide_guard",
+   "name": "Riptide Guard",
+   "rarity": "rare",
+   "archetype": "undertow",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_lockdown"
+   ],
+   "text": "When you summon an ally with 4 or more Health, grant it Undertow.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "undertow",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "health",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_siegebreaker",
+   "name": "Siegebreaker",
+   "rarity": "epic",
+   "archetype": "sunder",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_giants"
+   ],
+   "text": "Each time an ally gains Sunder, it gains 1 more. When you summon an ally with 5 or more Power, give it 1 Sunder.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "sunder",
+       "rule": "stacks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "sunder",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_swarm_queens_tithe",
+   "name": "Swarm Queen's Tithe",
+   "rarity": "rare",
+   "archetype": "brood",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_death"
+   ],
+   "text": "Each time an ally gains Brood, it gains 1 more.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "brood",
+       "rule": "stacks",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "brood",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_rich_soil",
+   "name": "Rich Soil",
+   "rarity": "rare",
+   "archetype": "bloom",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Each time an ally gains Bloom, it gains 1 more.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "bloom",
+       "rule": "stacks",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "bloom",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_family_heirloom",
+   "name": "Ancestor's Blade",
+   "rarity": "rare",
+   "archetype": "legacy",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_assault"
+   ],
+   "text": "When an ally with Legacy attacks, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "legacy"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "legacy",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_lucky_thread",
+   "name": "Lucky Thread",
+   "rarity": "rare",
+   "archetype": "talisman",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_empower"
+   ],
+   "text": "When a Talisman lands on an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "talisman_rolled",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "talisman",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_whetstone_ritual",
+   "name": "Honing Rite",
+   "rarity": "rare",
+   "archetype": "hone",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_bulwark"
+   ],
+   "text": "When an item on an ally is Honed, grant that ally +1|+0 and Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "ally_honed",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "hone",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_tailors_eye",
+   "name": "Tailor's Eye",
+   "rarity": "rare",
+   "archetype": "outfit",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "Round Start: Outfit a random ally with a common item.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "outfit",
+       "target": "random_ally",
+       "rarity": "common"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "outfit",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_hall_of_mirrors",
+   "name": "Gallery of Glass",
+   "rarity": "rare",
+   "archetype": "reflect",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When one of your Reflections shatters, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "reflection_shatters",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "reflect",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_shatterglass",
+   "name": "Shatterglass",
+   "rarity": "epic",
+   "archetype": "reflect",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Your strongest ally casts a Reflection onto the enemy's board.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reflect",
+       "target": "strongest_ally"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "reflect",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_wyrm_bell",
+   "name": "Wyrm-Waking Bell",
+   "rarity": "rare",
+   "archetype": "din",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_engine"
+   ],
+   "text": "When the Wyrm wakes on your opponent, grant your allies +2|+2.",
+   "abilities": [
+    {
+     "trigger": "wyrm_wakes_on_enemy",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "din",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_turning_wheel",
+   "name": "Turning Wheel",
+   "rarity": "epic",
+   "archetype": "season",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_empower"
+   ],
+   "text": "When the Wheel of seasons starts or turns, grant your allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "season_turns",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "season",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_masked_ball",
+   "name": "Midnight Ball",
+   "rarity": "rare",
+   "archetype": "masquerade",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion",
+    "base:syn_empower"
+   ],
+   "text": "When one of your Masks shatters, grant its real unit +1|+1.",
+   "abilities": [
+    {
+     "trigger": "mask_shatters",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "masquerade",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_spare_masks",
+   "name": "Spare Masks",
+   "rarity": "epic",
+   "archetype": "masquerade",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a follower that costs 4 or more, it summons a Mask of itself.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "masquerade",
+       "target": "event_unit",
+       "count": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      },
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "masquerade",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_true_knots",
+   "name": "True Knots",
+   "rarity": "rare",
+   "archetype": "knot",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_engine"
+   ],
+   "text": "When you play a Knot, draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "knot_played",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "requires": [
+    {
+     "deck": "knot",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_cats_cradle",
+   "name": "Cat's Cradle",
+   "rarity": "epic",
+   "archetype": "knot",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_engine"
+   ],
+   "text": "Round Start: Knot your cheapest unit and cheapest spell in hand.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "knot",
+       "pick": "unit_and_spell"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "knot",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_called_shot",
+   "name": "Named Target",
+   "rarity": "rare",
+   "archetype": "gambit",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_engine"
+   ],
+   "text": "When one of your Gambits comes true, deal 2 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "gambit_pays",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "gambit",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_graft_vine",
+   "name": "Graft Vine",
+   "rarity": "rare",
+   "archetype": "graft",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_engine"
+   ],
+   "text": "When you Graft, draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "requires": [
+    {
+     "deck": "graft",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_bounty_ledger",
+   "name": "Bounty Ledger",
+   "rarity": "rare",
+   "archetype": "gold",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When an ally kills a unit, gain 2 gold (paid if you win).",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "gain_gold",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_sticky_fingers",
+   "name": "Honeyed Gloves",
+   "rarity": "common",
+   "archetype": "steal",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery",
+    "base:syn_empower"
+   ],
+   "text": "When you steal a card or unit, grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "steal_card",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_fickle_hearts",
+   "name": "Fickle Hearts",
+   "rarity": "rare",
+   "archetype": "fickle",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery",
+    "base:syn_swarm"
+   ],
+   "text": "When a unit crosses to your side, grant it +1|+1 and draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_joins",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "requires": [
+    {
+     "deck": "fickle",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_volley_drill",
+   "name": "Volley Drill",
+   "rarity": "rare",
+   "archetype": "volley",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Round Start: Volley 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "volley",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "volley",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_rallying_banner",
+   "name": "Charge Pennant",
+   "rarity": "rare",
+   "archetype": "rally",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ],
+   "text": "Round Start: If you have the attack token, grant your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "attack_token"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "rally",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_recruiting_drum",
+   "name": "Enlistment Drum",
+   "rarity": "common",
+   "archetype": "recruit",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a champion, Recruit 1 (a unit from your deck that costs 2 or less).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "recruit",
+       "count": 1,
+       "max_cost": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_fortunes_favour",
+   "name": "Hot Streak",
+   "rarity": "rare",
+   "archetype": "fortune",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Round Start: Add 2 Fortune.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "fortune",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "fortune",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_gallop_spurs",
+   "name": "Gallop Spurs",
+   "rarity": "common",
+   "archetype": "gallops",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Round Start: Add 1 Gallop.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "gallops",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "gallops",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_beat_keeper",
+   "name": "Beat Keeper",
+   "rarity": "rare",
+   "archetype": "cadence",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_engine"
+   ],
+   "text": "When you play a card On the Beat, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "on_beat",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "on_beat",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_drumroll_finale",
+   "name": "Drumroll Finale",
+   "rarity": "epic",
+   "archetype": "cadence",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you Drumroll (3 cards On the Beat in a round), Rally.",
+   "abilities": [
+    {
+     "trigger": "drumroll",
+     "effects": [
+      {
+       "op": "rally"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "drumroll",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_shatter_cascade",
+   "name": "Shatter Cascade",
+   "rarity": "epic",
+   "archetype": "reflect",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_engine"
+   ],
+   "text": "When one of your Reflections shatters, draw 1. Once per round. (Needs Shatterglass.)",
+   "abilities": [
+    {
+     "trigger": "reflection_shatters",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "requires": [
+    {
+     "power": "expansion1:power_shatterglass"
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_weighted_charms",
+   "name": "Weighted Charms",
+   "rarity": "epic",
+   "archetype": "talisman",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: A Talisman lands on 1 ally with Luck 1. (Needs Lucky Thread.)",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "talisman",
+       "count": 1,
+       "luck": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "power": "expansion1:power_lucky_thread"
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_grand_masquerade",
+   "name": "Grand Masquerade",
+   "rarity": "legendary",
+   "archetype": "masquerade",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a follower, it summons a Mask of itself.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "masquerade",
+       "target": "event_unit",
+       "count": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "expansion1:power_infinite_reflections",
+   "name": "Infinite Reflections",
+   "rarity": "legendary",
+   "archetype": "reflect",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally, it casts a Reflection onto the enemy's board.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "reflect",
+       "target": "event_unit"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "expansion1:power_wheel_of_ages",
+   "name": "Wheel of Ages",
+   "rarity": "legendary",
+   "archetype": "season",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_empower"
+   ],
+   "text": "Game Start: Start the Wheel of seasons. When it turns, grant your allies +2|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "season",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "season_turns",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "expansion1:power_gilded_talismans",
+   "name": "Gilded Talismans",
+   "rarity": "legendary",
+   "archetype": "talisman",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: A Talisman lands on 2 allies with Luck 3.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "talisman",
+       "count": 2,
+       "luck": 3
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "expansion1:power_endless_muster",
+   "name": "Ceaseless Muster",
+   "rarity": "legendary",
+   "archetype": "recruit",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a champion, Recruit 3 (units from your deck that cost 2 or less).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "recruit",
+       "count": 3,
+       "max_cost": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "expansion1:power_oath_of_kings",
+   "name": "Oath of Kings",
+   "rarity": "legendary",
+   "archetype": "oathbound",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon an ally, grant it Oathbound and Warcry.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "oathbound",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "warcry",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  }
+ ]
+}

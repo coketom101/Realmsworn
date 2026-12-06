@@ -358,3 +358,10 @@
 - Sims at level 30 with all stars: The Thorned Throne (8) is harder than The End of Days (10): 68 vs 84 wins of 145.
   The Phase 3 balance pass should even them out.
 - Pack adventures carry "foes": "region", which does nothing until PR 139 (pack-themed run-time foes) is merged.
+
+## Adventure powers batch 3 (2026-12-06)
+- The 27 subtype powers need 3 deck cards of their subtype; only a handful of cards carry subtypes today, so most stay
+  out of offers until the Phase 2 subtype tagging lands.
+- Pack powers were not simmed in tools/power_sim.gd (it loads the base game only); they play out in bot games
+  without errors. The Phase 3 balance pass should sim them with their packs.
+- Reward screens do not mark a power that fits the run's synergy buckets (cards get a SYNERGY mark).

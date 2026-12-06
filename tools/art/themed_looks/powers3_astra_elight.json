@@ -1,0 +1,30 @@
+{
+ "_about": "Adventure powers batch 3 icons for Order of the Eternal Light (tools/powers_batch3_packs.py writes this file).",
+ "region": "Order of the Eternal Light",
+ "prefix": "astra_elight:",
+ "style": "paint",
+ "theme": "holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order",
+ "object_theme": "holy high fantasy theme, white marble and gold, radiant sunlight",
+ "powers": {
+  "power_aegis_doctrine": "a kite shield of white marble edged with gold",
+  "power_anointing_oil": "a golden vial of anointing oil with a sun-shaped stopper",
+  "power_blessing_of_dawn": "a halo of sunrise light over a marble altar",
+  "power_chapel_bells": "a bronze chapel bell ringing beams of light",
+  "power_crusaders_zeal": "a white tabard with a golden sunburst and a raised sword",
+  "power_eternal_light": "a sun of white gold rising out of a marble cathedral",
+  "power_halo_ward": "a floating golden halo ringing a sword",
+  "power_host_of_heaven": "a sky full of winged golden shields in formation",
+  "power_hymn_of_mercy": "an open hymnal with golden notes floating up",
+  "power_judgement_day": "a golden scale of justice with a flaming sword",
+  "power_martyrs_light": "a candle flame rising out of a fallen helmet",
+  "power_oath_of_judgement": "a golden gavel resting on a marble book of law",
+  "power_order_of_the_dawn": "a cathedral window of the rising sun in gold and white glass",
+  "power_paladins_charge": "a paladin's lance with a sunburst pennant streaming",
+  "power_radiant_font": "a marble font overflowing with liquid light",
+  "power_sacred_vows": "two rings bound by a golden ribbon on a prayer book",
+  "power_saints_radiance": "a saint's reliquary bursting with blinding white light",
+  "power_shield_wall_of_light": "a row of shining shields forming a wall of light",
+  "power_templar_vigil": "a templar's helm resting on a sword in a chapel",
+  "power_valiant_hearts": "a heart-shaped gold medal on a white ribbon, glowing"
+ }
+}

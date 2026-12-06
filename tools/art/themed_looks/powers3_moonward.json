@@ -1,0 +1,28 @@
+{
+ "_about": "Adventure powers batch 3 icons for The Moonward Isles (tools/powers_batch3_packs.py writes this file).",
+ "region": "The Moonward Isles",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents",
+ "object_theme": "feudal moonlit island realm, lacquer, paper lanterns and cool moonlight",
+ "powers": {
+  "power_blade_saint": "a sacred katana floating above a shrine, wrapped in prayer ropes",
+  "power_bonsai_shears": "a pair of fine bonsai shears beside a tiny twisted pine",
+  "power_brush_and_blade": "a calligraphy brush and a short blade crossed on a scroll",
+  "power_cherry_rain": "a storm of cherry petals falling like sharp pink rain",
+  "power_dueling_ground": "a ring of white sand raked in circles around two crossed swords",
+  "power_eternal_blossom": "a cherry tree in full bloom under the moon, petals falling forever",
+  "power_falling_petals": "a branch of pale cherry blossom shedding glowing petals",
+  "power_foxfire_lanterns": "paper lanterns burning with ghostly blue fox flames",
+  "power_iai_stance": "a katana half drawn from a black lacquer scabbard, moonlight on the blade",
+  "power_ink_spirit": "a calligraphy brush painting a stroke that comes alive as a spirit",
+  "power_moonlit_vow": "a full moon reflected in a still pond beside a kneeling sword",
+  "power_mountain_gust": "a swirl of wind carrying pine needles and a torn banner",
+  "power_ronin_road": "a lone straw hat on a mountain road under a full moon",
+  "power_shinobi_smoke": "a smoke bomb bursting into a cloud with shuriken spinning out",
+  "power_shrine_of_foxes": "a small red fox shrine with two stone foxes holding blue flames",
+  "power_tea_garden_calm": "a steaming tea bowl on a stone in a quiet moss garden",
+  "power_thousand_cranes": "a string of a thousand folded paper cranes glowing softly",
+  "power_war_drums_of_dawn": "a great taiko drum under a red sunrise"
+ }
+}

@@ -553,7 +553,7 @@
               "$ref": "#/$defs/keyword"
             },
             {
-              "const": "spells"
+              "enum": ["spells", "frostbite", "stun"]
             }
           ]
         },

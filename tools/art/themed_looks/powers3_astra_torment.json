@@ -1,0 +1,30 @@
+{
+ "_about": "Adventure powers batch 3 icons for Reign of Torment (tools/powers_batch3_packs.py writes this file).",
+ "region": "Reign of Torment",
+ "prefix": "astra_torment:",
+ "style": "paint",
+ "theme": "dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm",
+ "object_theme": "dark fantasy tyrant's court theme, black iron, violet and crimson glow",
+ "powers": {
+  "power_bitter_memories": "torn love letters burning in a violet flame",
+  "power_cruel_court": "a black throne flanked by iron cages",
+  "power_despair_whisper": "a violet mist whispering out of a cracked black mirror",
+  "power_dungeon_keys": "a ring of rusted dungeon keys dripping with violet light",
+  "power_gallows_bell": "a black bell hanging from a gallows over a foggy square",
+  "power_headsmans_reign": "a row of executioner's axes standing in a frozen courtyard",
+  "power_headsmans_writ": "an executioner's axe resting on a block with a signed writ",
+  "power_hex_ink": "a bottle of violet ink with hex sigils swirling inside",
+  "power_iron_maiden": "an iron maiden cabinet with spikes glowing violet",
+  "power_nightmare_feast": "a black banquet table with violet candles and empty plates",
+  "power_oubliette": "a deep stone pit with an iron grate and chains",
+  "power_puppet_kings_grip": "a giant hand of black iron pulling marionette strings over a battlefield",
+  "power_puppet_strings": "silver marionette strings hanging from a black iron cross",
+  "power_reign_of_terror": "a black iron crown floating over a burning kingdom",
+  "power_spiteful_ward": "a black iron thorn crown dripping violet light",
+  "power_torment_crown": "a jagged black iron crown with violet gems",
+  "power_tormentors_lash": "a black leather whip coiled around a spiked iron handle",
+  "power_tyrants_tax": "an iron tax chest with a crown-shaped lock",
+  "power_vengeful_spirit": "a ghostly hand clutching a black dagger",
+  "power_whispering_court": "a throne room of hooded figures whispering behind masks"
+ }
+}

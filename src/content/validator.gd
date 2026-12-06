@@ -521,7 +521,7 @@ func _power(p, extra):
 	if not Vocab.RARITIES.has(p.get("rarity", "common")):
 		_err("unknown rarity")
 	# A power with only adventure bonuses (on_gain / after_win) may have no abilities.
-	var bonus_only = p.has("on_gain") or p.has("after_win")
+	var bonus_only = p.has("on_gain") or p.has("after_win") or p.has("after_elite") or p.has("after_boss") or p.has("run")
 	if typeof(p.get("abilities", [])) != TYPE_ARRAY or (p.get("abilities", []).is_empty() and not bonus_only):
 		_err("needs at least one ability")
 		return
@@ -574,7 +574,23 @@ func _power_rules(p, extra):
 			_err(key + " must be a number of 0 or more")
 	if p.has("synergy") and (typeof(p["synergy"]) != TYPE_DICTIONARY or typeof(p["synergy"].get("deck")) != TYPE_STRING):
 		_err("synergy needs {deck, at_least, times}")
-	for key in ["on_gain", "after_win"]:
+	if p.has("run"):
+		if typeof(p["run"]) != TYPE_DICTIONARY:
+			_err("run must be an object")
+		else:
+			for k in p["run"]:
+				if not k in ["price_percent", "heal_percent", "reward_options", "gold_percent"] or not _is_int(p["run"][k]):
+					_err("run: %s is not one of price_percent, heal_percent, reward_options, gold_percent with a whole number" % k)
+	if p.has("synergies"):
+		if typeof(p["synergies"]) != TYPE_ARRAY:
+			_err("synergies must be a list of synergy bucket ids")
+		else:
+			for b in p["synergies"]:
+				if not _has(null, b, extra, "synergies"):
+					_err("unknown synergy bucket " + str(b))
+	if p.has("boss_offer") and typeof(p["boss_offer"]) != TYPE_BOOL:
+		_err("boss_offer must be true or false")
+	for key in ["on_gain", "after_win", "after_elite", "after_boss"]:
 		if p.has(key):
 			if typeof(p[key]) != TYPE_DICTIONARY:
 				_err(key + " must be an object")

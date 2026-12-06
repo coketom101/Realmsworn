@@ -1,0 +1,28 @@
+{
+ "_about": "Adventure powers batch 3 icons for The Gaslit Veil (tools/powers_batch3_packs.py writes this file).",
+ "region": "The Gaslit Veil",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "gothic horror theme, fog-bound gaslit Victorian streets and decaying manors, sickly green gaslight and candle glow, ominous and macabre",
+ "object_theme": "gothic horror theme, tarnished Victorian metalwork, candle glow",
+ "powers": {
+  "power_banshee_veil": "a tattered lace veil drifting in a ghostly wind",
+  "power_carrion_crows": "three crows perched on a crooked iron gravestone",
+  "power_case_file": "a case file stamped CLOSED with photographs pinned to it",
+  "power_danse_macabre": "skeletons dancing in a ring around a gas lamp in a graveyard",
+  "power_doll_house": "a towering Victorian doll house with a doll in every window",
+  "power_dollmakers_gift": "a cracked porcelain doll with stitched lips in a gift box",
+  "power_embrace_of_night": "a black velvet cape spread like wings over a crypt",
+  "power_gaslamp_alley": "a flickering green gas lamp in a fog-choked alley",
+  "power_haunted_manor": "a crooked manor house on a hill with one lit window",
+  "power_howling_moon": "a blood-red full moon over a moor with a wolf silhouette",
+  "power_inspectors_lens": "a brass magnifying lens over a bloodstained letter",
+  "power_moonstruck": "a torn silver locket under a full moon with claw marks",
+  "power_mourning_bells": "a cracked church bell tolling over a fogged graveyard",
+  "power_night_vigil": "a lantern burning in a cemetery window on a foggy night",
+  "power_sanctified_water": "a silver flask of holy water with a cross-shaped stopper",
+  "power_seance_table": "a round seance table with a planchette and floating candles",
+  "power_spare_parts": "a surgeon's tray of stitched limbs and brass bolts",
+  "power_vampires_kiss": "a crystal goblet of dark red wine with two fang marks on the rim"
+ }
+}

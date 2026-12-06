@@ -121,9 +121,6 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "expansion1:grindstone_cart",
         "expansion1:quartermasters_crate"
       ]
@@ -248,9 +245,6 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "expansion1:lucky_hound",
         "expansion1:lucky_streak"
       ]

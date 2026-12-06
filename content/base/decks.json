@@ -82,13 +82,14 @@
       "cards": {
         "base:veyra": 2,
         "base:leech": 3,
-        "base:bolt": 2,
         "base:siphon": 1,
         "base:veincut_initiate": 3,
         "base:scabmail_knight": 3,
         "base:open_vein": 3,
         "base:crimson_hemomancer": 1,
-        "base:rite_of_the_red_vow": 2
+        "base:rite_of_the_red_vow": 2,
+        "base:hall_of_scars": 1,
+        "base:red_vow_penitent": 1
       }
     },
     {
@@ -101,13 +102,14 @@
         "base:smith": 3,
         "base:iron_edge": 1,
         "base:charm": 1,
-        "base:bolt": 2,
         "base:demolish": 1,
         "base:hammerhand_courier": 3,
         "base:kiln_guard": 3,
         "base:tempered_duelist": 1,
         "base:temper": 1,
-        "base:tempering_call": 2
+        "base:tempering_call": 2,
+        "base:anvil_sentinel": 1,
+        "base:arm_the_line": 1
       }
     },
     {
@@ -152,15 +154,18 @@
       "format": "starter",
       "cards": {
         "base:kael": 2,
-        "base:duelist": 3,
         "base:warcry": 1,
-        "base:spark": 2,
         "base:pit_cur": 3,
         "base:bloodsworn_duelist": 3,
         "base:sandpit_veteran": 1,
         "base:red_oath": 2,
         "base:grudgeholder": 1,
-        "base:blood_sport": 2
+        "base:blood_sport": 2,
+        "base:blood_in_the_sand": 1,
+        "base:hunt_master": 1,
+        "base:mark_the_prey": 1,
+        "base:pit_spotter": 1,
+        "base:leech": 1
       }
     },
     {
@@ -232,10 +237,11 @@
         "base:soul_harvest": 2,
         "base:mourner": 3,
         "base:grave_call": 1,
-        "base:spark": 2,
         "base:bog_lantern": 2,
         "base:barrow_wight": 1,
-        "base:ferrymans_toll": 2
+        "base:ferrymans_toll": 2,
+        "base:corpse_lantern_bearer": 1,
+        "base:fen_bargain": 1
       }
     },
     {
@@ -248,11 +254,12 @@
         "base:powder_imp": 3,
         "base:broadside": 1,
         "base:riptide": 3,
-        "base:bolt": 2,
         "base:gull_thief": 3,
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 1,
-        "base:tidecallers_summons": 2
+        "base:tidecallers_summons": 2,
+        "base:high_tide_raid": 1,
+        "base:reef_cutthroat": 1
       }
     },
     {
@@ -266,9 +273,11 @@
         "base:mountain_herb": 3,
         "base:palm_strike": 3,
         "base:summit_dojo": 2,
-        "base:duelist": 3,
         "base:dawnbell_disciple": 2,
-        "base:inner_summit": 2
+        "base:inner_summit": 2,
+        "base:cloud_stepper": 1,
+        "base:hundred_palms": 1,
+        "base:inner_focus": 1
       }
     },
     {
@@ -299,11 +308,12 @@
         "base:gluttonous_grub": 3,
         "base:feast": 2,
         "base:feeding_pit": 1,
-        "base:bolt": 2,
         "base:wisp_caller": 1,
         "base:rot_hound": 3,
         "base:witherroot_crawler": 1,
-        "base:marsh_banquet": 2
+        "base:marsh_banquet": 2,
+        "base:bog_glutton": 1,
+        "base:fattening_feast": 1
       }
     },
     {
@@ -468,11 +478,13 @@
         "base:junk_rat": 3,
         "base:rummage": 2,
         "base:rubble_golem": 1,
-        "base:spark": 3,
         "base:junkyard_tinkerer": 3,
         "base:strip_for_parts": 1,
         "base:brass_mite": 1,
-        "base:scrap_haul": 2
+        "base:scrap_haul": 2,
+        "base:junk_golem": 1,
+        "base:scrap_cannon": 1,
+        "base:scrap_diver": 1
       }
     },
     {

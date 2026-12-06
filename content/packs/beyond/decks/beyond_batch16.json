@@ -15,8 +15,8 @@
         "beyond:mummified_bull": 2,
         "beyond:embalming_house": 1,
         "beyond:the_long_preparation": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:canopic_jar_bearer": 1,
+        "beyond:high_embalmer": 1
       }
     },
     {
@@ -33,8 +33,8 @@
         "beyond:desert_colossus": 2,
         "beyond:whispering_dunes": 1,
         "beyond:the_great_sandstorm": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:blinding_storm": 1,
+        "beyond:dune_wraith": 1
       }
     },
     {
@@ -51,8 +51,8 @@
         "beyond:great_colossus": 2,
         "beyond:avenue_of_sphinxes": 1,
         "beyond:raise_the_obelisk": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:great_works": 1,
+        "beyond:raise_pillar": 1
       }
     },
     {
@@ -69,9 +69,9 @@
         "beyond:noon_blaze": 1,
         "beyond:sun_temple": 1,
         "beyond:blazing_zenith": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1
+        "beyond:golden_disc_bearer": 1,
+        "beyond:ray_of_ra": 1,
+        "beyond:sun_novice": 1
       }
     }
   ]

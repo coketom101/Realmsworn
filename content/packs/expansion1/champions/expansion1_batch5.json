@@ -121,9 +121,6 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "expansion1:bog_gift",
         "expansion1:wisp_procession"
       ]
@@ -248,9 +245,6 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "expansion1:mirror_polisher",
         "expansion1:shatterpoint"
       ]

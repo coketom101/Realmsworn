@@ -66,6 +66,24 @@
       }
     },
     {
+      "id": "base:foe_starter_corvin",
+      "name": "Grave Tender (enemy)",
+      "champion": "base:corvin",
+      "format": "enemy",
+      "cards": {
+        "base:corvin": 2,
+        "base:bone_wisp": 3,
+        "base:lantern_keeper": 3,
+        "base:soul_harvest": 2,
+        "base:mourner": 3,
+        "base:grave_call": 1,
+        "base:bog_lantern": 2,
+        "base:barrow_wight": 1,
+        "base:corpse_lantern_bearer": 1,
+        "base:fen_bargain": 2
+      }
+    },
+    {
       "id": "base:foe_starter_garrow",
       "name": "Last Sentinel (enemy)",
       "champion": "base:garrow",
@@ -87,13 +105,13 @@
       "format": "enemy",
       "cards": {
         "base:gorm": 2,
-        "base:gluttonous_grub": 3,
-        "base:feast": 2,
-        "base:feeding_pit": 1,
-        "base:bolt": 3,
+        "base:gluttonous_grub": 1,
+        "base:rift_fiend": 2,
+        "base:feast": 3,
         "base:wisp_caller": 3,
         "base:rot_hound": 3,
-        "base:witherroot_crawler": 3
+        "base:witherroot_crawler": 3,
+        "base:bog_glutton": 3
       }
     },
     {
@@ -120,13 +138,16 @@
       "format": "enemy",
       "cards": {
         "base:hesper": 2,
-        "base:unbroken_promise": 1,
         "base:catch_the_bolt": 3,
         "base:storm_kite": 3,
-        "base:shieldbearer": 3,
-        "base:troll": 3,
         "base:chill": 3,
-        "base:gather_the_storm": 3
+        "base:gather_the_storm": 2,
+        "base:lightning_rod_keeper": 1,
+        "base:static_jar": 1,
+        "base:storm_eel": 3,
+        "base:thunderhead": 1,
+        "base:copper_rod": 1,
+        "base:lamp_warden": 1
       }
     },
     {
@@ -168,15 +189,12 @@
       "format": "enemy",
       "cards": {
         "base:kael": 2,
-        "base:duelist": 3,
-        "base:warcry": 1,
-        "base:spark": 3,
+        "base:warcry": 3,
         "base:pit_cur": 3,
         "base:bloodsworn_duelist": 3,
-        "base:sandpit_veteran": 1,
-        "base:red_oath": 1,
-        "base:grudgeholder": 1,
-        "base:blood_sport": 2
+        "base:close_the_ledger": 3,
+        "base:mark_the_prey": 3,
+        "base:leech": 3
       }
     },
     {
@@ -249,12 +267,12 @@
       "cards": {
         "base:nerra": 2,
         "base:powder_imp": 3,
-        "base:broadside": 1,
-        "base:riptide": 2,
-        "base:bolt": 3,
+        "base:broadside": 3,
+        "base:unbroken_promise": 2,
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 3,
-        "base:tidecallers_summons": 3
+        "base:high_tide_raid": 1,
+        "base:reef_cutthroat": 3
       }
     },
     {
@@ -270,6 +288,25 @@
         "base:spring_guardian": 3,
         "base:herbwife": 3,
         "base:bramble_snare": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_orla",
+      "name": "Anvil Oath (enemy)",
+      "champion": "base:orla",
+      "format": "enemy",
+      "cards": {
+        "base:orla": 2,
+        "base:smith": 3,
+        "base:iron_edge": 2,
+        "base:charm": 1,
+        "base:demolish": 1,
+        "base:hammerhand_courier": 3,
+        "base:kiln_guard": 3,
+        "base:tempered_duelist": 1,
+        "base:tempering_call": 2,
+        "base:anvil_sentinel": 1,
+        "base:arm_the_line": 1
       }
     },
     {
@@ -311,13 +348,14 @@
       "cards": {
         "base:skarn": 2,
         "base:ash_scrounger": 3,
-        "base:junk_rat": 3,
-        "base:rummage": 2,
+        "base:sky_monk": 2,
         "base:rubble_golem": 1,
-        "base:spark": 3,
         "base:junkyard_tinkerer": 3,
-        "base:strip_for_parts": 2,
-        "base:brass_mite": 1
+        "base:strip_for_parts": 3,
+        "base:brass_mite": 3,
+        "base:junk_golem": 1,
+        "base:scrap_cannon": 1,
+        "base:scrap_diver": 1
       }
     },
     {
@@ -440,12 +478,12 @@
       "cards": {
         "base:veyra": 2,
         "base:leech": 3,
-        "base:bolt": 3,
-        "base:siphon": 1,
-        "base:veincut_initiate": 3,
+        "base:siphon": 3,
+        "base:veincut_initiate": 1,
+        "base:rage_drummer": 2,
         "base:scabmail_knight": 3,
         "base:open_vein": 3,
-        "base:rite_of_the_red_vow": 2
+        "base:rite_of_the_red_vow": 3
       }
     },
     {

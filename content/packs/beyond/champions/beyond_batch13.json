@@ -118,13 +118,6 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     },
     {
@@ -244,13 +237,6 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_swarm"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     },
     {
@@ -370,13 +356,6 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     },
     {
@@ -496,13 +475,6 @@
       "synergies": [
         "base:syn_giants",
         "base:syn_empower"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     }
   ]

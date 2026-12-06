@@ -121,11 +121,7 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
+        "base:bolt"
       ]
     },
     {
@@ -247,11 +243,6 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "beyond:war_drum_bearer"
       ]
     },
@@ -373,13 +364,6 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_evasion"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     }
   ]

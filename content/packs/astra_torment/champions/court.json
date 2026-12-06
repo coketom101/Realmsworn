@@ -635,7 +635,7 @@
       ],
       "synergies": [
         "base:syn_removal",
-        "base:syn_lockdown"
+        "base:syn_spells"
       ],
       "reward_cards": [
         "astra_torment:the_scaffold",

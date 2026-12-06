@@ -14,8 +14,9 @@
         "base:alley_fence": 3,
         "base:sleight_of_hand": 2,
         "base:moth": 3,
-        "base:bolt": 2,
-        "expansion1:pick_every_lock": 2
+        "expansion1:pick_every_lock": 2,
+        "expansion1:clean_sweep": 1,
+        "expansion1:fence_queen": 1
       }
     },
     {
@@ -30,9 +31,10 @@
         "base:edge_warden": 3,
         "base:echo_duelist": 2,
         "base:veil_squire": 3,
-        "base:duelist": 2,
         "base:riposte": 2,
-        "expansion1:mirror_lake_form": 2
+        "expansion1:mirror_lake_form": 2,
+        "expansion1:blade_acolyte": 1,
+        "expansion1:lake_blademaster": 1
       }
     },
     {
@@ -48,8 +50,9 @@
         "base:let_it_roar": 2,
         "base:anvil_oath": 3,
         "base:brute": 3,
-        "base:shieldbearer": 2,
-        "expansion1:banked_coals": 2
+        "expansion1:banked_coals": 2,
+        "expansion1:coal_tender": 1,
+        "expansion1:emberforged_giant": 1
       }
     },
     {
@@ -63,9 +66,13 @@
         "base:rot_whisper": 3,
         "base:blight_tender": 3,
         "base:spring_cleansing": 2,
-        "base:shieldbearer": 3,
-        "base:troll": 3,
-        "expansion1:turn_of_the_garden": 2
+        "expansion1:turn_of_the_garden": 2,
+        "expansion1:blight_wind": 1,
+        "expansion1:blossom_tender": 1,
+        "expansion1:rot_and_bloom": 1,
+        "expansion1:thornbloom_guard": 1,
+        "base:heartwood_giant": 1,
+        "base:verdant_rite": 1
       }
     }
   ]

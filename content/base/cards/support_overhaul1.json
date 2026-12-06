@@ -3957,19 +3957,29 @@
    "health": 4,
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "buff",
        "target": "self",
        "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "counter": "cards_played_round"
+         },
+         "op": "==",
+         "right": 1
+        }
+       ]
       }
      ]
     }
    ],
-   "text": "Round Start: Grant me +1|+0.",
+   "text": "When you play your first card each round, grant me +1|+1.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [

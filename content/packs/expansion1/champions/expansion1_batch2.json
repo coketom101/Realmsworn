@@ -133,10 +133,7 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:greyhollow_sentinel",
-        "base:shieldbearer",
-        "base:skirmisher"
+        "base:greyhollow_sentinel"
       ]
     },
     {
@@ -270,10 +267,7 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:greyhollow_sentinel",
-        "base:shieldbearer",
-        "base:troll"
+        "base:greyhollow_sentinel"
       ]
     },
     {

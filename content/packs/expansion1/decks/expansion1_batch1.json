@@ -13,9 +13,12 @@
         "expansion1:fold": 2,
         "expansion1:bonecaster_apprentice": 3,
         "expansion1:high_roller": 1,
-        "base:recruit": 2,
-        "base:shieldbearer": 3,
-        "expansion1:let_it_ride": 2
+        "expansion1:let_it_ride": 2,
+        "expansion1:all_in": 1,
+        "expansion1:dice_runner": 1,
+        "expansion1:house_banker": 1,
+        "expansion1:lucky_throw": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -45,10 +48,12 @@
         "expansion1:wet_ink": 3,
         "expansion1:inkblade_duelist": 3,
         "expansion1:salve_seal": 3,
-        "base:shieldbearer": 3,
         "base:greyhollow_sentinel": 2,
         "base:spark": 2,
-        "expansion1:copy_the_door": 2
+        "expansion1:copy_the_door": 2,
+        "expansion1:doorward": 1,
+        "expansion1:ink_spill": 1,
+        "expansion1:inkblot_bolt": 1
       }
     }
   ]

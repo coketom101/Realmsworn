@@ -3,6 +3,7 @@ extends RefCounted
 # against the vocabulary and the loaded database before the game uses it. Returns readable errors.
 const Vocab = preload("res://src/content/vocabulary.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
+const Synergies = preload("res://src/content/synergies.gd")
 const MAX_DEPTH = 8
 
 var db
@@ -122,6 +123,9 @@ func validate(kind, entry, extra = {}) -> Array:
 			_duo(entry, extra)
 		"marks":
 			_mark(entry, extra)
+		"synergies":
+			for problem in Synergies.problems(entry):
+				_err(problem)
 		"keywords":
 			_image_field(entry)
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
@@ -719,6 +723,15 @@ func _champion(c, extra):
 			for t in c["themes"]:
 				if not ChampionFilters.ids_of(ChampionFilters.THEMES).has(t):
 					_err("unknown theme " + str(t))
+	# Synergy buckets (src/content/synergies.gd): 1 to 3 known bucket ids, main one first.
+	if c.has("synergies"):
+		var syn = c["synergies"]
+		if typeof(syn) != TYPE_ARRAY or syn.is_empty() or syn.size() > Synergies.MAX_BUCKETS:
+			_err("synergies must be a list of 1 to 3 buckets")
+		else:
+			for sid in syn:
+				if not _has(null, sid, extra, "synergies"):
+					_err("unknown synergy " + str(sid))
 	var unlock = c.get("unlock", {})
 	if typeof(unlock) != TYPE_DICTIONARY:
 		_err("unlock must be an object")

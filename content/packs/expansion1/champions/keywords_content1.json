@@ -126,7 +126,11 @@
         "engine",
         "evasion"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_evasion"
+      ]
     },
     {
       "id": "expansion1:champ_seren",
@@ -252,7 +256,11 @@
       "themes": [
         "evasion"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_removal"
+      ]
     },
     {
       "id": "expansion1:champ_brannoc",
@@ -378,7 +386,11 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_giants"
+      ]
     },
     {
       "id": "expansion1:champ_oriel",
@@ -505,7 +517,11 @@
         "removal",
         "growth"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_lockdown"
+      ]
     }
   ]
 }

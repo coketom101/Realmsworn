@@ -115,6 +115,10 @@
           },
           "text": "Your Deputy Gunhands start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Bounty Hunters start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Rattlesnake Wranglers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
       ]
     }
   ]

@@ -115,6 +115,10 @@
           },
           "text": "Your Pit Brawlers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_engine"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Midsummer Revellers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
       ]
     }
   ]

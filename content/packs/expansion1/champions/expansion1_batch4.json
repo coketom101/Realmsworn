@@ -115,6 +115,10 @@
           },
           "text": "Your Kitted Veterans start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_empower"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Hedge Charmwives start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_engine"
       ]
     }
   ]

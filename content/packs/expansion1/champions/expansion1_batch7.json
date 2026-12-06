@@ -115,6 +115,10 @@
           },
           "text": "Your Anchor Lines start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Veiled Duelists start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_bulwark"
       ]
     }
   ]

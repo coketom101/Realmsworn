@@ -110,7 +110,11 @@
       "themes": [
         "defence"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_healing",
+        "base:syn_spells"
+      ]
     }
   ],
   "schema_version": 1

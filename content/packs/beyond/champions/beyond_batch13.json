@@ -114,6 +114,10 @@
           },
           "text": "Your Stagecoach Guards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
       ]
     },
     {
@@ -229,6 +233,10 @@
           },
           "text": "Your Longhorn Bulls start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_swarm"
       ]
     },
     {
@@ -344,6 +352,10 @@
           },
           "text": "Your Charmed Cobras start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_lockdown"
       ]
     },
     {
@@ -459,6 +471,10 @@
           },
           "text": "Your Express Cars start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_empower"
       ]
     }
   ]

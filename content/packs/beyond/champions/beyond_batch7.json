@@ -115,6 +115,10 @@
           },
           "text": "Your Xenologists start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_engine"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Leech Drones start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_death"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Choirs of Light start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_evasion"
       ]
     }
   ]

@@ -114,6 +114,10 @@
           },
           "text": "Your Orbiting Debris start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
       ]
     },
     {
@@ -229,6 +233,10 @@
           },
           "text": "Your Void Larvae start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_empower"
       ]
     },
     {
@@ -345,6 +353,10 @@
           },
           "text": "Your Prime Specimens start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
       ]
     }
   ]

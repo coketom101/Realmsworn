@@ -110,7 +110,11 @@
       "themes": [
         "alt_win"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_engine"
+      ]
     }
   ],
   "schema_version": 1

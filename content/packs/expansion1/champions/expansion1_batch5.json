@@ -115,6 +115,10 @@
           },
           "text": "Your Wisp Herders start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_swarm"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Looking-Glass Lancers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_empower"
       ]
     }
   ]

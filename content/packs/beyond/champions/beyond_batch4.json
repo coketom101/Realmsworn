@@ -115,6 +115,10 @@
           },
           "text": "Your Crimson Seneschals start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_death"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Candle Widows start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_swarm"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Grave Robbers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_engine"
       ]
     }
   ]

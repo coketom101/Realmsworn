@@ -114,6 +114,10 @@
           },
           "text": "Your Marionettes start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_swarm"
       ]
     },
     {
@@ -229,6 +233,10 @@
           },
           "text": "Your Night Watchmen start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_removal"
       ]
     },
     {
@@ -345,6 +353,10 @@
           },
           "text": "Your Gnarled Stalkers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_assault"
       ]
     }
   ]

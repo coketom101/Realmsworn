@@ -112,7 +112,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_landmarks",
+        "base:syn_empower"
+      ]
     },
     {
       "id": "base:champ_vesna",
@@ -225,7 +229,11 @@
       "themes": [
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_discard",
+        "base:syn_removal"
+      ]
     },
     {
       "id": "base:champ_caius",
@@ -339,7 +347,11 @@
         "spells",
         "engine"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ]
     },
     {
       "id": "base:champ_tibbet",
@@ -452,7 +464,11 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ]
     }
   ]
 }

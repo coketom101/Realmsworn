@@ -124,7 +124,11 @@
       "themes": [
         "defence"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "synergies": [
+        "base:syn_healing",
+        "base:syn_bulwark"
+      ]
     },
     {
       "id": "base:champ_anselm",
@@ -250,7 +254,11 @@
         "engine",
         "defence"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_swarm"
+      ]
     },
     {
       "id": "base:champ_oswin",
@@ -378,7 +386,11 @@
         "engine",
         "growth"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_discard",
+        "base:syn_empower"
+      ]
     }
   ]
 }

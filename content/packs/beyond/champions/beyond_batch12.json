@@ -114,6 +114,10 @@
           },
           "text": "Your Jail Deputies start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_lockdown"
       ]
     },
     {
@@ -230,6 +234,10 @@
           },
           "text": "Your Runaway Mine Carts start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_removal"
       ]
     },
     {
@@ -346,6 +354,10 @@
           },
           "text": "Your Sluice Diggers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_spells"
       ]
     }
   ]

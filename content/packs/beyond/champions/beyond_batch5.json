@@ -115,6 +115,10 @@
           },
           "text": "Your Temple Scribes start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_engine"
       ]
     },
     {
@@ -231,6 +235,10 @@
           },
           "text": "Your Shabti Servants start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_bulwark"
       ]
     },
     {
@@ -347,6 +355,10 @@
           },
           "text": "Your Beetle Priests start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_death"
       ]
     }
   ]

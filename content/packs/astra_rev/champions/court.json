@@ -114,6 +114,10 @@
           },
           "text": "Your Void Shepherds start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_empower"
       ]
     },
     {
@@ -229,6 +233,10 @@
           },
           "text": "Your Ash Wardens start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_giants"
       ]
     },
     {
@@ -345,6 +353,10 @@
           },
           "text": "Your Patient Doomsayers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_giants"
       ]
     },
     {
@@ -461,6 +473,10 @@
           },
           "text": "Your Sky Anchors start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_giants"
       ]
     },
     {
@@ -577,6 +593,10 @@
           },
           "text": "Your Stillness Wardens start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_bulwark"
       ]
     }
   ]

@@ -115,6 +115,10 @@
           },
           "text": "Your Tomb Guards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_engine"
       ]
     },
     {
@@ -230,6 +234,10 @@
           },
           "text": "Your Sandstorm Sorceresses start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_lockdown"
       ]
     },
     {
@@ -346,6 +354,10 @@
           },
           "text": "Your Guardian Statues start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
       ]
     },
     {
@@ -461,6 +473,10 @@
           },
           "text": "Your Sun Acolytes start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_removal"
       ]
     }
   ]

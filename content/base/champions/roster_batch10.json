@@ -126,7 +126,12 @@
       "themes": [
         "swarm"
       ],
-      "difficulty": "expert"
+      "difficulty": "expert",
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower",
+        "base:syn_death"
+      ]
     },
     {
       "id": "base:champ_hesper",
@@ -253,7 +258,11 @@
       "themes": [
         "spells"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_removal"
+      ]
     }
   ]
 }

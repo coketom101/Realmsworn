@@ -114,6 +114,10 @@
           },
           "text": "Your Committee Enforcers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
       ]
     },
     {
@@ -230,6 +234,10 @@
           },
           "text": "Your Mind Readers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_engine"
       ]
     },
     {
@@ -346,6 +354,10 @@
           },
           "text": "Your Council Vice-Presidents start with Giant's Pulse (+3|+3 and Regeneration)"
         }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
       ]
     }
   ]

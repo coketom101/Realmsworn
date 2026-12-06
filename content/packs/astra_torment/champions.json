@@ -110,7 +110,11 @@
       "themes": [
         "removal"
       ],
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_lockdown"
+      ]
     }
   ],
   "schema_version": 1

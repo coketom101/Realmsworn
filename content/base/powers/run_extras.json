@@ -317,7 +317,7 @@
       "id": "base:duo_lantern_and_grave",
       "name": "Duo: Lantern and Grave",
       "rarity": "epic",
-      "text": "Duo. When an ally dies, draw 1.",
+      "text": "Duo. The first time an ally dies each round, draw 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -326,7 +326,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "weight": 0
@@ -454,7 +457,7 @@
       "id": "base:duo_tide_pilots",
       "name": "Duo: Tide Pilots",
       "rarity": "epic",
-      "text": "Duo. When an ally strikes the enemy Nexus, draw 1.",
+      "text": "Duo. The first time an ally strikes the enemy Nexus each round, draw 1.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -463,7 +466,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "weight": 0

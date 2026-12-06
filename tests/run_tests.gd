@@ -220,8 +220,7 @@ func test_red_harvest_once_per_round():
 	g.players[0]["hand"] = ["base:spark", "base:spark"]
 	for i in range(2):
 		g.apply({"type": "play", "player": 0, "index": 0, "target": u["uid"]})
-	# no per-round cap since the overhaul (tools/uncap_pass.py): every survival pays
-	check(g.power_of(u) == 9 and g.players[1]["nexus"] == 12, "buff and drain each time: %d, %d" % [g.power_of(u), g.players[1]["nexus"]])
+	check(g.power_of(u) == 6 and g.players[1]["nexus"] == 16, "buff and drain exactly once")
 	completed = true
 
 func test_effect_loop_is_stopped():

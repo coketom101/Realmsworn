@@ -5865,10 +5865,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +1|+1 and draw 1. Level up: 7 Grafts.",
+      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +1|+1 and draw 1 (once a round). Level up: 7 Grafts.",
       "champion": true,
       "token": true,
       "art": {

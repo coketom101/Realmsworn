@@ -55,16 +55,13 @@ TEXT_FIXES = {
     "base:ysolde_3": "Round Start: Frostbite the strongest enemy, advance your landmarks 1. When your countdown ends, deal 2 to each Frostbitten enemy and create a Frost Obelisk.",
     "base:tamsin_3": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus and create a Ticking Shard in hand.",
     "base:corvin_3": "When an ally dies, grant me +1|+0 and heal your Nexus 1. Round End: Revive your 2 most recently dead allies.",
-    "base:skarn_3": "When you discard a card, grant me +1|+1, deal 1 to the enemy Nexus and draw 1.",
     "base:hesper_3": "Round Start: 3 Charge. Spells add 1 Charge and deal 1 to the strongest enemy. Round End: At 8+, deal it all to all enemies, half (max 6) to the enemy Nexus.",
-    "base:power_red_harvest": "When an ally survives non-combat damage: it gets +3|+3, drain 4 from the enemy Nexus; champion: draw 1.",
     "base:power_lantern_ward": "When you summon an ally, grant it Barrier this round.",
     "base:power_mirrored_script": "The first spell you cast each round is cast again.",
     "base:power_warlords_banner": "When an ally attacks, grant it +2|+0 and Overwhelm this round.",
     "base:power_ink_bound": "When you cast a spell, grant your strongest ally Spellbound.",
     "base:power_misers_lockbox": "When you summon an ally, grant it Brimming.",
     "base:power_mark_ysolde": "When you Frostbite an enemy, deal 1 to it and advance your landmarks 1.",
-    "base:power_mark_nerra": "When an ally strikes the enemy Nexus, grant it +1|+0 and draw 1.",
     "base:power_mark_lio": "The first spell you cast each round is cast again.",
     "base:duo_clockwork_echo": "Duo. When you cast a spell, deal 1 to the enemy Nexus.",
     "base:duo_scrapfire": "Duo. When you discard a card, deal 1 to the enemy Nexus.",
@@ -72,10 +69,7 @@ TEXT_FIXES = {
     "beyond:kessa": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
     "beyond:embrace": "When an enemy follower dies, raise it on your side as an Ephemeral thrall.",
     "beyond:power_mark_nnel": "When you summon an ally, it mutates: Quick Attack, Tough, Overwhelm or Lifesteal.",
-    "expansion1:agathe_3": "Your Fickle units never leave you. Round Start: Weakest and strongest enemies get Fickle; summon them a Bog Mite. Units that cross over get +3|+3 and you draw 1.",
-    "expansion1:sola_3": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +2|+2 and Regeneration, and draw 1.",
     "expansion1:power_mark_dagny": "When an ally hits the enemy Nexus, allies get +1|+0 this round. The first time each battle, also Rally.",
-    "expansion1:relic_cracked_war_horn": "Dagny only. Game Start: Summon a Horn-Bearer. When an ally attacks in your second attack of a round, draw 1.",
 }
 
 
@@ -104,10 +98,18 @@ def useful_conditions(ability):
     return out
 
 
+# Triggers that fire at most once a round anyway: a cap there changes nothing.
+ONCE_A_ROUND = {"round_start", "round_end", "game_start"}
+
+
 def loops(ability):
+    """True when the cap must stay: the ability fires itself again, or it draws cards (uncapped draw powers decked
+    their own champion out in the sims, e.g. Aldous's Mark 72% -> 52% wins; Thomas's choice pending, 2026-12-06)."""
     trig = ability.get("trigger", "")
     for e in ops_in(ability.get("effects", []), []):
         op = e.get("op", "")
+        if op == "draw" and trig not in ONCE_A_ROUND:
+            return True
         if op in LOOP.get(trig, ()):
             return True
         if trig in SELF_DAMAGE and op in ("damage", "drain", "toll") and OWN_SIDE.search(str(e.get("target", ""))):

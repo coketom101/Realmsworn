@@ -155,10 +155,13 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ],
-   "text": "When I survive damage, draw 1.",
+   "text": "When I survive damage, draw 1. Once each round.",
    "rarity": "common",
    "region": "Crimson Reach",
    "art": {

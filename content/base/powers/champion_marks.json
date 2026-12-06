@@ -156,7 +156,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally strikes the enemy Nexus, grant it +1|+0 and draw 1.",
+   "text": "When an ally strikes the enemy Nexus, grant it +1|+0. Once per round, also draw 1.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -177,7 +177,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -305,7 +308,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an allied Construct dies, grant your strongest ally +2|+0 and draw 1.",
+   "text": "When an allied Construct dies, grant your strongest ally +2|+0 and draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -327,7 +330,10 @@
        "type": "event_card_subtype",
        "subtype": "construct"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -359,7 +365,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Corrupt the weakest enemy. When a Corrupted enemy dies, draw 1.",
+   "text": "Round Start: Corrupt the weakest enemy. When a Corrupted enemy dies, draw 1 (once per round).",
    "abilities": [
     {
      "trigger": "round_start",
@@ -385,7 +391,10 @@
        "type": "event_unit_has_keyword",
        "keyword": "corrupted"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -916,7 +925,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your Nexus takes damage, draw 1.",
+   "text": "When your Nexus takes damage, draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "nexus_damaged",
@@ -925,7 +934,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -1034,7 +1046,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a Turning Tide, draw 1 and refill 1 mana.",
+   "text": "When you play a Turning Tide, draw 1 and refill 1 mana. Once per round.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -1053,7 +1065,10 @@
        "type": "event_card_is",
        "card": "base:turning_tide"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },

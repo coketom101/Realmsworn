@@ -27,7 +27,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Game Start: Your opponent discards a random card. When your opponent discards a card, draw 1.",
+   "text": "Game Start: Your opponent discards a random card. When your opponent discards a card, draw 1 (once per round).",
    "abilities": [
     {
      "trigger": "game_start",
@@ -47,7 +47,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },

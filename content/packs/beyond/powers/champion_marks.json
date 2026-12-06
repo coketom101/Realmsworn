@@ -347,7 +347,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally wins a duel, draw 1.",
+   "text": "When an ally wins a duel, draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "ally_wins_duel",
@@ -356,7 +356,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -864,7 +867,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a Gold Nugget, gain 2 adventure gold and draw 1.",
+   "text": "When you play a Gold Nugget, gain 2 adventure gold and draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -883,7 +886,10 @@
        "type": "event_card_is",
        "card": "beyond:gold_nugget"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -1217,7 +1223,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally kills a unit, draw 1.",
+   "text": "When an ally kills a unit, draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "ally_kills",
@@ -1226,7 +1232,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },

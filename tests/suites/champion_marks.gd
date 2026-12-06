@@ -113,7 +113,7 @@ func test_mark_kessa_keeps_the_first_ephemeral():
 	check(not gm.has_kw(u, "ephemeral"), "Kessa's mark: the first Ephemeral ally each round loses Ephemeral")
 	check(play(gm, eph[0]), "a second one")
 	gm._settle()
-	check(gm.has_kw(gm.players[0]["board"][-1], "ephemeral"), "only the first one each round")
+	check(not gm.has_kw(gm.players[0]["board"][-1], "ephemeral"), "every Ephemeral ally (no per-round cap since the overhaul)")
 	completed = true
 
 func test_mark_teremun_and_linnet_hit_the_enemy_side():
@@ -137,16 +137,16 @@ func test_mark_teremun_and_linnet_hit_the_enemy_side():
 	completed = true
 
 func test_mark_lio_echoes_from_round_three():
+	# overhaul: no round gate any more, but the echo stays once a round (a copy would echo itself)
 	var d = bdb()
 	var gm = game(d, [mark_power(d, "base:champ_lio")])
 	var foe = runner.put(gm, 1, "base:duelist")
 	var hp = gm.health_of(foe)
-	gm.round_num = 2
-	check(play(gm, "base:spark", foe["uid"]), "Spark in round 2")
+	check(play(gm, "base:spark", foe["uid"]), "Spark in round 1")
 	gm._settle()
-	check(gm.health_of(foe) == hp - 1, "no echo before round 3")
-	gm.round_num = 3
-	check(play(gm, "base:spark", foe["uid"]), "Spark in round 3")
+	check(gm.health_of(foe) <= hp - 2 or gm.find_unit(foe["uid"]) == null, "round 1: cast again")
+	var foe2 = runner.put(gm, 1, "base:duelist")
+	check(play(gm, "base:spark", foe2["uid"]), "a second Spark")
 	gm._settle()
-	check(gm.health_of(foe) <= hp - 3 or gm.find_unit(foe["uid"]) == null, "round 3: cast again")
+	check(gm.health_of(foe2) == hp - 1, "the second spell that round is not echoed")
 	completed = true

@@ -448,10 +448,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "When you capture a unit, draw 1.",
+      "text": "When you capture a unit, draw 1 (once a round).",
       "art": {
         "motif": "gear",
         "hue": 160
@@ -582,10 +585,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant me +1|+1 and draw 1. Level up: you've captured 7 units.",
+      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant me +1|+1 and draw 1 (once a round). Level up: you've captured 7 units.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -637,10 +643,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant your allies +1|+1 and draw 1.",
+      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant your allies +1|+1 and draw 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {
@@ -1601,7 +1610,7 @@
       "name": "Dojo of Still Rain",
       "type": "landmark",
       "cost": 2,
-      "text": "When an ally blocks, deal 2 to the enemy Nexus and draw 1.",
+      "text": "When an ally blocks, deal 2 to the enemy Nexus and draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1620,7 +1629,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "art": {

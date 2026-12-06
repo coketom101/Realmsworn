@@ -256,7 +256,7 @@
       "id": "base:relic_tidebell",
       "name": "Tidebell",
       "rarity": "epic",
-      "text": "Nerra only. When an ally strikes the enemy Nexus, draw 1.",
+      "text": "Nerra only. When an ally strikes the enemy Nexus, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -265,7 +265,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "champion": "base:champ_nerra"
@@ -331,7 +334,7 @@
       "id": "base:relic_tyrants_seal",
       "name": "Tyrant's Seal",
       "rarity": "epic",
-      "text": "Sorvane only. When an allied Soldier dies, draw 1.",
+      "text": "Sorvane only. When an allied Soldier dies, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -346,7 +349,10 @@
               "type": "event_card_subtype",
               "subtype": "soldier"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "champion": "base:champ_sorvane"
@@ -817,7 +823,7 @@
       "name": "Bellows",
       "rarity": "rare",
       "archetype": "equipment",
-      "text": "When you Forge an ally, draw 1.",
+      "text": "When you Forge an ally, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -826,7 +832,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -1016,7 +1025,7 @@
       "name": "Mourning Veil",
       "rarity": "rare",
       "archetype": "revive",
-      "text": "When an ally dies, draw 1.",
+      "text": "When an ally dies, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1025,7 +1034,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },

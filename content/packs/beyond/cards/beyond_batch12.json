@@ -97,7 +97,7 @@
       "name": "Frontier Jailhouse",
       "type": "landmark",
       "cost": 3,
-      "text": "Round Start: Create an Iron Bars in hand. When you capture an enemy, draw 1.",
+      "text": "Round Start: Create an Iron Bars in hand. When you capture an enemy, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -115,7 +115,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "art": {

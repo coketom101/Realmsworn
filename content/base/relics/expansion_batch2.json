@@ -28,7 +28,7 @@
       "id": "base:relic_smouldering_quill",
       "name": "Smouldering Quill",
       "rarity": "epic",
-      "text": "Vesna only. When you discard a card, draw 1.",
+      "text": "Vesna only. The first time each round you discard a card, draw 1.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -37,7 +37,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "champion": "base:champ_vesna"

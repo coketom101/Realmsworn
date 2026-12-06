@@ -208,11 +208,11 @@
       "cards": {
         "base:nerra": 2,
         "base:powder_imp": 3,
-        "base:broadside": 3,
+        "base:broadside": 2,
         "base:riptide": 3,
         "base:bolt": 3,
         "base:troll": 1,
-        "base:gull_thief": 2,
+        "base:gull_thief": 3,
         "base:brine_swimmer": 2,
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 3
@@ -339,8 +339,7 @@
         "base:rift_gate": 3,
         "base:static_burst": 3,
         "base:troll": 3,
-        "base:blight_leech": 1,
-        "base:nightmare_foal": 1,
+        "base:blight_leech": 2,
         "base:gibbet_lantern": 3,
         "base:night_terrors": 3
       }

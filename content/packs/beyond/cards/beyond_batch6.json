@@ -537,10 +537,13 @@
               "counter": "collapsed",
               "value": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: Every enemy loses 1 Power for good, then the weakest enemy collapses if it has 0 Power. When an enemy collapses, draw 1.",
+      "text": "Round Start: Every enemy loses 1 Power for good, then the weakest enemy collapses if it has 0 Power. When an enemy collapses, draw 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {

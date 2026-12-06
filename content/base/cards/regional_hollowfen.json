@@ -239,10 +239,13 @@
        "type": "event_unit_has_keyword",
        "keyword": "corrupted"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ],
-   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1.",
+   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1. Once each round.",
    "rarity": "common",
    "region": "Hollowfen",
    "art": {

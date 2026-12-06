@@ -955,10 +955,13 @@
               "type": "event_unit_has_keyword",
               "keyword": "beyond:rewind"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "When a Rewind ally dies, grant your allies +1|+1 and draw 1.",
+      "text": "When a Rewind ally dies, grant your allies +1|+1 and draw 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {

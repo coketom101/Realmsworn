@@ -647,7 +647,7 @@
       "rarity": "common",
       "archetype": "last_breath",
       "universal": true,
-      "text": "When an ally with Last Breath dies, draw 1.",
+      "text": "When an ally with Last Breath dies, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -662,7 +662,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "last_breath"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "requires": [
@@ -950,7 +953,7 @@
       "rarity": "rare",
       "archetype": "lifesteal",
       "universal": true,
-      "text": "Game Start: Create a Charm in hand. When an ally with Lifesteal strikes the enemy Nexus, draw 1.",
+      "text": "Game Start: Create a Charm in hand. When an ally with Lifesteal strikes the enemy Nexus, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -974,7 +977,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "lifesteal"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -1042,7 +1048,7 @@
       "rarity": "rare",
       "archetype": "frostbite",
       "universal": true,
-      "text": "When you Frostbite an enemy, draw 1.",
+      "text": "When you Frostbite an enemy, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -1051,7 +1057,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "synergy": {
@@ -1066,7 +1075,7 @@
       "rarity": "rare",
       "archetype": "landmarks",
       "universal": true,
-      "text": "When an allied countdown ends, draw 1.",
+      "text": "When an allied countdown ends, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1075,7 +1084,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "requires": [
@@ -1602,7 +1614,7 @@
       "rarity": "epic",
       "archetype": "equipment",
       "universal": true,
-      "text": "When you equip an ally, grant it +2|+2 and draw 1.",
+      "text": "When you equip an ally, grant it +2|+2 and draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1618,7 +1630,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "requires": [
@@ -2118,7 +2133,7 @@
       "rarity": "legendary",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast a spell, grant all allies +2|+0 this round and draw 1.",
+      "text": "When you cast a spell, grant all allies +2|+0 this round and draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2134,7 +2149,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "requires": [
@@ -2555,7 +2573,7 @@
       "rarity": "common",
       "archetype": "omen",
       "universal": true,
-      "text": "When you summon an ally with Omen, draw 1.",
+      "text": "When you summon an ally with Omen, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2570,7 +2588,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "omen"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "requires": [

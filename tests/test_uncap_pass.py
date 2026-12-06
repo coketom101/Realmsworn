@@ -19,8 +19,11 @@ def test_loop_caps_stay():
     rally = {"trigger": "on_attack", "effects": [{"op": "rally"}], "restriction": {"per_round": 1}}
     self_hit = {"trigger": "ally_survives_damage", "effects": [{"op": "damage", "target": "all_allies", "amount": 1}]}
     draw = {"trigger": "ally_dies", "effects": [{"op": "draw", "amount": 1}]}
+    round_draw = {"trigger": "round_start", "effects": [{"op": "draw", "amount": 1}]}
+    buff = {"trigger": "ally_dies", "effects": [{"op": "buff", "target": "strongest_ally", "power": 1}]}
     assert uncap_pass.loops(spell_copy) and uncap_pass.loops(rally) and uncap_pass.loops(self_hit)
-    assert not uncap_pass.loops(draw)
+    # triggered draws keep their cap (uncapped they decked champions out in the sims)
+    assert uncap_pass.loops(draw) and not uncap_pass.loops(round_draw) and not uncap_pass.loops(buff)
 
 
 def test_text_words():

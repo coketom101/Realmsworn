@@ -165,10 +165,13 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ],
-   "text": "When you Foresee, draw 1.",
+   "text": "When you Foresee, draw 1. Once each round.",
    "rarity": "rare",
    "region": "Starweald",
    "art": {

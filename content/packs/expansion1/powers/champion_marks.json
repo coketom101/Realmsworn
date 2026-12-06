@@ -7,7 +7,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a card, 25% chance to draw 1.",
+   "text": "When you play a card, 25% chance to draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -22,7 +22,10 @@
        "type": "chance",
        "percent": 25
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -126,7 +129,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Graft, draw 1.",
+   "text": "When you Graft, draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "ally_grafted",
@@ -135,7 +138,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -294,7 +300,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When a unit crosses over to your side, draw 1.",
+   "text": "When a unit crosses over to your side, draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "ally_joins",
@@ -303,7 +309,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -384,7 +393,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a Knot, draw 1.",
+   "text": "When you play a Knot, draw 1. Once per round.",
    "abilities": [
     {
      "trigger": "knot_played",
@@ -393,7 +402,10 @@
        "op": "draw",
        "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },

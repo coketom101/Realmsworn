@@ -83,10 +83,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: Grant your equipped allies +2|+1. When you equip an ally, grant it Quick Attack and draw 1.",
+      "text": "Round Start: Grant your equipped allies +2|+1. When you equip an ally, grant it Quick Attack; the first time each round, also draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -124,10 +127,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "When I kill a unit, heal me fully and draw 1.",
+      "text": "When I kill a unit, heal me fully. The first time each round, also draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -664,10 +670,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: Foresee 2, then Conjure a spell that costs 4 or less; it costs 2 less. When you Foresee, draw 1.",
+      "text": "Round Start: Foresee 2, then Conjure a spell that costs 4 or less; it costs 2 less. When you Foresee, draw 1 (once per round).",
       "champion": true,
       "token": true,
       "art": {
@@ -809,10 +818,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
-      "text": "When you discard a card, grant me +1|+1, deal 1 to the enemy Nexus and draw 1.",
+      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Twice each round, also draw 1.",
       "champion": true,
       "token": true,
       "art": {

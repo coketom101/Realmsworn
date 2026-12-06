@@ -488,10 +488,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +2|+2 and Regeneration, and draw 1.",
+      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +2|+2 and Regeneration; once a round, also draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -653,7 +656,10 @@
               "op": ">=",
               "right": 3
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         },
         {
           "trigger": "card_played",

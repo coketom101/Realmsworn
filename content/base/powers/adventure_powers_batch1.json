@@ -213,7 +213,7 @@
     {
       "id": "base:power_call_to_arms",
       "name": "Call to Arms",
-      "rarity": "common",
+      "rarity": "rare",
       "archetype": "swarm",
       "text": "Round Start, twice per battle: Summon an Ashen Recruit.",
       "abilities": [
@@ -400,7 +400,7 @@
       "name": "Smith's Tithe",
       "rarity": "rare",
       "archetype": "equipment",
-      "text": "When you equip an ally, Forge it by 2 and draw 1.",
+      "text": "When you equip an ally, Forge it by 2 and draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -414,7 +414,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -480,7 +483,7 @@
     {
       "id": "base:power_muster_drums",
       "name": "Muster Drums",
-      "rarity": "rare",
+      "rarity": "epic",
       "archetype": "swarm",
       "text": "When you summon an ally, grant it +2|+0.",
       "abilities": [

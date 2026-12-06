@@ -118,7 +118,7 @@
       "id": "base:set_inkbound_library_3",
       "name": "Inkbound Library (3)",
       "rarity": "epic",
-      "text": "When you cast a spell, draw 1.",
+      "text": "When you cast a spell, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -127,7 +127,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "set_bonus": true,
@@ -394,7 +397,7 @@
       "id": "base:set_tinkers_satchel_3",
       "name": "Tinker's Satchel (3)",
       "rarity": "epic",
-      "text": "When you discard a card, draw 1.",
+      "text": "When you discard a card, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -403,7 +406,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "set_bonus": true,
@@ -413,7 +419,7 @@
       "id": "base:set_mistwalkers_garb_2",
       "name": "Mistwalker's Garb (2)",
       "rarity": "rare",
-      "text": "When an ally strikes the enemy Nexus, draw 1.",
+      "text": "When an ally strikes the enemy Nexus, draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -422,7 +428,10 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "set_bonus": true,

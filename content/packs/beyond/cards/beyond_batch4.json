@@ -609,10 +609,13 @@
               "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "Round Start: Hold three Seances. When an ally dies, draw 1.",
+      "text": "Round Start: Hold three Seances. When an ally dies, draw 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {

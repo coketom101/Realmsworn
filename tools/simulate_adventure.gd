@@ -16,6 +16,9 @@ extends SceneTree
 # (its own fourth slot); "noloot" turns boss loot off.
 # "rounds" prints how many rounds the battles took (wins only) per stop type, plus the enemy Nexus they started with,
 # so fight length can be tuned (Thomas, 2026-12-06: fights of 2-5 minutes, about 4-7 rounds).
+# enemy_ai=easy plays enemies without their own ai_level at that level (the game's default setting is easy; without
+# it the sim uses normal, as before). shard=i/n plays only every n-th champion starting at i (1-based), so several
+# Godot processes can split one sweep (tools/balance_sweep.py does that and adds the results up).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -75,7 +78,38 @@ func _initialize():
 		if a.begins_with("only="):
 			var wanted = a.substr(5).split(",")
 			champs = champs.filter(func(id): return wanted.has(id) or wanted.has(id.get_slice(":", 1)))
+	for a in args:
+		if a.begins_with("shard="):
+			var part = int(a.substr(6).get_slice("/", 0)) - 1
+			var parts = max(1, int(a.substr(6).get_slice("/", 1)))
+			var kept = []
+			for i in range(champs.size()):
+				if i % parts == part:
+					kept.append(champs[i])
+			champs = kept
+	# threat=start:1,per:3,max:1.5,stats:1,effects:0.6,gems:3 and nexus_mult=encounter:2,elite:2,boss:2.1 try other enemy
+	# numbers for this adventure (scaling=per_power:12,max:200 sets the Nexus growth) (written into its enemy_scaling, as an adventure could set them) without editing code.
+	for a in args:
+		if a.begins_with("scaling=") and db.adventures.has(adv_id):
+			var sc0 = db.adventures[adv_id].get("enemy_scaling", {}).duplicate(true)
+			for pair in a.get_slice("=", 1).split(","):
+				sc0[pair.get_slice(":", 0)] = float(pair.get_slice(":", 1))
+			db.adventures[adv_id]["enemy_scaling"] = sc0
+		if (a.begins_with("threat=") or a.begins_with("nexus_mult=")) and db.adventures.has(adv_id):
+			var sc = db.adventures[adv_id].get("enemy_scaling", {}).duplicate(true)
+			var key = "threat" if a.begins_with("threat=") else "nexus"
+			var block = sc.get(key, {})
+			for pair in a.get_slice("=", 1).split(","):
+				block[pair.get_slice(":", 0)] = float(pair.get_slice(":", 1))
+			sc[key] = block
+			db.adventures[adv_id]["enemy_scaling"] = sc
+	var enemy_ai = ""
+	for a in args:
+		if a.begins_with("enemy_ai="):
+			enemy_ai = a.substr(9)
 	var round_stats = {}
+	var lost_battles = 0
+	var decked_losses = 0
 	for deck in champs:
 		floors = 0
 		var won = 0
@@ -160,7 +194,8 @@ func _initialize():
 						var g = Combat.new(db, run.state["combat"]["seed"])
 						var cfg = run.encounter_config()
 						g.setup(cfg)
-						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], cfg["enemy"].get("ai_level", "normal"))]
+						var start_nexus = int(g.players[0]["nexus"])
+						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], cfg["enemy"].get("ai_level", "normal" if enemy_ai == "" else enemy_ai))]
 						var steps = 0
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1
@@ -173,12 +208,18 @@ func _initialize():
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)
 						else:
+							if g.winner != 0:
+								lost_battles += 1
+								decked_losses += 1 if g.players[0]["decked"] else 0
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
 							if g.winner == 0:
 								var kind_key = str(run.current_node().get("type", "?"))
-								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0})
+								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0, "short": 0, "long": 0, "lost": 0})
 								rs["n"] += 1
+								rs["short"] += 1 if g.round_num <= 3 else 0
+								rs["long"] += 1 if g.round_num >= 8 else 0
+								rs["lost"] += max(0, start_nexus - int(g.players[0]["nexus"]))
 								rs["rounds"] += g.round_num
 								rs["nexus"] += int(g.players[1]["max_nexus"])
 								rs["max"] = max(rs["max"], g.round_num)
@@ -225,7 +266,8 @@ func _initialize():
 			print("  %s level-ups: first in %d of %d battles, second in %d" % [deck, first_battles, battles, second_battles])
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	if args.has("rounds"):
+		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
 		for k in round_stats:
 			var rs = round_stats[k]
-			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"])])
+			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0)])
 	quit()

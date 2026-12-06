@@ -885,9 +885,14 @@ func is_midboss(n):
 # easy to go through a Nightmare with any champion"): higher Nexus per stop type (NEXUS_MULT), more growth per thing
 # held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
 # Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
-const ENEMY_TUNING = 2
+const ENEMY_TUNING = 3
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
-const ENEMY_SCALING = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
+const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
+# Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
+# enemy Nexus grows faster with your strength (max-star fights ended by round 3 in 35-60% of battles), and the
+# Nightmares keep version 2's growth.
+const ENEMY_SCALING = {"per_power": 18, "per_support": 6, "per_item": 2, "max": 200}
+const NIGHTMARE_SCALING = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Enemy Nexus by stop type: the stop's authored Nexus times this. An adventure can override any of them with
 # enemy_scaling {"nexus": {"boss": 2.0}}.
 const NEXUS_MULT = {"encounter": 1.5, "elite": 1.6, "boss": 1.7}
@@ -895,21 +900,28 @@ const NEXUS_MULT = {"encounter": 1.5, "elite": 1.6, "boss": 1.7}
 # multiplied by 1 + stats * x, enemy effect numbers by 1 + effects * x, and the enemy starts with round(gems *
 # min(x, 1)) extra mana gems unless the foe sets its own. It multiplies the Power Fantasy enemy numbers (Combat setup
 # side "power_mult"), so Story stays easier than Normal. An adventure can override any field with enemy_scaling
-# {"threat": {...}} (version 2) or {"stats_from_powers": {...}} (version 1 battles only).
+# {"threat": {...}} (version 2 on) or {"stats_from_powers": {...}} (version 1 battles only).
 # Version 1 (Nightmares only; star powers thread, 2026-12-04: start 3.5 kept max-star Nightmare runs near 14 of 20).
 const STATS_FROM_POWERS = {"start": 3.5, "per": 4.0, "max": 1.1, "stats": 0.9, "effects": 0.45, "gems": 2}
 # Version 2: every adventure, and a harder curve for Nightmares (tuned with tools/simulate_adventure.gd rounds).
 const THREAT = {"start": 3.0, "per": 5.0, "max": 1.0, "stats": 0.6, "effects": 0.4, "gems": 2}
-const NIGHTMARE_THREAT = {"start": 1.0, "per": 3.0, "max": 1.5, "stats": 1.0, "effects": 0.6, "gems": 3}
+const NIGHTMARE_THREAT_V2 = {"start": 1.0, "per": 3.0, "max": 1.5, "stats": 1.0, "effects": 0.6, "gems": 3}
+# Version 3: star powers and level powers count as powers held, so a max-star champion (9 powers at the start) met
+# version 2's top Nightmare threat (enemy stats x2.5, 4 gems) from the first stop and won only 10-25% of max-star
+# Nightmare runs in the sims (target about 14 of 20). Now the top is enemy stats x1.7, effects x1.5, 2 extra gems:
+# Nightmare Ashen Road about 72% (tools/balance_sweep.py). Still grows faster than THREAT.
+const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "effects": 0.42, "gems": 2}
 
 func enemy_scaling():
-	var v2 = enemy_tuning() >= ENEMY_TUNING
+	var tuning = enemy_tuning()
+	var v2 = tuning >= 2
 	var adv = adventure()
-	var out = (ENEMY_SCALING if v2 else ENEMY_SCALING_V1).duplicate()
+	var nightmare = adv.get("nightmare", false)
+	var out = (ENEMY_SCALING_V1 if not v2 else ENEMY_SCALING_V2 if tuning < 3 else NIGHTMARE_SCALING if nightmare else ENEMY_SCALING).duplicate()
 	out["nexus"] = NEXUS_MULT.duplicate() if v2 else {}
 	if v2:
-		out["stats_from_powers"] = (NIGHTMARE_THREAT if adv.get("nightmare", false) else THREAT).duplicate()
-	elif adv.get("nightmare", false):
+		out["stats_from_powers"] = ((NIGHTMARE_THREAT if tuning >= 3 else NIGHTMARE_THREAT_V2) if nightmare else THREAT).duplicate()
+	elif nightmare:
 		out["stats_from_powers"] = STATS_FROM_POWERS.duplicate()
 	var own = adv.get("enemy_scaling", {})
 	if typeof(own) == TYPE_DICTIONARY:
@@ -966,7 +978,7 @@ func enemy_base_nexus(n, foe = null) -> int:
 		foe = n.get("enemy", {}) if n != null else {}
 	var extra = int(run_mutators().get("enemy_nexus", 0))   # curses and mutators add their own amount on top
 	var nexus = int(foe.get("nexus", 20))
-	if enemy_tuning() < ENEMY_TUNING:
+	if enemy_tuning() < 2:   # version 1: the authored Nexus only
 		return nexus + extra
 	var t = str(n.get("type", "encounter")) if n != null and n.get("enemy", null) == foe else "encounter"
 	var mult = float(enemy_scaling()["nexus"].get(t, 1.0))
@@ -1963,7 +1975,8 @@ func choose_reward(index):
 	if index >= 0:
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
-			_add_card(id)
+			for _copy in range(card_copies(id)):
+				_add_card(id)
 			if db.cards[id].get("loot", false):
 				_claim_loot(id)
 		elif offer["kind"] == "loot":
@@ -1984,6 +1997,13 @@ func choose_reward(index):
 		return true
 	_finish_node()
 	return true
+
+# Card rewards and shop cards add this many copies (Thomas, 2026-12-06: the 20-card starting decks ran out of cards in
+# long fights, "try adding more cards ... like 2 copies"). Boss loot stays a single legendary copy.
+const CARD_COPIES = 2
+
+func card_copies(card_id) -> int:
+	return 1 if db.cards.get(card_id, {}).get("loot", false) else CARD_COPIES
 
 func _add_card(card_id):
 	state["deck"].append(_star_item_card(card_id))
@@ -2064,7 +2084,8 @@ func buy(index, version = 0):
 	state["gold"] -= item["price"]
 	item["sold"] = true
 	if item["kind"] == "card":
-		_add_card(item["id"])
+		for _copy in range(card_copies(item["id"])):
+			_add_card(item["id"])
 	elif item["kind"] == "item":
 		_apply_item(int(item["index"]), item["id"], item["card"])
 	elif item["kind"] == "upgrade":

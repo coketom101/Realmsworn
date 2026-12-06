@@ -1,0 +1,85 @@
+"""Runs tools/simulate_adventure.gd split over several Godot processes and adds the results up.
+
+python tools/balance_sweep.py <adventure_id> [runs] [jobs=4] [any simulate_adventure.gd args ...]
+
+Prints won/played over all champions, the champions that lost most, and the "rounds" lines summed over every part
+(battles won, average round, share of battles over by round 3 and lasting 8+ rounds). Each part gets its own
+XDG_DATA_HOME so parallel runs never share user://. Used by the Phase 3 balance pass (docs/balance/).
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GODOT = os.environ.get("GODOT", "godot")
+CHAMP = re.compile(r"^(\S+:\S+).*: won (\d+)/(\d+)")
+DECKED = re.compile(r"^battles lost (\d+), by running out of cards (\d+)")
+ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
+
+
+def run_part(adv, runs, extra, part, jobs):
+    env = dict(os.environ, XDG_DATA_HOME=tempfile.mkdtemp(prefix="sweep"))
+    cmd = [GODOT, "--headless", "--path", ROOT, "-s", "tools/simulate_adventure.gd", "--", str(runs), adv, "rounds",
+           "shard=%d/%d" % (part, jobs)] + extra
+    return subprocess.run(cmd, capture_output=True, text=True, env=env).stdout
+
+
+def main():
+    args = sys.argv[1:]
+    adv = args[0]
+    runs = int(args[1]) if len(args) > 1 and args[1].isdigit() else 2
+    jobs = 4
+    extra = []
+    for a in args[1:]:
+        if a.isdigit() and a == args[1]:
+            continue
+        if a.startswith("jobs="):
+            jobs = int(a[5:])
+        else:
+            extra.append(a)
+    with ThreadPoolExecutor(jobs) as pool:
+        outs = list(pool.map(lambda p: run_part(adv, runs, extra, p, jobs), range(1, jobs + 1)))
+    won = played = 0
+    champs = []
+    rounds = {}
+    lost = decked = 0
+    for out in outs:
+        for line in out.splitlines():
+            m = DECKED.match(line)
+            if m:
+                lost += int(m.group(1))
+                decked += int(m.group(2))
+            m = CHAMP.match(line)
+            if m:
+                champs.append((int(m.group(2)), int(m.group(3)), m.group(1)))
+                won += int(m.group(2))
+                played += int(m.group(3))
+            m = ROUNDS.match(line)
+            if m:
+                k = m.group(1)
+                n = int(m.group(2))
+                r = rounds.setdefault(k, {"n": 0, "rounds": 0.0, "max": 0, "nexus": 0.0, "short": 0, "long": 0, "lost": 0})
+                r["n"] += n
+                r["rounds"] += float(m.group(3)) * n
+                r["max"] = max(r["max"], int(m.group(4)))
+                r["nexus"] += float(m.group(5)) * n
+                r["short"] += int(m.group(6))
+                r["long"] += int(m.group(7))
+                r["lost"] += int(m.group(8))
+    print("%s %s: won %d/%d (%.1f%%) over %d champions" % (adv, " ".join(extra), won, played, 100.0 * won / max(1, played), len(champs)))
+    for k, r in sorted(rounds.items()):
+        n = max(1, r["n"])
+        print("  %-9s %5d battles won: round %.1f (longest %d), enemy Nexus %.0f, by round 3 %.0f%%, 8+ rounds %.0f%%, your Nexus lost %.1f"
+              % (k, r["n"], r["rounds"] / n, r["max"], r["nexus"] / n, 100.0 * r["short"] / n, 100.0 * r["long"] / n, r["lost"] / n))
+    print("  battles lost %d, %d of them by running out of cards" % (lost, decked))
+    champs.sort()
+    weakest = [c for c in champs if c[0] < c[1]][:8]
+    if weakest:
+        print("  most losses: " + ", ".join("%s %d/%d" % (c[2].split(":")[1], c[0], c[1]) for c in weakest))
+
+
+if __name__ == "__main__":
+    main()

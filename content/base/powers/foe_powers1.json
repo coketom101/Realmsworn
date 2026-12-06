@@ -1979,15 +1979,20 @@
    "id": "base:foe_torn_pages",
    "name": "Torn Pages",
    "rarity": "rare",
-   "text": "Enemy power. Round Start: Discard the top 2 cards of the enemy deck.",
+   "text": "Enemy power. Round Start: Discard the top card of the enemy deck and deal 1 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "round_start",
      "effects": [
       {
        "op": "mill",
-       "amount": 2,
+       "amount": 1,
        "side": "enemy"
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
       }
      ]
     }
@@ -1999,15 +2004,20 @@
    "id": "base:foe_hollow_archive",
    "name": "Hollow Archive",
    "rarity": "epic",
-   "text": "Enemy power. Round Start: Discard the top 2 cards of the enemy deck and draw 1.",
+   "text": "Enemy power. Round Start: Discard the top card of the enemy deck, deal 2 to the enemy Nexus and draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
      "effects": [
       {
        "op": "mill",
-       "amount": 2,
+       "amount": 1,
        "side": "enemy"
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
       },
       {
        "op": "draw",
@@ -2067,7 +2077,7 @@
    "id": "base:foe_blank_page",
    "name": "The Blank Page",
    "rarity": "legendary",
-   "text": "Nightmare elite. Round Start: The enemy discards their costliest card. Discard the top 3 cards of the enemy deck.",
+   "text": "Nightmare elite. Round Start: The enemy discards their costliest card. Discard the top 2 cards of the enemy deck.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2080,7 +2090,7 @@
       },
       {
        "op": "mill",
-       "amount": 3,
+       "amount": 2,
        "side": "enemy"
       }
      ]

@@ -459,7 +459,7 @@ func test_nightmare_enemy_stats_grow_with_powers():
 	for i in range(20):
 		run.state["powers"].append("base:y%d" % i)
 	check(is_equal_approx(run.enemy_power_growth(), N["max"]), "capped at the max")
-	run.state["powers"] = ["base:x0", "base:x1", "base:x2"]
+	run.state["powers"] = ["base:x0", "base:x1", "base:x2", "base:x3", "base:x4"]   # enough for an extra gem (version 3)
 	_stand_at(run, "boon0")
 	run.enter("a1")
 	var cfg = run.encounter_config()

@@ -78,7 +78,8 @@ func test_curses_change_the_run_and_battles():
 	var cfg = run.encounter_config()
 	var cfg0 = plain.encounter_config()
 	check(cfg["enemy"]["powers"].has("base:curse_early_embers"), "Early Embers is an enemy power")
-	check(cfg["enemy"]["nexus"] == cfg0["enemy"]["nexus"] + 5, "Stubborn Foes: +5 enemy Nexus (%d vs %d)" % [cfg["enemy"]["nexus"], cfg0["enemy"]["nexus"]])
+	# +5 on the stop's Nexus, which then grows with your strength like the rest (enemy_nexus_bonus)
+	check(run.enemy_base_nexus(run.current_node()) == plain.enemy_base_nexus(plain.current_node()) + 5 and cfg["enemy"]["nexus"] >= cfg0["enemy"]["nexus"] + 5, "Stubborn Foes: +5 enemy Nexus (%d vs %d)" % [cfg["enemy"]["nexus"], cfg0["enemy"]["nexus"]])
 	check(cfg["enemy"].get("ai_level", "") == "hard", "Cunning Foes: Hard AI")
 	# Early Embers in a real battle: the enemy has two more gems in round 1.
 	var g = Combat.new(db, 3)

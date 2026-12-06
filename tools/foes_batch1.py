@@ -457,19 +457,22 @@ ARCHETYPES = {
         "powers": [
             ("I", "small_curses", "Small Curses", "common", "Round Start: Discard the top card of the enemy deck.",
              [rs({"op": "mill", "amount": 1, "side": "enemy"})]),
-            ("II", "torn_pages", "Torn Pages", "rare", "Round Start: Discard the top 2 cards of the enemy deck.",
-             [rs({"op": "mill", "amount": 2, "side": "enemy"})]),
+            # Balance pass (2026-12-06): with 20-card starting decks, milling 2 a round ran draw-heavy champions out of
+            # cards by round 4 (210 of 305 lost battles in max-star Nightmare Hollowfen were deck-outs), so the hex
+            # foes mill 1 a round and hurt the Nexus instead.
+            ("II", "torn_pages", "Torn Pages", "rare", "Round Start: Discard the top card of the enemy deck and deal 1 to the enemy Nexus.",
+             [rs({"op": "mill", "amount": 1, "side": "enemy"}, dmg("enemy_nexus", 1))]),
             ("III", "hollow_archive", "Hollow Archive", "epic",
-             "Round Start: Discard the top 2 cards of the enemy deck and draw 1.",
-             [rs({"op": "mill", "amount": 2, "side": "enemy"}, {"op": "draw", "amount": 1})]),
+             "Round Start: Discard the top card of the enemy deck, deal 2 to the enemy Nexus and draw 1.",
+             [rs({"op": "mill", "amount": 1, "side": "enemy"}, dmg("enemy_nexus", 2), {"op": "draw", "amount": 1})]),
             ("eII", "silence_keeper", "Silence Keeper", "rare", "Round Start: Silence the strongest enemy.",
              [rs({"op": "silence", "target": "strongest_enemy"})]),
             ("eIII", "grand_hexer", "Grand Hexer", "epic",
              "Round Start: The enemy discards their cheapest card. Silence the strongest enemy.",
              [rs({"op": "discard", "amount": 1, "side": "enemy", "pick": "cheapest"}, {"op": "silence", "target": "strongest_enemy"})]),
             ("N", "blank_page", "The Blank Page", "legendary",
-             "Round Start: The enemy discards their costliest card. Discard the top 3 cards of the enemy deck.",
-             [rs({"op": "discard", "amount": 1, "side": "enemy", "pick": "costliest"}, {"op": "mill", "amount": 3, "side": "enemy"})]),
+             "Round Start: The enemy discards their costliest card. Discard the top 2 cards of the enemy deck.",
+             [rs({"op": "discard", "amount": 1, "side": "enemy", "pick": "costliest"}, {"op": "mill", "amount": 2, "side": "enemy"})]),
         ],
     },
     "hunters": {
@@ -597,6 +600,14 @@ def ratio(cid):
     return cc.card_ratio(DB, SC, cid)
 
 
+# MILL_NOTE (balance pass, 2026-12-06): with 20-card starting decks, the Hollow Archive's deck of eight milling cards
+# (about 20 of your cards discarded) plus its power ran players out of cards by round 3-5; 210 of 305 battles lost in
+# max-star Nightmare Hollowfen were deck-outs, and still 107 with one milling card a deck. Foe decks now hold no milling
+# cards; the hex foes mill through their power only (1 a round, The Blank Page 2).
+def _mills(c):
+    return "mill" in OPS.get(c["id"], set())
+
+
 def build_deck(arch, spec, tier, rnd):
     """24 cards: a curve for the tier, the archetype's cards first, then its regions', copies 3/3/3/2..."""
     top = MAX_COST[tier]
@@ -615,6 +626,8 @@ def build_deck(arch, spec, tier, rnd):
                 break
             if any(p[0]["id"] == c["id"] for p in picks) or not test(c):
                 continue
+            if _mills(c):
+                continue   # no milling cards in foe decks (see MILL_NOTE)
             picks.append([c, 0])
             got += 1
         return got
@@ -650,10 +663,10 @@ def build_deck(arch, spec, tier, rnd):
         worst = max(used, key=lambda cid: (ratio(cid), cid))
         wc = RAW[worst]
         cands = [c for c in pool + region_pool + GENERAL if c["id"] not in used and c["type"] == wc["type"]
-                 and abs(c["cost"] - wc["cost"]) <= 1 and ratio(c["id"]) < ratio(worst) - 0.05]
+                 and abs(c["cost"] - wc["cost"]) <= 1 and ratio(c["id"]) < ratio(worst) - 0.05 and not _mills(c)]
         if not cands:
             cands = [c for c in GENERAL if c["id"] not in used and c["type"] == wc["type"] and c["cost"] <= top
-                     and ratio(c["id"]) < ratio(worst) - 0.05]
+                     and ratio(c["id"]) < ratio(worst) - 0.05 and not _mills(c)]
         if not cands:
             break
         best = max(cands, key=lambda c: (c in pool, c in region_pool, -abs(c["cost"] - wc["cost"]), c["id"]))

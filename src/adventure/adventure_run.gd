@@ -222,8 +222,19 @@ func heat():
 func curse_run(key):
 	return int(state.get("curse_rules", {}).get("run", {}).get(key, 0))
 
+# A run rule from curses plus held powers (powers batch 3): power field "run" {price_percent, heal_percent,
+# reward_options, gold_percent} adds to the curses' numbers, once per copy held.
+const POWER_RUN_KEYS = ["price_percent", "heal_percent", "reward_options", "gold_percent"]
+func run_rule(key):
+	var n = curse_run(key)
+	for pw in state.get("powers", []):
+		var r = db.powers.get(pw, {}).get("run", {})
+		if typeof(r) == TYPE_DICTIONARY:
+			n += int(r.get(key, 0))
+	return n
+
 func curse_price_factor() -> float:
-	return max(0.1, 1.0 + curse_run("price_percent") / 100.0)
+	return max(0.1, 1.0 + run_rule("price_percent") / 100.0)
 
 # Mutators for every battle: the adventure's own (Nightmares, modes) plus the curses'.
 func run_mutators():
@@ -541,6 +552,8 @@ func enter(node_id):
 # Gives fixed rewards, then opens a choice if the reward has one; otherwise finishes the node.
 func _grant(reward):
 	var gold = int(reward.get("gold", 0))
+	if gold > 0 and run_rule("gold_percent") != 0:
+		gold = max(0, int(round(gold * (1.0 + run_rule("gold_percent") / 100.0))))
 	if gold != 0:
 		state["gold"] = max(0, state["gold"] + gold)
 		if gold > 0:
@@ -559,8 +572,8 @@ func _grant(reward):
 		var target = reward.get("target", "")
 		_versions = int(reward.get("versions", UPGRADE_VERSIONS))
 		var count = int(reward.get("count", 3))
-		if curse_run("reward_options") != 0 and count >= 2:
-			count = max(2, count + curse_run("reward_options"))   # curse Narrow Roads
+		if run_rule("reward_options") != 0 and count >= 2:
+			count = max(2, count + run_rule("reward_options"))   # curse Narrow Roads, powers such as Wide Roads
 		count += perk({"card": "card_options", "power": "power_options", "item": "item_options", "champion": "support_options"}.get(choose, ""))
 		var options = _roll_choices(choose, count, reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
 		if not options.is_empty():
@@ -1034,9 +1047,13 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Flawless victory: %d gold" % int(flawless_gold))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
+	var won_type = won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else ""
 	for pw in state["powers"]:
 		if db.powers.has(pw):
 			_power_bonus(db.powers[pw].get("after_win", {}))
+			# after_elite / after_boss: paid only for those wins (powers batch 3)
+			if won_type in ["elite", "boss"]:
+				_power_bonus(db.powers[pw].get("after_" + won_type, {}))
 	# Relics may pay after a win too (run-shaping relics: gold, healing, rerolls).
 	for rid in state.get("relics", []):
 		if db.relics.has(rid):
@@ -1487,16 +1504,41 @@ func why_no_power(id):
 			return "needs %d powers" % int(r["powers_at_least"])
 	return ""
 
-# Offer weight of a power, in hundredths: rarity weight x weight x synergy bonus.
+# Offer weight of a power, in hundredths: rarity weight x weight x synergy bonus x bucket bonus x boss offer.
+# "synergies" [bucket ids] (powers batch 3): x BUCKET_TIMES when one is a bucket of the run's champions, and
+# x BUCKET_MAIN_TIMES when one is a champion's main bucket (Synergies, content/base/synergies.json).
+# "boss_offer": true (game-breaking legendaries): x BOSS_OFFER_TIMES on the reward of a boss fight or of a Nightmare
+# elite, x BOSS_OFFER_ELSEWHERE on every other offer, so they come mainly after boss and Nightmare fights.
+const BUCKET_TIMES = 2.0
+const BUCKET_MAIN_TIMES = 3.0
+const BOSS_OFFER_TIMES = 4.0
+const BOSS_OFFER_ELSEWHERE = 0.15
 func power_weight(id, weights):
 	var p = db.ability_source(id)
 	var w = float(weights.get(p.get("rarity", "common"), 1)) * float(p.get("weight", 1.0))
 	var syn = p.get("synergy", {})
 	if not syn.is_empty() and deck_tag_count(syn.get("deck", "")) >= int(syn.get("at_least", 1)):
 		w *= float(syn.get("times", 2))
+	var buckets = p.get("synergies", [])
+	if typeof(buckets) == TYPE_ARRAY and not buckets.is_empty():
+		if buckets.any(func(b): return run_main_synergies().has(b)):
+			w *= BUCKET_MAIN_TIMES
+		elif buckets.any(func(b): return run_synergies().has(b)):
+			w *= BUCKET_TIMES
+	if p.get("boss_offer", false):
+		w *= BOSS_OFFER_TIMES if boss_offer_now() else BOSS_OFFER_ELSEWHERE
 	if w <= 0.0:
 		return 0
 	return max(1, int(round(w * 100.0)))
+
+# Is this the reward of a boss fight (any adventure) or of an elite fight in a Nightmare? Boss-offer powers come
+# here mostly.
+func boss_offer_now() -> bool:
+	var n = current_node()
+	if n == null or typeof(state.get("fight")) == TYPE_DICTIONARY:
+		return false
+	var t = n.get("type", "")
+	return t == "boss" or (t == "elite" and adventure().get("nightmare", false))
 
 # How many deck cards carry a tag: card type, keyword (or keyword stacks), subtype, or a word its abilities use
 # (an op such as "frostbite", a keyword it grants, a card it makes).
@@ -2068,8 +2110,8 @@ func heal_amount():
 	if n == null:
 		return 0
 	var amount = int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0)) + wayfarers().heal_bonus(n)
-	# Curse "heal_percent" (Cold Hearths): healers heal less.
-	return max(0, int(round(amount * max(0.0, 1.0 + curse_run("heal_percent") / 100.0))))
+	# Curse "heal_percent" (Cold Hearths): healers heal less; powers with run heal_percent heal more.
+	return max(0, int(round(amount * max(0.0, 1.0 + run_rule("heal_percent") / 100.0))))
 
 func heal_nexus(amount):
 	var before = state["nexus"]

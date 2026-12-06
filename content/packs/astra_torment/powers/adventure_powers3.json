@@ -1,0 +1,559 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "astra_torment:power_spiteful_ward",
+   "name": "Spiteful Ward",
+   "rarity": "rare",
+   "archetype": "spite",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a champion, grant it Spite (when your Nexus takes damage, deal 1 to the enemy Nexus).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_torment:spite",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:spite",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_headsmans_writ",
+   "name": "Headsman's Writ",
+   "rarity": "epic",
+   "archetype": "execute",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When you summon a champion, grant it Execute (each Round End it kills every enemy with 1 Health or less).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_torment:execute",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:execute",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_puppet_strings",
+   "name": "Puppet Strings",
+   "rarity": "epic",
+   "archetype": "strings",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery",
+    "base:syn_lockdown"
+   ],
+   "text": "Round Start: Take the weakest enemy follower until Round End. It fights for you.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "steal_unit",
+       "target": "weakest_enemy_follower",
+       "until": "round_end",
+       "mark": "astra_torment:puppet"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:strings",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_despair_whisper",
+   "name": "Whispers of Despair",
+   "rarity": "rare",
+   "archetype": "despair",
+   "universal": true,
+   "synergies": [
+    "base:syn_discard",
+    "base:syn_lockdown"
+   ],
+   "text": "When you summon a champion, your opponent discards a random card.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "pick": "random",
+       "side": "enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:despair",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_torment_crown",
+   "name": "Crown of Torment",
+   "rarity": "rare",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When your opponent draws a card, deal 1 to their Nexus.",
+   "abilities": [
+    {
+     "trigger": "enemy_draws",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:torment_keyword",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_hex_ink",
+   "name": "Hex Ink",
+   "rarity": "rare",
+   "archetype": "hexcraft",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_engine"
+   ],
+   "text": "When a Hex you planted goes off, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "hex_bursts",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "astra_torment:hexcraft",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_gallows_bell",
+   "name": "Gallows Bell",
+   "rarity": "rare",
+   "archetype": "execute",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round End: Kill each enemy with 1 Health or less.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "execute",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:execute",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_tyrants_tax",
+   "name": "Tyrant's Tax",
+   "rarity": "epic",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "Round Start: A random card in the enemy's hand costs 1 more.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "tax",
+       "cards": "random_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_cruel_court",
+   "name": "Cruel Court",
+   "rarity": "common",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When an enemy dies, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_dungeon_keys",
+   "name": "Dungeon Keys",
+   "rarity": "rare",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery"
+   ],
+   "text": "When you steal a card or unit, deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "steal_unit",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_iron_maiden",
+   "name": "Iron Maiden",
+   "rarity": "rare",
+   "archetype": "spite",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_removal"
+   ],
+   "text": "When an ally blocks, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_tormentors_lash",
+   "name": "Tormentor's Lash",
+   "rarity": "common",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_bitter_memories",
+   "name": "Bitter Memories",
+   "rarity": "rare",
+   "archetype": "despair",
+   "universal": true,
+   "synergies": [
+    "base:syn_discard"
+   ],
+   "text": "When your opponent discards a card, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "enemy_discards",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_nightmare_feast",
+   "name": "Nightmare Feast",
+   "rarity": "epic",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_healing"
+   ],
+   "text": "When an enemy dies, heal your Nexus 1 and grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_vengeful_spirit",
+   "name": "Vengeful Spirit",
+   "rarity": "rare",
+   "archetype": "spite",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When your Nexus takes damage, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_torment:spite",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_torment:power_oubliette",
+   "name": "Oubliette",
+   "rarity": "epic",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "When you summon a champion, Stun the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_whispering_court",
+   "name": "Whispering Court",
+   "rarity": "common",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "When your opponent plays a card, grant your weakest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_reign_of_terror",
+   "name": "Reign of Terror",
+   "rarity": "legendary",
+   "archetype": "torment",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_lockdown"
+   ],
+   "text": "When your opponent draws a card, deal 1 to their Nexus and 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "enemy_draws",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "astra_torment:power_puppet_kings_grip",
+   "name": "Puppet King's Grip",
+   "rarity": "legendary",
+   "archetype": "strings",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery",
+    "base:syn_lockdown"
+   ],
+   "text": "Round Start: Take the strongest enemy follower until Round End. It fights for you.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "steal_unit",
+       "target": "strongest_enemy_follower",
+       "until": "round_end",
+       "mark": "astra_torment:puppet"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "astra_torment:power_headsmans_reign",
+   "name": "Headsman's Reign",
+   "rarity": "legendary",
+   "archetype": "execute",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round End: Kill each enemy with 3 Health or less.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "execute",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  }
+ ]
+}

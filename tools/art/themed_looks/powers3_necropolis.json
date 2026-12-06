@@ -1,0 +1,27 @@
+{
+ "_about": "Adventure powers batch 3 icons for The Gilded Necropolis (tools/powers_batch3_packs.py writes this file).",
+ "region": "The Gilded Necropolis",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "ancient desert tomb-kingdom theme of an invented culture, gold and lapis lazuli, sandstone colossi and torchlit burial halls",
+ "object_theme": "ancient desert tomb-kingdom theme, gold and lapis lazuli",
+ "powers": {
+  "power_burial_shroud": "a linen burial shroud painted with hieroglyphs of a closed eye",
+  "power_canopic_rite": "four carved canopic jars with animal-headed lids",
+  "power_colossus_monument": "a sandstone colossus with a gold-capped crown",
+  "power_embalmers_oil": "an alabaster jar of embalming oil with a lotus stopper",
+  "power_eternal_dynasty": "a throne of gold flanked by mummified kings standing guard",
+  "power_eternal_jar": "a canopic jar glowing gold from within, sealed with wax",
+  "power_lapis_scarab": "a lapis lazuli scarab amulet with spread golden wings",
+  "power_lions_pounce": "a golden lioness statue mid-leap over a tomb door",
+  "power_pharaohs_curse": "a golden death mask with a curse written in glowing glyphs",
+  "power_river_of_the_dead": "a reed boat carrying a lantern down a dark underground river",
+  "power_sands_of_time": "a tall gold and lapis hourglass pouring glowing sand",
+  "power_scarab_brood": "a cluster of golden scarab beetles rolling a sun ball",
+  "power_solar_disc": "a golden sun disc held between carved falcon wings",
+  "power_sphinx_riddle": "a stone sphinx head with glowing lapis eyes",
+  "power_sun_god_ascendant": "a blazing sun disc rising over a pyramid capped in gold",
+  "power_sun_kings_due": "a sunbeam striking through a golden ankh",
+  "power_tomb_tax": "a stack of gold tribute coins on a tomb altar with a ledger"
+ }
+}

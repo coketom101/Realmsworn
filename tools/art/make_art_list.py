@@ -632,6 +632,12 @@ if os.path.exists(_LOOKS_FILE):
     with open(_LOOKS_FILE, encoding="utf-8") as _f:
         for _k, _v in json.load(_f).items():
             OBJECT_LOOKS.setdefault(_k, _v)
+# Adventure powers batch 3 (tools/powers_batch3.py and powers_batch3_packs.py write it; themed sets use themed_looks).
+_LOOKS3_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "power_looks3.json")
+if os.path.exists(_LOOKS3_FILE):
+    with open(_LOOKS3_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
 # Relics batch 2 (tools/relics_batch2.py writes relic_looks.json for base and Expansion 1 relics).
 _RELIC_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "relic_looks.json")
 if os.path.exists(_RELIC_LOOKS_FILE):

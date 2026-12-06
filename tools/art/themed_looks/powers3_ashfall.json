@@ -1,0 +1,27 @@
+{
+ "_about": "Adventure powers batch 3 icons for The Ashfall Frontier (tools/powers_batch3_packs.py writes this file).",
+ "region": "The Ashfall Frontier",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "weird-west frontier theme under drifting volcanic ash, weathered leather, brass and gunsmoke, ember-orange sky",
+ "object_theme": "weird-west frontier theme, weathered brass and leather",
+ "powers": {
+  "power_bandolier": "a leather bandolier of brass cartridges glowing hot",
+  "power_cattle_drive": "a branded cow skull over crossed lassos",
+  "power_chain_reaction": "a row of glowing brass lanterns lighting one after another along a cord, sparks leaping between them",
+  "power_dust_devil": "a whirling dust devil of ash and embers across the prairie",
+  "power_frontier_justice": "a pair of crossed six-shooters smoking over a sheriff's badge",
+  "power_gold_rush": "a mine cart overflowing with gold nuggets under ash fall",
+  "power_high_noon": "a pocket watch at noon dangling over a dusty main street",
+  "power_iron_rails": "a railroad spike and section of track glowing with ember light",
+  "power_lockup_keys": "a ring of iron jail keys on a sheriff's star",
+  "power_mother_lode": "a cavern wall of solid gold glittering in lantern light",
+  "power_powder_keg": "a powder keg with a lit fuse sputtering sparks",
+  "power_prospectors_pan": "a gold pan full of ash with glittering nuggets",
+  "power_quick_hands": "a revolver spinning out of a holster in a blur",
+  "power_rattlesnake_oil": "a green glass bottle of snake oil with a rattlesnake coiled around it",
+  "power_snake_bite": "a rattlesnake fang dripping green venom on a rock",
+  "power_tonic_wagon": "a painted medicine wagon with bottles of glowing tonic",
+  "power_wanted_posters": "a wanted poster nailed to a post, a bullet hole through the face"
+ }
+}

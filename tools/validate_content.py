@@ -98,7 +98,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         if p["id"] in power_ids:
             errors.append(f"{p['id']}: duplicate power id")
         power_ids.add(p["id"])
-        if not p.get("abilities") and not ("on_gain" in p or "after_win" in p):
+        if not p.get("abilities") and not any(k in p for k in ("on_gain", "after_win", "after_elite", "after_boss", "run")):
             errors.append(f"{p['id']}: needs at least one ability (or on_gain / after_win)")
         for a in p.get("abilities", []):
             sub("ability", a, p["id"])
@@ -206,6 +206,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
     return errors
 
 POWER_BONUS_KEYS = {"gold", "heal", "max_nexus", "rerolls", "revives"}
+POWER_RUN_KEYS = {"price_percent", "heal_percent", "reward_options", "gold_percent"}
 REQUIREMENT_KEYS = {"power", "any_power", "deck", "at_least", "powers_at_least"}
 
 def check_power_rules(p, power_ids):
@@ -227,7 +228,14 @@ def check_power_rules(p, power_ids):
             errs.append(f"{where}: {key} must be a number of 0 or more")
     if "synergy" in p and not isinstance(p["synergy"].get("deck"), str):
         errs.append(f"{where}: synergy needs a deck tag")
-    for key in ("on_gain", "after_win"):
+    for k, v in p.get("run", {}).items():
+        if k not in POWER_RUN_KEYS or not isinstance(v, int):
+            errs.append(f"{where}: run.{k} must be one of {sorted(POWER_RUN_KEYS)} with a whole number")
+    if "synergies" in p and (not isinstance(p["synergies"], list) or not all(isinstance(b, str) for b in p["synergies"])):
+        errs.append(f"{where}: synergies must be a list of bucket ids")
+    if "boss_offer" in p and not isinstance(p["boss_offer"], bool):
+        errs.append(f"{where}: boss_offer must be true or false")
+    for key in ("on_gain", "after_win", "after_elite", "after_boss"):
         for k, v in p.get(key, {}).items():
             if k not in POWER_BONUS_KEYS or not isinstance(v, int):
                 errs.append(f"{where}: {key}.{k} must be one of {sorted(POWER_BONUS_KEYS)} with a whole number")

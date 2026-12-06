@@ -1,0 +1,28 @@
+{
+ "_about": "Adventure powers batch 3 icons for Hikari Academy (tools/powers_batch3_packs.py writes this file).",
+ "region": "Hikari Academy",
+ "prefix": "beyond:",
+ "style": "anime",
+ "theme": "magical modern academy theme, young adult students in navy and gold school uniforms, glowing spirit magic, sunset and neon light",
+ "object_theme": "magical modern academy theme",
+ "powers": {
+  "power_bonded_charm": "two matching friendship charms on red strings",
+  "power_council_seal": "an official wax seal with the academy crest stamped in gold",
+  "power_detention_slip": "a pink detention slip pinned to a desk with a red pencil",
+  "power_final_form_festival": "fireworks over a school festival with a giant glowing silhouette on stage",
+  "power_kindled_spirit": "a spirit flame blazing in the shape of a giant over a schoolyard",
+  "power_lunch_break": "a lacquered bento box with rice and a glowing onigiri",
+  "power_mecha_hangar": "a mecha frame helmet with glowing visor in a school hangar",
+  "power_promotion_exam": "an exam paper with a glowing gold star at the top",
+  "power_psi_headband": "a white headband with a glowing violet psychic gem",
+  "power_rewind_watch": "a pocket watch with hands spinning backwards in a swirl of light",
+  "power_rewound_clock": "a great clock tower with its hands spinning backwards in golden light",
+  "power_rooftop_rivals": "a school rooftop at sunset with a chain-link fence and a lone shoe",
+  "power_seal_of_victory": "a glowing paper seal talisman stamped with a red school crest",
+  "power_student_council": "a gold council armband on a navy school blazer",
+  "power_study_group": "a stack of textbooks and highlighters on a sunset classroom desk",
+  "power_tempo_metronome": "a neon metronome ticking with bright musical notes",
+  "power_time_loop": "an hourglass wrapped in a looping ribbon of light",
+  "power_transfer_student": "a new student's name tag and a single cherry petal on a desk"
+ }
+}

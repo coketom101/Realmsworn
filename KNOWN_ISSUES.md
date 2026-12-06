@@ -429,3 +429,13 @@
   land" (Star powers rebuilt). All 872 star powers of all 145 champions are rewritten and have their pictures.
 - Not seen on real hardware: the update offer and install on a phone, a save file written through Android's file
   picker, full screen on a real Windows PC. Balance numbers come from bots, not from people.
+
+## 2.0 release (2026-12-06)
+- Phone battles with Settings > Display > Screen edge space on Medium or Large: the battle page asks for 758 px plus
+  the margins (796 of 800 at the default), so it is 10 to 26 px taller than the screen and the bottom of the hand
+  strip is cut. Already so in 0.50 (the table's heights are constants in main.gd: ENEMY_HAND_H, BACK_H, LANE_H and
+  the hand strip). A fix has to let the table give up height, or keep the top and bottom padding out of battles.
+- The VS intro stays up for 5 seconds; moves made by tools during that time happen under it (playtest pictures of
+  "round 3" can still show the intro).
+- Not seen on real hardware: the new look on a real phone and PC, the main menu's update offer (0.50 is the first
+  version that asks on every menu visit), a save file written through Android's file picker.

@@ -183,7 +183,9 @@ func _side_panel(parent, side):
 	v.add_child(find)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size.y = 150   # the list shrinks first when the page has a message line or a short screen
+	# The list shrinks first when the page has a message line or a short screen. One tile row is its least: at 150
+	# a two-line message made the page 11 px taller than an 800 px screen (2.0 release sweep).
+	scroll.custom_minimum_size.y = LIST_MIN_H
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var grid = GridContainer.new()
@@ -198,6 +200,7 @@ func _side_panel(parent, side):
 		LazyList.slot(grid, Vector2(230, TILE_H), func(slot): _deck_tile(slot, side, id), true)
 
 const TILE_H = 100
+const LIST_MIN_H = 100
 const BANNER_H = 124
 
 class ReadyDot extends Control:

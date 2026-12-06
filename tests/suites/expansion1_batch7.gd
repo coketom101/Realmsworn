@@ -33,7 +33,7 @@ func test_batch7_roster():
 		check(d.champions.has(cid), "champion " + cid)
 		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() >= 28 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		var nodes = d.constellations["expansion1:const_" + key]["nodes"]
 		check(nodes.filter(func(n): return n.get("kind") == "star" and not n["effect"].get("powers", []).is_empty()).size() == 6,
 			key + " has six star powers")

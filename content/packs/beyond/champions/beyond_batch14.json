@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:seamstress",
-        "beyond:gift_box"
+        "beyond:puppeteer",
+        "beyond:doll_parade"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,13 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -139,8 +146,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:constable",
-        "beyond:magnifying_glass"
+        "beyond:inspector",
+        "beyond:case_closed"
       ],
       "level_rewards": [
         {
@@ -237,6 +244,13 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -259,8 +273,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:moonstruck_villager",
-        "beyond:silver_scratch"
+        "beyond:alpha_wolf",
+        "beyond:wild_hunt"
       ],
       "level_rewards": [
         {
@@ -357,6 +371,13 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

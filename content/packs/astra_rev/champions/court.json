@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_rev:nebula_larva",
-        "astra_rev:hatch"
+        "astra_rev:void_matriarch",
+        "astra_rev:long_gestation"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,16 @@
       "synergies": [
         "base:syn_giants",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "astra_rev:cradle_of_stars",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_disciple",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_scriptures"
       ]
     },
     {
@@ -139,8 +149,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_rev:cinder_herald",
-        "astra_rev:stone_gaze"
+        "astra_rev:statue_giant",
+        "astra_rev:ash_storm"
       ],
       "level_rewards": [
         {
@@ -237,6 +247,16 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:grey_rain",
+        "astra_rev:hall_of_ash",
+        "astra_rev:rev_crusader",
+        "astra_rev:rev_disciple",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_sacrificial"
       ]
     },
     {
@@ -259,8 +279,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_rev:sand_seer",
-        "astra_rev:long_night"
+        "astra_rev:end_titan",
+        "astra_rev:late_hour"
       ],
       "level_rewards": [
         {
@@ -357,6 +377,17 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:dusk_bell",
+        "astra_rev:endtimes_titan",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_prayer",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_sacrificial"
       ]
     },
     {
@@ -379,8 +410,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_rev:upturned_wisp",
-        "astra_rev:topple"
+        "astra_rev:sky_anchor_keeper",
+        "astra_rev:world_turned"
       ],
       "level_rewards": [
         {
@@ -477,6 +508,16 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:mirror_pool",
+        "astra_rev:rev_disciple",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_prayer",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_sacrificial",
+        "astra_rev:rev_scriptures"
       ]
     },
     {
@@ -499,8 +540,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_rev:eternal_ember",
-        "astra_rev:entropic_wave"
+        "astra_rev:monolith_guard",
+        "astra_rev:cold_stars"
       ],
       "level_rewards": [
         {
@@ -597,6 +638,17 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "astra_rev:monolith_of_nothing",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_prayer",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_scriptures",
+        "astra_rev:rev_time",
+        "astra_rev:the_last_star"
       ]
     }
   ]

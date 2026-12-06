@@ -12,8 +12,8 @@
       "signature_relic": "base:relic_cornerstone_chisel",
       "unlock": {},
       "support_cards": [
-        "base:masons_apprentice",
-        "base:scaffold_crew"
+        "base:master_builder",
+        "base:grove_gate"
       ],
       "level_rewards": [
         {
@@ -116,6 +116,11 @@
       "synergies": [
         "base:syn_landmarks",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:archive",
+        "base:stonewright",
+        "base:war_drum"
       ]
     },
     {
@@ -129,8 +134,8 @@
       "signature_relic": "base:relic_smouldering_quill",
       "unlock": {},
       "support_cards": [
-        "base:ashreader",
-        "base:cinder_hound"
+        "base:ash_familiar",
+        "base:pyre_of_pages"
       ],
       "level_rewards": [
         {
@@ -233,6 +238,11 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:cinder_scholar",
+        "base:feed_the_flame",
+        "base:rubble_golem"
       ]
     },
     {
@@ -246,8 +256,8 @@
       "signature_relic": "base:relic_faceted_lens",
       "unlock": {},
       "support_cards": [
-        "base:lens_adept",
-        "base:glassblower"
+        "base:mirror_mage",
+        "base:hall_of_prisms"
       ],
       "level_rewards": [
         {
@@ -351,6 +361,11 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:read_the_heavens",
+        "base:spark"
       ]
     },
     {
@@ -364,8 +379,8 @@
       "signature_relic": "base:relic_reed_whistle",
       "unlock": {},
       "support_cards": [
-        "base:burrow_scout",
-        "base:thicket_elder"
+        "base:warren_captain",
+        "base:swarm_up"
       ],
       "level_rewards": [
         {
@@ -468,6 +483,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:burrow_warren",
+        "base:shared_supper",
+        "base:swarming_bite",
+        "base:warren_matriarch"
       ]
     }
   ]

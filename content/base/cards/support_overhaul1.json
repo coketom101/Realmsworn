@@ -1,0 +1,5128 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:vow_scarred_guard",
+   "name": "Vow-Scarred Guard",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to me and grant me +2|+0.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "support_of": "base:champ_veyra",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:red_vow_penitent",
+   "name": "Red Vow Penitent",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to me and grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "support_of": "base:champ_veyra",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:trial_by_scars",
+   "name": "Trial by Scars",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_allies",
+     "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Deal 1 to all allies, then grant them +1|+1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_veyra",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:hall_of_scars",
+   "name": "Hall of Scars",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_ally",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to your strongest ally and grant it +2|+1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_veyra",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:forgebound_page",
+   "name": "Forgebound Page",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:iron_edge"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create an Iron Edge in hand.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "base:champ_orla",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:anvil_sentinel",
+   "name": "Anvil Sentinel",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you equip an ally, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "base:champ_orla",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:wardensteel_buckler",
+   "name": "Wardensteel Buckler",
+   "type": "equipment",
+   "cost": 2,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "tough"
+   ],
+   "text": "",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "support_of": "base:champ_orla",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:arm_the_line",
+   "name": "Arm the Line",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "create",
+     "card": "base:iron_edge",
+     "count": 2
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Create two Iron Edges in hand. Draw 1.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "support_of": "base:champ_orla",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:pit_spotter",
+   "name": "Pit Spotter",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "vulnerable",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give the weakest enemy Vulnerable.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "gladiator"
+   ],
+   "support_of": "base:champ_kael",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:hunt_master",
+   "name": "Hunt Master",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "gladiator"
+   ],
+   "support_of": "base:champ_kael",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:blood_in_the_sand",
+   "name": "Blood in the Sand",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "challenger",
+     "duration": "permanent"
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant an ally Challenger and +2|+1.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_kael",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:mark_the_prey",
+   "name": "Mark the Prey",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "vulnerable",
+     "duration": "permanent"
+    },
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 1
+    }
+   ],
+   "text": "Give an enemy Vulnerable. Deal 1 to it.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_kael",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:rime_hourglass",
+   "name": "Rime Hourglass",
+   "type": "landmark",
+   "cost": 2,
+   "countdown": 2,
+   "abilities": [
+    {
+     "trigger": "on_countdown",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Countdown 2: Frostbite all enemies. Draw 1.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "support_of": "base:champ_ysolde",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:frost_diviner",
+   "name": "Frost Diviner",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Advance your landmarks' Countdowns by 1.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "support_of": "base:champ_ysolde",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:icebound_warder",
+   "name": "Icebound Warder",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you Frostbite an enemy, deal 1 to it.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "support_of": "base:champ_ysolde",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:deep_freeze",
+   "name": "Deep Freeze",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "frostbite",
+     "target": "chosen"
+    },
+    {
+     "op": "stun",
+     "target": "chosen"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Frostbite and Stun an enemy. Draw 1.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "support_of": "base:champ_ysolde",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:cog_familiar",
+   "name": "Cog Familiar",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "base:champ_tamsin",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:overcharge",
+   "name": "Overcharge",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 1 to an enemy or the enemy Nexus. Draw 1.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "support_of": "base:champ_tamsin",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:clockwork_sharpshooter",
+   "name": "Clockwork Sharpshooter",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Spark in hand.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "base:champ_tamsin",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:arc_relay",
+   "name": "Arc Relay",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 2
+    }
+   ],
+   "text": "Deal 2 to an enemy and 2 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "support_of": "base:champ_tamsin",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:fen_mourner",
+   "name": "Fen Mourner",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:bone_wisp"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Summon a Bone Wisp.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_corvin",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:corpse_lantern_bearer",
+   "name": "Corpse-Lantern Bearer",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, grant your strongest ally +1|+0.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_corvin",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:shallow_graves",
+   "name": "Shallow Graves",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:bone_wisp",
+     "count": 2
+    }
+   ],
+   "text": "Summon two Bone Wisps.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "support_of": "base:champ_corvin",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:fen_bargain",
+   "name": "Fen Bargain",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "weakest_ally"
+    },
+    {
+     "op": "damage",
+     "target": "strongest_enemy",
+     "amount": 4
+    }
+   ],
+   "text": "Kill your weakest ally. Deal 4 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "support_of": "base:champ_corvin",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:reef_cutthroat",
+   "name": "Reef Cutthroat",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_nerra",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:spray_runner",
+   "name": "Spray Runner",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When I strike the enemy Nexus, draw 1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_nerra",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:high_tide_raid",
+   "name": "High Tide Raid",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "elusive",
+     "duration": "round"
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally Elusive and +1|+0 this round.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "support_of": "base:champ_nerra",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:smugglers_beacon",
+   "name": "Smuggler's Beacon",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your weakest ally +1|+0. When an ally strikes the enemy Nexus, grant it +1|+1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "support_of": "base:champ_nerra",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:summit_pupil",
+   "name": "Summit Pupil",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "ascension",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 1 Ascension.",
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "monk"
+   ],
+   "support_of": "base:champ_kaito",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:cloud_stepper",
+   "name": "Cloud Stepper",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_strike",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "ascension",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I strike: Add 1 Ascension.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "monk"
+   ],
+   "support_of": "base:champ_kaito",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:inner_focus",
+   "name": "Inner Focus",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "ascension",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +2|+2. Add 1 Ascension.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_kaito",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:hundred_palms",
+   "name": "Hundred Palms",
+   "type": "spell",
+   "cost": 4,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "double_attack",
+     "duration": "round"
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally Double Attack and +2|+0 this round.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "support_of": "base:champ_kaito",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:ashen_second",
+   "name": "Ashen Second",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "pride",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 1 Pride.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "knight"
+   ],
+   "support_of": "base:champ_varek",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:proud_lancer",
+   "name": "Proud Lancer",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "pride",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Add 1 Pride.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "knight"
+   ],
+   "support_of": "base:champ_varek",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:challenge_accepted",
+   "name": "Challenge Accepted",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "challenger",
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "pride",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +2|+2 and Challenger this round. Add 1 Pride.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "support_of": "base:champ_varek",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:dueling_sabre",
+   "name": "Ashen Duelling Sabre",
+   "type": "equipment",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "challenger"
+   ],
+   "text": "",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "support_of": "base:champ_varek",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:morsel_herder",
+   "name": "Morsel Herder",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:morsel"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Morsel.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "morsel"
+   ],
+   "support_of": "base:champ_gorm",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:fattening_feast",
+   "name": "Fattening Feast",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:morsel",
+     "count": 2
+    },
+    {
+     "op": "buff",
+     "target": "ally_champions",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Summon two Morsels. Grant your champions +1|+1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "support_of": "base:champ_gorm",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:bog_glutton",
+   "name": "Bog Glutton",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "morsel"
+   ],
+   "support_of": "base:champ_gorm",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:larder_pit",
+   "name": "The Larder Pit",
+   "type": "landmark",
+   "cost": 4,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:morsel"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Summon a Morsel.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "support_of": "base:champ_gorm",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:legion_provisioner",
+   "name": "Legion Provisioner",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Legion Soldier.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "support_of": "base:champ_sorvane",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:for_the_empress",
+   "name": "For the Empress",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:legion_soldier",
+     "count": 3
+    }
+   ],
+   "text": "Summon three Legion Soldiers.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "support_of": "base:champ_sorvane",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:iron_standard",
+   "name": "Iron Standard-Bearer",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "soldier"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, grant your Soldiers +1|+0.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "support_of": "base:champ_sorvane",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:spend_the_reserves",
+   "name": "Spend the Reserves",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "weakest_ally"
+    },
+    {
+     "op": "draw",
+     "amount": 2
+    }
+   ],
+   "text": "Kill your weakest ally. Draw 2.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "support_of": "base:champ_sorvane",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:vat_spawn",
+   "name": "Vat Spawn",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:lab_drone"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Summon a Lab Drone.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "base:champ_specimen_v",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:assimilator_arm",
+   "name": "Assimilator Arm",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, grant your champions +1|+1.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "base:champ_specimen_v",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:recycle_protocol",
+   "name": "Recycle Protocol",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "chosen"
+    },
+    {
+     "op": "summon",
+     "card": "base:lab_drone",
+     "count": 2
+    }
+   ],
+   "text": "Kill an ally. Summon two Lab Drones.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "support_of": "base:champ_specimen_v",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:growth_tank",
+   "name": "Growth Tank Array",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "construct"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Constructs +1|+0.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "support_of": "base:champ_specimen_v",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:rage_drummer",
+   "name": "Rage Drummer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "rage",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 1 Rage.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "support_of": "base:champ_grask",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:scarhide_brute",
+   "name": "Scarhide Brute",
+   "type": "unit",
+   "cost": 4,
+   "power": 5,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "rage",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant me +1|+0 and add 1 Rage.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "support_of": "base:champ_grask",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:frenzy",
+   "name": "Frenzy",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 3,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "overwhelm",
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally +3|+0 and Overwhelm this round.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_grask",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:blood_for_blood",
+   "name": "Blood for Blood",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    },
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    }
+   ],
+   "text": "Deal 2 to an ally and 2 to all enemies.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_grask",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:rift_whisperer",
+   "name": "Rift Whisperer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give the strongest enemy Corrupted.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "witch"
+   ],
+   "support_of": "base:champ_velzhar",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:void_tendril",
+   "name": "Void Tendril",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Give a random enemy Corrupted.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "witch"
+   ],
+   "support_of": "base:champ_velzhar",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:spread_the_rot",
+   "name": "Spread the Rot",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_enemies",
+     "keyword": "corrupted",
+     "duration": "permanent"
+    }
+   ],
+   "text": "Give all enemies Corrupted.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "support_of": "base:champ_velzhar",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:unravel",
+   "name": "Unravel",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "corrupted",
+     "duration": "permanent"
+    }
+   ],
+   "text": "Deal 2 to an enemy. Give it Corrupted.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "support_of": "base:champ_velzhar",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:bellows_boy",
+   "name": "Bellows Boy",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "strongest_ally",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Forge your strongest ally 1.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "base:champ_hessa",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:master_temperer",
+   "name": "Master Temperer",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "ally_forged",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you Forge, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "base:champ_hessa",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:white_heat",
+   "name": "White Heat",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "forge",
+     "target": "chosen",
+     "amount": 2
+    }
+   ],
+   "text": "Forge an ally 2.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "support_of": "base:champ_hessa",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:rune_hammer",
+   "name": "Rune-Etched Hammer",
+   "type": "equipment",
+   "cost": 3,
+   "power": 3,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When equipped: Forge the wearer 1.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "support_of": "base:champ_hessa",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:star_reader",
+   "name": "Star Reader",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Foresee 2.",
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "celestial"
+   ],
+   "support_of": "base:champ_mirela",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:fate_weaver",
+   "name": "Fate Weaver",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "foreseen",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you Foresee, grant me +1|+0.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "celestial"
+   ],
+   "support_of": "base:champ_mirela",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:ninth_sight",
+   "name": "Ninth Sight",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "foresee",
+     "amount": 3
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Foresee 3. Draw 1.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_mirela",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:star_well",
+   "name": "The Star Well",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Foresee 1. Grant your weakest ally +1|+0.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_mirela",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:echo_adept",
+   "name": "Echo Adept",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, grant me +1|+1 this round.",
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "mage"
+   ],
+   "support_of": "base:champ_lio",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:twofold_word",
+   "name": "Twofold Word",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "create",
+     "card": "base:spark"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Create a Spark in hand. Draw 1.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_lio",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:chorus_mage",
+   "name": "Chorus Mage",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create two Sparks in hand.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "mage"
+   ],
+   "support_of": "base:champ_lio",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:resounding_blast",
+   "name": "Resounding Blast",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    },
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    }
+   ],
+   "text": "Deal 2 to an enemy or the enemy Nexus. Deal 2 to it again.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "support_of": "base:champ_lio",
+   "art": {
+    "motif": "spiral",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:night_sentinel",
+   "name": "Night Sentinel",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_block",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I block: Grant me +1|+1.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "support_of": "base:champ_rhoswen",
+   "art": {
+    "motif": "banner",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:undying_watchman",
+   "name": "Undying Watchman",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 5,
+   "keywords": [
+    "deathless"
+   ],
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "support_of": "base:champ_rhoswen",
+   "art": {
+    "motif": "banner",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:last_watch_oath",
+   "name": "Last Watch Oath",
+   "type": "spell",
+   "cost": 3,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 0,
+     "health": 3,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "deathless",
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant an ally +0|+3 and Deathless.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "support_of": "base:champ_rhoswen",
+   "art": {
+    "motif": "banner",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:watch_bell_tower",
+   "name": "Watch-Bell Tower",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your weakest ally +0|+2. When an ally blocks, grant it +1|+0.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "support_of": "base:champ_rhoswen",
+   "art": {
+    "motif": "banner",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:standard_runner",
+   "name": "Standard Runner",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "command",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +1|+1 and add 1 Command.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "support_of": "base:champ_tova",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:field_lieutenant",
+   "name": "Field Lieutenant",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +2|+0 and Quick Attack this round.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "support_of": "base:champ_tova",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:orders_from_above",
+   "name": "Orders from Above",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "command",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +2|+2 this round. Add 1 Command.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "support_of": "base:champ_tova",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:veteran_sergeant",
+   "name": "Veteran Sergeant",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +2|+2.",
+   "rarity": "epic",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "support_of": "base:champ_tova",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:scrap_diver",
+   "name": "Scrap Diver",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "own",
+       "pick": "cheapest"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Discard your cheapest card, then draw 1.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "inventor"
+   ],
+   "support_of": "base:champ_skarn",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:junk_golem",
+   "name": "Junk Golem",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you discard a card, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "base:champ_skarn",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:sort_the_heap",
+   "name": "Sort the Heap",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "own",
+     "pick": "random"
+    },
+    {
+     "op": "draw",
+     "amount": 2
+    }
+   ],
+   "text": "Discard 1 at random, then draw 2.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "support_of": "base:champ_skarn",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:scrap_cannon",
+   "name": "Scrap Cannon",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "own",
+     "pick": "cheapest"
+    },
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 4
+    }
+   ],
+   "text": "Discard your cheapest card. Deal 4 to an enemy or the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "support_of": "base:champ_skarn",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:mask_whittler",
+   "name": "Mask Whittler",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "masks_worn",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 1 mask worn.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "base:champ_oren",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:serpent_dancer",
+   "name": "Serpent Dancer",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "masks_worn",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 1 mask worn.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "base:champ_oren",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:bear_mask_guardian",
+   "name": "Bear-Mask Guardian",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "masks_worn",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 2 masks worn.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "base:champ_oren",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:spirit_of_the_wild",
+   "name": "Spirit of the Wild",
+   "type": "spell",
+   "cost": 1,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "masks_worn",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +2|+2 this round. Add 1 mask worn.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_oren",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:kindly_word",
+   "name": "Kindly Word",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +1|+2. Heal your Nexus 1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_brisa",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:hedge_warden",
+   "name": "Hedge Warden",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal your Nexus 2.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "support_of": "base:champ_brisa",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:hold_together",
+   "name": "Hold Together",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 2,
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "bond",
+     "amount": 1
+    }
+   ],
+   "text": "Grant your allies +1|+2 this round. Add 1 Bond.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "support_of": "base:champ_brisa",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:oak_mother",
+   "name": "Oak Mother",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Heal all allies 2.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "support_of": "base:champ_brisa",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:page_eater",
+   "name": "Page Eater",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "mill",
+       "side": "enemy",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "pages_unwritten",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: The enemy discards the top card of their deck.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "mage"
+   ],
+   "support_of": "base:champ_idris",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:erasure_scholar",
+   "name": "Erasure Scholar",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "mill",
+       "side": "enemy",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "pages_unwritten",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: The enemy discards the top card of their deck.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "mage"
+   ],
+   "support_of": "base:champ_idris",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:ink_flood",
+   "name": "Ink Flood",
+   "type": "spell",
+   "cost": 2,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "mill",
+     "side": "enemy",
+     "amount": 3
+    },
+    {
+     "op": "add_counter",
+     "counter": "pages_unwritten",
+     "amount": 3
+    }
+   ],
+   "text": "The enemy discards the top 3 cards of their deck.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "support_of": "base:champ_idris",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:burn_the_library",
+   "name": "Burn the Library",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "mill",
+     "side": "enemy",
+     "amount": 6
+    },
+    {
+     "op": "add_counter",
+     "counter": "pages_unwritten",
+     "amount": 6
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "The enemy discards the top 6 cards of their deck. Draw 1.",
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "support_of": "base:champ_idris",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:ember_returner",
+   "name": "Ember Returner",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "shuffle_into_deck",
+       "card": "base:ember_returner",
+       "side": "own"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Shuffle an Ember Returner into your deck.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "base:champ_sefa",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:pyre_keeper",
+   "name": "Pyre Keeper",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "rekindled",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Revive the last ally that died.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "base:champ_sefa",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:rekindle",
+   "name": "Rekindle",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "revive",
+     "count": 1
+    },
+    {
+     "op": "buff",
+     "target": "summoned",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "rekindled",
+     "amount": 1
+    }
+   ],
+   "text": "Revive the last ally that died. Grant it +1|+1.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "support_of": "base:champ_sefa",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:everflame_shrine",
+   "name": "Everflame Shrine",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your weakest ally +1|+0. When an ally dies, grant your strongest ally +1|+0.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "support_of": "base:champ_sefa",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:stonecutter",
+   "name": "Stonecutter",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:waymarker_stone"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Waymarker Stone in hand.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "support_of": "base:champ_hollis",
+   "art": {
+    "motif": "crown",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:cairn_of_roots",
+   "name": "Cairn of Roots",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your weakest ally +1|+1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_hollis",
+   "art": {
+    "motif": "crown",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:master_builder",
+   "name": "Master Builder",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Advance your landmarks' Countdowns by 1. Draw 1.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "support_of": "base:champ_hollis",
+   "art": {
+    "motif": "crown",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:grove_gate",
+   "name": "The Grove Gate",
+   "type": "landmark",
+   "cost": 4,
+   "countdown": 2,
+   "abilities": [
+    {
+     "trigger": "on_countdown",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling",
+       "count": 3
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Countdown 2: Summon three Thistlings. Grant your allies +1|+1.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "support_of": "base:champ_hollis",
+   "art": {
+    "motif": "crown",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:cinder_scribe",
+   "name": "Cinder Scribe",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "own",
+       "pick": "cheapest"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Discard your cheapest card, then draw 1.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "base:champ_vesna",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:burning_letter",
+   "name": "Burning Letter",
+   "type": "spell",
+   "cost": 1,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "own",
+     "pick": "random"
+    },
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    }
+   ],
+   "text": "Discard 1 at random. Deal 2 to an enemy or the enemy Nexus.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "support_of": "base:champ_vesna",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:ash_familiar",
+   "name": "Ash Familiar",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you discard a card, deal 1 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "base:champ_vesna",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:pyre_of_pages",
+   "name": "Pyre of Pages",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 2,
+     "side": "own",
+     "pick": "random"
+    },
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    }
+   ],
+   "text": "Discard 2 at random. Deal 2 to all enemies.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "support_of": "base:champ_vesna",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:prism_novice",
+   "name": "Prism Novice",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "mage"
+   ],
+   "support_of": "base:champ_caius",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:split_light",
+   "name": "Split Light",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 1
+    },
+    {
+     "op": "create",
+     "card": "base:spark"
+    }
+   ],
+   "text": "Deal 1 to an enemy or the enemy Nexus. Create a Spark in hand.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_caius",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mirror_mage",
+   "name": "Mirror Mage",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:glint_dart"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Glint Dart in hand.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "mage"
+   ],
+   "support_of": "base:champ_caius",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:hall_of_prisms",
+   "name": "Hall of Prisms",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Create a Spark in hand. When you cast a spell, deal 1 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "support_of": "base:champ_caius",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:thistle_piper",
+   "name": "Thistle Piper",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling"
+      },
+      {
+       "op": "add_counter",
+       "counter": "thistlings_called",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Thistling. Add 1 Thistling called.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "thistling"
+   ],
+   "support_of": "base:champ_tibbet",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:burrow_call",
+   "name": "Burrow Call",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:thistling",
+     "count": 3
+    },
+    {
+     "op": "add_counter",
+     "counter": "thistlings_called",
+     "amount": 3
+    }
+   ],
+   "text": "Summon three Thistlings. Add 3 Thistlings called.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_tibbet",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:warren_captain",
+   "name": "Warren Captain",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "thistling"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your Thistlings +1|+1.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "thistling"
+   ],
+   "support_of": "base:champ_tibbet",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:swarm_up",
+   "name": "Swarm Up",
+   "type": "spell",
+   "cost": 3,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "round",
+     "with_subtype": "thistling"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "quick_attack",
+     "duration": "round",
+     "with_subtype": "thistling"
+    }
+   ],
+   "text": "Grant your Thistlings +1|+0 and Quick Attack this round.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_tibbet",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:duet_singer",
+   "name": "Duet Singer",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "harmony",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 1 Harmony.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_rosalind",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:chorus_wraith",
+   "name": "Chorus Wraith",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_is_other"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon another ally, grant it +1|+0.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_rosalind",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:crescendo",
+   "name": "Crescendo",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "harmony",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Grant your allies +1|+0 this round. Add 1 Harmony. Draw 1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "support_of": "base:champ_rosalind",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:sustain_the_note",
+   "name": "Sustain the Note",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "add_counter",
+     "counter": "held",
+     "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Add 1 Held. Grant an ally +1|+1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "support_of": "base:champ_rosalind",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:lightning_rod_keeper",
+   "name": "Rod Keeper",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "charge",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 2 Charge.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "support_of": "base:champ_hesper",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:static_jar",
+   "name": "Static Jar",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "add_counter",
+     "counter": "charge",
+     "amount": 2
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Add 2 Charge. Draw 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "support_of": "base:champ_hesper",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:storm_eel",
+   "name": "Storm Eel",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, deal 1 to the weakest enemy.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "support_of": "base:champ_hesper",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:thunderhead",
+   "name": "Thunderhead",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 1
+    },
+    {
+     "op": "add_counter",
+     "counter": "charge",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 3 to an enemy or the enemy Nexus and 1 to all other enemies. Add 1 Charge.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "support_of": "base:champ_hesper",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:lone_vigil",
+   "name": "Lone Vigil",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "vigil",
+     "amount": 1,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Grant an ally +2|+2. If it's your only ally, add 1 Vigil.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "support_of": "base:champ_garrow",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:stand_alone",
+   "name": "Stand Alone",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "tough",
+     "duration": "permanent"
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 3,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally Tough and +3|+0 this round.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "support_of": "base:champ_garrow",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:cairn_shield",
+   "name": "Cairn Shield",
+   "type": "equipment",
+   "cost": 2,
+   "power": 0,
+   "health": 4,
+   "keywords": [
+    "tough"
+   ],
+   "text": "",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "support_of": "base:champ_garrow",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:high_pass_fort",
+   "name": "High Pass Fort",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": "==",
+         "right": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: If you have one ally, grant it +2|+2.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "support_of": "base:champ_garrow",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:dawn_novice",
+   "name": "Dawn Novice",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "counter": "cards_played_round"
+         },
+         "op": "==",
+         "right": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant me +1|+1 if I'm the first card you played this round.",
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "monk"
+   ],
+   "support_of": "base:champ_ilse",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:first_light",
+   "name": "First Light",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Draw 1. If this is the first card you played this round, draw 1 more.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_ilse",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:matins_warden",
+   "name": "Matins Warden",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant me +1|+0.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "monk"
+   ],
+   "support_of": "base:champ_ilse",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:sunrise_oath",
+   "name": "Sunrise Oath",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "dawns",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +2|+2. Add 1 Dawn.",
+   "rarity": "common",
+   "region": "Starweald",
+   "support_of": "base:champ_ilse",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mossback_tortoise",
+   "name": "Mossback Tortoise",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Gain 1 mana gem.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "base:champ_kettu",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:slow_seasons",
+   "name": "Slow Seasons",
+   "type": "spell",
+   "cost": 2,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "gain_gem",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Gain 1 mana gem. Draw 1.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "support_of": "base:champ_kettu",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:glacier_titan",
+   "name": "Glacier Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 9,
+   "keywords": [
+    "overwhelm",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Frostbite all enemies.",
+   "rarity": "epic",
+   "region": "Frostmere",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "base:champ_kettu",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:stone_tender",
+   "name": "Stone Tender",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Reduce the cost of the costliest unit in your hand by 1.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "base:champ_kettu",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:debt_collector",
+   "name": "Coin of Passage",
+   "type": "spell",
+   "cost": 0,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "add_counter",
+     "counter": "toll",
+     "amount": {
+      "min": [
+       1,
+       {
+        "sub": [
+         {
+          "nexus": "own"
+         },
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "damage",
+     "target": "own_nexus",
+     "amount": {
+      "min": [
+       1,
+       {
+        "sub": [
+         {
+          "nexus": "own"
+         },
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Pay 1 from your Nexus. Draw 1.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_aldous",
+   "art": {
+    "motif": "skull",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:toll_gatherer",
+   "name": "Toll Gatherer",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "gloom"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "toll",
+       "amount": {
+        "min": [
+         1,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": {
+        "min": [
+         1,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Pay 1 from your Nexus. Grant me +1|+1.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "support_of": "base:champ_aldous",
+   "art": {
+    "motif": "skull",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:grey_ferryman",
+   "name": "Grey Ferryman",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "toll",
+       "amount": {
+        "min": [
+         2,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": {
+        "min": [
+         2,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Pay 2 from your Nexus. Draw 2.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "support_of": "base:champ_aldous",
+   "art": {
+    "motif": "skull",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:close_the_ledger",
+   "name": "Close the Ledger",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 3
+    }
+   ],
+   "text": "Deal 3 to an enemy. Heal your Nexus 3.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "support_of": "base:champ_aldous",
+   "art": {
+    "motif": "skull",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:nightmare_lamb",
+   "name": "Nightmare Lamb",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "fearsome"
+   ],
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_mordaunt",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:dread_shepherd",
+   "name": "Dread Shepherd",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the weakest enemy.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_mordaunt",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:dread_dreams",
+   "name": "Dread Dreams",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "fearsome",
+     "duration": "permanent"
+    },
+    {
+     "op": "stun",
+     "target": "strongest_enemy"
+    },
+    {
+     "op": "add_counter",
+     "counter": "dread",
+     "amount": 1
+    }
+   ],
+   "text": "Grant your allies Fearsome. Stun the strongest enemy. Add 1 Dread.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "support_of": "base:champ_mordaunt",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:fog_terror",
+   "name": "Fog Terror",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "fearsome",
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "dread",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, add 1 Dread.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "support_of": "base:champ_mordaunt",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:rainy_day",
+   "name": "Rainy Day",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "foresee",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    },
+    {
+     "op": "add_counter",
+     "counter": "hoard",
+     "amount": 1,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ],
+   "text": "Foresee 1. Draw 1. If you have 5 or more cards in hand, add 1 Hoard.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "support_of": "base:champ_corra",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:pack_rat",
+   "name": "Pack Rat",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_corra",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:hoard_keeper",
+   "name": "Hoard Keeper",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "hand"
+         },
+         "op": ">=",
+         "right": 5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant me +1|+1 if you have 5 or more cards in hand.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_corra",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:treasure_cache",
+   "name": "Buried Cache",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "hand"
+         },
+         "op": "<=",
+         "right": 3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Round End: If you have 3 or fewer cards in hand, draw 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "support_of": "base:champ_corra",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:loom_sprite",
+   "name": "Loom Sprite",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:loose_thread"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Loose Thread in hand.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "inventor"
+   ],
+   "support_of": "base:champ_liesl",
+   "art": {
+    "motif": "spiral",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:pattern_book",
+   "name": "Pattern Book",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "conjure",
+     "card_type": "spell",
+     "max_cost": 2
+    }
+   ],
+   "text": "Conjure a spell that costs 2 or less.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "support_of": "base:champ_liesl",
+   "art": {
+    "motif": "spiral",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:tapestry_knight",
+   "name": "Tapestry Knight",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:loose_thread"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Loose Thread in hand.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "base:champ_liesl",
+   "art": {
+    "motif": "spiral",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:grand_weaver",
+   "name": "Grand Weaver",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 6,
+   "keywords": [
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "spell",
+       "max_cost": 2
+      },
+      {
+       "op": "conjure",
+       "card_type": "spell",
+       "max_cost": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Conjure two spells that cost 2 or less.",
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "subtypes": [
+    "inventor"
+   ],
+   "support_of": "base:champ_liesl",
+   "art": {
+    "motif": "spiral",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:herbal_nurse",
+   "name": "Herbal Nurse",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal all allies 2.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "acolyte"
+   ],
+   "support_of": "base:champ_maren",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:spring_guardian",
+   "name": "Spring Guardian",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "you_heal",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you heal a unit or your Nexus, grant me +1|+0.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "acolyte"
+   ],
+   "support_of": "base:champ_maren",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:mending_rain",
+   "name": "Mending Rain",
+   "type": "spell",
+   "cost": 2,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "all_allies",
+     "amount": 3
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 3
+    },
+    {
+     "op": "add_counter",
+     "counter": "mended",
+     "amount": 1
+    }
+   ],
+   "text": "Heal all allies and your Nexus 3. Add 1 Mended.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_maren",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:second_wind",
+   "name": "Second Wind",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Heal an ally 3 and grant it +1|+1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "support_of": "base:champ_maren",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:tide_courier",
+   "name": "Tide Courier",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:turning_tide"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Turning Tide in hand.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_anselm",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:harbour_hand",
+   "name": "Harbour Hand",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_other_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your weakest other ally +1|+1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_anselm",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:homecoming_captain",
+   "name": "Homecoming Captain",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_is_other"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon another ally, grant it +1|+1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "support_of": "base:champ_anselm",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:ebb_and_flow",
+   "name": "Ebb and Flow",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "recall",
+     "target": "chosen"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    },
+    {
+     "op": "add_counter",
+     "counter": "returns",
+     "amount": 1
+    }
+   ],
+   "text": "Recall an ally. Draw 1. Add 1 Return.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "support_of": "base:champ_anselm",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:tide_pool_novice",
+   "name": "Tide-Pool Novice",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Toss 2.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "support_of": "base:champ_oswin",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:drowned_bellringer",
+   "name": "Drowned Bellringer",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Toss 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "support_of": "base:champ_oswin",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:deep_leviathan",
+   "name": "Deep Leviathan",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "deep",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Toss 3.",
+   "rarity": "epic",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "support_of": "base:champ_oswin",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:sink_the_past",
+   "name": "Sink the Past",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "toss",
+     "amount": 3
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Toss 3. Draw 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "support_of": "base:champ_oswin",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  }
+ ]
+}

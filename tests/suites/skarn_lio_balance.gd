@@ -8,8 +8,9 @@ func test_retuned_numbers():
 	check(not db.decks["base:starter_skarn"]["cards"].has("base:clear_the_clutter"), "no self-Toss in Skarn's starter")
 	check(db.cards["base:lio"]["power"] == 4 and db.cards["base:lio"]["level_up"]["at_least"] == 5, "Lio 4 Power, levels after 5 spells")
 	check(db.cards["base:lio_2"]["keywords"].has("quick_attack"), "levelled Lio has Quick Attack")
+	# starting decks hold 20 cards since the overhaul (tools/smaller_decks.py)
 	for id in ["base:starter_skarn", "base:starter_lio"]:
-		check(db.deck_list(id).size() == 25, id + " has 25 cards")
+		check(db.deck_list(id).size() == 20, id + " has 20 cards")
 	completed = true
 
 func _rate(champ, foes, games):
@@ -25,5 +26,6 @@ func test_skarn_and_lio_hold_their_own():
 	for champ in ["base:champ_skarn", "base:champ_lio"]:
 		var s = _rate(champ, foes, 4)
 		check(s["win_rate"][0] >= 0.2, "%s wins at least 1 in 5 against starters: %.0f%%" % [champ, 100.0 * s["win_rate"][0]])
-		check(s["avg_rounds"] >= 7.5, "%s games last past round 7 (no deck-out): %.1f" % [champ, s["avg_rounds"]])
+		# 20-card starting decks (overhaul) end games about a round sooner; under 6 would mean deck-outs
+		check(s["avg_rounds"] >= 6.0, "%s games last past round 6 (no deck-out): %.1f" % [champ, s["avg_rounds"]])
 	completed = true

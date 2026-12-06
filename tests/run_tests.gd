@@ -2868,7 +2868,7 @@ func test_batch3_roster_is_complete():
 		var total = 0
 		for id in db.decks[champ["starter_deck"]]["cards"]:
 			total += db.decks[champ["starter_deck"]]["cards"][id]
-		check(total == 25, key + " starter deck has 25 cards")
+		check(total >= 18 and total <= 23, key + " starter deck has about 20 cards: %d" % total)
 		var card = db.cards[champ["card"]]
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		check(db.adventures["base:adv_ashen_road"]["champions"].has(champ["id"]), key + " can start the adventure")
@@ -3969,7 +3969,7 @@ func test_bundled_packs_and_pack_champions():
 		check(full.champions.has(champ), "champion " + champ)
 		check(full.adventure_champions(full.adventures[ADV]).has(champ), champ + " can take base adventures")
 		var deck = full.deck_list(full.champions[champ]["starter_deck"])
-		check(deck.size() == 40, "%s deck has the pack's 40 cards" % champ)
+		check(deck.size() >= 18 and deck.size() <= 23, "%s deck has about 20 cards (smaller starting decks): %d" % [champ, deck.size()])
 		check(full.constellations.has(champ.replace(":champ_", ":const_")), champ + " has a six-star path")
 	# The pack keeps its imported WebP picture; the repainted drop-in picture in art/cards wins (2026-12-06).
 	var pack_pic = full.art_files.get("astra_elight:elight_aurelian", "")
@@ -3992,7 +3992,7 @@ func test_bundled_packs_and_pack_champions():
 	# A full adventure battle with a pack champion.
 	var run = AdventureRun.new(full)
 	run.start(ADV, "astra_elight:champ_elight_aurelian", 3)
-	check(run.state["deck"].size() == 40 and run.state["champion_id"] == "astra_elight:champ_elight_aurelian", "adventure starts with Aurelian")
+	check(run.state["deck"].size() >= 18 and run.state["deck"].size() <= 23 and run.state["champion_id"] == "astra_elight:champ_elight_aurelian", "adventure starts with Aurelian")
 	skip_stop(run, "boon0")
 	run.enter("a1")
 	var cfg = run.encounter_config()
@@ -5279,7 +5279,7 @@ func test_batch6_roster_is_complete():
 		var total = 0
 		for id in db.decks[champ["starter_deck"]]["cards"]:
 			total += db.decks[champ["starter_deck"]]["cards"][id]
-		check(total == 25, key + " starter deck has 25 cards")
+		check(total >= 18 and total <= 23, key + " starter deck has about 20 cards: %d" % total)
 		var card = db.cards[champ["card"]]
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
@@ -6151,7 +6151,7 @@ func test_batch7_roster_is_complete():
 		var total = 0
 		for id in db.decks[champ["starter_deck"]]["cards"]:
 			total += db.decks[champ["starter_deck"]]["cards"][id]
-		check(total == sizes[key], "%s starter deck has %d cards" % [key, sizes[key]])
+		check(total >= 18 and total <= 23, "%s starter deck has about 20 cards: %d" % [key, total])
 		var card = db.cards[champ["card"]]
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
@@ -6622,7 +6622,7 @@ func test_batch8_roster_is_complete():
 		var total = 0
 		for id in db.decks[champ["starter_deck"]]["cards"]:
 			total += db.decks[champ["starter_deck"]]["cards"][id]
-		check(total == sizes[key], "%s starter deck has %d cards: %d" % [key, sizes[key], total])
+		check(total >= 18 and total <= 23, "%s starter deck has about 20 cards: %d" % [key, total])
 		var card = db.cards[champ["card"]]
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
@@ -6767,7 +6767,7 @@ func test_batch9_roster_is_complete():
 		var total = 0
 		for id in db.decks[champ["starter_deck"]]["cards"]:
 			total += db.decks[champ["starter_deck"]]["cards"][id]
-		check(total == sizes[key], "%s starter deck has %d cards: %d" % [key, sizes[key], total])
+		check(total >= 18 and total <= 23, "%s starter deck has about 20 cards: %d" % [key, total])
 		check(db.cards.has(db.cards[champ["card"]]["level_up"]["into"]), key + " levels up")
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
@@ -7145,7 +7145,7 @@ func test_batch10_roster_is_complete():
 		var total = 0
 		for id in db.decks[champ["starter_deck"]]["cards"]:
 			total += db.decks[champ["starter_deck"]]["cards"][id]
-		check(total == sizes[key], "%s starter deck has %d cards: %d" % [key, sizes[key], total])
+		check(total >= 18 and total <= 23, "%s starter deck has about 20 cards: %d" % [key, total])
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
 	var count = 0
@@ -7425,7 +7425,7 @@ func test_kwc1_expansion_champions():
 		check(d.champions.has(cid), "champion " + cid)
 		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() == 25 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.size() <= 23 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
 	# each starter deck plays a full bot game without engine errors
 	for key in ["tansy", "seren", "brannoc", "oriel"]:
@@ -7670,7 +7670,7 @@ func test_kwc3_expansion_champions():
 		check(d.champions.has(cid), "champion " + cid)
 		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() == 25 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.size() <= 23 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
 		var gm = Combat.new(d, 21)
 		gm.setup({"player": {"deck": "expansion1:starter_" + key}, "enemy": {"deck": "base:starter_oren"}})

@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:signal_spire",
-        "beyond:listening_drone"
+        "beyond:spire_warden",
+        "beyond:open_frequency"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,12 @@
       "synergies": [
         "base:syn_landmarks",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -139,8 +145,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:hull_drone",
-        "beyond:specimen_jar"
+        "beyond:specimen_keeper",
+        "beyond:beam_them_up"
       ],
       "level_rewards": [
         {
@@ -237,6 +243,13 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -258,8 +271,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:spore_larva",
-        "beyond:gene_weaver"
+        "beyond:gene_shaper",
+        "beyond:forced_mutation"
       ],
       "level_rewards": [
         {
@@ -356,6 +369,13 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -377,8 +397,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:rain_ronin",
-        "beyond:sheathed_blade"
+        "beyond:dojo_elder",
+        "beyond:rain_of_steel"
       ],
       "level_rewards": [
         {
@@ -475,6 +495,13 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -497,8 +524,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:blossom_dancer",
-        "beyond:wind_through_the_garden"
+        "beyond:garden_spirit",
+        "beyond:hanami_night"
       ],
       "level_rewards": [
         {
@@ -595,6 +622,13 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -617,8 +651,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:shadow_genin",
-        "beyond:smoke_runner"
+        "beyond:night_master",
+        "beyond:hidden_blades"
       ],
       "level_rewards": [
         {
@@ -715,6 +749,12 @@
       "synergies": [
         "base:syn_evasion",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:troll"
       ]
     },
     {
@@ -737,8 +777,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:sealing_apprentice",
-        "beyond:binding_circle"
+        "beyond:seal_prefect",
+        "beyond:open_the_archive"
       ],
       "level_rewards": [
         {
@@ -835,6 +875,13 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -857,8 +904,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:transfer_student",
-        "beyond:club_president"
+        "beyond:club_captain",
+        "beyond:festival_together"
       ],
       "level_rewards": [
         {
@@ -955,6 +1002,13 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -977,8 +1031,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:defence_force_cadet",
-        "beyond:light_signal"
+        "beyond:guardian_mech",
+        "beyond:henshin"
       ],
       "level_rewards": [
         {
@@ -1075,6 +1129,13 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:light_signal"
       ]
     }
   ]

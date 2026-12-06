@@ -104,8 +104,8 @@
         }
       ],
       "support_cards": [
-        "base:siphon",
-        "base:mourner"
+        "base:red_vow_penitent",
+        "base:hall_of_scars"
       ],
       "homeland": "Crimson Reach",
       "playstyle": "midrange",
@@ -117,6 +117,11 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:lash_matron",
+        "base:marrow_drinker",
+        "base:mourner"
       ]
     },
     {
@@ -222,8 +227,8 @@
         }
       ],
       "support_cards": [
-        "base:charm",
-        "base:satchel"
+        "base:anvil_sentinel",
+        "base:wardensteel_buckler"
       ],
       "homeland": "Anvil Hold",
       "playstyle": "midrange",
@@ -234,6 +239,13 @@
       "synergies": [
         "base:syn_equipment",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:charm",
+        "base:oath_plate",
+        "base:satchel",
+        "base:steelsworn_breaker",
+        "base:tempered_duelist"
       ]
     },
     {
@@ -340,8 +352,8 @@
         }
       ],
       "support_cards": [
-        "base:warcry",
-        "base:leech"
+        "base:hunt_master",
+        "base:blood_in_the_sand"
       ],
       "homeland": "The Pits",
       "playstyle": "aggro",
@@ -353,6 +365,12 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:grudgeholder",
+        "base:leech",
+        "base:sandpit_veteran"
       ]
     },
     {
@@ -458,8 +476,8 @@
         }
       ],
       "support_cards": [
-        "base:rime_thrall",
-        "base:chill"
+        "base:frost_diviner",
+        "base:rime_hourglass"
       ],
       "homeland": "Frostmere",
       "playstyle": "control",
@@ -470,6 +488,12 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_landmarks"
+      ],
+      "reward_cards": [
+        "base:frost_obelisk",
+        "base:glacier_cairn",
+        "base:rime_idol",
+        "base:troll"
       ]
     },
     {
@@ -575,8 +599,8 @@
         }
       ],
       "support_cards": [
-        "base:gear_sprite",
-        "base:overclock"
+        "base:cog_familiar",
+        "base:arc_relay"
       ],
       "homeland": "Gearhaven",
       "playstyle": "aggro",
@@ -587,6 +611,12 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:chain_spark",
+        "base:formula_student",
+        "base:static_burst"
       ]
     },
     {
@@ -694,8 +724,8 @@
         }
       ],
       "support_cards": [
-        "base:bone_wisp",
-        "base:soul_harvest"
+        "base:corpse_lantern_bearer",
+        "base:fen_bargain"
       ],
       "homeland": "Hollowfen",
       "playstyle": "midrange",
@@ -707,6 +737,12 @@
       "synergies": [
         "base:syn_death",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:fen_revenant",
+        "base:mire_lurker",
+        "base:recruit",
+        "base:troll"
       ]
     },
     {
@@ -814,8 +850,8 @@
         }
       ],
       "support_cards": [
-        "base:powder_imp",
-        "base:reef_runner"
+        "base:spray_runner",
+        "base:smugglers_beacon"
       ],
       "homeland": "Saltspire",
       "playstyle": "aggro",
@@ -826,6 +862,11 @@
       "synergies": [
         "base:syn_evasion",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:brine_swimmer",
+        "base:reef_runner",
+        "base:troll"
       ]
     },
     {
@@ -931,8 +972,8 @@
         }
       ],
       "support_cards": [
-        "base:mountain_herb",
-        "base:palm_strike"
+        "base:cloud_stepper",
+        "base:hundred_palms"
       ],
       "homeland": "Skyreach",
       "playstyle": "midrange",
@@ -944,6 +985,12 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_healing"
+      ],
+      "reward_cards": [
+        "base:constellation_seer",
+        "base:guiding_star",
+        "base:leech",
+        "base:recruit"
       ]
     },
     {
@@ -1051,8 +1098,8 @@
         }
       ],
       "support_cards": [
-        "base:rivals_call",
-        "base:ash_guard"
+        "base:proud_lancer",
+        "base:challenge_accepted"
       ],
       "homeland": "Ashfall Keep",
       "playstyle": "aggro",
@@ -1063,6 +1110,12 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duel_marshal",
+        "base:gauntlet_thrown",
+        "base:iron_edge"
       ]
     },
     {
@@ -1170,8 +1223,8 @@
         }
       ],
       "support_cards": [
-        "base:marsh_imp",
-        "base:gluttonous_grub"
+        "base:bog_glutton",
+        "base:larder_pit"
       ],
       "homeland": "Mawfen",
       "playstyle": "midrange",
@@ -1183,6 +1236,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:barrow_wight",
+        "base:leech",
+        "base:wisp_caller",
+        "base:witherroot_crawler"
       ]
     },
     {
@@ -1290,8 +1349,8 @@
         }
       ],
       "support_cards": [
-        "base:spend_the_ranks",
-        "base:dominion_recruiter"
+        "base:iron_standard",
+        "base:for_the_empress"
       ],
       "homeland": "Iron Dominion",
       "playstyle": "aggro",
@@ -1303,6 +1362,11 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:mourner",
+        "base:war_camp"
       ]
     },
     {
@@ -1410,8 +1474,8 @@
         }
       ],
       "support_cards": [
-        "base:lab_drone",
-        "base:assimilate"
+        "base:assimilator_arm",
+        "base:growth_tank"
       ],
       "homeland": "Vatworks",
       "playstyle": "midrange",
@@ -1423,6 +1487,12 @@
       "synergies": [
         "base:syn_death",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:experimental_serum",
+        "base:scrapheap_construct",
+        "base:spark",
+        "base:troll"
       ]
     },
     {
@@ -1530,8 +1600,8 @@
         }
       ],
       "support_cards": [
-        "base:steppe_hound",
-        "base:war_howl"
+        "base:scarhide_brute",
+        "base:blood_for_blood"
       ],
       "homeland": "Shattered Steppe",
       "playstyle": "aggro",
@@ -1543,6 +1613,12 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:blood_tithe",
+        "base:bloodmad_thrall",
+        "base:brute",
+        "base:scabmail_knight"
       ]
     },
     {
@@ -1650,8 +1726,8 @@
         }
       ],
       "support_cards": [
-        "base:rift_fragment",
-        "base:rift_touch"
+        "base:void_tendril",
+        "base:spread_the_rot"
       ],
       "homeland": "The Rift",
       "playstyle": "control",
@@ -1663,6 +1739,11 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:gibbet_lantern",
+        "base:static_burst",
+        "base:troll"
       ]
     },
     {
@@ -1768,8 +1849,8 @@
         }
       ],
       "support_cards": [
-        "base:apprentice_smith",
-        "base:hearthsteel_hammer"
+        "base:master_temperer",
+        "base:rune_hammer"
       ],
       "homeland": "Cinderholt",
       "playstyle": "midrange",
@@ -1780,6 +1861,11 @@
       "synergies": [
         "base:syn_equipment",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:iron_edge",
+        "base:oath_plate",
+        "base:oathstone_golem"
       ]
     },
     {
@@ -1885,8 +1971,8 @@
         }
       ],
       "support_cards": [
-        "base:seers_glance",
-        "base:lantern_ghost"
+        "base:fate_weaver",
+        "base:star_well"
       ],
       "homeland": "Starweald",
       "playstyle": "control",
@@ -1898,6 +1984,12 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_spells"
+      ],
+      "reward_cards": [
+        "base:celestial_cartographer",
+        "base:constellation_seer",
+        "base:starlance",
+        "base:wild_conjuring"
       ]
     },
     {
@@ -2005,8 +2097,8 @@
         }
       ],
       "support_cards": [
-        "base:chant_of_echoes",
-        "base:echo_novice"
+        "base:chorus_mage",
+        "base:resounding_blast"
       ],
       "homeland": "Mirrorvale",
       "playstyle": "combo",
@@ -2017,6 +2109,12 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:guiding_star",
+        "base:shieldbearer",
+        "base:study"
       ]
     },
     {
@@ -2124,8 +2222,8 @@
         }
       ],
       "support_cards": [
-        "base:night_watch",
-        "base:watchful_sentry"
+        "base:undying_watchman",
+        "base:watch_bell_tower"
       ],
       "homeland": "Greyhollow",
       "playstyle": "control",
@@ -2136,6 +2234,12 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:cairn_keeper",
+        "base:hibernate",
+        "base:hoarfrost_bulwark",
+        "base:mourning_knight"
       ]
     },
     {
@@ -2243,8 +2347,8 @@
         }
       ],
       "support_cards": [
-        "base:banner_squire",
-        "base:forward_march"
+        "base:veteran_sergeant",
+        "base:orders_from_above"
       ],
       "homeland": "Harrowgate",
       "playstyle": "aggro",
@@ -2255,6 +2359,12 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:banner_captain",
+        "base:line_captain",
+        "base:shieldwall_recruit",
+        "base:ward"
       ]
     },
     {
@@ -2362,8 +2472,8 @@
         }
       ],
       "support_cards": [
-        "base:junk_rat",
-        "base:rummage"
+        "base:junk_golem",
+        "base:scrap_cannon"
       ],
       "homeland": "Scraphollow",
       "playstyle": "combo",
@@ -2374,6 +2484,11 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:brute",
+        "base:rubble_golem",
+        "base:strip_for_parts"
       ]
     },
     {
@@ -2479,8 +2594,8 @@
         }
       ],
       "support_cards": [
-        "base:mask_carver",
-        "base:thornwild_elk"
+        "base:bear_mask_guardian",
+        "base:spirit_of_the_wild"
       ],
       "homeland": "Thornwild",
       "playstyle": "midrange",
@@ -2491,6 +2606,11 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:overgrowth",
+        "base:thornback_boar",
+        "base:wild_stampede"
       ]
     },
     {
@@ -2596,8 +2716,8 @@
         }
       ],
       "support_cards": [
-        "base:hearth_guard",
-        "base:warm_meal"
+        "base:oak_mother",
+        "base:hold_together"
       ],
       "homeland": "Hollowmere",
       "playstyle": "control",
@@ -2609,6 +2729,12 @@
         "base:syn_healing",
         "base:syn_spells",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:herbwife",
+        "base:scarred_veteran",
+        "base:troll",
+        "base:unbroken_promise"
       ]
     },
     {
@@ -2714,8 +2840,8 @@
         }
       ],
       "support_cards": [
-        "base:margin_scribbler",
-        "base:hush_warden"
+        "base:erasure_scholar",
+        "base:burn_the_library"
       ],
       "homeland": "The Hushed Stacks",
       "playstyle": "combo",
@@ -2727,6 +2853,11 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:ink_wraith",
+        "base:lexicon_automaton",
+        "base:scribe"
       ]
     },
     {
@@ -2832,8 +2963,8 @@
         }
       ],
       "support_cards": [
-        "base:kindling_acolyte",
-        "base:ember_pilgrim"
+        "base:pyre_keeper",
+        "base:rekindle"
       ],
       "homeland": "Embervault",
       "playstyle": "combo",
@@ -2844,6 +2975,12 @@
       "synergies": [
         "base:syn_death",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:fen_revenant",
+        "base:flicker_moth",
+        "base:lantern_warden",
+        "base:second_dawn"
       ]
     }
   ]

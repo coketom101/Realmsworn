@@ -12,8 +12,8 @@
       "signature_relic": "base:relic_copper_lancet",
       "unlock": {},
       "support_cards": [
-        "base:spring_warden",
-        "base:poultice"
+        "base:spring_guardian",
+        "base:second_wind"
       ],
       "level_rewards": [
         {
@@ -128,6 +128,13 @@
       "synergies": [
         "base:syn_healing",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:hearth_guard",
+        "base:herbwife",
+        "base:scalding_draught",
+        "base:tidewell_rite",
+        "base:village_lookout"
       ]
     },
     {
@@ -141,8 +148,8 @@
       "signature_relic": "base:relic_harbour_logbook",
       "unlock": {},
       "support_cards": [
-        "base:tide_pilot",
-        "base:salt_cache"
+        "base:homecoming_captain",
+        "base:ebb_and_flow"
       ],
       "level_rewards": [
         {
@@ -258,6 +265,11 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:homecoming_feast",
+        "base:lantern_ghost",
+        "base:pearl_diver"
       ]
     },
     {
@@ -273,8 +285,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "base:tidecell_novice",
-        "base:drowned_choir"
+        "base:deep_leviathan",
+        "base:sink_the_past"
       ],
       "level_rewards": [
         {
@@ -390,6 +402,12 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:barnacle_brute",
+        "base:barnacled_abbot",
+        "base:low_tide_prayer",
+        "base:salvage_the_wreck"
       ]
     }
   ]

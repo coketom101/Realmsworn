@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:graviton_sentry",
-        "beyond:event_horizon"
+        "beyond:orbit_keeper",
+        "beyond:collapse"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,13 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -139,8 +146,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:void_larva",
-        "beyond:hold_the_feast"
+        "beyond:void_gorger",
+        "beyond:feast_on_stars"
       ],
       "level_rewards": [
         {
@@ -237,6 +244,13 @@
       "synergies": [
         "base:syn_giants",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -259,8 +273,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:vat_tender",
-        "beyond:growth_serum"
+        "beyond:hundred_hands",
+        "beyond:mirror_serum"
       ],
       "level_rewards": [
         {
@@ -357,6 +371,13 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

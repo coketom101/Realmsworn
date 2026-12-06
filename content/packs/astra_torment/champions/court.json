@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:mourning_maid",
-        "astra_torment:sorrows_grasp"
+        "astra_torment:lament_widow",
+        "astra_torment:drowning_grief"
       ],
       "level_rewards": [
         {
@@ -119,6 +119,16 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "astra_torment:hall_of_lament",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_collector",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_throne",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     },
     {
@@ -141,8 +151,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:marionette",
-        "astra_torment:sever"
+        "astra_torment:theatre_owner",
+        "astra_torment:grand_performance"
       ],
       "level_rewards": [
         {
@@ -239,6 +249,16 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_harvester",
+        "astra_torment:torment_inquisitor",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden",
+        "astra_torment:velvet_curtain"
       ]
     },
     {
@@ -261,8 +281,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:spiteful_page",
-        "astra_torment:open_the_gates"
+        "astra_torment:vengeance_knight",
+        "astra_torment:open_wounds"
       ],
       "level_rewards": [
         {
@@ -359,6 +379,15 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:hall_of_grievances",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_colossus",
+        "astra_torment:torment_harvester",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     },
     {
@@ -381,8 +410,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:cauldron_imp",
-        "astra_torment:witch_light"
+        "astra_torment:coven_elder",
+        "astra_torment:witch_curse"
       ],
       "level_rewards": [
         {
@@ -479,6 +508,15 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:crones_hut",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_collector",
+        "astra_torment:torment_decision",
+        "astra_torment:torment_temple",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     },
     {
@@ -500,8 +538,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:axe_apprentice",
-        "astra_torment:notched_axe"
+        "astra_torment:grim_headsman",
+        "astra_torment:public_execution"
       ],
       "level_rewards": [
         {
@@ -598,6 +636,16 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "astra_torment:the_scaffold",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_inquisitor",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_retribution",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     }
   ]

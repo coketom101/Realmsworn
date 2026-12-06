@@ -39,13 +39,13 @@ func exp1_game(d):
 
 func test_exp1_batch1_roster():
 	var d = bundled_db()
-	var sizes = {"wynn": 27, "twins": 28, "orrin": 28}
+	var sizes = {"wynn": 20, "twins": 22, "orrin": 20}   # starting decks cut to about 20 (tools/smaller_decks.py)
 	for key in sizes:
 		var cid = "expansion1:champ_" + key
 		check(d.champions.has(cid), "champion " + cid)
 		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() == sizes[key] and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.size() <= 23 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
 	check(not db.champions.has("expansion1:champ_wynn"), "expansion champions are not in the base game")
 	completed = true
@@ -139,7 +139,7 @@ func test_exp1_batch2_roster():
 		var cid = "expansion1:champ_" + key
 		check(d.champions.has(cid), "champion " + cid)
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() == 27 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.size() <= 23 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
 	completed = true
 
@@ -270,7 +270,7 @@ func test_exp1_batch3_roster():
 		var cid = "expansion1:champ_" + key
 		check(d.champions.has(cid), "champion " + cid)
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() == 27 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.size() <= 23 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
 	completed = true
 

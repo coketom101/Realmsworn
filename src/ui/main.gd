@@ -3553,7 +3553,7 @@ func _fill_hand(box):
 	# the hand sits low, partly below the screen's edge, like cards held in front of you: a card under the pointer
 	# rises all the way out (HAND_LIFT) so it can be read in full
 	var holder = Control.new()
-	holder.custom_minimum_size = Vector2(0, 96)
+	holder.custom_minimum_size = Vector2(0, 84 if UITheme.touch else 96)   # phones: the table and bar need the height
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
@@ -4198,6 +4198,15 @@ func screenshot_setup(scenario):
 			toggle_battle_menu()
 		"mulligan":
 			start_game("base:enc_hours", 21)
+		"map_preview", "map_drawer":
+			# the map with a battle's preview open, or with the run panel's drawer open
+			screenshot_setup("map")
+			if scenario == "map_preview":
+				var battles = run.adventure()["nodes"].filter(func(n): return n["type"] in ["encounter", "elite", "boss"] and not run.is_hidden(n))
+				if not battles.is_empty():
+					adventure_ui.open_stop_preview(battles[0]["id"])
+			else:
+				adventure_ui.toggle_drawer()
 		"mulligan_swap":
 			# two cards marked to go back
 			start_game("base:enc_hours", 21)

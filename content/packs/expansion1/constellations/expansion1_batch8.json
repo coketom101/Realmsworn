@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Opening Beat I",
+          "name": "1 Star: Opening Beat",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Encore",
+          "name": "4 Stars: Endless Song",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Pounding Hearts",
+          "name": "5 Stars: War Dance",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:crowds_roar"
-            ],
             "powers": [
               "expansion1:star_kesh_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:kesh",
+                "item": "expansion1:sig_kesh"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Endless Song",
+          "name": "6 Stars: The Whole Pit Sings",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Almanac I",
+          "name": "1 Star: Almanac",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bountiful",
+          "name": "4 Stars: Quick Seasons",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Deep Winter",
+          "name": "5 Stars: Harvest Folk",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:harvest_feast"
-            ],
             "powers": [
               "expansion1:star_almer_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:almer",
+                "item": "expansion1:sig_almer"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Year-Keeper",
+          "name": "6 Stars: The Year Turns",
           "kind": "star",
           "star": 6,
           "x": 5,

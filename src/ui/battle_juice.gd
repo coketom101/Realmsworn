@@ -597,7 +597,7 @@ static func hold_banner(banner, delay, punch):
 		if old != null and old.is_valid():
 			old.kill()
 	banner.modulate.a = 0.0
-	banner.scale = Vector2(1.6, 1.6) if punch else Vector2.ONE
+	banner.scale = Vector2(1.18, 1.18) if punch else Vector2.ONE   # the result fills the screen: a small punch
 	var t = _tw(banner)
 	t.tween_interval(delay)
 	t.set_parallel(true)

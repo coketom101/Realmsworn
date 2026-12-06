@@ -1552,6 +1552,9 @@ func _param(kind, v, extra, depth):
 		"rule_keyword":
 			if not Vocab.KEYWORD_RULES.has(v) and not _is_keyword(v, extra):
 				_err("unknown keyword " + str(v))
+		"trigger":
+			if not Vocab.TRIGGERS.has(v):
+				_err("unknown trigger " + str(v))
 		"rule_side":
 			if not v in ["allies", "enemies"]:
 				_err("on must be allies or enemies")

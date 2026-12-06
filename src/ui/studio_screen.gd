@@ -1653,6 +1653,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 		"rule_keyword":
 			var kws = Vocab.KEYWORD_RULES.keys() + db().keywords.keys()
 			_option(row, kws, d.get(name, "impact"), func(x): d[name] = x; commit())
+		"trigger":
+			_labeled_option(row, Vocab.TRIGGERS.keys(), Vocab.TRIGGERS, d.get(name, "ally_survives_damage"), func(x): d[name] = x; commit())
 		"rule_side":
 			_option(row, ["allies", "enemies"], d.get(name, "allies"), func(x): d[name] = x; commit())
 		"subtype":

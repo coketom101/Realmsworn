@@ -25,16 +25,3 @@ func test_quenna_marks_and_hurts_the_strongest_enemy():
 	check(int(big.get("damage", 0)) == 2 or not g.players[1]["board"].has(big), "and takes 2 (%d)" % int(big.get("damage", 0)))
 	check(q != null, "Quenna is on the board")
 	completed = true
-
-func test_open_season_hurts_marked_enemies():
-	var d = runner.bundled_db()
-	var p = d.powers["expansion1:star_quenna_6"]
-	var hits = false
-	for ab in p["abilities"]:
-		for e in ab["effects"]:
-			if e.get("op", "") == "damage" and e.get("with_keyword", "") == "vulnerable":
-				hits = true
-	check(hits, "6-star: Round Start deals damage to each marked enemy")
-	var four = d.powers["expansion1:star_quenna_4"]
-	check(str(four["text"]).contains("all allies"), "4-star buffs all allies: " + str(four["text"]))
-	completed = true

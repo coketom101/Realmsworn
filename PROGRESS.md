@@ -2257,3 +2257,44 @@ started 0.39 about two hours earlier, when 0.39 was the newest, so the next star
   automatic check against the live release (as=0.39 auto=120: asks, offers 0.40; auto=5: asks nothing).
 - 0.39 and 0.40 keep the old rule, so the first update away from them may still need Check now (KNOWN_ISSUES.md).
 
+## Star powers rebuilt, batch 1: base champions (2026-12-06, thread "Rewrite star powers for all champions", overhaul Phase 2)
+- tools/star_rewrite.py (framework, apply/--check/--list) + one design module per pack (tools/star_rewrite_base.py now;
+  _exp1, _beyond, _astra follow). It rewrites the six star powers of every listed champion in place by id, renames
+  the constellation nodes and writes the signature items. Run it LAST, after any script that rewrites star powers or
+  constellations (star_powers_rework, star_uniqueness_pass, balance_astralab, beyond_batchN...).
+- Style (Thomas approved the six examples, 08:29): 1/3-star = level-up head start + an engine (3 replaces 1), 2-star =
+  Game Start +1 mana gem + a small perk, 4-star = a rule change of the champion's mechanic, 5-star = a signature card
+  item on the champion card (keyword + stats, `<pack>:sig_<champion>`) + an ongoing team effect (replaces the old
+  "when summoned grant +1|+1 and a keyword" stars and the 5-star champion draw cards), 6-star = capstone.
+- Engine words: op echo, op share_keywords, op mirror_strongest, `max_power` filter, keyword rules frostbite.shatter and
+  deep.threshold (EFFECT_ENGINE.md). Tests tests/suites/star_rewrite.gd, tests/test_star_rewrite.py.
+- tools/star_uniqueness_pass.py now skips rewritten champions; tools/uncap_pass.py covers their star powers
+  (no per-round caps except triggered draws).
+
+## Test run split into three parts on GitHub (polish thread, 2026-12-06)
+The Godot suite passed 31,000 checks and one process no longer fitted in a GitHub runner's memory: the job was killed
+(exit 143, "runner received a shutdown signal") on main and on every pull request, and once hung for 40 minutes with
+no log. tests/run_tests.gd now takes `TEST_SHARD=<part>/<parts>` (its own tests are dealt out one by one, the suite
+files one file at a time, in name order) and prints its peak memory; tests.yml runs three parts side by side
+("Godot tests (part N of 3)") and keeps the required check "Godot headless test suite" as a summary job that is green
+only when every part passed. tests/suites/test_shards.gd checks that the parts cover every entry exactly once.
+
+## 0.40 phone playtest: hand, spells, result screen, battle stops (2026-12-06)
+- Hand at a glance: each resting hand card shows its name on a ribbon under the cost gem (fitted to the part the next
+  card leaves uncovered) and units their Power|Health; spells, equipment and landmarks get a ribbon in their own colour
+  and a tag ("BURST SPELL", "EQUIPMENT", "LANDMARK"). src/ui/hand_peek.gd; hidden while the card is lifted. The
+  spell keystone on every card frame is bigger and filled with its speed colour.
+- A hovered hand card rises far enough to show whole (HAND_LIFT 108, touch 118); the hover panel's card is bigger
+  (250x350, touch 296x414).
+- Touch layout: a tap on a hand card opens the full card view with PLAY (CardZoom action; main.hand_tap_shows_card,
+  open_hand_card, hand_action, use_hand_card). Drag still plays at once; the opening hand and a card picked for
+  targets keep their taps; Settings > Controls "Tapping a card in your hand" (hand_tap: details/play). Keys and
+  mouse clicks play as before.
+- Result screen (TableMoments.ResultScreen) covers the whole screen, edge margins too, with the feats in their own
+  row (FLAWLESS from result_of, DOUBLE KILL... from the last move's callouts via add_feat, kept across redraws in
+  main.end_feats) and its own buttons (main.result_actions: CONTINUE/RESULTS, AGAIN + MAIN MENU, BRACKET...). No
+  floating callout or combo counter over it any more; the banner punch is 1.18x.
+- Adventure map: an open stop is entered at once; a battle further on still shows its preview; Settings > Gameplay
+  "Battle details before going in" (stop_preview, off) brings the box back for open battles.
+- Tools: tools/hand_shot.gd (rest/hover/tap, spells), tools/feel_video.gd (movie writer demo). Tests:
+  tests/suites/phone_hand_result.gd, poc_adventure_feel (preview with the setting on).

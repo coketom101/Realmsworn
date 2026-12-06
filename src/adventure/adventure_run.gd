@@ -1282,9 +1282,10 @@ func _pool(kind, pool_name):
 	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics", "item": "items", "upgrade": "upgrades"}[kind]
 	if kind in ["item", "upgrade"] and not pools.has(key):
 		# by default upgrade stops use the items marked "archetype": "upgrade", and item rewards everything else
-		# bonus-star items (archetype "bonus_star") only come from bonus stars
+		# bonus-star items (archetype "bonus_star") only come from bonus stars, signature star items
+		# (archetype "star_signature", tools/star_rewrite.py) only from 5-stars
 		var all = db.items.keys().filter(func(id): return (db.items[id].get("archetype", "") == "upgrade") == (kind == "upgrade") \
-			and db.items[id].get("archetype", "") != "bonus_star")
+			and not db.items[id].get("archetype", "") in ["bonus_star", "star_signature"])
 		all.sort()
 		return all
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):

@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Quick Hands I",
+          "name": "1 Star: Quick Hands",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Sticky Fingers",
+          "name": "4 Stars: Light Fingers",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Queen of Thieves",
+          "name": "5 Stars: Spoils",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:grand_heist"
-            ],
             "powers": [
               "expansion1:star_tansy_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:tansy",
+                "item": "expansion1:sig_tansy"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Called Blades I",
+          "name": "1 Star: Called Blades",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Edge of the Veil",
+          "name": "5 Stars: Bladesworn",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,11 +351,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:storm_of_edges"
-            ],
             "powers": [
               "expansion1:star_seren_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:seren",
+                "item": "expansion1:sig_seren"
+              }
             ]
           }
         },
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Stoked I",
+          "name": "1 Star: Stoked",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Forgeheart",
+          "name": "4 Stars: Banked Fire",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Living Furnace",
+          "name": "5 Stars: Forge Brothers",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,11 +596,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:cinder_ram"
-            ],
             "powers": [
               "expansion1:star_brannoc_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:brannoc",
+                "item": "expansion1:sig_brannoc"
+              }
             ]
           }
         },
@@ -735,7 +744,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Green Thumb I",
+          "name": "1 Star: Green Thumb",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -793,7 +802,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Overgrowth",
+          "name": "4 Stars: Rot Deepens",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -819,7 +828,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: The Turning Season",
+          "name": "5 Stars: Garden Hour",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -832,11 +841,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:heartwood_giant"
-            ],
             "powers": [
               "expansion1:star_oriel_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:oriel",
+                "item": "expansion1:sig_oriel"
+              }
             ]
           }
         },

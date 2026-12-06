@@ -3,9 +3,48 @@
   "powers": [
     {
       "id": "expansion1:star_tansy_1",
-      "name": "Quick Hands I",
+      "name": "Quick Hands",
       "rarity": "legendary",
-      "text": "Game Start: Filch 2 from the top of the enemy deck.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy",
+      "text": "Game Start: Steal the top card of the enemy deck and count 1 stolen card toward my level-up. When you steal a card, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "cards_stolen",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tansy_3",
+      "name": "Quick Hands III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy",
+      "text": "Game Start: Steal the top 2 cards of the enemy deck and count 2 stolen cards toward my level-up. When you steal a card, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -14,84 +53,36 @@
               "op": "steal_card",
               "from": "deck",
               "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tansy"
-    },
-    {
-      "id": "expansion1:star_tansy_3",
-      "name": "Quick Hands III",
-      "rarity": "legendary",
-      "text": "Game Start: Filch 3 from the top of the enemy deck. Round Start: Filch 1 from the top of the enemy deck if you have 2 or fewer cards in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
+            },
             {
-              "op": "steal_card",
-              "from": "deck",
-              "amount": 3
+              "op": "add_counter",
+              "counter": "cards_stolen",
+              "amount": 2
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "you_steal",
           "effects": [
             {
-              "op": "steal_card",
-              "from": "deck",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": "<=",
-              "right": 2
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tansy"
+      ]
     },
     {
       "id": "expansion1:star_tansy_6",
       "name": "Grand Larceny",
       "rarity": "legendary",
-      "text": "Cards you steal cost 2 less. Round Start: If Tansy has levelled up, Filch 1 from the top of the enemy deck.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy",
+      "text": "Cards you steal cost 2 less. Round Start: Steal the top card of the enemy deck.",
       "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "steal_card",
-              "from": "deck",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:tansy_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:tansy_3"
-                }
-              ]
-            }
-          ]
-        },
         {
           "trigger": "you_steal",
           "effects": [
@@ -100,25 +91,27 @@
               "cards": "newest_hand_card",
               "amount": 2
             }
-          ],
-          "conditions": [
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
-              "type": "not",
-              "condition": {
-                "type": "event_unit_is_ally"
-              }
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tansy"
+      ]
     },
     {
       "id": "expansion1:star_seren_1",
-      "name": "Called Blades I",
+      "name": "Called Blades",
       "rarity": "legendary",
-      "text": "Game Start: Create a Glinting Cut in hand. The first time an ally attacks each round, Volley 1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_seren",
+      "text": "Game Start: Create a Glinting Cut in hand and count 2 Spectral Blades toward my level-up. Your Spectral Blades have +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -126,82 +119,23 @@
             {
               "op": "create",
               "card": "base:glinting_cut"
+            },
+            {
+              "op": "add_counter",
+              "counter": "volley_units",
+              "amount": 2
             }
           ]
         },
         {
-          "trigger": "ally_attacks",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "volley",
-              "count": 1
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_seren"
-    },
-    {
-      "id": "expansion1:star_seren_3",
-      "name": "Called Blades III",
-      "rarity": "legendary",
-      "text": "Game Start: Create 2 Glinting Cuts in hand. The first time an ally attacks each round, Volley 2.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:glinting_cut",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "volley",
-              "count": 2
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_seren"
-    },
-    {
-      "id": "expansion1:star_seren_6",
-      "name": "Storm of Edges",
-      "rarity": "legendary",
-      "text": "When an ally attacks, Volley 1 (three times each round). When a Spectral Blade strikes the enemy Nexus, deal 1 more to it.",
-      "abilities": [
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "volley",
-              "count": 1
-            }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
-        },
-        {
-          "trigger": "ally_strikes_nexus",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -211,15 +145,81 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_seren_3",
+      "name": "Called Blades III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_seren"
+      "champion": "expansion1:champ_seren",
+      "text": "Game Start: Create a Glinting Cut in hand and count 4 Spectral Blades toward my level-up. Your Spectral Blades have +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glinting_cut"
+            },
+            {
+              "op": "add_counter",
+              "counter": "volley_units",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:volley_blade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_seren_6",
+      "name": "Storm of Edges",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_seren",
+      "text": "When your champion attacks, Volley 3.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expansion1:star_brannoc_1",
-      "name": "Stoked I",
+      "name": "Stoked",
       "rarity": "legendary",
-      "text": "Game Start: Count 2 keyword stacks toward Brannoc's level-up. Round Start: Grant your strongest ally 1 Ember.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brannoc",
+      "text": "Game Start: Count 2 keyword stacks toward my level-up. Round Start: Grant your strongest ally 1 Ember.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -242,15 +242,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_brannoc"
+      ]
     },
     {
       "id": "expansion1:star_brannoc_3",
       "name": "Stoked III",
       "rarity": "legendary",
-      "text": "Game Start: Count 3 keyword stacks toward Brannoc's level-up. Round Start: Grant your strongest ally 2 Ember.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brannoc",
+      "text": "Game Start: Count 4 keyword stacks toward my level-up. Round Start: Grant your strongest ally 2 Ember.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -258,7 +258,7 @@
             {
               "op": "add_counter",
               "counter": "stacks_added",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -273,15 +273,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_brannoc"
+      ]
     },
     {
       "id": "expansion1:star_brannoc_6",
       "name": "Wildfire",
       "rarity": "legendary",
-      "text": "Round Start: Grant all allies 1 Ember. The first time each round an ally strikes the enemy Nexus, grant all allies 1 Sunder.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brannoc",
+      "text": "Round Start: Grant all allies 1 Ember and 1 Sunder.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -291,32 +291,24 @@
               "target": "all_allies",
               "keyword": "ember",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_strikes_nexus",
-          "effects": [
+            },
             {
               "op": "add_stacks",
               "target": "all_allies",
               "keyword": "sunder",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_brannoc"
+      ]
     },
     {
       "id": "expansion1:star_oriel_1",
-      "name": "Green Thumb I",
+      "name": "Green Thumb",
       "rarity": "legendary",
-      "text": "Game Start: Count 2 keyword stacks toward Oriel's level-up and create a Seedling Sprite in hand.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_oriel",
+      "text": "Game Start: Count 2 keyword stacks toward my level-up. When you summon an ally, grant it 1 Bloom.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -325,22 +317,29 @@
               "op": "add_counter",
               "counter": "stacks_added",
               "amount": 2
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
             {
-              "op": "create",
-              "card": "base:seedling_sprite"
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "bloom",
+              "amount": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_oriel"
+      ]
     },
     {
       "id": "expansion1:star_oriel_3",
       "name": "Green Thumb III",
       "rarity": "legendary",
-      "text": "Game Start: Count 3 keyword stacks toward Oriel's level-up and create a Seedling Sprite in hand. Round Start: Grant your weakest ally 1 Bloom.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_oriel",
+      "text": "Game Start: Count 4 keyword stacks toward my level-up. When you summon an ally, grant it 1 Bloom and +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -348,69 +347,57 @@
             {
               "op": "add_counter",
               "counter": "stacks_added",
-              "amount": 3
-            },
-            {
-              "op": "create",
-              "card": "base:seedling_sprite"
+              "amount": 4
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "weakest_ally",
+              "target": "event_unit",
               "keyword": "bloom",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_oriel"
+      ]
     },
     {
       "id": "expansion1:star_oriel_6",
       "name": "The Long Season",
       "rarity": "legendary",
-      "text": "Round Start: Each ally with Bloom gains 1 more Bloom and each enemy with Wither gains 1 more Wither. Then grant your weakest ally 1 Bloom and give the strongest enemy 1 Wither.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_oriel",
+      "text": "Round Start: Give every enemy 1 Wither, and every enemy with Wither 1 more.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "all_allies",
-              "keyword": "bloom",
-              "duration": "permanent",
-              "with_keyword": "bloom"
-            },
-            {
-              "op": "grant_keyword",
+              "op": "add_stacks",
               "target": "all_enemies",
               "keyword": "wither",
-              "duration": "permanent",
-              "with_keyword": "wither"
-            },
-            {
-              "op": "add_stacks",
-              "target": "weakest_ally",
-              "keyword": "bloom",
               "amount": 1
             },
             {
               "op": "add_stacks",
-              "target": "strongest_enemy",
+              "target": "all_enemies",
               "keyword": "wither",
-              "amount": 1
+              "amount": 1,
+              "with_keyword": "wither"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_oriel"
+      ]
     }
   ]
 }

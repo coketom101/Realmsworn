@@ -324,6 +324,9 @@ func _hover(on):
 	if held:
 		return
 	var motion = not UITheme.reduced_motion
+	var peek = get_node_or_null("HandPeek")   # a hand card's name ribbon (hand_peek.gd): the lifted card shows whole
+	if peek != null:
+		peek.visible = not on
 	if lift_home != null:
 		# a hand card rises from its bottom edge so the pointer stays on it, straightens and comes to the front
 		pivot_offset = Vector2(size.x / 2, size.y)
@@ -1052,14 +1055,19 @@ func _cost_gem(c, r):
 	draw_circle(c + Vector2(-r * 0.2, -r * 0.25), r * 0.3, Color(1, 1, 1, 0.12))
 
 # The spell keystone at the top of the arch: the speed's glyph in its colour.
+# A spell's speed emblem at the top of its frame: a keystone filled with the speed's colour and its glyph in dark,
+# big enough to tell a spell from a unit at a glance (Thomas, 0.40), also on the top edge that shows in the hand.
 func _keystone(c, col):
 	var s = k()
-	var r = 7.5 * s
+	var r = 11.0 * s
+	c = c + Vector2(0, 2.0 * s)
 	var pts = PackedVector2Array([c + Vector2(-r, -r * 0.6), c + Vector2(r, -r * 0.6), c + Vector2(r * 0.7, r), c + Vector2(-r * 0.7, r)])
-	draw_colored_polygon(pts, Color("#0a0f26"))
+	draw_colored_polygon(pts, col)
 	var outline = pts.duplicate()
 	outline.append(pts[0])
-	draw_polyline(outline, col, 1.4, true)
+	draw_polyline(outline, Color("#0a0f26"), 1.6, true)
+	draw_polyline(outline, Color(col.lightened(0.5), 0.9), 0.8, true)
+	col = Color("#0a0f26")
 	var g = c + Vector2(0, r * 0.15)
 	var gr = r * 0.55
 	match speed():
@@ -1072,9 +1080,9 @@ func _keystone(c, col):
 			draw_colored_polygon(star, col)
 		"fast":    # two chevrons
 			for dx in [-gr * 0.45, gr * 0.35]:
-				draw_polyline(PackedVector2Array([g + Vector2(dx - gr * 0.3, -gr * 0.7), g + Vector2(dx + gr * 0.35, 0), g + Vector2(dx - gr * 0.3, gr * 0.7)]), col, 1.6 * s, true)
+				draw_polyline(PackedVector2Array([g + Vector2(dx - gr * 0.3, -gr * 0.7), g + Vector2(dx + gr * 0.35, 0), g + Vector2(dx - gr * 0.3, gr * 0.7)]), col, 2.2 * s, true)
 		"focus":   # a ring with a dot
-			draw_arc(g, gr * 0.8, 0, TAU, 20, col, 1.4 * s, true)
+			draw_arc(g, gr * 0.8, 0, TAU, 20, col, 2.0 * s, true)
 			draw_circle(g, gr * 0.3, col)
 		_:         # slow: an hourglass
 			draw_colored_polygon(PackedVector2Array([g + Vector2(-gr * 0.7, -gr * 0.8), g + Vector2(gr * 0.7, -gr * 0.8), g]), col)

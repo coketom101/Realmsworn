@@ -42,7 +42,10 @@
       "art": {
         "motif": "eye",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "expansion1:tansy_2",
@@ -103,7 +106,10 @@
         "counter": "cards_stolen",
         "at_least": 9,
         "into": "expansion1:tansy_3"
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "expansion1:seren",
@@ -134,7 +140,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "expansion1:seren_2",
@@ -169,7 +178,10 @@
         "counter": "volley_units",
         "at_least": 12,
         "into": "expansion1:seren_3"
-      }
+      },
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "expansion1:brannoc",
@@ -204,7 +216,10 @@
       "art": {
         "motif": "anvil",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "expansion1:brannoc_2",
@@ -250,7 +265,10 @@
         "counter": "stacks_added",
         "at_least": 20,
         "into": "expansion1:brannoc_3"
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "expansion1:oriel",
@@ -294,7 +312,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:oriel_2",
@@ -336,7 +357,10 @@
         "counter": "stacks_added",
         "at_least": 20,
         "into": "expansion1:oriel_3"
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     }
   ]
 }

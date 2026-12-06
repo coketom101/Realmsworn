@@ -1,6 +1,7 @@
 extends "res://tests/suite.gd"
 # Star power rework (2026-12-04): every main star of every champion carries a star power
 # (tools/star_powers_rework.py for base and Expansion 1, tools/balance_astralab.py for the Astralab packs).
+const Effects = preload("res://src/engine/effects.gd")
 
 func bundled_db():
 	return runner.bundled_db()
@@ -51,62 +52,36 @@ func test_two_star_gives_a_mana_gem():
 	check(x.players[0]["gems"] == 3, "two gem powers stack (%d)" % x.players[0]["gems"])
 	completed = true
 
-func test_five_star_brings_the_champion_early():
-	var d = bundled_db()
-	var g = _game(d, ["base:star_kael_5"], ["base:kael"])
-	var kael = -1
-	for i in range(g.players[0]["hand"].size()):
-		if d.base_of(g.players[0]["hand"][i]) == "base:kael":
-			kael = i
-	check(kael >= 0, "Game Start: Kael is drawn from the deck")
-	if kael >= 0:
-		check(g.card(g.players[0]["hand"][kael])["cost"] == d.cards["base:kael"]["cost"] - 1, "and costs 1 less")
-	var u = g.summon(0, "base:kael")
-	g._resolve_events()
-	g._settle()
-	check(g.power_of(u) == d.cards["base:kael"]["power"] + 1 and g.has_kw(u, "quick_attack"), "summoned champions get +1|+1 and Quick Attack")
-	var f = g.summon(0, "base:recruit")
-	g._resolve_events()
-	check(g.power_of(f) == d.cards["base:recruit"]["power"], "followers don't")
-	completed = true
-
 func test_head_starts_count_toward_level_ups():
 	var d = bundled_db()
 	var g = _game(d, ["base:star_veyra_3", "base:star_varek_3", "expansion1:star_dain_3"])
 	var c = g.players[0]["counters"]
 	check(int(c.get("allies_survived_damage", 0)) == 2, "Veyra: 2 survivals counted")
 	check(int(c.get("pride", 0)) == 2, "Varek: 2 Pride")
-	check(int(c.get("rivals_defeated", 0)) == 1, "Dain: 1 Rival counted")
+	check(int(c.get("rivals_defeated", 0)) == 2, "Dain: 2 Rivals counted")
 	completed = true
 
 func test_four_star_rules():
+	# The base champions' 4-stars were rebuilt in the overhaul (tools/star_rewrite.py).
 	var d = bundled_db()
-	# Kettu: big units get +2|+2.
+	# Kettu: playing a unit that costs 6 or more gains a mana gem.
 	var g = _game(d, ["base:star_kettu_4"])
 	for pl in g.players:
-		pl["gems"] = 10
+		pl["gems"] = 8
 		pl["mana"] = 10
 	g.players[0]["hand"] = ["base:barrowback_titan"]
 	g.priority = 0
 	check(g.apply({"type": "play", "player": 0, "index": 0}), "Titan played")
 	g.apply({"type": "pass", "player": 1})
 	g._settle()
-	var titan = g.players[0]["board"].filter(func(u): return u["card"] == "base:barrowback_titan")
-	check(titan.size() == 1 and g.power_of(titan[0]) == d.cards["base:barrowback_titan"]["power"] + 2, "Stone Patience: +2|+2 on a 6+ cost unit")
-	# Caius: the first spell each round is cast again.
+	check(g.players[0]["gems"] == 9, "Kettu's 4-star: a 9-cost unit gains a mana gem (%d)" % g.players[0]["gems"])
+	# Caius: cards you create cost 1 less.
 	var h = _game(d, ["base:star_caius_4"])
-	for pl in h.players:
-		pl["gems"] = 10
-		pl["mana"] = 10
-	var e = h.summon(1, "base:troll")
-	h.events.clear()
-	var before = e["health"] - e.get("damage", 0)
-	h.players[0]["hand"] = ["base:bolt"]
-	h.priority = 0
-	h.apply({"type": "play", "player": 0, "index": 0, "target": e["uid"]})
-	h.apply({"type": "pass", "player": 1})
-	h._settle()
-	check(e.get("damage", 0) >= 2 or not h.players[1]["board"].has(e), "Lens Storm: Bolt hits twice (%d damage)" % e.get("damage", 0))
+	h.players[0]["hand"] = []
+	Effects.run(h, {"op": "create", "card": "base:barrowback_titan"}, {"player": 0, "source": -1})
+	h._resolve_events()
+	var made = h.players[0]["hand"].filter(func(id): return d.base_of(id) == "base:barrowback_titan")
+	check(made.size() == 1 and h.card(made[0])["cost"] == d.cards["base:barrowback_titan"]["cost"] - 1, "Caius's 4-star: a created card costs 1 less")
 	completed = true
 
 func _bot_game(d, champ, seed_value):

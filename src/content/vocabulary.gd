@@ -70,7 +70,7 @@ const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # "stacks" (more stacks each time some are added); "spells" is no keyword: your spells' damage and drain.
 const KEYWORD_RULES = {"impact": ["damage"], "corrupted": ["damage"], "wither": ["amount"], "gloom": ["power", "threshold", "spell_damage"],
 	"tough": ["amount"], "fury": ["power", "health"], "lifesteal": ["extra"], "regeneration": ["grow"], "overwhelm": ["extra"],
-	"vulnerable": ["damage"], "frostbite": ["damage"], "stun": ["damage"], "ephemeral": ["power"], "barrier": ["power"], "spells": ["damage"]}
+	"vulnerable": ["damage"], "frostbite": ["damage", "shatter"], "stun": ["damage"], "ephemeral": ["power"], "barrier": ["power"], "spells": ["damage"], "deep": ["threshold"]}
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
 	"hand": "the cards in your hand", "hand_units": "the units in your hand", "hand_spells": "the spells in your hand",
@@ -90,16 +90,16 @@ const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at 
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
-	"damage": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
-	"heal": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
+	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
+	"heal": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
-	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
+	"buff": {"params": {"target": "target", "max_power": "value", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
-	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
+	"grant_keyword": {"params": {"target": "target", "max_power": "value", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
 	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
-	"frostbite": {"params": {"target": "target"}, "required": ["target"], "text": "Frostbite {target}"},
-	"stun": {"params": {"target": "target"}, "required": ["target"], "text": "Stun {target}"},
-	"kill": {"params": {"target": "target"}, "required": ["target"], "text": "Kill {target}"},
+	"frostbite": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Frostbite {target}"},
+	"stun": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Stun {target}"},
+	"kill": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Kill {target}"},
 	"silence": {"params": {"target": "target"}, "required": ["target"], "text": "Silence {target}"},
 	"recall": {"params": {"target": "target"}, "required": ["target"], "text": "Recall {target}"},
 	"obliterate": {"params": {"target": "target"}, "required": ["target"], "text": "Obliterate {target}"},
@@ -115,6 +115,9 @@ const OPS = {
 	"mill": {"params": {"amount": "value", "side": "side"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
 	"keyword_rule": {"params": {"keyword": "rule_keyword", "rule": "string", "amount": "value", "on": "rule_side"}, "required": ["keyword", "rule", "amount"], "text": "{on}: {keyword} {rule} +{amount} for the rest of the battle"},
 	"rally": {"params": {}, "required": [], "text": "Rally"},
+	"share_keywords": {"params": {"target": "target", "with_subtype": "subtype", "with_keyword": "keyword"}, "required": ["target"], "text": "{target} share their keywords: each gets every keyword any of them has"},
+	"mirror_strongest": {"params": {"target": "target", "with_subtype": "subtype", "with_keyword": "keyword"}, "required": ["target"], "text": "{target} take the Power, Health and keywords of your strongest matching other unit"},
+	"echo": {"params": {"trigger": "trigger", "amount": "value"}, "required": ["trigger"], "text": "For the rest of the battle, your {trigger} effects go off {amount} more time(s)"},
 	"refill_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Refill {amount} mana"},
 	"gain_gem": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} mana gem(s)"},
 	"gain_spell_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} spell mana"},
@@ -138,7 +141,7 @@ const OPS = {
 	"copy_spell": {"params": {}, "required": [], "text": "Cast a copy of that spell"},
 	"copy_to_hand": {"params": {"count": "value", "amount": "value"}, "required": [], "text": "Create {count} copy of that card in your hand, costing {amount} less"},
 	"foresee": {"params": {"amount": "value"}, "required": ["amount"], "text": "Foresee {amount} (look at the top cards of your deck and put one on top)"},
-	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
+	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
 	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},
 	"cleanse": {"params": {"target": "target"}, "required": ["target"], "text": "Cleanse {target} (remove harmful keywords, Frostbite and Stun)"},
 	"summon_copy": {"params": {"ephemeral": "bool", "without": "keyword"}, "required": [], "text": "Summon a copy of that card (Ephemeral if set, without {without})"},

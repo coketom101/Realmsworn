@@ -75,7 +75,10 @@
       "art": {
         "motif": "blade",
         "hue": 355
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:loot_iron_crown_banner",
@@ -180,7 +183,11 @@
       "art": {
         "motif": "snowflake",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "giant",
+        "rimeborn"
+      ]
     },
     {
       "id": "base:loot_still_sea_shard",
@@ -289,7 +296,11 @@
       "art": {
         "motif": "flame",
         "hue": 18
-      }
+      },
+      "subtypes": [
+        "drake",
+        "elemental"
+      ]
     },
     {
       "id": "base:loot_great_forge_heart",
@@ -382,7 +393,10 @@
       "art": {
         "motif": "skull",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:loot_leviathan_tooth",
@@ -506,7 +520,11 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "construct",
+        "celestial"
+      ]
     },
     {
       "id": "base:loot_heartwood_seed",
@@ -571,7 +589,10 @@
       "art": {
         "motif": "horns",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     }
   ]
 }

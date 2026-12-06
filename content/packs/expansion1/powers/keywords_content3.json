@@ -3,33 +3,11 @@
   "powers": [
     {
       "id": "expansion1:star_dain_1",
-      "name": "Old Grudge I",
+      "name": "Old Grudge",
       "rarity": "legendary",
-      "text": "Game Start: Create a Call Out in hand and count 1 Rival defeated toward Dain's level-up.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:call_out"
-            },
-            {
-              "op": "add_counter",
-              "counter": "rivals_defeated",
-              "amount": 1
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "expansion1:champ_dain"
-    },
-    {
-      "id": "expansion1:star_dain_3",
-      "name": "Old Grudge III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Call Out in hand and count 1 Rival defeated toward Dain's level-up. When you summon an ally with Rivalry, grant it +2|+1.",
+      "champion": "expansion1:champ_dain",
+      "text": "Game Start: Create a Call Out in hand and count 1 Rival toward my level-up. When a Rival is defeated, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -46,32 +24,62 @@
           ]
         },
         {
-          "trigger": "ally_summoned",
+          "trigger": "on_rival_defeated",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
+              "target": "ally_champions",
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
-          ],
-          "conditions": [
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dain_3",
+      "name": "Old Grudge III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dain",
+      "text": "Game Start: Create a Call Out in hand and count 2 Rivals toward my level-up. When a Rival is defeated, grant your champions +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "rivalry"
+              "op": "create",
+              "card": "base:call_out"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rivals_defeated",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_rival_defeated",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_dain"
+      ]
     },
     {
       "id": "expansion1:star_dain_6",
       "name": "Blood Feud",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 6 Rivals this battle, you win.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dain",
+      "text": "Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 10 Rivals this battle, you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -89,26 +97,29 @@
           "effects": [
             {
               "op": "win_game",
-              "reason": "a blood feud settled"
+              "reason": "the blood feud ends"
             }
           ],
           "conditions": [
             {
-              "type": "counter_at_least",
-              "counter": "rivals_defeated",
-              "value": 6
+              "type": "compare",
+              "left": {
+                "counter": "rivals_defeated"
+              },
+              "op": ">=",
+              "right": 10
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_dain"
+      ]
     },
     {
       "id": "expansion1:star_vessa_1",
-      "name": "Clutch I",
+      "name": "Clutch",
       "rarity": "legendary",
-      "text": "Game Start: Count 1 Broodling toward Vessa's level-up. The first ally you summon each round gets Brood 1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vessa",
+      "text": "Game Start: Count 1 Broodling toward my level-up. When you summon an ally other than a Broodling, grant it Brood 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -130,19 +141,25 @@
               "amount": 1
             }
           ],
-          "restriction": {
-            "per_round": 1
-          }
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is",
+                "card": "base:broodling"
+              }
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_vessa"
+      ]
     },
     {
       "id": "expansion1:star_vessa_3",
       "name": "Clutch III",
       "rarity": "legendary",
-      "text": "Game Start: Count 1 Broodling toward Vessa's level-up and create a Lay Eggs in hand. The first two allies you summon each round get Brood 1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vessa",
+      "text": "Game Start: Count 2 Broodlings toward my level-up and create a Lay Eggs in hand. When you summon an ally other than a Broodling, grant it Brood 1 and +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -150,7 +167,7 @@
             {
               "op": "add_counter",
               "counter": "broodlings",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
@@ -166,21 +183,34 @@
               "target": "event_unit",
               "keyword": "brood",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
-          "restriction": {
-            "per_round": 2
-          }
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is",
+                "card": "base:broodling"
+              }
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_vessa"
+      ]
     },
     {
       "id": "expansion1:star_vessa_6",
       "name": "Endless Hive",
       "rarity": "legendary",
-      "text": "When you summon a Broodling, give it Brood 1 and +1|+0 (so each Broodling hatches another when it dies).",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vessa",
+      "text": "When you summon a Broodling, grant it Brood 1, so each one hatches another when it dies. When a Broodling dies, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -190,12 +220,23 @@
               "target": "event_unit",
               "keyword": "brood",
               "amount": 1
-            },
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:broodling"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
+              "target": "ally_champions",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -206,15 +247,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_vessa"
+      ]
     },
     {
       "id": "expansion1:star_hallam_1",
-      "name": "Sworn Squire I",
+      "name": "Sworn Squire",
       "rarity": "legendary",
-      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hallam",
+      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath. When you summon an Oathbound ally, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -229,16 +270,34 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "oathbound"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_hallam"
+      ]
     },
     {
       "id": "expansion1:star_hallam_3",
       "name": "Sworn Squire III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath. Round Start: Grant your weakest ally Oathbound and +1|+0.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hallam",
+      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath. When you summon an Oathbound ally, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -255,32 +314,32 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "oathbound",
-              "duration": "permanent"
-            },
-            {
               "op": "buff",
-              "target": "weakest_ally",
+              "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "oathbound"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_hallam"
+      ]
     },
     {
       "id": "expansion1:star_hallam_6",
       "name": "Oath Eternal",
       "rarity": "legendary",
-      "text": "Round Start: Grant all allies Oathbound. When your champion attacks, grant your allies with Legacy +1|+1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hallam",
+      "text": "Round Start: Grant all allies Oathbound. When an Oathbound ally strikes the enemy Nexus, grant all allies +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -294,35 +353,32 @@
           ]
         },
         {
-          "trigger": "ally_attacks",
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
-              "duration": "permanent",
-              "with_keyword": "legacy"
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_is_champion"
+              "type": "event_unit_has_keyword",
+              "keyword": "oathbound"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_hallam"
+      ]
     },
     {
       "id": "expansion1:star_ebba_1",
-      "name": "First Levy I",
+      "name": "First Levy",
       "rarity": "legendary",
-      "text": "Game Start: Create a Raw Levy in hand and count 1 recruit toward Ebba's level-up.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ebba",
+      "text": "Game Start: Create a Raw Levy in hand and count 1 recruit toward my level-up. When you summon an ally, grant it +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -337,16 +393,28 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_ebba"
+      ]
     },
     {
       "id": "expansion1:star_ebba_3",
       "name": "First Levy III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Muster Horn in hand and count 2 recruits toward Ebba's level-up. Round Start: If you have 2 or fewer allies, recruit a unit that costs 2 or less.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ebba",
+      "text": "Game Start: Create a Muster Horn in hand and count 2 recruits toward my level-up. When you summon an ally, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -363,11 +431,40 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ebba_6",
+      "name": "Grand Muster",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ebba",
+      "text": "Round Start: Recruit units that cost 2 or less until you have 5 allies.",
+      "abilities": [
+        {
           "trigger": "round_start",
           "effects": [
             {
               "op": "recruit",
-              "count": 1,
+              "count": {
+                "sub": [
+                  5,
+                  {
+                    "count": "allies"
+                  }
+                ]
+              },
               "max_cost": 2
             }
           ],
@@ -377,39 +474,12 @@
               "left": {
                 "count": "allies"
               },
-              "op": "<=",
-              "right": 2
+              "op": "<",
+              "right": 5
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_ebba"
-    },
-    {
-      "id": "expansion1:star_ebba_6",
-      "name": "The Line Holds",
-      "rarity": "legendary",
-      "text": "When an ally dies, recruit a unit that costs the same or less from your deck. Twice each round.",
-      "abilities": [
-        {
-          "trigger": "ally_dies",
-          "effects": [
-            {
-              "op": "recruit",
-              "count": 1,
-              "max_cost": {
-                "event_cost": true
-              }
-            }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_ebba"
+      ]
     }
   ]
 }

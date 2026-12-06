@@ -134,7 +134,10 @@
       "art": {
         "motif": "eye",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:high_roller",
@@ -178,7 +181,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:wynn",
@@ -264,7 +270,10 @@
       "art": {
         "motif": "skull",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "expansion1:wynn_2",
@@ -351,7 +360,10 @@
         "counter": "jackpots",
         "at_least": 2,
         "into": "expansion1:wynn_3"
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "expansion1:ilka",
@@ -658,7 +670,10 @@
       "art": {
         "motif": "banner",
         "hue": 205
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:hunt_sworn_ranger",
@@ -691,7 +706,10 @@
         "motif": "claw",
         "hue": 220
       },
-      "text": "When summoned: Deal 1 to the weakest enemy. Add 1 Hunt."
+      "text": "When summoned: Deal 1 to the weakest enemy. Add 1 Hunt.",
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "expansion1:corwen",
@@ -732,7 +750,10 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:corwen_2",
@@ -844,7 +865,10 @@
         "counter": "hunt",
         "at_least": 9,
         "into": "expansion1:corwen_3"
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:wet_ink",
@@ -1114,7 +1138,10 @@
         "motif": "blade",
         "hue": 220
       },
-      "text": "When summoned: Create a Wet Ink in hand."
+      "text": "When summoned: Create a Wet Ink in hand.",
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "expansion1:salve_seal",
@@ -1156,7 +1183,10 @@
       "art": {
         "motif": "skull",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:ash_seal",
@@ -1224,7 +1254,10 @@
       "art": {
         "motif": "anvil",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:orrin",
@@ -1256,7 +1289,10 @@
       "art": {
         "motif": "spiral",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:orrin_2",
@@ -1329,7 +1365,10 @@
         "counter": "marks",
         "at_least": 12,
         "into": "expansion1:orrin_3"
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     }
   ]
 }

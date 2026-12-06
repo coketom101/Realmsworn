@@ -60,7 +60,10 @@
       "art": {
         "motif": "eye",
         "hue": 285
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:alley_fence",
@@ -88,7 +91,10 @@
       "art": {
         "motif": "eye",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:sleight_of_hand",
@@ -139,7 +145,10 @@
       "art": {
         "motif": "eye",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:grand_heist",
@@ -237,7 +246,10 @@
       "art": {
         "motif": "blade",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "base:edge_warden",
@@ -269,7 +281,10 @@
       "art": {
         "motif": "banner",
         "hue": 205
-      }
+      },
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "base:echo_duelist",
@@ -296,7 +311,10 @@
       "art": {
         "motif": "blade",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "base:veil_squire",
@@ -328,7 +346,10 @@
       "art": {
         "motif": "banner",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:stoke",
@@ -381,7 +402,10 @@
       },
       "stacks": {
         "ember": 1
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:slagbreaker",
@@ -411,7 +435,10 @@
       "art": {
         "motif": "anvil",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:let_it_roar",
@@ -499,7 +526,11 @@
       "art": {
         "motif": "horns",
         "hue": 18
-      }
+      },
+      "subtypes": [
+        "beast",
+        "elemental"
+      ]
     },
     {
       "id": "base:seedling_sprite",
@@ -528,7 +559,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "thistling"
+      ]
     },
     {
       "id": "base:rot_whisper",
@@ -596,7 +630,10 @@
       "art": {
         "motif": "skull",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:spring_cleansing",
@@ -651,7 +688,11 @@
       "art": {
         "motif": "horns",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant",
+        "giant"
+      ]
     }
   ]
 }

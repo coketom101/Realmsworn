@@ -7,6 +7,105 @@
       "plural": "Tonics",
       "regions": [],
       "text": "Little bottled spells from the Ashfall Frontier."
+    },
+    {
+      "id": "alien",
+      "name": "Alien",
+      "plural": "Aliens",
+      "regions": [
+        "The Starfall"
+      ],
+      "text": "Strange travellers who came down with the burning sky-ship."
+    },
+    {
+      "id": "drone",
+      "name": "Drone",
+      "plural": "Drones",
+      "regions": [
+        "The Starfall"
+      ],
+      "text": "Hive bodies and sky-ship machines that think as one."
+    },
+    {
+      "id": "samurai",
+      "name": "Samurai",
+      "plural": "Samurai",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "text": "Sworn blades of the Isles: ronin, guards and duellists."
+    },
+    {
+      "id": "yokai",
+      "name": "Yokai",
+      "plural": "Yokai",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "text": "Spirits of the Isles: foxes, ink beasts, lanterns and petals."
+    },
+    {
+      "id": "student",
+      "name": "Student",
+      "plural": "Students",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "text": "Pupils, clubs and the council of Hikari Academy."
+    },
+    {
+      "id": "mecha",
+      "name": "Mecha",
+      "plural": "Mechas",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "text": "Club-built war machines and their frames."
+    },
+    {
+      "id": "outlaw",
+      "name": "Outlaw",
+      "plural": "Outlaws",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "text": "Gunslingers, miners and hard folk of the ash plains."
+    },
+    {
+      "id": "lawman",
+      "name": "Lawman",
+      "plural": "Lawmen",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "text": "Deputies, marshals and bounty posters of the frontier."
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom",
+      "plural": "Phantoms",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "text": "Ghosts, dolls and the things that walk the Veil at night."
+    },
+    {
+      "id": "mummy",
+      "name": "Mummy",
+      "plural": "Mummies",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "text": "The wrapped dead of the Necropolis and those who serve them."
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "plural": "Sentinels",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "text": "Statues, sphinxes and colossi that guard the tombs."
     }
   ]
 }

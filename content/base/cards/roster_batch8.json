@@ -108,7 +108,10 @@
       "art": {
         "motif": "lantern",
         "hue": 10
-      }
+      },
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:duskmarrow_collector",
@@ -152,7 +155,10 @@
       "art": {
         "motif": "skull",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:ledger_of_years",
@@ -284,7 +290,10 @@
       "art": {
         "motif": "lantern",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:aldous_2",
@@ -337,7 +346,10 @@
         "counter": "toll",
         "at_least": 11,
         "into": "base:aldous_3"
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:fog_lamb",
@@ -364,7 +376,10 @@
       "art": {
         "motif": "skull",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:fog_lullaby",
@@ -416,7 +431,10 @@
       "art": {
         "motif": "claw",
         "hue": 265
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:shepherds_crook",
@@ -521,7 +539,10 @@
       "art": {
         "motif": "skull",
         "hue": 275
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:mordaunt_2",
@@ -587,7 +608,10 @@
         "counter": "dread",
         "at_least": 7,
         "into": "base:mordaunt_3"
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:pawn_ticket",
@@ -658,7 +682,10 @@
       "art": {
         "motif": "lantern",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:heap_of_heirlooms",
@@ -686,7 +713,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:rainy_day_fund",
@@ -751,7 +781,10 @@
       "art": {
         "motif": "claw",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:interest_due",
@@ -870,7 +903,10 @@
       "art": {
         "motif": "crown",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:corra_2",
@@ -960,7 +996,10 @@
         "counter": "hoard",
         "at_least": 8,
         "into": "base:corra_3"
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:loose_thread",
@@ -1005,7 +1044,10 @@
       "art": {
         "motif": "spiral",
         "hue": 310
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:dream_weft",
@@ -1056,7 +1098,10 @@
       "art": {
         "motif": "spiral",
         "hue": 295
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:fray_the_edges",
@@ -1117,7 +1162,10 @@
       "art": {
         "motif": "spiral",
         "hue": 305
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:liesl_2",
@@ -1162,7 +1210,10 @@
         "counter": "cards_created",
         "at_least": 16,
         "into": "base:liesl_3"
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     }
   ]
 }

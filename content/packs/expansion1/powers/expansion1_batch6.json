@@ -3,35 +3,18 @@
   "powers": [
     {
       "id": "expansion1:star_wenna_1",
-      "name": "Light Feet I",
+      "name": "Light Feet",
       "rarity": "legendary",
-      "text": "Game Start: Create a Tiptoe Courier in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:tiptoe_courier"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "expansion1:champ_wenna"
-    },
-    {
-      "id": "expansion1:star_wenna_2",
-      "name": "Thin Ice",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When the Wyrm wakes on the enemy, heal your Nexus 3.",
+      "champion": "expansion1:champ_wenna",
+      "text": "Game Start: The Wyrm stirs (the Din is at least 6). When the Wyrm wakes on the enemy, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
-              "amount": 1
+              "op": "din",
+              "at_least": 6
             }
           ]
         },
@@ -39,28 +22,30 @@
           "trigger": "wyrm_wakes_on_enemy",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 3
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wenna"
+      ]
     },
     {
-      "id": "expansion1:star_wenna_3",
-      "name": "Light Feet III",
+      "id": "expansion1:star_wenna_2",
+      "name": "Thin Ice",
       "rarity": "legendary",
-      "text": "Game Start: Create a Tiptoe Courier and a Quiet Theft in hand.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna",
+      "text": "Game Start: Gain 1 mana gem and create a Quiet Theft in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "expansion1:tiptoe_courier"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -68,63 +53,109 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_wenna_3",
+      "name": "Light Feet III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_wenna"
+      "champion": "expansion1:champ_wenna",
+      "text": "Game Start: The Wyrm stirs (the Din is at least 9) and create a Tiptoe Courier in hand. When the Wyrm wakes on the enemy, grant your allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "din",
+              "at_least": 9
+            },
+            {
+              "op": "create",
+              "card": "expansion1:tiptoe_courier"
+            }
+          ]
+        },
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expansion1:star_wenna_4",
       "name": "Rumble",
       "rarity": "legendary",
-      "text": "Round Start: If the Wyrm has stirred, the Din rises by 2 (never past 19).",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna",
+      "text": "Round End: The Din rises by 1 for each enemy unit.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "din",
-              "amount": 2
+              "amount": {
+                "count": "enemies"
+              }
             }
           ],
           "conditions": [
             {
               "type": "compare",
               "left": {
-                "count": "din"
+                "count": "enemies"
               },
               "op": ">=",
               "right": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wenna"
+      ]
     },
     {
       "id": "expansion1:star_wenna_5",
-      "name": "Cold Breath",
+      "name": "Snow Hush",
       "rarity": "legendary",
-      "text": "When the Wyrm wakes on the enemy, Frostbite every enemy.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna",
+      "text": "Wenna carries Wyrmscale Cloak (+1|+1, Regeneration). When you summon a Hushed ally, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "wyrm_wakes_on_enemy",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "frostbite",
-              "target": "all_enemies"
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hushed"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wenna"
+      ]
     },
     {
       "id": "expansion1:star_wenna_6",
       "name": "Glutton",
       "rarity": "legendary",
-      "text": "When the Wyrm wakes on the enemy, it also eats their strongest unit.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna",
+      "text": "When the Wyrm wakes on the enemy, it eats their strongest unit and Frostbites the rest.",
       "abilities": [
         {
           "trigger": "wyrm_wakes_on_enemy",
@@ -132,66 +163,22 @@
             {
               "op": "kill",
               "target": "strongest_enemy"
+            },
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_wenna"
+      ]
     },
     {
       "id": "expansion1:star_corisande_1",
-      "name": "Sharp Eyes I",
+      "name": "Sharp Eyes",
       "rarity": "legendary",
-      "text": "Game Start: Create a Read the Field in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:read_the_field"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "expansion1:champ_corisande"
-    },
-    {
-      "id": "expansion1:star_corisande_2",
-      "name": "Steady Nerve",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When one of your Gambits comes true, heal your Nexus 2.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "gambit_pays",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_corisande"
-    },
-    {
-      "id": "expansion1:star_corisande_3",
-      "name": "Sharp Eyes III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Read the Field and a Feint Captain in hand.",
+      "champion": "expansion1:champ_corisande",
+      "text": "Game Start: Create a Read the Field in hand and count 1 Insight toward my level-up. When one of your Gambits comes true, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -201,64 +188,134 @@
               "card": "expansion1:read_the_field"
             },
             {
-              "op": "create",
-              "card": "expansion1:feint_captain"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_corisande"
-    },
-    {
-      "id": "expansion1:star_corisande_4",
-      "name": "Second Guess",
-      "rarity": "legendary",
-      "text": "The first time a Gambit of yours comes true each round, draw 1.",
-      "abilities": [
-        {
-          "trigger": "gambit_pays",
-          "effects": [
-            {
-              "op": "draw",
+              "op": "add_counter",
+              "counter": "insight",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_corisande"
-    },
-    {
-      "id": "expansion1:star_corisande_5",
-      "name": "Pressed Advantage",
-      "rarity": "legendary",
-      "text": "When one of your Gambits comes true, grant your weakest ally +2|+2.",
-      "abilities": [
+          ]
+        },
         {
           "trigger": "gambit_pays",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_corisande_2",
+      "name": "Steady Nerve",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande",
+      "text": "Game Start: Gain 1 mana gem and summon a Pike Sergeant.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:pike_sergeant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_corisande_3",
+      "name": "Sharp Eyes III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande",
+      "text": "Game Start: Create a Read the Field in hand and count 2 Insight toward my level-up. When one of your Gambits comes true, grant your champions +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:read_the_field"
+            },
+            {
+              "op": "add_counter",
+              "counter": "insight",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
               "power": 2,
               "health": 2,
               "duration": "permanent"
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "expansion1:star_corisande_4",
+      "name": "Called It",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "expansion1:champ_corisande"
+      "champion": "expansion1:champ_corisande",
+      "text": "Your \"when a Gambit comes true\" effects go off twice.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "echo",
+              "trigger": "gambit_pays",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_corisande_5",
+      "name": "Pressed Advantage",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande",
+      "text": "Corisande carries Reader's Monocle (+1|+1, Challenger). When one of your Gambits comes true, grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expansion1:star_corisande_6",
       "name": "Three Moves Ahead",
       "rarity": "legendary",
-      "text": "Round Start: Make one more Gambit. If it comes true, deal 2 to the enemy's strongest unit and draw 1.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande",
+      "text": "Round Start: Make two more Gambits. Each that comes true deals 2 to the enemy's strongest unit and 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -272,16 +329,30 @@
                   "amount": 2
                 },
                 {
-                  "op": "draw",
-                  "amount": 1
+                  "op": "damage",
+                  "target": "enemy_nexus",
+                  "amount": 2
+                }
+              ]
+            },
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "damage",
+                  "target": "strongest_enemy",
+                  "amount": 2
+                },
+                {
+                  "op": "damage",
+                  "target": "enemy_nexus",
+                  "amount": 2
                 }
               ]
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_corisande"
+      ]
     }
   ]
 }

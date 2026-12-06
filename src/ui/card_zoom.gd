@@ -34,6 +34,7 @@ var hero_card = null
 var details = null    # VBoxContainer of the selected form's details
 var _t = 0.0
 var _pan = Vector2.ZERO
+var action = {}       # {"text", "call"}: a button beside Close for the first card (PLAY for a card in your hand)
 
 # Whether a card's info can open in this view (a real card, not a card back).
 static func zoomable(card_db, info) -> bool:
@@ -74,8 +75,9 @@ static func info_of(main_ui, c) -> Dictionary:
 		return c.info
 	return main_ui._card_info(str(c.get_meta("zoom_card")))
 
-func open(main_ui, info: Dictionary):
+func open(main_ui, info: Dictionary, act = {}):
 	ui = main_ui
+	action = act if typeof(act) == TYPE_DICTIONARY else {}
 	db = ui.db
 	name = "CardZoom"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -195,6 +197,18 @@ func _build():
 	close_b.text = "<  BACK" if stack.size() > 1 else "CLOSE"
 	close_b.pressed.connect(back)
 	bar.add_child(close_b)
+	if stack.size() == 1 and action.has("call") and action["call"] is Callable and action["call"].is_valid():
+		# a card in your hand: play it from here (the view closes first, so targets can be picked on the table)
+		var go = Button.new()
+		UITheme.primary(go)
+		go.name = "ZoomAction"
+		go.text = str(action.get("text", "PLAY"))
+		go.custom_minimum_size.x = 170
+		var call = action["call"]
+		go.pressed.connect(func():
+			close()
+			call.call())
+		bar.add_child(go)
 	if forms.size() > 1:
 		_build_forms(col, view)
 	else:

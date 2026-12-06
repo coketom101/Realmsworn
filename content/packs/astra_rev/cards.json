@@ -41,7 +41,10 @@
       "power": 4,
       "rarity": "rare",
       "text": "When summoned: Awakening 6. Round Start: Awakening 2 (in addition to Meditation).",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "art": {
@@ -132,7 +135,10 @@
       "power": 4,
       "rarity": "rare",
       "text": "Nexus Strike: Awakening 4.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "abilities": [
@@ -162,7 +168,10 @@
       "power": 1,
       "rarity": "rare",
       "text": "When summoned: Awakening 2.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "abilities": [
@@ -193,7 +202,10 @@
       "name": "Eternus – The Absolute",
       "power": 99,
       "text": "Play: Deal 999 to the enemy Nexus.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "abilities": [
@@ -271,7 +283,10 @@
       "power": 3,
       "rarity": "rare",
       "text": "When summoned: Awakening 3 and heal your Nexus 1.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "abilities": [
@@ -325,7 +340,10 @@
       "power": 6,
       "rarity": "rare",
       "text": "When summoned: Awakening 12, deal 2 to all enemy units and heal your Nexus 3. Round Start: Awakening 3.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "abilities": [
@@ -430,7 +448,10 @@
       "power": 2,
       "rarity": "rare",
       "text": "When summoned: Draw 1. Round Start: Gain 1 spell mana.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "art": {
@@ -491,7 +512,10 @@
       "power": 3,
       "rarity": "rare",
       "text": "When summoned: Awakening 5, then draw an Eternus from your deck.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "art": {
@@ -594,7 +618,10 @@
       "power": 3,
       "rarity": "rare",
       "text": "When summoned: Heal your Nexus 2. When I am destroyed, draw 1.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "herald"
+      ]
     },
     {
       "art": {

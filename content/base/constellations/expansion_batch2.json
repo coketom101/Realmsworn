@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Stone I",
+          "name": "1 Star: First Stone",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -101,11 +101,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:foundation_rite"
-            ],
             "powers": [
               "base:star_hollis_5"
+            ],
+            "items": [
+              {
+                "card": "base:hollis",
+                "item": "base:sig_hollis"
+              }
             ]
           }
         },
@@ -246,7 +249,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Kindling I",
+          "name": "1 Star: Kindling",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -338,11 +341,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:cinder_hound"
-            ],
             "powers": [
               "base:star_vesna_5"
+            ],
+            "items": [
+              {
+                "card": "base:vesna",
+                "item": "base:sig_vesna"
+              }
             ]
           }
         },
@@ -483,7 +489,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Facets I",
+          "name": "1 Star: Facets",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -575,11 +581,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:glassblower"
-            ],
             "powers": [
               "base:star_caius_5"
+            ],
+            "items": [
+              {
+                "card": "base:caius",
+                "item": "base:sig_caius"
+              }
             ]
           }
         },
@@ -720,7 +729,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Burrow Call I",
+          "name": "1 Star: Burrow Call",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -812,11 +821,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:swarming_bite"
-            ],
             "powers": [
               "base:star_tibbet_5"
+            ],
+            "items": [
+              {
+                "card": "base:tibbet",
+                "item": "base:sig_tibbet"
+              }
             ]
           }
         },

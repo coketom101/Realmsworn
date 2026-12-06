@@ -14,7 +14,11 @@
       "power": 2,
       "rarity": "rare",
       "text": "",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor",
+        "acolyte"
+      ]
     },
     {
       "art": {
@@ -85,7 +89,10 @@
       "power": 2,
       "rarity": "rare",
       "text": "When your opponent plays a spell, drain 1 from their Nexus. Round Start: Your opponent draws 1.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "abilities": [
@@ -124,7 +131,11 @@
       "power": 6,
       "rarity": "rare",
       "text": "When your opponent plays a card, deal 1 to a random enemy unit. Round Start: Your opponent draws 1.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor",
+        "giant"
+      ]
     },
     {
       "art": {
@@ -216,7 +227,10 @@
       "power": 3,
       "rarity": "rare",
       "text": "When your opponent plays a card, heal your Nexus 2 and grant me +0|+1.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "abilities": [
@@ -246,7 +260,10 @@
       "power": 2,
       "rarity": "rare",
       "text": "When your opponent plays a card, give me +1|+0 this round.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "art": {
@@ -268,7 +285,10 @@
       "name": "Malachar – The Torment King",
       "power": 4,
       "text": "Level up: Your opponent has played 10+ cards.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "abilities": [
@@ -331,7 +351,10 @@
       "power": 6,
       "text": "When your opponent plays a card, deal 1 to their Nexus. On their third card each round, drain 2 and grant me +1|+1. Level up: Your opponent has played 15+ cards.",
       "token": true,
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "art": {
@@ -417,7 +440,10 @@
       "power": 4,
       "rarity": "rare",
       "text": "Round Start: Your opponent draws 1. On their third card each round, deal 2 to all enemy units and 1 to their Nexus.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "art": {
@@ -638,7 +664,10 @@
       "power": 2,
       "rarity": "rare",
       "text": "When your opponent plays a unit, deal 1 to it.",
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "abilities": [
@@ -706,7 +735,10 @@
       "power": 7,
       "text": "When your opponent plays a card, deal 1 to their Nexus. On their second and third card each round, drain 2 and grant me +1|+1.",
       "token": true,
-      "type": "unit"
+      "type": "unit",
+      "subtypes": [
+        "tormentor"
+      ]
     }
   ],
   "schema_version": 1

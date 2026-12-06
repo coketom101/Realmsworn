@@ -28,7 +28,10 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:hailstone_slinger",
@@ -59,7 +62,10 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:rime_totem",
@@ -89,7 +95,10 @@
    "art": {
     "motif": "eye",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:frostfang_wolf",
@@ -119,7 +128,11 @@
    "art": {
     "motif": "claw",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "beast",
+    "rimeborn"
+   ]
   },
   {
    "id": "base:rime_stalker",
@@ -152,7 +165,11 @@
    "art": {
     "motif": "claw",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "hunter",
+    "rimeborn"
+   ]
   },
   {
    "id": "base:cairn_keeper",
@@ -193,7 +210,10 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:glacier_ox",
@@ -225,7 +245,11 @@
    "art": {
     "motif": "horns",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "beast",
+    "rimeborn"
+   ]
   },
   {
    "id": "base:hoarfrost_bulwark",
@@ -256,7 +280,10 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:moraine_druid",
@@ -285,7 +312,10 @@
    "art": {
     "motif": "spiral",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:avalanche_ram",
@@ -328,7 +358,11 @@
    "art": {
     "motif": "horns",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "beast",
+    "rimeborn"
+   ]
   },
   {
    "id": "base:rimebound_watcher",
@@ -358,7 +392,10 @@
    "art": {
     "motif": "eye",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:barrow_giant",
@@ -392,7 +429,10 @@
    "art": {
     "motif": "horns",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "giant"
+   ]
   },
   {
    "id": "base:glacier_matriarch",
@@ -422,7 +462,10 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "giant"
+   ]
   },
   {
    "id": "base:frozen_grasp",
@@ -643,7 +686,10 @@
    "art": {
     "motif": "eye",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "rimeborn"
+   ]
   },
   {
    "id": "base:blizzard_phantom",
@@ -672,7 +718,11 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "wraith",
+    "rimeborn"
+   ]
   },
   {
    "id": "base:shardhide_mammoth",
@@ -705,7 +755,11 @@
    "art": {
     "motif": "horns",
     "hue": 200
-   }
+   },
+   "subtypes": [
+    "beast",
+    "giant"
+   ]
   },
   {
    "id": "base:oath_of_the_pass",

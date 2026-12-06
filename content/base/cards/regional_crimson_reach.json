@@ -41,7 +41,10 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:pit_cur",
@@ -72,7 +75,11 @@
    "art": {
     "motif": "claw",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "beast",
+    "gladiator"
+   ]
   },
   {
    "id": "base:scabmail_knight",
@@ -104,7 +111,11 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "knight",
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:bloodsworn_duelist",
@@ -135,7 +146,11 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "gladiator",
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:blood_pledge_squire",
@@ -167,7 +182,11 @@
    "art": {
     "motif": "banner",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "knight",
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:gloomsworn_reaver",
@@ -227,7 +246,10 @@
    "art": {
     "motif": "skull",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "gladiator"
+   ]
   },
   {
    "id": "base:lash_matron",
@@ -264,7 +286,10 @@
    "art": {
     "motif": "claw",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:marrow_drinker",
@@ -296,7 +321,10 @@
    "art": {
     "motif": "maw",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:sandpit_veteran",
@@ -327,7 +355,10 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "gladiator"
+   ]
   },
   {
    "id": "base:crimson_hemomancer",
@@ -364,7 +395,10 @@
    "art": {
     "motif": "spiral",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:last_stand_berserker",
@@ -398,7 +432,11 @@
    "art": {
     "motif": "horns",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "gladiator",
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:red_tide_warlord",
@@ -441,7 +479,11 @@
    "art": {
     "motif": "crown",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn",
+    "gladiator"
+   ]
   },
   {
    "id": "base:scarlet_paragon",
@@ -474,7 +516,10 @@
    "art": {
     "motif": "crown",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:open_vein",
@@ -787,7 +832,10 @@
    "art": {
     "motif": "horns",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "bloodsworn"
+   ]
   },
   {
    "id": "base:grudgeholder",
@@ -817,7 +865,10 @@
    "art": {
     "motif": "eye",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "gladiator"
+   ]
   },
   {
    "id": "base:gorebull",
@@ -848,7 +899,10 @@
    "art": {
     "motif": "horns",
     "hue": 355
-   }
+   },
+   "subtypes": [
+    "beast"
+   ]
   },
   {
    "id": "base:wound_for_wound",

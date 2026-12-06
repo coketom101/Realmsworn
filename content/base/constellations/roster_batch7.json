@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Lone Watch I",
+          "name": "1 Star: Lone Watch",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:cairn_oath"
-            ],
             "powers": [
               "base:star_garrow_5"
+            ],
+            "items": [
+              {
+                "card": "base:garrow",
+                "item": "base:sig_garrow"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Morning Star I",
+          "name": "1 Star: Morning Star",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -348,11 +351,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:bellrope_acolyte"
-            ],
             "powers": [
               "base:star_ilse_5"
+            ],
+            "items": [
+              {
+                "card": "base:ilse",
+                "item": "base:sig_ilse"
+              }
             ]
           }
         },
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Deep Roots I",
+          "name": "1 Star: Deep Roots",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -590,11 +596,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:barrowback_titan"
-            ],
             "powers": [
               "base:star_kettu_5"
+            ],
+            "items": [
+              {
+                "card": "base:kettu",
+                "item": "base:sig_kettu"
+              }
             ]
           }
         },

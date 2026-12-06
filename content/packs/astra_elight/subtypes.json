@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "templar",
+      "name": "Templar",
+      "plural": "Templars",
+      "regions": [
+        "Order of the Eternal Light"
+      ],
+      "text": "Sworn warriors of the Order of the Eternal Light."
+    },
+    {
+      "id": "pilgrim",
+      "name": "Pilgrim",
+      "plural": "Pilgrims",
+      "regions": [
+        "Order of the Eternal Light"
+      ],
+      "text": "Barefoot faithful who walk the Order's roads."
+    }
+  ]
+}

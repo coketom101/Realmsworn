@@ -438,7 +438,10 @@
       "art": {
         "motif": "banner",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:minor_fall",
@@ -631,7 +634,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:rosalind_2",
@@ -872,7 +878,10 @@
         "counter": "harmony",
         "at_least": 12,
         "into": "base:rosalind_3"
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:open_the_lamp",
@@ -982,7 +991,10 @@
       "art": {
         "motif": "wave",
         "hue": 205
-      }
+      },
+      "subtypes": [
+        "deepkin"
+      ]
     },
     {
       "id": "base:copper_rod",
@@ -1052,7 +1064,10 @@
       "art": {
         "motif": "lantern",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "base:hesper",
@@ -1094,7 +1109,10 @@
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "deepkin"
+      ]
     },
     {
       "id": "base:hesper_2",
@@ -1249,7 +1267,10 @@
         "counter": "releases",
         "at_least": 1,
         "into": "base:hesper_3"
-      }
+      },
+      "subtypes": [
+        "deepkin"
+      ]
     }
   ]
 }

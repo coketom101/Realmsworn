@@ -545,6 +545,11 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
         return errs
     errs += [f"{aid}: unlock needs unknown adventure {x}" for x in adv.get("unlock", {}).get("completed", []) if x not in adv_ids]
     errs += [f"{aid}: node_effect_pool has unknown power {p}" for p in adv.get("node_effect_pool", []) if p not in power_ids]
+    for outcome, bundle in adv.get("rewards", {}).items():
+        if outcome not in ("win", "loss") or not isinstance(bundle, dict):
+            errs.append(f"{aid}: rewards must be {{win: {{...}}, loss: {{...}}}}")
+            continue
+        errs += [f"{aid}: rewards {outcome} has unknown currency {k}" for k in bundle if k not in CURRENCIES and not (k == "relics" and outcome == "win")]
     if "node_effects" in adv and not isinstance(adv["node_effects"], bool):
         errs.append(f"{aid}: node_effects must be true or false")
     if "stop_tiers" in adv and not isinstance(adv["stop_tiers"], bool):

@@ -212,6 +212,144 @@
         "base:adv_nightmare_ashen_road",
         "base:adv_nightmare_crown"
       ]
+    },
+    {
+      "id": "beyond_hikari_festival",
+      "title": "The Hikari School Festival",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_hikari_festival"
+      ],
+      "regions": [
+        "Hikari Academy"
+      ]
+    },
+    {
+      "id": "beyond_moonward_pilgrimage",
+      "title": "Pilgrimage of the Moonward Isles",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_moonward_pilgrimage"
+      ],
+      "regions": [
+        "The Moonward Isles"
+      ]
+    },
+    {
+      "id": "beyond_starfall_crash",
+      "title": "The Starfall Crash Site",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_starfall_crash"
+      ],
+      "regions": [
+        "The Starfall"
+      ]
+    },
+    {
+      "id": "beyond_ashfall_last_train",
+      "title": "The Last Train Through Ashfall",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_ashfall_last_train"
+      ],
+      "regions": [
+        "The Ashfall Frontier"
+      ]
+    },
+    {
+      "id": "beyond_gaslit_masquerade",
+      "title": "The Gaslit Masquerade",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_gaslit_masquerade"
+      ],
+      "regions": [
+        "The Gaslit Veil"
+      ]
+    },
+    {
+      "id": "beyond_necropolis_descent",
+      "title": "Into the Gilded Necropolis",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_necropolis_descent"
+      ],
+      "regions": [
+        "The Gilded Necropolis"
+      ]
+    },
+    {
+      "id": "expansion1_uncharted_marches",
+      "title": "The Uncharted Marches",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "expansion1:adv_uncharted_marches"
+      ]
+    },
+    {
+      "id": "astra_elight_dawn_crusade",
+      "title": "The Dawn Crusade",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "astra_elight:adv_dawn_crusade"
+      ]
+    },
+    {
+      "id": "astra_torment_thorned_throne",
+      "title": "Nightmare: The Thorned Throne",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "astra_torment:adv_thorned_throne"
+      ]
+    },
+    {
+      "id": "astra_rev_end_of_days",
+      "title": "Nightmare: The End of Days",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "astra_rev:adv_end_of_days"
+      ]
     }
   ]
 }

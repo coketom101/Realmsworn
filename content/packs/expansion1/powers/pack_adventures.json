@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:boss_wyrm_stirs",
+      "name": "The Wyrm Stirs",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Frostbite the strongest enemy. At half health: Summon a Rime Prowler. Allies get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:rime_prowler"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2182,3 +2182,28 @@ about the halfway mark plus extra bosses at the top end).
 - Sims (enemy=weaker): max-star Nightmares at level 30, old -> new wins of 290: Nightmare Ashen Road 248 -> 235,
   Ninefold Gauntlet 216 -> 199. Level 1 bots of 580: Ashen Road 230 -> 159, Crown of Ash 208 -> 184, Undercity 42 -> 25.
   The Phase 3 balance pass tunes these together with the new foes and Nexus.
+
+## Pack adventures (2026-12-06, thread "Make adventures longer", gameplay overhaul part 2)
+Thomas: new content goes to every pack. No bundled pack had an adventure, so tools/pack_adventures.py writes one long
+adventure per Worlds Beyond set, Expansion 1 and each Astralab pack (Studio Champions is not a bundled pack):
+- The Hikari School Festival (2 stars, 15 stops on a walk), Pilgrimage of the Moonward Isles (3, 17), The Starfall
+  Crash (4, 18), The Last Train Through Ashfall (5, 20), The Gaslit Masquerade (6, 21), Descent into the Necropolis
+  (7, 23), The Uncharted Marches (Expansion 1, 5, 20), The Dawn Crusade (Eternal Light, 6, 21), Nightmare: The Thorned
+  Throne (Torment, 8, 26) and Nightmare: The End of Days (Revelation, 10, 28). Maps hold 28-56 stops.
+- Standard structure (power, forced battle, armed support, mid-bosses with item + power, item stops), a trader and
+  library event, a hidden trail with a secret boss, the pack's champions as mid-bosses and final boss, and one new
+  final-boss power per adventure (round-start effect plus a half-health phase; <pack>/powers/pack_adventures.json).
+- Enemy lists: each pack champion's starting deck without champion cards, champion spells and tokens, cut from the
+  strongest card down to the card curve line (1.0, Torment 0.9; a deck of only strong cards, Eternus, borrows its
+  pack's weakest cards). Small packs rotate battles through the mid-bosses' lists. ENEMY_SKIP keeps Malachar's
+  "your opponent draws, then their Nexus burns" cards out of enemy hands.
+- Completion rewards: an adventure may carry its own `rewards` {win, loss}; Progression.apply_run uses it when the
+  economy has no entry for that adventure (a base economy entry cannot name a pack adventure). Validators check it.
+  Unlocks are by wins only, so a pack never names another pack's adventure (packs can be turned off one by one).
+- Pictures: 10 OpenAI paintings ($0.35, medium), cut to map tiles (art/adventures/<pack>--<adv>.jpg) and used as
+  the adventure's screen background (backgrounds.json; the Worlds Beyond ones also cover their region).
+  `python tools/pack_adventures.py --art` places them.
+- Sims (145 champions, level 30, all stars, enemy=weaker): the eight normal adventures 144-145 wins of 145;
+  The End of Days 84; The Thorned Throne 42 at first, 68 after ENEMY_SKIP, deck line 0.9 and 12-point healers.
+- Tests: tests/suites/pack_adventures.gd (structure, walk length, pictures, own rewards, boss powers, a battle of
+  each kind in every adventure).

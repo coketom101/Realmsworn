@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_rev:boss_end_of_days",
+      "name": "The End of Days",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Grant your strongest ally +1|+1. At half health: Summon The Last Star and heal your Nexus 6.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:the_last_star"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

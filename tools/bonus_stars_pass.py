@@ -29,6 +29,7 @@ and after a thread adds champion spells (the Blessing Star prefers them).
     python tools/bonus_stars_pass.py           # write
     python tools/bonus_stars_pass.py --check   # exit 1 if any constellation's bonus stars differ from this design
     python tools/bonus_stars_pass.py --report  # one line per champion
+    python tools/bonus_stars_pass.py --pack-file <export.json>   # a pack export file (e.g. the Studio Champions pack)
 """
 import collections
 import glob
@@ -377,9 +378,51 @@ def blessing_item(card, main, items, taken):
     return ""
 
 
+def deck_buckets(champ, decks, cards, synergies):
+    """For champions with no "synergies" (studio-made ones): the two buckets most of their starting deck fits."""
+    tally = collections.Counter()
+    for cid, n in decks.get(champ.get("starter_deck", ""), {}).get("cards", {}).items():
+        if cid in cards and not cards[cid].get("champion"):
+            for b in synergy_buckets.card_buckets(cards[cid], synergies):
+                tally[b] += n
+    return [b for b, _ in sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))[:2]]
+
+
+def pack_file(path, write=True):
+    """Applies the design to a pack export file ({"content": {...}}, e.g. the Studio Champions pack). Returns the
+    number of changed nodes."""
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    content = doc["content"]
+    as_dict = lambda v: v if isinstance(v, dict) else {e["id"]: e for e in v}
+    champs, decks, cards = load_all("champions"), load_all("decks"), load_all("cards")
+    champs.update(as_dict(content.get("champions", {})))
+    decks.update(as_dict(content.get("decks", {})))
+    cards.update(as_dict(content.get("cards", {})))
+    synergies, items = load_all("synergies"), load_all("items")
+    for it in build_items():
+        items[it["id"]] = it
+    cons = content.get("constellations", {})
+    changed = 0
+    for con in (cons.values() if isinstance(cons, dict) else cons):
+        champ = champs.get(con.get("champion"))
+        if champ is None:
+            continue
+        plan = design(champ, decks, cards, synergies, items)
+        for n in con.get("nodes", []):
+            if n.get("kind") != "star" and n["id"] in plan and n.get("effect") != plan[n["id"]]:
+                n["effect"] = plan[n["id"]]
+                changed += 1
+    if write and changed:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, ensure_ascii=False, indent=2, sort_keys=True)  # the studio export layout
+    return changed
+
+
 def design(champ, decks, cards, synergies, items):
     """The five bonus-node effects for one champion: {node id: (effect, text)}."""
-    buckets = [b for b in champ.get("synergies", []) if b in synergies] or ["base:syn_engine"]
+    buckets = [b for b in champ.get("synergies", []) if b in synergies] or deck_buckets(champ, decks, cards, synergies) \
+        or ["base:syn_engine"]
     main = short(buckets[0])
     second = short(buckets[1]) if len(buckets) > 1 else main
     style = champ.get("playstyle", "midrange") if champ.get("playstyle") in LEGEND else "midrange"
@@ -496,6 +539,10 @@ def main():
         ok = changed == 0 and content_matches() and not missing
         print(f"{changed} bonus nodes differ from the design; content files {'match' if content_matches() else 'differ'}")
         sys.exit(0 if ok else 1)
+    if "--pack-file" in sys.argv:
+        path = sys.argv[sys.argv.index("--pack-file") + 1]
+        print(f"{pack_file(path)} bonus nodes changed in {path}")
+        return
     if "--report" in sys.argv:
         _, report, _ = run(write=False)
         for cid, plan in report:

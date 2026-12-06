@@ -36,7 +36,7 @@
       "id": "base:tempering_call",
       "name": "Tempering Call",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "target": "ally_unit",
       "champion_spell_of": "base:orla",

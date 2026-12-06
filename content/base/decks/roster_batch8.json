@@ -11,14 +11,15 @@
         "base:ferry_fare": 3,
         "base:greyward_pilgrim": 3,
         "base:duskmarrow_collector": 2,
-        "base:ledger_of_years": 2,
+        "base:ledger_of_years": 1,
         "base:last_coin": 3,
         "base:mourning_knight": 3,
-        "base:leech": 2,
+        "base:leech": 1,
         "base:steppe_hound": 2,
         "base:gloomsworn_reaver": 2,
         "base:last_stand_berserker": 1,
-        "base:bleed_them_dry": 1
+        "base:bleed_them_dry": 1,
+        "base:ferrymans_due": 2
       }
     },
     {
@@ -30,16 +31,17 @@
         "base:mordaunt": 2,
         "base:fog_lamb": 3,
         "base:moor_hound": 3,
-        "base:shepherds_crook": 2,
+        "base:shepherds_crook": 1,
         "base:fog_lullaby": 3,
-        "base:herd_the_nightmares": 2,
+        "base:herd_the_nightmares": 1,
         "base:troll": 1,
         "base:chill": 2,
         "base:gloomcaller": 2,
         "base:nightmare_foal": 1,
         "base:barrow_wight": 2,
         "base:spectral_hound": 2,
-        "base:mire_lurker": 2
+        "base:mire_lurker": 2,
+        "base:shepherds_warning": 2
       }
     },
     {
@@ -51,16 +53,17 @@
         "base:corra": 2,
         "base:pawn_ticket": 3,
         "base:keepsake_peddler": 3,
-        "base:heap_of_heirlooms": 2,
+        "base:heap_of_heirlooms": 1,
         "base:rainy_day_fund": 3,
         "base:interest_due": 2,
         "base:scribe": 3,
         "base:magpie_fence": 3,
         "base:troll": 1,
-        "base:oathstone_golem": 2,
+        "base:oathstone_golem": 1,
         "base:brine_swimmer": 2,
         "base:raid_the_hold": 1,
-        "base:barnacle_brute": 2
+        "base:barnacle_brute": 2,
+        "base:call_in_favours": 2
       }
     },
     {
@@ -73,13 +76,14 @@
         "base:loose_thread": 3,
         "base:pattern_apprentice": 3,
         "base:dream_weft": 3,
-        "base:tapestry_golem": 2,
-        "base:fray_the_edges": 2,
+        "base:tapestry_golem": 1,
+        "base:fray_the_edges": 1,
         "base:echo_novice": 3,
         "base:tinker_apprentice": 3,
         "base:wild_conjuring": 2,
         "base:brass_mite": 2,
-        "base:chain_spark": 2
+        "base:chain_spark": 2,
+        "base:unravel_and_reweave": 2
       }
     }
   ]

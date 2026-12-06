@@ -9,7 +9,7 @@
       "cards": {
         "expansion1:agathe": 2,
         "expansion1:marsh_lantern": 3,
-        "expansion1:bog_gift": 3,
+        "expansion1:bog_gift": 1,
         "expansion1:wisp_procession": 2,
         "expansion1:wisp_herder": 2,
         "expansion1:whispered_promise": 3,
@@ -17,7 +17,8 @@
         "base:shieldbearer": 3,
         "base:duelist": 3,
         "base:troll": 2,
-        "base:bolt": 3
+        "base:bolt": 3,
+        "expansion1:lantern_lure": 2
       }
     },
     {
@@ -28,7 +29,7 @@
       "cards": {
         "expansion1:dorrit": 2,
         "expansion1:silvered_footman": 3,
-        "expansion1:mirror_polisher": 3,
+        "expansion1:mirror_polisher": 1,
         "expansion1:glass_gaze": 2,
         "expansion1:shatterpoint": 2,
         "expansion1:looking_glass_lancer": 2,
@@ -37,7 +38,8 @@
         "base:shieldbearer": 2,
         "base:duelist": 3,
         "base:troll": 2,
-        "base:bolt": 3
+        "base:bolt": 3,
+        "expansion1:hall_of_glass": 2
       }
     }
   ]

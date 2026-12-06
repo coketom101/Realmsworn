@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "astra_elight:verdict_of_light",
+      "name": "Verdict of Light",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "astra_elight:elight_aurelian",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "astra_elight:judgement_keyword",
+          "duration": "permanent"
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Judgement. Heal your Nexus 2 and draw 1.",
+      "region": "Order of the Eternal Light",
+      "art": {
+        "motif": "sun",
+        "hue": 300
+      }
+    }
+  ]
+}

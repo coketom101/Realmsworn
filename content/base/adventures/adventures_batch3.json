@@ -928,7 +928,7 @@
             "nexus": 7,
             "powers": [],
             "personality": "defensive",
-            "deck": "base:starter_maren"
+            "deck": "base:foe_starter_maren"
           },
           "reward": {
             "gold": 25,
@@ -1028,7 +1028,7 @@
               "base:boss_bramble_warden"
             ],
             "personality": "boss",
-            "deck": "base:starter_brisa"
+            "deck": "base:foe_starter_brisa"
           },
           "reward": {
             "gold": 40,
@@ -7515,7 +7515,7 @@
               "base:boss_unquenched"
             ],
             "personality": "boss",
-            "deck": "base:starter_sefa",
+            "deck": "base:foe_starter_sefa",
             "gems": 3
           },
           "reward": {

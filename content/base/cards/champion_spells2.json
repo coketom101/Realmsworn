@@ -1,0 +1,1220 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:blood_sport",
+      "name": "Blood Sport",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "champion_spell_of": "base:kael",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "duel",
+          "target": "chosen2",
+          "fighter": "chosen"
+        }
+      ],
+      "text": "Grant an ally +2|+1, then it duels an enemy.",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "base:rime_vigil",
+      "name": "Rime Vigil",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "base:ysolde",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite an enemy. Advance your landmarks 1.",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:wind_the_mainspring",
+      "name": "Wind the Mainspring",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "any_unit",
+      "champion_spell_of": "base:tamsin",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "create",
+          "card": "base:ticking_shard",
+          "count": 2
+        }
+      ],
+      "text": "Deal 2 to a unit. Create 2 Ticking Shards in hand.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:ferrymans_toll",
+      "name": "Ferryman's Toll",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "champion_spell_of": "base:corvin",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "revive",
+          "count": 2
+        }
+      ],
+      "text": "Kill an ally, then revive your 2 most recently dead allies.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:inner_summit",
+      "name": "Inner Summit",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:kaito",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ascension",
+          "amount": 2
+        }
+      ],
+      "text": "Heal an ally 3 and grant it +1|+2. Add 2 Ascension.",
+      "region": "Starweald",
+      "art": {
+        "motif": "sun",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:answer_the_challenge",
+      "name": "Answer the Challenge",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "champion_spell_of": "base:varek",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen2",
+          "keyword": "vulnerable",
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "pride",
+          "amount": 2
+        }
+      ],
+      "text": "Grant an ally +3|+2 this round and an enemy Vulnerable. Add 2 Pride.",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "blade",
+        "hue": 28
+      }
+    },
+    {
+      "id": "base:marsh_banquet",
+      "name": "Marsh Banquet",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "base:gorm",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:morsel",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon 2 Morsels. Grant your champions +1|+1.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:decimate_the_ranks",
+      "name": "Decimate the Ranks",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "champion_spell_of": "base:sorvane",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "summon",
+          "card": "base:legion_soldier",
+          "count": 3
+        }
+      ],
+      "text": "Kill an ally. Summon 3 Legion Soldiers.",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "banner",
+        "hue": 28
+      }
+    },
+    {
+      "id": "base:recycle_the_vats",
+      "name": "Recycle the Vats",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "champion_spell_of": "base:specimen_v",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "summon",
+          "card": "base:lab_drone",
+          "count": 2
+        }
+      ],
+      "text": "Kill an ally, then summon 2 Lab Drones.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:blood_frenzy",
+      "name": "Blood Frenzy",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "champion_spell_of": "base:grask",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_allies",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Deal 1 to all allies, then grant them +1|+1.",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "claw",
+        "hue": 355
+      }
+    },
+    {
+      "id": "base:rift_bloom",
+      "name": "Rift Bloom",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "champion_spell_of": "base:velzhar",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "corrupted",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to all enemies and Corrupt them. Draw 1.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "spiral",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:white_hot_temper",
+      "name": "White-Hot Temper",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "base:hessa",
+      "effects": [
+        {
+          "op": "forge",
+          "target": "all_allies",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Forge all allies 1. Draw 1.",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:starlit_answer",
+      "name": "Starlit Answer",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "base:mirela",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "foresee",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy. Foresee 3.",
+      "region": "Starweald",
+      "art": {
+        "motif": "eye",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:echoing_word",
+      "name": "Echoing Word",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "base:lio",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 2
+        },
+        {
+          "op": "create",
+          "card": "base:spark"
+        }
+      ],
+      "text": "Deal 2 to an enemy, then 2 to a random enemy. Create a Spark in hand.",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:hold_the_wall",
+      "name": "Hold the Wall",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "champion_spell_of": "base:rhoswen",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "deathless",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant your allies +0|+2 and Deathless this round.",
+      "region": "Frostmere",
+      "art": {
+        "motif": "banner",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:form_the_line",
+      "name": "Form the Line",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:tova",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "support",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "command",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Support and +1|+1. Add 1 Command.",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "banner",
+        "hue": 28
+      }
+    },
+    {
+      "id": "base:scrap_haul",
+      "name": "Scrap Haul",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "base:skarn",
+      "effects": [
+        {
+          "op": "discard",
+          "amount": 2,
+          "pick": "cheapest"
+        },
+        {
+          "op": "draw",
+          "amount": 3
+        }
+      ],
+      "text": "Discard your 2 cheapest cards, then draw 3.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:wear_every_face",
+      "name": "Wear Every Face",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:oren",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "elusive",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "overwhelm",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "masks_worn",
+          "amount": 2
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round and Elusive, Overwhelm or Tough. Add 2 masks worn.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "horns",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:village_shield",
+      "name": "Village Shield",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:brisa",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "text": "Grant an ally Barrier and +1|+2 this round. Heal your Nexus 2.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "lantern",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:tear_the_binding",
+      "name": "Tear the Binding",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "base:idris",
+      "effects": [
+        {
+          "op": "mill",
+          "side": "enemy",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "pages_unwritten",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "The enemy discards the top 3 cards of their deck. Draw 1.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:lantern_vigil",
+      "name": "Lantern Vigil",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "champion_spell_of": "base:sefa",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "rekindled",
+          "amount": 1
+        }
+      ],
+      "text": "Revive your 2 most recently dead allies. Add 1 Rekindled.",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:lay_the_road",
+      "name": "Lay the Road",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "base:hollis",
+      "effects": [
+        {
+          "op": "create",
+          "card": "base:waymarker_stone",
+          "count": 2
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        }
+      ],
+      "text": "Create 2 Waymarker Stones in hand. Advance your landmarks 1.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "crown",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:ash_ledger",
+      "name": "Ash Ledger",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "champion_spell_of": "base:vesna",
+      "effects": [
+        {
+          "op": "discard",
+          "amount": 2,
+          "pick": "cheapest"
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        }
+      ],
+      "text": "Discard your 2 cheapest cards. Deal 2 to all enemies.",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:prism_volley",
+      "name": "Prism Volley",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "base:caius",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "create",
+          "card": "base:glint_dart"
+        }
+      ],
+      "text": "Deal 2 to an enemy. Create a Glint Dart in hand.",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:burrow_chorus",
+      "name": "Burrow Chorus",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "base:tibbet",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:thistling",
+          "count": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "thistlings_called",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Summon 3 Thistlings. Grant your allies +1|+0 this round.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:grand_refrain",
+      "name": "Grand Refrain",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:rosalind",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "key_change",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "held",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "harmony",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. Rosalind switches stance now and keeps it at the next Round End.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "moon",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:gather_the_storm",
+      "name": "Gather the Storm",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "champion_spell_of": "base:hesper",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "charge",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Add 3 Charge. Deal 1 to all enemies.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:last_on_the_pass",
+      "name": "Last on the Pass",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:garrow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2. If it's your only ally, also grant it Barrier and add 1 Vigil.",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:larks_call",
+      "name": "Lark's Call",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "champion_spell_of": "base:ilse",
+      "effects": [
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "!=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "buff",
+              "target": "chosen",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "buff",
+              "target": "chosen",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. First Light: Grant it +2|+2 for good and draw 1 instead.",
+      "region": "Starweald",
+      "art": {
+        "motif": "sun",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:long_thaw",
+      "name": "Long Thaw",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "base:kettu",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "frostbite",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Gain 1 mana gem. Frostbite the strongest enemy. Draw 1.",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:ferrymans_due",
+      "name": "Ferryman's Due",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "base:aldous",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "toll",
+          "amount": {
+            "min": [
+              2,
+              {
+                "sub": [
+                  {
+                    "nexus": "own"
+                  },
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": {
+            "min": [
+              2,
+              {
+                "sub": [
+                  {
+                    "nexus": "own"
+                  },
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4
+        }
+      ],
+      "text": "Pay 2 from your Nexus. Deal 4 to an enemy.",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "base:shepherds_warning",
+      "name": "Shepherd's Warning",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "champion_spell_of": "base:mordaunt",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen2",
+          "keyword": "fearsome",
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "dread",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy and grant an ally Fearsome. Add 1 Dread.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "horns",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:call_in_favours",
+      "name": "Call in Favours",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "champion_spell_of": "base:corra",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ],
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Draw 2. If you have 6 or more cards in hand, grant your champions +1|+1 and add 1 Hoard.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "crown",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:unravel_and_reweave",
+      "name": "Unravel and Reweave",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "champion_spell_of": "base:liesl",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "spell",
+          "max_cost": 3
+        },
+        {
+          "op": "create",
+          "card": "base:loose_thread"
+        }
+      ],
+      "text": "Conjure a spell that costs 3 or less. Create a Loose Thread in hand.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:spring_flood",
+      "name": "Spring Flood",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:maren",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal an ally 3 and your Nexus 3. Grant the ally +1|+1.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "wave",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:flood_tide",
+      "name": "Flood Tide",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:anselm",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "returns",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Recall an ally. It costs 2 less. Add 1 Return. Draw 1.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:bell_under_the_sea",
+      "name": "Bell Under the Sea",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "base:oswin",
+      "effects": [
+        {
+          "op": "toss",
+          "amount": 3
+        },
+        {
+          "op": "summon",
+          "card": "base:abyss_lurker"
+        }
+      ],
+      "text": "Toss 3, then summon an Abyss Lurker.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    }
+  ]
+}

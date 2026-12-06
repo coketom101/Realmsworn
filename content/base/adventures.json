@@ -872,7 +872,7 @@
           "name": "The Ember Sentinel",
           "description": "Mid-boss: a burning guard bars the road. Beat it for a champion item and a power.",
           "enemy": {
-            "deck": "base:starter_skarn",
+            "deck": "base:foe_starter_skarn",
             "nexus": 8,
             "personality": "aggressive"
           },
@@ -3409,7 +3409,7 @@
           "y": 1,
           "next": [],
           "enemy": {
-            "deck": "base:starter_tamsin",
+            "deck": "base:foe_starter_tamsin",
             "nexus": 16,
             "powers": [
               "base:boss_brass_foreman"
@@ -6068,7 +6068,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_sefa",
+            "deck": "base:foe_starter_sefa",
             "nexus": 22,
             "personality": "boss",
             "powers": [
@@ -6990,7 +6990,7 @@
           "name": "The Ember Sentinel",
           "description": "Mid-boss: a burning guard bars the road. Beat it for a champion item and a power.",
           "enemy": {
-            "deck": "base:starter_skarn",
+            "deck": "base:foe_starter_skarn",
             "nexus": 10,
             "personality": "aggressive"
           },
@@ -8460,7 +8460,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_sefa",
+            "deck": "base:foe_starter_sefa",
             "nexus": 22,
             "personality": "boss",
             "powers": [

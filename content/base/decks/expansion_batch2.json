@@ -8,7 +8,7 @@
       "format": "starter",
       "cards": {
         "base:hollis": 2,
-        "base:waymarker_stone": 3,
+        "base:waymarker_stone": 1,
         "base:masons_apprentice": 3,
         "base:scaffold_crew": 3,
         "base:foundation_rite": 2,
@@ -17,7 +17,8 @@
         "base:acolyte": 2,
         "base:war_drum": 2,
         "base:stonewright": 2,
-        "base:root_warden": 2
+        "base:root_warden": 2,
+        "base:lay_the_road": 2
       }
     },
     {
@@ -31,11 +32,12 @@
         "base:ashreader": 3,
         "base:kindled_script": 2,
         "base:cinder_hound": 3,
-        "base:feed_the_flame": 2,
+        "base:feed_the_flame": 1,
         "base:rummage": 3,
         "base:ash_scrounger": 3,
-        "base:rubble_golem": 2,
-        "base:cinder_scholar": 2
+        "base:rubble_golem": 1,
+        "base:cinder_scholar": 2,
+        "base:ash_ledger": 2
       }
     },
     {
@@ -49,12 +51,13 @@
         "base:lens_adept": 3,
         "base:glassblower": 2,
         "base:shatterlight": 2,
-        "base:facet_ward": 2,
+        "base:facet_ward": 1,
         "base:chant_of_echoes": 2,
         "base:bolt": 2,
-        "base:spark": 2,
+        "base:spark": 1,
         "base:mirror_sprite": 3,
-        "base:read_the_heavens": 2
+        "base:read_the_heavens": 2,
+        "base:prism_volley": 2
       }
     },
     {
@@ -66,14 +69,15 @@
         "base:tibbet": 2,
         "base:burrow_scout": 3,
         "base:whistle_up": 3,
-        "base:burrow_warren": 2,
+        "base:burrow_warren": 1,
         "base:thicket_elder": 2,
-        "base:swarming_bite": 2,
+        "base:swarming_bite": 1,
         "base:forward_march": 2,
         "base:bramble_shrew": 3,
         "base:warren_matriarch": 2,
         "base:shared_supper": 1,
-        "base:hedge_wisp": 3
+        "base:hedge_wisp": 3,
+        "base:burrow_chorus": 2
       }
     }
   ]

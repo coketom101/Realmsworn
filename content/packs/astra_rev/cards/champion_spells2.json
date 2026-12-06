@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "astra_rev:herald_of_the_end",
+      "name": "Herald of the End",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "champion_spell_of": "astra_rev:rev_eternus",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "hand",
+          "card": "astra_rev:rev_eternus",
+          "deck": true,
+          "amount": 5
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Awakening 5. Draw 1.",
+      "region": "The Final Revelation",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    }
+  ]
+}

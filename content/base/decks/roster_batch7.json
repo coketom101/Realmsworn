@@ -11,7 +11,7 @@
         "base:summit_horn": 3,
         "base:cairn_oath": 3,
         "base:sentinels_ward": 2,
-        "base:pass_collapse": 3,
+        "base:pass_collapse": 1,
         "base:watchfire_cairn": 1,
         "base:cairn_echo": 3,
         "base:roll_call": 3,
@@ -19,7 +19,8 @@
         "base:stand_together": 2,
         "base:oath_of_the_pass": 2,
         "base:cairn_keeper": 2,
-        "base:hibernate": 2
+        "base:hibernate": 2,
+        "base:last_on_the_pass": 2
       }
     },
     {
@@ -32,14 +33,15 @@
         "base:matins_novice": 3,
         "base:sunrise_charge": 3,
         "base:bellrope_acolyte": 3,
-        "base:long_shadow": 2,
-        "base:sunrise_vigil": 2,
+        "base:long_shadow": 1,
+        "base:sunrise_vigil": 1,
         "base:duelist": 2,
         "base:forward_march": 2,
         "base:dawnbell_disciple": 2,
         "base:guiding_star": 2,
         "base:constellation_seer": 2,
-        "base:star_touched_acolyte": 2
+        "base:star_touched_acolyte": 2,
+        "base:larks_call": 2
       }
     },
     {
@@ -49,9 +51,9 @@
       "format": "starter",
       "cards": {
         "base:kettu": 2,
-        "base:shellback_hermit": 2,
+        "base:shellback_hermit": 1,
         "base:deep_rains": 2,
-        "base:stonebloom": 2,
+        "base:stonebloom": 1,
         "base:barrowback_titan": 1,
         "base:quake_stride": 2,
         "base:reedback_colossus": 1,
@@ -60,7 +62,8 @@
         "base:moraine_druid": 3,
         "base:barrow_giant": 1,
         "base:frozen_grasp": 3,
-        "base:glacier_ox": 2
+        "base:glacier_ox": 2,
+        "base:long_thaw": 2
       }
     }
   ]

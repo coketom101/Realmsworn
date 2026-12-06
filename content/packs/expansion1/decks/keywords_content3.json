@@ -13,11 +13,12 @@
         "base:call_out": 3,
         "base:sworn_challenger": 3,
         "base:blood_feud": 2,
-        "base:arena_champion": 2,
-        "base:duelist": 2,
+        "base:arena_champion": 1,
+        "base:duelist": 1,
         "base:ash_guard": 2,
         "base:bolt": 2,
-        "base:riposte": 1
+        "base:riposte": 1,
+        "expansion1:nine_generations": 2
       }
     },
     {
@@ -32,11 +33,12 @@
         "base:brood_warden": 3,
         "base:hatching_swarm": 2,
         "base:skittering_matron": 3,
-        "base:hive_tyrant": 2,
-        "base:gluttonous_grub": 2,
+        "base:hive_tyrant": 1,
+        "base:gluttonous_grub": 1,
         "base:marsh_imp": 2,
         "base:bone_wisp": 2,
-        "base:shieldbearer": 1
+        "base:shieldbearer": 1,
+        "expansion1:swarm_season": 2
       }
     },
     {
@@ -49,13 +51,14 @@
         "base:oathsworn_page": 3,
         "base:order_veteran": 3,
         "base:banner_of_oaths": 2,
-        "base:knight_errant": 2,
+        "base:knight_errant": 1,
         "base:oath_renewed": 2,
         "base:blade_initiate": 3,
         "base:edge_warden": 3,
-        "base:veil_squire": 2,
+        "base:veil_squire": 1,
         "base:shieldbearer": 2,
-        "base:bolt": 1
+        "base:bolt": 1,
+        "expansion1:muster_the_order": 2
       }
     },
     {
@@ -70,11 +73,12 @@
         "base:levy_captain": 3,
         "base:muster_horn": 2,
         "base:call_to_colours": 2,
-        "base:garrison_commander": 2,
+        "base:garrison_commander": 1,
         "base:recruit": 3,
-        "base:skirmisher": 2,
+        "base:skirmisher": 1,
         "base:duelist": 2,
-        "base:shieldbearer": 1
+        "base:shieldbearer": 1,
+        "expansion1:ring_the_market_bell": 2
       }
     }
   ]

@@ -7,6 +7,8 @@ const ADV = "base:adv_ashen_road"
 const CHAMP = "base:champ_veyra"
 
 func _named(n, name) -> Variant:
+	if n.is_queued_for_deletion():
+		return null   # an old screen, freed at the end of the frame
 	if n.name == name:
 		return n
 	for c in n.get_children():
@@ -42,10 +44,12 @@ func test_picking_a_champion_opens_the_setup_page():
 	var footer = _named(ui.screen_root, "SetupFooter")
 	var body = _named(ui.screen_root, "SetupBody")
 	check(embark != null and footer != null and _inside(embark, footer) and not _inside(embark, body), "EMBARK sits under the page, outside the scroll list")
-	for t in ["adventure", "relics", "stars", "marks", "gameplan"]:
+	for t in ["relics", "stars", "marks", "gameplan"]:
 		check(_named(ui.screen_root, "SetupTab_" + t) != null, "a %s tab" % t)
+	var pick = _named(ui.screen_root, "ChooseAdventure")
+	check(pick != null and _inside(pick, footer), "CHOOSE ADVENTURE sits in the footer beside EMBARK")
 	check(_named(ui.screen_root, "RelicSlot0") != null and _named(ui.screen_root, "SignatureSlot") != null, "the relic slots are the champion page's")
-	for t in ["stars", "marks", "gameplan", "adventure"]:
+	for t in ["stars", "marks", "gameplan"]:
 		ui.menus.setup.set_tab(t)
 		check(ui.screen == "adventure_setup" and _named(ui.screen_root, "Embark") != null, "the %s tab draws on the setup page" % t)
 	completed = true
@@ -140,12 +144,15 @@ func test_journey_legs_from_the_adventure_flow():
 			break
 	ui.menus.open_setup(other, "", CHAMP, "")
 	check(int(ui.menus.setup.plan["journey"]) == -1, "another adventure is not a leg")
-	ui.menus.setup.set_tab("adventure")
+	ui.menus.setup.open_picker()
+	check(ui.screen == "choose_adventure", "CHOOSE ADVENTURE opens the picture choice (%s)" % ui.screen)
+	ui.menus.setup.picker.jump("journey")
 	var choose = _named(ui.screen_root, "ChooseLeg0")
-	check(choose != null, "the Journey tab offers the open leg")
+	check(choose != null, "its Journey page offers the open leg")
 	if choose != null:
 		choose.pressed.emit()
 	check(ui.menus.setup.plan["adventure"] == first["adventure"] and int(ui.menus.setup.plan["journey"]) == 0, "choosing it switches the adventure")
+	check(ui.screen == "choose_adventure", "and stays on the picture choice")
 	ui.menus.setup.embark()
 	check(ui.run != null and ui.run.state.get("journey", {}).get("leg", -1) == 0, "EMBARK starts the Journey leg")
 	ui.abandon_run()
@@ -155,14 +162,28 @@ func test_journey_legs_from_the_adventure_flow():
 	ui.menus.show_champion_first()
 	check(ui.screen == "journey_champions" and ui.menus.setup.journey_flow != null and ui.menus.setup.journey_flow.get_child_count() > 0, "it lists champions")
 	ui.menus.setup.open_champion(CHAMP)
-	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "adventure", "a champion opens on its Adventure tab")
+	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "relics", "a champion opens on its relics (set up the champion first)")
 	check(ui.menus.setup.plan["adventure"] == first["adventure"] and int(ui.menus.setup.plan["journey"]) == 0, "with its next Journey leg chosen")
-	# or any adventure from the list
+	var next = _named(ui.screen_root, "ChooseAdventure")
+	check(next != null and next.text == "CHOOSE ADVENTURE", "the next step is CHOOSE ADVENTURE")
+	if next != null:
+		next.pressed.emit()
+	check(ui.screen == "choose_adventure" and ui.menus.setup.picker.pages[ui.menus.setup.picker.page]["kind"] == "journey", "it opens on the Journey page, where the chosen leg is")
+	# or any adventure from the pages
+	var at = -1
+	for i in range(ui.menus.setup.picker.pages.size()):
+		var pg = ui.menus.setup.picker.pages[i]
+		if pg["kind"] == "adventures" and pg["ids"].has(other):
+			at = i
+	check(at > 0, "the other adventure is on a page")
+	ui.menus.setup.picker.turn(at - ui.menus.setup.picker.page)
 	var pick = _named(ui.screen_root, "ChooseAdv_" + other.replace(":", "_"))
-	check(pick != null, "the Adventure tab lists the other adventures")
+	check(pick != null, "its page shows it as a picture tile")
 	if pick != null:
 		pick.pressed.emit()
 	check(ui.menus.setup.plan["adventure"] == other and int(ui.menus.setup.plan["journey"]) == -1, "choosing one plays it (not as a Journey leg)")
+	ui.menus.setup.picker.back()
+	check(ui.screen == "adventure_setup", "the picture choice's Back returns to the setup page")
 	ui.menus.setup.back()
 	check(ui.screen == "journey_champions", "Back returns to the champion list")
 	# the Champions section sets out through the same page

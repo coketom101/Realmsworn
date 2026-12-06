@@ -1688,6 +1688,8 @@ func update_music():
 
 # ---------- painted backgrounds ----------
 # Like music: screens ask on every redraw and the choice is made at the end of the frame.
+var backdrop_picture = ""   # a picture the adventure choice asks for (used only on that screen)
+
 func _queue_backdrop():
 	if _backdrop_queued or not is_inside_tree():
 		return
@@ -1700,7 +1702,9 @@ func update_backdrop():
 		return
 	backdrop.animate = is_inside_tree() and effects_level() != "off"
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
-	backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "")
+	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
+	var own = backdrop_picture if screen == "choose_adventure" else ""
+	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
 
 # What the background should suit now (Backgrounds.candidates ctx).
 func backdrop_context() -> Dictionary:
@@ -4718,10 +4722,14 @@ func screenshot_setup(scenario):
 			saves.delete_run(PROFILE)
 			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure"}
 			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
+		"setup_adventures", "setup_nightmares":   # the paged picture choice on its adventure pages
+			saves.delete_run(PROFILE)
+			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", "adventure")
+			menus.setup.picker.jump("nightmares" if scenario == "setup_nightmares" else "adventures")
 		"journey_pick":
 			saves.delete_run(PROFILE)
 			menus.show_champion_first()
-		"setup_champion_first":   # champion first: the Adventure tab with Journey legs and every adventure
+		"setup_champion_first":   # champion first: the setup page with the next Journey leg chosen
 			saves.delete_run(PROFILE)
 			menus.adventure_setup().open_champion("base:champ_veyra")
 		"cards3":

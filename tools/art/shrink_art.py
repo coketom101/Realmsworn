@@ -8,7 +8,7 @@ import os
 
 from PIL import Image
 
-WIDTH = {"cards": 704, "relics": 512, "powers": 512, "items": 512, "adventures": 1152, "keywords": 128}
+WIDTH = {"cards": 704, "relics": 512, "powers": 512, "items": 512, "adventures": 1152, "keywords": 128, "regions": 1152}
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 

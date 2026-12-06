@@ -2699,3 +2699,22 @@ them" and "every copy of same card in your deck should get the items".
   66.9% -> 67.6%, Undercity max stars 91.0% -> 91.0%, Ashen Road level 1 66.9% -> 73.8%; fight lengths unchanged
   (within 0.3 rounds). No enemy change needed.
 - Tests: tests/suites/reward_unit_items.gd; marks.gd item-scope test follows the new default.
+
+## 2.0 release sweep (2026-12-06, polish thread)
+The release of the new look (PR 165 on top of 0.50; Thomas calls it Realmsworn 2.0), with PR 169 (reward units
+come with an item, items on every copy), which merged while the release was prepared. Notes: docs/releases/2.0.md.
+- Version 2.0 (the updater compares numbers, so 2.0 is newer than 0.50; the Store package version becomes 3.0.0.0).
+  No art changed since 0.50, so the phone art pack is the same file and phones do not download pictures again.
+- Checks on main with the new UI: start/fit/shop/drag/HUD/touch/window/click tools 0 failures; sweeps at 1280x800,
+  1422x800, 1934x1080 touch and 1778x800 touch (heavy, and rich at two sizes) 0 problems; playtest PC and phone 0
+  errors; studio walkthrough 597 steps 0 failures; six 0.50 saves resume and play on with no battle restart
+  (content did not change); random play 24,000 steps over eight seeds.
+- Fixes from the checks:
+  - Play local (src/ui/local_screen.gd): each deck list asked for 150 px, so a two-line message above the page made
+    it 811 px tall in an 800 px window (three seeds, PC and phone). The lists now ask for one tile row
+    (LIST_MIN_H). Sweep scenario "local_message".
+  - VS intro (src/ui/vs_intro.gd): a picture's name label was 90 px wider than its picture, so two long names side
+    by side overlapped. In a row each name keeps to its own column and takes two lines (VsIntro.name_width).
+  - Settings > Saves > Paste code says so on a screen without a clipboard instead of raising an engine error
+    (headless runs; found by random play).
+  - Tests: tests/suites/release_200_sweep.gd.

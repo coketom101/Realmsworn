@@ -225,6 +225,10 @@ func pick_import_file():
 	dialog.popup_centered()
 
 func paste_code(text = null):
+	if text == null and not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		_say("This screen has no clipboard to paste from. Use Open a save file instead.", true)
+		screen.show()
+		return
 	var code = DisplayServer.clipboard_get() if text == null else text
 	if code.strip_edges() == "":
 		_say("The clipboard is empty. Copy the save code first (Copy as code on the other device).", true)

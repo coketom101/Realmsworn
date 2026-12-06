@@ -73,7 +73,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.50"
+const VERSION = "2.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -4898,6 +4898,10 @@ func screenshot_setup(scenario):
 			menus.battles_tab = "local"
 			menus.show_battles()
 			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
+			menus.show_battles()
+		"local_message":   # Play local under a message of two lines (the longest the game shows there)
+			menus.battles_tab = "local"
+			message = "Imported the save. Your old save is kept as a backup in the import_backups folder, and Undo last import puts it back. This device keeps its own display, sound, accessibility, controls and update settings, as before."
 			menus.show_battles()
 		"intro":
 			menus.show_battles()

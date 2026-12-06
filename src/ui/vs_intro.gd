@@ -147,11 +147,15 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			var cn = ui._add_label(holder, str(ui.db.cards[ch[i]].get("name", "")).to_upper(), 11, Color("#c9cfe2"))
 			UITheme.heading(cn, 11, Color("#c9cfe2"), 2, 600)
 			cn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			cn.autowrap_mode = TextServer.AUTOWRAP_OFF
 			cn.clip_text = true
-			cn.size = Vector2(ch_w + 90, 20)
-			cn.position = Vector2(-45, ch_h + 6)
 			cn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			# A name keeps to its own picture's column, so two long names side by side never run into each other
+			# (2.0 sweep: "Sandstorm Sorcerer" lay over "Bearer of the Golden Disc"); a long one takes two lines.
+			var name_w = name_width(ch.size(), ch_w, gap)
+			cn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if ch.size() > 1 else TextServer.AUTOWRAP_OFF
+			cn.max_lines_visible = 2
+			cn.size = Vector2(name_w, 36 if ch.size() > 1 else 20)
+			cn.position = Vector2((ch_w - name_w) / 2.0, ch_h + 6)
 			side_cards.append(holder)
 		cards.append(side_cards)
 		if sides[s]["first"]:
@@ -160,7 +164,7 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			first_pill.text = "GOES FIRST"
 			first_pill.size = Vector2(130, 28)
 			first_pill.pivot_offset = first_pill.size / 2.0
-			first_pill.position = Vector2(cx - 65, h * 0.20 + 112 + ch_h + 40)
+			first_pill.position = Vector2(cx - 65, h * 0.20 + 112 + ch_h + (50 if ch.size() > 1 else 40))
 			first_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			half.add_child(first_pill)
 	seam = Seam.new()
@@ -215,6 +219,11 @@ func play():
 		t.tween_callback(_sfx.bind(cue[1])).set_delay(cue[0])
 	# its own timer: the 7 s picture zoom in the tween above must not hold the exit back
 	create_tween().tween_callback(leave.bind(false)).set_delay(HOLD)
+
+# How wide a picture's name may be: alone it may reach well past its picture, in a row it stops short of the
+# next name.
+static func name_width(count, card_w, gap) -> float:
+	return card_w + 90.0 if count <= 1 else card_w + gap - 4.0
 
 func _sfx(sound_name):
 	if _ui != null and is_instance_valid(_ui) and _ui.has_method("sfx"):

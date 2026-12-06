@@ -1713,6 +1713,12 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
+	if screen == "menu":
+		# astralab's home: the galaxy, no painting
+		if background != null:
+			background.set_mood("home")
+		backdrop.show_picture("")
+		return
 	if astral_page():
 		# astralab-style pages (library, battles, studio, settings...): the plain navy page, no painting
 		if background != null:

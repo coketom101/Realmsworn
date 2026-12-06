@@ -37,6 +37,10 @@ func _init(card_db, saved = null):
 		# Upgraded relics ("<id>+<rank>") are derived relics; build them again too.
 		for id in state.get("relics", []):
 			db.ability_source(id)
+		# Saves from before maps were kept in the run: keep the map as it is now, so later content updates
+		# that change an adventure's stops can't break this run.
+		if not state.has("generated") and not state.has("map_nodes") and db.adventures.has(state.get("adventure", "")):
+			state["map_nodes"] = db.adventures[state["adventure"]].get("nodes", [])
 
 # Stop tiers, traders and richer events (src/adventure/wayfarers.gd). Made on demand so no reference cycle is kept.
 func wayfarers():
@@ -120,6 +124,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"powers_gained": 0, "damage_taken": 0}}
 	if generated != null:
 		state["generated"] = generated
+	else:
+		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
 	_relic_start_bonuses()
 	if mode != "":
 		state["mode"] = mode
@@ -352,10 +358,29 @@ func draft_pick(index):
 	_sync_rng()
 	return true
 
+# The run's adventure. A fixed adventure's map (its stops and routes) is kept in the run as "map_nodes" when the
+# run starts, so a content update that adds, removes or renames stops never breaks a run in progress: the run
+# goes on with the map it started with, and everything else (pools, prices, names) comes from the content.
+# While the content still holds the same map (the usual case, and every test) the content's own entry is used.
+var _frozen_adv = null    # the content's adventure with this run's own map (built when the two differ)
+var _frozen_from = null   # the content entry _frozen_adv was built from
+
 func adventure():
 	if state.has("generated"):
 		return state["generated"]
-	return db.adventures[state["adventure"]]
+	var adv = db.adventures[state["adventure"]]
+	var nodes = state.get("map_nodes", null)
+	if nodes == null or is_same(nodes, adv.get("nodes", null)):
+		return adv
+	if _frozen_adv != null and is_same(_frozen_from, adv) and is_same(_frozen_adv["nodes"], nodes):
+		return _frozen_adv
+	if nodes == adv.get("nodes", null):   # the same map (a loaded save, reloaded content): share the content's
+		state["map_nodes"] = adv["nodes"]
+		return adv
+	_frozen_adv = adv.duplicate(false)
+	_frozen_adv["nodes"] = nodes
+	_frozen_from = adv
+	return _frozen_adv
 
 func node(node_id) -> Variant:
 	for n in adventure()["nodes"]:
@@ -703,7 +728,8 @@ func encounter_config():
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
 	# Enemy strength: frozen per battle the same way (main.start_run_battle); 1.0 = as printed.
 	var strength = float(state.get("combat", {}).get("enemy_strength", state.get("enemy_strength", 1.0)))
-	return {"enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+	# Rules version: frozen per battle the same way (main.start_run_battle); missing = 1 (Combat.rules).
+	return {"rules": int(state.get("combat", {}).get("rules", 1)), "enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,

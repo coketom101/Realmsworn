@@ -2677,3 +2677,25 @@ The gameplay overhaul release (everything from PR 135 to PR 167 except new champ
   adventure_start_check, drag_check, monkey seeds. Fixed on the way: defeat page width, results chips, power
   medallion text size (shrinks once laid out), Play local list height, one file window in Settings > Saves.
 - Still open: a Studio page and a phone battle were 4-10 px too tall once each in random play (not reproduced).
+
+## Reward units come armed, items on every copy (2026-12-06, thread "Give reward units items on every copy")
+Thomas: "picking a unit from a node should come with an item of [its] rarity and have your star power items upon
+them" and "every copy of same card in your deck should get the items".
+- A unit offered as a card reward, boss loot or a shop ware arrives with one card item of its own rarity (common
+  card -> common item, rare -> rare, epic -> epic, legendary -> legendary; the nearest rarity below, then above, when
+  none of its own fits). AdventureRun.roll_unit_item follows the item offer rules (never upgrade, burden, bonus-star
+  or signature items; champion-only items only in that champion's runs; synergy weights) and is rolled from a hash of
+  the run seed, stop and card, so the run's own random stream (and every seeded test) is untouched. Reward offers
+  keep the rolls in offer.unit_items (rerolls roll again), shop wares in ware.unit_item. The reward and shop cards
+  show the item (AdventureScreens.arrival -> AdventureRun.arriving_card); the prompt says "Units come with an item."
+  Spells, landmarks and equipment get none.
+- Items on every copy: economy item_scope now defaults to "all_copies" (AdventureRun, main and the studio switch).
+  An item put on a card goes on every copy of it (matched by base card, not exact id), and a copy gained later
+  (rewards, shop, support cards, draft, trader copies) first takes the items its copies already wear: the starting
+  deck's level and star items, items found earlier. A new copy's own items spread back to the older copies.
+  Trader burdens stay on the copy that came with one. Old runs saved with "card" keep it.
+- Bonus-star items (Discovery Star acquire_items) still go on gained cards of their bucket, on top of the above.
+- Balance (tools/balance_sweep.py, 145 champions, 1 run each, main vs this branch): Nightmare Ashen Road max stars
+  66.9% -> 67.6%, Undercity max stars 91.0% -> 91.0%, Ashen Road level 1 66.9% -> 73.8%; fight lengths unchanged
+  (within 0.3 rounds). No enemy change needed.
+- Tests: tests/suites/reward_unit_items.gd; marks.gd item-scope test follows the new default.

@@ -2658,7 +2658,7 @@ func _economy_form(form):
 	row.add_child(box)
 	var srow = _row(form, "Items go on every copy")
 	var scope = CheckBox.new()
-	scope.button_pressed = d.get("item_scope", "card") == "all_copies"
+	scope.button_pressed = d.get("item_scope", "all_copies") == "all_copies"
 	scope.tooltip_text = "On: an item found in an adventure goes on every copy of that card in your deck. Off: on one copy."
 	scope.toggled.connect(func(on): d["item_scope"] = "all_copies" if on else "card"; commit())
 	srow.add_child(scope)

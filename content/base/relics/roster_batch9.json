@@ -5,18 +5,8 @@
       "id": "base:relic_copper_lancet",
       "name": "Copper Lancet",
       "rarity": "epic",
-      "text": "Maren only. Game Start: Add 2 Mended. Round Start: Heal your Nexus 2.",
+      "text": "Maren only. Round Start: Heal your Nexus 2 and grant your weakest ally Regeneration.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "mended",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
@@ -24,6 +14,12 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 2
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "regeneration",
+              "duration": "permanent"
             }
           ]
         }
@@ -34,14 +30,16 @@
       "id": "base:relic_harbour_logbook",
       "name": "Harbour Logbook",
       "rarity": "epic",
-      "text": "Anselm only. Round Start: Gain 1 spell mana.",
+      "text": "Anselm only. Round Start: Create a Fleeting Turning Tide in hand.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "gain_spell_mana",
-              "amount": 1
+              "op": "create",
+              "card": "base:turning_tide",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -52,28 +50,33 @@
       "id": "base:relic_cracked_abbey_bell",
       "name": "Cracked Abbey Bell",
       "rarity": "epic",
-      "text": "Oswin only. Game Start: Toss 4 and draw 1.",
+      "text": "Oswin only. Game Start: Toss 4. Round Start: Toss 1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "toss",
-              "amount": 4,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "count": "deck"
-                  },
-                  "op": ">",
-                  "right": 8
-                }
-              ]
-            },
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
-              "op": "draw",
+              "op": "toss",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": ">",
+              "right": 8
             }
           ]
         }

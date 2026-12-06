@@ -5,19 +5,16 @@
       "id": "base:relic_cornerstone_chisel",
       "name": "Cornerstone Chisel",
       "rarity": "epic",
-      "text": "Hollis only. Game Start: Add 1 Cornerstone and create a Waymarker Stone in hand.",
+      "text": "Hollis only. Round Start: Create a Fleeting Waymarker Stone in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "cornerstones",
-              "amount": 1
-            },
-            {
               "op": "create",
-              "card": "base:waymarker_stone"
+              "card": "base:waymarker_stone",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -28,19 +25,17 @@
       "id": "base:relic_smouldering_quill",
       "name": "Smouldering Quill",
       "rarity": "epic",
-      "text": "Vesna only. The first time each round you discard a card, draw 1.",
+      "text": "Vesna only. When you discard a card, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "card_discarded",
           "effects": [
             {
-              "op": "draw",
+              "op": "damage",
+              "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "base:champ_vesna"
@@ -49,19 +44,16 @@
       "id": "base:relic_faceted_lens",
       "name": "Faceted Lens",
       "rarity": "epic",
-      "text": "Caius only. Game Start: Add 1 Refraction and create a Glint Dart in hand.",
+      "text": "Caius only. Round Start: Create a Fleeting Glint Dart in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "refractions",
-              "amount": 1
-            },
-            {
               "op": "create",
-              "card": "base:glint_dart"
+              "card": "base:glint_dart",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -72,10 +64,10 @@
       "id": "base:relic_reed_whistle",
       "name": "Reed Whistle",
       "rarity": "epic",
-      "text": "Tibbet only. Game Start: Summon a Thistling.",
+      "text": "Tibbet only. Round End: Summon a Thistling.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "summon",

@@ -5,8 +5,29 @@
       "id": "expansion1:relic_feud_ledger",
       "name": "Feud Ledger",
       "rarity": "epic",
-      "text": "Dain only. When you summon an ally with Rivalry, grant it +2|+0.",
+      "text": "Dain only. Round Start: Grant your strongest ally Rivalry. When you summon an ally with Rivalry, grant it +2|+0.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "rivalry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -33,14 +54,28 @@
       "id": "expansion1:relic_amber_clutch",
       "name": "Amber Clutch",
       "rarity": "epic",
-      "text": "Vessa only. When an ally dies, summon a Broodling.",
+      "text": "Vessa only. When an ally dies, summon a Broodling. When you summon a Broodling, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
               "op": "summon",
-              "card": "base:broodling"
+              "card": "base:broodling",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "broodling"
             }
           ]
         }
@@ -52,7 +87,7 @@
       "id": "expansion1:relic_oakheart_signet",
       "name": "Oakheart Signet",
       "rarity": "epic",
-      "text": "Hallam only. When you summon an ally with Oathbound, grant it Legacy.",
+      "text": "Hallam only. When you summon an ally with Oathbound, grant it Legacy and +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -61,6 +96,13 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "legacy",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -79,7 +121,7 @@
       "id": "expansion1:relic_marshals_baton",
       "name": "Marshal's Baton",
       "rarity": "epic",
-      "text": "Ebba only. Round Start: If you have no allies, recruit a unit that costs 2 or less.",
+      "text": "Ebba only. Round Start: If you have 2 or fewer allies, recruit a unit that costs 2 or less.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -96,8 +138,8 @@
               "left": {
                 "count": "allies"
               },
-              "op": "==",
-              "right": 0
+              "op": "<=",
+              "right": 2
             }
           ]
         }

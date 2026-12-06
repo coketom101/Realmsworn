@@ -5,21 +5,26 @@
       "id": "beyond:relic_tear_bottle",
       "name": "Mourner's Tear Bottle",
       "rarity": "epic",
-      "text": "Aisling only. When a Wail ally dies, heal your Nexus 1.",
+      "text": "Aisling only. Round Start: Grant your weakest ally Wail.",
       "abilities": [
         {
-          "trigger": "ally_dies",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:wail",
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:wail"
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -30,15 +35,29 @@
       "id": "beyond:relic_chapel_bell",
       "name": "Little Chapel Bell",
       "rarity": "epic",
-      "text": "Lucan only. Round Start: Heal your Nexus 1.",
+      "text": "Lucan only. Round Start: Silence the weakest enemy follower and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
+              "op": "silence",
+              "target": "weakest_enemy_follower"
+            },
+            {
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -49,15 +68,18 @@
       "id": "beyond:relic_shiny_button",
       "name": "Shiny Brass Button",
       "rarity": "epic",
-      "text": "Nell only. When an enemy dies, heal your Nexus 1.",
+      "text": "Nell only. When an enemy dies, grant your Elusive allies +1|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "elusive"
             }
           ]
         }
@@ -68,11 +90,18 @@
       "id": "beyond:relic_moss_covered_wing",
       "name": "Moss-Covered Wing",
       "rarity": "epic",
-      "text": "Grimwald only. When an ally blocks, heal your Nexus 1.",
+      "text": "Grimwald only. When an ally blocks, grant it +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_blocks",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
             {
               "op": "heal",
               "target": "own_nexus",

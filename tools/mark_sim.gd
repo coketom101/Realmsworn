@@ -3,7 +3,8 @@ extends SceneTree
 # its starting deck against the foes of five base adventures, once without and once with its own mark, on the same
 # seeds. Reports the win-rate change, how often each of the mark's abilities fired, and marks that never fired or
 # broke the engine.
-# godot --headless --path . -s tools/mark_sim.gd -- [battles=N] [only=part,part] [out=path]
+# godot --headless --path . -s tools/mark_sim.gd -- [battles=N] [only=part,part] [out=path] [piece=mark|mark6|relic]
+# piece: the 3-star marks (default), the 6-star marks, or each champion's signature relic (tools/kits).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -16,7 +17,10 @@ func _initialize():
 	var battles = 8
 	var only = []
 	var out_path = ""
+	var piece = "mark"
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("piece="):
+			piece = a.substr(6)
 		if a.begins_with("battles="):
 			battles = int(a.substr(8))
 		elif a.begins_with("only="):
@@ -28,17 +32,28 @@ func _initialize():
 	for p in load("res://src/packs/pack_manager.gd").new("user://sim_no_user_packs", "res://content/packs").load_into(db):
 		print("pack problem: ", p)
 	_collect_foes(["base:adv_ashen_road", "base:adv_frostmere", "base:adv_undercity", "base:adv_rift_below", "base:adv_crown_of_ash"])
-	var marks = db.marks.keys().filter(func(m): return db.marks[m].get("champion", "") != "")
-	marks.sort()
+	# [champion, name, power id] rows for the piece being measured
+	var marks = []
+	if piece == "relic":
+		for cid in db.champions:
+			var rid = str(db.champions[cid].get("signature_relic", ""))
+			if db.relics.has(rid):
+				marks.append([cid, db.relics[rid]["name"], rid])
+	else:
+		for m in db.marks:
+			if db.marks[m].get("champion", "") != "" and (int(db.marks[m].get("stars", 3)) >= 6) == (piece == "mark6"):
+				marks.append([db.marks[m]["champion"], db.marks[m]["name"], db.marks[m]["power"]])
+	marks.sort_custom(func(a, b): return a[2] < b[2])
 	var lines = ["# Champion Mark sim", "", "Each champion's starting deck against %d adventure battles, %d battles each, with and without its own mark (same seeds)." % [foes.size(), battles], "",
 		"| Champion | Mark | Win % without | Win % with | Change | Fired per battle | Flag |", "|---|---|---|---|---|---|---|"]
 	var total_without = 0
 	var total_with = 0
 	var total_games = 0
 	var rows = []
-	for mid in marks:
-		var mk = db.marks[mid]
-		var champ = mk["champion"]
+	for row in marks:
+		var champ = row[0]
+		var mk = {"name": row[1], "power": row[2]}
+		var mid = row[2]
 		if not only.is_empty() and not only.any(func(o): return champ.contains(o) or mid.contains(o)):
 			continue
 		if not db.champions.has(champ) or not db.decks.has(db.champions[champ].get("starter_deck", "")):
@@ -49,7 +64,7 @@ func _initialize():
 		total_with += with_mark["wins"]
 		total_games += battles
 		var delta = 100.0 * (with_mark["wins"] - without["wins"]) / battles
-		var n_abilities = db.powers[mk["power"]].get("abilities", []).size()
+		var n_abilities = (db.powers[mk["power"]] if db.powers.has(mk["power"]) else db.relics[mk["power"]]).get("abilities", []).size()
 		var fired = []
 		for i in range(n_abilities):
 			fired.append("%.1f" % (float(with_mark["fired"].get(i, 0)) / battles))

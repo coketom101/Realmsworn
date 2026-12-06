@@ -5,8 +5,20 @@
       "id": "expansion1:relic_pit_drum",
       "name": "Pit Drum",
       "rarity": "epic",
-      "text": "Kesh only. Drumroll: deal 2 to the enemy Nexus.",
+      "text": "Kesh only. When you play a card On the Beat, grant your champions +1|+0. Drumroll: Deal 2 to the enemy Nexus.",
       "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
         {
           "trigger": "drumroll",
           "effects": [
@@ -24,13 +36,25 @@
       "id": "expansion1:relic_pressed_leaf",
       "name": "Pressed Leaf",
       "rarity": "epic",
-      "text": "Almer only. Game Start: Start the Wheel.",
+      "text": "Almer only. Game Start: Start the Wheel. When it turns, grant all allies +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "season"
+            }
+          ]
+        },
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

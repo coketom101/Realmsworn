@@ -5,20 +5,31 @@
       "id": "beyond:relic_black_book",
       "name": "Little Black Book",
       "rarity": "epic",
-      "text": "Ayame only. Round Start: Give the weakest enemy Detention.",
+      "text": "Ayame only. Round Start: Give the strongest enemy Detention.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "weakest_enemy",
-              "keyword": "beyond:detention"
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
             },
             {
               "op": "add_counter",
               "counter": "detentions",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -29,23 +40,27 @@
       "id": "beyond:relic_bent_spoon",
       "name": "Bent Spoon",
       "rarity": "epic",
-      "text": "Kyo only. When you summon a Psi ally, grant it +1|+0.",
+      "text": "Kyo only. When you summon an ally, the strongest enemy gets -2|-0 this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 1,
+              "target": "strongest_enemy",
+              "power": -2,
               "health": 0,
-              "duration": "permanent"
+              "duration": "round"
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:psi"
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -56,7 +71,7 @@
       "id": "beyond:relic_council_gavel",
       "name": "Council Gavel",
       "rarity": "epic",
-      "text": "Reiko only. When you summon a Council ally, grant it +1|+0.",
+      "text": "Reiko only. When you summon a Council ally, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -65,7 +80,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],

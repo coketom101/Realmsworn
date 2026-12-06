@@ -5,14 +5,16 @@
       "id": "beyond:relic_ink_stone",
       "name": "Grinding Stone",
       "rarity": "epic",
-      "text": "Sumi only. Round Start: Create a Flowing Stroke in hand.",
+      "text": "Sumi only. Round Start: Create a Fleeting Flowing Stroke in hand.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "create",
-              "card": "beyond:flowing_stroke"
+              "card": "beyond:flowing_stroke",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -23,14 +25,14 @@
       "id": "beyond:relic_storm_drumstick",
       "name": "Storm Drumstick",
       "rarity": "epic",
-      "text": "Daigo only. When an ally attacks, Beat 1 on your weakest ally.",
+      "text": "Daigo only. When an ally attacks, Beat 1 on it.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "weakest_ally",
+              "target": "event_unit",
               "keyword": "beyond:drumbeat",
               "amount": 1
             }
@@ -43,16 +45,24 @@
       "id": "beyond:relic_kite_line",
       "name": "Silk Kite Line",
       "rarity": "epic",
-      "text": "Hisoka only. Round Start: Grant your weakest ally Elusive this round.",
+      "text": "Hisoka only. Round Start: Blow the weakest enemy follower back to its owner's hand.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "elusive",
-              "duration": "round"
+              "op": "recall",
+              "target": "weakest_enemy_follower"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

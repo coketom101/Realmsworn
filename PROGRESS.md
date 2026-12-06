@@ -2305,3 +2305,20 @@ Thomas: on the PC in full screen, buttons and clicks were out of step; he wants 
 - Cause: main.fit_window_shape (the screen-shape fit from 0.36) changed the root Window's content scale inside its size_changed signal. Godot emits that signal in the middle of Window._update_viewport_size, so the rest of that update attached the picture to the screen with the old scale's rectangle. Going full screen from the 1280x800 window on a 1920x1080 monitor, the game was drawn 1728 px wide, 96 px in from the left (cards and art 10% narrower, black bars), while clicks were mapped over the whole screen: up to 96 px off near the edges. Same on 21:9 and 4:3 screens.
 - Fix: the signal is connected deferred, so the fit runs after Godot's update. The real game opens its window at 1920x1080 (default window_size), shrunk to fit the screen with its title bar and keeping 16:9 (SettingsModel.window_fit); tools keep their own window. Phones are unchanged (TouchInput.fit_window, no window code on mobile).
 - Checks: tools/fullscreen_click_check.gd captures the real X screen (ImageMagick import) and compares it with the game's picture placed where input puts it, for 1920x1080, 2560x1440, 1024x768, 2560x1080 and 1280x800, plus a battle and the card library at 1080p, and clicks a home tile at its drawn centre: 6 failures before the fix, 0 after. Before/after pictures in docs/screenshots/fullscreen_1080p/. Tests: tests/suites/window_1080p.gd.
+## Signature relics and Champion Marks rebuilt, 6-star Marks (overhaul Phase 2, 2026-12-06)
+- Thomas: signature relics and Marks follow the overhaul style (repeating effects, keyword givers and twists,
+  build-around), with a second, stronger Mark for the 6-star slot. All 145 champions, Astralab included (game only).
+- One kit per champion in tools/kits/<pack>.py (base, expansion1, beyond, astra; helpers in tools/kits/fx.py):
+  - signature relic: a steady engine around the champion's own plan (Round Start Fleeting copies of its key card,
+    keyword twists such as Frostbite/Stun dealing damage, per-event growth);
+  - 3-star Mark (keeps its id, name and flavour, so saves keep it): a team keyword giver or a twist;
+  - 6-star Mark (new, `<pack>:mark_<champ>_6`, legendary, 500 stardust + 150 gemstones): a big build-around.
+- tools/signature_relics.py edits each champion's signature relic in place by id (text after "<Name> only.",
+  abilities, champion field; rarity, art and ids unchanged). tools/champion_marks.py reads the kits for both Mark
+  rows. Both run uncap_pass on what they write: no per-round caps except triggered draws and self-looping copies.
+- Schema: keyword_rule keyword may be "frostbite" or "stun" (damage twists, on "enemies").
+- tools/mark_sim.gd takes piece=mark|mark6|relic. Sims (8 battles a side, base + Expansion 1, with vs without):
+  relic 57.6% -> 67.5%, 3-star Mark -> 67.0%, 6-star Mark -> 73.3% (the old Marks gave about +5.5 points).
+- Tests: tests/test_signature_relics.py (--check, one kit per champion, no repeated text), champion_marks tests
+  (exactly one 6-star Mark per champion), tests/suites/champion_marks.gd (Veyra, Kessa, Teremun/Linnet updated).
+- Pictures: relic names were kept, so their pictures still fit; no repaint was needed.

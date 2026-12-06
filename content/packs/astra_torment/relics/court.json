@@ -5,10 +5,10 @@
       "id": "astra_torment:relic_vial_of_tears",
       "name": "Vial of Tears",
       "rarity": "epic",
-      "text": "Sorrowyn only. Game Start: Your opponent discards a random card.",
+      "text": "Sorrowyn only. Round Start: Your opponent discards a random card.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "discard",
@@ -25,15 +25,25 @@
       "id": "astra_torment:relic_gilded_crossbar",
       "name": "Gilded Crossbar",
       "rarity": "epic",
-      "text": "Casimir only. Game Start: You have already taken 2 enemy units.",
+      "text": "Casimir only. Round Start: Take the weakest enemy follower until Round End.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "units_borrowed",
-              "amount": 2
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -44,15 +54,25 @@
       "id": "astra_torment:relic_ledger_of_slights",
       "name": "Ledger of Slights",
       "rarity": "epic",
-      "text": "Ysgarde only. Game Start: Your Nexus has already been hit 3 times.",
+      "text": "Ysgarde only. When your Nexus takes damage, deal 1 to the strongest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "nexus_damaged",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "nexus_hits",
-              "amount": 3
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -63,17 +83,17 @@
       "id": "astra_torment:relic_black_candle",
       "name": "Black Candle",
       "rarity": "epic",
-      "text": "Grizelda only. Game Start: Plant 3 Hexes in your opponent's deck.",
+      "text": "Grizelda only. Round Start: Plant a Hex among the top 3 cards of your opponent's deck.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "shuffle_into_deck",
               "side": "enemy",
               "card": "astra_torment:hex",
-              "count": 3,
-              "within": 6
+              "count": 1,
+              "within": 3
             }
           ]
         }
@@ -84,15 +104,25 @@
       "id": "astra_torment:relic_executioners_hood",
       "name": "Executioner's Hood",
       "rarity": "epic",
-      "text": "Brask only. Game Start: You have already executed 2 enemies.",
+      "text": "Brask only. Round Start: Deal 1 to the weakest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "executions",
-              "amount": 2
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

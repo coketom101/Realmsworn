@@ -367,3 +367,11 @@
 
 ## Star powers rebuilt (2026-12-06)
 - The new stars of all 145 champions are not balanced by sims yet (overhaul Phase 3 balance pass).
+- Base champions' new stars are not balanced by sims yet (overhaul Phase 3 balance pass). Expansion 1, Worlds Beyond
+  and Astralab champions still have their old stars until their batches land.
+- The new star powers have no pictures yet: icons are painted after every batch is written.
+## Signature relics and Marks rebuilt (2026-12-06)
+- Sims run 8 battles a side, so single results are noisy (a few pieces show a negative change, e.g. Specimen V's
+  3-star Mark, Liesl's relic). The Phase 3 balance pass should re-run tools/mark_sim.gd with more battles.
+- The star power rewrite (tools/star_rewrite.py, another thread) lands separately; re-check each champion's kit
+  for repeats once it merges.

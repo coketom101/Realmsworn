@@ -7,15 +7,27 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your opponent plays a card, deal 1 to the enemy Nexus.",
+   "text": "When your opponent draws a card, grant your strongest ally +1|+0.",
    "abilities": [
     {
-     "trigger": "enemy_plays",
+     "trigger": "enemy_draws",
      "effects": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 1
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -27,30 +39,17 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Game Start: Your opponent discards a random card. When your opponent discards a card, draw 1 (once per round).",
+   "text": "When your opponent discards a card, deal 1 to the enemy Nexus.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "discard",
-       "amount": 1,
-       "pick": "random",
-       "side": "enemy"
-      }
-     ]
-    },
     {
      "trigger": "enemy_discards",
      "effects": [
       {
-       "op": "draw",
+       "op": "damage",
+       "target": "enemy_nexus",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -60,15 +59,27 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Take the weakest enemy follower until Round End.",
+   "text": "When you steal a card or unit, grant your strongest ally +1|+1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "you_steal",
      "effects": [
       {
-       "op": "steal_unit",
-       "target": "weakest_enemy_follower",
-       "until": "round_end"
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -80,15 +91,16 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your Nexus takes damage, deal 1 to the strongest enemy.",
+   "text": "When you summon an ally, grant it Spite.",
    "abilities": [
     {
-     "trigger": "nexus_damaged",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 1
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_torment:spite",
+       "duration": "permanent"
       }
      ]
     }
@@ -122,15 +134,161 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Deal 1 to the weakest enemy.",
+   "text": "When you summon an ally, grant it Execute.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_torment:execute",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_torment_king_6",
+   "name": "Mark of the Iron Maiden",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your opponent draws a card, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "enemy_draws",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_sorrowyn_6",
+   "name": "Mark of the Weeping Court",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your opponent discards a card, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "enemy_discards",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_casimir_6",
+   "name": "Mark of the Grand Puppeteer",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Take the strongest enemy follower until Round End.",
    "abilities": [
     {
      "trigger": "round_start",
      "effects": [
       {
+       "op": "steal_unit",
+       "target": "strongest_enemy_follower",
+       "until": "round_end"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_ysgarde_6",
+   "name": "Mark of the Long Grudge",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Nexus takes damage, deal that much to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
        "op": "damage",
-       "target": "weakest_enemy",
-       "amount": 1
+       "target": "enemy_nexus",
+       "amount": {
+        "event_amount": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_grizelda_6",
+   "name": "Mark of the Coven",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Hex you planted goes off, plant another among the top 6 cards of their deck.",
+   "abilities": [
+    {
+     "trigger": "hex_bursts",
+     "effects": [
+      {
+       "op": "shuffle_into_deck",
+       "side": "enemy",
+       "card": "astra_torment:hex",
+       "count": 1,
+       "within": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_brask_6",
+   "name": "Mark of the Headsman's Due",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Kill each enemy with 2 Health or less.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "execute",
+       "amount": 2
       }
      ]
     }

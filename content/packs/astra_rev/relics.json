@@ -3,23 +3,23 @@
     {
       "abilities": [
         {
+          "trigger": "round_start",
           "effects": [
             {
-              "amount": 8,
+              "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "op": "reduce_cost"
+              "amount": 2
             }
-          ],
-          "trigger": "game_start"
+          ]
         }
       ],
       "champion": "astra_rev:champ_rev_eternus",
       "id": "astra_rev:relic_sealbreaker_key",
       "name": "Sealbreaker Key",
       "rarity": "epic",
-      "text": "Eternus only. Game Start: Awakening 8."
+      "text": "Eternus only. Round Start: Awakening 2."
     }
   ],
   "schema_version": 1

@@ -5,14 +5,15 @@
       "id": "expansion1:relic_cracked_war_horn",
       "name": "Cracked War Horn",
       "rarity": "epic",
-      "text": "Dagny only. Game Start: Summon a Horn-Bearer. The first time an ally attacks in your second attack of a round, draw 1.",
+      "text": "Dagny only. Game Start: Summon a Horn-Bearer. When an ally attacks, grant it +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "summon",
-              "card": "expansion1:horn_bearer"
+              "card": "expansion1:horn_bearer",
+              "count": 1
             }
           ]
         },
@@ -20,23 +21,13 @@
           "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "attacks_round"
-              },
-              "op": ">=",
-              "right": 2
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "expansion1:champ_dagny"
@@ -45,7 +36,7 @@
       "id": "expansion1:relic_brass_bounty_ledger",
       "name": "Brass Bounty Ledger",
       "rarity": "epic",
-      "text": "Quenna only. While Quenna is on the board, Bounties pay 2 more gold and heal your Nexus 2.",
+      "text": "Quenna only. When a Vulnerable enemy dies, gain 2 adventure gold and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -64,23 +55,6 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "vulnerable"
-            },
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:quenna"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:quenna_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "expansion1:quenna_3"
-                }
-              ]
             }
           ]
         }
@@ -91,14 +65,35 @@
       "id": "expansion1:relic_pocket_mainspring",
       "name": "Pocket Mainspring",
       "rarity": "epic",
-      "text": "Juniper only. Round Start: Create a Spare Cog in hand.",
+      "text": "Juniper only. Round Start: Create a Fleeting Spare Cog in hand. When you play your 3rd card in a round, refill 1 mana.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "create",
-              "card": "expansion1:spare_cog"
+              "card": "expansion1:spare_cog",
+              "count": 1,
+              "fleeting": true
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 3
             }
           ]
         }

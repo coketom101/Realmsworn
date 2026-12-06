@@ -5,16 +5,26 @@
       "id": "beyond:relic_lucky_cartridge",
       "name": "Lucky Cartridge",
       "rarity": "epic",
-      "text": "Silas only. Round Start: Load 1 on your weakest ally.",
+      "text": "Silas only. Round Start: Load 1 on every ally.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "weakest_ally",
+              "target": "all_allies",
               "keyword": "beyond:rounds",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -25,21 +35,26 @@
       "id": "beyond:relic_tarnished_tin_star",
       "name": "Tarnished Tin Star",
       "rarity": "epic",
-      "text": "Ada only. When a Bounty enemy dies, heal your Nexus 2.",
+      "text": "Ada only. Round Start: Post a Bounty on the weakest enemy.",
       "abilities": [
         {
-          "trigger": "enemy_dies",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:bounty"
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -50,21 +65,31 @@
       "id": "beyond:relic_cracked_dosing_spoon",
       "name": "Cracked Tonic Bottle",
       "rarity": "epic",
-      "text": "Hettie only. When you drink a Tonic, heal your Nexus 1.",
+      "text": "Hettie only. When you cast a Tonic, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
               "type": "event_card_subtype",
               "subtype": "tonic"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

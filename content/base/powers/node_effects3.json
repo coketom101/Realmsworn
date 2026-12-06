@@ -1,0 +1,606 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:fx_quick_draw",
+   "name": "Quick Draw",
+   "rarity": "common",
+   "text": "Enemy effect. Game Start: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_head_start",
+   "name": "Head Start",
+   "rarity": "common",
+   "text": "Enemy effect. Game Start: Gain 1 mana gem.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_thorn_skin",
+   "name": "Thorn Skin",
+   "rarity": "common",
+   "text": "Enemy effect. Round Start: Grant your strongest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_ambushers",
+   "name": "Ambushers",
+   "rarity": "common",
+   "text": "Enemy effect. Game Start: Summon a Hedgerow Archer.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:hedgerow_archer"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_sapping_mist",
+   "name": "Sapping Mist",
+   "rarity": "common",
+   "text": "Enemy effect. Round Start: Grant the strongest enemy -1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_bandages",
+   "name": "Bandages",
+   "rarity": "common",
+   "text": "Enemy effect. Round End: Heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_sharp_steel",
+   "name": "Sharp Steel",
+   "rarity": "common",
+   "text": "Enemy effect. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_iron_rations",
+   "name": "Iron Rations",
+   "rarity": "common",
+   "text": "Enemy effect. When you summon an ally, grant it +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_watch_fires",
+   "name": "Watch Fires",
+   "rarity": "rare",
+   "text": "Enemy effect. Round Start: Deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 1,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_last_stand",
+   "name": "Last Stand",
+   "rarity": "rare",
+   "text": "Enemy effect. When your Nexus falls to half: Summon two Shieldwall Recruits.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 1,
+    "since": 2
+   }
+  },
+  {
+   "id": "base:fx_nm_dread_vigil",
+   "name": "Dread Vigil",
+   "rarity": "epic",
+   "text": "Enemy effect. Round Start: Grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_cold_dawn",
+   "name": "Cold Dawn",
+   "rarity": "epic",
+   "text": "Enemy effect. Round Start: Frostbite the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_war_chest",
+   "name": "War Chest",
+   "rarity": "epic",
+   "text": "Enemy effect. Game Start: Gain 2 mana gems and draw 1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 2
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_bleeding_sky",
+   "name": "Bleeding Sky",
+   "rarity": "epic",
+   "text": "Enemy effect. Round Start: Deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_iron_skin",
+   "name": "Iron Skin",
+   "rarity": "epic",
+   "text": "Enemy effect. When you summon an ally, grant it Tough and +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_sharpened",
+   "name": "Sharpened",
+   "rarity": "epic",
+   "text": "Enemy effect. When you summon an ally, grant it +2|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_undertow",
+   "name": "Undertow",
+   "rarity": "epic",
+   "text": "Enemy effect. Round Start: Stun the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 1,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_gravebound",
+   "name": "Gravebound",
+   "rarity": "epic",
+   "text": "Enemy effect. Round Start: Revive your most recently dead ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 1,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_kingsguard",
+   "name": "Kingsguard",
+   "rarity": "legendary",
+   "text": "Enemy effect. Game Start: Summon two Hush Wardens. Round Start: Heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:hush_warden",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 1,
+    "since": 2,
+    "only": "nightmare"
+   }
+  },
+  {
+   "id": "base:fx_nm_storm_front",
+   "name": "Storm Front",
+   "rarity": "legendary",
+   "text": "Enemy effect. Round Start: Deal 1 to all enemies and gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 1,
+    "since": 2,
+    "only": "nightmare"
+   }
+  }
+ ]
+}

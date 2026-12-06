@@ -63,7 +63,7 @@ func _initialize():
 	var ids = []
 	for id in db.powers:
 		var p = db.powers[id]
-		if p.get("kind", "") == "star_power" or id.begins_with("base:boss_") or id.begins_with("base:nightmare_") or p["text"].contains("Boss power") or p["text"].contains("Enemy power") or p["text"].contains("Miniboss"):
+		if p.get("kind", "") == "star_power" or id.begins_with("base:foe_") or p.has("node_effect") or id.begins_with("base:boss_") or id.begins_with("base:nightmare_") or p["text"].contains("Boss power") or p["text"].contains("Enemy power") or p["text"].contains("Miniboss"):
 			continue
 		if not only.is_empty() and not only.any(func(o): return id.contains(o)):
 			continue

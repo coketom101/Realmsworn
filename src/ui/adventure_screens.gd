@@ -603,10 +603,13 @@ func node_details(n):
 		lines.append(n["description"])
 	if n["type"] in ["encounter", "elite", "boss"]:
 		var foe = n["enemy"]
-		var deck_name = db().decks[foe["deck"]]["name"] if foe.has("deck") else "custom deck"
-		var nexus = int(foe.get("nexus", 20)) + int(run().adventure().get("mutators", {}).get("enemy_nexus", 0))
+		var deck_name = db().decks[foe["deck"]]["name"] if foe.has("deck") and db().decks.has(foe["deck"]) else "custom deck"
+		var nexus = run().enemy_base_nexus(n)
 		var grown = run().enemy_nexus_bonus(nexus)
 		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
+		var style = run().foes().archetype_text(foe)
+		if style != "":
+			lines.append(style)
 		var growth = run().enemy_power_growth()
 		if growth > 0.0:
 			var mult = run().enemy_power_mult(growth)

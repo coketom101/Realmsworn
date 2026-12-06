@@ -216,7 +216,7 @@ func _power_caption(p) -> String:
 		return "Enemy effect"
 	if p.has("set_bonus"):
 		return "Relic set bonus"
-	if str(p.get("text", "")).begins_with("Enemy power") or str(p.get("text", "")).begins_with("Miniboss power") or str(p.get("text", "")).begins_with("Boss power"):
+	if ["Enemy power", "Miniboss power", "Boss power", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
 		return "Enemy power"
 	return "%s power" % r
 
@@ -262,6 +262,9 @@ func _index():
 					_scan(n[field], src, ids)
 					if field == "enemy" and db.decks.has(n["enemy"].get("deck", "")):
 						_add_ref(_deck_users, n["enemy"]["deck"], src)
+	for id in db.foes:
+		for field in ["cards", "powers"]:
+			_scan(db.foes[id].get(field, []), {"kind": "foe", "id": id, "field": field}, ids)
 	if typeof(db.economy) == TYPE_DICTIONARY:
 		_scan(db.economy, {"kind": "economy", "id": "", "field": ""}, ids)
 
@@ -443,6 +446,8 @@ func _where_groups(id) -> Dictionary:
 				_group(g, "Constellation star of", _name("constellation", src["id"]))
 			"relic_set":
 				_group(g, "Part of the relic set", _name("relic_set", src["id"]))
+			"foe":
+				_group(g, "Used by the enemy" if src["field"] == "powers" else "In the enemy deck of", str(db.foes.get(src["id"], {}).get("name", src["id"])))
 			"adventure":
 				match src["field"]:
 					"pools":
@@ -492,7 +497,8 @@ func _power_detail(id) -> Dictionary:
 	elif _power_caption(p) in ["Enemy power", "Enemy effect"]:
 		lore_line = _pick(lore.get("enemy_power", []), id)
 	if p.has("node_effect"):
-		out.append("Enemy effect: can be rolled on %s stops in any adventure." % ", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))))
+		out.append("Enemy effect: can be rolled on %s stops %s." % [", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))),
+			"in Nightmare adventures only" if str(p["node_effect"].get("only", "")) == "nightmare" else "in any adventure"])
 	if p.get("universal", false):
 		out.append("Offered at power stops in every adventure.")
 	var champs = []

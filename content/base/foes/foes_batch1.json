@@ -1,0 +1,4220 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "base:foe_horde_hedge_rabble",
+   "name": "Hedge Rabble",
+   "archetype": "horde",
+   "description": "A ragged crowd that never stops coming.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Thornwild",
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_rabble_call"
+   ],
+   "cards": [
+    "base:powder_imp",
+    "base:powder_imp",
+    "base:powder_imp",
+    "base:tempering_call",
+    "base:tempering_call",
+    "base:tempering_call",
+    "base:war_drummer",
+    "base:war_drummer",
+    "base:war_drummer",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:bitter_contender",
+    "base:bitter_contender",
+    "base:bitter_contender",
+    "base:mask_carver",
+    "base:mask_carver",
+    "base:mask_carver",
+    "base:sky_monk",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:whistle_up",
+    "base:legion_quartermaster"
+   ]
+  },
+  {
+   "id": "base:foe_horde_warren_swarm",
+   "name": "Warren Swarm",
+   "archetype": "horde",
+   "description": "Burrows empty into the field, a dozen at a time.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Thornwild",
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_warren_horns"
+   ],
+   "cards": [
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:gear_sprite",
+    "base:gear_sprite",
+    "base:gear_sprite",
+    "base:junk_rat",
+    "base:junk_rat",
+    "base:junk_rat",
+    "base:tempering_call",
+    "base:tempering_call",
+    "base:tempering_call",
+    "base:omen_reader",
+    "base:omen_reader",
+    "base:omen_reader",
+    "base:sky_monk",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:whistle_up",
+    "base:whistle_up",
+    "base:whistle_up",
+    "base:oathkeeper_knight",
+    "base:oakheart_ancient"
+   ]
+  },
+  {
+   "id": "base:foe_horde_endless_muster",
+   "name": "The Endless Muster",
+   "archetype": "horde",
+   "description": "Drums call another rank forward every round.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Thornwild",
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_endless_muster"
+   ],
+   "cards": [
+    "base:soul_harvest",
+    "base:soul_harvest",
+    "base:soul_harvest",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:legion_quartermaster",
+    "base:legion_quartermaster",
+    "base:legion_quartermaster",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:harvest_festival",
+    "base:harvest_festival",
+    "base:oathkeeper_knight",
+    "base:grand_marshal"
+   ]
+  },
+  {
+   "id": "base:foe_horde_broodmothers_guard",
+   "name": "Broodmother's Guard",
+   "archetype": "horde",
+   "description": "Elite. A brooding mother and all her young.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Thornwild",
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_brood_blessing",
+    "base:foe_warren_horns"
+   ],
+   "cards": [
+    "base:bramble_shrew",
+    "base:bramble_shrew",
+    "base:bramble_shrew",
+    "base:pearl_diver",
+    "base:pearl_diver",
+    "base:pearl_diver",
+    "base:war_drummer",
+    "base:war_drummer",
+    "base:war_drummer",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:whistle_up",
+    "base:whistle_up",
+    "base:whistle_up",
+    "base:skittering_matron",
+    "base:skittering_matron",
+    "base:skittering_matron",
+    "base:warren_matriarch",
+    "base:warren_matriarch",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:oathkeeper_knight",
+    "base:sound_the_charge"
+   ]
+  },
+  {
+   "id": "base:foe_horde_swarm_tyrant",
+   "name": "Swarm Tyrant",
+   "archetype": "horde",
+   "description": "Elite. Each new body arrives stronger than the last.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Thornwild",
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_swarm_tyrant",
+    "base:foe_endless_muster"
+   ],
+   "cards": [
+    "base:apprentice_smith",
+    "base:apprentice_smith",
+    "base:apprentice_smith",
+    "base:bramble_hog",
+    "base:bramble_hog",
+    "base:bramble_hog",
+    "base:gibbet_lantern",
+    "base:gibbet_lantern",
+    "base:gibbet_lantern",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:legion_tribune",
+    "base:legion_tribune",
+    "base:sound_the_charge",
+    "base:sound_the_charge",
+    "base:oakheart_ancient",
+    "base:oakheart_ancient",
+    "base:grand_marshal",
+    "base:grand_marshal",
+    "base:hearthgreen_elder"
+   ]
+  },
+  {
+   "id": "base:foe_horde_teeming_dark",
+   "name": "The Teeming Dark",
+   "archetype": "horde",
+   "description": "Nightmare elite. The field fills faster than you can clear it.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Thornwild",
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_teeming_dark",
+    "base:foe_endless_muster"
+   ],
+   "cards": [
+    "base:hope_torchbearer",
+    "base:hope_torchbearer",
+    "base:hope_torchbearer",
+    "base:night_owl",
+    "base:night_owl",
+    "base:night_owl",
+    "base:road_crier",
+    "base:road_crier",
+    "base:road_crier",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:legion_tribune",
+    "base:legion_tribune",
+    "base:oathkeeper_knight",
+    "base:oathkeeper_knight",
+    "base:sound_the_charge",
+    "base:sound_the_charge",
+    "base:hearthgreen_elder"
+   ]
+  },
+  {
+   "id": "base:foe_frost_rime_prowlers",
+   "name": "Rime Prowlers",
+   "archetype": "frost",
+   "description": "Wolves of the white waste, slow to tire.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_biting_wind"
+   ],
+   "cards": [
+    "base:rime_idol",
+    "base:rime_idol",
+    "base:rime_idol",
+    "base:rimeling",
+    "base:rimeling",
+    "base:rimeling",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:shield_of_rime",
+    "base:shield_of_rime",
+    "base:shield_of_rime",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_stalker",
+    "base:rime_totem",
+    "base:hoarfrost_bulwark",
+    "base:threefold_chill",
+    "base:threefold_chill",
+    "base:threefold_chill"
+   ]
+  },
+  {
+   "id": "base:foe_frost_hoarfrost_coven",
+   "name": "Hoarfrost Coven",
+   "archetype": "frost",
+   "description": "Witches who breathe winter onto your front line.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_hoarfrost_grip"
+   ],
+   "cards": [
+    "base:rimeling",
+    "base:rimeling",
+    "base:rimeling",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:oath_of_the_pass",
+    "base:oath_of_the_pass",
+    "base:oath_of_the_pass",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:glacier_ox",
+    "base:avalanche_ram",
+    "base:rimebound_watcher"
+   ]
+  },
+  {
+   "id": "base:foe_frost_glacier_court",
+   "name": "Glacier Court",
+   "archetype": "frost",
+   "description": "The cold here is old, patient and cruel.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_deep_winter"
+   ],
+   "cards": [
+    "base:rime_idol",
+    "base:rime_idol",
+    "base:rime_idol",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:oath_of_the_pass",
+    "base:oath_of_the_pass",
+    "base:oath_of_the_pass",
+    "base:shield_of_rime",
+    "base:shield_of_rime",
+    "base:shield_of_rime",
+    "base:rime_totem",
+    "base:rime_totem",
+    "base:rime_totem",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:shardhide_mammoth",
+    "base:shardhide_mammoth",
+    "base:scarlet_paragon",
+    "base:trench_leviathan"
+   ]
+  },
+  {
+   "id": "base:foe_frost_thrall_keeper",
+   "name": "Thrall Keeper",
+   "archetype": "frost",
+   "description": "Elite. Whatever freezes, it breaks.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_thrall_keeper",
+    "base:foe_hoarfrost_grip"
+   ],
+   "cards": [
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:rime_idol",
+    "base:rime_idol",
+    "base:rime_idol",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_totem",
+    "base:rime_totem",
+    "base:rime_totem",
+    "base:threefold_chill",
+    "base:threefold_chill",
+    "base:avalanche_ram",
+    "base:avalanche_ram",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_frost_shatterfrost_matron",
+   "name": "Shatterfrost Matron",
+   "archetype": "frost",
+   "description": "Elite. Frozen things shatter at her touch.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_shatterfrost",
+    "base:foe_deep_winter"
+   ],
+   "cards": [
+    "base:chill",
+    "base:chill",
+    "base:chill",
+    "base:frozen_grasp",
+    "base:frozen_grasp",
+    "base:frozen_grasp",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:hoarfrost_bulwark",
+    "base:hoarfrost_bulwark",
+    "base:moraine_druid",
+    "base:moraine_druid",
+    "base:avalanche_ram",
+    "base:avalanche_ram",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:shardhide_mammoth",
+    "base:shardhide_mammoth",
+    "base:scarlet_paragon",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_frost_long_night",
+   "name": "The Long Night",
+   "archetype": "frost",
+   "description": "Nightmare elite. Nothing of yours moves freely here.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_long_night",
+    "base:foe_deep_winter"
+   ],
+   "cards": [
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:frozen_grasp",
+    "base:frozen_grasp",
+    "base:frozen_grasp",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:threefold_chill",
+    "base:threefold_chill",
+    "base:avalanche_ram",
+    "base:avalanche_ram",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:shardhide_mammoth",
+    "base:shardhide_mammoth",
+    "base:glacier_matriarch"
+   ]
+  },
+  {
+   "id": "base:foe_pyre_ember_tossers",
+   "name": "Ember Tossers",
+   "archetype": "pyre",
+   "description": "Kiln hands who throw what they cannot sell.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Cinderholt"
+   ],
+   "powers": [
+    "base:foe_ember_toss"
+   ],
+   "cards": [
+    "base:burn_the_notes",
+    "base:burn_the_notes",
+    "base:burn_the_notes",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:temper",
+    "base:temper",
+    "base:temper",
+    "base:cinderfist_raider",
+    "base:cinderfist_raider",
+    "base:cinderfist_raider",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:cinder_scholar",
+    "base:cinder_scholar",
+    "base:cinder_scholar",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:furnace_golem",
+    "base:hammerfall",
+    "base:wild_stampede"
+   ]
+  },
+  {
+   "id": "base:foe_pyre_cinder_choir",
+   "name": "Cinder Choir",
+   "archetype": "pyre",
+   "description": "They sing, and the air catches fire.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Cinderholt"
+   ],
+   "powers": [
+    "base:foe_cinder_rain"
+   ],
+   "cards": [
+    "base:cinder_spirit",
+    "base:cinder_spirit",
+    "base:cinder_spirit",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:ledger_of_years",
+    "base:ledger_of_years",
+    "base:ledger_of_years",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:molten_spill",
+    "base:molten_spill",
+    "base:meteor_shower",
+    "base:meteor_shower",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:rimefall",
+    "base:rimefall",
+    "base:slag_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_pyre_furnace_wardens",
+   "name": "Furnace Wardens",
+   "archetype": "pyre",
+   "description": "Keepers of a fire that never goes out.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Cinderholt"
+   ],
+   "powers": [
+    "base:foe_kiln_heart"
+   ],
+   "cards": [
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:chain_spark",
+    "base:chain_spark",
+    "base:chain_spark",
+    "base:cinderfist_raider",
+    "base:cinderfist_raider",
+    "base:cinderfist_raider",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:swarming_bite",
+    "base:swarming_bite",
+    "base:swarming_bite",
+    "base:shatterlight",
+    "base:shatterlight",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:slag_colossus",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_pyre_pyre_keeper",
+   "name": "Pyre Keeper",
+   "archetype": "pyre",
+   "description": "Elite. Every spell it casts throws sparks.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Cinderholt"
+   ],
+   "powers": [
+    "base:foe_pyre_keeper",
+    "base:foe_cinder_rain"
+   ],
+   "cards": [
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:minor_fall",
+    "base:minor_fall",
+    "base:minor_fall",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:molten_charger",
+    "base:molten_charger",
+    "base:molten_charger",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:shatterlight",
+    "base:shatterlight",
+    "base:steelsworn_breaker",
+    "base:slag_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_pyre_living_furnace",
+   "name": "Living Furnace",
+   "archetype": "pyre",
+   "description": "Elite. A walking forge with a temper.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Cinderholt"
+   ],
+   "powers": [
+    "base:foe_living_furnace",
+    "base:foe_kiln_heart"
+   ],
+   "cards": [
+    "base:open_vein",
+    "base:open_vein",
+    "base:open_vein",
+    "base:spark",
+    "base:spark",
+    "base:spark",
+    "base:ashen_votary",
+    "base:ashen_votary",
+    "base:ashen_votary",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:slagbreaker",
+    "base:slagbreaker",
+    "base:slagbreaker",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:quake_stride",
+    "base:quake_stride",
+    "base:slag_colossus",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_pyre_world_kiln",
+   "name": "The World Kiln",
+   "archetype": "pyre",
+   "description": "Nightmare elite. The whole field is the fire.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Cinderholt"
+   ],
+   "powers": [
+    "base:foe_world_kiln",
+    "base:foe_kiln_heart"
+   ],
+   "cards": [
+    "base:let_it_roar",
+    "base:let_it_roar",
+    "base:let_it_roar",
+    "base:bank_the_coals",
+    "base:bank_the_coals",
+    "base:bank_the_coals",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:slagbreaker",
+    "base:slagbreaker",
+    "base:slagbreaker",
+    "base:tempered_duelist",
+    "base:tempered_duelist",
+    "base:meteor_shower",
+    "base:meteor_shower",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:slag_colossus",
+    "base:slag_colossus",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_giants_tall_folk",
+   "name": "Tall Folk",
+   "archetype": "giants",
+   "description": "Slow, heavy and very hard to stop.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild",
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_tall_stock"
+   ],
+   "cards": [
+    "base:spirit_call",
+    "base:spirit_call",
+    "base:spirit_call",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:feast",
+    "base:feast",
+    "base:feast",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:brute",
+    "base:brute",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel"
+   ]
+  },
+  {
+   "id": "base:foe_giants_stonehide_herd",
+   "name": "Stonehide Herd",
+   "archetype": "giants",
+   "description": "A herd whose hides turn blades.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild",
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_stone_hide"
+   ],
+   "cards": [
+    "base:facet_ward",
+    "base:facet_ward",
+    "base:facet_ward",
+    "base:shield_of_rime",
+    "base:shield_of_rime",
+    "base:shield_of_rime",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:brute",
+    "base:brute",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel",
+    "base:gnarlwood_sentinel",
+    "base:arena_champion",
+    "base:arena_champion",
+    "base:starfall_herald"
+   ]
+  },
+  {
+   "id": "base:foe_giants_titans_of_pass",
+   "name": "Titans of the Pass",
+   "archetype": "giants",
+   "description": "Giants who walk through the walls they meet.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild",
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_titans_stride"
+   ],
+   "cards": [
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:forward_march",
+    "base:forward_march",
+    "base:forward_march",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel",
+    "base:gnarlwood_sentinel",
+    "base:hive_tyrant",
+    "base:hive_tyrant",
+    "base:barnacled_abbot",
+    "base:barnacled_abbot",
+    "base:scarlet_paragon",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_giants_earthshaker",
+   "name": "Earthshaker",
+   "archetype": "giants",
+   "description": "Elite. Its footsteps knock blockers aside.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild",
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_earthshaker",
+    "base:foe_stone_hide"
+   ],
+   "cards": [
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:unbroken_promise",
+    "base:unbroken_promise",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel",
+    "base:gnarlwood_sentinel",
+    "base:gorebull",
+    "base:gorebull",
+    "base:hive_tyrant",
+    "base:hive_tyrant",
+    "base:arena_champion",
+    "base:arena_champion"
+   ]
+  },
+  {
+   "id": "base:foe_giants_mountain_born",
+   "name": "Mountain Born",
+   "archetype": "giants",
+   "description": "Elite. It arrives early and keeps growing.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild",
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_mountain_born",
+    "base:foe_titans_stride"
+   ],
+   "cards": [
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:oath_renewed",
+    "base:oath_renewed",
+    "base:oath_renewed",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:kilnmother",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:thornwild_elk",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel",
+    "base:gnarlwood_sentinel",
+    "base:slag_colossus",
+    "base:slag_colossus",
+    "base:colossus",
+    "base:colossus",
+    "base:riptide_colossus",
+    "base:riptide_colossus",
+    "base:scarlet_paragon",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_giants_colossus_wakes",
+   "name": "The Colossus Wakes",
+   "archetype": "giants",
+   "description": "Nightmare elite. Everything it summons is enormous.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild",
+    "Frostmere"
+   ],
+   "powers": [
+    "base:foe_colossus_wakes",
+    "base:foe_titans_stride"
+   ],
+   "cards": [
+    "base:oath_renewed",
+    "base:oath_renewed",
+    "base:oath_renewed",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:brute",
+    "base:brute",
+    "base:brute",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel",
+    "base:gnarlwood_sentinel",
+    "base:tidewell_rite",
+    "base:tidewell_rite",
+    "base:hearthgreen_elder",
+    "base:hearthgreen_elder",
+    "base:reedback_colossus",
+    "base:reedback_colossus",
+    "base:riptide_colossus",
+    "base:riptide_colossus",
+    "base:scarlet_paragon",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_raiders_reef_cutthroats",
+   "name": "Reef Cutthroats",
+   "archetype": "raiders",
+   "description": "They hit fast and laugh about it.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_hit_and_run"
+   ],
+   "cards": [
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:powder_imp",
+    "base:powder_imp",
+    "base:powder_imp",
+    "base:pikeline_lancer",
+    "base:pikeline_lancer",
+    "base:pikeline_lancer",
+    "base:salvage_the_wreck",
+    "base:salvage_the_wreck",
+    "base:salvage_the_wreck",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:molten_charger",
+    "base:molten_charger",
+    "base:molten_charger",
+    "base:rime_stalker",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:line_captain",
+    "base:tidal_wrangler"
+   ]
+  },
+  {
+   "id": "base:foe_raiders_plunder_crew",
+   "name": "Plunder Crew",
+   "archetype": "raiders",
+   "description": "Every hit on your Nexus fills their pockets.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_plunder_fever"
+   ],
+   "cards": [
+    "base:deckhand_cutthroat",
+    "base:deckhand_cutthroat",
+    "base:deckhand_cutthroat",
+    "base:night_owl",
+    "base:night_owl",
+    "base:night_owl",
+    "base:pikeline_lancer",
+    "base:pikeline_lancer",
+    "base:pikeline_lancer",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:tidecallers_summons",
+    "base:tidecallers_summons",
+    "base:tidecallers_summons",
+    "base:arc_lancer",
+    "base:arc_lancer",
+    "base:arc_lancer",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:tide_warden",
+    "base:wash_overboard",
+    "base:wavebreaker_corsair"
+   ]
+  },
+  {
+   "id": "base:foe_raiders_black_sail_raiders",
+   "name": "Black Sail Raiders",
+   "archetype": "raiders",
+   "description": "The fastest blades on the salt.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_black_sails"
+   ],
+   "cards": [
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:deckhand_cutthroat",
+    "base:deckhand_cutthroat",
+    "base:deckhand_cutthroat",
+    "base:harbor_bruiser",
+    "base:harbor_bruiser",
+    "base:harbor_bruiser",
+    "base:salvage_the_wreck",
+    "base:salvage_the_wreck",
+    "base:salvage_the_wreck",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:line_captain",
+    "base:line_captain",
+    "base:wavebreaker_corsair",
+    "base:wavebreaker_corsair",
+    "base:riptide_colossus",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_raiders_quartermaster",
+   "name": "Quartermaster",
+   "archetype": "raiders",
+   "description": "Elite. Never short of fresh deckhands.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_quartermaster",
+    "base:foe_plunder_fever"
+   ],
+   "cards": [
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:powder_imp",
+    "base:powder_imp",
+    "base:powder_imp",
+    "base:abyssal_diver",
+    "base:abyssal_diver",
+    "base:abyssal_diver",
+    "base:deckhand_cutthroat",
+    "base:deckhand_cutthroat",
+    "base:deckhand_cutthroat",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:moor_hound",
+    "base:moor_hound",
+    "base:moor_hound",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:wash_overboard",
+    "base:tidal_wrangler",
+    "base:wild_hunt"
+   ]
+  },
+  {
+   "id": "base:foe_raiders_dread_captain",
+   "name": "Dread Captain",
+   "archetype": "raiders",
+   "description": "Elite. Her crew always strikes first.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_dread_captain",
+    "base:foe_black_sails"
+   ],
+   "cards": [
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:ranger",
+    "base:ranger",
+    "base:ranger",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:line_captain",
+    "base:line_captain",
+    "base:wavebreaker_corsair",
+    "base:wavebreaker_corsair",
+    "base:wild_hunt",
+    "base:wild_hunt",
+    "base:riptide_colossus",
+    "base:riptide_colossus",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_raiders_tide_of_knives",
+   "name": "Tide of Knives",
+   "archetype": "raiders",
+   "description": "Nightmare elite. Each blow that lands calls the next.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_tide_of_knives",
+    "base:foe_black_sails"
+   ],
+   "cards": [
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:night_owl",
+    "base:night_owl",
+    "base:night_owl",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:tidal_surge",
+    "base:riptide_colossus",
+    "base:trench_leviathan"
+   ]
+  },
+  {
+   "id": "base:foe_arcane_star_novices",
+   "name": "Star Novices",
+   "archetype": "arcane",
+   "description": "Apprentices with more spells than sense.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Starweald"
+   ],
+   "powers": [
+    "base:foe_spark_of_study"
+   ],
+   "cards": [
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:ash_scrounger",
+    "base:ash_scrounger",
+    "base:ash_scrounger",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:grudgeholder",
+    "base:grudgeholder",
+    "base:grudgeholder",
+    "base:kindle_the_vault",
+    "base:kindle_the_vault",
+    "base:kindle_the_vault",
+    "base:magpie_fence",
+    "base:unbroken_promise",
+    "base:glassblower"
+   ]
+  },
+  {
+   "id": "base:foe_arcane_echoing_cloister",
+   "name": "Echoing Cloister",
+   "archetype": "arcane",
+   "description": "Every verse they read rings twice.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Starweald"
+   ],
+   "powers": [
+    "base:foe_echoing_verse"
+   ],
+   "cards": [
+    "base:ferry_fare",
+    "base:ferry_fare",
+    "base:ferry_fare",
+    "base:brass_mite",
+    "base:brass_mite",
+    "base:brass_mite",
+    "base:homeward",
+    "base:homeward",
+    "base:homeward",
+    "base:satchel",
+    "base:satchel",
+    "base:satchel",
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:unbroken_promise",
+    "base:echo_scribe",
+    "base:starfall_herald"
+   ]
+  },
+  {
+   "id": "base:foe_arcane_starwoven_circle",
+   "name": "Starwoven Circle",
+   "archetype": "arcane",
+   "description": "Mages who weave the sky into armour.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Starweald"
+   ],
+   "powers": [
+    "base:foe_starwoven"
+   ],
+   "cards": [
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:fog_lullaby",
+    "base:veterans_honor",
+    "base:veterans_honor",
+    "base:veterans_honor",
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:celestial_cartographer",
+    "base:celestial_cartographer",
+    "base:celestial_cartographer",
+    "base:unbroken_promise",
+    "base:unbroken_promise",
+    "base:unbroken_promise",
+    "base:glassblower",
+    "base:glassblower",
+    "base:bookwyrm",
+    "base:bookwyrm",
+    "base:echo_scribe",
+    "base:starfall_herald"
+   ]
+  },
+  {
+   "id": "base:foe_arcane_mirror_adept",
+   "name": "Mirror Adept",
+   "archetype": "arcane",
+   "description": "Elite. Its spells sting your Nexus.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Starweald"
+   ],
+   "powers": [
+    "base:foe_mirror_adept",
+    "base:foe_echoing_verse"
+   ],
+   "cards": [
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:pearl_diver",
+    "base:pearl_diver",
+    "base:pearl_diver",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:night_owl",
+    "base:night_owl",
+    "base:night_owl",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:rime_lance",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:bookwyrm",
+    "base:bookwyrm",
+    "base:echo_scribe",
+    "base:echo_scribe",
+    "base:tidewell_rite",
+    "base:starfall_herald"
+   ]
+  },
+  {
+   "id": "base:foe_arcane_archmage_of_seven_skies",
+   "name": "Archmage of Seven Skies",
+   "archetype": "arcane",
+   "description": "Elite. Each spell lifts its champion higher.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Starweald"
+   ],
+   "powers": [
+    "base:foe_archmage_will",
+    "base:foe_starwoven"
+   ],
+   "cards": [
+    "base:forward_march",
+    "base:forward_march",
+    "base:forward_march",
+    "base:homeward",
+    "base:homeward",
+    "base:homeward",
+    "base:star_novice",
+    "base:star_novice",
+    "base:star_novice",
+    "base:tidecallers_summons",
+    "base:tidecallers_summons",
+    "base:tidecallers_summons",
+    "base:celestial_cartographer",
+    "base:celestial_cartographer",
+    "base:celestial_cartographer",
+    "base:lost_chapter",
+    "base:lost_chapter",
+    "base:lost_chapter",
+    "base:astral_guardian",
+    "base:astral_guardian",
+    "base:bookwyrm",
+    "base:bookwyrm",
+    "base:echo_scribe",
+    "base:last_astrologer"
+   ]
+  },
+  {
+   "id": "base:foe_arcane_second_sky",
+   "name": "The Second Sky",
+   "archetype": "arcane",
+   "description": "Nightmare elite. Every spell happens twice.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Starweald"
+   ],
+   "powers": [
+    "base:foe_second_sky",
+    "base:foe_starwoven"
+   ],
+   "cards": [
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:facet_ward",
+    "base:facet_ward",
+    "base:facet_ward",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:runeblade_novice",
+    "base:star_chart",
+    "base:star_chart",
+    "base:star_chart",
+    "base:starlance",
+    "base:starlance",
+    "base:starlance",
+    "base:blood_feud",
+    "base:blood_feud",
+    "base:blood_feud",
+    "base:bookwyrm",
+    "base:bookwyrm",
+    "base:echo_scribe",
+    "base:echo_scribe",
+    "base:slag_colossus",
+    "base:starfall_herald"
+   ]
+  },
+  {
+   "id": "base:foe_grave_restless_bones",
+   "name": "Restless Bones",
+   "archetype": "grave",
+   "description": "They fall apart and stand back up.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_restless_bones"
+   ],
+   "cards": [
+    "base:cinder_spirit",
+    "base:cinder_spirit",
+    "base:cinder_spirit",
+    "base:sworn_second",
+    "base:sworn_second",
+    "base:sworn_second",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:scrapheap_construct",
+    "base:scrapheap_construct",
+    "base:scrapheap_construct",
+    "base:second_dawn",
+    "base:second_dawn",
+    "base:second_dawn",
+    "base:undying_squire",
+    "base:grave_call",
+    "base:swamp_broodmother"
+   ]
+  },
+  {
+   "id": "base:foe_grave_shallow_graves",
+   "name": "Shallow Graves",
+   "archetype": "grave",
+   "description": "The fen gives back what you bury.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_shallow_graves"
+   ],
+   "cards": [
+    "base:rimeling",
+    "base:rimeling",
+    "base:rimeling",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:marrow_witch",
+    "base:marrow_witch",
+    "base:marrow_witch",
+    "base:vat_automaton",
+    "base:vat_automaton",
+    "base:vat_automaton",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:grave_call",
+    "base:grave_call",
+    "base:fen_revenant",
+    "base:fen_revenant",
+    "base:lantern_binding",
+    "base:mourning_bride"
+   ]
+  },
+  {
+   "id": "base:foe_grave_cairn_of_echoes",
+   "name": "Cairn of Echoes",
+   "archetype": "grave",
+   "description": "The dead here do not stay down.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_cairn_of_echoes"
+   ],
+   "cards": [
+    "base:gravebinders_chain",
+    "base:gravebinders_chain",
+    "base:gravebinders_chain",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:lantern_keeper",
+    "base:lantern_keeper",
+    "base:lantern_keeper",
+    "base:second_dawn",
+    "base:second_dawn",
+    "base:vat_automaton",
+    "base:vat_automaton",
+    "base:vat_automaton",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:mourning_bride",
+    "base:mourning_bride",
+    "base:starfall_herald",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_grave_lantern_of_souls",
+   "name": "Lantern of Souls",
+   "archetype": "grave",
+   "description": "Elite. Every death lights another wisp.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_lantern_of_souls",
+    "base:foe_shallow_graves"
+   ],
+   "cards": [
+    "base:bog_lantern",
+    "base:bog_lantern",
+    "base:bog_lantern",
+    "base:cairn_echo",
+    "base:cairn_echo",
+    "base:cairn_echo",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:undying_squire",
+    "base:undying_squire",
+    "base:undying_squire",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:grave_call",
+    "base:grave_call",
+    "base:fen_revenant",
+    "base:fen_revenant",
+    "base:lantern_binding",
+    "base:lantern_binding",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:mourning_bride"
+   ]
+  },
+  {
+   "id": "base:foe_grave_gravecaller",
+   "name": "Gravecaller",
+   "archetype": "grave",
+   "description": "Elite. Each fallen ally bites your Nexus.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_gravecaller",
+    "base:foe_cairn_of_echoes"
+   ],
+   "cards": [
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:kindle_the_vault",
+    "base:kindle_the_vault",
+    "base:kindle_the_vault",
+    "base:vat_automaton",
+    "base:vat_automaton",
+    "base:vat_automaton",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:lantern_binding",
+    "base:lantern_binding",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:mire_gaoler",
+    "base:mire_gaoler",
+    "base:starfall_herald",
+    "base:starfall_herald",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_grave_night_without_end",
+   "name": "Night Without End",
+   "archetype": "grave",
+   "description": "Nightmare elite. Its army rises every dawn.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_without_end",
+    "base:foe_cairn_of_echoes"
+   ],
+   "cards": [
+    "base:rimeling",
+    "base:rimeling",
+    "base:rimeling",
+    "base:black_bile",
+    "base:black_bile",
+    "base:black_bile",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:gloomcaller",
+    "base:gloomcaller",
+    "base:gloomcaller",
+    "base:fen_revenant",
+    "base:fen_revenant",
+    "base:lantern_binding",
+    "base:lantern_binding",
+    "base:mire_gaoler",
+    "base:mire_gaoler",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_blood_red_thirsters",
+   "name": "Red Thirsters",
+   "archetype": "blood",
+   "description": "They drink from every wound they open.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach"
+   ],
+   "powers": [
+    "base:foe_red_thirst"
+   ],
+   "cards": [
+    "base:charm",
+    "base:charm",
+    "base:charm",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:scabmail_knight",
+    "base:scabmail_knight",
+    "base:scabmail_knight",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:blood_price",
+    "base:blood_price",
+    "base:blood_price",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:scarred_veteran",
+    "base:scarred_veteran",
+    "base:scarred_veteran",
+    "base:siphon",
+    "base:thornback_boar",
+    "base:glacier_ox"
+   ]
+  },
+  {
+   "id": "base:foe_blood_crimson_tithe",
+   "name": "Crimson Tithe",
+   "archetype": "blood",
+   "description": "They cut themselves to grow stronger.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach"
+   ],
+   "powers": [
+    "base:foe_crimson_tithe"
+   ],
+   "cards": [
+    "base:steppe_hound",
+    "base:steppe_hound",
+    "base:steppe_hound",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:blood_price",
+    "base:blood_price",
+    "base:blood_price",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:barrow_wight",
+    "base:barrow_wight",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gorebull",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_blood_sanguine_court",
+   "name": "Sanguine Court",
+   "archetype": "blood",
+   "description": "A court that feasts on pain, its own first.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach"
+   ],
+   "powers": [
+    "base:foe_sanguine_court"
+   ],
+   "cards": [
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:blood_price",
+    "base:blood_price",
+    "base:blood_price",
+    "base:marrow_drinker",
+    "base:marrow_drinker",
+    "base:rite_of_the_red_vow",
+    "base:rite_of_the_red_vow",
+    "base:rite_of_the_red_vow",
+    "base:scarred_veteran",
+    "base:scarred_veteran",
+    "base:scarred_veteran",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:gorebull",
+    "base:gorebull",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:scarlet_paragon",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_blood_hemomancer",
+   "name": "Hemomancer",
+   "archetype": "blood",
+   "description": "Elite. All of its servants feed it.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach"
+   ],
+   "powers": [
+    "base:foe_hemomancer",
+    "base:foe_crimson_tithe"
+   ],
+   "cards": [
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:rite_of_the_red_vow",
+    "base:rite_of_the_red_vow",
+    "base:rite_of_the_red_vow",
+    "base:siphon",
+    "base:siphon",
+    "base:siphon",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:tempered_duelist",
+    "base:tempered_duelist",
+    "base:gorebull",
+    "base:gorebull",
+    "base:last_stand_berserker",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_blood_blood_moon_duke",
+   "name": "Blood Moon Duke",
+   "archetype": "blood",
+   "description": "Elite. Each attack drinks from your Nexus.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach"
+   ],
+   "powers": [
+    "base:foe_blood_moon",
+    "base:foe_sanguine_court"
+   ],
+   "cards": [
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:siphon",
+    "base:siphon",
+    "base:siphon",
+    "base:glacier_ox",
+    "base:glacier_ox",
+    "base:tempered_duelist",
+    "base:tempered_duelist",
+    "base:gorebull",
+    "base:gorebull",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:shardhide_mammoth",
+    "base:shardhide_mammoth",
+    "base:scarlet_paragon",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_blood_red_tide",
+   "name": "The Red Tide",
+   "archetype": "blood",
+   "description": "Nightmare elite. It drains you from the first round.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach"
+   ],
+   "powers": [
+    "base:foe_red_tide",
+    "base:foe_sanguine_court"
+   ],
+   "cards": [
+    "base:open_vein",
+    "base:open_vein",
+    "base:open_vein",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:tavern_brawler",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:wound_for_wound",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:gorebull",
+    "base:gorebull",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:shardhide_mammoth",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_bastion_shield_wall",
+   "name": "Shield Wall",
+   "archetype": "bastion",
+   "description": "A line of shields that does not bend.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_shield_wall"
+   ],
+   "cards": [
+    "base:kindling_acolyte",
+    "base:kindling_acolyte",
+    "base:kindling_acolyte",
+    "base:moonwell_statue",
+    "base:moonwell_statue",
+    "base:moonwell_statue",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:shieldwall_recruit",
+    "base:shieldwall_recruit",
+    "base:shieldwall_recruit",
+    "base:village_lookout",
+    "base:village_lookout",
+    "base:village_lookout",
+    "base:shared_supper",
+    "base:shared_supper",
+    "base:shared_supper",
+    "base:stand_together",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:briar_guardian",
+    "base:rime_totem"
+   ]
+  },
+  {
+   "id": "base:foe_bastion_iron_ranks",
+   "name": "Iron Ranks",
+   "archetype": "bastion",
+   "description": "Drilled soldiers who shrug off blows.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_iron_ranks"
+   ],
+   "cards": [
+    "base:shieldwall_recruit",
+    "base:shieldwall_recruit",
+    "base:shieldwall_recruit",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "base:root_warden",
+    "base:root_warden",
+    "base:root_warden",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:troll",
+    "base:troll",
+    "base:chronicle_warden",
+    "base:chronicle_warden",
+    "base:tidewell_rite",
+    "base:tidewell_rite",
+    "base:heartwood_giant"
+   ]
+  },
+  {
+   "id": "base:foe_bastion_unbroken_line",
+   "name": "Unbroken Line",
+   "archetype": "bastion",
+   "description": "They have never once given ground.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_unbroken_line"
+   ],
+   "cards": [
+    "base:dew_sprite",
+    "base:dew_sprite",
+    "base:dew_sprite",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:oathkeeper_knight",
+    "base:oathkeeper_knight",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:tidewell_rite",
+    "base:tidewell_rite",
+    "base:dawn_choir"
+   ]
+  },
+  {
+   "id": "base:foe_bastion_aegis_warden",
+   "name": "Aegis Warden",
+   "archetype": "bastion",
+   "description": "Elite. Its champion stands behind a shining ward.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_aegis_warden",
+    "base:foe_iron_ranks"
+   ],
+   "cards": [
+    "base:mountain_herb",
+    "base:mountain_herb",
+    "base:mountain_herb",
+    "base:kindling_acolyte",
+    "base:kindling_acolyte",
+    "base:kindling_acolyte",
+    "base:moonwell_statue",
+    "base:moonwell_statue",
+    "base:moonwell_statue",
+    "base:village_lookout",
+    "base:village_lookout",
+    "base:village_lookout",
+    "base:mossback_toad",
+    "base:mossback_toad",
+    "base:mossback_toad",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:moraine_druid",
+    "base:moraine_druid",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:garrison_commander",
+    "base:oakheart_ancient"
+   ]
+  },
+  {
+   "id": "base:foe_bastion_bulwark_saint",
+   "name": "Bulwark Saint",
+   "archetype": "bastion",
+   "description": "Elite. Its whole line shines with wards.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_bulwark_saint",
+    "base:foe_unbroken_line"
+   ],
+   "cards": [
+    "base:poultice",
+    "base:poultice",
+    "base:poultice",
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:warm_meal",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:spring_warden",
+    "base:spring_warden",
+    "base:spring_warden",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:vengeful_ironclad",
+    "base:vengeful_ironclad",
+    "base:bookwyrm",
+    "base:bookwyrm",
+    "base:garrison_commander",
+    "base:garrison_commander",
+    "base:slag_colossus",
+    "base:slag_colossus",
+    "base:hearthgreen_elder"
+   ]
+  },
+  {
+   "id": "base:foe_bastion_citadel",
+   "name": "The Citadel",
+   "archetype": "bastion",
+   "description": "Nightmare elite. A fortress that heals its own walls.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_citadel",
+    "base:foe_unbroken_line"
+   ],
+   "cards": [
+    "base:poultice",
+    "base:poultice",
+    "base:poultice",
+    "base:moonwell_statue",
+    "base:moonwell_statue",
+    "base:moonwell_statue",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:spring_warden",
+    "base:spring_warden",
+    "base:spring_warden",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:watchful_sentry",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:scalding_draught",
+    "base:rimebound_watcher",
+    "base:rimebound_watcher",
+    "base:heartwood_giant",
+    "base:heartwood_giant",
+    "base:colossus",
+    "base:riptide_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_clockwork_tinkers_yard",
+   "name": "Tinker's Yard",
+   "archetype": "clockwork",
+   "description": "Springs, cogs and things that go off later.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "landmark",
+   "regions": [
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_wound_springs"
+   ],
+   "cards": [
+    "base:hasten",
+    "base:hasten",
+    "base:hasten",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:acolyte",
+    "base:acolyte",
+    "base:acolyte",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:last_watch_bell",
+    "base:last_watch_bell",
+    "base:last_watch_bell",
+    "base:undying_forge",
+    "base:war_drum",
+    "base:war_drum",
+    "base:war_drum",
+    "base:wildflower_meadow",
+    "base:lexicon_automaton"
+   ]
+  },
+  {
+   "id": "base:foe_clockwork_gear_train",
+   "name": "Gear Train",
+   "archetype": "clockwork",
+   "description": "Its machines finish their work early.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "landmark",
+   "regions": [
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_gear_train"
+   ],
+   "cards": [
+    "base:raise_the_hall",
+    "base:raise_the_hall",
+    "base:raise_the_hall",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:vat_homunculus",
+    "base:vat_homunculus",
+    "base:vat_homunculus",
+    "base:war_camp",
+    "base:war_drum",
+    "base:war_drum",
+    "base:war_drum",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:lexicon_automaton",
+    "base:tapestry_golem"
+   ]
+  },
+  {
+   "id": "base:foe_clockwork_grand_mechanism",
+   "name": "Grand Mechanism",
+   "archetype": "clockwork",
+   "description": "A city-sized clock that bites.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "landmark",
+   "regions": [
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_grand_mechanism"
+   ],
+   "cards": [
+    "base:chain_spark",
+    "base:chain_spark",
+    "base:chain_spark",
+    "base:echo_novice",
+    "base:echo_novice",
+    "base:echo_novice",
+    "base:rift_gate",
+    "base:rift_gate",
+    "base:rift_gate",
+    "base:stonebloom",
+    "base:stonebloom",
+    "base:stonebloom",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:war_camp",
+    "base:war_camp",
+    "base:war_camp",
+    "base:tapestry_golem",
+    "base:grand_calculation",
+    "base:trench_leviathan"
+   ]
+  },
+  {
+   "id": "base:foe_clockwork_turret_line",
+   "name": "Turret Line",
+   "archetype": "clockwork",
+   "description": "Elite. A new gun on the wall every round.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "landmark",
+   "regions": [
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_turret_line",
+    "base:foe_gear_train"
+   ],
+   "cards": [
+    "base:raise_the_hall",
+    "base:raise_the_hall",
+    "base:raise_the_hall",
+    "base:watchfire_cairn",
+    "base:watchfire_cairn",
+    "base:watchfire_cairn",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:mirror_pool",
+    "base:mirror_pool",
+    "base:mirror_pool",
+    "base:star_chart",
+    "base:star_chart",
+    "base:star_chart",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:pressure_cannon",
+    "base:prototype_seven",
+    "base:grand_calculation"
+   ]
+  },
+  {
+   "id": "base:foe_clockwork_clockmaster",
+   "name": "Clockmaster",
+   "archetype": "clockwork",
+   "description": "Elite. Everything it builds runs fast.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "landmark",
+   "regions": [
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_clockmaster",
+    "base:foe_grand_mechanism"
+   ],
+   "cards": [
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:waymarker_stone",
+    "base:brass_turret",
+    "base:brass_turret",
+    "base:brass_turret",
+    "base:chain_spark",
+    "base:chain_spark",
+    "base:chain_spark",
+    "base:echo_novice",
+    "base:echo_novice",
+    "base:echo_novice",
+    "base:experimental_serum",
+    "base:experimental_serum",
+    "base:experimental_serum",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:arc_lancer",
+    "base:arc_lancer",
+    "base:arc_lancer",
+    "base:scrapheap_construct",
+    "base:tapestry_golem",
+    "base:clockwork_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_clockwork_hour_of_gears",
+   "name": "The Hour of Gears",
+   "archetype": "clockwork",
+   "description": "Nightmare elite. The clock strikes every round.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "landmark",
+   "regions": [
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_hour_of_gears",
+    "base:foe_grand_mechanism"
+   ],
+   "cards": [
+    "base:brass_mite",
+    "base:brass_mite",
+    "base:brass_mite",
+    "base:shrine",
+    "base:shrine",
+    "base:shrine",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:grand_orrery",
+    "base:grand_orrery",
+    "base:grand_orrery",
+    "base:war_camp",
+    "base:war_camp",
+    "base:war_camp",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:index_the_archive",
+    "base:tapestry_golem",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_forge_smithy_hands",
+   "name": "Smithy Hands",
+   "archetype": "forge",
+   "description": "Every blade they carry is fresh from the anvil.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "equipment",
+   "regions": [
+    "Cinderholt",
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_whetstones"
+   ],
+   "cards": [
+    "base:brass_mite",
+    "base:brass_mite",
+    "base:brass_mite",
+    "base:charm",
+    "base:charm",
+    "base:charm",
+    "base:satchel",
+    "base:satchel",
+    "base:satchel",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:quench",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:tinkers_harness",
+    "base:starforged_circlet"
+   ]
+  },
+  {
+   "id": "base:foe_forge_tempered_company",
+   "name": "Tempered Company",
+   "archetype": "forge",
+   "description": "Soldiers in the best steel money can buy.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "equipment",
+   "regions": [
+    "Cinderholt",
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_tempered_arms"
+   ],
+   "cards": [
+    "base:apprentice_smith",
+    "base:apprentice_smith",
+    "base:apprentice_smith",
+    "base:charm",
+    "base:charm",
+    "base:charm",
+    "base:flare_up",
+    "base:flare_up",
+    "base:flare_up",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:kindle_the_vault",
+    "base:kindle_the_vault",
+    "base:kindle_the_vault",
+    "base:hearth_smith",
+    "base:steelsworn_breaker",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_forge_master_forge",
+   "name": "Master Forge",
+   "archetype": "forge",
+   "description": "An army that forges as it marches.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "equipment",
+   "regions": [
+    "Cinderholt",
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_master_forge"
+   ],
+   "cards": [
+    "base:copper_rod",
+    "base:copper_rod",
+    "base:copper_rod",
+    "base:satchel",
+    "base:satchel",
+    "base:satchel",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:quench",
+    "base:quench",
+    "base:quench",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:starforged_circlet",
+    "base:starforged_circlet",
+    "base:starforged_circlet",
+    "base:tapestry_golem",
+    "base:steelsworn_breaker",
+    "base:slag_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_forge_armorer",
+   "name": "Armorer",
+   "archetype": "forge",
+   "description": "Elite. It plates every soldier before battle.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "equipment",
+   "regions": [
+    "Cinderholt",
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_armorer",
+    "base:foe_tempered_arms"
+   ],
+   "cards": [
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:echo_novice",
+    "base:echo_novice",
+    "base:echo_novice",
+    "base:quench",
+    "base:quench",
+    "base:quench",
+    "base:starforged_circlet",
+    "base:starforged_circlet",
+    "base:starforged_circlet",
+    "base:tinker_apprentice",
+    "base:tinker_apprentice",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:hearth_smith",
+    "base:hearth_smith",
+    "base:tapestry_golem",
+    "base:tapestry_golem",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:slag_colossus",
+    "base:slag_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_forge_forgelord",
+   "name": "Forgelord",
+   "archetype": "forge",
+   "description": "Elite. Its weapons grow with every swing.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "equipment",
+   "regions": [
+    "Cinderholt",
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_forgelord",
+    "base:foe_master_forge"
+   ],
+   "cards": [
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:quench",
+    "base:quench",
+    "base:quench",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:fang",
+    "base:fang",
+    "base:fang",
+    "base:hearth_smith",
+    "base:hearth_smith",
+    "base:tapestry_golem",
+    "base:tapestry_golem",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:slag_colossus",
+    "base:slag_colossus",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_forge_anvil_of_ages",
+   "name": "The Anvil of Ages",
+   "archetype": "forge",
+   "description": "Nightmare elite. It arms its whole hand every round.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "equipment",
+   "regions": [
+    "Cinderholt",
+    "Gearhaven"
+   ],
+   "powers": [
+    "base:foe_anvil_of_ages",
+    "base:foe_master_forge"
+   ],
+   "cards": [
+    "base:apprentice_smith",
+    "base:apprentice_smith",
+    "base:apprentice_smith",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:quench",
+    "base:quench",
+    "base:quench",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:thorned_gauntlet",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:tinkers_harness",
+    "base:tinker_apprentice",
+    "base:tinker_apprentice",
+    "base:tinker_apprentice",
+    "base:tapestry_golem",
+    "base:tapestry_golem",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "base:slag_colossus",
+    "base:eternal_flamekeeper"
+   ]
+  },
+  {
+   "id": "base:foe_wild_bramble_beasts",
+   "name": "Bramble Beasts",
+   "archetype": "wild",
+   "description": "Thorny things that grow back.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_bramble_growth"
+   ],
+   "cards": [
+    "base:burrow_tick",
+    "base:burrow_tick",
+    "base:burrow_tick",
+    "base:dew_sprite",
+    "base:dew_sprite",
+    "base:dew_sprite",
+    "base:bloodmad_thrall",
+    "base:bloodmad_thrall",
+    "base:bloodmad_thrall",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:overgrowth",
+    "base:overgrowth",
+    "base:overgrowth",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:shared_supper",
+    "base:shared_supper",
+    "base:shared_supper",
+    "base:antler_mask",
+    "base:scrapheap_construct",
+    "base:warren_matriarch"
+   ]
+  },
+  {
+   "id": "base:foe_wild_thornwild_pack",
+   "name": "Thornwild Pack",
+   "archetype": "wild",
+   "description": "A pack that gets bigger every season.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_pack_season"
+   ],
+   "cards": [
+    "base:clockwork_footman",
+    "base:clockwork_footman",
+    "base:clockwork_footman",
+    "base:dew_sprite",
+    "base:dew_sprite",
+    "base:dew_sprite",
+    "base:shrine",
+    "base:shrine",
+    "base:shrine",
+    "base:bramble_snare",
+    "base:bramble_snare",
+    "base:bramble_snare",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:tidepool_mimic",
+    "base:tidepool_mimic",
+    "base:tidepool_mimic",
+    "base:warren_matriarch",
+    "base:warren_matriarch",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:harvest_festival",
+    "base:mourning_bride"
+   ]
+  },
+  {
+   "id": "base:foe_wild_elder_grove",
+   "name": "Elder Grove",
+   "archetype": "wild",
+   "description": "The forest itself rises against you.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_elder_grove"
+   ],
+   "cards": [
+    "base:bramble_shrew",
+    "base:bramble_shrew",
+    "base:bramble_shrew",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:overgrowth",
+    "base:overgrowth",
+    "base:overgrowth",
+    "base:moraine_druid",
+    "base:moraine_druid",
+    "base:swamp_broodmother",
+    "base:swamp_broodmother",
+    "base:troll",
+    "base:troll",
+    "base:warren_matriarch",
+    "base:warren_matriarch",
+    "base:warren_matriarch",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:harvest_festival",
+    "base:harvest_festival",
+    "base:mourning_bride",
+    "base:mourning_bride"
+   ]
+  },
+  {
+   "id": "base:foe_wild_mossback_matriarch",
+   "name": "Mossback Matriarch",
+   "archetype": "wild",
+   "description": "Elite. Her young heal every wound.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_mossback_matriarch",
+    "base:foe_pack_season"
+   ],
+   "cards": [
+    "base:clockwork_footman",
+    "base:clockwork_footman",
+    "base:clockwork_footman",
+    "base:raise_the_hall",
+    "base:raise_the_hall",
+    "base:raise_the_hall",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:overgrowth",
+    "base:overgrowth",
+    "base:overgrowth",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:root_warden",
+    "base:root_warden",
+    "base:root_warden",
+    "base:troll",
+    "base:troll",
+    "base:warren_matriarch",
+    "base:warren_matriarch",
+    "base:heartwood_giant",
+    "base:oakheart_ancient"
+   ]
+  },
+  {
+   "id": "base:foe_wild_heart_of_thicket",
+   "name": "Heart of the Thicket",
+   "archetype": "wild",
+   "description": "Elite. All of its beasts grow every round.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_heart_of_thicket",
+    "base:foe_elder_grove"
+   ],
+   "cards": [
+    "base:clockwork_footman",
+    "base:clockwork_footman",
+    "base:clockwork_footman",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:beacon_spire",
+    "base:bloodmad_thrall",
+    "base:bloodmad_thrall",
+    "base:bloodmad_thrall",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:harvest_festival",
+    "base:harvest_festival",
+    "base:mourning_bride",
+    "base:mourning_bride",
+    "base:wild_hunt",
+    "base:wild_hunt",
+    "base:heartwood_giant",
+    "base:heartwood_giant",
+    "base:oakheart_ancient",
+    "base:oakheart_ancient"
+   ]
+  },
+  {
+   "id": "base:foe_wild_green_hunger",
+   "name": "The Green Hunger",
+   "archetype": "wild",
+   "description": "Nightmare elite. The wild grows without end.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_green_hunger",
+    "base:foe_elder_grove"
+   ],
+   "cards": [
+    "base:bramble_snare",
+    "base:bramble_snare",
+    "base:bramble_snare",
+    "base:old_scarecrow",
+    "base:old_scarecrow",
+    "base:old_scarecrow",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:seedling_sprite",
+    "base:shared_supper",
+    "base:shared_supper",
+    "base:shared_supper",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:warren_matriarch",
+    "base:warren_matriarch",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:mourning_bride",
+    "base:mourning_bride",
+    "base:heartwood_giant",
+    "base:oakheart_ancient",
+    "base:oakheart_ancient"
+   ]
+  },
+  {
+   "id": "base:foe_legion_drill_squad",
+   "name": "Drill Squad",
+   "archetype": "legion",
+   "description": "Fresh recruits with sharp sergeants.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_drill_orders"
+   ],
+   "cards": [
+    "base:veincut_initiate",
+    "base:veincut_initiate",
+    "base:veincut_initiate",
+    "base:drill_yard",
+    "base:drill_yard",
+    "base:drill_yard",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:briar_guardian",
+    "base:briar_guardian",
+    "base:briar_guardian",
+    "base:edge_warden",
+    "base:edge_warden",
+    "base:edge_warden",
+    "base:warcry",
+    "base:glacier_ox",
+    "base:gnarlwood_sentinel"
+   ]
+  },
+  {
+   "id": "base:foe_legion_duelist_cohort",
+   "name": "Duelist Cohort",
+   "archetype": "legion",
+   "description": "They pull your best units into single combat.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_duelist_code"
+   ],
+   "cards": [
+    "base:veincut_initiate",
+    "base:veincut_initiate",
+    "base:veincut_initiate",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:briar_guardian",
+    "base:briar_guardian",
+    "base:briar_guardian",
+    "base:legion_quartermaster",
+    "base:legion_quartermaster",
+    "base:legion_quartermaster",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:line_captain",
+    "base:last_standard",
+    "base:garrison_commander"
+   ]
+  },
+  {
+   "id": "base:foe_legion_iron_legion",
+   "name": "The Iron Legion",
+   "archetype": "legion",
+   "description": "A legion that rallies again and again.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_iron_legion"
+   ],
+   "cards": [
+    "base:veterans_honor",
+    "base:veterans_honor",
+    "base:veterans_honor",
+    "base:dominion_drummer",
+    "base:dominion_drummer",
+    "base:dominion_drummer",
+    "base:drill_yard",
+    "base:drill_yard",
+    "base:drill_yard",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:honor_guard",
+    "base:honor_guard",
+    "base:honor_guard",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:last_standard",
+    "base:garrison_commander",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_legion_drill_sergeant",
+   "name": "Drill Sergeant",
+   "archetype": "legion",
+   "description": "Elite. Every attack comes with fresh orders.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_drill_sergeant",
+    "base:foe_duelist_code"
+   ],
+   "cards": [
+    "base:sworn_second",
+    "base:sworn_second",
+    "base:sworn_second",
+    "base:bloodsworn_duelist",
+    "base:bloodsworn_duelist",
+    "base:bloodsworn_duelist",
+    "base:siege_ballista",
+    "base:siege_ballista",
+    "base:siege_ballista",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:grudgeholder",
+    "base:grudgeholder",
+    "base:grudgeholder",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:last_standard",
+    "base:last_standard",
+    "base:oathkeeper_knight",
+    "base:oathkeeper_knight",
+    "base:sound_the_charge",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_legion_legate_of_iron",
+   "name": "Legate of Iron",
+   "archetype": "legion",
+   "description": "Elite. Its army fights twice each round.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_legate_of_iron",
+    "base:foe_iron_legion"
+   ],
+   "cards": [
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:glacier_shield",
+    "base:order_veteran",
+    "base:order_veteran",
+    "base:order_veteran",
+    "base:warcry",
+    "base:warcry",
+    "base:warcry",
+    "base:anvilback_guardian",
+    "base:anvilback_guardian",
+    "base:knight_errant",
+    "base:knight_errant",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:arena_champion",
+    "base:arena_champion",
+    "base:slag_colossus"
+   ]
+  },
+  {
+   "id": "base:foe_legion_unending_march",
+   "name": "The Unending March",
+   "archetype": "legion",
+   "description": "Nightmare elite. The legion never stops attacking.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Iron Dominion"
+   ],
+   "powers": [
+    "base:foe_unending_march",
+    "base:foe_iron_legion"
+   ],
+   "cards": [
+    "base:tempering_call",
+    "base:tempering_call",
+    "base:tempering_call",
+    "base:ash_guard",
+    "base:ash_guard",
+    "base:ash_guard",
+    "base:drill_yard_sergeant",
+    "base:drill_yard_sergeant",
+    "base:drill_yard_sergeant",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:gauntlet_thrown",
+    "base:herbwife",
+    "base:herbwife",
+    "base:herbwife",
+    "base:briar_guardian",
+    "base:briar_guardian",
+    "base:briar_guardian",
+    "base:glenwood_guardian",
+    "base:glenwood_guardian",
+    "base:oathkeeper_knight",
+    "base:oathkeeper_knight",
+    "base:oathstone_golem",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_hex_hedge_witches",
+   "name": "Hedge Witches",
+   "archetype": "hex",
+   "description": "Small curses, cast often.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Hollowfen",
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_small_curses"
+   ],
+   "cards": [
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:feed_the_flame",
+    "base:feed_the_flame",
+    "base:feed_the_flame",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:margin_scribbler",
+    "base:margin_scribbler",
+    "base:margin_scribbler",
+    "base:ashreader",
+    "base:ashreader",
+    "base:ashreader",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:gloomsworn_reaver",
+    "base:memory_thief",
+    "base:mourning_knight",
+    "base:rubble_golem"
+   ]
+  },
+  {
+   "id": "base:foe_hex_ink_stained_coven",
+   "name": "Ink-Stained Coven",
+   "archetype": "hex",
+   "description": "They tear pages out of your plans.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Hollowfen",
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_torn_pages"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:ashreader",
+    "base:ashreader",
+    "base:ashreader",
+    "base:gravebinders_chain",
+    "base:gravebinders_chain",
+    "base:gravebinders_chain",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:feast",
+    "base:feast",
+    "base:feast",
+    "base:mourning_knight",
+    "base:mourning_knight",
+    "base:mourning_knight",
+    "base:drowned_choir",
+    "base:last_stand_berserker",
+    "base:barnacled_abbot"
+   ]
+  },
+  {
+   "id": "base:foe_hex_hollow_archive",
+   "name": "The Hollow Archive",
+   "archetype": "hex",
+   "description": "Whatever you planned, they have already burned.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "regions": [
+    "Hollowfen",
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_hollow_archive"
+   ],
+   "cards": [
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:hush",
+    "base:hush",
+    "base:hush",
+    "base:ash_scrounger",
+    "base:ash_scrounger",
+    "base:ash_scrounger",
+    "base:cinderfist_raider",
+    "base:cinderfist_raider",
+    "base:cinderfist_raider",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:mourning_bride",
+    "base:barnacled_abbot",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_hex_silence_keeper",
+   "name": "Silence Keeper",
+   "archetype": "hex",
+   "description": "Elite. Your strongest unit forgets what it does.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Hollowfen",
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_silence_keeper",
+    "base:foe_torn_pages"
+   ],
+   "cards": [
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:blot_out",
+    "base:blot_out",
+    "base:blot_out",
+    "base:hush",
+    "base:hush",
+    "base:hush",
+    "base:pearl_diver",
+    "base:pearl_diver",
+    "base:pearl_diver",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:abyss_lurker",
+    "base:abyss_lurker",
+    "base:abyss_lurker",
+    "base:drowned_choir",
+    "base:drowned_choir",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:mourning_bride",
+    "base:barnacled_abbot"
+   ]
+  },
+  {
+   "id": "base:foe_hex_grand_hexer",
+   "name": "Grand Hexer",
+   "archetype": "hex",
+   "description": "Elite. Your hand shrinks every round.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Hollowfen",
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_grand_hexer",
+    "base:foe_hollow_archive"
+   ],
+   "cards": [
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:clear_the_clutter",
+    "base:feed_the_flame",
+    "base:feed_the_flame",
+    "base:feed_the_flame",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:junk_rat",
+    "base:junk_rat",
+    "base:junk_rat",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:fog_lamb",
+    "base:fog_lamb",
+    "base:fog_lamb",
+    "base:last_stand_berserker",
+    "base:last_stand_berserker",
+    "base:mourning_bride",
+    "base:mourning_bride",
+    "base:barnacled_abbot",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_hex_blank_page",
+   "name": "The Blank Page",
+   "archetype": "hex",
+   "description": "Nightmare elite. Your deck and hand wither away.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "regions": [
+    "Hollowfen",
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_blank_page",
+    "base:foe_hollow_archive"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:strip_for_parts",
+    "base:greyward_pilgrim",
+    "base:greyward_pilgrim",
+    "base:greyward_pilgrim",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:junkyard_tinkerer",
+    "base:feast",
+    "base:feast",
+    "base:feast",
+    "base:index_the_archive",
+    "base:index_the_archive",
+    "base:rubble_golem",
+    "base:rubble_golem",
+    "base:mourning_bride",
+    "base:mourning_bride",
+    "base:barnacled_abbot",
+    "base:barnacled_abbot",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_hunters_moor_hounds",
+   "name": "Moor Hounds",
+   "archetype": "hunters",
+   "description": "Hunting dogs that frighten small things away.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_pack_scent"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:bloodsworn_duelist",
+    "base:bloodsworn_duelist",
+    "base:bloodsworn_duelist",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:arc_lancer",
+    "base:arc_lancer",
+    "base:arc_lancer",
+    "base:feast",
+    "base:feast",
+    "base:feast",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:horror",
+    "base:horror",
+    "base:horror",
+    "base:rime_stalker",
+    "base:barrow_wight",
+    "base:twin_blade_adept"
+   ]
+  },
+  {
+   "id": "base:foe_hunters_trophy_hunters",
+   "name": "Trophy Hunters",
+   "archetype": "hunters",
+   "description": "They grow with every kill they claim.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_trophy_wall"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:assimilate",
+    "base:assimilate",
+    "base:assimilate",
+    "base:fang",
+    "base:fang",
+    "base:fang",
+    "base:horror",
+    "base:horror",
+    "base:horror",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:barrow_wight",
+    "base:barrow_wight",
+    "base:twin_blade_adept",
+    "base:twin_blade_adept",
+    "base:last_standard",
+    "base:arena_champion"
+   ]
+  },
+  {
+   "id": "base:foe_hunters_wild_hunt",
+   "name": "The Wild Hunt",
+   "archetype": "hunters",
+   "description": "Riders who never lose a scent.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_wild_hunt"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pit_cur",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:molten_charger",
+    "base:molten_charger",
+    "base:molten_charger",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:twin_blade_adept",
+    "base:twin_blade_adept",
+    "base:last_standard",
+    "base:last_standard",
+    "base:arena_champion",
+    "base:scarlet_paragon"
+   ]
+  },
+  {
+   "id": "base:foe_hunters_huntmaster",
+   "name": "Huntmaster",
+   "archetype": "hunters",
+   "description": "Elite. It sends the pack after your weakest.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_huntmaster",
+    "base:foe_trophy_wall"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:cinder_ram",
+    "base:knight_errant",
+    "base:arena_champion"
+   ]
+  },
+  {
+   "id": "base:foe_hunters_apex_stalker",
+   "name": "Apex Stalker",
+   "archetype": "hunters",
+   "description": "Elite. Every kill makes it bolder.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_apex_stalker",
+    "base:foe_wild_hunt"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:bitter_contender",
+    "base:bitter_contender",
+    "base:bitter_contender",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:knight_errant",
+    "base:knight_errant",
+    "base:last_standard",
+    "base:last_standard",
+    "base:arena_champion",
+    "base:grand_marshal"
+   ]
+  },
+  {
+   "id": "base:foe_hunters_endless_hunt",
+   "name": "The Endless Hunt",
+   "archetype": "hunters",
+   "description": "Nightmare elite. Nothing escapes the pack.",
+   "tiers": [
+    10,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Crimson Reach",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_endless_hunt",
+    "base:foe_wild_hunt"
+   ],
+   "cards": [
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:spend_the_ranks",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:emberbrand",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:pyre_offering",
+    "base:ashen_sworn",
+    "base:ashen_sworn",
+    "base:ashen_sworn",
+    "base:grudgeholder",
+    "base:grudgeholder",
+    "base:grudgeholder",
+    "base:sworn_challenger",
+    "base:sworn_challenger",
+    "base:knight_errant",
+    "base:knight_errant",
+    "base:last_standard",
+    "base:last_standard",
+    "base:arena_champion",
+    "base:arena_champion",
+    "base:grand_marshal"
+   ]
+  }
+ ]
+}

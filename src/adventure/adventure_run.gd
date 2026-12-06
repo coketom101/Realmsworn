@@ -12,6 +12,7 @@ const RelicSets = preload("res://src/content/relic_sets.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
+const Foes = preload("res://src/adventure/foes.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -128,6 +129,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["generated"] = generated
 	else:
 		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
+	cast_foes()
 	_relic_start_bonuses()
 	if mode != "":
 		state["mode"] = mode
@@ -608,6 +610,7 @@ func _next_floor():
 	opts["id"] = state["adventure"]
 	opts["opening"] = false   # the opening (power, battle, support) is only for the first floor
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
+	cast_foes()
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 	state["position"] = ""
 	state["completed"] = []
@@ -637,6 +640,7 @@ func next_chapter():
 	w["chapter"] = int(w["chapter"]) + 1
 	w.erase("last_reward")
 	state["generated"] = adv
+	cast_foes()
 	state["floor"] = int(w["chapter"]) + 1
 	state["position"] = ""
 	state["completed"] = []
@@ -677,6 +681,28 @@ func restore_checkpoint():
 	_log("Back to the checkpoint: chapter %d (%d checkpoint%s left)" % [int(w["chapter"]) + 1, int(w["checkpoints"]), "" if int(w["checkpoints"]) == 1 else "s"])
 	return true
 
+# ---------- foes (src/adventure/foes.gd) ----------
+func foes():
+	return Foes.new(db)
+
+# Rolls the run's normal and elite stops from the archetype foes, once, into the run's own copy of the map.
+func cast_foes():
+	var adv = adventure()
+	var foes = Foes.new(db)
+	var nodes = adv.get("nodes", [])
+	if db.foes.is_empty() or not nodes.any(func(n): return foes.rollable(adv, n)):
+		return
+	var copy = nodes.duplicate(true)
+	var seed_text = "%d|%d|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", ""))]
+	if foes.cast(adv, copy, seed_text) == 0:
+		return
+	if state.has("generated"):
+		var g = state["generated"].duplicate(false)
+		g["nodes"] = copy
+		state["generated"] = g
+	else:
+		state["map_nodes"] = copy
+
 # ---------- combat ----------
 # Builds the Combat.setup() config for the current battle node.
 func encounter_config():
@@ -695,7 +721,7 @@ func encounter_config():
 	var effect = node_effect(n)
 	if effect != "" and not enemy_powers.has(effect):
 		enemy_powers.append(effect)
-	var nexus = int(foe.get("nexus", 20)) + int(mut.get("enemy_nexus", 0))
+	var nexus = enemy_base_nexus(n, foe)
 	var grown = enemy_nexus_bonus(nexus)
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
@@ -757,10 +783,22 @@ func node_effect_pool(node_type):
 	if not ids.is_empty():
 		out = ids.filter(func(id): return db.powers.has(id))
 	else:
+		# "only": "nightmare" effects are rolled only in Nightmare adventures (from ENEMY_TUNING 2 on), and there
+		# they are the only ones rolled when any fits the stop.
+		# "since": n effects join the pools from ENEMY_TUNING n on (a battle saved before keeps its old roll).
+		var tuning = enemy_tuning()
+		var nightmare = adventure().get("nightmare", false) and tuning >= 2
+		var special = []
 		for id in db.powers:
 			var ne = db.powers[id].get("node_effect")
-			if typeof(ne) == TYPE_DICTIONARY and ne.get("nodes", COMBAT_TYPES).has(node_type):
-				out.append(id)
+			if typeof(ne) == TYPE_DICTIONARY and ne.get("nodes", COMBAT_TYPES).has(node_type) and int(ne.get("since", 1)) <= tuning:
+				var only = str(ne.get("only", ""))
+				if only == "":
+					out.append(id)
+				elif only == "nightmare" and nightmare:
+					special.append(id)
+		if not special.is_empty():
+			out = special
 	out.sort()
 	return out
 
@@ -796,28 +834,53 @@ func _effect_weight(id):
 func is_midboss(n):
 	return n != null and n.get("type", "") == "boss" and not n.get("next", []).is_empty()
 
-# ---------- enemy Nexus grows with the player's strength ----------
-# The stronger your run (powers held, support champions, card items), the more Nexus health enemies get, so
-# battles stay real fights while your deck feels powerful. Percent of the enemy's Nexus, per thing you hold,
-# capped at "max". An adventure can change any of these with "enemy_scaling" ({"max": 0} turns it off).
-const ENEMY_SCALING = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
-# enemy_scaling "stats_from_powers" (off unless an adventure sets it; Nightmares do): with x = clamp((powers held -
-# start) / per, 0, max), enemy unit and champion stats are multiplied by 1 + stats * x, enemy effect numbers by
-# 1 + effects * x, and the enemy starts with round(gems * min(x, 1)) extra mana gems unless the foe sets its own.
-# It multiplies the Power Fantasy enemy numbers (Combat setup side "power_mult"), so Story stays easier than Normal.
-# Tuned by the star powers thread (2026-12-04): start 3.5 keeps max-star Nightmare runs around 14 of 20 wins.
+# ---------- enemy Nexus and strength grow with the player's strength ----------
+# The stronger your run (powers held, star powers included, support champions, card items), the more Nexus health
+# enemies get, so battles stay real fights while your deck feels powerful. Percent of the enemy's Nexus, per thing
+# you hold, capped at "max". An adventure can change any of these with "enemy_scaling" ({"max": 0} turns it off).
+# Enemy rules version 2 (2026-12-06, Thomas: "health increased in all areas so fights last 2 to 5 minutes", "too
+# easy to go through a Nightmare with any champion"): higher Nexus per stop type (NEXUS_MULT), more growth per thing
+# held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
+# Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
+const ENEMY_TUNING = 2
+const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
+const ENEMY_SCALING = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
+# Enemy Nexus by stop type: the stop's authored Nexus times this. An adventure can override any of them with
+# enemy_scaling {"nexus": {"boss": 2.0}}.
+const NEXUS_MULT = {"encounter": 1.5, "elite": 1.6, "boss": 1.7}
+# "stats_from_powers": with x = clamp((powers held - start) / per, 0, max), enemy unit and champion stats are
+# multiplied by 1 + stats * x, enemy effect numbers by 1 + effects * x, and the enemy starts with round(gems *
+# min(x, 1)) extra mana gems unless the foe sets its own. It multiplies the Power Fantasy enemy numbers (Combat setup
+# side "power_mult"), so Story stays easier than Normal. An adventure can override any field with enemy_scaling
+# {"threat": {...}} (version 2) or {"stats_from_powers": {...}} (version 1 battles only).
+# Version 1 (Nightmares only; star powers thread, 2026-12-04: start 3.5 kept max-star Nightmare runs near 14 of 20).
 const STATS_FROM_POWERS = {"start": 3.5, "per": 4.0, "max": 1.1, "stats": 0.9, "effects": 0.45, "gems": 2}
+# Version 2: every adventure, and a harder curve for Nightmares (tuned with tools/simulate_adventure.gd rounds).
+const THREAT = {"start": 3.0, "per": 5.0, "max": 1.0, "stats": 0.6, "effects": 0.4, "gems": 2}
+const NIGHTMARE_THREAT = {"start": 1.0, "per": 3.0, "max": 1.5, "stats": 1.0, "effects": 0.6, "gems": 3}
 
 func enemy_scaling():
-	var out = ENEMY_SCALING.duplicate()
-	var own = adventure().get("enemy_scaling", {})
+	var v2 = enemy_tuning() >= ENEMY_TUNING
+	var adv = adventure()
+	var out = (ENEMY_SCALING if v2 else ENEMY_SCALING_V1).duplicate()
+	out["nexus"] = NEXUS_MULT.duplicate() if v2 else {}
+	if v2:
+		out["stats_from_powers"] = (NIGHTMARE_THREAT if adv.get("nightmare", false) else THREAT).duplicate()
+	elif adv.get("nightmare", false):
+		out["stats_from_powers"] = STATS_FROM_POWERS.duplicate()
+	var own = adv.get("enemy_scaling", {})
 	if typeof(own) == TYPE_DICTIONARY:
 		for k in own:
-			if out.has(k):
+			if k == "nexus":
+				if typeof(own[k]) == TYPE_DICTIONARY:
+					for t in own[k]:
+						out["nexus"][t] = float(own[k][t])
+			elif out.has(k) and not k in ["stats_from_powers", "threat"]:
 				out[k] = own[k]
-		var sfp = own.get("stats_from_powers", null)
+		# Version 1 battles read the adventure's "stats_from_powers"; version 2 reads its "threat" (same fields).
+		var sfp = own.get("threat" if v2 else "stats_from_powers", null)
 		if typeof(sfp) == TYPE_DICTIONARY:
-			var full = STATS_FROM_POWERS.duplicate()
+			var full = out.get("stats_from_powers", STATS_FROM_POWERS).duplicate()
 			for k in sfp:
 				if full.has(k):
 					full[k] = float(sfp[k])
@@ -852,6 +915,31 @@ func enemy_scaling_percent():
 	var pct = float(sc["per_power"]) * state.get("powers", []).size() + float(sc["per_support"]) * state.get("supports", []).size() \
 		+ float(sc["per_item"]) * run_items()
 	return clamp(pct, 0.0, max(0.0, float(sc["max"])))
+
+# The enemy's Nexus at a stop before the growth from your strength: the authored Nexus (plus a mutator's), times the
+# stop type's multiplier. `foe` is the enemy block in use (an event fight's own enemy counts as an encounter).
+func enemy_base_nexus(n, foe = null) -> int:
+	if foe == null:
+		foe = n.get("enemy", {}) if n != null else {}
+	var extra = int(run_mutators().get("enemy_nexus", 0))   # curses and mutators add their own amount on top
+	var nexus = int(foe.get("nexus", 20))
+	if enemy_tuning() < ENEMY_TUNING:
+		return nexus + extra
+	var t = str(n.get("type", "encounter")) if n != null and n.get("enemy", null) == foe else "encounter"
+	var mult = float(enemy_scaling()["nexus"].get(t, 1.0))
+	return max(1, int(round(float(nexus) * mult)) + extra)
+
+# Which enemy rules a battle uses. A battle in progress keeps the rules it started with (a save from before
+# ENEMY_TUNING has none, so 1); a new battle takes ENEMY_TUNING the first time its config is built.
+func enemy_tuning() -> int:
+	var c = state.get("combat", {})
+	if state.get("status", "") != "combat" or typeof(c) != TYPE_DICTIONARY:
+		return ENEMY_TUNING
+	if not c.has("enemy_tuning"):
+		if not c.get("history", []).is_empty():
+			return 1
+		c["enemy_tuning"] = ENEMY_TUNING
+	return int(c["enemy_tuning"])
 
 func enemy_nexus_bonus(nexus):
 	return int(round(float(nexus) * enemy_scaling_percent() / 100.0))

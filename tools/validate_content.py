@@ -548,13 +548,17 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
     if "stop_tiers" in adv and not isinstance(adv["stop_tiers"], bool):
         errs.append(f"{aid}: stop_tiers must be true or false")
     for k, v in adv.get("enemy_scaling", {}).items():
-        if k == "stats_from_powers":
+        if k == "nexus":   # enemy Nexus multiplier per stop type (AdventureRun.NEXUS_MULT)
+            if not isinstance(v, dict) or any(t not in COMBAT_NODES or not isinstance(m, (int, float)) or not 0.1 <= m <= 10 for t, m in v.items()):
+                errs.append(f"{aid}: enemy_scaling nexus must map encounter, elite or boss to 0.1-10")
+            continue
+        if k in ("stats_from_powers", "threat"):   # threat: enemy rules version 2 (AdventureRun.THREAT)
             if not isinstance(v, dict):
-                errs.append(f"{aid}: enemy_scaling stats_from_powers must be an object")
+                errs.append(f"{aid}: enemy_scaling {k} must be an object")
                 continue
             for k2, v2 in v.items():
                 if k2 not in ("start", "per", "max", "stats", "effects", "gems") or not isinstance(v2, (int, float)) or not 0 <= v2 <= 20:
-                    errs.append(f"{aid}: enemy_scaling stats_from_powers {k2} must be start, per, max, stats, effects or gems, 0 to 20")
+                    errs.append(f"{aid}: enemy_scaling {k} {k2} must be start, per, max, stats, effects or gems, 0 to 20")
             continue
         if k not in ("per_power", "per_support", "per_item", "max") or not isinstance(v, (int, float)) or not 0 <= v <= 200:
             errs.append(f"{aid}: enemy_scaling {k} must be per_power, per_support, per_item or max, 0 to 200")
@@ -992,6 +996,54 @@ def validate_music(music, folder, adventures=(), encounters=()):
     errs += [f"{e['id']}: unknown music {e['music']}" for e in encounters if "music" in e and not ok(e["music"])]
     return errs
 
+FOE_KEYS = {"id", "name", "archetype", "description", "tiers", "stops", "cards", "deck", "personality", "ai_weights",
+            "ai_level", "powers", "regions", "weight", "gems", "spell_mana", "hand", "board"}
+FOE_ARCHETYPES = {"horde", "frost", "pyre", "giants", "raiders", "arcane", "grave", "blood", "bastion", "clockwork",
+                  "forge", "wild", "legion", "hex", "hunters"}   # src/adventure/foes.gd ARCHETYPES
+
+PERSONALITY_NAMES = {"aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss",
+                     "auto"}   # src/content/vocabulary.gd PERSONALITIES
+
+def validate_foes(foes, cards, deck_ids, power_ids):
+    """Archetype foes (src/adventure/foes.gd) that normal and elite stops roll from."""
+    errs, seen = [], set()
+    for f in foes:
+        fid = f.get("id", "?")
+        if fid in seen:
+            errs.append(f"{fid}: duplicate foe id")
+        seen.add(fid)
+        errs += [f"{fid}: unknown field {k}" for k in f if k not in FOE_KEYS]
+        if not f.get("name"):
+            errs.append(f"{fid}: needs a name")
+        if f.get("archetype") not in FOE_ARCHETYPES:
+            errs.append(f"{fid}: archetype must be one of {sorted(FOE_ARCHETYPES)}")
+        t = f.get("tiers")
+        if not (isinstance(t, list) and len(t) == 2 and all(isinstance(x, int) for x in t) and 0 <= t[0] <= t[1] <= 20):
+            errs.append(f"{fid}: tiers must be [lowest, highest] adventure difficulty, 0-20")
+        if not f.get("stops") or any(s not in ("encounter", "elite") for s in f.get("stops", [])):
+            errs.append(f"{fid}: stops must list encounter and/or elite")
+        if "cards" in f:
+            if not 12 <= len(f["cards"]) <= 40:
+                errs.append(f"{fid}: a foe deck needs 12-40 cards")
+            errs += [f"{fid}: unknown or token card {c}" for c in f["cards"] if c not in cards or cards[c].get("token")]
+        elif f.get("deck") not in deck_ids:
+            errs.append(f"{fid}: needs a card list or a known deck")
+        errs += [f"{fid}: unknown power {p}" for p in f.get("powers", []) if p not in power_ids]
+        if f.get("personality", "midrange") not in PERSONALITY_NAMES:
+            errs.append(f"{fid}: unknown AI personality")
+        if f.get("ai_level", "normal") not in ("easy", "normal", "hard"):
+            errs.append(f"{fid}: ai_level must be easy, normal or hard")
+        if not isinstance(f.get("weight", 1), int) or not 0 <= f.get("weight", 1) <= 20:
+            errs.append(f"{fid}: weight must be 0-20")
+        for key, top in (("hand", 10), ("board", 6)):
+            ids = f.get(key, [])
+            if len(ids) > top:
+                errs.append(f"{fid}: starting {key} is too big")
+            errs += [f"{fid}: unknown card {c} in {key}" for c in ids if c not in cards]
+        if "gems" in f and not (isinstance(f["gems"], int) and 1 <= f["gems"] <= 10):
+            errs.append(f"{fid}: gems must be 1-10")
+    return errs
+
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if content_files(pack, k) else []
     errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
@@ -1017,6 +1069,8 @@ def validate_pack(pack):
     errors += validate_subtypes(pack)
     errors += validate_stops(opt("stops"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
                              {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")}, items)
+    errors += validate_foes(opt("foes"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
+                            {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")})
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
 

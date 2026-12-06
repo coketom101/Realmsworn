@@ -1,0 +1,2265 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:foe_rabble_call",
+   "name": "Rabble Call",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Summon a Bramble Shrew.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:bramble_shrew"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "base:foe_warren_horns",
+   "name": "Warren Horns",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Summon a Raw Levy and a Bramble Shrew.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:raw_levy"
+      },
+      {
+       "op": "summon",
+       "card": "base:bramble_shrew"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "base:foe_endless_muster",
+   "name": "Endless Muster",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Summon two Raw Levies, then grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:raw_levy",
+       "count": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "base:foe_brood_blessing",
+   "name": "Brood Blessing",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "base:foe_swarm_tyrant",
+   "name": "Tyrant of Swarms",
+   "rarity": "epic",
+   "text": "Elite power. When you summon an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "base:foe_teeming_dark",
+   "name": "The Teeming Dark",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Summon three Broodlings. When an ally dies, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:broodling",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "base:foe_biting_wind",
+   "name": "Biting Wind",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Frostbite a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "random_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_frost"
+  },
+  {
+   "id": "base:foe_hoarfrost_grip",
+   "name": "Hoarfrost Grip",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Frostbite the strongest enemy and grant your weakest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_frost"
+  },
+  {
+   "id": "base:foe_deep_winter",
+   "name": "Deep Winter",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Frostbite the strongest enemy and Stun a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "stun",
+       "target": "random_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_frost"
+  },
+  {
+   "id": "base:foe_thrall_keeper",
+   "name": "Thrall Keeper",
+   "rarity": "rare",
+   "text": "Elite power. When you Frostbite an enemy, deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_frost"
+  },
+  {
+   "id": "base:foe_shatterfrost",
+   "name": "Shatterfrost",
+   "rarity": "epic",
+   "text": "Elite power. When you Frostbite an enemy, deal 2 to it. Round Start: Frostbite the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_frost"
+  },
+  {
+   "id": "base:foe_long_night",
+   "name": "The Long Night",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Frostbite all enemies. When you Frostbite an enemy, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_frost"
+  },
+  {
+   "id": "base:foe_ember_toss",
+   "name": "Ember Toss",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_pyre"
+  },
+  {
+   "id": "base:foe_cinder_rain",
+   "name": "Cinder Rain",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Deal 1 to the enemy Nexus and 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_pyre"
+  },
+  {
+   "id": "base:foe_kiln_heart",
+   "name": "Kiln Heart",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Deal 1 to all enemies. When you cast a spell, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_pyre"
+  },
+  {
+   "id": "base:foe_pyre_keeper",
+   "name": "Pyre Keeper",
+   "rarity": "rare",
+   "text": "Elite power. When you cast a spell, deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_pyre"
+  },
+  {
+   "id": "base:foe_living_furnace",
+   "name": "Living Furnace",
+   "rarity": "epic",
+   "text": "Elite power. When you cast a spell, deal 2 to a random enemy. Round Start: Gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_pyre"
+  },
+  {
+   "id": "base:foe_world_kiln",
+   "name": "The World Kiln",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Deal 2 to all enemies and 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_pyre"
+  },
+  {
+   "id": "base:foe_tall_stock",
+   "name": "Tall Stock",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_giants"
+  },
+  {
+   "id": "base:foe_stone_hide",
+   "name": "Stone Hide",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_giants"
+  },
+  {
+   "id": "base:foe_titans_stride",
+   "name": "Titan's Stride",
+   "rarity": "epic",
+   "text": "Enemy power. When you summon an ally, grant it +1|+2 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_giants"
+  },
+  {
+   "id": "base:foe_earthshaker",
+   "name": "Earthshaker",
+   "rarity": "rare",
+   "text": "Elite power. When an ally attacks, grant it Overwhelm and +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_giants"
+  },
+  {
+   "id": "base:foe_mountain_born",
+   "name": "Mountain Born",
+   "rarity": "epic",
+   "text": "Elite power. Game Start: Gain 2 mana gems. Round Start: Grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_giants"
+  },
+  {
+   "id": "base:foe_colossus_wakes",
+   "name": "The Colossus Wakes",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Game Start: Gain 2 mana gems. When you summon an ally, grant it +2|+2 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_giants"
+  },
+  {
+   "id": "base:foe_hit_and_run",
+   "name": "Hit and Run",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Grant your weakest ally Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_plunder_fever",
+   "name": "Plunder Fever",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally strikes the enemy Nexus, draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_black_sails",
+   "name": "Black Sails",
+   "rarity": "epic",
+   "text": "Enemy power. When an ally attacks, grant it +1|+0 this round. When an ally strikes the enemy Nexus, draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_quartermaster",
+   "name": "Quartermaster",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Summon a Pit Cur.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:pit_cur"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_dread_captain",
+   "name": "Dread Captain",
+   "rarity": "epic",
+   "text": "Elite power. When an ally attacks, grant it Quick Attack and +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_tide_of_knives",
+   "name": "Tide of Knives",
+   "rarity": "legendary",
+   "text": "Nightmare elite. When an ally strikes the enemy Nexus, deal 1 to it again and grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_spark_of_study",
+   "name": "Spark of Study",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "base:foe_echoing_verse",
+   "name": "Echoing Verse",
+   "rarity": "rare",
+   "text": "Enemy power. When you cast a spell, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "base:foe_starwoven",
+   "name": "Starwoven",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Gain 2 spell mana. When you cast a spell, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "base:foe_mirror_adept",
+   "name": "Mirror Adept",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Gain 1 spell mana. When you cast a spell, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "base:foe_archmage_will",
+   "name": "Archmage's Will",
+   "rarity": "epic",
+   "text": "Elite power. When you cast a spell, grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "base:foe_second_sky",
+   "name": "The Second Sky",
+   "rarity": "legendary",
+   "text": "Nightmare elite. When you cast a spell, cast a copy of it. Round Start: Gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "copy_spell"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "base:foe_restless_bones",
+   "name": "Restless Bones",
+   "rarity": "common",
+   "text": "Enemy power. When an ally dies, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_shallow_graves",
+   "name": "Shallow Graves",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Revive your most recently dead ally as Ephemeral.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1,
+       "ephemeral": true
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_cairn_of_echoes",
+   "name": "Cairn of Echoes",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Revive your most recently dead ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_lantern_of_souls",
+   "name": "Lantern of Souls",
+   "rarity": "rare",
+   "text": "Elite power. When an ally dies, summon a Wisp.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_gravecaller",
+   "name": "Gravecaller",
+   "rarity": "epic",
+   "text": "Elite power. When an ally dies, deal 1 to the enemy Nexus and summon a Wisp.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_night_without_end",
+   "name": "Night Without End",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Revive your two most recently dead allies. When an ally dies, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_red_thirst",
+   "name": "Red Thirst",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Grant your strongest ally Lifesteal.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_blood"
+  },
+  {
+   "id": "base:foe_crimson_tithe",
+   "name": "Crimson Tithe",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally survives damage, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_blood"
+  },
+  {
+   "id": "base:foe_sanguine_court",
+   "name": "Sanguine Court",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Deal 1 to all allies. When an ally survives damage, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_allies",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_blood"
+  },
+  {
+   "id": "base:foe_hemomancer",
+   "name": "Hemomancer",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it Lifesteal.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_blood"
+  },
+  {
+   "id": "base:foe_blood_moon",
+   "name": "Blood Moon",
+   "rarity": "epic",
+   "text": "Elite power. When an ally attacks, drain 1 from the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_blood"
+  },
+  {
+   "id": "base:foe_red_tide",
+   "name": "The Red Tide",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Drain 2 from the enemy Nexus. When you summon an ally, grant it Lifesteal and +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_blood"
+  },
+  {
+   "id": "base:foe_shield_wall",
+   "name": "Shield Wall",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Grant your weakest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "base:foe_iron_ranks",
+   "name": "Iron Ranks",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally, grant it Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "base:foe_unbroken_line",
+   "name": "Unbroken Line",
+   "rarity": "epic",
+   "text": "Enemy power. When you summon an ally, grant it Tough and +0|+2. Round Start: Heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "base:foe_aegis_warden",
+   "name": "Aegis Warden",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Grant your strongest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "base:foe_bulwark_saint",
+   "name": "Bulwark Saint",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Grant all allies +0|+1 and your strongest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "base:foe_citadel",
+   "name": "The Citadel",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Heal your Nexus 2 and grant all allies +0|+2 and Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "base:foe_wound_springs",
+   "name": "Wound Springs",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Advance your landmarks 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_clockwork"
+  },
+  {
+   "id": "base:foe_gear_train",
+   "name": "Gear Train",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Advance your landmarks 1. When an allied countdown ends, draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_clockwork"
+  },
+  {
+   "id": "base:foe_grand_mechanism",
+   "name": "Grand Mechanism",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Advance your landmarks 1. When an allied countdown ends, deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_clockwork"
+  },
+  {
+   "id": "base:foe_turret_line",
+   "name": "Turret Line",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Summon a Brass Turret.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:brass_turret"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_clockwork"
+  },
+  {
+   "id": "base:foe_clockmaster",
+   "name": "Clockmaster",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Summon a Brass Turret and advance your landmarks 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:brass_turret"
+      },
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_clockwork"
+  },
+  {
+   "id": "base:foe_hour_of_gears",
+   "name": "The Hour of Gears",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Summon a Pressure Cannon and advance your landmarks 2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:pressure_cannon"
+      },
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_clockwork"
+  },
+  {
+   "id": "base:foe_whetstones",
+   "name": "Whetstones",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Give the costliest unit in your hand a Whetstone.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "give_item",
+       "cards": "costliest_hand_unit",
+       "item": "base:item_whetstone"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_forge"
+  },
+  {
+   "id": "base:foe_tempered_arms",
+   "name": "Tempered Arms",
+   "rarity": "rare",
+   "text": "Enemy power. When you equip an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_forge"
+  },
+  {
+   "id": "base:foe_master_forge",
+   "name": "Master Forge",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Give the costliest unit in your hand a Masterwork. When you equip an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "give_item",
+       "cards": "costliest_hand_unit",
+       "item": "base:item_masterwork"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_forge"
+  },
+  {
+   "id": "base:foe_armorer",
+   "name": "Armorer",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Give the costliest unit in your hand a Padded Vest.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "give_item",
+       "cards": "costliest_hand_unit",
+       "item": "base:item_padded_vest"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_forge"
+  },
+  {
+   "id": "base:foe_forgelord",
+   "name": "Forgelord",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Forge your strongest ally 1 and grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "strongest_ally",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_forge"
+  },
+  {
+   "id": "base:foe_anvil_of_ages",
+   "name": "The Anvil of Ages",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Give the units in your hand a Masterwork.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "give_item",
+       "cards": "hand_units",
+       "item": "base:item_masterwork"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_forge"
+  },
+  {
+   "id": "base:foe_bramble_growth",
+   "name": "Bramble Growth",
+   "rarity": "common",
+   "text": "Enemy power. Round End: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_pack_season",
+   "name": "Pack Season",
+   "rarity": "rare",
+   "text": "Enemy power. Round End: Grant all allies +0|+1 and your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_elder_grove",
+   "name": "Elder Grove",
+   "rarity": "epic",
+   "text": "Enemy power. Round End: Grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_mossback_matriarch",
+   "name": "Mossback Matriarch",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it Regeneration.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "regeneration",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_heart_of_thicket",
+   "name": "Heart of the Thicket",
+   "rarity": "epic",
+   "text": "Elite power. When you summon an ally, grant it Regeneration. Round End: Grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "regeneration",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_green_hunger",
+   "name": "The Green Hunger",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round End: Grant all allies +2|+2. When you summon an ally, grant it Regeneration.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "regeneration",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_drill_orders",
+   "name": "Drill Orders",
+   "rarity": "common",
+   "text": "Enemy power. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "base:foe_duelist_code",
+   "name": "Duelist Code",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally, grant it Challenger.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "base:foe_iron_legion",
+   "name": "The Iron Legion",
+   "rarity": "epic",
+   "text": "Enemy power. When you summon an ally, grant it Challenger and +1|+0. Round Start: Summon a Shieldwall Recruit.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "base:foe_drill_sergeant",
+   "name": "Drill Sergeant",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Summon a Shieldwall Recruit.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "base:foe_legate_of_iron",
+   "name": "Legate of Iron",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Rally and grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "rally"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "base:foe_unending_march",
+   "name": "The Unending March",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Rally, summon two Shieldwall Recruits and grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "rally"
+      },
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit",
+       "count": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "base:foe_small_curses",
+   "name": "Small Curses",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Discard the top card of the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 1,
+       "side": "enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "base:foe_torn_pages",
+   "name": "Torn Pages",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Discard the top 2 cards of the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 2,
+       "side": "enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "base:foe_hollow_archive",
+   "name": "Hollow Archive",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Discard the top 2 cards of the enemy deck and draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 2,
+       "side": "enemy"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "base:foe_silence_keeper",
+   "name": "Silence Keeper",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Silence the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "base:foe_grand_hexer",
+   "name": "Grand Hexer",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: The enemy discards their cheapest card. Silence the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "enemy",
+       "pick": "cheapest"
+      },
+      {
+       "op": "silence",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "base:foe_blank_page",
+   "name": "The Blank Page",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: The enemy discards their costliest card. Discard the top 3 cards of the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "enemy",
+       "pick": "costliest"
+      },
+      {
+       "op": "mill",
+       "amount": 3,
+       "side": "enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "base:foe_pack_scent",
+   "name": "Pack Scent",
+   "rarity": "common",
+   "text": "Enemy power. When an ally kills a unit, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_trophy_wall",
+   "name": "Trophy Wall",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally kills a unit, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_wild_hunt",
+   "name": "The Wild Hunt",
+   "rarity": "epic",
+   "text": "Enemy power. When an ally kills a unit, grant all allies +1|+0. Round Start: Deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_huntmaster",
+   "name": "Huntmaster",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Deal 1 to the weakest enemy. When you summon an ally, grant it Fearsome.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "fearsome",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_apex_stalker",
+   "name": "Apex Stalker",
+   "rarity": "epic",
+   "text": "Elite power. When an ally kills a unit, grant it +2|+2. When you summon an ally, grant it Fearsome.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "fearsome",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_endless_hunt",
+   "name": "The Endless Hunt",
+   "rarity": "legendary",
+   "text": "Nightmare elite. Round Start: Deal 2 to the weakest enemy. When an ally kills a unit, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  }
+ ]
+}

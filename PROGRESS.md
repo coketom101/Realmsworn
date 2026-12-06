@@ -2103,3 +2103,29 @@ content threads can write to it:
   tools/card_power_pass.py re-run: three enemy starter copies swapped a card. Tests: tests/test_uncap_pass.py; old
   once-a-round tests now expect every trigger to pay. Sims (tools/power_sim.gd, mark_sim.gd, before/after): Call to
   Arms common -> rare and Muster Drums rare -> epic (pushed over their rarity budget); the rest within noise.
+
+
+## Tougher enemies: foes, enemy powers, longer fights (overhaul, 2026-12-06, branch claude/project-thread-rczg25)
+Thomas: Nightmares were too easy with any champion, enemies need powers and more encounters with different deck
+styles, and fights should last 2-5 minutes instead of ending on turn one.
+- Foes (src/adventure/foes.gd, content kind `foes`): 90 enemy line-ups in 15 archetypes (horde, frost, pyre, giants,
+  raiders, arcane, grave, blood, bastion, clockwork, forge, wild, legion, hex, hunters), six per archetype across
+  tiers (three encounter tiers, two elite tiers, one Nightmare elite). Every run rolls a foe into each encounter and
+  elite stop of its own map (AdventureRun.cast_foes, also on new floors and chapters), so the same adventure plays
+  differently each run; bosses, secret stops, `fixed` stops and the guided tutorial are untouched. A stop can name
+  `foe`. The map details show the foe's archetype line. Built by tools/foes_batch1.py (24-card decks from archetype
+  filters, every deck at or under the enemy deck line, highest 1.040).
+- 90 enemy powers (content/base/powers/foe_powers1.json, one per foe, `base:foe_*`, weight 0) and 20 new enemy
+  effects (node_effects3.json: 10 general, 10 Nightmare-only via `node_effect.only`), all original text.
+  Enemy powers grow from about 63 to about 173; the rest of the ~200 come with the overhaul's boss/elite work.
+- Enemy tuning 2 (AdventureRun.ENEMY_TUNING, frozen per battle): enemy Nexus x1.5 encounters, x1.6 elites, x1.7
+  bosses; growth from your powers 8% each up to +150% (was 4%, 60%); a threat from powers held now raises enemy
+  stats/effects/gems in every adventure (THREAT), and faster in Nightmares (NIGHTMARE_THREAT). Battles saved before
+  keep the old numbers (enemy_tuning 1).
+- Codex lists foe cards and powers; validators (GDScript and Python) check foes; card_curve checks foe decks.
+- Tools: tools/foe_sim.gd (every foe vs spread champions, with/without its power, per foe/archetype/tier);
+  simulate_adventure.gd `rounds` (average rounds of won battles, enemy starting Nexus per stop type).
+- Sims (bots, Story + enemy "weaker" defaults, 8 champions x 3 runs): Nightmares at L30 6 stars went from about
+  100% to Ashen Road 14/24, Crown 11-12/24, Gauntlet 9-12/24, battles 3.5-5.5 rounds. Normal adventures: L1 Ashen
+  Road 21/24, Crown 15/24; L15 3 stars Crown 23/24 (4-6 rounds); L30 6 stars still 24/24 in about 3 rounds.
+- Tests: tests/suites/foes.gd (8 tests); adventure_flow and run_tests enemy Nexus checks use the new numbers.

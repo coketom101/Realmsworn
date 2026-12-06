@@ -342,3 +342,14 @@
 ## Overhaul Phase 1 part 1 (2026-12-06)
 - No bundled card uses Siege, Fleeting or the new subtype words yet; the Phase 2 content threads add them.
 - The studio value editor has no form for `subtype_count` and its hand picker no `hand_subtype:` entry (both validate and run).
+
+
+## Foes and enemy tuning 2 (2026-12-06)
+- Max-star champions still win normal (non-Nightmare) adventures in about 3 bot rounds: by round 2 the champion is
+  levelled and large from the early draw, level rewards and Story numbers. Higher Nexus alone does not fix that; the
+  star power rewrite and the overhaul's final balance pass (player side) should.
+- At level 1 a few Nightmare-tier foes are near-unbeatable for bots (Blank Page decks you out with mill plus discard,
+  Unending March, Teeming Dark, Long Night). They only appear in Nightmares (tiers 10-13), but watch them in the
+  balance pass.
+- Foe pictures: foes reuse their cards' art; the 90 enemy power icons fall back to the generic power picture until
+  they are painted.

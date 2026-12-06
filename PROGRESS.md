@@ -2390,3 +2390,21 @@ tables in tools/relic_designs/ (base.py, exp1.py, beyond.py, astra.py, upgrades.
 - Art: looks in tools/art/relic_looks.json (base, Expansion 1) and tools/art/themed_looks/<set>.json "relics"
   (Worlds Beyond, Astralab). 300 OpenAI pictures in art/relics/ ($9.73: epic and legendary at medium, common and rare
   at low; ledger /mnt/project-files/art/openai_run/relics_batch2_ledger.jsonl, contact sheets art/relics_batch2/).
+## General reward cards and the open card pool (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- 300 new general cards, original designs, spread over every bundled pack (Thomas: new content goes into all packs):
+  base 85 (tools/general_cards_base.py), Expansion 1 50 (tools/general_cards_exp1.py), Worlds Beyond 105, 17-18 per
+  set (tools/general_cards_beyond.py), Astralab 20 per pack (tools/general_cards_astralab.py). Each script writes its
+  own fragment `<pack>/cards/general_overhaul1.json` through the shared helper tools/overhaul_cards.py (Batch: id/name
+  clash checks, picture subjects into tools/art/overhaul_card_looks.json or the set's themed_looks file, a curve report).
+- They build on each region's or set's own subtypes and keywords (Drones, Samurai, Templars, Foxfire, Detention,
+  Despair, Petrify...); about half of the new units do something when summoned; damage spells in every region print
+  Siege (they may hit the enemy Nexus). All are player cards on the curve (0.8 floor; most 0.95-1.45).
+- Open card pool (src/adventure/adventure_run.gd `_pool`, `_open_cards`, `champion_cards_in`): cards with
+  `reward_pool: true` join every adventure's card pool, and champion cards (`support_of: <champion id>`, for the
+  coming support cards) join the runs of that champion only. `champion_card_chance` (default 50) swaps one offer
+  slot for a champion card when none is offered; an adventure can opt out with `open_card_pool: false`. Schema,
+  validator (support_of must name a champion), CONTENT_SCHEMA.md, tests/suites/open_card_pool.gd.
+- Art: 300 medium OpenAI pictures ($10.47, spend_log.csv), display copies in art/cards; contact sheets in
+  /mnt/project-files/art/general_cards1/.
+- Tests: tests/suites/overhaul_general_cards.gd (every pack has its cards; every general card can be played on a
+  plain board and the round then turns over).

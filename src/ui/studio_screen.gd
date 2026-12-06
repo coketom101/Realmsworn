@@ -7,6 +7,7 @@ const StarEffects = preload("res://src/progression/star_effects.gd")
 const RelicRanksScript = preload("res://src/progression/relic_ranks.gd")
 const ProgressionScript = preload("res://src/progression/progression.gd")
 const VaultScript = preload("res://src/progression/vault.gd")
+const RunExtrasScript = preload("res://src/adventure/run_extras.gd")
 const StudioModel = preload("res://src/studio/studio_model.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
@@ -820,6 +821,19 @@ func keyword_ids():
 	ids.sort_custom(func(a, b): return [str(keyword_entry(a).get("name", a)).to_lower(), a] < [str(keyword_entry(b).get("name", b)).to_lower(), b])
 	return ids
 
+# Unit subtypes (content/base/subtypes.json and pack subtypes), sorted.
+func subtype_ids():
+	var subs = db().subtypes.keys()
+	subs.sort()
+	return subs
+
+# What a "hand" setting can pick: Vocab.HAND_CARDS, then "the <subtype> cards in your hand" for every subtype.
+func hand_picks():
+	var out = Vocab.HAND_CARDS.duplicate()
+	for sub in subtype_ids():
+		out["hand_subtype:" + sub] = Describe.hand(db(), "hand_subtype:" + sub)
+	return out
+
 func keyword_entry(kw):
 	var e = model.pack.get("keywords", {}).get(kw, null)
 	if e == null:
@@ -1623,7 +1637,9 @@ func _param_editor(form, d, name, kind_name, depth, required):
 						d[name] = x
 					commit(), "(any)")
 		"hand":
-			_labeled_option(row, Vocab.HAND_CARDS.keys(), Vocab.HAND_CARDS, d.get(name, "hand"), func(x): d[name] = x; commit())
+			# the fixed picks, then "the <subtype> cards in your hand" for every subtype ("hand_subtype:<id>")
+			var picks = hand_picks()
+			_labeled_option(row, picks.keys(), picks, d.get(name, "hand"), func(x): d[name] = x; commit()).name = "HandPick"
 		"pick":
 			_labeled_option(row, Vocab.PICKS.keys(), Vocab.PICKS, d.get(name, "cheapest"), func(x): d[name] = x; commit())
 		"zone":
@@ -1663,8 +1679,7 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			_option(row, ["allies", "enemies"], d.get(name, "allies"), func(x): d[name] = x; commit())
 		"subtype":
 			# unit subtypes (content/base/subtypes.json); "" = no filter
-			var subs = db().subtypes.keys()
-			subs.sort()
+			var subs = subtype_ids()
 			_option(row, [""] + subs, d.get(name, ""), func(x):
 				if x == "":
 					d.erase(name)
@@ -1729,7 +1744,10 @@ const COUNT_LABELS = {"allies": "your allies", "enemies": "enemy units", "hand":
 	"dead_allies": "allies that died this battle", "spell_mana": "your spell mana", "mana": "your mana", "gems": "your mana gems",
 	"levelups": "level-ups this battle", "fine_items": "fine items on your allies", "din": "the Din", "masks": "your Masks", "season": "the season",
 	"attackers": "your attacking units", "enemy_hand": "cards in the enemy's hand"}
-const VALUE_MODES = {"number": "Number", "count": "Count of...", "counter": "Counter...", "advanced": "Advanced"}
+const VALUE_MODES = {"number": "Number", "count": "Count of...", "subtype": "Subtype count...", "counter": "Counter...", "advanced": "Advanced"}
+# Where a subtype count looks (Effects.subtype_count: {"subtype_count": id, "in": place}; "board" is the default).
+const SUBTYPE_PLACES = {"board": "among your allies", "enemies": "among enemy units", "hand": "in your hand", "deck": "in your deck",
+	"dead": "among allies that died"}
 
 # Splits a value into [mode, base, times, plus]; mode "advanced" when it is not one of the simple shapes.
 static func value_parts(v) -> Array:
@@ -1748,6 +1766,9 @@ static func value_parts(v) -> Array:
 		return ["count", inner, times, plus]
 	if typeof(inner) == TYPE_DICTIONARY and inner.has("counter") and inner.size() <= 2 and (inner.size() == 1 or inner.has("scope")):
 		return ["counter", inner, times, plus]
+	if typeof(inner) == TYPE_DICTIONARY and inner.has("subtype_count") and typeof(inner["subtype_count"]) == TYPE_STRING \
+			and inner.size() <= 2 and (inner.size() == 1 or SUBTYPE_PLACES.has(str(inner.get("in", "")))):
+		return ["subtype", inner, times, plus]
 	return ["advanced", v, 1, 0]
 
 static func value_join(base, times, plus):
@@ -1771,6 +1792,9 @@ func _value_editor(row, d, name, required):
 				d[name] = {"count": "allies"}
 			"counter":
 				d[name] = {"counter": "my_counter"}
+			"subtype":
+				var subs = subtype_ids()
+				d[name] = {"subtype_count": subs[0] if not subs.is_empty() else "soldier"}
 			"advanced":
 				d[name] = {"add": [1, {"count": "allies"}]}
 		commit()).custom_minimum_size.x = 110
@@ -1805,6 +1829,18 @@ func _value_editor(row, d, name, required):
 	var write = func(new_base, times, plus): d[name] = value_join(new_base, times, plus); commit()
 	if mode == "count":
 		_labeled_option(row, COUNT_LABELS.keys(), COUNT_LABELS, str(base["count"]), func(c): write.call({"count": c}, parts[2], parts[3]))
+	elif mode == "subtype":
+		_option(row, subtype_ids(), str(base["subtype_count"]), func(sub):
+			var c = base.duplicate()
+			c["subtype_count"] = sub
+			write.call(c, parts[2], parts[3])).name = "SubtypeCountPick"
+		_labeled_option(row, SUBTYPE_PLACES.keys(), SUBTYPE_PLACES, str(base.get("in", "board")), func(place):
+			var c = base.duplicate()
+			if place == "board":
+				c.erase("in")
+			else:
+				c["in"] = place
+			write.call(c, parts[2], parts[3])).name = "SubtypeCountPlace"
 	else:
 		var edit = LineEdit.new()
 		edit.text = str(base["counter"])
@@ -2148,6 +2184,7 @@ func _adventure_form(form):
 	d["xp"] = xp
 	_int(form, "XP per battle won", xp, "per_win", 0, 9999)
 	_int(form, "XP for finishing", xp, "completion", 0, 99999)
+	_adventure_rewards_form(form, d)
 	_adventure_structure_form(form, d)
 	_section(form, "REWARD POOLS")
 	var pools = d.get("pools", {})
@@ -2160,6 +2197,29 @@ func _adventure_form(form):
 	_id_list(form, "Cards", pools, "cards", cards)
 	_id_list(form, "Powers", pools, "powers", _ids_of("powers"))
 	_id_list(form, "Relics", pools, "relics", _ids_of("relics"))
+
+# The adventure's own payout ("rewards": {win, loss}): used when the reward profile has no entry for it, so a pack
+# adventure pays something of its own (Progression.apply_run). Off = the profile's default rewards.
+func _adventure_rewards_form(form, d):
+	_section(form, "COMPLETION REWARDS")
+	var row = _row(form, "Own rewards")
+	var box = CheckBox.new()
+	box.name = "OwnRewards"
+	box.button_pressed = typeof(d.get("rewards")) == TYPE_DICTIONARY
+	box.tooltip_text = "On: this adventure pays these when a run ends (unless the reward profile names it). Off: the profile's default rewards."
+	box.toggled.connect(func(on):
+		if on:
+			d["rewards"] = {"win": {"fragments": 10, "gemstones": 15}, "loss": {"fragments": 2}}
+		else:
+			d.erase("rewards")
+		commit())
+	row.add_child(box)
+	if not box.button_pressed:
+		return
+	ui._add_label(form, "Win", 13, UITheme.GOLD)
+	_bundle_editor(form, d["rewards"], "win", true)
+	ui._add_label(form, "Loss", 13, UITheme.GOLD)
+	_bundle_editor(form, d["rewards"], "loss", false)
 
 # Standard structure (power, one battle, support champion; a mid-boss; a champion item stop), enemy effects and
 # enemy Nexus growth.
@@ -2607,6 +2667,20 @@ func _economy_form(form):
 	var fl = d.get("flawless", {})
 	d["flawless"] = fl
 	_int(form, "Flawless win: adventure gold", fl, "gold", 0, 1000).tooltip_text = "Paid in an adventure for each battle won without your Nexus taking damage."
+	var rrow = _row(form, "Revive at full health")
+	var rbox = CheckBox.new()
+	rbox.name = "ReviveFull"
+	rbox.button_pressed = d.get("revive_full_health", false) == true
+	rbox.tooltip_text = "On: a revive token restarts the lost battle at full Nexus health."
+	rbox.toggled.connect(func(on):
+		if on:
+			d["revive_full_health"] = true
+		else:
+			d.erase("revive_full_health")
+		commit())
+	rrow.add_child(rbox)
+	_comeback_form(form, d)
+	_curse_pay_form(form, d)
 	_section(form, "ANY ADVENTURE (DEFAULT)")
 	var dflt = d.get("default_rewards", {})
 	d["default_rewards"] = dflt
@@ -2637,6 +2711,51 @@ func _economy_form(form):
 			commit(), "(add an adventure)")
 	_economy_extras(form, d)
 
+# Comeback boon: a run lost early gives the champion's next run a free power choice (Progression.take_comeback).
+const COMEBACK_DEFAULT = {"max_wins": 0, "count": 3, "rarity": "common", "rerolls": 1}
+func _comeback_form(form, d):
+	_section(form, "COMEBACK BOON")
+	var row = _row(form, "After an early loss")
+	var box = CheckBox.new()
+	box.name = "ComebackOn"
+	box.button_pressed = typeof(d.get("comeback")) == TYPE_DICTIONARY and not d["comeback"].is_empty()
+	box.tooltip_text = "On: losing a run with few battles won gives that champion's next run a free power choice."
+	box.toggled.connect(func(on):
+		if on:
+			d["comeback"] = COMEBACK_DEFAULT.duplicate()
+		else:
+			d.erase("comeback")
+		commit())
+	row.add_child(box)
+	if not box.button_pressed:
+		return
+	var cb = d["comeback"]
+	_int(form, "Most battles won", cb, "max_wins", 0, 10).tooltip_text = "Runs lost with at most this many battles won earn the boon."
+	_int(form, "Powers to choose from", cb, "count", 1, 10)
+	var rar = _row(form, "Power rarity")
+	_option(rar, ECO_RARITIES, str(cb.get("rarity", "common")), func(v): cb["rarity"] = v; commit())
+	_int(form, "Extra rerolls", cb, "rerolls", 0, 10)
+
+# Curses (run mutators with heat) and duos: what heat pays, and the partner champion's share of XP.
+const CURSE_PAY_LABELS = [["reward_percent_per_heat", "Extra rewards per heat (%)"], ["max_reward_percent", "Most extra rewards (%)"],
+	["gold_per_win_per_heat", "Gold per battle won per heat"], ["partner_xp_percent", "Duo partner's XP share (%)"]]
+func _curse_pay_form(form, d):
+	_section(form, "CURSES AND DUOS")
+	var have = d.get("curses", {}) if typeof(d.get("curses")) == TYPE_DICTIONARY else {}
+	for pair in CURSE_PAY_LABELS:
+		var key = pair[0]
+		var row = _row(form, pair[1])
+		var spin = SpinBox.new()
+		spin.name = "CursePay_" + key
+		spin.max_value = 1000
+		spin.value = int(have.get(key, RunExtrasScript.DEFAULT_PAY.get(key, 50)))
+		spin.value_changed.connect(func(v):
+			var own = d.get("curses", {}).duplicate() if typeof(d.get("curses")) == TYPE_DICTIONARY else {}
+			own[key] = int(v)
+			d["curses"] = own
+			commit())
+		row.add_child(spin)
+
 # Relic upgrades, duplicate conversion and the Weekly Cache (src/progression/relic_ranks.gd, progression.gd, vault.gd).
 # A profile without these blocks uses the defaults, shown here; any edit writes the block into the profile.
 const ECO_RARITIES = ["common", "rare", "epic", "legendary"]
@@ -2657,6 +2776,7 @@ func _economy_extras(form, d):
 				list.append(list[-1].duplicate() if not list.is_empty() else {"gemstones": 50})
 			ui._add_label(form, "%s relic, rank %d" % [rarity.capitalize(), i + 2], 13, UITheme.GOLD)
 			_bundle_editor(form, {"b": list[i]}, "b", false)
+	_relic_rank_numbers(form, ru)
 	if typeof(d.get("duplicates")) != TYPE_DICTIONARY:
 		d["duplicates"] = ProgressionScript.DEFAULT_DUPLICATES.duplicate(true)
 	var du = d["duplicates"]
@@ -2670,10 +2790,12 @@ func _economy_extras(form, d):
 	var mx = du.get("max_level_xp", {})
 	du["max_level_xp"] = mx
 	_int(form, "Max-level XP per wild fragment", mx, "per", 0, 100000)
+	_int(form, "Wild fragments paid", mx, "wild_fragments", 0, 100)
 	if typeof(d.get("vault")) != TYPE_DICTIONARY:
 		d["vault"] = VaultScript.DEFAULTS.duplicate(true)
 	var va = d["vault"]
 	_section(form, "WEEKLY CACHE")
+	_text(form, "Cache name", va, "name")
 	var pts = va.get("points", {})
 	va["points"] = pts
 	for stat in ["battles_won", "elites_won", "bosses_won", "adventures_won", "nightmares_won", "modes_won"]:
@@ -2706,6 +2828,34 @@ func _economy_extras(form, d):
 		var last = int(tiers[-1]["points"]) if not tiers.is_empty() else 0
 		tiers.append({"points": last + 50, "rewards": {"gemstones": 50}})
 		commit())
+
+# Per rank: how much a relic's numbers grow ("scale", rank 1 is always x1) and the start bonus a relic without numbers
+# gets instead ("fallback": extra max Nexus and gold).
+func _relic_rank_numbers(form, ru):
+	var top = int(ru.get("max_rank", 3))
+	var scale = ru.get("scale", []) if typeof(ru.get("scale")) == TYPE_ARRAY else []
+	var fallback = ru.get("fallback", []) if typeof(ru.get("fallback")) == TYPE_ARRAY else []
+	while scale.size() < top:
+		scale.append(1.0 if scale.is_empty() else float(scale[-1]) + 0.5)
+	while fallback.size() < top:
+		fallback.append({})
+	ru["scale"] = scale
+	ru["fallback"] = fallback
+	for i in range(1, top):
+		ui._add_label(form, "Rank %d" % (i + 1), 13, UITheme.GOLD)
+		var row = _row(form, "Numbers x")
+		var spin = SpinBox.new()
+		spin.name = "RankScale%d" % (i + 1)
+		spin.min_value = 1.0
+		spin.max_value = 5.0
+		spin.step = 0.1
+		spin.value = float(scale[i])
+		spin.value_changed.connect(func(v): scale[i] = snappedf(v, 0.1); commit())
+		row.add_child(spin)
+		var fb = fallback[i] if typeof(fallback[i]) == TYPE_DICTIONARY else {}
+		fallback[i] = fb
+		_int_opt(form, "Else: max Nexus", fb, "max_nexus", 0, 50)
+		_int_opt(form, "Else: gold", fb, "gold", 0, 500)
 
 func _bundle_editor(form, owner, key, relics_ok):
 	var b = owner.get(key, {})

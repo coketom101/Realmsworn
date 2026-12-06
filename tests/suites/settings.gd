@@ -31,7 +31,7 @@ func test_settings_model_values_and_checks():
 	check(SettingsModel.value(s, "ui_text_size") == "normal", "wrong type falls back")
 	check(SettingsModel.value(s, "master_volume") == 100, "volumes are clamped to 0-100")
 	check(SettingsModel.value(s, "vsync") == true, "a bool setting ignores text")
-	check(SettingsModel.value(s, "window_size") == "1280x800", "a bad window size falls back")
+	check(SettingsModel.value(s, "window_size") == "1920x1080", "a bad window size falls back to 1080p")
 	check(SettingsModel.value(s, "colour_mode") == "standard", "unknown palette falls back")
 	# JSON saves bring numbers back as floats.
 	var restored = JSON.parse_string(JSON.stringify({"max_fps": 60, "master_volume": 55}))

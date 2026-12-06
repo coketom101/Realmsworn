@@ -2288,3 +2288,12 @@ only when every part passed. tests/suites/test_shards.gd checks that the parts c
   "Battle details before going in" (stop_preview, off) brings the box back for open battles.
 - Tools: tools/hand_shot.gd (rest/hover/tap, spells), tools/feel_video.gd (movie writer demo). Tests:
   tests/suites/phone_hand_result.gd, poc_adventure_feel (preview with the setting on).
+
+
+
+
+## PC full screen: clicks land where things are drawn, 1080p window (2026-12-06, thread "Fix PC fullscreen click misalignment")
+Thomas: on the PC in full screen, buttons and clicks were out of step; he wants the PC version to be 1080p by default and work normally.
+- Cause: main.fit_window_shape (the screen-shape fit from 0.36) changed the root Window's content scale inside its size_changed signal. Godot emits that signal in the middle of Window._update_viewport_size, so the rest of that update attached the picture to the screen with the old scale's rectangle. Going full screen from the 1280x800 window on a 1920x1080 monitor, the game was drawn 1728 px wide, 96 px in from the left (cards and art 10% narrower, black bars), while clicks were mapped over the whole screen: up to 96 px off near the edges. Same on 21:9 and 4:3 screens.
+- Fix: the signal is connected deferred, so the fit runs after Godot's update. The real game opens its window at 1920x1080 (default window_size), shrunk to fit the screen with its title bar and keeping 16:9 (SettingsModel.window_fit); tools keep their own window. Phones are unchanged (TouchInput.fit_window, no window code on mobile).
+- Checks: tools/fullscreen_click_check.gd captures the real X screen (ImageMagick import) and compares it with the game's picture placed where input puts it, for 1920x1080, 2560x1440, 1024x768, 2560x1080 and 1280x800, plus a battle and the card library at 1080p, and clicks a home tile at its drawn centre: 6 failures before the fix, 0 after. Before/after pictures in docs/screenshots/fullscreen_1080p/. Tests: tests/suites/window_1080p.gd.

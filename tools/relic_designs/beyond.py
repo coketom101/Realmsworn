@@ -113,7 +113,7 @@ SETS = {
           [RE(heal("own_nexus", 1)), RS(buff("strongest_ally", 1, 0))], arch="healing",
           look="a small bronze shrine bell hanging from a red rope under a crescent moon"),
         R(P + "relic_shuriken_belt", "Shuriken Belt", "rare", "When you summon an ally, deal 1 to a random enemy.",
-          [A(CH, dmg("random_enemy", 1))], arch="removal", look="a leather belt lined with steel throwing stars"),
+          [A(CH, dmg("random_enemy", 1))], arch="removal", look="a folded indigo sash on a lacquered stand, small silver star-shaped charms stitched along it"),
         R(P + "relic_moonblade_of_the_tides", "Moonblade of the Tides", "legendary", "When an ally attacks, it duels the strongest enemy first.",
           [A("ally_attacks", {"op": "duel", "target": "strongest_enemy", "fighter": "event_unit"})], arch="duel",
           look="a curved katana glowing silver like moonlight on water, waves rising around the blade"),

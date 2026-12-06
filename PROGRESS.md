@@ -2388,4 +2388,5 @@ tables in tools/relic_designs/ (base.py, exp1.py, beyond.py, astra.py, upgrades.
   rewritten relic in a 7-round AI battle: no engine error, 290 of 324 fire; the quiet ones need a champion, landmark,
   subtype or keyword the test deck did not draw).
 - Art: looks in tools/art/relic_looks.json (base, Expansion 1) and tools/art/themed_looks/<set>.json "relics"
-  (Worlds Beyond, Astralab); pictures follow in a second PR.
+  (Worlds Beyond, Astralab). 300 OpenAI pictures in art/relics/ ($9.73: epic and legendary at medium, common and rare
+  at low; ledger /mnt/project-files/art/openai_run/relics_batch2_ledger.jsonl, contact sheets art/relics_batch2/).

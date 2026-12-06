@@ -8,6 +8,7 @@ const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Vault = preload("res://src/progression/vault.gd")
 const Effects = preload("res://src/engine/effects.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 
 const FILES = {
 	"base": "res://content/base/relics/relics_batch2.json",
@@ -57,6 +58,11 @@ func test_every_new_relic_is_valid_and_universal():
 			rarities[r["rarity"]] = int(rarities.get(r["rarity"], 0)) + 1
 	check(int(rarities.get("legendary", 0)) >= 28 and int(rarities.get("legendary", 0)) <= 32, "about 30 legendaries: %s" % str(rarities))
 	check(int(rarities.get("common", 0)) > 50 and int(rarities.get("rare", 0)) > 80 and int(rarities.get("epic", 0)) > 50, "a full rarity ladder: %s" % str(rarities))
+	completed = true
+
+func test_every_new_relic_has_a_picture():
+	for r in _all_new():
+		check(ArtFolder.find("relics", r["id"]) != "", "%s has a picture" % r["id"])
 	completed = true
 
 func test_dull_relics_were_rewritten():

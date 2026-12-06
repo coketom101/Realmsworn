@@ -2601,3 +2601,23 @@ each verdict; `--warnings` also lists loose fits and signature keywords. Deliber
   Expansion 1 and Eternal Light install from their files into an empty folder with 0 problems and keep every
   picture (707 of 707 Worlds Beyond cards). Studio Export now carries relic/power/item/keyword pictures too.
 - Tests: tests/suites/studio_gaps3.gd.
+
+## Phase 3 balance pass (2026-12-06, thread "Balance the overhaul before release")
+Report with every number: docs/balance/balance_pass_2026-12-06.md. Thomas's rule: nothing on the player's side gets
+weaker; the enemy side is tuned instead.
+- Enemy rules version 3 (AdventureRun.ENEMY_TUNING 3; a battle that started under version 2 keeps version 2's
+  numbers): star and level powers count as powers held, so a max-star champion met version 2's top Nightmare threat
+  (enemy stats x2.5, 4 gems) from the first stop and won 10-25% of max-star Nightmares. NIGHTMARE_THREAT now tops out
+  at enemy stats x1.7, effects x1.5, 2 extra gems; the Nightmares keep version 2's Nexus growth (NIGHTMARE_SCALING).
+  Outside the Nightmares the enemy Nexus grows faster with your strength (ENEMY_SCALING per_power 8 -> 18, max 150 ->
+  200), so max-star fights last longer while fresh champions meet the same enemies as before.
+- Deck-outs with 20-card decks: the Hollow Archive foe had eight milling cards plus a power that milled 2 a round, and
+  210 of 305 lost battles in max-star Nightmare Hollowfen were deck-outs (57 of 268 now). tools/foes_batch1.py keeps
+  milling cards out of foe decks, Torn Pages and Hollow Archive mill 1 a round and hurt the Nexus instead, The Blank
+  Page mills 2 (was 3). Re-running the script also redrew the 90 foe decks from today's card pool (same rules, every
+  deck under the enemy deck line).
+- Card rewards and shop cards add 2 copies (AdventureRun.CARD_COPIES; boss loot stays one copy), Thomas's idea
+  against running out of cards. The reward prompt and the shop header say so.
+- Tools: tools/balance_sweep.py splits tools/simulate_adventure.gd over several processes (shard=i/n) and adds the
+  results up; simulate_adventure.gd takes enemy_ai=, threat=, nexus_mult=, scaling= (try enemy numbers without code
+  edits) and prints battles lost by running out of cards.

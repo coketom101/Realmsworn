@@ -402,3 +402,18 @@
 - Omen and Riddle now draw a card: in the keyword sim, where every follower drew, the deck ran out in about 1 battle in 5.
   With 20-card starting decks, watch for deck-outs in decks with many of them (balance pass).
 - card_curve.py still charges the old keyword weights, so buffed-keyword cards score as before.
+
+## Phase 3 balance pass (2026-12-06)
+- Sims are bots on both sides; a person usually wins more. Targets were set on the bot numbers as before (max-star
+  Nightmare Ashen Road near 14 of 20).
+- The other Nightmares sit lower than Ashen Road for max-star bots (Crown, Hollowfen, Gauntlet; see the report). The
+  bot is known to play badly against The Feast Lord (Crown).
+- Max-star fights in Normal adventures still end by round 3 about a third of the time (burst from star powers and
+  levelled champions); the average is 4.5-6 rounds.
+- Quick Attack and Tough were left as they are (slightly under their card cost in the keyword sim); a buff needs a
+  rules version of its own. Deep stays strong with 20-card decks (player side, not weakened on purpose).
+- Champions that lose every max-star Nightmare in the sims: the Astralab champions Aldwin, Mirabel, Morvath,
+  Rev Eternus and a few others (listed in the report); a champion pass could look at them (buffs only).
+- Fresh champions (level 1, no stars) on 3-star Undercity won 11% of bot runs after the pass (19.7% before): the
+  faster Nexus growth also counts powers gained during the run. Lower ENEMY_SCALING per_power in enemy rules version 4
+  if players feel it.

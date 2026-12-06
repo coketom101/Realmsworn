@@ -795,7 +795,7 @@ func show_reward():
 	var parts = _layout("Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
-	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
+	var prompts = {"card": "Choose a card: %d copies join your deck." % AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
 		"item": "Choose an item. It stays on that card for the rest of this adventure.",
 		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
@@ -1543,7 +1543,8 @@ func _build_wares(parent, offer, scale, wrap):
 		else:
 			# Same header height as an item offer, so every card in the row lines up.
 			var fits = synergy_names(item["id"]) if is_card else ""
-			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else "POWER")), 14)
+			var copies = run().card_copies(item["id"]) if is_card else 1
+			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else "POWER")) + (" x%d" % copies if copies > 1 else ""), 14)
 			head.name = "WareHead"
 			UITheme.heading(head, 14, UITheme.GOLD if fits != "" else UITheme.FAINT, 2, 800)
 			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

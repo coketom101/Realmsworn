@@ -710,7 +710,7 @@ func test_adventure_victory_gives_rewards_and_loss_ends_run():
 	check(run.state["status"] == "reward" and run.state["offer"]["options"].size() == 3, "card choice offered")
 	var pick = run.state["offer"]["options"][1]
 	check(run.choose_reward(1), "reward chosen")
-	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size() + 1 and run.state["deck"].count(pick) > db.deck_list("base:starter_veyra").count(pick), "card added to deck")
+	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size() + run.card_copies(pick) and run.state["deck"].count(pick) > db.deck_list("base:starter_veyra").count(pick), "card added to deck (2 copies since the balance pass)")
 	check(run.state["status"] == "map" and run.available_nodes() == ["ally0"], "support champion stop next")
 	skip_stop(run, "ally0")
 	check(run.state["status"] == "map" and run.available_nodes() == ["b1", "b2", "b3"], "branch offered")

@@ -285,7 +285,8 @@ func test_shop_wares_fit_one_page():
 	ui.run.state["gold"] = 500
 	var deck = ui.run.state["deck"].size()
 	screens._on_buy(0)
-	check(ui.run.state["deck"].size() == deck + 1 and ui.run.state["offer"]["items"][0]["sold"], "a ware can be bought")
+	var copies = ui.run.card_copies(ui.run.state["offer"]["items"][0]["id"]) if ui.run.state["offer"]["items"][0]["kind"] == "card" else 1
+	check(ui.run.state["deck"].size() == deck + copies and ui.run.state["offer"]["items"][0]["sold"], "a ware can be bought")
 	var leave = ui.screen_root.find_children("LeaveShop", "", true, false)[-1]
 	leave.pressed.emit()
 	check(ui.run.state["status"] != "shop", "and Leave shop leaves")

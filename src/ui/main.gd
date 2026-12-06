@@ -682,6 +682,16 @@ func local_now():
 func save_profile():
 	saves.save(PROFILE, profile)
 
+# EXIT on the home screen (PC and phones): save the profile, then close the game. Runs and settings save as they
+# change. quit_asked lets tests see the request without closing anything.
+var quit_asked = false
+func quit_game():
+	quit_asked = true
+	if profile != null:
+		save_profile()
+	if is_inside_tree():
+		get_tree().quit()
+
 # Cosmetics (src/progression/cosmetics.gd): card backs, board themes and Nexus styles unlocked by achievements.
 # Kept on the profile, so a fresh one is cheap; rebuilt when the profile or content changes.
 var _cosmetics = null
@@ -4461,6 +4471,11 @@ func screenshot_setup(scenario):
 			menus.show_adventures()
 		"adventure_pick":
 			menus.show_adventure_champions("base:adv_frostmere")
+		"menu_open", "menu_exit":
+			menus.menu_group = "collection" if scenario == "menu_open" else ""
+			menus.show_menu()
+			if scenario == "menu_exit":
+				menus.open_exit_confirm()
 		"run_viewer", "run_viewer_powers", "run_viewer_champion", "run_viewer_items":
 			screenshot_setup("map")
 			# a run some way in: a few powers and relics, and an item on a card

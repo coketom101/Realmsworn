@@ -46,6 +46,7 @@ const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
+const HandPeek = preload("res://src/ui/hand_peek.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -978,10 +979,12 @@ func zoom_at(pos) -> bool:
 	var w = CardZoom.card_at(self, pos, db)
 	if w == null:
 		return false
-	return open_card_zoom(CardZoom.info_of(self, w)) != null
+	var hi = hand_widgets.find(w) if screen == "combat" else -1
+	return open_card_zoom(CardZoom.info_of(self, w), hand_action(hi) if hi >= 0 else {}) != null
 
 # The full card view of `info` (a CardWidget's info: any card id, with its live stats). null when it can't open.
-func open_card_zoom(info) -> Variant:
+# action: {"text", "call"} for a button beside Close (PLAY for a card in your hand).
+func open_card_zoom(info, action = {}) -> Variant:
 	if not CardZoom.zoomable(db, info):
 		return null
 	close_card_zoom()
@@ -993,7 +996,7 @@ func open_card_zoom(info) -> Variant:
 	card_zoom = CardZoom.new()
 	layer.add_child(card_zoom)
 	card_zoom.closed.connect(func(): card_zoom = null)
-	card_zoom.open(self, info)
+	card_zoom.open(self, info, action)
 	sfx("click")
 	return card_zoom
 
@@ -1087,7 +1090,7 @@ func handle_key(event) -> String:
 			var i = int(action.trim_prefix("hand_")) - 1
 			if watching or i < 0 or i >= game.players[ME]["hand"].size():
 				return ""
-			_on_hand(i)
+			use_hand_card(i)   # a key plays, as a click does
 	return action
 
 func show_packs():
@@ -2444,8 +2447,18 @@ func _build_overlays():
 		st.custom_minimum_size.x = 510
 	if game.phase == "over":
 		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
-		var area = Rect2(_content_w() - RIGHT_W - 10 - _table_w(), 0, _table_w(), max(600.0, size.y))
-		var banner = TableMoments.ResultScreen.new().setup(TableMoments.result_of(game, ME), area)
+		# over the whole screen, with the way on as its own buttons (Thomas, 0.40: the old one covered only the table)
+		var result = TableMoments.result_of(game, ME)
+		for f in result["feats"]:
+			if f["text"] == "FLAWLESS":
+				f["sub"] = _flawless_text()
+		if end_feats_for == battle_serial:
+			result["feats"] += end_feats
+		# (the overlay sits inside the screen's edge margins: the veil reaches out over them to the screen's edges)
+		var full = Vector2(max(1280.0, size.x), max(600.0, size.y)) if is_inside_tree() else Vector2(1280, 800)
+		var area = Rect2(Vector2(-edge_margins[0], -edge_margins[1]), full)
+		var banner = TableMoments.ResultScreen.new().setup(result, area, result_actions())
+		banner.on_feat = note_feat
 		overlay.add_child(banner)
 		if effects_level() != "off":
 			banner.scale = Vector2(0.92, 0.92) if effects_level() == "full" else Vector2.ONE
@@ -2648,6 +2661,9 @@ func _on_toggle_log():
 	_refresh()
 
 # Hovering a card in battle shows it enlarged, with a box for each of its keywords and the full details beside it.
+const INSPECT_CARD = Vector2(250, 350)         # the card in the hover panel
+const INSPECT_CARD_TOUCH = Vector2(296, 414)   # bigger with the touch layout
+
 func _show_inspect(text, w, info = {}):
 	if is_instance_valid(aim) and aim.dragging:
 		return   # no hover panels while a card is being dragged
@@ -2661,15 +2677,18 @@ func _show_inspect(text, w, info = {}):
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inspect_panel.add_child(row)
 	var preview_w = 0
+	# on a phone the card blows up bigger (Thomas, 0.40: hand cards could not be read at a glance)
+	var preview = INSPECT_CARD_TOUCH if UITheme.touch else INSPECT_CARD
 	if not info.is_empty() and not info.get("back", false) and info.has("name"):
 		var big = CardWidget.new()
-		big.custom_minimum_size = Vector2(220, 308)
+		big.name = "InspectCard"
+		big.custom_minimum_size = preview
 		big.size = big.custom_minimum_size
 		big.setup(info, "none", false)
 		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		big.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(big)
-		preview_w = 230
+		preview_w = int(preview.x) + 10
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2705,8 +2724,8 @@ func _show_inspect(text, w, info = {}):
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var width = preview_w + 290
 	var gp = w.global_position - screen_root.global_position
-	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < 640 else gp.x - width - 16
-	var y = clamp(gp.y - 60, 40, 772 - 330)
+	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < _content_w() / 2.0 else gp.x - width - 16
+	var y = clamp(gp.y - 60, 40, 772 - max(330.0, preview.y + 22))
 	inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
 	inspect_panel.visible = true
 	_fit_inspect.call_deferred(row)
@@ -3287,6 +3306,31 @@ func _primary():
 		return ["ATTACK %d" % attack_group.size(), _on_attack, true]
 	return [_pass_text().to_upper(), _on_pass, false]
 
+# Feats the last move's animations added to the result screen (DOUBLE KILL...), kept for its redraws.
+var end_feats = []
+var end_feats_for = -1   # the battle_serial they belong to
+
+func note_feat(text, sub = ""):
+	if end_feats_for != battle_serial:
+		end_feats = []
+		end_feats_for = battle_serial
+	for f in end_feats:
+		if f["text"] == text:
+			return
+	end_feats.append({"text": text, "sub": sub})
+
+# The result screen's buttons, [caption, callback, primary]: the ring's action, then Back to studio / Main menu.
+func result_actions() -> Array:
+	var out = []
+	var main_action = _primary()
+	if main_action[1] != null:
+		out.append([main_action[0], main_action[1], true])
+	if watching or run == null:
+		if not watching and studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
+			out.append(["BACK TO STUDIO", show_studio, false])
+		out.append(["MAIN MENU", show_menu, false])
+	return out
+
 # Secondary actions under the ring.
 func _build_controls(box):
 	if watching:
@@ -3737,7 +3781,8 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	return w
 
 const HAND_REST_Y = 10.0   # top of a resting hand card inside the hand strip
-const HAND_LIFT = 70.0     # how far a hovered hand card rises
+const HAND_LIFT = 108.0    # how far a hovered hand card rises (far enough to show it whole)
+const HAND_LIFT_TOUCH = 118.0   # the phone hand sits lower: its lifted card rises further, to show whole
 
 # The hand is fanned: cards overlap and tilt away from the centre.
 func _fill_hand(box):
@@ -3783,13 +3828,17 @@ func _fill_hand(box):
 		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
-		w.lift_by = HAND_LIFT if game.phase != "mulligan" else 16.0
+		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) if game.phase != "mulligan" else 16.0
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
 		if game.phase == "mulligan" and mulligan_pick.has(i):
 			w.add_child(TableMoments.SwapMark.new())   # a clear mark on each card going back
+		if game.phase != "mulligan":
+			# the part above the screen's edge names the card (hidden while it is lifted and shows whole)
+			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
+			w.add_child(peek)
 	if game.phase == "mulligan" and n > 0:
 		# a heading over the opening hand saying what to do
 		var head = TableMoments.mulligan_heading(mulligan_pick.size())
@@ -4018,6 +4067,40 @@ func _on_inspect(text):
 		inspect_label.text = text
 
 func _on_hand(i):
+	if hand_tap_shows_card():
+		open_hand_card(i)
+		return
+	use_hand_card(i)
+
+# With the touch layout a tap on a card in your hand opens it in the full card view, with PLAY when you can play it
+# (Thomas, 0.40 phone playtest; Settings > Controls "Tapping a card in your hand"). Dragging a card onto the table
+# still plays it at once; the opening hand and a card already picked for targets keep their taps.
+func hand_tap_shows_card() -> bool:
+	if not UITheme.touch or game == null or watching or game.phase in ["mulligan", "over"] or selected_hand != -1:
+		return false
+	return str(SettingsModel.value(profile.get("settings", {}), "hand_tap")) == "details"
+
+# Opens hand card i in the full card view. Returns the view (null when it can't open).
+func open_hand_card(i) -> Variant:
+	if game == null or i < 0 or i >= game.players[ME]["hand"].size():
+		return null
+	var info = hand_widgets[i].info if i < hand_widgets.size() and is_instance_valid(hand_widgets[i]) else _with_power_fantasy(_card_info(game.players[ME]["hand"][i]), ME)
+	return open_card_zoom(info, hand_action(i))
+
+# The full card view's button for hand card i: PLAY when it can be played now (or replace a unit on a full board).
+func hand_action(i) -> Dictionary:
+	if game == null or watching or game.priority != ME or _my_choice() or game.phase in ["mulligan", "over"]:
+		return {}
+	if not (game.can_play(ME, i) or game.needs_replace(ME, i)):
+		return {}
+	var id = game.players[ME]["hand"][i]
+	var serial = battle_serial
+	return {"text": "PLAY", "call": func():
+		# the hand may have changed while the view was open (it can't during your own move, but be safe)
+		if game != null and serial == battle_serial and i < game.players[ME]["hand"].size() and game.players[ME]["hand"][i] == id:
+			use_hand_card(i)}
+
+func use_hand_card(i):
 	message = ""
 	if game.phase == "mulligan":
 		if mulligan_pick.has(i):

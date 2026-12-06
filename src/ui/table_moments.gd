@@ -82,7 +82,7 @@ class SwapMark extends Control:
 
 # ---------- result ----------
 
-# What the result screen says: {title, line, win, draw}. game: a Combat that is over; me: your side.
+# What the result screen says: {title, line, win, draw, feats}. game: a Combat that is over; me: your side.
 static func result_of(game, me) -> Dictionary:
 	var draw = int(game.winner) == 2
 	var win = int(game.winner) == me
@@ -97,27 +97,103 @@ static func result_of(game, me) -> Dictionary:
 			line = "Won in round %d. The enemy's Nexus still stood at %d." % [int(game.round_num), int(theirs["nexus"])]
 	else:
 		line = "Fell in round %d. The enemy's Nexus had %d left." % [int(game.round_num), max(0, int(theirs["nexus"]))]
-	return {"title": "DRAW" if draw else ("VICTORY" if win else "DEFEAT"), "line": line, "win": win, "draw": draw}
+	# feats the result screen shows as chips: a win without any damage to your Nexus is FLAWLESS
+	var feats = []
+	if win and int(mine.get("nexus_lost", 0)) == 0:
+		feats.append({"text": "FLAWLESS", "sub": ""})
+	return {"title": "DRAW" if draw else ("VICTORY" if win else "DEFEAT"), "line": line, "win": win, "draw": draw, "feats": feats}
 
-# A dark veil over the table with a crest and the result across it. It never takes clicks (the turn button and
-# the run's Continue stay usable under it), so it is only a look.
+# The result over the whole screen (Thomas, 0.40 phone playtest: the old one covered only the table, so it did not
+# fill the screen, and FLAWLESS / TRIPLE KILL floated over its words): a veil, a crest, VICTORY or DEFEAT, a line
+# on how it went, the battle's feats as chips in their own row (add_feat; battle_fx sends the last move's callouts
+# here instead of across the table) and the way on as real buttons. The screen itself never takes clicks (the
+# turn ring and the gear menu stay usable under it); only its buttons do.
 class ResultScreen extends Control:
 	const UITheme = preload("res://src/ui/ui_theme.gd")
 	var title = "VICTORY"
 	var line = ""
 	var win = true
+	var draw_result = false
+	var feats = []    # [{"text", "sub"}], in the order they happened
 	var glow = 0.0
+	var buttons = null   # the HBoxContainer of buttons ("ResultButtons")
+	var on_feat = Callable()   # main.note_feat: feats added after setup outlive the screen's redraws
 
-	func setup(result, area):
+	func setup(result, area, actions = []):
 		name = "ResultScreen"
 		title = result["title"]
 		line = result["line"]
 		win = result["win"]
+		draw_result = result.get("draw", false)
+		for f in result.get("feats", []):
+			add_feat(f.get("text", ""), f.get("sub", ""))
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		z_index = 40   # over the battle's animation layer (units flying in the last move stay under the veil)
 		position = area.position
 		size = area.size
 		pivot_offset = size / 2
+		_build_buttons(actions)
 		return self
+
+	# A feat for the chips row (DOUBLE KILL, FLAWLESS...); the same word twice is kept once.
+	func add_feat(text, sub = ""):
+		if str(text) == "":
+			return
+		for f in feats:
+			if f["text"] == str(text):
+				return
+		feats.append({"text": str(text), "sub": str(sub)})
+		if on_feat.is_valid():
+			on_feat.call(str(text), str(sub))
+		_place_buttons()
+		queue_redraw()
+
+	# Where everything sits for a screen of size `s` with `n_feats` feats (pure, tested): crest centre and
+	# radius, title size and baseline, the line's baseline, the feats row's top and the buttons' top.
+	static func layout(s: Vector2, n_feats: int) -> Dictionary:
+		var h = s.y
+		var rad = min(88.0, h * 0.11)
+		var c = Vector2(s.x / 2, h * 0.25)
+		var fs = int(clamp(s.x / 15.0, 44.0, 80.0))
+		var title_y = c.y + rad + 14 + fs * 0.78
+		var line_y = title_y + 34
+		var feats_y = line_y + 22
+		var feat_h = 50.0 if n_feats > 0 else 0.0
+		var buttons_y = feats_y + feat_h + (18 if n_feats > 0 else 6)
+		return {"c": c, "rad": rad, "fs": fs, "title_y": title_y, "line_y": line_y, "feats_y": feats_y, "feat_h": feat_h, "buttons_y": buttons_y}
+
+	func _build_buttons(actions):
+		if actions.is_empty():
+			return
+		buttons = HBoxContainer.new()
+		buttons.name = "ResultButtons"
+		buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+		buttons.add_theme_constant_override("separation", 16)
+		buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(buttons)
+		for a in actions:
+			var b = Button.new()
+			b.name = "Result_" + str(a[0]).to_lower().replace(" ", "_")
+			if a.size() > 2 and a[2]:
+				UITheme.primary(b)
+			else:
+				UITheme.back(b)   # the quiet look of a way out (not the back gesture's button)
+				b.remove_meta("back")
+			b.text = str(a[0])
+			b.custom_minimum_size = Vector2(220 if a.size() > 2 and a[2] else 180, 50)
+			if a[1] is Callable and a[1].is_valid():
+				b.pressed.connect(a[1])
+			else:
+				b.disabled = true
+			buttons.add_child(b)
+		_place_buttons()
+
+	func _place_buttons():
+		if buttons == null:
+			return
+		var spot = layout(size, feats.size())
+		buttons.position = Vector2(0, spot["buttons_y"])
+		buttons.size = Vector2(size.x, 50)
 
 	func _process(delta):
 		glow = fmod(glow + delta * 0.5, TAU)
@@ -126,17 +202,19 @@ class ResultScreen extends Control:
 	func _draw():
 		var w = size.x
 		var h = size.y
-		var rad = min(100.0, h * 0.13)
-		var c = Vector2(w / 2, h * 0.36)
-		# the veil, darkest across the middle band where the crest and the words sit
-		var mid_y = c.y + rad * 0.9
-		var bands = 24
+		var spot = layout(size, feats.size())
+		var rad = spot["rad"]
+		var c = spot["c"]
+		# the veil over the whole screen, darkest across the band that holds the words, lighter at the edges so
+		# the table still shows through
+		var mid_y = (c.y + spot["buttons_y"]) / 2
+		var bands = 32
 		for i in range(bands):
 			var y0 = h * i / bands
 			var d = abs((y0 + h / bands / 2) - mid_y) / (h / 2)
-			draw_rect(Rect2(0, y0, w, h / bands + 1), Color(0.01, 0.01, 0.04, 0.82 - 0.5 * clamp(d * 1.2, 0, 1)))
-		var gold = UITheme.GOLD_BRIGHT if win else Color("#c98282")
-		var deep = UITheme.GOLD if win else Color("#7a3a3a")
+			draw_rect(Rect2(0, y0, w, h / bands + 1), Color(0.01, 0.01, 0.04, 0.78 - 0.36 * clamp(d * 1.1, 0, 1)))
+		var gold = UITheme.GOLD_BRIGHT if win or draw_result else Color("#c98282")
+		var deep = UITheme.GOLD if win or draw_result else Color("#7a3a3a")
 		# rays behind the crest (a win) or a cracked ring (a loss)
 		if win:
 			for k in range(16):
@@ -173,21 +251,66 @@ class ResultScreen extends Control:
 			for k in range(5):
 				var ang = 0.4 + k * 1.2
 				draw_line(c + Vector2(cos(ang), sin(ang)) * rad * 0.7, c + Vector2(cos(ang + 0.2), sin(ang + 0.2)) * rad, Color(0, 0, 0, 0.7), 2.0, true)
-		# the word across the crest, with rules either side
+		# the word under the crest, with rules either side
 		var font = UITheme.display(900, 14)
 		if font == null:
 			font = get_theme_default_font()
-		var fs = int(clamp(w / 11.0, 44.0, 86.0))
+		var fs = int(spot["fs"])
 		var tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var ty = c.y + rad + 18 + font.get_ascent(fs)
-		draw_line(Vector2(c.x - tw / 2 - 160, ty - fs * 0.35), Vector2(c.x - tw / 2 - 24, ty - fs * 0.35), Color(gold, 0.8), 2.0, true)
-		draw_line(Vector2(c.x + tw / 2 + 24, ty - fs * 0.35), Vector2(c.x + tw / 2 + 160, ty - fs * 0.35), Color(gold, 0.8), 2.0, true)
+		if tw > w - 80:
+			fs = int(fs * (w - 80) / tw)
+			tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var ty = spot["title_y"]
+		var rule = min(136.0, (w - tw) / 2 - 40)
+		if rule > 20:
+			draw_line(Vector2(c.x - tw / 2 - 24 - rule, ty - fs * 0.35), Vector2(c.x - tw / 2 - 24, ty - fs * 0.35), Color(gold, 0.8), 2.0, true)
+			draw_line(Vector2(c.x + tw / 2 + 24, ty - fs * 0.35), Vector2(c.x + tw / 2 + 24 + rule, ty - fs * 0.35), Color(gold, 0.8), 2.0, true)
 		draw_string_outline(font, Vector2(c.x - tw / 2, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 12, Color(0, 0, 0, 0.85))
 		draw_string(font, Vector2(c.x - tw / 2, ty), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, gold)
 		if line != "":
 			var lf = get_theme_default_font()
-			var ls = UITheme.fs(16)
+			var ls = UITheme.fs(17)
 			var lw = lf.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, ls).x
-			var ly = ty + 20 + lf.get_ascent(ls)
+			var ly = spot["line_y"]
 			draw_string_outline(lf, Vector2(c.x - lw / 2, ly), line, HORIZONTAL_ALIGNMENT_LEFT, -1, ls, 4, Color(0, 0, 0, 0.85))
 			draw_string(lf, Vector2(c.x - lw / 2, ly), line, HORIZONTAL_ALIGNMENT_LEFT, -1, ls, UITheme.TEXT)
+		_draw_feats(spot)
+
+	# The feats side by side, each a chip with its word and (FLAWLESS) what it paid.
+	func _draw_feats(spot):
+		if feats.is_empty():
+			return
+		var font = UITheme.display(800, 3)
+		if font == null:
+			font = get_theme_default_font()
+		var sub_font = get_theme_default_font()
+		var widths = []
+		var total = 0.0
+		for f in feats:
+			var fw = max(font.get_string_size(f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x,
+				sub_font.get_string_size(f["sub"], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x) + 40
+			widths.append(fw)
+			total += fw
+		total += 14 * (feats.size() - 1)
+		var x = (size.x - total) / 2
+		var y = spot["feats_y"]
+		var hgt = spot["feat_h"]
+		for i in range(feats.size()):
+			var f = feats[i]
+			var col = Color(0.75, 1.0, 0.95) if f["text"] == "FLAWLESS" else Color(1.0, 0.8, 0.3)
+			var r = Rect2(x, y, widths[i], hgt)
+			var sb = StyleBoxFlat.new()
+			sb.bg_color = Color(0.03, 0.04, 0.1, 0.92)
+			sb.border_color = Color(col, 0.85)
+			sb.set_border_width_all(2)
+			sb.set_corner_radius_all(10)
+			sb.shadow_color = Color(col, 0.25 + 0.1 * sin(glow * 3 + i))
+			sb.shadow_size = 8
+			draw_style_box(sb, r)
+			var tw = font.get_string_size(f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+			var ty = r.position.y + (hgt * 0.42 if f["sub"] != "" else hgt / 2) + font.get_ascent(22) * 0.36
+			draw_string(font, Vector2(r.get_center().x - tw / 2, ty), f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, col.lightened(0.15))
+			if f["sub"] != "":
+				var sw = sub_font.get_string_size(f["sub"], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+				draw_string(sub_font, Vector2(r.get_center().x - sw / 2, r.end.y - 8), f["sub"], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.95, 0.8))
+			x += widths[i] + 14

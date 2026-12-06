@@ -105,12 +105,15 @@ func test_battle_stop_preview():
 			if AdventureFeel.previews(ui.run.node(id)):
 				battle = id
 	if battle != "" and ui.run.state["status"] == "map":
+		# Settings > Gameplay "Battle details before going in" (off by default since the 0.40 playtest)
+		ui.profile["settings"]["stop_preview"] = true
 		a._on_stop(battle)
 		var go = a.stop_preview.find_child("StopGo", true, false) if a.stop_preview != null else null
-		check(go != null, "an open battle has a go button")
+		check(go != null, "with battle details on, an open battle shows its preview with a go button")
 		if go != null:
 			go.pressed.emit()
 		check(ui.run.state["status"] == "combat" and a.stop_preview == null, "and it starts the battle (%s)" % ui.run.state["status"])
+		ui.profile["settings"].erase("stop_preview")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true

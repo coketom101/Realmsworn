@@ -1,0 +1,322 @@
+extends "res://tests/suite.gd"
+# In-game updates (src/update/updater.gd rules and file work, update_service.gd, the menu/settings panels).
+# No network here: releases are fed in as GitHub's JSON, files are made on disk.
+const Updater = preload("res://src/update/updater.gd")
+const UpdateService = preload("res://src/update/update_service.gd")
+
+const ROOT = "user://test_updater"
+
+func _fresh() -> String:
+	Updater.remove_tree(ROOT)
+	DirAccess.make_dir_recursive_absolute(ROOT)
+	Updater.state_path = ROOT.path_join("update_state.json")
+	return ROOT
+
+func _done():
+	Updater.remove_tree(ROOT)
+	Updater.state_path = "user://update_state.json"
+
+func _write(path, text):
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var f = FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(text)
+	f.close()
+
+func _read(path) -> String:
+	return FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else "<missing>"
+
+func _sha(text) -> String:
+	var ctx = HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(text.to_utf8_buffer())
+	return ctx.finish().hex_encode()
+
+func _github_release(version, extra = {}) -> Dictionary:
+	var rel = {"tag_name": "v" + version, "name": "Realmsworn " + version, "draft": false, "prerelease": false,
+		"html_url": "https://github.com/coketom101/Realmsworn/releases/tag/v" + version, "body": "## New\n- **Updater** [docs](http://x)\n- More",
+		"assets": [
+			{"name": "realmsworn-%s-windows.zip" % version, "browser_download_url": "https://example.invalid/w.zip", "size": 500000000},
+			{"name": "realmsworn-%s-android.apk" % version, "browser_download_url": "https://example.invalid/a.apk", "size": 55000000},
+			{"name": "SHA256SUMS.txt", "browser_download_url": "https://example.invalid/sums", "size": 300}]}
+	rel.merge(extra, true)
+	return rel
+
+func test_versions_compare_numerically():
+	check(Updater.compare_versions("0.38", "0.39") == -1, "0.38 < 0.39")
+	check(Updater.compare_versions("v0.39", "0.39") == 0, "a v-tag equals its version")
+	check(Updater.compare_versions("0.38.1", "0.38") == 1, "0.38.1 > 0.38")
+	check(Updater.compare_versions("0.100", "0.99") == 1, "numbers, not text: 0.100 > 0.99")
+	check(Updater.compare_versions("1.0", "0.99") == 1, "1.0 > 0.99")
+	check(Updater.is_newer("0.39", "0.38") and not Updater.is_newer("0.38", "0.38") and not Updater.is_newer("0.37", "0.38"), "is_newer")
+	completed = true
+
+func test_install_kind_per_build():
+	check(Updater.install_kind("C:/Games/Realmsworn/Realmsworn.exe", "Windows", false, false) == "windows_zip", "zip build")
+	check(Updater.install_kind("C:/Program Files/WindowsApps/LastBitOfCola.Realmsworn_1.38.0.0_x64__abc/Realmsworn.exe", "Windows", false, false) == "store", "Store install path")
+	check(Updater.install_kind("D:/Games/Realmsworn/Realmsworn.exe", "Windows", false, true) == "store", "Store marker file")
+	check(Updater.install_kind("/data/app/x/base.apk", "Android", false, false) == "android", "Android")
+	check(Updater.install_kind("C:/x/Godot.exe", "Windows", true, false) == "none", "editor never updates")
+	check(Updater.install_kind("/home/x/realmsworn.x86_64", "Linux", false, false) == "none", "Linux has no build to update to")
+	check(Updater.can_install("windows_zip") and Updater.can_install("android") and not Updater.can_install("store") and not Updater.can_install("none"), "can_install")
+	completed = true
+
+func test_release_parsing_assets_and_checksums():
+	var rel = Updater.parse_release(_github_release("0.39"))
+	check(rel["version"] == "0.39" and rel["tag"] == "v0.39", "version from the tag")
+	check(rel["assets"].size() == 3 and rel["assets"]["SHA256SUMS.txt"]["url"] == "https://example.invalid/sums", "assets by name")
+	check(Updater.asset_name(rel, "windows_zip") == "realmsworn-0.39-windows.zip", "Windows asset")
+	check(Updater.asset_name(rel, "android") == "realmsworn-0.39-android.apk", "Android asset")
+	check(Updater.asset_name(rel, "store") == "" and Updater.asset_name(rel, "none") == "", "nothing for Store/none")
+	var no_apk = _github_release("0.39")
+	no_apk["assets"] = no_apk["assets"].filter(func(a): return not a["name"].ends_with(".apk"))
+	check(Updater.asset_name(Updater.parse_release(no_apk), "android") == "", "a release without an APK offers nothing to phones")
+	check(Updater.parse_release(_github_release("0.40", {"draft": true})).is_empty(), "drafts are ignored")
+	check(Updater.parse_release(_github_release("0.40", {"prerelease": true})).is_empty(), "pre-releases are ignored")
+	check(Updater.parse_release(_github_release("0.40", {"tag_name": "nightly"})).is_empty(), "tags must be v<version>")
+	check(Updater.parse_release("not json").is_empty(), "junk is ignored")
+	var a = "a".repeat(64)
+	var sums = Updater.parse_sums("%s  realmsworn-0.39-windows.zip\n%s *realmsworn-0.39-android.apk\n\nbad line\n" % [a, "B".repeat(64)])
+	check(sums.size() == 2 and sums["realmsworn-0.39-windows.zip"] == a and sums["realmsworn-0.39-android.apk"] == "b".repeat(64), "sha256sum lines (text and binary mode)")
+	var preview = Updater.notes_preview(rel["notes"])
+	check(preview == "New\n• Updater docs\n• More", "notes preview tidies Markdown: " + preview)
+	completed = true
+
+func test_offer_skip_and_check_timing():
+	_fresh()
+	var rel = Updater.parse_release(_github_release("0.39"))
+	check(Updater.offer({}, "0.38").is_empty(), "nothing known, nothing offered")
+	check(Updater.offer({"latest": rel}, "0.38")["version"] == "0.39", "newer release offered")
+	check(Updater.offer({"latest": rel}, "0.39").is_empty() and Updater.offer({"latest": rel}, "0.40").is_empty(), "same or older not offered")
+	check(Updater.offer({"latest": rel, "skipped": "0.39"}, "0.38").is_empty(), "a skipped version is not offered")
+	check(not Updater.offer({"latest": rel, "skipped": "0.39"}, "0.38", true).is_empty(), "Settings still shows a skipped version")
+	check(not Updater.offer({"latest": rel, "skipped": "0.38"}, "0.37").is_empty(), "skipping one version does not hide the next")
+	var now = 1_800_000_000
+	check(Updater.should_auto_check({}, now, true, "windows_zip"), "first start checks")
+	check(not Updater.should_auto_check({"last_check": now - 3600}, now, true, "android"), "not again within the hours")
+	check(Updater.should_auto_check({"last_check": now - Updater.CHECK_HOURS * 3600}, now, true, "android"), "again after them")
+	check(not Updater.should_auto_check({}, now, false, "windows_zip"), "setting off: never")
+	check(not Updater.should_auto_check({}, now, true, "store") and not Updater.should_auto_check({}, now, true, "none"), "Store and editor builds never check")
+	Updater.save_state({"skipped": "0.39", "latest": rel})
+	check(Updater.load_state()["latest"]["version"] == "0.39", "state survives saving")
+	_done()
+	completed = true
+
+func test_verify_checks_size_and_hash():
+	var root = _fresh()
+	var path = root.path_join("realmsworn-0.39-android.apk")
+	_write(path, "the new game")
+	var sums = {"realmsworn-0.39-android.apk": _sha("the new game")}
+	check(Updater.sha256_file(path) == _sha("the new game"), "file hash")
+	check(Updater.verify(path, "realmsworn-0.39-android.apk", sums, 12)["ok"], "matching file passes")
+	check(not Updater.verify(path, "realmsworn-0.39-android.apk", sums, 99)["ok"], "wrong size fails")
+	check(not Updater.verify(path, "realmsworn-0.39-android.apk", {"realmsworn-0.39-android.apk": _sha("something else")})["ok"], "wrong hash fails")
+	check(not Updater.verify(path, "realmsworn-0.39-android.apk", {})["ok"], "no listed checksum fails")
+	check(not Updater.verify(root.path_join("nope"), "nope", {"nope": "0".repeat(64)})["ok"], "missing file fails")
+	_done()
+	completed = true
+
+func test_zip_unpacks_safely():
+	var root = _fresh()
+	var zip_path = root.path_join("update.zip")
+	var z = ZIPPacker.new()
+	check(z.open(zip_path) == OK, "zip made")
+	for entry in [["realmsworn-0.39-windows/Realmsworn.exe", "exe 0.39"], ["realmsworn-0.39-windows/Realmsworn.pck", "pck 0.39"],
+			["realmsworn-0.39-windows/art/cards/a.jpg", "art a 0.39"], ["realmsworn-0.39-windows/HOW TO RUN.txt", "how"],
+			["realmsworn-0.39-windows/../evil.txt", "escaped"]]:
+		z.start_file(entry[0])
+		z.write_file(entry[1].to_utf8_buffer())
+		z.close_file()
+	z.close()
+	check(Updater.entry_path("top/a/b.txt", "top") == "a/b.txt", "top folder stripped")
+	check(Updater.entry_path("top/../x", "top") == "" and Updater.entry_path("/abs", "") == "" and Updater.entry_path("C:/x", "") == "", "escapes refused")
+	var seen = []
+	var done = Updater.extract_zip(zip_path, root.path_join("new"), func(p): seen.append(p))
+	check(done["ok"], "unpacked: " + str(done["error"]))
+	check(done["files"].size() == 4 and not done["files"].has("../evil.txt"), "the escaping entry is skipped: " + str(done["files"]))
+	check(not FileAccess.file_exists(root.path_join("evil.txt")) and not FileAccess.file_exists("user://evil.txt"), "nothing written outside")
+	check(_read(root.path_join("new/art/cards/a.jpg")) == "art a 0.39", "files land without the top folder")
+	check(seen.size() > 0 and seen[-1] == 1.0, "progress reaches 1")
+	check(Updater.game_exe(done["files"]) == "Realmsworn.exe" and Updater.check_unpacked(done["files"]) == "", "a whole game")
+	check(Updater.check_unpacked(["Realmsworn.exe", "art/x.jpg"]) != "", "no pck = not a game")
+	check(Updater.check_unpacked(["Realmsworn.console.exe", "Realmsworn.pck"]) != "", "the console wrapper is not the game")
+	_done()
+	completed = true
+
+# The old game folder, with a picture the player dropped into art/ themselves.
+func _old_install(root) -> String:
+	var install = root.path_join("game")
+	_write(install.path_join("Realmsworn.exe"), "exe 0.38")
+	_write(install.path_join("Realmsworn.pck"), "pck 0.38")
+	_write(install.path_join("art/cards/a.jpg"), "art a 0.38")
+	_write(install.path_join("art/cards/mine.jpg"), "my own picture")
+	return install
+
+func _new_stage(install) -> String:
+	var stage = Updater.stage_root(install).path_join("new")
+	_write(stage.path_join("Realmsworn.exe"), "exe 0.39")
+	_write(stage.path_join("Realmsworn.pck"), "pck 0.39")
+	_write(stage.path_join("art/cards/a.jpg"), "art a 0.39")
+	_write(stage.path_join("art/cards/b.jpg"), "art b 0.39")
+	return stage
+
+func test_apply_moves_new_files_in_and_keeps_player_files():
+	var root = _fresh()
+	var install = _old_install(root)
+	var stage = _new_stage(install)
+	var backup = Updater.stage_root(install).path_join("previous")
+	var done = Updater.apply_files(stage, install, backup, ["Realmsworn.exe", "Realmsworn.pck"])
+	check(done["ok"] and done["moved"] == 4, "applied: " + str(done))
+	check(_read(install.path_join("Realmsworn.exe")) == "exe 0.39" and _read(install.path_join("Realmsworn.pck")) == "pck 0.39", "program replaced")
+	check(_read(install.path_join("art/cards/a.jpg")) == "art a 0.39" and _read(install.path_join("art/cards/b.jpg")) == "art b 0.39", "art replaced and added")
+	check(_read(install.path_join("art/cards/mine.jpg")) == "my own picture", "the player's own picture stays")
+	check(_read(backup.path_join("Realmsworn.exe")) == "exe 0.38" and _read(backup.path_join("art/cards/a.jpg")) == "art a 0.38", "old files kept aside")
+	check(FileAccess.file_exists(stage.path_join("Realmsworn.exe")), "the running applier's exe is copied, not moved")
+	check(not FileAccess.file_exists(stage.path_join("art/cards/a.jpg")), "other files are moved (instant on one disk)")
+	_done()
+	completed = true
+
+func test_apply_rolls_back_on_failure():
+	var root = _fresh()
+	var install = _old_install(root)
+	var stage = _new_stage(install)
+	# "zz_blocked" is a folder in the game and a file in the update: it can't be put in place, after the others.
+	DirAccess.make_dir_recursive_absolute(install.path_join("zz_blocked/inside"))
+	_write(stage.path_join("zz_blocked"), "a file where a folder is")
+	var done = Updater.apply_files(stage, install, Updater.stage_root(install).path_join("previous"), ["Realmsworn.exe"])
+	check(not done["ok"] and done["error"] != "", "failure reported: " + str(done["error"]))
+	check(_read(install.path_join("Realmsworn.exe")) == "exe 0.38" and _read(install.path_join("Realmsworn.pck")) == "pck 0.38", "program put back")
+	check(_read(install.path_join("art/cards/a.jpg")) == "art a 0.38" and not FileAccess.file_exists(install.path_join("art/cards/b.jpg")), "art put back")
+	check(_read(install.path_join("art/cards/mine.jpg")) == "my own picture", "player's picture untouched")
+	check(_read(stage.path_join("art/cards/a.jpg")) == "art a 0.39", "the update is back in its folder")
+	_done()
+	completed = true
+
+func test_run_apply_records_the_outcome():
+	var root = _fresh()
+	var install = _old_install(root)
+	var stage = _new_stage(install)
+	check(Updater.apply_wanted(["--apply-update", install, "0"]) and not Updater.apply_wanted(["--smoke-test"]), "argument spotted")
+	var args = Array(Updater.apply_args(install, 1234))
+	check(args == ["--headless", "--", Updater.APPLY_ARG, install, "1234"], "the old game starts the new one with these: " + str(args))
+	var code = Updater.run_apply(args.slice(2), "0.39", stage.path_join("Realmsworn.exe"), false)
+	check(code == 0, "applier exit code 0")
+	check(_read(install.path_join("Realmsworn.exe")) == "exe 0.39", "game folder updated")
+	var st = Updater.load_state()
+	check(st.get("result", "") == "Updated to Realmsworn 0.39." and st.get("result_ok", false), "outcome saved for the next start: " + str(st))
+	check(Updater.run_apply(["--smoke-test"], "0.39", "", false) == 2, "no target folder: nothing done")
+	_done()
+	completed = true
+
+func _service(kind, latest_version = "0.39") -> Node:
+	_fresh()
+	var u = UpdateService.new("0.38", kind)
+	if latest_version != "":
+		Updater.save_state({"latest": Updater.parse_release(_github_release(latest_version)), "last_check": 0})
+	return u
+
+func test_service_skip_store_and_no_release():
+	var u = _service("windows_zip")
+	check(u.offer()["version"] == "0.39", "offer from saved state")
+	u.skip("0.39")
+	check(u.offer().is_empty() and not u.offer(true).is_empty(), "skipped")
+	u.free()
+	var store = _service("store")
+	check(not store.check(true) and store.message.contains("Microsoft Store"), "Store builds never check")
+	check(not store.download(), "nor download")
+	store.free()
+	var none = _service("windows_zip", "")
+	check(not none.download() and none.phase == "error", "no release, no download")
+	none.free()
+	_done()
+	completed = true
+
+# Only the current screen counts: rebuilt pages are queue_free()d, which needs a frame that tests don't run.
+func _live(node, name) -> Variant:
+	for n in node.find_children(name, "", true, false):
+		var gone = false
+		var p = n
+		while p != null and p != node:
+			if p.is_queued_for_deletion():
+				gone = true
+				break
+			p = p.get_parent()
+		if not gone:
+			return n
+	return null
+
+func _has(node, name) -> bool:
+	return _live(node, name) != null
+
+func test_menu_and_settings_show_the_update():
+	var ui = make_ui(5)
+	ui.show_menu()
+	check(not _has(ui, "UpdateOffer"), "tests have no updater: no panel")
+	ui.updater = _service("windows_zip")   # not in the tree: nothing here needs frames
+	ui.show_menu()
+	check(_has(ui, "UpdateOffer") and _has(ui, "UpdateNow") and _has(ui, "UpdateLater") and _has(ui, "UpdateSkip"), "main menu offers 0.39")
+	var notes = _live(ui, "UpdateNotes")
+	check(notes != null and notes.text.contains("Updater"), "release notes shown")
+	_live(ui, "UpdateLater").pressed.emit()
+	check(not _has(ui, "UpdateOffer"), "Later hides it until the next start")
+	ui.menus.settings_screen = null
+	ui.menus.show_settings()
+	ui.menus.settings_screen.set_tab("updates")
+	check(_has(ui, "UpdateNow") and _has(ui, "UpdateCheck") and _has(ui, "UpdateReleases"), "Settings > Updates offers it too, with Check now")
+	ui.updater.skip("0.39")
+	ui.update_offer_hidden = false
+	ui.show_menu()
+	check(not _has(ui, "UpdateOffer"), "a skipped version is not offered on the menu")
+	ui.updater.notice = "Updated to Realmsworn 0.39."
+	ui.show_menu()
+	check(_has(ui, "UpdateOffer") and _has(ui, "UpdateNoticeOk"), "the outcome of an update shows once")
+	_live(ui, "UpdateNoticeOk").pressed.emit()
+	check(ui.updater.notice == "" and not _has(ui, "UpdateOffer"), "OK dismisses it")
+	ui.updater.phase = "ready"
+	ui.updater.file_path = "user://nowhere/Realmsworn.exe"
+	ui.show_menu()
+	check(_has(ui, "UpdateInstall"), "a ready update offers the restart")
+	ui.updater.phase = "idle"
+	ui.updater.kind = "store"
+	ui.menus.show_settings()
+	check(not _has(ui, "UpdateNow") and not _has(ui, "UpdateCheck"), "Store copies: no update buttons")
+	ui.updater.free()
+	ui.free()
+	_done()
+	completed = true
+
+func test_update_check_setting_defaults_on():
+	var SettingsModel = load("res://src/ui/settings_model.gd")
+	check(SettingsModel.value({}, "update_check") == true, "on by default")
+	check(SettingsModel.TAB_KEYS["updates"].has("update_check"), "Restore defaults on Updates resets it")
+	completed = true
+
+func test_one_home_notice_at_a_time():
+	# The phone art offer (src/content/art_pack.gd) and the update offer share the space under the home list.
+	var ui = make_ui(6)
+	var ArtPack = ui.ArtPack
+	var mf = FileAccess.open("user://test_updater_art_manifest.json", FileAccess.WRITE)
+	mf.store_string(JSON.stringify({"art_id": "abc", "sha256": "00", "bytes": 40700000, "file": "x.pck", "url": "x", "version": "0.39"}))
+	mf.close()
+	var old_path = ArtPack.manifest_path
+	var old_folder = ArtPack.folder
+	ArtPack.manifest_path = "user://test_updater_art_manifest.json"
+	ArtPack.folder = "user://test_updater_art"
+	DirAccess.make_dir_recursive_absolute(ArtPack.folder)
+	ArtPack.reread()
+	ui.show_menu()
+	check(_has(ui, "ArtOffer") and not _has(ui, "UpdateOffer"), "art offer alone")
+	check(_live(ui, "ArtOffer").get_parent().name == "CornerOffers", "it sits in the notice column under the list")
+	ui.updater = _service("android")
+	ui.show_menu()
+	check(_has(ui, "UpdateOffer") and not _has(ui, "ArtOffer"), "a new version is offered first (it brings its own art)")
+	_live(ui, "UpdateLater").pressed.emit()
+	check(_has(ui, "ArtOffer") and not _has(ui, "UpdateOffer"), "after Later, the art offer is back")
+	ArtPack.manifest_path = old_path
+	ArtPack.folder = old_folder
+	ArtPack.reread()
+	DirAccess.remove_absolute("user://test_updater_art_manifest.json")
+	Updater.remove_tree("user://test_updater_art")
+	ui.updater.free()
+	ui.free()
+	_done()
+	completed = true

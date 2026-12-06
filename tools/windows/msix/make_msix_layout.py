@@ -28,6 +28,7 @@ ROOT = HERE.parent.parent.parent
 TEST_IDENTITY = {"identity_name": "Realmsworn.Test", "publisher": "CN=RealmswornTest",
 	"publisher_display_name": "Realmsworn (test build)"}
 # name: (width, height); the Store requires these three plus the wide tile we use for the start menu.
+STORE_MARKER = "STORE_BUILD"   # updater.gd STORE_MARKER (tests/test_msix_layout.py keeps them equal)
 LOGOS = {"StoreLogo": (50, 50), "Square44x44Logo": (44, 44), "Square150x150Logo": (150, 150),
 	"Wide310x150Logo": (310, 150)}
 
@@ -117,6 +118,9 @@ def make_layout(game_dir, layout_dir, identity_path, version=None, test=False):
 		shutil.rmtree(layout_dir)
 	shutil.copytree(game_dir, layout_dir)
 	(layout_dir / "AppxManifest.xml").write_text(manifest_text(ident, ver, executable), encoding="utf-8")
+	# Store copies update through the Store: the in-game updater (src/update/updater.gd) sees this file beside the
+	# .exe and never offers an update.
+	(layout_dir / STORE_MARKER).write_text("Installed from the Microsoft Store: updates come from the Store.\n", encoding="utf-8")
 	write_logos(layout_dir / "Assets")
 	return {"version": ver, "executable": executable, "identity": ident["identity_name"],
 		"publisher": ident["publisher"], "test": ident["test"]}

@@ -10,10 +10,18 @@ The game runs on Android phones and tablets (Android 7.0 or newer, 64-bit ARM, w
    for that app, go back and tap Install. Play Protect may warn that the app is from an unknown developer: tap
    "More details" then "Install anyway". From the release after 0.34 the APK is a release build (not debuggable),
    which Play Protect trusts more; see docs/SECURITY_WARNINGS.md for why the warning appears and how to report it.
-3. Open "Realmsworn" from the app drawer (called "Path of Champions" before 0.35; the package id com.pathofchampions.offline and the signing key stay the same, so a new build installs over the old one and keeps your saves).
+3. Card pictures (since 0.39) are a separate download, so the APK stays under 100 MB: on the first start the main
+   menu shows a CARD ART panel. Tap **Download** (about 40 MB, from the same GitHub release page; the only time the
+   game uses the internet), or download `realmsworn-<version>-phone-art.pck` from the release page yourself and tap
+   **Install from file**. Until then cards show drawn art; everything else works the same.
+4. Open "Realmsworn" from the app drawer (called "Path of Champions" before 0.35; the package id com.pathofchampions.offline and the signing key stay the same, so a new build installs over the old one and keeps your saves).
 
-Updating: install a newer APK over the old one. Every build is signed with the same key
-(tools/android/debug.keystore), so updates keep your saves. Uninstalling the app deletes its saves.
+Updating: from the first version with in-game updates, the main menu says when a new version is out (Settings >
+Updates can check by hand). Tap Update now: the game downloads the new APK, checks it against the release's
+SHA256SUMS.txt and opens Android's installer. The first time, Android asks to allow "Install unknown apps" for
+Realmsworn: allow it, come back and tap Install update again. You can still install a newer APK over the old one by
+hand. Every build is signed with the same key (tools/android/debug.keystore), so updates keep your saves.
+Uninstalling the app deletes its saves.
 
 ## Touch controls
 - Tap: what a mouse click does (play a card, select an attacker, press a button).
@@ -28,7 +36,7 @@ Updating: install a newer APK over the old one. Every build is signed with the s
   exactly as on Windows.
 - Installing a pack: Packs > Browse opens Android's file picker; pick the pack's .json file (for example from
   Downloads), then press Install.
-- The card art ships inside the APK. Drop-in art (user://art) cannot be reached on Android without a file manager
+- The card art is a separate file (see "Card art pack" below), kept in the app's storage once installed. Drop-in art (user://art) cannot be reached on Android without a file manager
   that can open app storage, so custom pictures come through packs instead.
 
 ## Build it yourself
@@ -52,6 +60,25 @@ No Android SDK (the cloud build environment cannot reach dl.google.com)? `tools/
 a tiny stand-in: an apksigner built on apksig 2.3.0 from Maven Central (v2 signing only, fine for minSdk 24) and a
 stub adb. Point export/android/android_sdk_path at `<dir>` and build as above; any JDK 17+ works. Release 0.31 was
 built this way. Prefer a real SDK (or the CI artifact) when you have one.
+
+## Card art pack (2026-12-06)
+The APK had reached about 96 MB with the art inside, and the gameplay overhaul adds more pictures, so
+`build_apk.sh` (default `ART=split`) builds two files:
+- the APK without the art folders (keyword icons stay in), carrying `res://art_pack.json`: the art pack's file name,
+  size, SHA-256, download address (`https://github.com/coketom101/Realmsworn/releases/download/v<version>/<file>`,
+  base set by `ART_URL_BASE`) and `art_id` (a hash of the art files and phone sizes, tools/android/stage_project.py
+  art_id: same art, same id, so an update without new art asks for nothing);
+- `realmsworn-<version>-phone-art.pck` beside it (ART_PCK to put it elsewhere): a Godot resource pack holding each
+  picture's .import file and imported texture, made by tools/android/make_art_pack.gd with PCKPacker.
+
+In the game (src/content/art_pack.gd, src/ui/art_download.gd): the main menu's CARD ART panel downloads the pack
+with an HTTPRequest (progress, Cancel) or installs a picked file; either way the file must match the APK's SHA-256
+exactly (nothing else is ever mounted), then it is copied to `user://realmsworn-art-<art id>.pck`, recorded in
+`user://art_pack.json` and mounted with `ProjectSettings.load_resource_pack`. Every start mounts it again before
+anything loads art. After an update with new art the old pack keeps working and the panel offers the new one
+("NEW CARD ART"). "Later" hides the panel until the next start. The APK asks for the INTERNET permission for this
+download only. `ART=inside` builds the old single APK (release.yml's scripts do that automatically for refs older
+than this change). The CI "Android build" artifact holds both files; release.yml publishes both, with SHA256SUMS.
 
 ## Signing
 build_apk.sh exports a release APK (APK_MODE=debug for a debuggable one) signed with the committed key

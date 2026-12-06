@@ -60,6 +60,10 @@ const SMOKE_TEST_ARG = "--smoke-test"   # SmokeTest.ARG (a test keeps them equal
 const Backgrounds = preload("res://src/content/backgrounds.gd")
 const Backdrop = preload("res://src/ui/backdrop.gd")
 const CentreLine = preload("res://src/ui/centre_line.gd")
+const ArtPack = preload("res://src/content/art_pack.gd")
+const ArtDownload = preload("res://src/ui/art_download.gd")
+const Updater = preload("res://src/update/updater.gd")
+const UpdateService = preload("res://src/update/update_service.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -155,14 +159,24 @@ var battle_config = {}    # last battle started outside an adventure, for "Play 
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
+var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
+var art_offer_hidden = false   # "Later" on the main menu's card art panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
+var updater = null       # UpdateService (src/update/update_service.gd): in-game updates, only in the real game
+var update_offer_hidden = false   # "Later" on the main menu's update panel (until the next start)
 
 func _ready():
+	# An update being installed: this is the NEW exe, started from <game folder>/_update/new by the old one
+	# (src/update/updater.gd). It moves its files into place, starts the game again and quits; nothing else loads.
+	if Updater.apply_wanted():
+		get_tree().quit(Updater.run_apply(OS.get_cmdline_user_args(), VERSION))
+		return
 	# Saves from before the rename to Realmsworn live in the old folder: copy them over once
 	# (only for the real save folders; tests point save_root/packs_root elsewhere).
 	if save_root == "user://profiles" and packs_root == "user://packs":
 		UserDirMigration.migrate(UserDirMigration.old_dir(), OS.get_user_data_dir())
+		ArtPack.mount_installed()   # phones: the card art pack downloaded beside the APK
 	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
 	touch_input = TouchInput.new()
@@ -210,8 +224,41 @@ func _ready():
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
+	_start_updater()
 	if _smoke_test_wanted():
 		_smoke_test.call_deferred()
+
+# ---------- phone card art (src/content/art_pack.gd) ----------
+func start_art_download() -> bool:
+	if art_download == null:
+		art_download = ArtDownload.new()
+		add_child(art_download)
+		art_download.finished.connect(_on_art_installed)
+	return art_download.start()
+
+func install_art_file(path) -> Dictionary:
+	var done = ArtPack.install(path)
+	_on_art_installed(done["ok"], "Card art installed." if done["ok"] else str(done["error"]))
+	return done
+
+func _on_art_installed(ok, text):
+	if ok:
+		CardWidget.clear_art_cache()
+		CardWidget._stamps.clear()
+	message = text
+	if screen == "menu":
+		show_menu()
+# In-game updates (src/update/): only for the real game (tests and tools keep their own save folders, and builds run
+# from the editor never install anything). The start-up check is skipped offline without a word.
+func _start_updater():
+	if save_root != "user://profiles" or _smoke_test_wanted() or DisplayServer.get_name() == "headless":
+		return
+	updater = UpdateService.new(VERSION)
+	add_child(updater)
+	updater.changed.connect(func():
+		if screen == "menu" or screen == "settings":
+			menus.refresh_update_box())
+	updater.startup(SettingsModel.value(profile.get("settings", {}), "update_check"))
 
 # Exported-build check: `Realmsworn.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
 func _smoke_test():
@@ -4157,6 +4204,34 @@ func fx_demo_step(n):
 			game.apply({"type": "block", "player": FOE, "blocks": blk})
 			_refresh()
 		11:
+			_do({"type": "pass", "player": ME})
+		12, 14:
+			# "fx_juice" + volley: a Volley spell (12; the blades fly once both sides pass, 13), then a spell that
+			# burns every enemy (14: a bolt to each)
+			game.players[ME]["hand"] = ["base:storm_of_edges" if n == 12 else "base:static_burst"]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			game.players[FOE]["nexus"] = 20
+			game.round_num = max(1, game.round_num)   # a Volley before round 1 makes no attack
+			_do({"type": "play", "player": ME, "index": 0})
+			if not game.stack.is_empty() and game.priority == FOE:
+				_do({"type": "pass", "player": FOE})
+		15, 16, 17:
+			# "fx_juice" + effects: one of your units recalls an enemy (15), burns three cards off the enemy deck and
+			# makes the enemy discard (16), then seizes an enemy and inverts another (17) (dev demo: runs the effects)
+			var mine = game.players[ME]["board"]
+			var foe = game.players[FOE]["board"]
+			if mine.is_empty() or foe.is_empty():
+				return
+			var lists = {15: [{"op": "recall", "target": "chosen"}],
+				16: [{"op": "mill", "amount": 3, "side": "enemy"}, {"op": "discard", "amount": 1, "side": "enemy"}],
+				17: [{"op": "steal_unit", "target": "chosen"}, {"op": "swap_stats", "target": "all_enemies"}]}
+			load("res://src/engine/effects.gd").run_list(game, lists[n], {"player": ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
+			game._resolve_events()
+			_refresh()
+		13:
+			if game.phase == "block" and game.priority == FOE:
+				game.apply({"type": "block", "player": FOE, "blocks": {}})
 			_do({"type": "pass", "player": ME})
 	profile["settings"]["enemy_pace"] = pace
 

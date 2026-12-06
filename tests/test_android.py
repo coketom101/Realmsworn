@@ -91,7 +91,9 @@ def test_android_preset():
     options = cfg[section + ".options"]
     assert options.get("architectures/arm64-v8a") == "true"
     assert options.get("gradle_build/use_gradle_build") == "false"
-    assert options.get("permissions/internet", "false") == "false", "the game is offline"
+    # Only for the optional phone card art download (src/content/art_pack.gd) and in-game updates (src/update/);
+    # the game itself needs no connection.
+    assert options.get("permissions/internet", "false") == "true", "phones download their card art"
 
 
 def test_project_settings_for_android():
@@ -122,3 +124,60 @@ def test_phone_music_is_mono_and_smaller(tmp_path):
                           str(music / "battle_normal_a.ogg")], capture_output=True, text=True).stdout.strip()
     assert out == "vorbis,1", out
     assert not list(music.glob("*.phone.ogg"))
+
+
+def test_split_art_leaves_pictures_out_of_the_apk(tmp_path):
+    """Phone art pack (2026-12-06): the staged Android preset excludes every art folder but the keyword icons."""
+    import shutil
+    proj = tmp_path / "proj"
+    _write(str(proj / "project.godot"), "config_version=5\n")
+    shutil.copy(os.path.join(ROOT, "export_presets.cfg"), str(proj / "export_presets.cfg"))
+    _write(str(proj / "art" / ".gdignore"), "")
+    for kind in ["cards", "relics", "keywords"]:
+        _write(str(proj / "art" / kind / ("base--%s.jpg" % kind)), kind)
+    stage = tmp_path / "stage"
+    stage_project.stage(str(stage), str(proj))
+    assert stage_project.split_art(str(stage)) == ["cards", "relics"]
+    cfg = configparser.ConfigParser(strict=False, interpolation=None)
+    cfg.read(str(stage / "export_presets.cfg"))
+    for section in cfg.sections():
+        name = cfg.get(section, "name", fallback="").strip('"')
+        if name == "Android":
+            excluded = cfg.get(section, "exclude_filter")
+            assert "art/cards/*" in excluded and "art/relics/*" in excluded and "keywords" not in excluded
+            assert "tests/*" in excluded, "the old filters stay"
+        elif name:
+            assert "art/cards" not in cfg.get(section, "exclude_filter", fallback=""), name
+    assert "art/cards" not in open(os.path.join(ROOT, "export_presets.cfg")).read(), "the real presets are not changed"
+
+
+def test_art_id_follows_the_pictures(tmp_path):
+    proj = tmp_path / "proj"
+    _write(str(proj / "art" / "cards" / "base--a.jpg"), "one")
+    _write(str(proj / "art" / "keywords" / "base--k.png"), "icon")
+    first = stage_project.art_id(str(proj))
+    assert first == stage_project.art_id(str(proj)), "the same art gets the same id"
+    _write(str(proj / "art" / "keywords" / "base--k.png"), "another icon")
+    assert stage_project.art_id(str(proj)) == first, "keyword icons stay in the APK, so they don't count"
+    _write(str(proj / "art" / "cards" / "base--a.jpg"), "two")
+    assert stage_project.art_id(str(proj)) != first, "a changed picture changes the id"
+
+
+def test_art_pack_ships_with_the_release():
+    text = open(os.path.join(ROOT, ".github", "workflows", "release.yml")).read()
+    assert "realmsworn-${{ inputs.version }}-phone-art.pck" in text
+    assert "tools/android/make_art_pack.gd" in text, "the release uses this commit's pack script"
+    build = open(os.path.join(ROOT, "tools", "android", "build_apk.sh")).read()
+    assert "realmsworn-$VERSION-phone-art.pck" in build and "releases/download" in build
+    game = open(os.path.join(ROOT, "src", "content", "art_pack.gd")).read()
+    assert 'MANIFEST = "res://art_pack.json"' in game
+
+
+def test_android_preset_can_install_updates():
+    """The in-game updater (src/update/) hands a downloaded APK to Android's installer: that needs the
+    REQUEST_INSTALL_PACKAGES permission (Godot has no checkbox for it, so it is a custom permission)."""
+    cfg, section = _presets()
+    options = cfg[section + ".options"]
+    assert "android.permission.REQUEST_INSTALL_PACKAGES" in options.get("permissions/custom_permissions", "")
+    assert options.get("permissions/internet") == "true"
+

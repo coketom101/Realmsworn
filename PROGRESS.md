@@ -1851,6 +1851,104 @@ main menu, and to pick a Journey from the adventure flow once the champion is ch
   mode, champion, partner and curses; main.play_again_plan), "Main menu"; the title-bar Back is "< ADVENTURES".
 - Tests: tests/suites/adventure_setup.gd (own profile "setup_test"). Screenshot scenarios adventure_setup,
   setup_stars, setup_journey, journey_pick (also in tools/scroll_check.gd): 0 problems at 1433x800 touch and 1280x800.
+## Phone card art as a separate download (2026-12-06, thread "Move phone art into a separate download")
+Phase 0 of the gameplay overhaul: the APK was about 96 MB with the art inside and phones must stay under 100 MB.
+- tools/android/build_apk.sh now builds the APK without the art folders (keyword icons stay) plus
+  realmsworn-<version>-phone-art.pck beside it (tools/android/make_art_pack.gd packs each picture's .import file and
+  imported texture with PCKPacker). Measured on 0.38 content: APK 55.5 MB (was about 95), art pack 40.7 MB with
+  2757 pictures. ART=inside keeps the old single APK; release.yml's copied scripts fall back to it for older refs.
+- The APK carries res://art_pack.json (file name, size, SHA-256, GitHub release download URL, art_id from
+  stage_project.art_id: a hash of the art files and phone sizes, so an update without new art asks for nothing).
+- In game: src/content/art_pack.gd (status inside / missing / outdated / ready; install copies a file into
+  user://realmsworn-art-<id>.pck only when its SHA-256 matches this build, then mounts it with
+  ProjectSettings.load_resource_pack; main._ready mounts the installed pack at every start and clears leftovers),
+  src/ui/art_download.gd (HTTPRequest with progress and Cancel; follows GitHub's redirects), and a CARD ART panel on
+  the main menu (Download, Install from file through the system picker, Later). An outdated pack keeps working until
+  the new one is in. Thumbnail names carry the pack's id (CardWidget._thumb_path).
+- The Android preset now asks for the INTERNET permission (only this download uses it).
+- release.yml and the CI Android build publish/upload the .pck with the APK (SHA256SUMS covers it).
+- Checked: a real split build (mini SDK), the APK's exported files run headless with the pack installed through
+  ArtPack.install and mounted again at start-up (smoke test: 2823 pictures found, card art loads), and Godot's
+  HTTPRequest downloads a release asset through GitHub's redirect. Not checked on a real phone.
+- Tests: tests/suites/art_pack.gd, tests/test_android.py (split preset, art_id, release workflow).
+
+## Volley blades and ability damage animated (2026-12-06, thread "Animate Volley blade damage")
+Thomas: the Volley keyword's blades did not animate hitting the Nexus or units.
+- Cause: a Volley's Spectral Blades are Ephemeral, so they strike and vanish in the same move. The screen is
+  rebuilt after the move, so there was no widget left to lunge (the same was true of any attacker that dies in
+  the move), and blades summoned and spent between two renders (Auto pass) were never drawn at all.
+- Combat.volley marks its blades (unit "volley": true); strike fx carry "card" and "blade". A blade strike plans a
+  lunge step with blade true; BattleFx.play draws Juice.blade: a sword of light that flies point first from its
+  card (or from your side of the table if it was never drawn) into the target in LUNGE_IN, with a wake, a ring and
+  a crossed slash where it lands. Its card dims as the blade leaves; the Ephemeral moment (keyword_moments.gd)
+  burns it away after.
+- Death ghosts are now made before the other steps, so attackers that die in the move charge in as their ghost
+  (lunge with stay: no way back) instead of standing still.
+- Non-combat damage: Effects op damage/drain adds a UI-only fx "zap" {p, src, dst | nexus, amount}; the Wyrm's bite
+  counts too, and Duel adds strike fx (the fighter charges, the target strikes back, with clash sparks). plan()
+  turns zaps into "zap" steps (full effects only, at most ZAP_MAX = 12 a move): a Juice.bolt from the source unit
+  (else from the acting side of the table) to the target; the target's hit, death or Nexus hit lands when the
+  bolt arrives (ZAP_FLIGHT). A spell's own bolt to its chosen target is not doubled; damage to itself shows none.
+  This covers every keyword or card whose ability deals damage (Foxfire, Fuse, Venom, Cursed Dolls, Toll, Prune...).
+  Corrupted's Round Start tick still shows only the hit (no source to fly from).
+- Recording: xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <dir> full volley
+  (Storm of Edges, then Static Burst; main.fx_demo_step 12-14). Tests: tests/suites/volley_fx.gd.
+- Second pass (Thomas: "check all the other keywords that work similarly and don't have animations yet"). A probe
+  ran every effect op on a board and listed what the battle screen planned. Missing or wrong before: recall,
+  capture and obliterate showed a death; seize and Fickle showed nothing; Invert and transforms showed a damage
+  number; discard, deck burn and cards shuffled into the enemy deck showed nothing; engine-run keywords never
+  popped. Now:
+  - Effects on a unit from abilities fly a bolt from their source (Effects.ZAP_KINDS: kill, recall, obliterate,
+    transform, Invert, seize, capture, stun, frostbite, silence; Execute too), and the result waits for it.
+  - Combat fx "gone" (recall, obliterate) and the old "capture" fx make the death step carry `how`: the unit says
+    RECALLED / CAPTURED / OBLITERATED and slides back to its owner's hand, is pulled into its captor, or flares
+    out (BattleFx._vanish). It no longer counts for DOUBLE KILL.
+  - Combat fx "turn" (seize, cross, home, invert) and a card change without a level-up plan a "tag" step
+    (SEIZED, CROSSES OVER, GOES HOME, INVERTED, TRANSFORMED); units that change sides are hit where they stood and
+    only then slide across (settle waits).
+  - Hits and heals need the unit's damage to change (snapshot max - health), so Health that moves with a stat
+    change shows only the stat chip.
+  - Combat/Effects fx "cards" (discard, mill, shuffle into the enemy deck) plan a "pile" step: up to PILE_SHOWN
+    card faces at that side's deck (discards rise from that side's hand) burn away or fly into the deck, with
+    DISCARDED / BURNED xN / SHUFFLED IN.
+  - Engine-run keywords add the "keyword" fx that keyword_moments.gd pops: Corrupted, Wither, Rivalry, Fickle,
+    Attune, Oathbound, Hallowed.
+  - Recording: tools/anim_frames.gd -- <dir> full effects (main.fx_demo_step 15-17). Tests:
+    tests/suites/effect_fx.gd.
+
+## In-game updates on PC and phone (2026-12-06, thread "Add an in-game updater for PC and phone")
+Thomas asked for the game to update itself instead of him downloading each version from the releases page.
+- src/update/updater.gd (rules and file work, no UI, no network; tested) + src/update/update_service.gd (main.updater:
+  the GitHub requests, download progress, unpacking thread, install). Menu: an UPDATE AVAILABLE panel under the home
+  menu list (menu_screens._corner "CornerOffers", covers no tile; the phone CARD ART offer moved there too, and only
+  one notice shows at a time: an art download in progress, else a new version, else the art offer; Update now / Later / Skip version, release
+  notes preview); Settings > Updates (Check for updates on start, on by default; Check now; Releases page).
+- Check: the public GitHub API (releases/latest of coketom101/Realmsworn, no account or key; drafts and pre-releases
+  never offered), at start at most every 6 hours, only in exported Windows-zip and Android builds. Offline = nothing
+  is said and nothing changes.
+- Download: the build's own asset (realmsworn-<v>-windows.zip / -android.apk) and SHA256SUMS.txt from the release;
+  the file is used only when its size and SHA-256 match.
+- Windows (zip builds): unpacked into <game folder>/_update/new, then the NEW exe runs
+  `--headless -- --apply-update <game folder> <pid>` (main._ready, before anything loads) and the old game quits.
+  The applier waits until the old .exe can be opened for writing (Godot can't watch processes it didn't start),
+  moves every new file over the old one (old ones to _update/previous; all put back if any step fails; its own
+  running exe and pck are copied), records the outcome in user://update_state.json and starts the game again; the
+  next start shows "Updated to Realmsworn <v>" and removes _update/. Player files such as drop-in art/ pictures stay.
+  No scripts or PowerShell, and the files never pass through a browser (so no SmartScreen prompt). A game folder the
+  game can't write to (Program Files) gets "download it from the releases page" instead.
+- Android: the APK is saved in the app's own storage and opened with OS.shell_open (Godot's FileProvider) in the
+  system installer; the preset adds REQUEST_INSTALL_PACKAGES (custom permission) and INTERNET. Android asks to
+  confirm, and the first time to allow "Install unknown apps" for Realmsworn. Same package id and key: saves stay.
+- Microsoft Store copies never check (marker file STORE_BUILD beside the exe, written by make_msix_layout.py, or a
+  WindowsApps path): the Store updates them.
+- Checks: tests/suites/updater.gd (versions, release parsing, checksums, zip unpacking incl. path escapes, the file
+  swap and its roll-back, the applier's outcome, menu and settings panels), tests/test_updater_release.py (release
+  names agree), tests/test_android.py, tests/test_msix_layout.py; build-windows.yml now runs the real swap on a
+  Windows runner while an "old" copy is still running. tools/update_check.gd tries it against the real release page
+  (`-- as=0.37 kind=windows_zip download unpack`): the 0.38 APK (95 MB) and Windows zip (519 MB, 2831 files)
+  downloaded, matched SHA256SUMS and unpacked in the cloud.
+- Keep the `--apply-update <folder> <pid>` arguments the same in every version (the version being installed runs
+  them), and keep the release asset names and SHA256SUMS.txt (tests/test_updater_release.py).
 
 ## Astralab champions repainted (2026-12-06)
 Thomas: Malachar, Aurelian and Eternus (his three Astralab packs) still used the pictures from the import. All 58 of their

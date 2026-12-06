@@ -10,6 +10,7 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
+const ArtPack = preload("res://src/content/art_pack.gd")
 
 const ARG = "--smoke-test"
 const TEMP = "user://smoke_test"
@@ -32,6 +33,7 @@ func run(main):
 		OS.get_name(), not OS.has_feature("editor")])
 	print("SMOKE executable: " + OS.get_executable_path())
 	print("SMOKE user data: " + OS.get_user_data_dir())
+	print("SMOKE update kind: " + load("res://src/update/updater.gd").install_kind())   # windows_zip, store, android or none
 	var db = main.db
 	check("base content", db != null and db.cards.size() > 100 and db.champions.size() > 10,
 		"%d cards, %d champions, %d adventures" % [db.cards.size(), db.champions.size(), db.adventures.size()] if db != null else "no database")
@@ -55,6 +57,10 @@ func run(main):
 
 func _check_art(db):
 	ArtFolder.reset()
+	# A phone build without its art pack (src/content/art_pack.gd) only has the keyword icons: drawn art is right there.
+	if ArtPack.status() == "missing":
+		check("art pictures", ArtFolder.keyword_icon("barrier") != "", "phone art pack not installed; keyword icons only")
+		return
 	var counts = ArtFolder.count()
 	var total = 0
 	for k in counts:

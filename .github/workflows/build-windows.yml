@@ -4,7 +4,8 @@ name: Build Windows
 # Runs on demand (Actions > Build Windows > Run workflow), on version tags (v0.31, v1.0.0, ...) and on pull requests
 # that change the build itself.
 # A second job scans the folder with Microsoft Defender (latest signatures; a false "virus" flag fails the job, see
-# docs/SECURITY_WARNINGS.md), then starts the built .exe on a real Windows runner (headless) and runs its --smoke-test.
+# docs/SECURITY_WARNINGS.md), then starts the built .exe on a real Windows runner (headless) and runs its --smoke-test,
+# then checks the in-game update swap (src/update/updater.gd) with the real exe while an "old" copy is still running.
 
 on:
   workflow_dispatch:
@@ -15,6 +16,7 @@ on:
       - export_presets.cfg
       - project.godot
       - src/build/**
+      - src/update/**
       - tools/windows/**
       - .github/workflows/build-windows.yml
 
@@ -95,6 +97,35 @@ jobs:
           $code = $LASTEXITCODE
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test failed (exit $code)"; exit 1 }
           if (Select-String -Path smoke_output.txt -Pattern "SCRIPT ERROR" -Quiet) { Write-Error "Script errors found"; exit 1 }
+      - name: In-game update swap on real Windows
+        shell: pwsh
+        run: |
+          # An "old" game folder, and the same build unpacked where the updater puts a new version, plus a marker
+          # file only the update has. The old game runs (its smoke test) while the new exe applies the update:
+          # the applier must wait for it to close, then move the files in and record the outcome.
+          Copy-Item game old -Recurse
+          New-Item -ItemType Directory old/_update/new -Force | Out-Null
+          Copy-Item game/* old/_update/new -Recurse
+          Set-Content -Path old/_update/new/art/UPDATE_MARKER.txt -Value "from the update"
+          Set-Content -Path "old/HOW TO RUN.txt" -Value "old text"
+          $state = Join-Path $env:APPDATA "Realmsworn/update_state.json"
+          Remove-Item $state -ErrorAction SilentlyContinue
+          $old = Start-Process -FilePath old/Realmsworn.exe -ArgumentList '--headless','--','--smoke-test' -PassThru
+          Start-Sleep -Milliseconds 500
+          $install = (Resolve-Path old).Path
+          $apply = Start-Process -FilePath old/_update/new/Realmsworn.exe -ArgumentList '--headless','--','--apply-update',"`"$install`"",$old.Id,'--no-restart' -PassThru -Wait -RedirectStandardOutput apply_output.txt -RedirectStandardError apply_errors.txt
+          Get-Content apply_output.txt, apply_errors.txt
+          $old.WaitForExit()
+          if ($apply.ExitCode -ne 0) { Write-Error "applier exit code $($apply.ExitCode)"; exit 1 }
+          if (-not (Test-Path old/art/UPDATE_MARKER.txt)) { Write-Error "the update's files were not moved in"; exit 1 }
+          if ((Get-Content "old/HOW TO RUN.txt" -Raw) -match "old text") { Write-Error "HOW TO RUN.txt was not replaced"; exit 1 }
+          if (-not ((Get-Content "old/_update/previous/HOW TO RUN.txt" -Raw) -match "old text")) { Write-Error "the old file was not kept aside"; exit 1 }
+          if ((Get-FileHash old/Realmsworn.exe).Hash -ne (Get-FileHash game/Realmsworn.exe).Hash) { Write-Error "Realmsworn.exe differs"; exit 1 }
+          $result = Get-Content $state -Raw | ConvertFrom-Json
+          Write-Output "update state: $($result | ConvertTo-Json -Compress)"
+          if (-not $result.result_ok) { Write-Error "the applier reported a failure"; exit 1 }
+          if ((Get-Item $state).LastWriteTime -lt $old.ExitTime) { Write-Error "the applier did not wait for the old game to close"; exit 1 }
+          Write-Output "Update swap OK (old game closed $($old.ExitTime.ToString('HH:mm:ss.fff')), state written $((Get-Item $state).LastWriteTime.ToString('HH:mm:ss.fff')))"
       - name: Upload smoke test output
         if: always()
         uses: actions/upload-artifact@v4
@@ -103,6 +134,8 @@ jobs:
           path: |
             game/smoke_output.txt
             defender_report.txt
+            apply_output.txt
+            apply_errors.txt
 
   store-package:
     name: Microsoft Store package (MSIX)

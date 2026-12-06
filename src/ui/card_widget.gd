@@ -27,6 +27,7 @@ const SPEED_COLORS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow
 # Sky palettes for the art: [top, horizon, glow]
 const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const ArtPack = preload("res://src/content/art_pack.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
@@ -1568,11 +1569,12 @@ static func clear_art_cache():
 # ---------- saved thumbnails (user://art_thumbs) ----------
 # Named after the picture's path, size and change time, so a changed picture gets a new thumbnail. Imported pictures
 # (phones) have no file to stamp, so they carry the game version: a new build that replaces pictures (the themed art
-# of 2026-12-05 did) makes new thumbnails instead of showing the old ones.
+# of 2026-12-05 did) makes new thumbnails instead of showing the old ones. Phones add the installed art pack's id
+# (src/content/art_pack.gd), so a new art download does the same.
 static var _stamps = {}
 static func _thumb_path(path, tier) -> String:
 	if not _stamps.has(path):
-		var stamp = "imported_" + str(ProjectSettings.get_setting("application/config/version", ""))
+		var stamp = "imported_" + str(ProjectSettings.get_setting("application/config/version", "")) + ArtPack.stamp()
 		if FileAccess.file_exists(path):
 			stamp = "%d_%d" % [FileAccess.get_modified_time(path), FileAccess.get_size(path)]
 		_stamps[path] = stamp

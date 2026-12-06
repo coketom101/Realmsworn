@@ -8,6 +8,7 @@ const DeckRules = preload("res://src/content/deck_rules.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const StudioModel = preload("res://src/studio/studio_model.gd")
 const Validator = preload("res://src/content/validator.gd")
+const DeckBanner = preload("res://src/ui/deck_banner.gd")
 
 const POOL_MAX = 150
 const POOL_CARD = Vector2(118, 165)
@@ -51,54 +52,120 @@ func show(page):
 		_list(page)
 
 # ---------- deck list ----------
+# astralab's Deckbuilder: one DECKS panel holding a grid of picture tiles, NEW DECK first; copying another
+# deck and pasting a code sit on the panel's top line.
 func _list(page):
-	var bar = PanelContainer.new()
-	page.add_child(bar)
+	var panel = PanelContainer.new()
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.panel_box())
+	page.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	panel.add_child(v)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	bar.add_child(row)
-	var nb = ui._add_button(row, "New deck", new_deck)
-	UITheme.primary(nb)
-	nb.custom_minimum_size = Vector2(150, 40)
-	ui._add_label(row, "or copy", 13, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	v.add_child(row)
+	var ids = my_deck_ids()
+	var head = ui._add_label(row, "DECKS", 19)
+	UITheme.heading(head, 19, UITheme.GOLD, 4, 700)
+	head.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var count = ui._add_label(row, str(ids.size()), 15, UITheme.DIM)
+	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var spacer = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(spacer)
 	var pick = OptionButton.new()
-	pick.add_theme_font_override("font", ThemeDB.fallback_font)
 	pick.custom_minimum_size = Vector2(240, 36)
 	pick.fit_to_longest_item = false
 	var sources = copy_sources()
-	pick.add_item("Pick a deck to copy")
+	pick.add_item("Copy a deck...")
 	for i in range(sources.size()):
 		pick.add_item(str(ui.db.decks[sources[i]].get("name", sources[i])))
 	pick.item_selected.connect(func(i): if i > 0: copy_deck(sources[i - 1]))
 	row.add_child(pick)
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
 	var code_in = LineEdit.new()
 	code_in.placeholder_text = "Paste a deck code"
 	code_in.text = import_text
-	code_in.custom_minimum_size = Vector2(260, 36)
+	code_in.custom_minimum_size = Vector2(240, 36)
 	code_in.text_changed.connect(func(t): import_text = t)
 	code_in.text_submitted.connect(func(t): import_text = t; import_deck())
 	row.add_child(code_in)
-	ui._add_button(row, "Import", import_deck)
+	ui._add_button(row, "Import", import_deck).custom_minimum_size = Vector2(96, 36)
 	if note != "":
-		ui._add_label(page, note, 14, UITheme.GOLD)
+		ui._add_label(v, note, 14, UITheme.GOLD)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
-	var grid = GridContainer.new()
-	grid.columns = 3
+	v.add_child(scroll)
+	var grid = HFlowContainer.new()
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(grid)
-	var ids = my_deck_ids()
-	if ids.is_empty():
-		ui._add_label(page, "You have no decks of your own yet. Start a new one, copy a starter deck, or paste a deck code.", 15, UITheme.DIM)
+	_new_tile(grid)
 	for id in ids:
 		_tile(grid, id)
+	if ids.is_empty():
+		ui._add_label(v, "You have no decks of your own yet. Start a new one, copy any deck, or paste a deck code.", 14, UITheme.DIM)
+
+const TILE = Vector2(236, 148)
+
+func _tile_style(b, rim, glow):
+	var style = UITheme.glow_box(Color(0.03, 0.05, 0.14, 0.95), rim, glow, 1, 6, 5)
+	style.content_margin_left = 0
+	style.content_margin_right = 0
+	for st in ["normal", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, style)
+	var hot = style.duplicate()
+	hot.border_color = UITheme.GOLD_BRIGHT
+	hot.shadow_color = Color(UITheme.GOLD, 0.25)
+	hot.shadow_size = 10
+	b.add_theme_stylebox_override("hover", hot)
+	b.add_theme_stylebox_override("hover_pressed", hot)
+
+func _new_tile(grid):
+	var b = Button.new()
+	b.name = "NewDeck"
+	b.custom_minimum_size = TILE
+	b.tooltip_text = "Start an empty deck"
+	b.pressed.connect(new_deck)
+	_tile_style(b, Color(0.80, 0.82, 0.92, 0.35), Color(0, 0, 0, 0.4))
+	grid.add_child(b)
+	var plus = PlusRing.new()
+	plus.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plus.anchor_left = 0.5
+	plus.anchor_right = 0.5
+	plus.anchor_top = 0.40
+	plus.anchor_bottom = 0.40
+	plus.offset_left = -18
+	plus.offset_right = 18
+	plus.offset_top = -18
+	plus.offset_bottom = 18
+	b.add_child(plus)
+	var l = ui._add_label(b, "NEW DECK", 14, UITheme.GOLD)
+	UITheme.heading(l, 14, UITheme.GOLD, 4, 700)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.anchor_right = 1
+	l.anchor_top = 0.72
+	l.anchor_bottom = 0.72
+	l.offset_top = -12
+	l.offset_bottom = 12
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+# A champion card's region lives on its champion entry.
+func region_of(card_id) -> String:
+	for cid in ui.db.champions:
+		if str(ui.db.champions[cid].get("card", "")) == card_id:
+			return str(ui.db.champions[cid].get("region", ""))
+	return str(ui.db.cards.get(card_id, {}).get("region", ""))
+
+class PlusRing extends Control:
+	func _draw():
+		var c = size / 2.0
+		var r = min(size.x, size.y) / 2.0 - 1
+		draw_arc(c, r, 0, TAU, 40, Color("#d7b66a"), 1.4, true)
+		draw_line(c - Vector2(r * 0.45, 0), c + Vector2(r * 0.45, 0), Color("#d7b66a"), 1.6, true)
+		draw_line(c - Vector2(0, r * 0.45), c + Vector2(0, r * 0.45), Color("#d7b66a"), 1.6, true)
 
 # Decks you can copy: every loaded deck with cards that isn't already yours, decks with champions first.
 func copy_sources():
@@ -118,54 +185,68 @@ func copy_sources():
 func _tile(grid, id):
 	var d = model().pack["decks"][id]
 	var r = DeckRules.new(ui.db, d)
-	var panel = PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.14, 0.95), UITheme.LINE_BRIGHT, Color(0, 0, 0, 0.4), 1, 8, 4))
-	grid.add_child(panel)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	var art_row = Control.new()
-	art_row.custom_minimum_size = Vector2(0, 84)
-	art_row.clip_contents = true
-	v.add_child(art_row)
-	var champs = []
+	var b = Button.new()
+	b.custom_minimum_size = TILE
+	b.clip_contents = true
+	b.tooltip_text = str(d.get("name", id)) + "\nOpen to edit."
+	b.pressed.connect(edit_deck.bind(id))
+	var ok = r.size() == DeckRules.DECK_SIZE
+	_tile_style(b, Color(0.80, 0.82, 0.92, 0.40), Color(0, 0, 0, 0.45))
+	grid.add_child(b)
+	var arts = []
+	var regions = []
 	for row in r.rows():
-		if ui.db.cards.get(row["id"], {}).get("champion", false) and champs.size() < 2:
-			champs.append(row["id"])
-	for i in range(champs.size()):
-		var art = ui.CardWidget.new()
-		var info = ui._card_info(champs[i])
-		info["art_only"] = true
-		art.setup(info)
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		art.anchor_left = float(i) / champs.size()
-		art.anchor_right = float(i + 1) / champs.size()
-		art.anchor_bottom = 1
-		art_row.add_child(art)
-	if champs.is_empty():
-		var empty = ColorRect.new()
-		empty.color = Color(0.08, 0.08, 0.14)
-		empty.set_anchors_preset(Control.PRESET_FULL_RECT)
-		art_row.add_child(empty)
-	var t = ui._add_label(v, str(d.get("name", id)).to_upper(), 15)
-	UITheme.heading(t, 15, UITheme.TEXT, 2, 700)
+		var c = ui.db.cards.get(row["id"], {})
+		if c.get("champion", false) and arts.size() < 2:
+			arts.append(ui.db.art_file(row["id"]))
+			var reg = region_of(row["id"])
+			if reg != "" and not regions.has(reg):
+				regions.append(reg)
+	var art = DeckBanner.new().setup(arts, regions)
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.offset_left = 1
+	art.offset_top = 1
+	art.offset_right = -1
+	art.offset_bottom = -1
+	b.add_child(art)
+	var t = ui._add_label(b, str(d.get("name", id)).replace(" (starter)", "").replace(" (Starter)", ""), 15)
+	UITheme.heading(t, 15, Color("#f4ecd8"), 1, 700)
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	t.add_theme_constant_override("outline_size", 4)
 	t.autowrap_mode = TextServer.AUTOWRAP_OFF
 	t.clip_text = true
-	var ok = r.size() == DeckRules.DECK_SIZE
-	ui._add_label(v, "%d cards  -  %d champion%s" % [r.size(), r.champion_count(), "" if r.champion_count() == 1 else "s"], 12, UITheme.GOOD if ok else UITheme.DIM)
-	var buttons = HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 6)
-	v.add_child(buttons)
-	var del = null
-	for b in [["Edit", edit_deck.bind(id)], ["Copy", duplicate_deck.bind(id)], ["Sure?" if confirm_delete == id else "Delete", delete_deck.bind(id)]]:
-		del = ui._add_button(buttons, b[0], b[1])
-		del.add_theme_font_override("font", ThemeDB.fallback_font)
-		del.add_theme_font_size_override("font_size", 13)
-		del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		del.custom_minimum_size = Vector2(0, 32)
-	if confirm_delete == id:
-		del.add_theme_color_override("font_color", UITheme.BAD)
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.anchor_right = 1
+	t.anchor_top = 1
+	t.anchor_bottom = 1
+	t.offset_left = 12
+	t.offset_right = -10
+	t.offset_top = -48
+	t.offset_bottom = -26
+	var facts = ui._add_label(b, "%d cards  -  %d champion%s" % [r.size(), r.champion_count(), "" if r.champion_count() == 1 else "s"], 12,
+		UITheme.READY if ok else Color("#d8dcea"))
+	facts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
+	facts.anchor_right = 1
+	facts.anchor_top = 1
+	facts.anchor_bottom = 1
+	facts.offset_left = 12
+	facts.offset_top = -26
+	facts.offset_bottom = -8
+	# copy and delete: small marks in the top left corner (the tile itself opens the deck)
+	var tools = HBoxContainer.new()
+	tools.add_theme_constant_override("separation", 4)
+	tools.position = Vector2(6, 6)
+	b.add_child(tools)
+	for m in [["Copy", duplicate_deck.bind(id)], ["Sure?" if confirm_delete == id else "Delete", delete_deck.bind(id)]]:
+		var tb = ui._add_button(tools, m[0], m[1])
+		tb.add_theme_font_override("font", ThemeDB.fallback_font)
+		tb.add_theme_font_size_override("font_size", 11)
+		tb.custom_minimum_size = Vector2(0, 24)
+		tb.add_theme_stylebox_override("normal", UITheme.box(Color(0.02, 0.03, 0.10, 0.82), Color(0.80, 0.82, 0.92, 0.30), 1, 3))
+		if m[0] == "Sure?":
+			tb.add_theme_color_override("font_color", UITheme.BAD)
 
 # ---------- editor ----------
 func _editor(page):
@@ -175,7 +256,8 @@ func _editor(page):
 	page.add_child(body)
 	_pool(body)
 	_deck_holder = PanelContainer.new()
-	_deck_holder.custom_minimum_size = Vector2(350, 0)
+	_deck_holder.custom_minimum_size = Vector2(380, 0)
+	_deck_holder.add_theme_stylebox_override("panel", UITheme.panel_box())
 	body.add_child(_deck_holder)
 	_deck_panel()
 
@@ -255,39 +337,44 @@ func pool_filtered():
 	var f = {"text": filters["text"], "costs": filters["costs"], "kinds": filters["kinds"], "collectible": "collectible"}
 	return lib.filtered(f).filter(func(id): return rules.in_pool(id))
 
+# astralab's deck column: CARDS n/40 on top, the list as picture strips, then the deck's numbers
+# (count of each card type, regions, and the cost curve) and the buttons.
 func _deck_panel():
 	for c in _deck_holder.get_children():
 		c.queue_free()
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 8)
 	_deck_holder.add_child(v)
 	var name_edit = LineEdit.new()
 	name_edit.text = str(rules.deck.get("name", ""))
 	name_edit.placeholder_text = "Deck name"
 	name_edit.max_length = 60
+	name_edit.add_theme_font_override("font", UITheme.display(600, 1))
+	name_edit.add_theme_font_size_override("font_size", UITheme.fs(16))
 	name_edit.text_changed.connect(func(t): rules.deck["name"] = t)
 	v.add_child(name_edit)
 	var n = rules.size()
 	var counts = HBoxContainer.new()
 	v.add_child(counts)
-	ui._add_label(counts, "%d / %d cards" % [n, DeckRules.DECK_SIZE], 15, UITheme.GOOD if n == DeckRules.DECK_SIZE else UITheme.TEXT)
+	var head = ui._add_label(counts, "CARDS", 15)
+	UITheme.heading(head, 15, UITheme.GOLD, 3, 700)
 	var gap = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	counts.add_child(gap)
-	ui._add_label(counts, "%d / %d champions" % [rules.champion_count(), DeckRules.MAX_CHAMPIONS], 13, UITheme.DIM)
-	v.add_child(curve_chart(rules.curve()))
+	ui._add_label(counts, "%d / %d" % [n, DeckRules.DECK_SIZE], 15, UITheme.READY if n == DeckRules.DECK_SIZE else UITheme.TEXT)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 2)
+	list.add_theme_constant_override("separation", 3)
 	scroll.add_child(list)
 	if rules.rows().is_empty():
 		ui._add_label(list, "Click cards on the left to add them.", 13, UITheme.DIM)
 	for r in rules.rows():
 		_deck_row(list, r)
+	v.add_child(_stats_box())
 	if note != "":
 		ui._add_label(v, note, 13, UITheme.GOLD)
 	if code != "":
@@ -301,38 +388,128 @@ func _deck_panel():
 	v.add_child(buttons)
 	var save_b = ui._add_button(buttons, "Save", save)
 	UITheme.primary(save_b)
-	save_b.custom_minimum_size = Vector2(96, 38)
+	save_b.custom_minimum_size = Vector2(110, 40)
 	save_b.disabled = not rules.can_save()
-	ui._add_button(buttons, "Deck code", export_deck)
-	ui._add_button(buttons, "Done", close_editor)
+	for x in [["Deck code", export_deck], ["Done", close_editor]]:
+		var xb = ui._add_button(buttons, x[0], x[1])
+		xb.custom_minimum_size = Vector2(0, 40)
+		xb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+const ROW_H = 34
 
 func _deck_row(list, r):
 	var c = ui.db.cards.get(r["id"], {})
-	var row = PanelContainer.new()
 	var champ = c.get("champion", false)
-	row.add_theme_stylebox_override("panel", UITheme.box(Color(0.10, 0.08, 0.04, 0.9) if champ else Color(0.04, 0.06, 0.16, 0.9),
-		UITheme.GOLD_DIM if champ else UITheme.LINE, 1, 5))
+	var row = Button.new()
+	row.custom_minimum_size = Vector2(0, ROW_H)
+	row.clip_contents = true
+	row.tooltip_text = str(c.get("name", r["id"])) + "\nClick to take one out."
+	row.pressed.connect(remove_card.bind(r["id"]))
+	row.set_meta("zoom_card", r["id"])
+	var rim = Color(UITheme.GOLD, 0.75) if champ else Color(0.80, 0.82, 0.92, 0.22)
+	var style = UITheme.box(Color(0.03, 0.05, 0.14, 0.95), rim, 1, 4)
+	for st in ["normal", "pressed", "focus"]:
+		row.add_theme_stylebox_override(st, style)
+	var hot = style.duplicate()
+	hot.border_color = UITheme.GOLD_BRIGHT
+	row.add_theme_stylebox_override("hover", hot)
+	row.add_theme_stylebox_override("hover_pressed", hot)
 	list.add_child(row)
+	var art = DeckBanner.new()
+	art.strip = true
+	art.setup([ui.db.art_file(r["id"])])
+	art.anchor_left = 0.30
+	art.anchor_right = 1
+	art.anchor_bottom = 1
+	art.offset_top = 1
+	art.offset_bottom = -1
+	art.offset_right = -1
+	row.add_child(art)
 	var h = HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.set_anchors_preset(Control.PRESET_FULL_RECT)
+	h.offset_left = 4
+	h.offset_right = -4
+	h.add_theme_constant_override("separation", 8)
 	row.add_child(h)
-	var cost = ui._add_label(h, str(int(c.get("cost", 0))), 15, Color(0.55, 0.8, 1.0))
-	cost.custom_minimum_size = Vector2(20, 0)
-	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var nm = ui._add_label(h, str(c.get("name", r["id"])), 13, UITheme.GOLD_BRIGHT if champ else UITheme.TEXT)
+	var gem = CostGem.new()
+	gem.cost = int(c.get("cost", 0))
+	gem.custom_minimum_size = Vector2(26, 0)
+	gem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(gem)
+	var nm = ui._add_label(h, str(c.get("name", r["id"])), 14, UITheme.GOLD_BRIGHT if champ else Color("#eef0f8"))
+	UITheme.heading(nm, 14, UITheme.GOLD_BRIGHT if champ else Color("#eef0f8"), 1, 600)
+	nm.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	nm.add_theme_constant_override("outline_size", 4)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nm.clip_text = true
-	ui._add_label(h, "x%d" % r["n"], 13, UITheme.DIM)
-	for pm in [["-", remove_card.bind(r["id"])], ["+", add_card.bind(r["id"])]]:
-		var b = ui._add_button(h, pm[0], pm[1])
-		b.custom_minimum_size = Vector2(26, 24)
-		b.add_theme_font_override("font", ThemeDB.fallback_font)
+	nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var plus = ui._add_button(h, "+", add_card.bind(r["id"]))
+	plus.custom_minimum_size = Vector2(24, 24)
+	plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	plus.add_theme_font_override("font", ThemeDB.fallback_font)
+	plus.tooltip_text = "Add one more"
+	var num = ui._add_label(h, "x%d" % r["n"], 13, UITheme.GOLD_BRIGHT)
+	num.custom_minimum_size = Vector2(28, 0)
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.add_theme_stylebox_override("normal", UITheme.box(Color(0.02, 0.03, 0.10, 0.85), Color(UITheme.GOLD, 0.45), 1, 3))
+	num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-# Eight bars for costs 0 to 7+, scaled to the tallest.
+# The cost in a small blue gem at the start of a deck row.
+class CostGem extends Control:
+	var cost = 0
+	func _draw():
+		var c = size / 2.0
+		var r = min(size.x, size.y) / 2.0 - 2
+		draw_circle(c, r, Color("#1b3f8f"))
+		draw_arc(c, r, 0, TAU, 32, Color("#9cc4ff"), 1.4, true)
+		var f = preload("res://src/ui/ui_theme.gd").display(700, 0)
+		var t = str(cost)
+		var fs = 14
+		var w = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2(c.x - w / 2.0, c.y + fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+
+# Counts of each card type (champions, units, spells, landmarks, equipment), then the cost curve.
+func type_counts() -> Array:
+	var out = [0, 0, 0, 0, 0]
+	for r in rules.rows():
+		var c = ui.db.cards.get(r["id"], {})
+		var i = 0 if c.get("champion", false) else ["unit", "spell", "landmark", "equipment"].find(str(c.get("type", "unit"))) + 1
+		if i >= 1 or c.get("champion", false):
+			out[max(i, 0)] += int(r["n"])
+	return out
+
+func _stats_box():
+	var box = PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UITheme.box(Color(0.02, 0.03, 0.10, 0.9), Color(0.80, 0.82, 0.92, 0.25), 1, 6))
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	box.add_child(v)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	v.add_child(row)
+	var counts = type_counts()
+	var names = ["CHAMPIONS", "UNITS", "SPELLS", "LANDMARKS", "EQUIPMENT"]
+	for i in range(names.size()):
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 0)
+		row.add_child(col)
+		var num = ui._add_label(col, str(counts[i]), 20, Color("#eef0f8"))
+		UITheme.heading(num, 20, Color("#eef0f8"), 0, 700)
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var cap = ui._add_label(col, names[i], 9, UITheme.DIM)
+		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cap.add_theme_constant_override("outline_size", 0)
+	v.add_child(curve_chart(rules.curve()))
+	return box
+
+# Eight bars for costs 0 to 7+, scaled to the tallest (astralab's blue curve).
 func curve_chart(counts):
 	var box = HBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	box.custom_minimum_size = Vector2(0, 74)
+	box.add_theme_constant_override("separation", 6)
+	box.custom_minimum_size = Vector2(0, 70)
 	var top = 1
 	for n in counts:
 		top = max(top, n)
@@ -347,8 +524,8 @@ func curve_chart(counts):
 		space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		col.add_child(space)
 		var bar = ColorRect.new()
-		bar.color = Color(UITheme.GOLD, 0.85)
-		bar.custom_minimum_size = Vector2(0, max(2.0, 40.0 * counts[i] / top))
+		bar.color = Color("#3f7fe0") if counts[i] > 0 else Color(0.80, 0.82, 0.92, 0.15)
+		bar.custom_minimum_size = Vector2(0, max(2.0, 38.0 * counts[i] / top))
 		col.add_child(bar)
 		var lab = ui._add_label(col, "7+" if i == 7 else str(i), 10, UITheme.FAINT)
 		lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

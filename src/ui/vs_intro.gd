@@ -1,0 +1,335 @@
+extends Control
+# The VS intro before a battle (Realmsworn 2.0, astralab's layout and timings, our own drawing): the screen
+# splits into two halves with a gold seam, each half showing its side's region picture, its name, region
+# badges and its two champions; a VS diamond lands on the seam and GOES FIRST pops under whoever attacks first.
+# After about five seconds (or a click) the halves slide away. Timings: docs/designs/astralab_ui_research.md.
+#
+#   plan(db, info, first) -> pure data for each side {name, deck, champions, regions, picture} (tested)
+#   setup(ui, info, first) builds it; play() runs the animation (only inside the scene tree).
+const UITheme = preload("res://src/ui/ui_theme.gd")
+const CardWidget = preload("res://src/ui/card_widget.gd")
+const DeckBanner = preload("res://src/ui/deck_banner.gd")
+const RegionArt = preload("res://src/content/region_art.gd")
+const Motion = preload("res://src/ui/astral_motion.gd")
+
+const HOLD = 5.0          # astralab starts leaving after about five seconds
+const LEAVE = 0.75
+const SIDE_TINT = [Color(0.95, 0.80, 0.50), Color(0.62, 0.78, 1.0)]
+
+var sides = []            # plan() output
+var first = 0
+var halves = []
+var pictures = []
+var names = []
+var badges = []
+var cards = []
+var first_pill = null
+var seam = null
+var diamond = null
+var _leaving = false
+var _ui = null            # the game (main.gd), for its sounds
+
+# What each side shows. info = {"names": [a, b], "decks": [id, id]} as Play local sets main.intro, or
+# {"sides": [{name, label, cards | deck, picture}, ...]} for adventure battles (main._run_intro): champions and
+# regions come from the side's cards, the picture from its first region unless the side names one.
+static func plan(db, info: Dictionary, first_side: int) -> Array:
+	var out = []
+	var regions_of = {}
+	for cid in db.champions:
+		regions_of[str(db.champions[cid].get("card", ""))] = str(db.champions[cid].get("region", ""))
+	for side in range(2):
+		var given = info["sides"][side] if info.has("sides") and info["sides"].size() > side else {}
+		var deck_id = str(given.get("deck", info.get("decks", ["", ""])[side])) if not given.has("cards") else ""
+		var deck = db.decks.get(deck_id, {})
+		var cards_in = []
+		if given.has("cards"):
+			for c in given["cards"]:
+				var b = db.base_of(str(c))
+				if not cards_in.has(b):
+					cards_in.append(b)
+		else:
+			cards_in = deck.get("cards", {}).keys()
+			cards_in.sort()
+		var champs = []
+		for c in given.get("champions", []):
+			if db.cards.has(c) and not champs.has(c):
+				champs.append(c)
+		for c in cards_in:
+			if db.cards.has(c) and db.cards[c].get("champion", false) and champs.size() < 2 and not champs.has(c):
+				champs.append(c)
+		if champs.is_empty():   # a deck with no champion (most adventure foes) shows its two biggest units
+			var units = cards_in.filter(func(c): return db.cards.has(c) and str(db.cards[c].get("type", "")) == "unit")
+			units.sort_custom(func(a, b): return [int(db.cards[a].get("cost", 0)), a] > [int(db.cards[b].get("cost", 0)), b])
+			champs = units.slice(0, 2)
+		var regions = []
+		for c in champs:
+			var r = regions_of.get(c, str(db.cards[c].get("region", "")))
+			if r != "" and not regions.has(r):
+				regions.append(r)
+		var picture = str(given.get("picture", ""))
+		if picture == "" and not regions.is_empty():
+			picture = RegionArt.find(regions[0], 1 + side)
+		if picture == "" and not champs.is_empty():
+			picture = db.art_file(champs[0])
+		var nm = str(given.get("name", info.get("names", ["Player 1", "Player 2"])[side]))
+		out.append({"name": nm, "deck": str(given.get("label", deck.get("name", deck_id))),
+			"champions": champs, "regions": regions, "picture": picture, "first": side == first_side})
+	return out
+
+func setup(ui, info: Dictionary, first_side: int) -> Control:
+	name = "VsIntro"
+	_ui = ui
+	first = first_side
+	sides = plan(ui.db, info, first_side)
+	z_index = 50
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var w = max(size.x, 1.0)
+	var h = max(size.y, 1.0)
+	for s in range(2):
+		var half = Control.new()
+		half.name = "Half%d" % s
+		half.clip_contents = true
+		half.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		half.size = Vector2(w / 2.0, h)
+		half.position = Vector2(s * w / 2.0, 0)
+		add_child(half)
+		halves.append(half)
+		var pic = Picture.new()
+		pic.path = sides[s]["picture"]
+		pic.size = half.size
+		pic.pivot_offset = half.size / 2.0
+		pic.toward_seam = 1.0 if s == 0 else -1.0
+		half.add_child(pic)
+		pictures.append(pic)
+		var cx = w / 4.0
+		var nm = ui._add_label(half, sides[s]["name"].to_upper(), 46)
+		UITheme.heading(nm, 46, Color("#f3e6c4") if s == 0 else Color("#e6ecf8"), 4, 700)
+		nm.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+		nm.add_theme_constant_override("outline_size", 6)
+		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
+		nm.clip_text = true
+		nm.size = Vector2(w / 2.0 - 40, 64)
+		nm.position = Vector2(20, h * 0.20)
+		names.append(nm)
+		var bd = Badges.new()
+		bd.regions = sides[s]["regions"]
+		bd.size = Vector2(w / 2.0, 30)
+		bd.position = Vector2(0, h * 0.20 + 70)
+		bd.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		half.add_child(bd)
+		badges.append(bd)
+		var ch = sides[s]["champions"]
+		var ch_h = clamp(h * 0.36, 160.0, 420.0)
+		var ch_w = ch_h * 0.46
+		var gap = 12.0
+		var row_w = ch.size() * ch_w + max(ch.size() - 1, 0) * gap
+		var side_cards = []
+		for i in range(ch.size()):
+			var holder = Control.new()
+			holder.size = Vector2(ch_w, ch_h + 26)
+			holder.pivot_offset = Vector2(ch_w / 2.0, ch_h / 2.0)
+			holder.position = Vector2(cx - row_w / 2.0 + i * (ch_w + gap), h * 0.20 + 112)
+			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			half.add_child(holder)
+			var card = CardWidget.new()
+			var cinfo = ui._card_info(ch[i])
+			cinfo["art_only"] = true
+			card.setup(cinfo)
+			card.size = Vector2(ch_w, ch_h)
+			card.custom_minimum_size = card.size
+			card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.add_child(card)
+			var rim = Rim.new()
+			rim.size = card.size
+			rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.add_child(rim)
+			var cn = ui._add_label(holder, str(ui.db.cards[ch[i]].get("name", "")).to_upper(), 11, Color("#c9cfe2"))
+			UITheme.heading(cn, 11, Color("#c9cfe2"), 2, 600)
+			cn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			cn.autowrap_mode = TextServer.AUTOWRAP_OFF
+			cn.clip_text = true
+			cn.size = Vector2(ch_w + 90, 20)
+			cn.position = Vector2(-45, ch_h + 6)
+			cn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			side_cards.append(holder)
+		cards.append(side_cards)
+		if sides[s]["first"]:
+			first_pill = Pill.new()
+			first_pill.name = "GoesFirst"
+			first_pill.text = "GOES FIRST"
+			first_pill.size = Vector2(130, 28)
+			first_pill.pivot_offset = first_pill.size / 2.0
+			first_pill.position = Vector2(cx - 65, h * 0.20 + 112 + ch_h + 40)
+			first_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			half.add_child(first_pill)
+	seam = Seam.new()
+	seam.size = Vector2(24, h)
+	seam.position = Vector2(w / 2.0 - 12, 0)
+	seam.pivot_offset = Vector2(12, h / 2.0)
+	seam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(seam)
+	diamond = Diamond.new()
+	diamond.name = "VsDiamond"
+	diamond.size = Vector2(112, 112)
+	diamond.pivot_offset = diamond.size / 2.0
+	diamond.position = Vector2(w / 2.0 - 56, h * 0.5 - 56)
+	diamond.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(diamond)
+	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
+	return self
+
+# The arrival, the hold and the exit (astralab's numbers).
+func play():
+	if not is_inside_tree():
+		return
+	var w = size.x
+	var t = create_tween().set_parallel(true)
+	Motion.prop(t, halves[0], "position", Vector2(-w / 2.0, 0), Vector2.ZERO, 0.6, Motion.SLIDE_IN)
+	Motion.prop(t, halves[1], "position", Vector2(w, 0), Vector2(w / 2.0, 0), 0.6, Motion.SLIDE_IN)
+	for p in pictures:
+		Motion.prop(t, p, "scale", Vector2(1.12, 1.12), Vector2.ONE, 7.0, Motion.SLIDE_IN)
+	Motion.prop(t, seam, "scale", Vector2(1, 0), Vector2.ONE, 0.5, Motion.SLIDE_IN, 0.25)
+	diamond.modulate.a = 0.0
+	t.tween_property(diamond, "modulate:a", 1.0, 0.2).set_delay(0.45)
+	Motion.prop(t, diamond, "scale", Vector2(2.2, 2.2), Vector2.ONE, 0.45, Motion.OVERSHOOT, 0.45)
+	for nm in names:
+		nm.modulate.a = 0.0
+		t.tween_property(nm, "modulate:a", 1.0, 0.5).set_delay(0.45)
+		Motion.prop(t, nm, "position", nm.position + Vector2(0, 18), nm.position, 0.5, Motion.SLIDE_IN, 0.45)
+	for b in badges:
+		b.modulate.a = 0.0
+		t.tween_property(b, "modulate:a", 1.0, 0.4).set_delay(0.6)
+	for side_cards in cards:
+		for i in range(side_cards.size()):
+			var c = side_cards[i]
+			c.modulate.a = 0.0
+			t.tween_property(c, "modulate:a", 1.0, 0.3).set_delay(0.8 + i * 0.08)
+			Motion.prop(t, c, "scale", Vector2(0.86, 0.86), Vector2.ONE, 0.55, Motion.OVERSHOOT, 0.8 + i * 0.08)
+	if first_pill != null:
+		first_pill.modulate.a = 0.0
+		t.tween_property(first_pill, "modulate:a", 1.0, 0.2).set_delay(1.5)
+		Motion.prop(t, first_pill, "scale", Vector2(0.6, 0.6), Vector2.ONE, 0.45, Motion.OVERSHOOT, 1.5)
+	# sounds: the halves sweep in, the diamond lands, the cards rise, GOES FIRST pops
+	for cue in [[0.0, "vs_whoosh"], [0.45, "vs_impact"], [0.8, "rise"], [1.5, "kw_pop"]]:
+		t.tween_callback(_sfx.bind(cue[1])).set_delay(cue[0])
+	# its own timer: the 7 s picture zoom in the tween above must not hold the exit back
+	create_tween().tween_callback(leave.bind(false)).set_delay(HOLD)
+
+func _sfx(sound_name):
+	if _ui != null and is_instance_valid(_ui) and _ui.has_method("sfx"):
+		_ui.sfx(sound_name)
+
+# The halves slide back out the way they came (a click hurries it).
+func leave(hurry: bool):
+	if _leaving or not is_inside_tree():
+		if not is_inside_tree():
+			queue_free()
+		return
+	_leaving = true
+	_sfx("vs_whoosh")
+	var w = size.x
+	var d = 0.3 if hurry else LEAVE
+	var t = create_tween().set_parallel(true)
+	Motion.prop(t, halves[0], "position", halves[0].position, Vector2(-w / 2.0, 0), d, Motion.SLIDE_OUT)
+	Motion.prop(t, halves[1], "position", halves[1].position, Vector2(w, 0), d, Motion.SLIDE_OUT)
+	t.tween_property(diamond, "modulate:a", 0.0, d * 0.6)
+	t.tween_property(seam, "modulate:a", 0.0, d * 0.6)
+	t.chain().tween_callback(queue_free)
+
+# A side's region picture, covering its half, dark toward the bottom and the seam.
+class Picture extends Control:
+	var path = ""
+	var toward_seam = 1.0
+	var _tex = null
+	var _tries = 0
+	func _ready():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_process(path != "")
+	func _process(_d):
+		_tries += 1
+		_tex = CardWidget.card_texture(path, 1152.0, true)
+		if _tex != null or _tries > 600:
+			set_process(false)
+			queue_redraw()
+	func _draw():
+		draw_rect(Rect2(Vector2.ZERO, size), Color("#0b1030"))
+		if _tex != null:
+			var ts = _tex.get_size()
+			var k = max(size.x / ts.x, size.y / ts.y)
+			var src = size / k
+			draw_texture_rect_region(_tex, Rect2(Vector2.ZERO, size), Rect2((ts - src) / 2.0, src))
+		var w = size.x
+		var h = size.y
+		var dark = Color(0.02, 0.03, 0.09)
+		draw_rect(Rect2(Vector2.ZERO, size), Color(dark, 0.18))
+		draw_polygon(PackedVector2Array([Vector2(0, h * 0.55), Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)]),
+			PackedColorArray([Color(dark, 0), Color(dark, 0), Color(dark, 0.85), Color(dark, 0.85)]))
+		var edge = w if toward_seam > 0 else 0.0
+		var inner = w * 0.7 if toward_seam > 0 else w * 0.3
+		draw_polygon(PackedVector2Array([Vector2(inner, 0), Vector2(edge, 0), Vector2(edge, h), Vector2(inner, h)]),
+			PackedColorArray([Color(dark, 0), Color(dark, 0.45), Color(dark, 0.45), Color(dark, 0)]))
+
+# The gold seam between the halves: a bright core in a soft glow.
+class Seam extends Control:
+	func _draw():
+		var c = size.x / 2.0
+		for i in range(5):
+			var wdt = 2.0 + i * 4.0
+			draw_rect(Rect2(c - wdt / 2.0, 0, wdt, size.y), Color(0.95, 0.80, 0.45, 0.10 - i * 0.015))
+		draw_rect(Rect2(c - 1.0, 0, 2.0, size.y), Color("#f0d58a"))
+
+# The VS mark: a square turned 45 degrees, dark inside, a gold rim.
+class Diamond extends Control:
+	func _draw():
+		var c = size / 2.0
+		var r = min(size.x, size.y) / 2.0 - 6.0
+		var pts = PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+		var glow = PackedVector2Array([c + Vector2(0, -r - 5), c + Vector2(r + 5, 0), c + Vector2(0, r + 5), c + Vector2(-r - 5, 0)])
+		draw_colored_polygon(glow, Color(0.95, 0.80, 0.45, 0.18))
+		draw_colored_polygon(pts, Color("#0d1236"))
+		var rim = pts.duplicate()
+		rim.append(pts[0])
+		draw_polyline(rim, Color("#e3bf6c"), 2.4, true)
+		var inner = PackedVector2Array()
+		for p in pts:
+			inner.append(c + (p - c) * 0.84)
+		inner.append(inner[0])
+		draw_polyline(inner, Color(0.89, 0.75, 0.42, 0.45), 1.0, true)
+		var f = UITheme.display(700, 0)
+		var fs = int(r * 0.62)
+		var tw = f.get_string_size("VS", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2(c.x - tw / 2.0, c.y + fs * 0.36), "VS", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f3e6c4"))
+
+# A thin gold frame around a champion picture.
+class Rim extends Control:
+	func _draw():
+		draw_rect(Rect2(Vector2.ZERO, size), Color("#d9b768"), false, 2.0)
+		draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), Color(0.85, 0.72, 0.42, 0.35), false, 1.0)
+
+# Region badges in a centred row.
+class Badges extends Control:
+	var regions = []
+	func _draw():
+		var r = 13.0
+		var n = regions.size()
+		for i in range(n):
+			var cx = size.x / 2.0 + (i - (n - 1) / 2.0) * (r * 2 + 10)
+			DeckBanner.region_badge(self, Vector2(cx, size.y / 2.0), r, str(regions[i]))
+
+# GOES FIRST: a dark pill with a gold rim.
+class Pill extends Control:
+	var text = ""
+	func _draw():
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color("#151a3c")
+		box.border_color = Color("#d9b768")
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(int(size.y / 2))
+		box.shadow_color = Color(0.95, 0.8, 0.45, 0.25)
+		box.shadow_size = 6
+		draw_style_box(box, Rect2(Vector2.ZERO, size))
+		var f = UITheme.display(700, 3)
+		var fs = 12
+		var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2((size.x - tw) / 2.0, size.y / 2.0 + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f0d58a"))

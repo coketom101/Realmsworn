@@ -15,7 +15,8 @@ const HIT_STOP_MIN = 4      # a hit this big on a unit freezes the action for a 
 const NEXUS_STOP_MIN = 3    # the same for Nexus damage
 const HIT_STOP = 0.07       # seconds the action freezes
 const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
-const ROUND_BANNER = 1.3    # seconds the round banner stays up
+const ROUND_BANNER = 1.7    # seconds the round banner stays up (astralab's 1.7 s)
+const DRAW_FLIGHT = 0.52   # a drawn card flying from the deck to the hand (astralab's 0.52 s)
 const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target
 const PILE_SHOWN = 3        # card faces shown when cards are discarded, burned or shuffled in (the count says the rest)
 # What a unit that changes sides or stats says over itself: engine fx "turn" how -> [words, colour]
@@ -24,6 +25,7 @@ const TURN_WORDS = {"seize": ["SEIZED", [1.0, 0.5, 0.85]], "cross": ["CROSSES OV
 const ZAP_MAX = 12          # at most this many such bolts in one move (a board-wide burn shows a dozen, not fifty)
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
+const Motion = preload("res://src/ui/astral_motion.gd")
 const Moments = preload("res://src/ui/keyword_moments.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 
@@ -461,7 +463,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					Juice.shatter(layer, r, col, float(s["at"]) + 0.06, int(s["uid"]), 1.5)
 				continue
 			if ghost != null:
-				_fall(layer, ghost, r, s.get("fall", false), float(s["at"]))
+				_fall(layer, ghost, r, s.get("fall", false), float(s["at"]), int(s.get("side", 0)))
 				ghosts[s["uid"]] = ghost
 			if s.get("fall", false):
 				Juice.shatter(layer, r, Color(1.0, 0.6, 0.3) if s["side"] == 1 else Color(0.55, 0.75, 1.0), float(s["at"]) + 0.06, int(s["uid"]))
@@ -947,6 +949,8 @@ static func _shake(w, at, strength = 1.0):
 		t.tween_property(w, "position", home + Vector2(dx * strength, 0), 0.04)
 	t.tween_property(w, "position", home, 0.05)
 
+const LAND_TIME = 0.4    # a played unit dropping onto the table (astralab's 0.4 s)
+const LAND_BURST = 0.52  # and the ring of dust as it lands
 static func _arrive(w, side, fly, at, layer = null):
 	var home = w.position
 	w.modulate.a = 0.0
@@ -961,20 +965,24 @@ static func _arrive(w, side, fly, at, layer = null):
 		w.z_index = 6
 		t.tween_property(w, "modulate:a", 1.0, 0.08)
 		t.set_parallel(true)
-		t.tween_property(w, "position", home, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		t.tween_property(w, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_property(w, "position", home, LAND_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_property(w, "scale", Vector2.ONE, LAND_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		t.chain().tween_callback(func():
 			w.z_index = 0
 			if layer != null and is_instance_valid(layer) and is_instance_valid(w):
 				var c = w.get_global_rect().get_center()
-				_burst(layer, c + Vector2(0, w.size.y * 0.3 * (1 if side == 0 else -1)), Color(0.75, 0.82, 1.0) if side == 0 else Color(1.0, 0.72, 0.6), 0.0, 1.0)
+				_burst(layer, c + Vector2(0, w.size.y * 0.3 * (1 if side == 0 else -1)), Color(0.75, 0.82, 1.0) if side == 0 else Color(1.0, 0.72, 0.6), 0.0, 1.0, LAND_BURST)
 				_quake(layer.get_parent(), 2.0, 0.0))
 		t.chain().tween_property(w, "scale", Vector2(1.05, 0.95), 0.05)
 		t.chain().tween_property(w, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:
 		t.tween_property(w, "modulate:a", 1.0, 0.22)
 
-static func _fall(layer, ghost, rect, fall, at):
+# A unit that dies flares red, then (full effects) shrinks away toward its owner's side, as astralab's 0.55 s
+# death that ends at about a fifth of its size.
+const DEATH_TIME = 0.55
+const DEATH_SCALE = 0.19
+static func _fall(layer, ghost, rect, fall, at, side = 0):
 	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(ghost)
 	ghost.global_position = rect.position
@@ -984,11 +992,14 @@ static func _fall(layer, ghost, rect, fall, at):
 	t.tween_interval(at)
 	t.tween_property(ghost, "modulate", Color(2.0, 0.6, 0.5, 1.0), 0.08)
 	t.set_parallel(true)
-	t.tween_property(ghost, "modulate", Color(0.4, 0.3, 0.35, 0.0), 0.45).set_delay(0.08)
 	if fall:
-		t.tween_property(ghost, "scale", Vector2(0.72, 0.72), 0.45).set_delay(0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		t.tween_property(ghost, "rotation_degrees", 9.0, 0.45).set_delay(0.08)
-		t.tween_property(ghost, "position:y", ghost.position.y + 26, 0.45).set_delay(0.08)
+		var drift = Vector2(0, 70 if side == 0 else -70)
+		Motion.prop(t, ghost, "scale", Vector2.ONE, Vector2.ONE * DEATH_SCALE, DEATH_TIME, Motion.SLIDE_OUT, 0.08)
+		Motion.prop(t, ghost, "position", ghost.position, ghost.position + drift, DEATH_TIME, Motion.SLIDE_OUT, 0.08)
+		t.tween_property(ghost, "rotation_degrees", 14.0 if side == 0 else -14.0, DEATH_TIME).set_delay(0.08)
+		t.tween_property(ghost, "modulate", Color(0.4, 0.3, 0.35, 0.0), DEATH_TIME).set_delay(0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	else:
+		t.tween_property(ghost, "modulate", Color(0.4, 0.3, 0.35, 0.0), 0.45).set_delay(0.08)
 	t.chain().tween_callback(ghost.queue_free)
 
 static func _show_cast(layer, card, side, at, center, start = Rect2()):
@@ -1015,7 +1026,7 @@ static func _show_cast(layer, card, side, at, center, start = Rect2()):
 	t.chain().tween_property(card, "modulate:a", 0.0, 0.25)
 	t.chain().tween_callback(card.queue_free)
 
-static func _burst(layer, at_pos, color, delay, size_mul = 1.0):
+static func _burst(layer, at_pos, color, delay, size_mul = 1.0, dur = 0.35):
 	if not flashes:
 		return
 	var b = Burst.new()
@@ -1029,8 +1040,8 @@ static func _burst(layer, at_pos, color, delay, size_mul = 1.0):
 	t.tween_interval(delay)
 	t.tween_property(b, "modulate:a", 1.0, 0.04)
 	t.set_parallel(true)
-	t.tween_property(b, "grow", 1.0, 0.35).set_delay(0.04).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	t.tween_property(b, "modulate:a", 0.0, 0.35).set_delay(0.04)
+	t.tween_property(b, "grow", 1.0, dur).set_delay(0.04).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "modulate:a", 0.0, dur).set_delay(0.04)
 	t.chain().tween_callback(b.queue_free)
 
 # An expanding ring with a soft glow, for hits.
@@ -1070,11 +1081,33 @@ static func _draw_in(w, from_rect, at, fly):
 	t.tween_callback(func():
 		w.z_index = 8
 		w.modulate.a = 1.0)
-	t.set_parallel(true)
-	t.tween_property(w, "position", home, 0.34).from(start).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	t.tween_property(w, "scale", Vector2.ONE, 0.34).from(Vector2(0.35, 0.35)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_property(w, "rotation_degrees", rot, 0.34).from(-25.0)
-	t.chain().tween_callback(func(): w.z_index = 0)
+	# astralab's draw: 0.52 s on its flight curve, the card turning over on the way (its back shows until it is
+	# edge-on, then its face)
+	var face_down = "info" in w and typeof(w.info) == TYPE_DICTIONARY and not w.info.get("back", false)
+	t.tween_method(func(k):
+		if not is_instance_valid(w):
+			return
+		var e = Motion.curve_at(k, Motion.FLIGHT)
+		w.position = start.lerp(home, e)
+		w.rotation_degrees = lerp(-25.0, rot, e)
+		var grow = lerp(0.35, 1.0, e)
+		var turn = abs(cos(PI * clamp(k * 1.6, 0.0, 1.0)))   # edge-on at about a third of the way
+		w.scale = Vector2(grow * max(turn, 0.02), grow)
+		if face_down:
+			var back = k < 0.31
+			if bool(w.info.get("back", false)) != back:
+				if back:
+					w.info["back"] = true
+				else:
+					w.info.erase("back")
+				w.queue_redraw(), 0.0, 1.0, DRAW_FLIGHT)
+	t.tween_callback(func():
+		if is_instance_valid(w):
+			w.z_index = 0
+			w.scale = Vector2.ONE
+			if face_down:
+				w.info.erase("back")
+				w.queue_redraw())
 
 # A card played from your hand arcs from where it left the hand to its slot on the board, then lands with a thud.
 static func _arrive_from(layer, w, from_rect, at):
@@ -1098,7 +1131,7 @@ static func _arrive_from(layer, w, from_rect, at):
 	t.tween_callback(func():
 		w.z_index = 0
 		if is_instance_valid(layer):
-			_burst(layer, w.get_global_rect().get_center() + Vector2(0, w.size.y * 0.35), Color(0.75, 0.82, 1.0), 0.0, 1.1)
+			_burst(layer, w.get_global_rect().get_center() + Vector2(0, w.size.y * 0.35), Color(0.75, 0.82, 1.0), 0.0, 1.1, LAND_BURST)
 			_quake(layer.get_parent(), 3.0, 0.0))
 	t.tween_property(w, "scale", Vector2(1.04, 0.96), 0.06)
 	t.tween_property(w, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -1189,12 +1222,18 @@ static func _round_banner(layer, round_num, side, at, slide, center):
 	var home = b.position
 	if slide:
 		b.position = home + Vector2(-60, 0)
+	b.pivot_offset = b.size / 2
 	var t = _tween(b)
 	t.tween_interval(at)
 	t.set_parallel(true)
+	# astralab's round title: the letters close up (wide spacing to tight) while the banner grows from 0.85
 	t.tween_property(b, "modulate:a", 1.0, 0.18)
 	t.tween_property(b, "position", home, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(b, "sweep", 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "spread", 1.0, ROUND_BANNER * 0.7).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	b.scale = Vector2(0.85, 0.85)
+	b.spread = 0.0
+	t.tween_property(b, "scale", Vector2.ONE, ROUND_BANNER * 0.5).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	t.chain().tween_interval(ROUND_BANNER - 0.6)
 	t.chain().tween_property(b, "modulate:a", 0.0, 0.3)
 	t.chain().tween_callback(b.queue_free)
@@ -1207,6 +1246,10 @@ class Banner extends Control:
 	var sweep = 0.0:
 		set(v):
 			sweep = v
+			queue_redraw()
+	var spread = 1.0:   # 0: letters 0.5 em apart, 1: 0.12 em (the round title closing up)
+		set(v):
+			spread = v
 			queue_redraw()
 
 	func _draw():
@@ -1226,10 +1269,17 @@ class Banner extends Control:
 		if font == null:
 			font = get_theme_default_font()
 		var fs = 40
-		var tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var gap = lerp(fs * 0.5, fs * 0.12, spread)
+		var tw = 0.0
+		for ch in title:
+			tw += font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + gap
+		tw -= gap
 		var y = h / 2 + (2 if subtitle == "" else -4) + font.get_ascent(fs) * 0.35
-		draw_string_outline(font, Vector2(mid - tw / 2, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
-		draw_string(font, Vector2(mid - tw / 2, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f3ead2"))
+		var x = mid - tw / 2
+		for ch in title:
+			draw_string_outline(font, Vector2(x, y), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
+			draw_string(font, Vector2(x, y), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f3ead2"))
+			x += font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + gap
 		if subtitle != "":
 			var sf = UITheme.display(700, 4)
 			if sf == null:

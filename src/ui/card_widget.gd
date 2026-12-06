@@ -30,6 +30,9 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
+const Motion = preload("res://src/ui/astral_motion.gd")
+const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
+const HAND_HOVER_TIME = 0.24
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
@@ -92,6 +95,8 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	wide = tile and info.get("full_art", false)
 	text = ""
 	flat = true
+	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		add_theme_stylebox_override(st, _EMPTY_BOX)   # medallion cards have open corners: no theme box may show there
 	focus_mode = Control.FOCUS_NONE
 	clip_contents = false
 	if info.get("back", false) or info.get("art_only", false):
@@ -151,6 +156,12 @@ func update_shine():
 
 func _fit_shine():
 	if shine != null and is_instance_valid(shine):
+		if windowed() and not tile and not info.get("back", false):
+			# medallion cards: the light plays on the body only (the top corners beside the medallion are open)
+			var bt = medallion()[0].y + medallion()[1] * 0.42
+			shine.fit(Vector2(size.x, size.y - bt), 9.0 * k(), 0.2)
+			shine.position = Vector2(0, bt)
+			return
 		shine.fit(size, 10.0 * k(), (panel_top - _banner_h() * 0.5) / max(1.0, size.y))
 
 func _process(delta):
@@ -178,7 +189,7 @@ func body_bbcode() -> String:
 	var pal = palette()
 	var p = CardText.PALETTES[pal]
 	var lines = []
-	if not info.get("keywords", []).is_empty():
+	if tile and not info.get("keywords", []).is_empty():   # full cards show keywords on pills (_draw_pills)
 		var kws = []
 		for k in info["keywords"]:
 			kws.append(_esc(k))
@@ -248,37 +259,7 @@ func _layout():
 		pivot_offset = size / 2
 		queue_redraw()
 		return
-	if compact:
-		# Keywords and status sit just above the banner, which sits low so the art stays big.
-		panel_top = h - 17.0 * s
-		var fs = int(round(9.5 * s * scale_t))
-		_set_font(fs)
-		text_label.size = Vector2(w - margin * 2, 200)
-		var th = min(text_label.get_content_height(), h * 0.4)
-		text_label.size = Vector2(w - margin * 2, th + 2)
-		text_label.position = Vector2(margin, panel_top - bh * 0.5 - th - 2.0 * s)
-	else:
-		var fs = int(round(11.5 * s * scale_t))
-		var min_fs = int(round(8.0 * s))
-		var bottom = h - (14.0 if _type_line() != "" else 7.0) * s
-		var top_limit = h * 0.44 + bh * 0.5 + 3.0 * s
-		var tw = w - margin * 2
-		var th = 0.0
-		while true:
-			_set_font(fs)
-			text_label.size = Vector2(tw, 400)
-			th = text_label.get_content_height()
-			if bottom - th >= top_limit or fs <= min_fs:
-				break
-			fs -= 1
-		var body_top = max(top_limit, bottom - th)
-		# Spells, landmarks and equipment keep a taller text body so the frame reads as their own.
-		var lowest = h * (0.62 if _type() in ["spell", "equipment", "landmark"] else 0.70)
-		body_top = min(body_top, lowest + bh * 0.5 + 3.0 * s)
-		panel_top = body_top - bh * 0.5 - 3.0 * s
-		text_label.position = Vector2(margin, body_top)
-		text_label.size = Vector2(tw, max(8.0, bottom - body_top + 2))
-	_name_size = _fit_name(w - 2 * (2.1 * _badge_r() + 2.5 * s) if info.has("power") else w - 30.0 * s)
+	_layout_astral(w, h, s, scale_t)
 	pivot_offset = size / 2
 	_art_cache = null
 	_fit_shine()
@@ -291,34 +272,41 @@ func _set_font(fs):
 func _badge_r():
 	return (10.5 if not compact else 13.0) * k()
 
-# The largest name size (down to a floor) that fits the banner on one line. A long name that would go
-# below the floor is split over two lines instead (_name_lines).
+# The largest name size (down to a floor) that fits `room` on one line. A longer name goes over two lines (split at
+# the space nearest the middle) in big capitals, as astralab's cards do; one long word shrinks until it fits.
 func _fit_name(room) -> int:
 	var font = _name_font()
-	var name = str(info.get("name", ""))
-	var fs = int(round((13.0 if not compact else 11.5) * k() * min(UITheme.text_scale, 1.15)))
-	var floor_fs = int(round(9.5 * k()))
+	var name = str(info.get("name", "")).to_upper()
+	var fs = int(round((13.5 if not compact else 12.5) * k() * min(UITheme.text_scale, 1.15)))
+	var floor_fs = int(round(12.0 * k()))
 	_name_lines = []
 	while fs > floor_fs and font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 		fs -= 1
-	if font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room or not " " in name:
+	if font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room:
 		return fs
-	# Split at the space nearest the middle.
+	if not " " in name:
+		while fs > 5 and font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+			fs -= 1
+		return fs
+	var plain = str(info.get("name", ""))
 	var best = -1
-	for i in range(name.length()):
-		if name[i] == " " and (best == -1 or abs(i - name.length() / 2) < abs(best - name.length() / 2)):
+	for i in range(plain.length()):
+		if plain[i] == " " and (best == -1 or abs(i - plain.length() / 2) < abs(best - plain.length() / 2)):
 			best = i
-	_name_lines = [name.substr(0, best).strip_edges(), name.substr(best + 1).strip_edges()]
-	fs = int(_banner_h() * 0.46)
-	var two_floor = int(round(7.0 * k()))
-	while fs > two_floor and max(font.get_string_size(_name_lines[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x,
-			font.get_string_size(_name_lines[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) > room:
+	_name_lines = [plain.substr(0, best).strip_edges(), plain.substr(best + 1).strip_edges()]
+	fs = int(round((13.5 if not compact else 12.5) * k() * min(UITheme.text_scale, 1.15)))
+	while fs > 5 and max(font.get_string_size(_name_lines[0].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x,
+			font.get_string_size(_name_lines[1].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) > room:
 		fs -= 1
 	return fs
 
 func _name_font():
 	var font = UITheme.display(700, -1)
 	return font if font != null else get_theme_default_font()
+
+# How big a lifted hand card grows: astralab's 1.45 for the hand, a small lift for the opening hand (lift_by 16).
+func hover_scale() -> float:
+	return HAND_HOVER_SCALE if lift_by > 40.0 else 1.08
 
 func _hover(on):
 	if held:
@@ -335,13 +323,14 @@ func _hover(on):
 		if not motion:
 			position = lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO)
 			rotation_degrees = 0.0 if on else lift_rot
-			scale = Vector2(1.16, 1.16) if on else Vector2.ONE
+			scale = Vector2.ONE * (hover_scale() if on else 1.0)
 			return
+		# astralab's hand hover: 0.24 s on a quick-out curve, the card lifting and growing as one
 		var lt = create_tween().set_parallel(true)
 		_lift_tween = lt
-		lt.tween_property(self, "scale", Vector2(1.16, 1.16) if on else Vector2.ONE, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		lt.tween_property(self, "position", lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		lt.tween_property(self, "rotation_degrees", 0.0 if on else lift_rot, 0.11)
+		Motion.prop(lt, self, "scale", scale, Vector2.ONE * (hover_scale() if on else 1.0), HAND_HOVER_TIME, Motion.HOVER)
+		Motion.prop(lt, self, "position", position, lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), HAND_HOVER_TIME, Motion.HOVER)
+		Motion.prop(lt, self, "rotation_degrees", rotation_degrees, 0.0 if on else lift_rot, HAND_HOVER_TIME, Motion.HOVER)
 		return
 	z_index = 5 if on else 0
 	if not motion:
@@ -360,7 +349,8 @@ func _draw():
 	if MARK_COLORS.has(mark):
 		var glow = UITheme.mark_color(mark)
 		for i in range(4):
-			draw_style_box(_rounded(Color(glow, 0.10 + 0.08 * i), Color(0, 0, 0, 0), 0, radius + 4), rect.grow(8 - i * 2))
+			# a halo of rings outside the card (the medallion cards' top corners are open, so no fill under them)
+			draw_style_box(_rounded(Color(0, 0, 0, 0), Color(glow, 0.16 + 0.12 * i), 2, radius + 4 - i * 2), rect.grow(8 - i * 2))
 	if info.get("back", false):
 		_draw_back(rect)
 		return
@@ -368,103 +358,7 @@ func _draw():
 		_draw_art(rect)
 		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(UITheme.GOLD, 0.5), 1, 10), rect)
 		return
-	var frame = frame_color()
-	var champ = _kind() == "champion"
-	var t = _type()
-	# Shadow and body
-	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, radius + 2), Rect2(3, 5, size.x, size.y))
-	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), rect)
-	# The picture fills the card inside the frame.
-	var art = rect.grow(-3.0 * s)
-	_draw_art(art)
-	var windowed = t in ["spell", "equipment", "landmark"] and not champ
-	var bh = _banner_h()
-	if windowed:
-		# The art shows through the type's window; the rest of the card is the type's own body.
-		var win = Rect2(art.position, Vector2(art.size.x, panel_top - art.position.y + bh * 0.2))
-		_shape_art(win, frame)
-		var body = Color("#0a0f26").lerp(frame, 0.13)
-		draw_rect(Rect2(art.position.x, win.end.y, art.size.x, art.end.y - win.end.y), Color(body, 0.97))
-		_body_pattern(Rect2(art.position.x, win.end.y, art.size.x, art.end.y - win.end.y), frame)
-	else:
-		# A veil rises from the bottom so the text reads over any picture.
-		var veil_top = panel_top - 34.0 * s
-		var steps = 10
-		for i in range(steps):
-			var f = float(i) / steps
-			var y0 = veil_top + (panel_top - veil_top) * f
-			draw_rect(Rect2(art.position.x, y0, art.size.x, (panel_top - veil_top) / steps + 1), Color(VEIL, 0.88 * f))
-		draw_rect(Rect2(art.position.x, panel_top, art.size.x, art.end.y - panel_top), Color(VEIL, 0.9))
-	# Frame: steel for units, gold double line for champions, the type colour otherwise.
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.95), int(round((2.0 if not champ else 3.0) * s)), radius), rect)
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.10), 1, max(2, radius - 3)), rect.grow(-4.0 * s))
-	if champ:
-		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.55), 1, max(2, radius - 4)), rect.grow(-5.5 * s))
-		_flourishes(rect.grow(-6.0 * s), frame)
-		_draw_crest(Vector2(size.x / 2, 6.0 * s), frame)
-	if t == "spell" and not champ:
-		_keystone(Vector2(size.x / 2, 9.0 * s), frame)
-	# Icons for keywords, items and stat changes, with their counts, just above the name banner.
-	if not compact:
-		_draw_icon_strip(Vector2(size.x / 2, panel_top - _banner_h() * 0.5 - 11.0 * s), s * 0.95, 6)
-	# Name banner with Power and Health set into its ends.
-	_banner(panel_top, frame, champ)
-	var name_col = Color(0.99, 0.96, 0.88)
-	if _name_lines.is_empty():
-		_center_text(str(info.get("name", "")), Vector2(size.x / 2, panel_top), _name_size, name_col, true, _name_font())
-	else:
-		var gap = _name_size * 0.52
-		_center_text(_name_lines[0], Vector2(size.x / 2, panel_top - gap), _name_size, name_col, true, _name_font())
-		_center_text(_name_lines[1], Vector2(size.x / 2, panel_top + gap), _name_size, name_col, true, _name_font())
-	# Cost gem
-	if info.has("cost"):
-		var c = Vector2(17, 17) * s
-		var cost_col = Color.WHITE
-		if info.has("base_cost") and int(info["cost"]) != int(info["base_cost"]):
-			cost_col = UITheme.good() if int(info["cost"]) < int(info["base_cost"]) else UITheme.bad()
-		_cost_gem(c, 13.0 * s)
-		_center_text(str(info["cost"]), c, int(round(16 * s)), cost_col, true)
-	# Item gems down the left edge, coloured by rarity.
-	var gems = info.get("items", [])
-	for i in range(gems.size()):
-		var gc = Vector2(17, 40 + i * 15) * s
-		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
-		var g = 6.0 * s
-		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.83, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.83, 0)]), Color(0, 0, 0, 0.6))
-		g = 5.0 * s
-		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.8, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.8, 0)]), gcol)
-	if int(info.get("countdown", -1)) >= 0:
-		var cc = Vector2(size.x - 17.0 * s, 17.0 * s)
-		var cr = 13.0 * s
-		draw_circle(cc, cr + 1, Color(0, 0, 0, 0.5))
-		draw_circle(cc, cr, Color("#2a1206"))
-		draw_arc(cc, cr, 0, TAU, 32, UITheme.GOLD, 2, true)
-		for q in range(12):
-			var ang = TAU * q / 12.0
-			draw_line(cc + Vector2(cos(ang), sin(ang)) * cr * 0.72, cc + Vector2(cos(ang), sin(ang)) * cr * 0.88, Color(UITheme.GOLD, 0.6), 1)
-		_center_text(str(info["countdown"]), cc, int(round(14 * s)), UITheme.GOLD_BRIGHT, true)
-	# Stats
-	var r = _badge_r()
-	if info.has("power"):
-		var pc = Vector2(r + 1.5 * s, panel_top)
-		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
-		_power_badge(pc, r)
-		_center_text(str(info["power"]), pc, int(round(15 * s * (1.1 if compact else 1.0))), UITheme.good() if buffed_p else Color.WHITE, true)
-	if info.has("health"):
-		var hc = Vector2(size.x - r - 1.5 * s, panel_top)
-		var hr = r * (1.0 + 0.45 * stat_pop)
-		_health_badge(hc, hr)
-		var col = Color.WHITE
-		if info.get("damaged", false):
-			col = UITheme.bad().lightened(0.3)
-		elif int(info["health"]) > int(info.get("base_health", info["health"])):
-			col = UITheme.good()
-		_center_text(str(info["health"]), hc, int(round(15 * s * (1.1 if compact else 1.0) * (1.0 + 0.5 * stat_pop))), col, true)
-	var type_line = _type_line()
-	if type_line != "" and not compact:
-		_center_text(type_line, Vector2(size.x / 2, size.y - 8.0 * s), int(round(8.5 * s)), Color(frame.lightened(0.25), 0.95), true)
-	if dim:
-		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
+	_draw_astral(rect)
 
 # ---------- board tiles ----------
 func stats_top() -> bool:
@@ -1459,16 +1353,8 @@ static func texture(path) -> Variant:
 
 # Draws an image so it covers `area` (cropped to keep its shape; `focus` 0-1 picks how high the crop sits).
 func _draw_cover(tex, area, focus = 0.3):
-	var ts = tex.get_size()
-	var scale_by = max(area.size.x / ts.x, area.size.y / ts.y) * max(1.0, art_zoom)
-	var src_size = area.size / scale_by
-	var src = Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * focus), src_size)
-	if art_zoom > 1.0:
-		# The full card view's parallax: the picture slides a little inside its frame (never past its edges).
-		var room = Vector2(ts.x - src_size.x, ts.y - src_size.y)
-		src.position.x = clamp(src.position.x + art_pan.x * room.x * 0.5, 0.0, room.x)
-		src.position.y = clamp(src.position.y + art_pan.y * room.y * 0.5, 0.0, room.y)
-	draw_texture_rect_region(tex, area, src)
+	# (with art_zoom, the full card view's parallax slides the picture a little inside its frame)
+	draw_texture_rect_region(tex, area, _cover_src(tex, area, focus))
 
 # Card pictures (704 px wide files) are kept in three sizes: a thumbnail for roster-sized cards, a small copy for
 # hand, board and grid cards, and the file's own size for big previews. Every cache drops the least recently used
@@ -1896,3 +1782,518 @@ static func _rounded(bg, border, width, radius):
 	s.anti_aliasing = true
 	_boxes[key] = s
 	return s
+
+# ---------- the astral frame (Realmsworn 2.0) ----------
+# Every full card follows astralab.win's card layout (Thomas, 2026-12-06: "one to one"), drawn in our own motifs:
+# units and champions are full art in a metal rim (steel, gold for champions) with the cost orb over the top left
+# corner, the subtype on a tab hanging from the top edge, the region badge top right, the name in big capitals over
+# the lower picture, the keyword on a pill under it, the rules text below and Power/Health plates in the bottom
+# corners; spells, equipment and landmarks show their picture in a round medallion over a steel body, a strip
+# under the orb holds the type's sign, and a dark panel in the type's colour holds name, type pill and text.
+# A rarity gem sits on the bottom edge of every card. Only the layout follows astralab; every shape is our own.
+const ORB_AT = Vector2(0.115, 0.11)   # the cost orb's centre, times the card's width
+const ORB_R = 0.125
+const PLATE_W = 0.27                  # Power and Health plates, times the width
+const PLATE_H = 0.17
+const MEDALLION_R = 0.36              # the round picture of spells, equipment and landmarks, times the width
+const PANEL_TOP = 0.575               # their text panel, times the height (it grows upwards for long text)
+const PANEL_BOTTOM = 0.935
+const STEEL = Color("#8b95ab")
+const STEEL_DARK = Color("#353d52")
+const METALS = {"unit": Color("#c3cad8"), "champion": Color("#e8bf5e")}
+const RARITY_GEMS = {"common": Color("#8fe0b4"), "rare": Color("#6fb0ff"), "epic": Color("#c88cff"), "legendary": Color("#ffd36a"), "champion": Color("#ffd36a")}
+static var _EMPTY_BOX = StyleBoxEmpty.new()
+var astral = {}   # where the frame's parts sit, worked out by _layout_astral
+
+func windowed() -> bool:
+	return _type() in ["spell", "equipment", "landmark"] and _kind() != "champion"
+
+# The medallion's centre and radius.
+func medallion() -> Array:
+	var r = MEDALLION_R * size.x
+	return [Vector2(size.x * 0.54, size.y * 0.04 + r), r]
+
+func orb() -> Array:
+	return [ORB_AT * size.x, ORB_R * size.x]
+
+# Power (left) and Health plates: they hang a little over the card's bottom corners.
+func stat_plate(left: bool) -> Rect2:
+	var pw = PLATE_W * size.x
+	var ph = PLATE_H * size.x
+	if windowed():
+		pw *= 0.82
+		ph *= 0.8
+		var top = medallion()[0].y + medallion()[1] * 0.42 - ph * 0.5
+		return Rect2(-0.012 * size.x if left else size.x - pw + 0.012 * size.x, top, pw, ph)
+	return Rect2(-0.012 * size.x if left else size.x - pw + 0.012 * size.x, size.y - ph + 0.012 * size.x, pw, ph)
+
+func name_room() -> float:
+	return size.x * (0.80 if windowed() else 0.86)
+
+func _pill_label() -> String:
+	match _type():
+		"spell":
+			return speed().to_upper()
+		"equipment":
+			return "EQUIPMENT"
+		"landmark":
+			return "LANDMARK"
+	return ""
+
+func _has_pills() -> bool:
+	return windowed() or not icon_entries().is_empty() or not info.get("keywords", []).is_empty()
+
+func _layout_astral(w, h, s, scale_t):
+	var win = windowed()
+	var margin = (0.085 if win else 0.07) * w
+	var tw = w - margin * 2
+	_name_size = _fit_name(name_room())
+	var name_h = _name_size * (1.0 if _name_lines.is_empty() else 2.0) * 1.06
+	var pill_h = 15.0 * s if _has_pills() else 0.0
+	var has_text = str(text_label.text).replace("[center]", "").replace("[/center]", "").strip_edges() != ""
+	var fs = int(round(9.5 * s * scale_t))
+	var min_fs = int(round(7.5 * s))
+	var th = 0.0
+	var bottom = h * PANEL_BOTTOM - 5.0 * s if win else h - (0.2 * w if info.has("power") else 0.08 * w)
+	var top_default = h * PANEL_TOP
+	var top_limit = h * (0.45 if win else 0.40)
+	var need = 0.0
+	while true:
+		_set_font(fs)
+		text_label.size = Vector2(tw, 400)
+		th = text_label.get_content_height() if has_text else 0.0
+		need = (5.0 * s if win else 0.0) + name_h + (3.0 * s + pill_h if pill_h > 0 else 0.0) + (3.0 * s + th if th > 0 else 0.0)
+		if bottom - need >= top_limit or fs <= min_fs:
+			break
+		fs -= 1
+	var block_top = 0.0
+	if win:
+		var top = clamp(bottom - need, top_limit, top_default)
+		astral["panel"] = Rect2(w * 0.045, top, w * 0.91, h * PANEL_BOTTOM - top)
+		block_top = top + 5.0 * s
+	else:
+		block_top = max(top_limit, bottom - need)
+	astral["block_top"] = block_top
+	astral["name_y"] = block_top + name_h / 2.0
+	astral["name_h"] = name_h
+	astral["pill_y"] = block_top + name_h + 3.0 * s + pill_h / 2.0
+	var text_top = block_top + name_h + (3.0 * s + pill_h if pill_h > 0 else 0.0) + 3.0 * s
+	panel_top = astral["name_y"]
+	text_label.visible = has_text
+	text_label.position = Vector2(margin, text_top)
+	text_label.size = Vector2(tw, max(8.0, min(bottom, h - 2.0) - text_top + 2.0))
+
+func _draw_astral(rect: Rect2):
+	if astral.is_empty():
+		return
+	var s = k()
+	var w = size.x
+	var h = size.y
+	var radius = 9.0 * s
+	var champ = _kind() == "champion"
+	var frame = frame_color()
+	if not windowed():   # (medallion cards shadow their own body: their top corners are open)
+		draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, radius + 2), Rect2(3, 5, w, h))
+	if windowed():
+		_draw_windowed_body(rect, frame, s, radius)
+	else:
+		_draw_full_art_body(rect, champ, s, radius)
+	# the name in big capitals, one line or two
+	var name_col = Color("#fbf3df") if not champ else Color("#fff1c8")
+	var name = str(info.get("name", "")).to_upper()
+	if _name_lines.is_empty():
+		_center_text(name, Vector2(w / 2, astral["name_y"]), _name_size, name_col, true, _name_font())
+	else:
+		var gap = _name_size * 0.53
+		_center_text(str(_name_lines[0]).to_upper(), Vector2(w / 2, astral["name_y"] - gap), _name_size, name_col, true, _name_font())
+		_center_text(str(_name_lines[1]).to_upper(), Vector2(w / 2, astral["name_y"] + gap), _name_size, name_col, true, _name_font())
+	if _has_pills():
+		_draw_pills(Vector2(w / 2, astral["pill_y"]), s, (astral["panel"].size.x - 8.0 * s) if windowed() else w * 0.86, frame)
+	# cost orb over the top left corner
+	if info.has("cost"):
+		var o = orb()
+		_cost_orb(o[0], o[1])
+		var cost_col = Color.WHITE
+		if info.has("base_cost") and int(info["cost"]) != int(info["base_cost"]):
+			cost_col = UITheme.good() if int(info["cost"]) < int(info["base_cost"]) else UITheme.bad()
+		_center_text(str(info["cost"]), o[0], int(round(o[1] * 1.15)), cost_col, true)
+	# item gems down the left edge, under the orb
+	var gems = info.get("items", [])
+	var gy = (ORB_AT.y + ORB_R) * w + 9.0 * s
+	if windowed():
+		gy += 0.13 * w
+	for i in range(gems.size()):
+		var gc = Vector2(ORB_AT.x * w, gy + i * 15.0 * s)
+		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
+		_diamond(gc, 6.0 * s, 7.0 * s, Color(0, 0, 0, 0.6))
+		_diamond(gc, 4.8 * s, 5.8 * s, gcol)
+	# countdown dial, else the region badge, top right
+	if int(info.get("countdown", -1)) >= 0:
+		var cc = Vector2(w - 0.11 * w, 0.11 * w)
+		var cr = 0.1 * w
+		draw_circle(cc, cr + 1, Color(0, 0, 0, 0.5))
+		draw_circle(cc, cr, Color("#2a1206"))
+		draw_arc(cc, cr, 0, TAU, 32, UITheme.GOLD, 2, true)
+		for q in range(12):
+			var ang = TAU * q / 12.0
+			draw_line(cc + Vector2(cos(ang), sin(ang)) * cr * 0.72, cc + Vector2(cos(ang), sin(ang)) * cr * 0.88, Color(UITheme.GOLD, 0.6), 1)
+		_center_text(str(info["countdown"]), cc, int(round(cr * 1.05)), UITheme.GOLD_BRIGHT, true)
+	elif str(info.get("region", "")) != "":
+		var rc = Vector2(w - 0.105 * w, 0.105 * w) if not windowed() else Vector2(w - 0.085 * w, 0.13 * w)
+		region_badge(self, rc, 0.07 * w, str(info["region"]))
+	# Power and Health
+	if info.has("power"):
+		var plate = stat_plate(true)
+		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
+		var label = ("+%d" % int(info["power"])) if windowed() and int(info["power"]) > 0 else str(info["power"])
+		_stat_plate(plate, true, Color("#f4a63a"), Color("#b8620c"), label, UITheme.good() if buffed_p else Color.WHITE, 0.0)
+	if info.has("health"):
+		var plate = stat_plate(false)
+		var col = Color.WHITE
+		if info.get("damaged", false):
+			col = UITheme.bad().lightened(0.3)
+		elif int(info["health"]) > int(info.get("base_health", info["health"])):
+			col = UITheme.good()
+		var label = ("+%d" % int(info["health"])) if windowed() and int(info["health"]) > 0 else str(info["health"])
+		_stat_plate(plate, false, Color("#e2464f").lerp(Color("#ff7a5a"), stat_pop), Color("#8c1424"), label, col, stat_pop)
+	# rarity gem on the bottom edge
+	var rarity = "champion" if champ else str(info.get("rarity", "common"))
+	var gem_c = Vector2(w / 2, h - 0.02 * w)
+	_diamond(gem_c, 0.06 * w, 0.042 * w, Color(0.02, 0.03, 0.08, 0.95))
+	_diamond(gem_c, 0.045 * w, 0.03 * w, RARITY_GEMS.get(rarity, RARITY_GEMS["common"]))
+	draw_colored_polygon(PackedVector2Array([gem_c + Vector2(-0.045 * w, 0), gem_c + Vector2(0, -0.03 * w), gem_c + Vector2(0.045 * w, 0)]), Color(1, 1, 1, 0.3))
+	if dim:
+		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
+
+func _diamond(c: Vector2, rx: float, ry: float, col: Color):
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -ry), c + Vector2(rx, 0), c + Vector2(0, ry), c + Vector2(-rx, 0)]), col)
+
+# A rounded rectangle as a polygon (corner radius r), for shapes drawn with a top-to-bottom shade.
+static func round_rect_points(r: Rect2, cr: float, steps: int = 4) -> PackedVector2Array:
+	var pts = PackedVector2Array()
+	cr = min(cr, min(r.size.x, r.size.y) * 0.5)
+	var corners = [[Vector2(r.end.x - cr, r.position.y + cr), -PI / 2], [Vector2(r.end.x - cr, r.end.y - cr), 0.0],
+		[Vector2(r.position.x + cr, r.end.y - cr), PI / 2], [Vector2(r.position.x + cr, r.position.y + cr), PI]]
+	for c in corners:
+		for i in range(steps + 1):
+			var a = c[1] + (PI / 2) * float(i) / steps
+			pts.append(c[0] + Vector2(cos(a), sin(a)) * cr)
+	return pts
+
+# Fills a polygon shaded from `top` at y0 to `bottom` at y1.
+func _shaded(pts: PackedVector2Array, top: Color, bottom: Color, y0: float, y1: float):
+	var cols = PackedColorArray()
+	for p in pts:
+		cols.append(top.lerp(bottom, clamp((p.y - y0) / max(1.0, y1 - y0), 0.0, 1.0)))
+	draw_polygon(pts, cols)
+
+func _draw_full_art_body(rect: Rect2, champ: bool, s: float, radius: float):
+	var w = size.x
+	var h = size.y
+	var metal = METALS["champion" if champ else "unit"]
+	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), rect)
+	_draw_art(rect.grow(-3.0 * s))
+	# a dark veil rises behind the name and text so they read over any picture
+	var vt = astral["block_top"] - 26.0 * s
+	var vm = astral["block_top"] + 6.0 * s
+	var x0 = 3.0 * s
+	var x1 = w - 3.0 * s
+	draw_polygon(PackedVector2Array([Vector2(x0, vt), Vector2(x1, vt), Vector2(x1, vm), Vector2(x0, vm)]),
+		PackedColorArray([Color(VEIL, 0.0), Color(VEIL, 0.0), Color(VEIL, 0.82), Color(VEIL, 0.82)]))
+	draw_polygon(PackedVector2Array([Vector2(x0, vm), Vector2(x1, vm), Vector2(x1, h - 3.0 * s), Vector2(x0, h - 3.0 * s)]),
+		PackedColorArray([Color(VEIL, 0.82), Color(VEIL, 0.82), Color(VEIL, 0.95), Color(VEIL, 0.95)]))
+	# the metal rim: a bright outer line, the metal band and a dark inner line
+	var bw = max(2.0, 3.4 * s)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), metal.darkened(0.35), int(round(bw)), radius), rect)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), metal, int(round(bw * 0.6)), radius), rect.grow(-bw * 0.2))
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.45), 1, radius), rect)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(0, 0, 0, 0.6), 1, max(2, radius - bw)), rect.grow(-bw))
+	if champ:
+		# champions: a second gold line inside and our star studs halfway down each side
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(metal, 0.55), 1, max(2, radius - bw - 2)), rect.grow(-bw - 2.5 * s))
+		for x in [bw * 0.5, w - bw * 0.5]:
+			_star(Vector2(x, h * 0.42), 4.2 * s, metal)
+	_draw_tab(metal, champ, s)
+
+# A four-point star stud (our champion and panel ornament).
+func _star(c: Vector2, r: float, col: Color):
+	var pts = PackedVector2Array()
+	for i in range(8):
+		var rad = r if i % 2 == 0 else r * 0.38
+		var a = -PI / 2 + TAU * i / 8.0
+		pts.append(c + Vector2(cos(a), sin(a)) * rad)
+	draw_colored_polygon(pts, Color(0.02, 0.03, 0.08, 0.9))
+	var inner = PackedVector2Array()
+	for p in pts:
+		inner.append(c + (p - c) * 0.72)
+	draw_colored_polygon(inner, col)
+
+# The subtype tab hanging from the top edge: a dark plate with a small point under its middle.
+func _draw_tab(metal: Color, champ: bool, s: float):
+	var text = str(info.get("subtitle", "")).to_upper()
+	var w = size.x
+	if text == "":
+		if champ:
+			_draw_crest(Vector2(w / 2, 7.0 * s), metal)
+		return
+	var font = _name_font()
+	var fs = int(round(6.6 * s))
+	var lines = [text]
+	var most = w * 0.5
+	var tw = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	if tw > most - 10.0 * s and " · " in text:
+		lines = Array(text.split(" · ", false, 1))
+		lines[0] = lines[0] + " ·"
+	tw = 0.0
+	for line in lines:
+		tw = max(tw, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	while tw > most - 10.0 * s and fs > int(round(4.6 * s)):
+		fs -= 1
+		tw = 0.0
+		for line in lines:
+			tw = max(tw, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	var pw = clamp(tw + 14.0 * s, w * 0.26, most)
+	var th = 3.0 * s + lines.size() * fs * 1.05 + 1.0 * s
+	var cx = w / 2
+	var l = cx - pw / 2
+	var r = cx + pw / 2
+	var pts = PackedVector2Array([Vector2(l, 0.5), Vector2(r, 0.5), Vector2(r - 3.0 * s, th), Vector2(cx + 5.0 * s, th),
+		Vector2(cx, th + 3.5 * s), Vector2(cx - 5.0 * s, th), Vector2(l + 3.0 * s, th)])
+	draw_colored_polygon(pts, Color(0.03, 0.04, 0.11, 0.96))
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, Color(metal, 0.9), max(1.0, 1.1 * s), true)
+	for i in range(lines.size()):
+		_center_text(str(lines[i]), Vector2(cx, 2.0 * s + fs * 0.55 + i * fs * 1.05), fs, Color(metal.lightened(0.35), 0.95), true, font)
+
+func _draw_windowed_body(rect: Rect2, frame: Color, s: float, radius: float):
+	var w = size.x
+	var h = size.y
+	var m = medallion()
+	var c = m[0]
+	var r = m[1]
+	var ring = 0.045 * w
+	var bt = c.y + r * 0.42
+	var steel_top = STEEL.lerp(frame, 0.10)
+	var steel_bot = STEEL_DARK.lerp(frame, 0.12)
+	# the strip under the cost orb and the body below the medallion
+	var strip = Rect2(0.02 * w, ORB_AT.y * w, 0.17 * w, bt - ORB_AT.y * w + radius)
+	_shaded(round_rect_points(strip, 4.0 * s), steel_top.lightened(0.08), steel_top, strip.position.y, strip.end.y)
+	var body = Rect2(0, bt, w, h - bt)
+	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, radius + 2), Rect2(body.position + Vector2(3, 5), body.size))
+	_shaded(round_rect_points(body, radius), steel_top, steel_bot, bt, h)
+	var body_line = round_rect_points(body, radius)
+	body_line.append(body_line[0])
+	draw_polyline(body_line, Color(0, 0, 0, 0.55), max(1.0, 1.2 * s), true)
+	_body_pattern(Rect2(0, bt + 4.0 * s, w, h - bt - 8.0 * s), Color(1, 1, 1, 1))
+	# the medallion: a steel ring with the type's colour inside and four studs, the picture cut round
+	draw_circle(c + Vector2(0, 2.0 * s), r + ring + 1.0, Color(0, 0, 0, 0.45))
+	var ring_pts = PackedVector2Array()
+	for i in range(48):
+		ring_pts.append(c + Vector2.from_angle(TAU * i / 48.0) * (r + ring))
+	_shaded(ring_pts, steel_top.lightened(0.25), steel_bot, c.y - r - ring, c.y + r + ring)
+	_draw_round_art(c, r)
+	draw_arc(c, r, 0, TAU, 64, Color(frame, 0.95), max(1.2, 1.7 * s), true)
+	draw_arc(c, r + ring, 0, TAU, 64, Color(0, 0, 0, 0.5), max(1.0, 1.1 * s), true)
+	draw_arc(c, r + ring - 1.0, PI * 1.05, PI * 1.6, 24, Color(1, 1, 1, 0.35), 1.0, true)
+	for a in [PI * 0.25, PI * 0.75, PI * 1.25, PI * 1.75]:
+		_diamond(c + Vector2.from_angle(a) * (r + ring * 0.5), ring * 0.42, ring * 0.42, Color(frame.lightened(0.3), 0.95))
+	if _type() == "spell":
+		_keystone(Vector2(c.x, c.y - r - ring + 1.0 * s), frame)
+	else:
+		_star(Vector2(c.x, c.y - r - ring * 0.5), 6.0 * s, frame.lightened(0.3))
+	# the type's sign on the strip
+	_draw_sigil(_type(), Vector2(ORB_AT.x * w + 0.01 * w, (ORB_AT.y + ORB_R) * w + 0.1 * w), 0.06 * w, Color(frame.lightened(0.45), 0.95))
+	# the text panel in the type's colour, with a gold edge and star studs on its top corners
+	var pr: Rect2 = astral["panel"]
+	var fill = frame.darkened(0.78).lerp(Color("#0a0f26"), 0.25)
+	draw_style_box(_rounded(Color(fill, 0.98), Color(UITheme.GOLD, 0.8), max(1, int(round(1.1 * s))), int(round(4.0 * s))), pr)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.4), 1, int(round(3.0 * s))), pr.grow(-2.5 * s))
+	for x in [pr.position.x + 1.0 * s, pr.end.x - 1.0 * s]:
+		_star(Vector2(x, pr.position.y + 1.0 * s), 4.0 * s, UITheme.GOLD)
+
+# The picture cut to a circle (texture UVs, so nothing spills outside the ring); the painted sky when a card has no
+# picture, a dark wash while it loads.
+func _draw_round_art(c: Vector2, r: float):
+	var circle = PackedVector2Array()
+	for i in range(64):
+		circle.append(c + Vector2.from_angle(TAU * i / 64.0) * r)
+	pending_art = false
+	var picture = _picture()
+	if pending_art:
+		_wait_for_art(str(info.get("art_file", "")))
+	if picture == null:
+		var sky = SKIES.get(_kind(), SKIES["unit"])
+		_shaded(circle, sky[0], sky[1], c.y - r, c.y + r)
+		if not pending_art:
+			_draw_sigil(_kind(), c, r * 0.45, Color(sky[2], 0.85))
+		return
+	var area = Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
+	var src = _cover_src(picture, area, 0.2)
+	var ts = picture.get_size()
+	var uvs = PackedVector2Array()
+	for p in circle:
+		uvs.append((src.position + (p - area.position) / area.size * src.size) / ts)
+	draw_colored_polygon(circle, Color.WHITE, uvs, picture)
+
+# The part of a picture that covers `area` (the same cut _draw_cover makes, parallax included).
+func _cover_src(tex, area: Rect2, focus = 0.3) -> Rect2:
+	var ts = tex.get_size()
+	var scale_by = max(area.size.x / ts.x, area.size.y / ts.y) * max(1.0, art_zoom)
+	var src_size = area.size / scale_by
+	var src = Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * focus), src_size)
+	if art_zoom > 1.0:
+		var room = Vector2(ts.x - src_size.x, ts.y - src_size.y)
+		src.position.x = clamp(src.position.x + art_pan.x * room.x * 0.5, 0.0, room.x)
+		src.position.y = clamp(src.position.y + art_pan.y * room.y * 0.5, 0.0, room.y)
+	return src
+
+# The cost orb: a deep blue sphere lit from the top left inside our eight-point gold ring.
+func _cost_orb(c: Vector2, r: float):
+	var star = PackedVector2Array()
+	for i in range(16):
+		var rad = r * (1.08 if i % 2 == 0 else 0.97)
+		star.append(c + Vector2.from_angle(-PI / 2 + TAU * i / 16.0) * rad)
+	draw_circle(c + Vector2(0, 2.0), r * 1.06, Color(0, 0, 0, 0.5))
+	draw_colored_polygon(star, UITheme.GOLD_DEEP)
+	var outline = star.duplicate()
+	outline.append(star[0])
+	draw_polyline(outline, UITheme.GOLD, max(1.0, r * 0.07), true)
+	draw_circle(c, r * 0.86, Color("#0b1a52"))
+	for i in range(7):
+		var t = float(i) / 7.0
+		draw_circle(c + Vector2(-r, -r) * 0.16 * t, r * 0.84 * (1.0 - 0.1 * t), Color("#16358f").lerp(Color("#4f8ff0"), t))
+	draw_arc(c, r * 0.86, PI * 0.15, PI * 0.85, 20, Color(0, 0, 0, 0.35), r * 0.1, true)
+	draw_circle(c + Vector2(-r * 0.32, -r * 0.36), r * 0.2, Color(1, 1, 1, 0.28))
+	draw_arc(c, r * 0.86, 0, TAU, 40, Color(1, 1, 1, 0.3), 1.0, true)
+
+# A stat plate: a shaded plate whose inner end comes to a point (our shape), the number toward the outer side.
+func _stat_plate(pr: Rect2, left: bool, top: Color, bottom: Color, label: String, col: Color, pop: float):
+	if pop > 0.0:
+		pr = pr.grow(pr.size.y * 0.25 * pop)
+	var cr = pr.size.y * 0.22
+	var tip = pr.size.y * 0.32
+	var pts = PackedVector2Array()
+	if left:
+		pts = PackedVector2Array([Vector2(pr.position.x + cr, pr.position.y), Vector2(pr.end.x - tip, pr.position.y), Vector2(pr.end.x, pr.position.y + pr.size.y * 0.5),
+			Vector2(pr.end.x - tip, pr.end.y), Vector2(pr.position.x + cr, pr.end.y), Vector2(pr.position.x, pr.end.y - cr), Vector2(pr.position.x, pr.position.y + cr)])
+	else:
+		pts = PackedVector2Array([Vector2(pr.position.x + tip, pr.position.y), Vector2(pr.end.x - cr, pr.position.y), Vector2(pr.end.x, pr.position.y + cr),
+			Vector2(pr.end.x, pr.end.y - cr), Vector2(pr.end.x - cr, pr.end.y), Vector2(pr.position.x + tip, pr.end.y), Vector2(pr.position.x, pr.position.y + pr.size.y * 0.5)])
+	var shadow = PackedVector2Array()
+	for p in pts:
+		shadow.append(p + Vector2(0, 2.0))
+	draw_colored_polygon(shadow, Color(0, 0, 0, 0.5))
+	_shaded(pts, top, bottom, pr.position.y, pr.end.y)
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, Color(0.08, 0.03, 0.02, 0.85), max(1.0, pr.size.y * 0.06), true)
+	draw_line(pts[0] + Vector2(0, 1.5), pts[1] + Vector2(0, 1.5), Color(1, 1, 1, 0.45), 1.0, true)
+	var at = pr.get_center() + Vector2((-1 if left else 1) * pr.size.x * 0.06, 0)
+	_center_text(label, at, int(round(pr.size.y * (0.78 if label.length() < 3 else 0.62))), col, true)
+
+# The pill row under the name: a spell's speed, or the type of equipment and landmarks, on a pill with its sign;
+# a unit with one keyword shows it on a pill with its icon; more keywords, statuses, items and stat changes show
+# as the icon capsule (with counts).
+func _draw_pills(at: Vector2, s: float, max_w: float, frame: Color):
+	var entries = icon_entries()
+	var lead = _pill_label()
+	var lead_kw = ""
+	if lead == "":
+		if entries.size() == 1 and entries[0]["kind"] == "keyword":
+			lead = str(entries[0]["name"]).to_upper()
+			lead_kw = str(entries[0]["id"])
+			entries = []
+		elif entries.is_empty():
+			var names = []
+			for n in info.get("keywords", []):
+				names.append(str(n).to_upper())
+			lead = " · ".join(PackedStringArray(names))
+	var font = _name_font()
+	var fs = int(round(7.6 * s))
+	var ph = 14.0 * s
+	var icon = 10.0 * s
+	var lead_w = 0.0
+	if lead != "":
+		while fs > int(round(5.5 * s)) and font.get_string_size(lead, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + icon + 14.0 * s > max_w * (0.6 if not entries.is_empty() else 1.0):
+			fs -= 1
+		lead_w = font.get_string_size(lead, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 12.0 * s + (icon + 3.0 * s if lead_kw != "" or windowed() else 0.0)
+	var strip_w = 0.0
+	if not entries.is_empty():
+		var n = min(entries.size(), 5)
+		strip_w = n * (ICON_SIZE * s * 0.95 + 2.5 * s) + 8.0 * s
+	var gap = 4.0 * s if lead_w > 0 and strip_w > 0 else 0.0
+	var x = at.x - (lead_w + gap + strip_w) / 2.0
+	if lead_w > 0:
+		var box = Rect2(x, at.y - ph / 2, lead_w, ph)
+		var edge = frame if windowed() else UITheme.GOLD
+		draw_style_box(_rounded(Color(0.02, 0.03, 0.10, 0.93), Color(edge, 0.9), 1, int(round(2.5 * s))), box)
+		var tx = x + 6.0 * s
+		if lead_kw != "" or windowed():
+			var ic = Vector2(tx + icon / 2, at.y)
+			if lead_kw != "":
+				var tex = texture(ArtFolder.keyword_icon(lead_kw))
+				if tex != null:
+					draw_texture_rect(tex, Rect2(ic - Vector2(icon, icon) / 2, Vector2(icon, icon)), false)
+				else:
+					_diamond(ic, icon * 0.4, icon * 0.4, UITheme.GOLD)
+			elif _type() == "spell":
+				_speed_glyph(ic, icon * 0.5, frame.lightened(0.3))
+			else:
+				_draw_sigil(_type(), ic, icon * 0.45, frame.lightened(0.4))
+			tx += icon + 3.0 * s
+		var tw = font.get_string_size(lead, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		_center_text(lead, Vector2(tx + tw / 2, at.y), fs, Color("#f3dc9a") if not windowed() else frame.lightened(0.55), true, font)
+		x += lead_w + gap
+	if strip_w > 0:
+		_draw_icon_strip(Vector2(x + strip_w / 2, at.y), s * 0.95, 5, max_w - lead_w - gap)
+
+# A spell speed's sign (the keystone's glyph), drawn in `col`.
+func _speed_glyph(g: Vector2, gr: float, col: Color):
+	var s = k()
+	match speed():
+		"burst":
+			var star = PackedVector2Array()
+			for i in range(8):
+				star.append(g + Vector2.from_angle(-PI / 2 + TAU * i / 8.0) * (gr if i % 2 == 0 else gr * 0.35))
+			draw_colored_polygon(star, col)
+		"fast":
+			for dx in [-gr * 0.45, gr * 0.35]:
+				draw_polyline(PackedVector2Array([g + Vector2(dx - gr * 0.3, -gr * 0.7), g + Vector2(dx + gr * 0.35, 0), g + Vector2(dx - gr * 0.3, gr * 0.7)]), col, 1.8 * s, true)
+		"focus":
+			draw_arc(g, gr * 0.8, 0, TAU, 20, col, 1.6 * s, true)
+			draw_circle(g, gr * 0.3, col)
+		_:
+			draw_colored_polygon(PackedVector2Array([g + Vector2(-gr * 0.7, -gr * 0.8), g + Vector2(gr * 0.7, -gr * 0.8), g]), col)
+			draw_colored_polygon(PackedVector2Array([g, g + Vector2(gr * 0.7, gr * 0.8), g + Vector2(-gr * 0.7, gr * 0.8)]), Color(col, 0.7))
+
+# A region's badge: a dark hexagon with a coloured rim and the region's first letter (also on deck banners).
+static func region_badge(canvas: CanvasItem, c: Vector2, r: float, region: String):
+	var col = region_colour(region)
+	var pts = PackedVector2Array()
+	for i in range(7):
+		var a = PI / 6.0 + i * PI / 3.0
+		pts.append(c + Vector2(cos(a), sin(a)) * r)
+	canvas.draw_colored_polygon(pts.slice(0, 6), Color("#0b1030"))
+	canvas.draw_polyline(pts, Color(col, 0.95), max(1.2, r * 0.12), true)
+	var inner = PackedVector2Array()
+	for p in pts:
+		inner.append(c + (p - c) * 0.62)
+	canvas.draw_colored_polygon(inner.slice(0, 6), Color(col, 0.35))
+	var f = UITheme.display(700, 0)
+	if f == null:
+		f = ThemeDB.fallback_font
+	var letter = region.strip_edges().trim_prefix("The ").substr(0, 1).to_upper()
+	var fs = int(r * 1.05)
+	var sz = f.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+	canvas.draw_string(f, c + Vector2(-sz.x / 2.0, fs * 0.36), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f6ecd0"))
+
+const REGION_HUES = {"crimson reach": Color("#e0504a"), "iron dominion": Color("#a8b4c8"), "frostmere": Color("#7fd0ff"),
+	"gearhaven": Color("#f0a040"), "cinderholt": Color("#ff7a3a"), "hollowfen": Color("#4fd18b"), "saltspire": Color("#3fb8c8"),
+	"starweald": Color("#c7a6ff"), "thornwild": Color("#8bc34a")}
+static func region_colour(region: String) -> Color:
+	var key = region.strip_edges().to_lower()
+	if REGION_HUES.has(key):
+		return REGION_HUES[key]
+	var hue = float(abs(hash(key)) % 360) / 360.0
+	return Color.from_hsv(hue, 0.55, 0.95)

@@ -146,7 +146,7 @@ func test_right_click_opens_the_card_view():
 	var found = []
 	_find_cards(ui, found)
 	for c in found:
-		if c.visible and c.get_parent().visible and CardZoom.zoomable(db, c.info):
+		if c.visible and c.get_parent().visible and c.get_global_rect().size.x > 0 and CardZoom.zoomable(db, c.info):   # not the old home page's card fan (no size, freed next frame)
 			w = c
 			break
 	check(w != null, "a card is on the battle screen")

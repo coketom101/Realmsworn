@@ -11,6 +11,11 @@ const NAMES = ["click", "draw", "play", "summon", "spell", "attack", "hit", "nex
 # Keyword moments (keyword_moments.gd): always made in code, so they add nothing to the download.
 const KW_NAMES = ["kw_glass", "kw_rune", "kw_clang", "kw_boom", "kw_drain", "kw_whoosh", "kw_roar", "kw_heal",
 	"kw_soul", "kw_frost", "kw_stun", "kw_pop"]
+# Realmsworn 2.0 interface sounds in astralab's airy style: always made in code (nothing to download, no files to
+# license). hover = a soft tick under the pointer, flip = a card turning as it is drawn, round = the round title's
+# swell, vs_whoosh / vs_impact = the VS intro's halves and diamond, dial = the turn dial pressed, rise = choice
+# cards rising in.
+const UI_NAMES = ["hover", "flip", "round", "vs_whoosh", "vs_impact", "dial", "rise"]
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
 	"heal": "level_up", "buy": "click", "map_move": "click"}
@@ -107,7 +112,7 @@ func stream_for(name) -> Variant:
 			_streams[f] = load(path) if ResourceLoader.exists(path) else null
 		if _streams[f] != null:
 			return _streams[f]
-	var gen = name if NAMES.has(name) or KW_NAMES.has(name) else FALLBACK.get(name, "")
+	var gen = name if NAMES.has(name) or KW_NAMES.has(name) or UI_NAMES.has(name) else FALLBACK.get(name, "")
 	if gen == "":
 		return null
 	if not _cache.has(gen):
@@ -224,6 +229,25 @@ static func samples(name) -> PackedFloat32Array:
 			out = _bell([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.12, 1.3, 3.0)
 		"defeat":
 			out = _bell([392.0, 311.13, 261.63, 196.0], 0.18, 1.3, 2.5)
+		# Realmsworn 2.0 interface sounds (UI_NAMES)
+		"hover":      # a soft, high glassy tick (quiet: it plays often)
+			out = _tone(0.06, func(t): return (sin(TAU * 2350.0 * t) * 0.10 + sin(TAU * 3520.0 * t) * 0.04) * exp(-t * 70.0) * min(1.0, t * 2000.0))
+		"flip":       # a card turning: a short papery flick with a little air after it
+			out = _tone(0.12, func(t): return rng.randf_range(-1, 1) * (exp(-t * 90.0) * 0.32 + exp(-pow((t - 0.05) * 60.0, 2.0)) * 0.12))
+		"round":      # the round title: an airy swell that settles on a soft fifth
+			out = _tone(1.1, func(t):
+				var swell = min(1.0, t / 0.35) * exp(-max(0.0, t - 0.35) * 3.2)
+				return (sin(TAU * 392.0 * t) * 0.16 + sin(TAU * 587.33 * t) * 0.12 + sin(TAU * 784.0 * t) * 0.05) * swell + rng.randf_range(-1, 1) * swell * 0.04)
+		"vs_whoosh":  # the VS halves sliding in: a wide sweep of air
+			out = _tone(0.7, func(t):
+				var env = sin(PI * min(1.0, t / 0.7)) * (0.6 + 0.4 * sin(TAU * 2.0 * t))
+				return rng.randf_range(-1, 1) * env * 0.28 + sin(TAU * (180.0 + 260.0 * t) * t) * env * 0.08)
+		"vs_impact":  # the VS diamond landing: a deep hit with a bright ring over it
+			out = _tone(1.2, func(t): return sin(TAU * (68.0 - 22.0 * t) * t) * exp(-t * 5.0) * 0.75 + rng.randf_range(-1, 1) * exp(-t * 40.0) * 0.3 + (sin(TAU * 1318.5 * t) * 0.07 + sin(TAU * 1975.5 * t) * 0.04) * exp(-t * 2.6))
+		"dial":       # the turn dial pressed: a rounded click and a short resonant chime
+			out = _tone(0.45, func(t): return sin(TAU * 880.0 * t) * exp(-t * 9.0) * 0.18 + sin(TAU * 1320.0 * t) * exp(-t * 12.0) * 0.08 + rng.randf_range(-1, 1) * exp(-t * 180.0) * 0.25)
+		"rise":       # choice cards rising in: a soft upward shimmer
+			out = _tone(0.5, func(t): return sin(TAU * (600.0 + 500.0 * t) * t) * sin(PI * min(1.0, t / 0.5)) * 0.14 + sin(TAU * 1760.0 * t) * exp(-t * 8.0) * 0.04 * min(1.0, t * 40.0))
 		# keyword moments
 		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
 			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)

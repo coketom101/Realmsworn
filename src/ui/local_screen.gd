@@ -4,6 +4,7 @@ extends RefCounted
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
+const DeckBanner = preload("res://src/ui/deck_banner.gd")
 
 const LEVELS = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]]
 const RANDOM = ""   # a side with no deck picked gets a random one when the battle starts
@@ -22,44 +23,87 @@ func _init(main_ui):
 	ui = main_ui
 
 func show(page):
+	# astralab's Play local: a centred column (MODE / FORMAT panel, two player panels, START panel)
+	var centre = HBoxContainer.new()
+	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	centre.alignment = BoxContainer.ALIGNMENT_CENTER
+	page.add_child(centre)
+	var col = VBoxContainer.new()
+	col.name = "LocalColumn"
+	col.add_theme_constant_override("separation", 14)
+	col.custom_minimum_size.x = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
+	centre.add_child(col)
+	page = col
 	var top = PanelContainer.new()
 	page.add_child(top)
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 14)
 	top.add_child(row)
 	var mode_col = VBoxContainer.new()
 	row.add_child(mode_col)
-	UITheme.caption(ui._add_label(mode_col, "MODE", 12))
+	_small_caps(ui._add_label(mode_col, "MODE", 11))
 	var modes = HBoxContainer.new()
-	modes.add_theme_constant_override("separation", 8)
+	modes.add_theme_constant_override("separation", 10)
 	mode_col.add_child(modes)
-	UITheme.chip(ui._add_button(modes, "Vs bot", set_mode.bind("bot")), mode == "bot")
-	UITheme.chip(ui._add_button(modes, "Hotseat", set_mode.bind("hotseat")), mode == "hotseat")
+	# "VS BOT [level]" and "HOTSEAT": two big choice boxes; the bot's level sits inside the first
+	var bot_box = PanelContainer.new()
+	bot_box.name = "ModeBot"
+	var bot_style = UITheme.box(UITheme.CHOSEN_FILL if mode == "bot" else UITheme.BOX_FILL, Color("#f0d58a") if mode == "bot" else UITheme.BOX_RIM, 1, 3)
+	bot_style.content_margin_left = 6
+	bot_style.content_margin_right = 12
+	bot_style.content_margin_top = 4
+	bot_style.content_margin_bottom = 4
 	if mode == "bot":
-		var bot_col = VBoxContainer.new()
-		row.add_child(bot_col)
-		UITheme.caption(ui._add_label(bot_col, "BOT", 12))
-		var lv = HBoxContainer.new()
-		lv.add_theme_constant_override("separation", 4)
-		bot_col.add_child(lv)
-		for l in LEVELS:
-			var b = ui._add_button(lv, l[1], set_level.bind(l[0]))
-			b.custom_minimum_size = Vector2(78, 34)
-			UITheme.chip(b, level == l[0])
+		bot_style.shadow_color = Color(UITheme.GOLD, 0.18)
+		bot_style.shadow_size = 8
+	bot_box.add_theme_stylebox_override("panel", bot_style)
+	modes.add_child(bot_box)
+	var bot_row = HBoxContainer.new()
+	bot_row.add_theme_constant_override("separation", 8)
+	bot_box.add_child(bot_row)
+	var vb = ui._add_button(bot_row, "Vs bot", set_mode.bind("bot"))
+	UITheme.choice_box(vb, mode == "bot")
+	var flat = StyleBoxEmpty.new()
+	flat.content_margin_left = 10
+	flat.content_margin_right = 4
+	for st in ["normal", "pressed", "hover", "hover_pressed", "focus"]:
+		vb.add_theme_stylebox_override(st, flat)
+	var lv = OptionButton.new()
+	lv.name = "BotLevel"
+	var f = UITheme.display(700, 2)
+	if f != null:
+		lv.add_theme_font_override("font", f)
+	lv.add_theme_font_size_override("font_size", UITheme.fs(13))
+	for i in range(LEVELS.size()):
+		lv.add_item(LEVELS[i][1])
+		if LEVELS[i][0] == level:
+			lv.select(i)
+	lv.item_selected.connect(func(i): mode = "bot"; set_level(LEVELS[i][0]))
+	lv.custom_minimum_size = Vector2(130, 34)
+	lv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bot_row.add_child(lv)
+	var hs = ui._add_button(modes, "Hotseat", set_mode.bind("hotseat"))
+	hs.name = "ModeHotseat"
+	UITheme.choice_box(hs, mode == "hotseat")
+	if mode == "bot":
 		var style_col = VBoxContainer.new()
 		row.add_child(style_col)
-		UITheme.caption(ui._add_label(style_col, "STYLE", 12))
+		_small_caps(ui._add_label(style_col, "STYLE", 11))
 		var pick = OptionButton.new()
-		pick.add_theme_font_override("font", ThemeDB.fallback_font)
+		if f != null:
+			pick.add_theme_font_override("font", f)
+		pick.add_theme_font_size_override("font_size", UITheme.fs(14))
 		for i in range(Vocab.PERSONALITIES.size()):
 			pick.add_item(Vocab.PERSONALITIES[i].capitalize())
 			if Vocab.PERSONALITIES[i] == style:
 				pick.select(i)
 		pick.item_selected.connect(func(i): style = Vocab.PERSONALITIES[i])
-		pick.custom_minimum_size = Vector2(150, 34)
+		pick.custom_minimum_size = Vector2(210, 40)
 		style_col.add_child(pick)
 	else:
-		ui._add_label(row, "You play both sides. The screen turns to whoever has to act.", 13, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var note = ui._add_label(row, "You play both sides. The screen turns to whoever has to act.", 13, UITheme.DIM)
+		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		note.size_flags_vertical = Control.SIZE_SHRINK_END
 	var spacer = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
@@ -68,11 +112,11 @@ func show(page):
 	all.button_pressed = show_all
 	all.add_theme_font_override("font", ThemeDB.fallback_font)
 	all.toggled.connect(func(on): show_all = on; ui.menus.show_battles())
-	all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	all.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(all)
 	var sides = HBoxContainer.new()
 	sides.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sides.add_theme_constant_override("separation", 14)
+	sides.add_theme_constant_override("separation", 20)
 	page.add_child(sides)
 	for side in range(2):
 		_side_panel(sides, side)
@@ -98,25 +142,40 @@ func show(page):
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	brow.add_child(gap)
 	var go = ui._add_button(brow, "Start", start)
+	go.name = "StartLocal"
 	UITheme.primary(go)
-	go.custom_minimum_size = Vector2(160, 44)
+	go.add_theme_font_size_override("font_size", UITheme.fs(20))
+	go.custom_minimum_size = Vector2(156, 54)
+
+# Small tracked caps over a group ("MODE", "STYLE"), dim grey as astralab's.
+func _small_caps(l):
+	UITheme.heading(l, 11, UITheme.DIM, 2, 600)
+	return l
 
 func _side_panel(parent, side):
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(panel)
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
+	v.add_theme_constant_override("separation", 12)
 	panel.add_child(v)
 	var head = HBoxContainer.new()
 	v.add_child(head)
 	var t = ui._add_label(head, "PLAYER %d" % (side + 1) if side == 0 or mode == "hotseat" else "BOT", 20)
-	UITheme.heading(t, 20, UITheme.GOLD, 3, 700)
+	UITheme.heading(t, 19, UITheme.GOLD, 4, 700)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var ready = ReadyDot.new()
+	ready.custom_minimum_size = Vector2(12, 12)
+	ready.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(ready)
+	ui._add_label(head, "Ready", 13, UITheme.READY).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# the chosen deck as a wide banner (astralab), the tiles to change it below
 	var chosen = decks[side]
-	ui._add_label(head, "Random deck" if chosen == RANDOM else ui.db.decks.get(chosen, {}).get("name", chosen), 13, UITheme.GOOD)
+	var banner = _deck_tile(v, side, chosen, true)
+	banner.name = "Chosen%d" % side
 	var find = LineEdit.new()
-	find.placeholder_text = "Search decks"
+	find.placeholder_text = "Search"
+	find.right_icon = _search_icon()
 	find.text = search[side]
 	find.clear_button_enabled = true
 	find.text_submitted.connect(func(txt): search[side] = txt; ui.menus.show_battles())
@@ -124,86 +183,170 @@ func _side_panel(parent, side):
 	v.add_child(find)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size.y = 300
+	scroll.custom_minimum_size.y = 150   # the list shrinks first when the page has a message line or a short screen
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
 	scroll.add_child(grid)
 	_deck_tile(grid, side, RANDOM)
 	for id in deck_ids(search[side]):
 		# Built when it scrolls into view: there are hundreds of decks (LazyList).
-		LazyList.slot(grid, Vector2(250, 92), func(slot): _deck_tile(slot, side, id), true)
+		LazyList.slot(grid, Vector2(230, TILE_H), func(slot): _deck_tile(slot, side, id), true)
 
-# A deck tile: its champions' art side by side, the deck name and card count. Gold when picked.
-func _deck_tile(grid, side, id):
+const TILE_H = 100
+const BANNER_H = 124
+
+class ReadyDot extends Control:
+	func _draw():
+		var c = size / 2.0
+		draw_circle(c, 6.0, Color(0.37, 0.83, 0.60, 0.25))
+		draw_circle(c, 3.6, Color("#5fd39a"))
+
+static var _search_tex = null
+static func _search_icon() -> Texture2D:
+	if _search_tex != null:
+		return _search_tex
+	var img = Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var col = Color("#8f97b8")
+	for y in range(32):
+		for x in range(32):
+			var d = Vector2(x - 13, y - 13).length()
+			if abs(d - 8.5) < 1.6:
+				img.set_pixel(x, y, col)
+	for i in range(9):
+		for w in range(-1, 2):
+			img.set_pixel(clamp(20 + i + w, 0, 31), clamp(20 + i, 0, 31), col)
+	img.resize(16, 16, Image.INTERPOLATE_BILINEAR)
+	_search_tex = ImageTexture.create_from_image(img)
+	return _search_tex
+
+# A deck tile (astralab): its champions' art split by a gold diagonal, region badges top right, the name in
+# serif caps and "20 cards  • Standard" under it. Gold rim when picked. `big` is the chosen-deck banner.
+func _deck_tile(grid, side, id, big = false):
 	var b = Button.new()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.clip_contents = true
-	b.pressed.connect(pick_deck.bind(side, id))
-	var on = decks[side] == id
-	var style = UITheme.glow_box(Color(0.10, 0.09, 0.12, 0.95) if id == RANDOM else Color(0.03, 0.05, 0.14, 0.95),
-		UITheme.GOLD if on else UITheme.LINE_BRIGHT, Color(UITheme.GOLD, 0.35) if on else Color(0, 0, 0, 0.4), 2 if on else 1, 8, 10 if on else 4)
-	for st in ["normal", "pressed", "hover", "hover_pressed", "focus"]:
+	if not big:
+		b.pressed.connect(pick_deck.bind(side, id))
+	else:
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var on = decks[side] == id and not big
+	var rim = Color("#f0d58a") if (on or big) else Color(0.80, 0.82, 0.92, 0.40)
+	var fill = Color(0.12, 0.11, 0.15, 0.96) if id == RANDOM else Color(0.03, 0.05, 0.14, 0.95)
+	var style = UITheme.glow_box(fill, rim, Color(UITheme.GOLD, 0.30) if (on or big) else Color(0, 0, 0, 0.45), 1, 6, 10 if (on or big) else 5)
+	style.content_margin_left = 0
+	style.content_margin_right = 0
+	for st in ["normal", "pressed", "focus"]:
 		b.add_theme_stylebox_override(st, style)
-	b.custom_minimum_size = Vector2(250, 92)
+	var hot = style.duplicate()
+	hot.border_color = UITheme.GOLD_BRIGHT
+	b.add_theme_stylebox_override("hover", hot)
+	b.add_theme_stylebox_override("hover_pressed", hot)
+	b.custom_minimum_size = Vector2(230, BANNER_H if big else TILE_H)
 	grid.add_child(b)
 	if id == RANDOM:
-		b.text = "?\nRANDOM DECK"
-		var f = UITheme.display(700, 3)
-		if f != null:
-			b.add_theme_font_override("font", f)
-		b.add_theme_font_size_override("font_size", 15)
-		b.add_theme_color_override("font_color", UITheme.GOLD)
-		return
-	var champs = champions_in(id).slice(0, 2)
-	for i in range(champs.size()):
-		var art = ui.CardWidget.new()
-		var info = ui._card_info(champs[i])
-		info["art_only"] = true
-		art.setup(info)
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var share = 1.0 / champs.size()
-		art.anchor_left = share * i
-		art.anchor_right = share * (i + 1)
-		art.anchor_top = 0
-		art.anchor_bottom = 1
-		art.offset_left = 3 if i == 0 else 0
-		art.offset_right = -3 if i == champs.size() - 1 else 0
-		art.offset_top = 3
-		art.offset_bottom = -3
-		art.modulate = Color(1, 1, 1, 0.75)
-		b.add_child(art)
+		var q = _centre_label(b, "?", 30, UITheme.GOLD, 0.30)
+		var rl = _centre_label(b, "RANDOM DECK", 15, UITheme.GOLD, 0.62)
+		rl.add_theme_constant_override("outline_size", 0)
+		q.add_theme_constant_override("outline_size", 0)
+		return b
 	var deck = ui.db.decks[id]
-	var name = ui._add_label(b, str(deck.get("name", id)).to_upper(), 15, UITheme.TEXT)
-	UITheme.heading(name, 15, UITheme.TEXT, 2, 700)
-	name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	name.add_theme_constant_override("outline_size", 5)
+	var champs = champions_in(id).slice(0, 2)
+	var arts = []
+	var regions = []
+	for c in champs:
+		arts.append(ui.db.art_file(c))
+		var reg = region_of(c)
+		if reg != "" and not regions.has(reg):
+			regions.append(reg)
+	var strip = DeckBanner.new().setup(arts, regions)
+	strip.set_anchors_preset(Control.PRESET_FULL_RECT)
+	strip.offset_left = 1
+	strip.offset_top = 1
+	strip.offset_right = -1
+	strip.offset_bottom = -1
+	b.add_child(strip)
+	var name = ui._add_label(b, display_name(deck, id), 15, UITheme.TEXT)
+	UITheme.heading(name, 16 if big else 14, Color("#f4ecd8"), 1, 700)
+	name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	name.add_theme_constant_override("outline_size", 4)
 	name.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name.clip_text = true
 	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name.position = Vector2(10, 46)
-	name.size = Vector2(230, 22)
-	# a long deck name is written smaller so all of it shows on the tile (down to 10 px, then it ends in "...")
-	var name_font = name.get_theme_font("font")
-	var name_fs = UITheme.fs(15)
-	while name_fs > 10 and name_font != null and name_font.get_string_size(name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_fs).x > 228:
-		name_fs -= 1
-	name.add_theme_font_size_override("font_size", name_fs)
+	name.anchor_left = 0
+	name.anchor_right = 1
+	name.anchor_top = 1
+	name.anchor_bottom = 1
+	name.offset_left = 14
+	name.offset_right = -10
+	name.offset_top = -50
+	name.offset_bottom = -28
 	b.tooltip_text = str(deck.get("name", id))
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var n = 0
 	for c in deck.get("cards", {}):
 		n += int(deck["cards"][c])
-	var facts = ui._add_label(b, "%d cards" % n, 12, UITheme.DIM)
-	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
-	facts.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	facts.add_theme_constant_override("outline_size", 4)
-	facts.position = Vector2(10, 68)
+	var facts = HBoxContainer.new()
 	facts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	facts.add_theme_constant_override("separation", 6)
+	facts.anchor_top = 1
+	facts.anchor_bottom = 1
+	facts.offset_left = 14
+	facts.offset_top = -26
+	facts.offset_bottom = -8
+	b.add_child(facts)
+	var count = ui._add_label(facts, "%d cards" % n, 12, Color("#d8dcea"))
+	count.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var dot = ReadyDot.new()
+	dot.custom_minimum_size = Vector2(12, 12)
+	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	facts.add_child(dot)
+	var fmt = ui._add_label(facts, _format_name(deck), 12, UITheme.READY)
+	fmt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return b
+
+# A champion card's region (champion entries hold it; general cards print their own).
+var _regions = {}
+func region_of(card_id) -> String:
+	if _regions.is_empty() or not is_same(_regions.get("_db"), ui.db):
+		_regions = {"_db": ui.db}
+		for cid in ui.db.champions:
+			var ch = ui.db.champions[cid]
+			_regions[str(ch.get("card", ""))] = str(ch.get("region", ""))
+	return str(_regions.get(card_id, ui.db.cards.get(card_id, {}).get("region", "")))
+
+# The deck's name without "(starter)" (that shows as its format beside the card count instead).
+static func display_name(deck, id = "") -> String:
+	var n = str(deck.get("name", id))
+	for tag in [" (starter)", " (Starter)", " (STARTER)"]:
+		n = n.replace(tag, "")
+	return n
+
+# A deck's format as astralab shows it beside the card count ("Starter", "Standard", "Custom").
+func _format_name(deck) -> String:
+	var f = str(deck.get("format", ""))
+	if f == "" or f == "standard":
+		return "Starter" if str(deck.get("name", "")).to_lower().contains("starter") else "Standard"
+	return f.capitalize()
+
+func _centre_label(parent, text, size, colour, at):
+	var l = ui._add_label(parent, text, size, colour)
+	UITheme.heading(l, size, colour, 4, 700)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.anchor_left = 0
+	l.anchor_right = 1
+	l.anchor_top = at
+	l.anchor_bottom = at
+	l.offset_top = -size * 0.75
+	l.offset_bottom = size * 0.75
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
 
 # Decks to offer: by default only decks with a champion in them; "Show all decks" adds every deck.
 func deck_ids(text = ""):

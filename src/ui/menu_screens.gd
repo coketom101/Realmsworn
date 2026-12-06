@@ -102,6 +102,14 @@ class Rule extends Control:
 			draw_rect(Rect2(size.x * t, 0, size.x / n + 1, 1), Color(0.89, 0.72, 0.35, 0.55 * (1.0 - t)))
 
 # Menu entry: an outlined diamond and engraved caps; the diamond fills and the text turns gold on hover.
+const HOME_LEFT = 120     # astralab sets its home list well in from the left edge
+const MENU_ROW = 46
+
+# The short gold line after the tagline.
+class GoldRule extends Control:
+	func _draw():
+		draw_line(Vector2(0, size.y / 2), Vector2(size.x, size.y / 2), Color("#c9a45c"), 1.0, true)
+
 class MenuItem extends Button:
 	var caption = ""
 	func _ready():
@@ -109,12 +117,18 @@ class MenuItem extends Button:
 		alignment = HORIZONTAL_ALIGNMENT_LEFT
 		focus_mode = Control.FOCUS_NONE
 		mouse_entered.connect(queue_redraw)
+		mouse_entered.connect(_hover_sound)
 		mouse_exited.connect(queue_redraw)
+	func _hover_sound():
+		if hover_sound.is_valid() and not disabled:
+			hover_sound.call()
+	var hover_sound = Callable()
 	func _draw():
 		var c = Vector2(10, size.y / 2)
 		var hot = is_hovered() and not disabled
-		var col = Color("#e2b85a") if hot else Color(0.65, 0.55, 0.35, 0.9)
-		var pts = PackedVector2Array([c + Vector2(0, -7), c + Vector2(7, 0), c + Vector2(0, 7), c + Vector2(-7, 0), c + Vector2(0, -7)])
+		var col = Color("#e2b85a") if hot else Color(0.72, 0.62, 0.40, 0.9)
+		var d = 5.0 if not hot else 6.0
+		var pts = PackedVector2Array([c + Vector2(0, -d), c + Vector2(d, 0), c + Vector2(0, d), c + Vector2(-d, 0), c + Vector2(0, -d)])
 		if hot:
 			draw_colored_polygon(pts, Color(col, 0.9))
 			draw_line(Vector2(36, size.y - 4), Vector2(size.x * 0.8, size.y - 4), Color(col, 0.35), 1.0)
@@ -122,14 +136,15 @@ class MenuItem extends Button:
 
 func _menu_item(parent, text, caption, callback, tip = ""):
 	var b = MenuItem.new()
+	b.hover_sound = ui.sfx.bind("hover")
 	b.caption = caption
 	b.text = "    " + text
 	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(460, 30)
-	var f = UITheme.display(700, 4)
+	b.custom_minimum_size = Vector2(460, MENU_ROW)
+	var f = UITheme.display(700, 5)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 21)
+	b.add_theme_font_size_override("font_size", UITheme.fs(25))
 	b.add_theme_color_override("font_color", UITheme.TEXT)
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
 	b.pressed.connect(callback)
@@ -153,18 +168,26 @@ func show_menu():
 	var page = Control.new()
 	page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.screen_root.add_child(page)
-	# Picture tiles on the right (PoC feel part 5): the adventure (or the run to continue), champions and quests
-	_home_tiles(page)
+	# astralab's home (Realmsworn 2.0): a floating fan of three cards on the galaxy, the list on the left
+	_card_fan(page)
 	# Title block
 	var left = VBoxContainer.new()
-	left.position = Vector2(56, 28)
+	left.position = Vector2(HOME_LEFT, 40)
 	left.add_theme_constant_override("separation", 0)
 	page.add_child(left)
 	_title_logo(left)
-	var sub = ui._add_label(left, GameInfo.TAGLINE, 15)
+	var tag = HBoxContainer.new()
+	tag.add_theme_constant_override("separation", 16)
+	left.add_child(tag)
+	var sub = ui._add_label(tag, GameInfo.TAGLINE, 15)
 	UITheme.heading(sub, 15, Color("#9aa3c8"), 6, 600)
+	sub.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var rule = GoldRule.new()
+	rule.custom_minimum_size = Vector2(110, 2)
+	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tag.add_child(rule)
 	var spacer = Control.new()
-	spacer.custom_minimum_size.y = 18
+	spacer.custom_minimum_size.y = 26
 	left.add_child(spacer)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
@@ -177,6 +200,13 @@ func show_menu():
 	var go = {"cards": ui.show_cards, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.show_studio,
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
 		"exit": open_exit_confirm, "adventures": show_champion_first}
+	# Adventure (or Continue), Champions and Quests head the list: the way into adventures stays the same
+	# (Thomas, 2026-12-06), only drawn the astralab way.
+	var tile_go = {"continue": ui.resume_adventure, "adventures": show_champion_first, "champions": show_champions, "quests": show_quests}
+	for p in home_tiles_plan():
+		var cap = p["lines"][0] if p["go"] == "continue" or (p["go"] == "quests" and p["lines"][0].contains("-")) else ""
+		var it = _menu_item(col, p["title"], cap, tile_go[p["go"]], p["lines"][0])
+		it.name = p["name"]
 	for entry in menu_plan():
 		var item = _menu_item(col, entry["title"] + ("  +" if entry.has("kids") and menu_group != entry["key"] else ("  -" if entry.has("kids") else "")),
 			entry.get("caption", ""), toggle_menu_group.bind(entry["key"]) if entry.has("kids") else go[entry["key"]], entry.get("tip", ""))
@@ -201,7 +231,8 @@ func show_menu():
 		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
 		ab.name = "AbandonRun"
 		ab.flat = true
-		ab.position = Vector2(HOME_TILE_X, 590)
+		ab.position = Vector2(HOME_LEFT + 40, 0)
+		_pin_bottom(ab, HOME_LEFT + 330)
 		ab.add_theme_font_size_override("font_size", 12)
 		ab.add_theme_color_override("font_color", UITheme.FAINT)
 	if ui.message != "":
@@ -217,12 +248,12 @@ func show_menu():
 	var mark = ui._add_label(page, "%s  %s" % [GameInfo.NAME.to_upper(), ui.VERSION], 12)
 	UITheme.heading(mark, 12, UITheme.FAINT, 5, 600)
 	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_pin_bottom(mark, 1000)
+	_pin_bottom_right(mark, 40)
 	var cr = ui._add_button(page, "Credits", show_credits)
 	cr.flat = true
 	cr.add_theme_font_size_override("font_size", 12)
 	cr.add_theme_color_override("font_color", UITheme.FAINT)
-	_pin_bottom(cr, 860)
+	_pin_bottom_right(cr, 260)
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -353,6 +384,100 @@ func home_tiles_plan() -> Array:
 		{"name": "HomeTileQuests", "title": "QUESTS", "lines": [quest_line],
 			"art": ArtFolder.find("backgrounds", "starweald"), "go": "quests"}]
 
+# Three cards floating on the right of the home screen, as astralab shows them: the featured champion in the
+# middle, its champion spell tilted on the left and its levelled form tilted on the right, each drifting slowly
+# (9 s loops, 3 s apart). Pure looks: the cards take no clicks.
+func home_fan_cards() -> Array:
+	var plan = home_tiles_plan()
+	var champ = ""
+	var saved = ui.saves.load_run(ui.PROFILE)
+	if saved != null and db().cards.has(str(saved.get("champion", ""))):
+		champ = str(saved["champion"])
+	else:
+		var ids = []
+		for id in db().champions:
+			var card = str(db().champions[id].get("card", ""))
+			if db().cards.has(card) and prog().is_unlocked(id) and ui.db.art_file(card) != "":
+				ids.append(card)
+		ids.sort()
+		if not ids.is_empty():
+			# a different champion each day keeps the home screen fresh
+			champ = ids[int(ui.local_now() / 86400.0) % ids.size()]
+	if champ == "":
+		return []
+	var spell = ""
+	for id in db().cards:
+		if str(db().cards[id].get("champion_spell_of", "")) == champ:
+			spell = id
+			break
+	var forms = preload("res://src/content/card_forms.gd").chain(db(), champ)
+	var level2 = forms[1]["id"] if forms.size() > 1 else ""
+	var out = []
+	for id in [spell, champ, level2]:
+		if id != "" and db().cards.has(id):
+			out.append(id)
+	return out
+
+func _card_fan(page):
+	var ids = home_fan_cards()
+	if ids.is_empty():
+		return
+	var fan = CardFan.new()
+	fan.name = "CardFan"
+	fan.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fan.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fan.drift = ui.is_inside_tree() and ui.effects_level() != "off"
+	page.add_child(fan)
+	for i in range(ids.size()):
+		var w = ui.CardWidget.new()
+		w.setup(ui._card_info(ids[i]))
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		w.set_meta("fan_slot", i - (ids.size() - 1) / 2.0)   # -1 left, 0 middle, 1 right
+		fan.add_child(w)
+	# the middle card on top
+	if ids.size() == 3:
+		fan.move_child(fan.get_child(1), 2)
+	fan.lay_out()
+
+class CardFan extends Control:
+	const DRIFT_S = 9.0
+	var drift = false
+	var _t = 0.0
+	func _ready():
+		resized.connect(lay_out)
+		set_process(drift)
+	func lay_out():
+		var cards = get_children()
+		var n = cards.size()
+		if n == 0 or size.y <= 0:
+			return
+		var h = min(size.y * 0.46, size.x * 0.20 * 1.4)
+		var w = h / 1.4
+		var centre = Vector2(size.x * 0.68, size.y * 0.50)
+		for i in range(n):
+			var c = cards[i]
+			var side = float(c.get_meta("fan_slot", 0.0))
+			var scale_by = 1.0 if side == 0 else 0.86
+			var cs = Vector2(w, h) * scale_by
+			c.custom_minimum_size = cs
+			c.size = cs
+			c.pivot_offset = cs / 2.0
+			c.set_meta("home_pos", centre + Vector2(side * w * 0.80, abs(side) * h * 0.06) - cs / 2.0)
+			c.set_meta("home_rot", deg_to_rad(side * 13.0))
+			c.position = c.get_meta("home_pos")
+			c.rotation = c.get_meta("home_rot")
+	func _process(delta):
+		_t += delta
+		var i = 0
+		for c in get_children():
+			if not c.has_meta("home_pos"):
+				continue
+			var k = c.get_meta("home_rot")
+			var phase = TAU * (_t / DRIFT_S) + (float(c.get_meta("fan_slot", 0.0)) + 1.0) * TAU / 3.0
+			c.position = c.get_meta("home_pos") + Vector2(0, sin(phase) * 7.0)
+			c.rotation = c.get_meta("home_rot") + deg_to_rad(sin(phase + 0.8) * 1.2)
+			i += 1
+
 func _home_tiles(page):
 	var plan = home_tiles_plan()
 	# Play starts champion first (Thomas, 2026-12-06): the champion, then its Journey or any adventure
@@ -381,6 +506,15 @@ func _pin_bottom(c, x):
 	c.offset_bottom = 0
 	c.grow_horizontal = Control.GROW_DIRECTION_END   # grows right and up to its own size from that corner
 	c.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+# The same from the right edge (astralab keeps Credits in the bottom right corner).
+func _pin_bottom_right(c, from_right):
+	_pin_bottom(c, 0)
+	c.anchor_left = 1.0
+	c.anchor_right = 1.0
+	c.offset_left = -from_right
+	c.offset_right = -from_right
+	c.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 
 # ---------- codex ----------
 var codex_screen = null
@@ -2404,6 +2538,19 @@ func tournament():
 		tournament_screen = load(TOURNAMENT_SCREEN).new(ui)
 	return tournament_screen
 
+# astralab keeps its list pages in one centred column (about two thirds of a wide screen).
+func centred_column(page, most = 1240.0) -> VBoxContainer:
+	var centre = HBoxContainer.new()
+	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	centre.alignment = BoxContainer.ALIGNMENT_CENTER
+	page.add_child(centre)
+	var col = VBoxContainer.new()
+	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.custom_minimum_size = Vector2(min(ui._content_w(), max(most * 0.62, min(most, ui._content_w() * 0.68))), 0)
+	col.add_theme_constant_override("separation", 10)
+	centre.add_child(col)
+	return col
+
 func show_battles():
 	ui.screen = "battles"
 	var page = _header("Battles")
@@ -2420,17 +2567,17 @@ func show_battles():
 	if battles_tab == "history":
 		if history_screen == null:
 			history_screen = load(HISTORY_SCREEN).new(ui)
-		history_screen.show(page)
+		history_screen.show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "runs":
 		if run_history_screen == null:
 			run_history_screen = load(RUN_HISTORY_SCREEN).new(ui)
-		run_history_screen.show(page)
+		run_history_screen.show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "tournament":
-		tournament().show(page)
+		tournament().show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "sim":

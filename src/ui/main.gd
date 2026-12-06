@@ -42,6 +42,9 @@ const BattleMenu = preload("res://src/ui/battle_menu.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
 const StackView = preload("res://src/ui/stack_view.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
+const Motion = preload("res://src/ui/astral_motion.gd")
+const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
+var mulligan_shown = -1   # battle_serial whose opening hand has risen in (once per battle)
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
@@ -571,12 +574,27 @@ func start_run_battle():
 	battle_effect = str(cfg.get("node_effect", ""))
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
+	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
+	if run.state["combat"]["history"].is_empty() and not run.state.has("guided"):
+		intro = _run_intro(cfg)
 	screen = "combat"
 	recorded = false
 	message = ""
 	inspect_text = "Hover over any card to see its details."
 	_reset_selection()
 	_advance()
+
+# The two sides of an adventure battle's VS intro: your champion with its region's picture, the enemy by the
+# stop's name with the adventure's own painting (taken while the map is still the screen).
+func _run_intro(cfg: Dictionary) -> Dictionary:
+	var champ = db.base_of(str(run.state.get("champion", "")))
+	var mine = {"name": str(db.cards.get(champ, {}).get("name", "You")), "cards": cfg["player"].get("cards", []),
+		"champions": [champ] if db.cards.has(champ) else [], "label": str(run.adventure().get("name", ""))}
+	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
+	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
+	if backgrounds != null:
+		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
+	return {"sides": [mine, theirs]}
 
 func _on_battle_done():
 	if run == null or run.state.get("status", "") != "combat":
@@ -1713,7 +1731,31 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
+	if screen == "combat" and game != null:
+		# astralab's battle sky: a nebula behind the table, no painting (Realmsworn 2.0)
+		if background != null:
+			background.set_mood("nebula")
+		backdrop.show_picture("")
+		return
+	if screen == "menu":
+		# astralab's home: the galaxy, no painting
+		if background != null:
+			background.set_mood("home")
+		backdrop.show_picture("")
+		return
+	if astral_page():
+		# astralab-style pages (library, battles, studio, settings...): the plain navy page, no painting
+		if background != null:
+			background.set_mood("page")
+		backdrop.show_picture("")
+		return
 	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
+
+# Pages drawn on astralab's plain navy page rather than a painting (adventure pages keep their paintings).
+const ASTRAL_PAGES = ["cards", "battles", "sandbox", "studio", "settings", "packs", "tutorials", "credits", "codex",
+	"high_scores", "cosmetics"]
+func astral_page() -> bool:
+	return screen in ASTRAL_PAGES
 
 # What the background should suit now (Backgrounds.candidates ctx).
 func backdrop_context() -> Dictionary:
@@ -2170,11 +2212,21 @@ func _spacer(box, h):
 
 func _side_plate(box, side):
 	var pl = game.players[side]
+	# astralab's name plate: a small pill with the side's name, its attack token and Passed
+	var plate = PanelContainer.new()
+	plate.name = "SidePlate%d" % side
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var pill = UITheme.box(Color(0.03, 0.05, 0.14, 0.85), Color(0.80, 0.82, 0.92, 0.35), 1, 14)
+	pill.content_margin_left = 12
+	pill.content_margin_right = 10
+	pill.content_margin_top = 2
+	pill.content_margin_bottom = 2
+	plate.add_theme_stylebox_override("panel", pill)
+	box.add_child(plate)
 	var row = HBoxContainer.new()
-	row.custom_minimum_size.y = 30
+	row.custom_minimum_size.y = 26
 	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
-	row.name = "SidePlate%d" % side
+	plate.add_child(row)
 	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
 	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -2188,8 +2240,12 @@ func _side_plate(box, side):
 		tok.tooltip_text = "%s the attack token this round" % ("The enemy holds" if side == FOE else "You hold")
 		tok.mouse_filter = Control.MOUSE_FILTER_PASS
 	if pl.get("passed", false) or (game.passes >= 1 and game.priority != side and game.phase == "main" and game.stack.is_empty()):
-		var passed = _add_label(row, "PASSED", 10)
-		UITheme.heading(passed, 10, UITheme.DIM, 2, 600)
+		var passed = _add_label(row, "Passed", 10)
+		passed.add_theme_color_override("font_color", Color("#c9cfe2"))
+		var tag = UITheme.box(Color(0.10, 0.12, 0.26, 0.9), Color(0.80, 0.82, 0.92, 0.35), 1, 8)
+		tag.content_margin_left = 7
+		tag.content_margin_right = 7
+		passed.add_theme_stylebox_override("normal", tag)
 		passed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 func _nexus_orb(side):
@@ -2200,6 +2256,8 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	if game.phase == "mulligan":
+		orb.modulate = MULLIGAN_DIM   # astralab dims the table while you choose your opening hand
 	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
 	var nid = game.nexus_id(side)
 	target_widgets[nid] = orb
@@ -2294,6 +2352,7 @@ func _build_right(box):
 	var ring = PassRing.new()
 	ring.setup(p[0], p[1] != null and game.error == "", p[2], game.round_num)
 	if p[1] != null:
+		ring.pressed.connect(func(): sfx("dial"))
 		ring.pressed.connect(p[1])
 	holder.add_child(ring)
 	_spacer(box, 4)
@@ -2385,6 +2444,8 @@ func _deck_pile(box, side):
 	pile.custom_minimum_size = Vector2(50, 66)
 	row.add_child(pile)
 	deck_piles[side] = pile
+	if game.phase == "mulligan":
+		row.modulate = MULLIGAN_DIM
 	for i in range(min(3, pl["deck"].size())):
 		var w = CardWidget.new()
 		w.custom_minimum_size = Vector2(44, 60)
@@ -2889,67 +2950,16 @@ func _tutorial_panel():
 		sk.name = "SkipTutorial"
 		sk.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
 
-# The "vs" splash: both sides' names, decks and champions, then it fades away (or on a click).
+# The VS intro (Realmsworn 2.0, src/ui/vs_intro.gd): two halves, a gold seam and the VS diamond, about five
+# seconds (a click hurries it).
+const VsIntro = preload("res://src/ui/vs_intro.gd")
 func _show_intro(info):
-	var root = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.z_index = 50
-	add_child(root)
-	var shade = ColorRect.new()
-	shade.color = Color(0.01, 0.02, 0.07, 0.92)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(shade)
-	var line = ColorRect.new()
-	line.color = Color(UITheme.GOLD, 0.7)
-	line.position = Vector2(639, 0)
-	line.size = Vector2(2, 800)
-	root.add_child(line)
-	for side in range(2):
-		var cx = 320 + side * 640
-		var name = _add_label(root, str(info["names"][side]).to_upper(), 44)
-		UITheme.heading(name, 44, UITheme.GOLD_BRIGHT, 4, 800)
-		name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name.position = Vector2(cx - 300, 170)
-		name.size = Vector2(600, 60)
-		var deck_id = info["decks"][side]
-		var deck_name = _add_label(root, str(db.decks.get(deck_id, {}).get("name", deck_id)), 18, UITheme.DIM)
-		deck_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		deck_name.position = Vector2(cx - 300, 232)
-		deck_name.size = Vector2(600, 30)
-		var champs = []
-		for c in db.decks.get(deck_id, {}).get("cards", {}):
-			if db.cards.has(c) and db.cards[c].get("champion", false) and champs.size() < 2:
-				champs.append(c)
-		for i in range(champs.size()):
-			var w = CardWidget.new()
-			var cinfo = _card_info(champs[i])
-			cinfo["art_only"] = true
-			w.setup(cinfo)
-			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			w.size = Vector2(130, 200)
-			w.position = Vector2(cx - (champs.size() * 140) / 2.0 + i * 140 + 5, 290)
-			root.add_child(w)
-			var cn = _add_label(root, db.cards[champs[i]]["name"], 13, UITheme.TEXT)
-			cn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			cn.position = Vector2(w.position.x - 10, 496)
-			cn.size = Vector2(150, 40)
-	var vs = Label.new()
-	vs.text = "VS"
-	UITheme.heading(vs, 54, UITheme.GOLD, 4, 900)
-	vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vs.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	vs.position = Vector2(560, 340)
-	vs.size = Vector2(160, 100)
-	vs.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	vs.add_theme_constant_override("outline_size", 10)
-	root.add_child(vs)
-	root.modulate.a = 0.0
-	var t = root.create_tween()
-	t.tween_property(root, "modulate:a", 1.0, 0.25)
-	t.tween_interval(1.4)
-	t.tween_property(root, "modulate:a", 0.0, 0.35)
-	t.tween_callback(root.queue_free)
-	shade.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and is_instance_valid(root): root.queue_free())
+	var v = VsIntro.new()
+	v.size = size   # setup lays the halves out for this size, before the node has anchors
+	v.setup(self, info, game.first_attacker if game != null else 0)
+	add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.play()
 
 func _hover_shot():
 	ai_token += 1
@@ -3121,7 +3131,7 @@ func _fx_card(card_id, card_size) -> Variant:
 	if board:
 		info.erase("cost")
 		info["level"] = champion_level(card_id)
-		_tile_info(info, _fx_sides.get(card_id, ME), null, card_size.x / card_size.y >= 1.3)
+		_tile_info(info, _fx_sides.get(card_id, ME), null, card_size.x / card_size.y >= 1.48)   # lane cards are 1.6 wide, back-row tiles about 1.36
 	w.setup(info, "none", board)
 	return w
 
@@ -3136,6 +3146,14 @@ func _remember_state():
 			last_health[u["uid"]] = game.health_of(u)
 			seen_units[u["uid"]] = true
 
+# The region a card shows on its badge ("" for Neutral cards): the card library's rule, built once per database.
+var _region_lib = null
+func card_region(id) -> String:
+	if _region_lib == null or _region_lib.db != db:
+		_region_lib = load("res://src/content/card_library.gd").new(db)
+	var r = str(_region_lib.region_of(CardDB.base_of(str(id)) if db.cards.has(CardDB.base_of(str(id))) else id))
+	return "" if r == "Neutral" else _region_lib.clean_region(r)
+
 func _card_info(id):
 	var data = db.cards[id]
 	var out = {"id": id, "name": data["name"], "cost": data["cost"], "kind": CardView.kind_of(data), "type": data["type"],
@@ -3148,6 +3166,9 @@ func _card_info(id):
 		out["items"] = _item_marks(data["items"])
 	if data.has("rarity"):
 		out["rarity"] = data["rarity"]
+	var region = card_region(id)
+	if region != "":
+		out["region"] = region
 	if data["type"] in ["unit", "equipment"]:
 		out["power"] = data["power"]
 		out["health"] = data["health"]
@@ -3650,7 +3671,7 @@ func _landmark_card(parent, l, side, card_size):
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
-const BOARD_CARD = Vector2(112, 116)   # a small card in a back row; the stat badges sit on its top or bottom edge
+const BOARD_CARD = Vector2(150, 110)   # a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
 const LANE_CARD = Vector2(240, 148)    # the wide full-art card a unit becomes in the battle lane
 const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole
 const LANE_GAP = 14
@@ -3855,8 +3876,9 @@ func _fill_hand(box):
 		# while choosing a mulligan the hand is lifted to the middle of the empty table
 		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y
 		var t = offset / max(1.0, mid)   # -1 at the left end of the fan, 1 at the right
-		var arc_drop = 0.0 if game.phase == "mulligan" else min(30.0, 7.0 * mid)
-		var arc_turn = 0.0 if game.phase == "mulligan" else min(13.0, 3.8 * mid)
+		# Realmsworn 2.0: astralab holds the hand as a flat, overlapping row (no fan)
+		var arc_drop = 0.0
+		var arc_turn = 0.0
 		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
 		w.rotation_degrees = t * arc_turn
 		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
@@ -3864,6 +3886,7 @@ func _fill_hand(box):
 		w.lift_rot = w.rotation_degrees
 		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) if game.phase != "mulligan" else 16.0
 		w.gui_input.connect(_on_hand_input.bind(i, w))
+		w.mouse_entered.connect(sfx.bind("hover"))
 		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
@@ -3873,6 +3896,21 @@ func _fill_hand(box):
 			# the part above the screen's edge names the card (hidden while it is lifted and shows whole)
 			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
 			w.add_child(peek)
+	if game.phase == "mulligan" and n > 0 and mulligan_shown != battle_serial:
+		# astralab's choice cards rise in: 0.34 s each, 28 px up, 0.9 -> 1 with a little overshoot, one after another
+		mulligan_shown = battle_serial
+		if is_inside_tree() and effects_level() == "full":
+			sfx("rise")
+			for i in range(hand_widgets.size()):
+				var w = hand_widgets[i]
+				var home = w.position
+				var mt = w.create_tween().set_parallel(true)
+				w.modulate.a = 0.0
+				w.pivot_offset = w.size / 2.0 if w.size.x > 0 else card_size / 2.0
+				Motion.prop(mt, w, "position", home + Vector2(0, 28), home, 0.34, Motion.CHOICE, 0.12 + i * 0.06)
+				Motion.prop(mt, w, "scale", Vector2.ONE * 0.9, Vector2.ONE, 0.34, Motion.CHOICE, 0.12 + i * 0.06)
+				mt.tween_property(w, "modulate:a", 1.0, 0.22).set_delay(0.12 + i * 0.06)
+				mt.chain().tween_callback(func(): if is_instance_valid(w): w.pivot_offset = Vector2(card_size.x / 2, card_size.y))
 	if game.phase == "mulligan" and n > 0:
 		# a heading over the opening hand saying what to do
 		var head = TableMoments.mulligan_heading(mulligan_pick.size())
@@ -4786,6 +4824,11 @@ func screenshot_setup(scenario):
 				_card_widget(flow4, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
 		"library":
 			show_cards()
+		"library_units", "library_spells", "library_equipment", "library_landmarks":   # one kind, as astralab's Cards page
+			if cards_ui == null:
+				cards_ui = load(CARDS_SCREEN).new(self)
+			cards_ui.filters["kinds"] = [{"library_units": "unit", "library_spells": "spell", "library_equipment": "equipment", "library_landmarks": "landmark"}[scenario]]
+			show_cards()
 		"tutorials":
 			profile["tutorials"] = {"summoning": true}
 			menus.show_tutorials()
@@ -4861,6 +4904,10 @@ func screenshot_setup(scenario):
 			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
 			menus.local.random_seed = false
 			menus.local.start()
+		"library_board_frames":   # astralab's Board frames switch: each unit's board tile under its card
+			show_cards()
+			cards_ui.filters["kinds"] = ["unit"]
+			cards_ui.set_board_frames(true)
 		"library_detail":
 			show_cards()
 			cards_ui.filters["kinds"] = ["champion"]
@@ -5091,17 +5138,18 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
 			run.enter("boon0")   # the opening power
 			run.choose_reward(0)
-			if scenario == "adventure_combat":
+			if scenario == "adventure_combat" or scenario == "run_intro":
 				run.enter("a1")
 				show_run()
-				_on_confirm_mulligan()
+				if scenario == "adventure_combat":
+					_on_confirm_mulligan()
 				return
 			run.state["gold"] = 80
 			run.enter("a1")

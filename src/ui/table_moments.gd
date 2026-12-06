@@ -20,7 +20,7 @@ static func mulligan_heading(picked) -> Control:
 	box.add_theme_constant_override("separation", 2)
 	var title = Label.new()
 	title.text = "OPENING HAND"
-	UITheme.heading(title, 22, UITheme.GOLD_BRIGHT, 6, 800)
+	UITheme.heading(title, 18, UITheme.GOLD, 5, 700)   # astralab: small spaced gold caps over the cards
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	title.add_theme_constant_override("outline_size", 6)

@@ -83,7 +83,7 @@ func test_card_text_fits_and_art_keeps_the_top():
 	for size in [Vector2(140, 196), Vector2(220, 308)]:
 		var cw = _widget(_info(longest), size.x, size.y)
 		var label = cw.text_label
-		check(cw.panel_top >= size.y * 0.44, "art keeps the top 44% at %s: panel at %.0f" % [size, cw.panel_top])
+		check(cw.panel_top >= size.y * 0.44, "art keeps the top 44%% at %s: panel at %.0f" % [size, cw.panel_top])
 		check(label.position.y + label.size.y <= size.y, "text stays on the card at %s" % size)
 		if size.x >= 200:
 			check(label.get_content_height() <= label.size.y + 2, "the longest text fits a preview card: %s" % longest)
@@ -98,10 +98,10 @@ func test_names_fit_the_banner():
 	var font = UITheme.display(700, -1)
 	for name in ["Bolt", "Malachar - The Torment King", "Liesl, Weaver of Mornings"]:
 		var cw = _widget({"name": name, "cost": 3, "power": 3, "health": 5, "type": "unit", "kind": "champion", "keywords": [], "text": "Draw 1."}, 140, 196)
-		var room = 140 - 2 * (2.1 * cw._badge_r() + 2.5 * cw.k())
+		var room = cw.name_room()   # names are drawn in capitals (the astral frame)
 		var lines = [name] if cw._name_lines.is_empty() else cw._name_lines
 		for line in lines:
-			check(font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, cw._name_size).x <= room + 0.5, "%s fits (%d px)" % [line, cw._name_size])
+			check(font.get_string_size(str(line).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, cw._name_size).x <= room + 0.5, "%s fits (%d px)" % [line, cw._name_size])
 		check(cw._name_size >= 6, "readable size for " + name)
 		if name == "Bolt":
 			check(cw._name_lines.is_empty() and cw._name_size >= 11, "short names stay big on one line")

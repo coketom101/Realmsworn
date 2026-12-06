@@ -53,6 +53,20 @@ def test_rejects_unit_effect_on_landmark_target():
     d = docs(); card(d, "base:hasten")["effects"] = [{"op": "damage", "target": "chosen", "amount": 1}]
     assert any("cannot use" in e for e in validate(*d))
 
+def test_summon_places_landmarks_but_not_spells():
+    d = docs(); card(d, "base:hasten")["effects"] = [{"op": "summon", "card": "base:pyre"}]
+    del card(d, "base:hasten")["target"]
+    assert validate(*d) == []
+    card(d, "base:hasten")["effects"] = [{"op": "summon", "card": "base:spark"}]
+    assert any("bad card reference" in e for e in validate(*d))
+
+def test_unequip_needs_a_target_and_a_known_destination():
+    d = docs(); card(d, "base:spark")["effects"] = [{"op": "unequip", "target": "chosen", "into": "steal"}]
+    card(d, "base:spark")["target"] = "enemy_equipped_unit"
+    assert validate(*d) == []
+    card(d, "base:spark")["effects"] = [{"op": "unequip", "target": "chosen", "into": "sea"}]
+    assert validate(*d)
+
 def test_rejects_countdown_trigger_without_countdown():
     d = docs(); del card(d, "base:pyre")["countdown"]
     assert any("needs a countdown" in e for e in validate(*d))

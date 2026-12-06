@@ -341,7 +341,7 @@ static func _extreme(c, ids, highest):
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
-	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats"]
+	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats", "unequip"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -439,6 +439,10 @@ static func run(c, effect, ctx, depth = 0):
 				"fewer":
 					who = 1 - p if c.players[1 - p]["board"].size() < c.players[p]["board"].size() else p
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				# a landmark card is placed (it takes a board slot like a unit)
+				if c.db.cards.has(c.db.strip_mods(str(effect["card"]))) and c.card(c.db.strip_mods(str(effect["card"])))["type"] == "landmark":
+					c.place_landmark(who, c.db.strip_mods(str(effect["card"])))
+					continue
 				var su = c.summon(who, effect["card"])
 				if su != null:
 					ctx["summoned"] = su["uid"]   # target "summoned": the unit this list just summoned (Knotted bonuses)
@@ -759,7 +763,7 @@ static func _passes(c, effect, u):
 
 # Effects on a unit that fly from their source as a bolt of this colour (BattleFx "zap"; damage and drain are "hurt").
 const ZAP_KINDS = {"kill": "hurt", "recall": "magic", "obliterate": "curse", "transform": "magic", "swap_stats": "curse",
-	"steal_unit": "curse", "capture": "curse", "stun": "stun", "frostbite": "frost", "silence": "curse"}
+	"steal_unit": "curse", "capture": "curse", "stun": "stun", "frostbite": "frost", "silence": "curse", "unequip": "curse"}
 
 static func _on_target(c, effect, t, ctx, amount):
 	var p = ctx["player"]
@@ -850,6 +854,9 @@ static func _on_target(c, effect, t, ctx, amount):
 			u["doomed"] = true
 		"silence":
 			c.silence(u)
+		"unequip":
+			# into: "hand" (back to its owner's hand, the default), "destroy" or "steal" (into your hand)
+			c.unequip(u, str(effect.get("into", "hand")), p)
 		"recall":
 			c.recall(u)
 		"obliterate":

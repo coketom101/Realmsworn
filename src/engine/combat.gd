@@ -47,7 +47,10 @@ const VOLLEY_CARD = "base:volley_blade"
 # the rules it started with: config "rules" (missing = 1, the rules before versioning). Raise RULES when a rule
 # change would make old saved moves replay differently, and gate the new behaviour with rules_at_least(n).
 # Rules 2 (overhaul, 2026-12-06): one champion of each kind on a board; extra copies in hand become its champion spell.
-const RULES = 2
+# Rules 3 (2026-12-06): combat tricks go back and forth (after spells resolve in a fight both sides may answer again;
+# the fight starts when both pass in a row), a copied spell keeps every target it was cast on, and a Nexus at 0 ends
+# the game at once, between two triggers of the same chain.
+const RULES = 3
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -554,7 +557,17 @@ func _options_for(p, spec):
 			return landmark_ids(1 - p)
 		"ally_countdown":
 			return countdown_ids(p)
+		"any_equipped_unit":
+			return _equipped(board_ids(p) + board_ids(1 - p))
+		"ally_equipped_unit":
+			return _equipped(board_ids(p))
+		"enemy_equipped_unit":
+			return _equipped(board_ids(1 - p))
 	return []
+
+# The units among `uids` that carry equipment (target kinds *_equipped_unit, for spells that disarm).
+func _equipped(uids):
+	return uids.filter(func(uid): return find_unit(uid)["equip"] != "")
 
 # Empty string means the card can be played now; otherwise a reason for the player.
 # replace: with a full board, the uid of your own unit or landmark to obliterate to make room (as in "play" actions).
@@ -863,7 +876,11 @@ func _cast(item):
 	fx.append({"t": "cast", "p": item["player"], "card": item["card"], "target": t})
 	Effects.run_list(self, c["effects"], ctx)
 	_count(item["player"], "spells_cast", 1)
-	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT and not is_nexus_pick(t) else -1, "event_target": nexus_target(t)})
+	_count(item["player"], "spells_cast_round", 1)
+	var cast_info = {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT and not is_nexus_pick(t) else -1, "event_target": nexus_target(t)}
+	if many.size() > 1:
+		cast_info["event_targets"] = ctx["targets"].duplicate()   # every pick of a multi-target spell (copy_spell)
+	_broadcast(item["player"], "spell_cast", cast_info)
 	_resolve_events()
 	_check_winner()
 
@@ -1021,6 +1038,8 @@ func _block(p, blocks):
 		_log("P%d: declared no new blocks" % p)
 	phase = "combat_response"
 	priority = attacking_player
+	# Rules 3: declaring blocks is the defender's pass, so the fight starts when the attacker passes too.
+	passes = 1 if rules_at_least(3) else 0
 	return true
 
 func _pass(p):
@@ -1035,13 +1054,23 @@ func _pass(p):
 			_cast(stack.pop_back())
 		passes = 0
 		if phase == "combat_response":
-			_resolve_combat()
+			if rules_at_least(3) and _fight_left():
+				# Rules 3: both sides may answer again; the fight starts when both pass in a row.
+				priority = 1 - first_caster
+			else:
+				_resolve_combat()
 		elif phase == "main":
 			priority = 1 - first_caster
 		elif phase == "block":
 			priority = 1 - attacking_player
 		return true
 	if phase == "combat_response":
+		if rules_at_least(3):
+			passes += 1
+			if passes < 2 and _fight_left():
+				_log("P%d: passed" % p)
+				priority = 1 - p
+				return true
 		_resolve_combat()
 		return true
 	_log("P%d: passed" % p)
@@ -1053,6 +1082,10 @@ func _pass(p):
 	return true
 
 # ---------- combat ----------
+# Whether any attacker is still in the fight (rules 3: with none left there is nothing to wait for).
+func _fight_left() -> bool:
+	return attacks.any(func(a): return find_unit(a["attacker"]) != null)
+
 func remove_from_combat(uid):
 	var kept = []
 	for a in attacks:
@@ -1266,6 +1299,33 @@ func equip(u, equip_id):
 	_queue_unit(u, "on_equip", {})
 	_broadcast(p, "ally_equipped", {"event_unit": u["uid"]})
 
+# Takes a unit's equipment off (op unequip). into: "hand" (back to its owner's hand), "destroy" (gone for good) or
+# "steal" (into the hand of `taker`). The unit loses what the equipment gave it, so it can die of lost Health.
+func unequip(u, into = "hand", taker = -1) -> bool:
+	if u == null or u["equip"] == "":
+		return false
+	var p = u["owner"]
+	var gear = u["equip"]
+	var gear_round = u["equip_round"]
+	u["equip"] = ""
+	u["equip_round"] = 0
+	u["keywords_equip"] = []
+	u["forge"] = 0   # Forging belongs to the equipment
+	match into:
+		"destroy":
+			_log("%s's %s is destroyed" % [card(u["card"])["name"], card(gear)["name"]])
+		"steal":
+			var to = 1 - p if taker < 0 else taker
+			if players[to]["hand"].size() >= MAX_HAND:
+				_log("P%d: hand full; %s is lost" % [to, card(gear)["name"]])
+			else:
+				players[to]["hand"].append(gear)
+				_log("P%d: takes %s from %s" % [to, card(gear)["name"], card(u["card"])["name"]])
+		_:
+			_return_equipment(p, gear, gear_round)
+			_log("%s's %s goes back to hand" % [card(u["card"])["name"], card(gear)["name"]])
+	return true
+
 func _return_equipment(p, equip_id, equipped_round):
 	if players[p]["hand"].size() >= MAX_HAND:
 		_log("P%d: hand full; %s is lost" % [p, card(equip_id)["name"]])
@@ -1463,11 +1523,22 @@ func copy_spell(p, ctx):
 	if c["type"] != "spell":
 		return
 	var t = ctx.get("event_target", -1)
-	if needs_target(c) and typeof(t) == TYPE_INT and find_unit(t) == null and find_landmark(t) == null:
+	var copy_ctx = {"player": p, "source": -1, "target": t, "copy": true, "spell": true}
+	var many = ctx.get("event_targets", [])
+	if rules_at_least(3) and typeof(many) == TYPE_ARRAY and many.size() > 1:
+		# Rules 3: a copy of a multi-target spell keeps every pick; picks that are gone drop out (-1), and the copy
+		# fizzles only when none is left.
+		var kept = many.map(func(x): return x if typeof(x) != TYPE_INT or x < 0 or find_unit(x) != null or find_landmark(x) != null else -1)
+		if kept.all(func(x): return typeof(x) == TYPE_INT and x == -1):
+			_log(c["name"] + " copy fizzles")
+			return
+		copy_ctx["targets"] = kept
+		copy_ctx["target"] = kept[0]
+	elif needs_target(c) and typeof(t) == TYPE_INT and find_unit(t) == null and find_landmark(t) == null:
 		_log(c["name"] + " copy fizzles")
 		return
 	_log("P%d: casts a copy of %s" % [p, c["name"]])
-	Effects.run_list(self, c["effects"], {"player": p, "source": -1, "target": t, "copy": true, "spell": true}, 1)
+	Effects.run_list(self, c["effects"], copy_ctx, 1)
 
 # Foresee N: look at the top N cards of your deck and choose one to put on top.
 func foresee(p, amount):
@@ -2342,6 +2413,8 @@ func _resolve_events():
 			# a keyword's own ability goes off: the battle screen pops the keyword on the unit (fx is UI-only)
 			fx.append({"t": "keyword", "uid": ev["ctx"]["source"], "kw": adv_key.substr(0, adv_key.rfind(":"))})
 		Effects.run_list(self, ability["effects"], ev["ctx"])
+		if rules_at_least(3):
+			_check_winner()   # Rules 3: a Nexus at 0 ends the game now, before the next trigger in the chain
 	events.clear()
 	_resolving = false
 
@@ -2625,7 +2698,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round"]:
 			pl["counters"].erase(key)
 		pl["song_last"] = pl.get("song", [])
 		pl["song"] = []

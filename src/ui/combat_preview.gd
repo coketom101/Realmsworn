@@ -56,6 +56,9 @@ static func predict_play(game, me, action):
 		return {}
 	if sim.choices.is_empty() and not sim.stack.is_empty() and sim.priority != me and sim.phase != "over":
 		sim.apply({"type": "pass", "player": sim.priority})
+	# Rules 3: after the spell resolves a fight still waits for both sides to pass; the preview runs it out.
+	if sim.choices.is_empty() and sim.stack.is_empty() and sim.phase == "combat_response":
+		_run_to_end(sim, me, {})
 	return compare(game, sim, "play", me)
 
 # Before/after for every unit on the board now: {"dmg", "dies"} plus, when they happen, "gone" (left the board

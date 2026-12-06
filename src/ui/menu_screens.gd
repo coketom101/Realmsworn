@@ -455,6 +455,13 @@ func _adventure_tabs(page, active):
 	page.add_child(tabs)
 	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
 	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
+	var j = UITheme.tab(ui._add_button(tabs, "Journeys", show_journey_champions), active == "journeys")
+	j.name = "JourneysTab"
+	j.custom_minimum_size = Vector2(170, 36)
+	j.tooltip_text = "Champion first: choose a champion, then one of its Journey legs"
+
+func show_journey_champions():
+	adventure_setup().show_journey_champions()
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
@@ -695,14 +702,12 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	var holder = VBoxContainer.new()
 	holder.add_theme_constant_override("separation", 2)
 	slot.add_child(holder)
-	var curses = chosen_curses.duplicate()
-	var go = ui.start_adventure.bind(adv_id, champ, -1, "", curses) if mode_id == "" else ui.start_mode.bind(mode_id, champ, -1, "", curses)
+	# picking a champion opens the setup page (relics, stars, Journey leg, then EMBARK); a duo asks for the partner first
+	var go = open_setup.bind(adv_id, mode_id, champ, "")
 	if double and first == "":
 		go = show_adventure_champions.bind(adv_id, mode_id, champ)
-	elif double and mode_id == "":
-		go = ui.start_adventure.bind(adv_id, first, -1, champ, curses)
 	elif double:
-		go = ui.start_mode.bind(mode_id, first, -1, champ, curses)
+		go = open_setup.bind(adv_id, mode_id, first, champ)
 	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
 	w.name = "Portrait_" + champ.replace(":", "_")
@@ -725,6 +730,9 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 			dl.custom_minimum_size.x = 132
 			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
+
+func open_setup(adv_id, mode_id, champ, second):
+	adventure_setup().open(adv_id, mode_id, champ, second, chosen_curses)
 
 # A champion's gameplan in a few lines (hover or long-press on the adventure champion choice).
 func champion_summary(champ) -> String:
@@ -1308,17 +1316,17 @@ func _bundle_cost_text(cost) -> String:
 func _on_buy_mark(champ_id, mid):
 	Marks.new(db(), prog()).buy(mid)
 	ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(champ_id)
+	refresh_champion(champ_id)
 
 func _on_bind_mark(champ_id, mid):
 	Marks.new(db(), prog()).bind(champ_id, mid)
 	ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(champ_id)
+	refresh_champion(champ_id)
 
 func _on_unbind_mark(champ_id):
 	Marks.new(db(), prog()).unbind(champ_id)
 	ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(champ_id)
+	refresh_champion(champ_id)
 
 func _journey_reward_text(r) -> String:
 	var bits = []
@@ -1328,6 +1336,23 @@ func _journey_reward_text(r) -> String:
 		else:
 			bits.append("%d %s" % [int(r[k]), CURRENCY_NAMES.get(k, k)])
 	return ", ".join(PackedStringArray(bits))
+
+# Rebuilds the page a champion part (relic slot, mark, build) was changed on: the champion page or the adventure
+# setup page (src/ui/adventure_setup.gd), which shows the same parts.
+func refresh_champion(id):
+	if ui.screen == "adventure_setup" and setup != null:
+		setup.show()
+	else:
+		show_champions(id)
+
+# The adventure setup page: relics, stars, mark and Journey leg before setting out (loaded on first use).
+const ADVENTURE_SETUP = "res://src/ui/adventure_setup.gd"
+var setup = null
+
+func adventure_setup():
+	if setup == null:
+		setup = load(ADVENTURE_SETUP).new(self)
+	return setup
 
 func _on_champion_tab(id, tab):
 	champion_tab = tab
@@ -1793,7 +1818,7 @@ func _relic_detail(detail, id, slot, rid, current, _tiles):
 func _on_relic_slot(id, slot):
 	relic_pick_slot = -1 if relic_pick_slot == slot else slot
 	relic_pick_focus = ""
-	show_champions(id)
+	refresh_champion(id)
 	if relic_pick_slot >= 0:
 		_scroll_to(detail_scroll, relic_picker)
 
@@ -1816,7 +1841,7 @@ func _on_relic_set(id, slot, rid):
 		relic_pick_slot = -1
 		if rid != "":
 			ui.sfx("buy")
-	show_champions(id)
+	refresh_champion(id)
 
 # The signature slot: holds only this champion's signature relic, fills itself once the relic is owned, and can
 # be switched off (Progression.signature_on).
@@ -1846,7 +1871,7 @@ func _signature_slot(slot_row, id):
 func _on_signature_toggle(id, on):
 	prog().set_signature_on(id, on)
 	ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(id)
+	refresh_champion(id)
 
 # Relic sets (src/content/relic_sets.gd): which sets the equipped relics belong to and the bonuses they turn on.
 func _relic_set_lines(body, equipped):
@@ -1902,18 +1927,18 @@ func _on_save_build(id, name_box):
 	if ui.message == "":
 		ui.message = "Build saved."
 		ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(id)
+	refresh_champion(id)
 
 func _on_apply_build(id, index):
 	var problems = prog().apply_relic_build(id, index)
 	ui.message = "Build equipped." if problems.is_empty() else "Equipped what was possible. " + " ".join(PackedStringArray(problems))
 	ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(id)
+	refresh_champion(id)
 
 func _on_delete_build(id, index):
 	prog().delete_relic_build(id, index)
 	ui.saves.save(ui.PROFILE, ui.profile)
-	show_champions(id)
+	refresh_champion(id)
 
 func _relic_ids():
 	var out = []
@@ -1931,7 +1956,7 @@ func _on_upgrade_relic(champ_id, relic_id):
 		ui.sfx("buy")
 		ui.message = "%s upgraded." % db().relics[relic_id]["name"]
 		ui.save_profile()
-	show_champions(champ_id)
+	refresh_champion(champ_id)
 
 # ---------- quests, challenges and achievements ----------
 const PERIOD_TITLES = {"daily": "DAILY QUESTS", "weekly": "WEEKLY QUESTS", "monthly": "MONTHLY CHALLENGES"}
@@ -2394,11 +2419,15 @@ func show_tutorials():
 	ui.render_count += 1
 
 # ---------- constellation ----------
-func show_constellation(champ_id):
+var constellation_back = null   # where the star map's Back goes (the adventure setup page opens it too)
+
+func show_constellation(champ_id, back_to = null):
+	if back_to != null or ui.screen != "constellation":
+		constellation_back = back_to
 	ui.screen = "constellation"
 	selected_champion = champ_id
 	var c = db().champions[champ_id]
-	var page = _header("%s  -  Constellation" % c["name"])
+	var page = _header("%s  -  Constellation" % c["name"], true, constellation_back)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	page.add_child(row)

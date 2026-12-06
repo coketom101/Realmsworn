@@ -1831,3 +1831,23 @@ for pc and phones".
   tools/monkey.gd already skips buttons with "exit" in them.
 - Tests in tests/suites/poc_menu_feel.gd; scroll_check (phone touch and PC, menu / menu_open / menu_exit) 0
   problems; monkeys clean. Screenshot scenarios menu_open, menu_exit.
+
+## Adventure setup page, Journeys tab, starting a new adventure (2026-12-06, thread "Smooth the adventure start and restart flow")
+Thomas asked to change a champion's star powers and relics while setting up an adventure without going to the
+Champions section, for "Start a new adventure" after a finished run to go to the adventure choice instead of the
+main menu, and to pick a Journey from the adventure flow once the champion is chosen.
+- Setup page src/ui/adventure_setup.gd (screen "adventure_setup", menus.adventure_setup(), loaded on first use):
+  picking a champion for an adventure or a mode (after the partner, for duos) opens it instead of starting the run.
+  Left: the champion card, level, stars, adventure bonuses. Tabs: RELICS (the champion page's slots, picture picker,
+  sets, builds and inventory), STARS (variant buttons, every star as a row with its full text and an Unlock button,
+  "Open star map" whose Back returns here via show_constellation(id, back_to)), JOURNEY (choose a leg: its adventure
+  becomes the run's; not for modes), MARK, GAMEPLAN. EMBARK sits in a footer bar outside every scroll list.
+- The champion page's handlers now call menus.refresh_champion(id), which rebuilds the setup page when it is showing.
+- A normal adventure that is the champion's next open Journey leg counts as that leg by itself (start_journey now
+  passes the partner and curses on).
+- Adventure list tab JOURNEYS (show_journey_champions): champion first (portraits, playable first, "LEGS n / 4",
+  next leg), then the setup page opens on the Journey tab with the next leg chosen.
+- Finished run: primary "Start a new adventure" (adventure list), "Play again" (setup page of the same adventure or
+  mode, champion, partner and curses; main.play_again_plan), "Main menu"; the title-bar Back is "< ADVENTURES".
+- Tests: tests/suites/adventure_setup.gd (own profile "setup_test"). Screenshot scenarios adventure_setup,
+  setup_stars, setup_journey, journey_pick (also in tools/scroll_check.gd): 0 problems at 1433x800 touch and 1280x800.

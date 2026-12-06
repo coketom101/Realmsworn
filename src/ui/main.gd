@@ -312,7 +312,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	show_run()
 
 # Starts a champion journey leg (src/progression/journeys.gd): its adventure, marked so a win completes the leg.
-func start_journey(champ_id, index, seed_value = -1):
+func start_journey(champ_id, index, seed_value = -1, second = "", curses = []):
 	var leg = Journeys.new(db, progression).leg(champ_id, index)
 	if saves.load_run(PROFILE) != null:
 		start_adventure(leg.get("adventure", ""), champ_id, seed_value)   # says to finish the current one first
@@ -321,7 +321,7 @@ func start_journey(champ_id, index, seed_value = -1):
 		message = leg.get("why", "No such journey leg.")
 		menus.show_champions(champ_id)
 		return
-	start_adventure(leg["adventure"], champ_id, seed_value)
+	start_adventure(leg["adventure"], champ_id, seed_value, second, curses)
 	if run != null and run.state.get("adventure", "") == leg["adventure"] and not run.state.has("journey"):
 		run.state["journey"] = {"champion": champ_id, "leg": index}
 		run.state["notice"] = "%s: %s" % [leg["name"], leg["intro"]]
@@ -580,6 +580,33 @@ func end_run():
 func end_run_to_adventures():
 	end_run()
 	menus.show_adventures()
+
+# From a finished run's results to the setup page of the same adventure (or mode) and champion, to go again.
+func end_run_play_again():
+	var again = play_again_plan()
+	end_run()
+	if again.is_empty():
+		menus.show_adventures()
+		return
+	menus.adventure_setup().open(again["adventure"], again["mode"], again["champion"], again["second"], again["curses"])
+
+# What "Play again" would set up for the current run ({} when it can't: tutorial runs, generated maps without a
+# mode, champions that are gone).
+func play_again_plan() -> Dictionary:
+	if run == null or run.state.has("guided"):
+		return {}
+	var s = run.state
+	var champ = str(s.get("champion_id", ""))
+	if not db.champions.has(champ):
+		return {}
+	var mode_id = str(s.get("mode_id", ""))
+	if mode_id != "" and not db.modes.has(mode_id):
+		return {}
+	if mode_id == "" and not db.adventures.has(str(s.get("adventure", ""))):
+		return {}
+	var second = str(s.get("second_champion", ""))
+	return {"adventure": str(s.get("adventure", "")) if mode_id == "" else "", "mode": mode_id, "champion": champ,
+		"second": second if db.champions.has(second) else "", "curses": s.get("curses", []).duplicate()}
 
 # ---------- game flow ----------
 func _reset_animation_memory():
@@ -4494,6 +4521,13 @@ func screenshot_setup(scenario):
 					break
 			show_run()
 			open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
+		"adventure_setup", "setup_stars", "setup_journey":   # the page after picking a champion (src/ui/adventure_setup.gd)
+			saves.delete_run(PROFILE)
+			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "journey"}
+			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
+		"journey_pick":
+			saves.delete_run(PROFILE)
+			menus.show_journey_champions()
 		"cards3":
 			_clear_screen()
 			var flow4 = HFlowContainer.new()

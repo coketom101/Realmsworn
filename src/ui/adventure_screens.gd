@@ -96,11 +96,11 @@ func _layout(title, drawer = false):
 		back.custom_minimum_size.x = 150
 		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	else:
-		# a finished run: Back ends it (rewards are already applied) and goes to the main menu, like the footer button
-		var done = ui._add_button(top, "Back", ui.end_run)
+		# a finished run: Back ends it (rewards are already applied) and goes to the adventure list, to start another
+		var done = ui._add_button(top, "Back", ui.end_run_to_adventures)
 		done.name = "EndRunBack"
 		UITheme.back(done)
-		done.text = "<  MAIN MENU"
+		done.text = "<  ADVENTURES"
 		done.custom_minimum_size.x = 150
 		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var titles = VBoxContainer.new()
@@ -1843,10 +1843,19 @@ func show_end():
 	foot.alignment = BoxContainer.ALIGNMENT_END
 	page_footer().add_child(foot)
 	foot.add_theme_constant_override("separation", 12)
-	var again = ui._add_button(foot, "Choose another adventure", ui.end_run_to_adventures)
+	# Starting a new adventure goes to the adventure list (Thomas, 2026-12-06: it used to end at the main menu);
+	# Play again opens the setup page of this adventure and champion, where relics and stars can change first.
+	var home = ui._add_button(foot, "Main menu", ui.end_run)
+	home.name = "EndRunMenu"
+	home.custom_minimum_size = Vector2(170, 46)
+	if not ui.play_again_plan().is_empty():
+		var same = ui._add_button(foot, "Play again", ui.end_run_play_again)
+		same.name = "EndRunPlayAgain"
+		same.custom_minimum_size = Vector2(190, 46)
+		same.tooltip_text = "The same adventure with the same champion: change relics and stars first, then set out"
+	var again = UITheme.primary(ui._add_button(foot, "Start a new adventure", ui.end_run_to_adventures))
 	again.name = "EndRunAdventures"
-	again.custom_minimum_size = Vector2(260, 46)
-	UITheme.primary(ui._add_button(foot, "Back to main menu", ui.end_run)).custom_minimum_size = Vector2(240, 46)
+	again.custom_minimum_size = Vector2(280, 46)
 	ui.render_count += 1
 
 

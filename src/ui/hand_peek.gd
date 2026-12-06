@@ -1,0 +1,139 @@
+extends Control
+# The part of a resting hand card that shows above the screen's edge says what the card is: its name on a ribbon
+# under the cost gem and, for units, its Power and Health in the top right corner. The hand sits low (most of each
+# card is below the edge), so without it a card could only be told apart by its picture (Thomas, 0.40 phone
+# playtest: "I can not read any of my cards from a glance"). Hidden while the card is lifted (hovered), when the
+# whole card shows. Main._fill_hand adds one to each hand card outside the opening hand.
+const UITheme = preload("res://src/ui/ui_theme.gd")
+
+const TOP = 0.165      # top of the name ribbon, as a share of the card's height (just under the cost gem)
+const RIBBON_H = 0.14  # ribbon height, share of the card's height
+const NAME_SIZE = 14   # name font size at the hand's card size (shrinks to fit, never below MIN_SIZE)
+const MIN_SIZE = 10
+# Ribbon colours of the card kinds that are not units (the same as their card frames, card_widget.gd)
+const KIND_COLOURS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow": Color("#5c9bff"), "focus": Color("#3fd6c4"),
+	"equipment": Color("#5fd0a8"), "landmark": Color("#e08a4a")}
+
+var info = {}
+var room = 0.0   # width of the card not covered by the next card in the hand (the whole card for the last one)
+
+func setup(card_info: Dictionary, card_size: Vector2, open_w = -1.0):
+	name = "HandPeek"
+	info = card_info
+	room = card_size.x if open_w <= 0.0 else min(card_size.x, float(open_w))
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	position = Vector2.ZERO
+	size = card_size
+	return self
+
+# The name as drawn and its font size: shrunk to fit the ribbon, else cut with "…".
+static func fit_name(font: Font, text: String, width: float) -> Array:
+	var fs = NAME_SIZE
+	while fs > MIN_SIZE and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+		fs -= 1
+	var shown = text
+	while shown.length() > 1 and font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+		shown = shown.substr(0, shown.length() - 2).strip_edges() + "…"
+	return [shown, fs]
+
+func ribbon_rect() -> Rect2:
+	return Rect2(3, size.y * TOP, room - 6, size.y * RIBBON_H)
+
+func _draw():
+	var font = UITheme.display(700, 0)
+	if font == null:
+		font = get_theme_default_font()
+	var r = ribbon_rect()
+	var kind = kind_of(info)
+	var tint = KIND_COLOURS.get(kind, Color())
+	if kind == "unit":
+		draw_rect(r, Color(0.02, 0.03, 0.08, 0.86))
+		draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.end.y), Color(UITheme.GOLD, 0.7), 1.5)
+		draw_line(Vector2(r.position.x, r.position.y), Vector2(r.end.x, r.position.y), Color(UITheme.GOLD, 0.35), 1.0)
+	else:
+		# spells, equipment and landmarks: a ribbon in their own colour and a tag under it saying what they are
+		# (Thomas, 0.40: spells were hard to tell from units in the hand)
+		draw_rect(r, Color(tint.darkened(0.62), 0.94))
+		draw_rect(Rect2(r.position, Vector2(r.size.x, r.size.y * 0.45)), Color(tint, 0.16))
+		draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.end.y), tint, 2.0)
+		draw_line(Vector2(r.position.x, r.position.y), Vector2(r.end.x, r.position.y), Color(tint, 0.8), 1.5)
+		_draw_tag(font, tag_of(info), tint, Vector2(r.get_center().x, r.end.y + 1))
+	var fitted = fit_name(font, str(info.get("name", "")), r.size.x - 8)
+	var fs = int(fitted[1])
+	var tw = font.get_string_size(fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var base = r.position.y + r.size.y / 2 + font.get_ascent(fs) * 0.36
+	var at = Vector2(r.position.x + (r.size.x - tw) / 2, base)
+	draw_string_outline(font, at, fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.9))
+	draw_string(font, at, fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.99, 0.96, 0.88))
+	# Power | Health for units (bonuses for equipment), beside the cost gem (the right corner may be under the next card)
+	if info.has("power") and info.has("health") and kind in ["unit", "equipment"]:
+		var sf = 15
+		var p = str(info["power"])
+		var h = str(info["health"])
+		if kind == "equipment":
+			p = "+" + p
+			h = "+" + h
+		var pw = font.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, sf).x
+		var hw = font.get_string_size(h, HORIZONTAL_ALIGNMENT_LEFT, -1, sf).x
+		var gap = 9.0
+		var pill_w = pw + hw + gap + 14
+		var pill = Rect2(max(size.y * 0.19, room - 6 - pill_w), 5, pill_w, 22)
+		draw_style_box(_pill(), pill)
+		var y = pill.position.y + pill.size.y / 2 + font.get_ascent(sf) * 0.36
+		var x = pill.position.x + 7
+		var pcol = Color("#ffc46b") if int(info["power"]) <= int(info.get("base_power", info["power"])) else UITheme.good()
+		var hcol = Color("#ff8a80")
+		if info.get("damaged", false):
+			hcol = UITheme.bad().lightened(0.3)
+		elif int(info["health"]) > int(info.get("base_health", info["health"])):
+			hcol = UITheme.good()
+		draw_string(font, Vector2(x, y), p, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, pcol)
+		draw_line(Vector2(x + pw + gap / 2, pill.position.y + 5), Vector2(x + pw + gap / 2, pill.end.y - 5), Color(1, 1, 1, 0.35), 1.0)
+		draw_string(font, Vector2(x + pw + gap, y), h, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, hcol)
+
+# What the card is, for the ribbon: "unit" (units and champions), "burst"/"fast"/"slow"/"focus" (spells),
+# "equipment" or "landmark".
+static func kind_of(card_info: Dictionary) -> String:
+	var t = str(card_info.get("type", "unit"))
+	if card_info.get("kind", "") == "champion" or t == "unit":
+		return "unit"
+	if t == "spell":
+		# the screens' card info names the speed in its subtitle ("Burst spell"), card data in "speed"
+		var sp = str(card_info.get("speed", "")).to_lower()
+		if not KIND_COLOURS.has(sp):
+			sp = str(card_info.get("subtitle", "")).to_lower().get_slice(" ", 0)
+		return sp if KIND_COLOURS.has(sp) else "slow"
+	return t if KIND_COLOURS.has(t) else "unit"
+
+# The tag under a non-unit's ribbon: "BURST SPELL", "EQUIPMENT", "LANDMARK"; "" for units.
+static func tag_of(card_info: Dictionary) -> String:
+	var kind = kind_of(card_info)
+	if kind == "unit":
+		return ""
+	if kind in ["equipment", "landmark"]:
+		return kind.to_upper()
+	return kind.to_upper() + " SPELL"
+
+func _draw_tag(font: Font, text: String, tint: Color, top_mid: Vector2):
+	if text == "":
+		return
+	var fs = 11
+	var tw = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var w = min(tw + 16, room - 10)
+	var rect = Rect2(top_mid.x - w / 2, top_mid.y, w, 17)
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(tint, 0.92)
+	sb.set_corner_radius_all(4)
+	sb.corner_radius_top_left = 0
+	sb.corner_radius_top_right = 0
+	draw_style_box(sb, rect)
+	draw_string(font, Vector2(rect.get_center().x - min(tw, w - 6) / 2, rect.position.y + 8.5 + font.get_ascent(fs) * 0.36), text,
+		HORIZONTAL_ALIGNMENT_LEFT, w - 6, fs, Color(0.03, 0.03, 0.08))
+
+func _pill() -> StyleBoxFlat:
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.03, 0.08, 0.88)
+	sb.border_color = Color(UITheme.GOLD, 0.6)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(11)
+	return sb

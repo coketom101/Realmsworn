@@ -2254,3 +2254,23 @@ no log. tests/run_tests.gd now takes `TEST_SHARD=<part>/<parts>` (its own tests 
 files one file at a time, in name order) and prints its peak memory; tests.yml runs three parts side by side
 ("Godot tests (part N of 3)") and keeps the required check "Godot headless test suite" as a summary job that is green
 only when every part passed. tests/suites/test_shards.gd checks that the parts cover every entry exactly once.
+
+## 0.40 phone playtest: hand, spells, result screen, battle stops (2026-12-06)
+- Hand at a glance: each resting hand card shows its name on a ribbon under the cost gem (fitted to the part the next
+  card leaves uncovered) and units their Power|Health; spells, equipment and landmarks get a ribbon in their own colour
+  and a tag ("BURST SPELL", "EQUIPMENT", "LANDMARK"). src/ui/hand_peek.gd; hidden while the card is lifted. The
+  spell keystone on every card frame is bigger and filled with its speed colour.
+- A hovered hand card rises far enough to show whole (HAND_LIFT 108, touch 118); the hover panel's card is bigger
+  (250x350, touch 296x414).
+- Touch layout: a tap on a hand card opens the full card view with PLAY (CardZoom action; main.hand_tap_shows_card,
+  open_hand_card, hand_action, use_hand_card). Drag still plays at once; the opening hand and a card picked for
+  targets keep their taps; Settings > Controls "Tapping a card in your hand" (hand_tap: details/play). Keys and
+  mouse clicks play as before.
+- Result screen (TableMoments.ResultScreen) covers the whole screen, edge margins too, with the feats in their own
+  row (FLAWLESS from result_of, DOUBLE KILL... from the last move's callouts via add_feat, kept across redraws in
+  main.end_feats) and its own buttons (main.result_actions: CONTINUE/RESULTS, AGAIN + MAIN MENU, BRACKET...). No
+  floating callout or combo counter over it any more; the banner punch is 1.18x.
+- Adventure map: an open stop is entered at once; a battle further on still shows its preview; Settings > Gameplay
+  "Battle details before going in" (stop_preview, off) brings the box back for open battles.
+- Tools: tools/hand_shot.gd (rest/hover/tap, spells), tools/feel_video.gd (movie writer demo). Tests:
+  tests/suites/phone_hand_result.gd, poc_adventure_feel (preview with the setting on).

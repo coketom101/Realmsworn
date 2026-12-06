@@ -621,15 +621,23 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					Juice.bolt(layer, center + Vector2(0, 40 if s.get("side", 0) == 0 else -40), to, at,
 						Juice.BOLT_COLOURS.get(s.get("kind", "magic"), Color.WHITE))
 			"callout":
-				Juice.callout(layer, s["text"], center + Vector2(0, -110), at, Color(1.0, 0.8, 0.3), 54 if s.get("n", 2) >= 3 else 46, s.get("punch", false))
+				# the move that ends the battle: the word goes onto the result screen's feats row instead of floating
+				# over its title (Thomas, 0.40: TRIPLE KILL and FLAWLESS overlapped VICTORY)
+				var result_screen = more.get("banner")
+				if is_instance_valid(result_screen) and result_screen.has_method("add_feat"):
+					result_screen.add_feat(s["text"])
+				else:
+					Juice.callout(layer, s["text"], center + Vector2(0, -110), at, Color(1.0, 0.8, 0.3), 54 if s.get("n", 2) >= 3 else 46, s.get("punch", false))
 			"combo":
-				var hand = more.get("hand", [])
-				var spot = center + Vector2(-260, 170)
-				for hw in hand:
-					if is_instance_valid(hw):
-						spot = hw.get_global_rect().position + Vector2(-90, -24)
-						break
-				Juice.callout(layer, "COMBO x%d" % s["n"], spot, at, Color(0.55, 0.95, 1.0), 28 + min(s["n"], 6) * 3, s.get("punch", false), "", 0.4)
+				# the battle is over: no combo counter over the result
+				if not is_instance_valid(more.get("banner")):
+					var hand = more.get("hand", [])
+					var spot = center + Vector2(-260, 170)
+					for hw in hand:
+						if is_instance_valid(hw):
+							spot = hw.get_global_rect().position + Vector2(-90, -24)
+							break
+					Juice.callout(layer, "COMBO x%d" % s["n"], spot, at, Color(0.55, 0.95, 1.0), 28 + min(s["n"], 6) * 3, s.get("punch", false), "", 0.4)
 			"finisher":
 				var orb = orbs[s["loser"]] if s["loser"] < orbs.size() else null
 				if s.get("slow", false):
@@ -644,8 +652,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						Juice.shatter(layer, orect, Color(1.0, 0.75, 0.35) if s.get("win", false) else Color(0.6, 0.8, 1.0), at, 4242, 2.0)
 				Juice.hold_banner(more.get("banner"), at + (0.75 if s.get("slow", false) else 0.3), s.get("slow", false))
 			"flawless":
-				Juice.callout(layer, "FLAWLESS", center + Vector2(0, 110), at, Color(0.75, 1.0, 0.95), 40, s.get("punch", false),
-					str(more.get("flawless_reward", "Your Nexus took no damage")), 1.6)
+				var result_screen = more.get("banner")
+				if is_instance_valid(result_screen) and result_screen.has_method("add_feat"):
+					result_screen.add_feat("FLAWLESS", str(more.get("flawless_reward", "Your Nexus took no damage")))   # (its sound still plays)
+				else:
+					Juice.callout(layer, "FLAWLESS", center + Vector2(0, 110), at, Color(0.75, 1.0, 0.95), 40, s.get("punch", false),
+						str(more.get("flawless_reward", "Your Nexus took no damage")), 1.6)
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))

@@ -19,6 +19,7 @@ const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const SettingsModel = preload("res://src/ui/settings_model.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -681,14 +682,19 @@ func _on_comeback():
 	ui.save_run()
 	ui.show_run()
 
-# A stop on the map was pressed: a battle shows who waits there first (StopPreview, with its go button when the
-# stop is open); any other stop is entered at once, as before.
+# A stop on the map was pressed. An open stop is entered at once (Thomas, 0.40 playtest: a box before every battle
+# got in the way); a battle you can't reach yet shows who waits there (StopPreview, without a go button), and so
+# does every battle stop with Settings > Gameplay "Battle details before going in" on. Hovering a stop, or a
+# long-press on a phone, still shows its details.
 func _on_stop(id):
 	var n = run().node(id)
-	if n != null and AdventureFeel.previews(n):
+	if n != null and AdventureFeel.previews(n) and (not run().available_nodes().has(id) or preview_battles()):
 		open_stop_preview(id)
 	else:
 		_on_node(id)
+
+func preview_battles() -> bool:
+	return bool(SettingsModel.value(ui.profile.get("settings", {}), "stop_preview"))
 
 func open_stop_preview(id):
 	close_stop_preview()

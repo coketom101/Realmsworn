@@ -626,7 +626,7 @@ func end_run():
 # From a finished run's results straight to the adventure list.
 func end_run_to_adventures():
 	end_run()
-	menus.show_adventures()
+	menus.show_champion_first()
 
 # From a finished run's results to the setup page of the same adventure (or mode) and champion, to go again.
 func end_run_play_again():
@@ -1780,10 +1780,19 @@ func _fade_in():
 	var t = create_tween()
 	t.tween_property(screen_root, "modulate:a", 1.0, 0.2 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	# and slides in a little from the right, the way card roguelikes move between map, battle and rewards
-	# (PoC feel part 5); the screen always ends where its layout put it
-	var home = screen_root.position
-	screen_root.position = home + Vector2(SLIDE_IN, 0)
-	t.parallel().tween_property(screen_root, "position", home, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# (PoC feel part 5); the screen always ends where its layout put it. Only the left and right offsets move:
+	# setting `position` on this full-screen control wrote its current size into all four offsets, so a screen
+	# that was once taller than the window kept that height for every later screen and pushed bottom buttons
+	# (EMBARK, Leave shop) off the screen (0.39, Thomas's phone).
+	var root = screen_root
+	var home = Vector2(root.offset_left, root.offset_right)
+	_slide_offset(root, home, SLIDE_IN)
+	t.parallel().tween_method(func(v): _slide_offset(root, home, v), SLIDE_IN, 0.0, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+static func _slide_offset(c, home, dx):
+	if is_instance_valid(c):
+		c.offset_left = home.x + dx
+		c.offset_right = home.y + dx
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
@@ -4598,11 +4607,14 @@ func screenshot_setup(scenario):
 			open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
 		"adventure_setup", "setup_stars", "setup_journey":   # the page after picking a champion (src/ui/adventure_setup.gd)
 			saves.delete_run(PROFILE)
-			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "journey"}
+			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure"}
 			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
 		"journey_pick":
 			saves.delete_run(PROFILE)
-			menus.show_journey_champions()
+			menus.show_champion_first()
+		"setup_champion_first":   # champion first: the Adventure tab with Journey legs and every adventure
+			saves.delete_run(PROFILE)
+			menus.adventure_setup().open_champion("base:champ_veyra")
 		"cards3":
 			_clear_screen()
 			var flow4 = HFlowContainer.new()

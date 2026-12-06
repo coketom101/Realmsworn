@@ -42,10 +42,10 @@ func test_picking_a_champion_opens_the_setup_page():
 	var footer = _named(ui.screen_root, "SetupFooter")
 	var body = _named(ui.screen_root, "SetupBody")
 	check(embark != null and footer != null and _inside(embark, footer) and not _inside(embark, body), "EMBARK sits under the page, outside the scroll list")
-	for t in ["relics", "stars", "journey", "marks", "gameplan"]:
+	for t in ["adventure", "relics", "stars", "marks", "gameplan"]:
 		check(_named(ui.screen_root, "SetupTab_" + t) != null, "a %s tab" % t)
 	check(_named(ui.screen_root, "RelicSlot0") != null and _named(ui.screen_root, "SignatureSlot") != null, "the relic slots are the champion page's")
-	for t in ["stars", "marks", "gameplan", "journey"]:
+	for t in ["stars", "marks", "gameplan", "adventure"]:
 		ui.menus.setup.set_tab(t)
 		check(ui.screen == "adventure_setup" and _named(ui.screen_root, "Embark") != null, "the %s tab draws on the setup page" % t)
 	completed = true
@@ -140,7 +140,7 @@ func test_journey_legs_from_the_adventure_flow():
 			break
 	ui.menus.open_setup(other, "", CHAMP, "")
 	check(int(ui.menus.setup.plan["journey"]) == -1, "another adventure is not a leg")
-	ui.menus.setup.set_tab("journey")
+	ui.menus.setup.set_tab("adventure")
 	var choose = _named(ui.screen_root, "ChooseLeg0")
 	check(choose != null, "the Journey tab offers the open leg")
 	if choose != null:
@@ -149,22 +149,47 @@ func test_journey_legs_from_the_adventure_flow():
 	ui.menus.setup.embark()
 	check(ui.run != null and ui.run.state.get("journey", {}).get("leg", -1) == 0, "EMBARK starts the Journey leg")
 	ui.abandon_run()
-	# champion first: the Journeys tab of the adventure list
+	# champion first: the BY CHAMPION tab of the adventure list
 	ui.menus.show_adventures()
-	check(_named(ui.screen_root, "JourneysTab") != null, "the adventure list has a Journeys tab")
-	ui.menus.show_journey_champions()
+	check(_named(ui.screen_root, "JourneysTab") != null, "the adventure list has a By champion tab")
+	ui.menus.show_champion_first()
 	check(ui.screen == "journey_champions" and ui.menus.setup.journey_flow != null and ui.menus.setup.journey_flow.get_child_count() > 0, "it lists champions")
-	ui.menus.setup.open_journey(CHAMP)
-	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "journey", "a champion opens on its Journey")
-	check(ui.menus.setup.plan["adventure"] == first["adventure"] and int(ui.menus.setup.plan["journey"]) == 0, "with its next leg chosen")
+	ui.menus.setup.open_champion(CHAMP)
+	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "adventure", "a champion opens on its Adventure tab")
+	check(ui.menus.setup.plan["adventure"] == first["adventure"] and int(ui.menus.setup.plan["journey"]) == 0, "with its next Journey leg chosen")
+	# or any adventure from the list
+	var pick = _named(ui.screen_root, "ChooseAdv_" + other.replace(":", "_"))
+	check(pick != null, "the Adventure tab lists the other adventures")
+	if pick != null:
+		pick.pressed.emit()
+	check(ui.menus.setup.plan["adventure"] == other and int(ui.menus.setup.plan["journey"]) == -1, "choosing one plays it (not as a Journey leg)")
 	ui.menus.setup.back()
 	check(ui.screen == "journey_champions", "Back returns to the champion list")
+	# the Champions section sets out through the same page
+	ui.menus.champion_tab = "journey"
+	ui.menus.show_champions(CHAMP)
+	var go = _named(ui.screen_root, "ChampionAdventure")
+	check(go != null and not go.disabled, "the champion page has an Adventure button")
+	if go != null:
+		go.pressed.emit()
+	check(ui.screen == "adventure_setup" and ui.menus.setup.plan["from"] == "champion_page", "it opens the setup page champion first")
+	ui.menus.setup.back()
+	check(ui.screen == "champions", "and Back returns to the champion page")
+	var ready = _named(ui.screen_root, "JourneyGetReady0")
+	check(ready != null, "the champion page's Journey legs open the setup page too")
+	if ready != null:
+		ready.pressed.emit()
+	check(ui.screen == "adventure_setup" and int(ui.menus.setup.plan["journey"]) == 0, "with that leg chosen")
+	ui.menus.setup.embark()
+	check(ui.run != null and ui.run.state.get("journey", {}).get("leg", -1) == 0, "and EMBARK sets out on it")
+	ui.abandon_run()
+	ui.menus.champion_tab = "gameplan"
 	completed = true
 
 func test_modes_and_duos_go_through_the_setup_page():
 	var ui = _setup_ui(45)
 	ui.menus.open_setup("", "base:mode_random", CHAMP, "")
-	check(ui.screen == "adventure_setup" and _named(ui.screen_root, "SetupTab_journey") == null, "a mode's setup has no Journey tab")
+	check(ui.screen == "adventure_setup" and _named(ui.screen_root, "SetupTab_adventure") == null, "a mode's setup has no Adventure tab")
 	ui.menus.setup.embark()
 	check(ui.run != null and ui.run.state.get("mode_id", "") == "base:mode_random", "EMBARK starts the mode")
 	ui.abandon_run()
@@ -204,5 +229,5 @@ func test_a_finished_run_starts_a_new_adventure_or_plays_again():
 	check(fresh != null and fresh.text == "Start a new adventure", "Start a new adventure")
 	if fresh != null:
 		fresh.pressed.emit()
-	check(ui.run == null and ui.screen == "adventures" and ui.saves.load_run(ui.PROFILE) == null, "goes to the adventure list, not the main menu (%s)" % ui.screen)
+	check(ui.run == null and ui.screen == "journey_champions" and ui.saves.load_run(ui.PROFILE) == null, "goes to the champion-first adventure choice, not the main menu (%s)" % ui.screen)
 	completed = true

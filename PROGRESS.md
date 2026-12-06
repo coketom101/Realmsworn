@@ -2016,3 +2016,19 @@ so the last one installed by hand.
   cards since PR 129 and starts partly under the fold on a 1280x800 window, so the tool found nothing whole to tap
   (the game was fine; a mouse user scrolls).
 
+
+## 0.39 fix: EMBARK off the screen; champion first (2026-12-06, thread "Smooth the adventure start and restart flow")
+Thomas on 0.39: he could choose a champion but could not begin the adventure; the Champions section's Journey was
+redundant; he wants the champion first, then its Journey or any adventure, editing the champion on the way.
+- Cause: the PoC feel part 5 slide-in tweened `screen_root.position`. Setting position on that full-rect control wrote
+  its current size into all four offsets, so once any screen had been taller than the window every later page kept
+  that height and its bottom row (EMBARK, footers) sat below the screen. main._fade_in now moves only offset_left and
+  offset_right (main._slide_offset).
+- tools/adventure_start_check.gd starts adventures with real taps or clicks on the running game (adventure first,
+  champion first from the Play tile, then "Start a new adventure"): `-- <w> <h> [touch] [shots=<dir>]`, must print
+  0 failures. Passed at 1433x800 and 2400x1080 touch, 1280x800 and 1920x1080 mouse.
+- Champion first: Play (home tile and menu), "Start a new adventure" and the end-of-run Back open the BY CHAMPION tab
+  (first tab of the adventure list). A champion opens the setup page on its new Adventure tab: its Journey legs,
+  then every adventure it can take (Choose; the next leg's adventure counts as the leg). Relics, Stars, Mark and
+  Gameplan tabs on the same page. The Champions page has an Adventure button, and its Journey legs' "Set out"
+  became "Get ready", which opens the same page with that leg chosen.

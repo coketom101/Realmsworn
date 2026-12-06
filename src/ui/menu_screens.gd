@@ -174,7 +174,7 @@ func show_menu():
 	# quests are the tiles; the rest sits in a few groups that open in place; EXIT closes the game.
 	var go = {"cards": ui.show_cards, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.show_studio,
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
-		"exit": open_exit_confirm, "adventures": show_adventures}
+		"exit": open_exit_confirm, "adventures": show_champion_first}
 	for entry in menu_plan():
 		var item = _menu_item(col, entry["title"] + ("  +" if entry.has("kids") and menu_group != entry["key"] else ("  -" if entry.has("kids") else "")),
 			entry.get("caption", ""), toggle_menu_group.bind(entry["key"]) if entry.has("kids") else go[entry["key"]], entry.get("tip", ""))
@@ -348,7 +348,8 @@ func home_tiles_plan() -> Array:
 
 func _home_tiles(page):
 	var plan = home_tiles_plan()
-	var go = {"continue": ui.resume_adventure, "adventures": show_adventures, "champions": show_champions, "quests": show_quests}
+	# Play starts champion first (Thomas, 2026-12-06): the champion, then its Journey or any adventure
+	var go = {"continue": ui.resume_adventure, "adventures": show_champion_first, "champions": show_champions, "quests": show_quests}
 	var spots = [Rect2(HOME_TILE_X, 120, 560, 250), Rect2(HOME_TILE_X, 386, 272, 190), Rect2(HOME_TILE_X + 288, 386, 272, 190)]
 	for i in range(plan.size()):
 		var p = plan[i]
@@ -461,15 +462,19 @@ func _adventure_tabs(page, active):
 	var tabs = HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 6)
 	page.add_child(tabs)
-	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
-	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
-	var j = UITheme.tab(ui._add_button(tabs, "Journeys", show_journey_champions), active == "journeys")
+	# champion first is where Play goes; the adventure list and the modes stay beside it
+	var j = UITheme.tab(ui._add_button(tabs, "By champion", show_champion_first), active == "journeys")
 	j.name = "JourneysTab"
 	j.custom_minimum_size = Vector2(170, 36)
-	j.tooltip_text = "Champion first: choose a champion, then one of its Journey legs"
+	j.tooltip_text = "Champion first: choose a champion, then its Journey or any adventure"
+	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
+	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
+
+func show_champion_first():
+	adventure_setup().show_champion_first()
 
 func show_journey_champions():
-	adventure_setup().show_journey_champions()
+	show_champion_first()
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
@@ -1174,6 +1179,12 @@ func _champion_detail(box, id):
 	var crow = HBoxContainer.new()
 	crow.add_theme_constant_override("separation", 10)
 	info.add_child(crow)
+	# set out from here: the setup page, champion first (its Journey or any adventure, relics and stars on the way)
+	var go = UITheme.primary(ui._add_button(crow, "Adventure", adventure_setup().open_champion.bind(id, "champion_page")))
+	go.name = "ChampionAdventure"
+	go.custom_minimum_size.x = 170
+	go.disabled = why != ""
+	go.tooltip_text = why if why != "" else "Set out with this champion: its Journey or any adventure"
 	UITheme.primary(ui._add_button(crow, "Constellation", show_constellation.bind(id))).custom_minimum_size.x = 190
 	if ui.goals != null and not ui.goals.achievements(id).is_empty():
 		var n = ui.goals.achievement_count(id)
@@ -1258,7 +1269,14 @@ func _journey_tab(body, id):
 		ui._add_label(col, leg["outro"] if leg["done"] else leg["intro"], 12, UITheme.TEXT if leg["why"] == "" else UITheme.FAINT)
 		ui._add_label(col, "First clear: " + _journey_reward_text(leg["reward"]) + ("" if leg["why"] == "" or leg["done"] else "   (" + leg["why"] + ")"), 12, UITheme.GOLD_DIM)
 		if not leg["done"] and leg["why"] == "":
-			UITheme.primary(ui._add_button(row, "Set out", ui.start_journey.bind(id, leg["index"]))).custom_minimum_size.x = 140
+			# one way to set out: the setup page with this leg chosen (relics and stars can change there first)
+			var b = UITheme.primary(ui._add_button(row, "Get ready", open_leg.bind(id, int(leg["index"]))))
+			b.name = "JourneyGetReady%d" % leg["index"]
+			b.custom_minimum_size.x = 140
+
+func open_leg(id, index):
+	adventure_setup().open_champion(id, "champion_page")
+	adventure_setup().choose_leg(index)
 
 # Champion Marks (src/progression/marks.gd): every champion has a mark of its own (tools/champion_marks.py), bought
 # once and bound once the slot opens. Shared marks bought before 2026-12-05 are listed under it.

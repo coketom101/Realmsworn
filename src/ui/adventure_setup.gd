@@ -3,7 +3,9 @@ extends RefCounted
 # lets the player change the champion's relics, constellation variant and stars, Mark and Journey leg before setting
 # out, without going to the Champions section. It reuses the champion page's parts from menu_screens.gd (relic slots
 # and picture picker, Marks, Gameplan); their buttons rebuild whichever page is showing (menus.refresh_champion).
-# Champion first: the Journeys tab of the adventure list picks a champion, then one of its Journey legs here.
+# Champion first (Thomas, 2026-12-06: "choose the champion first, then the choice to do their journey or choose an
+# adventure from the list"): the BY CHAMPION tab of the adventure list (where Play goes) and the Champions page open
+# this page with no adventure yet, on its Adventure tab: the champion's Journey legs, then every adventure it can take.
 # The EMBARK button sits under the page, outside every scroll list, so it stays on screen on phones.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
@@ -11,12 +13,12 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
-const TABS = [["relics", "Relics"], ["stars", "Stars"], ["journey", "Journey"], ["marks", "Mark"], ["gameplan", "Gameplan"]]
+const TABS = [["adventure", "Adventure"], ["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"], ["gameplan", "Gameplan"]]
 
 var menus
 var ui
 # What the run will be: {adventure, mode, champion, second, curses, journey (leg index or -1), from ("champions" or
-# "journeys": where Back goes)}. JSON-safe, kept while the player moves between this page and the constellation.
+# "journeys" or "champion_page": where Back goes)}. JSON-safe, kept while the player moves between this page and the constellation.
 var plan = {}
 var tab = "relics"
 var body_scroll = null   # the tab body's scroll list (tests read it)
@@ -38,16 +40,18 @@ func open(adventure_id, mode_id, champ, second = "", curses = [], from = "champi
 		"curses": curses.duplicate(), "journey": -1, "from": from}
 	if mode_id == "" and adventure_id != "":
 		plan["journey"] = leg_for_adventure(champ, adventure_id)
-	tab = start_tab if start_tab != "" else ("journey" if from == "journeys" else "relics")
+	tab = start_tab if start_tab != "" else ("adventure" if from != "champions" else "relics")
 	menus.relic_pick_slot = -1
 	show()
 
-# Champion first (the Journeys tab): the page opens on the champion's next open leg, if it has one.
-func open_journey(champ):
+# Champion first: the page opens on its Adventure tab with the champion's next open Journey leg chosen, if it has
+# one (otherwise nothing is chosen yet). `from` is where Back goes: "journeys" (the BY CHAMPION list) or
+# "champion_page" (the Champions section).
+func open_champion(champ, from = "journeys"):
 	var next = next_leg(champ)
 	plan = {"adventure": str(next.get("adventure", "")), "mode": "", "champion": champ, "second": "",
-		"curses": menus.chosen_curses.duplicate(), "journey": int(next.get("index", -1)), "from": "journeys"}
-	tab = "journey"
+		"curses": menus.chosen_curses.duplicate(), "journey": int(next.get("index", -1)), "from": from}
+	tab = "adventure"
 	menus.relic_pick_slot = -1
 	show()
 
@@ -86,7 +90,7 @@ func why_not_embark() -> String:
 	if second != "" and (not db().champions.has(second) or prog().why_locked(second) != ""):
 		return prog().why_locked(second) if db().champions.has(second) else "Choose a partner champion."
 	if plan.get("mode", "") == "" and not db().adventures.has(plan.get("adventure", "")):
-		return "Choose a Journey leg on the Journey tab."
+		return "Choose a Journey leg or an adventure on the Adventure tab."
 	return ""
 
 func show():
@@ -134,8 +138,8 @@ func show():
 	match tab:
 		"stars":
 			_stars_tab(body, id)
-		"journey":
-			_journey_tab(body, id)
+		"adventure":
+			_adventure_tab(body, id)
 		"marks":
 			menus._marks_tab(body, id)
 		"gameplan":
@@ -146,10 +150,10 @@ func show():
 	menus._restore_scroll(scroll, keep)
 	ui.render_count += 1
 
-# Journey legs are normal adventures, so a mode's setup has no Journey tab.
+# A mode builds its own map, so a mode's setup has no Adventure tab.
 func tabs_for() -> Array:
 	if plan.get("mode", "") != "":
-		return TABS.filter(func(t): return t[0] != "journey")
+		return TABS.filter(func(t): return t[0] != "adventure")
 	return TABS
 
 func set_tab(t):
@@ -162,7 +166,9 @@ func set_tab(t):
 
 func back():
 	if plan.get("from", "") == "journeys":
-		show_journey_champions()
+		show_champion_first()
+	elif plan.get("from", "") == "champion_page":
+		menus.show_champions(champion())
 	elif plan.get("second", "") != "":
 		menus.show_adventure_champions(plan.get("adventure", ""), plan.get("mode", ""), champion())
 	else:
@@ -355,13 +361,13 @@ func unlock_star(const_id, node_id):
 func open_constellation():
 	menus.show_constellation(champion(), show)
 
-# ---------- Journey: pick one of the champion's legs ----------
-func _journey_tab(body, id):
+# ---------- Adventure: the champion's Journey legs, then every adventure it can take ----------
+func _adventure_tab(body, id):
 	var j = Journeys.new(db(), prog())
 	var t = j.template_for(id)
-	UITheme.heading(ui._add_label(body, str(t.get("name", "Journey")).to_upper(), 15), 15, UITheme.GOLD_BRIGHT, 1, 700)
+	body.add_child(UITheme.SectionTitle.new("Journey: " + str(t.get("name", "Journey"))))
 	ui._add_label(body, str(t.get("description", "")), 12, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	ui._add_label(body, "Choose a leg to set out on it: its adventure replaces the one picked, and the first clear pays the reward. Playing a leg's adventure with this champion counts by itself.", 12, UITheme.FAINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ui._add_label(body, "Choose a leg to set out on it; the first clear pays the reward. Playing a leg's adventure with this champion counts by itself.", 12, UITheme.FAINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var chosen = int(plan.get("journey", -1))
 	for leg in j.legs(id):
 		var row = HBoxContainer.new()
@@ -396,12 +402,64 @@ func _journey_tab(body, id):
 			b.custom_minimum_size = Vector2(120, 40)
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
-# Picks a Journey leg (its adventure becomes the run's), or -1 to play the adventure picked first without one.
+	_adventure_list(body, id)
+
+# Every adventure the champion may take, easiest first, as rows with a Choose button (locked ones say why).
+func _adventure_list(body, id):
+	body.add_child(UITheme.SectionTitle.new("Or choose an adventure"))
+	for aid in menus.adventure_order():
+		var adv = db().adventures[aid]
+		if adv.get("generated", false) or not db().adventure_champions(adv).has(id):
+			continue
+		var why = prog().why_adventure_locked(aid)
+		var on = plan.get("adventure", "") == aid
+		var row = HBoxContainer.new()
+		row.name = "SetupAdv_" + aid.replace(":", "_")
+		row.add_theme_constant_override("separation", 12)
+		body.add_child(row)
+		var stars = menus.get_script().StarRow.make(int(adv.get("difficulty", 1)), max(3, int(adv.get("difficulty", 1))))
+		stars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(stars)
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 0)
+		row.add_child(col)
+		var title = str(adv["name"]).to_upper() + ("  -  NIGHTMARE" if adv.get("nightmare", false) else "")
+		UITheme.heading(ui._add_label(col, title, 14), 14, UITheme.GOLD if on else (UITheme.GOLD_BRIGHT if why == "" else UITheme.DIM), 1, 700)
+		var done = int(ui.profile["adventures"]["completed"].get(aid, 0))
+		var line = str(adv.get("region", ""))
+		line += ("  -  " if line != "" else "") + ("completed %d time%s" % [done, "" if done == 1 else "s"] if done > 0 else "not completed yet")
+		if why != "":
+			line += "  -  locked: " + why
+		var l = ui._add_label(col, line, 12, UITheme.DIM if why == "" else UITheme.FAINT)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if why != "":
+			continue
+		if on:
+			var tag = ui._add_label(row, "CHOSEN", 13)
+			UITheme.heading(tag, 13, UITheme.GOLD, 2, 800)
+			tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		else:
+			var b = ui._add_button(row, "Choose", choose_adventure.bind(aid))
+			b.name = "ChooseAdv_" + aid.replace(":", "_")
+			b.custom_minimum_size = Vector2(120, 40)
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# Picks an adventure from the list; when it is the champion's next open Journey leg, the run counts as that leg.
+func choose_adventure(aid):
+	if not db().adventures.has(aid) or prog().why_adventure_locked(aid) != "":
+		ui.message = prog().why_adventure_locked(aid) if db().adventures.has(aid) else "No such adventure."
+		show()
+		return
+	plan["adventure"] = aid
+	plan["journey"] = leg_for_adventure(champion(), aid)
+	ui.message = ""
+	show()
+
+# Picks a Journey leg (its adventure becomes the run's), or -1 to play the adventure without counting as a leg.
 func choose_leg(index):
 	if index < 0:
 		plan["journey"] = -1
-		if plan.get("from", "") == "journeys":
-			plan["adventure"] = ""
 		show()
 		return
 	var leg = Journeys.new(db(), prog()).leg(champion(), index)
@@ -414,13 +472,13 @@ func choose_leg(index):
 	ui.message = ""
 	show()
 
-# ---------- champion first: the Journeys tab of the adventure list ----------
-func show_journey_champions():
+# ---------- champion first: the BY CHAMPION tab of the adventure list (where Play goes) ----------
+func show_champion_first():
 	ui.screen = "journey_champions"
-	ui.message = ""
 	var page = menus._header("Choose an adventure")
+	ui.message = ""
 	menus._adventure_tabs(page, "journeys")
-	UITheme.caption(ui._add_label(page, "CHOOSE A CHAMPION, THEN ONE OF ITS JOURNEY LEGS", 13))
+	UITheme.caption(ui._add_label(page, "CHOOSE A CHAMPION, THEN ITS JOURNEY OR ANY ADVENTURE", 13))
 	var all = db().champions.keys()
 	# champions you can play first, then by name
 	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
@@ -467,11 +525,11 @@ func _journey_champion_card(slot, champ):
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
 	w.name = "JourneyPick_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])
-	w.pressed.connect(open_journey.bind(champ))
+	w.pressed.connect(open_champion.bind(champ, "journeys"))
 	holder.add_child(w)
 	var legs = Journeys.new(db(), prog()).legs(champ)
 	var done = legs.filter(func(l): return l["done"]).size()
-	w.tooltip_text = (why if why != "" else "Choose a Journey leg for %s" % c["name"])
+	w.tooltip_text = (why if why != "" else "Set out with %s: its Journey or any adventure" % c["name"])
 	var line = "LOCKED" if why != "" else ("JOURNEY DONE" if done >= legs.size() and not legs.is_empty() else "LEGS %d / %d" % [done, legs.size()])
 	var lv = ui._add_label(holder, line, 11)
 	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)

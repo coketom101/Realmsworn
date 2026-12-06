@@ -8,7 +8,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 
-const TABS = [["gameplay", "Gameplay"], ["display", "Display"], ["sound", "Sound"], ["accessibility", "Accessibility"], ["controls", "Controls"]]
+const TABS = [["gameplay", "Gameplay"], ["display", "Display"], ["sound", "Sound"], ["accessibility", "Accessibility"], ["controls", "Controls"], ["updates", "Updates"]]
 const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
 const AI_LEVELS = {"easy": "Easy", "normal": "Normal", "hard": "Hard"}
 const PACES = {"instant": "Instant", "fast": "Fast", "normal": "Normal", "slow": "Slow"}
@@ -71,6 +71,8 @@ func show():
 			_accessibility(v)
 		"controls":
 			_controls(v)
+		"updates":
+			_updates(v)
 		_:
 			_gameplay(v)
 	ui.render_count += 1
@@ -329,3 +331,8 @@ func _controls(v):
 	_choices(v, "Long-press time", "long_press", SettingsModel.CHOICES["long_press"])
 	_hint(v, "How long to hold a finger on a card or button to see its details instead of playing it.")
 	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details (phones only).")
+
+# In-game updates (src/update/updater.gd): the start-up check and the same box as the main menu's update panel.
+func _updates(v):
+	_toggle(v, "update_check", "Check for updates", "When the game starts (at most every few hours), ask GitHub whether a newer Realmsworn is out. Nothing is downloaded until you choose Update now, and the game works the same without a connection.")
+	menus.update_box(v, true)

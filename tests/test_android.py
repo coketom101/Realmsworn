@@ -91,7 +91,8 @@ def test_android_preset():
     options = cfg[section + ".options"]
     assert options.get("architectures/arm64-v8a") == "true"
     assert options.get("gradle_build/use_gradle_build") == "false"
-    # Only for the optional phone card art download (src/content/art_pack.gd); the game itself needs no connection.
+    # Only for the optional phone card art download (src/content/art_pack.gd) and in-game updates (src/update/);
+    # the game itself needs no connection.
     assert options.get("permissions/internet", "false") == "true", "phones download their card art"
 
 
@@ -170,3 +171,13 @@ def test_art_pack_ships_with_the_release():
     assert "realmsworn-$VERSION-phone-art.pck" in build and "releases/download" in build
     game = open(os.path.join(ROOT, "src", "content", "art_pack.gd")).read()
     assert 'MANIFEST = "res://art_pack.json"' in game
+
+
+def test_android_preset_can_install_updates():
+    """The in-game updater (src/update/) hands a downloaded APK to Android's installer: that needs the
+    REQUEST_INSTALL_PACKAGES permission (Godot has no checkbox for it, so it is a custom permission)."""
+    cfg, section = _presets()
+    options = cfg[section + ".options"]
+    assert "android.permission.REQUEST_INSTALL_PACKAGES" in options.get("permissions/custom_permissions", "")
+    assert options.get("permissions/internet") == "true"
+

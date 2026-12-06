@@ -72,3 +72,10 @@ Android:
   with it. Before registering with Google, move to a private key kept as a GitHub secret, using APK Signature
   Scheme v3 key rotation (apksigner rotate + lineage) so phones on Android 9+ still accept the update over the old
   install. Do not change the key without Thomas's yes.
+
+## In-game updates (2026-12-06)
+The Windows download and the Android app can update themselves (src/update/, see PROGRESS.md). The update is the
+same release file a browser would download, checked against the release's SHA256SUMS.txt before use. On Windows the
+new Realmsworn.exe moves its own files into place (no scripts), and because the files never pass through a browser
+they carry no "downloaded from the internet" mark, so SmartScreen does not ask again. Android always shows its own
+install prompt. Microsoft Store copies are updated by the Store only.

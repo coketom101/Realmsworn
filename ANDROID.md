@@ -16,8 +16,12 @@ The game runs on Android phones and tablets (Android 7.0 or newer, 64-bit ARM, w
    **Install from file**. Until then cards show drawn art; everything else works the same.
 4. Open "Realmsworn" from the app drawer (called "Path of Champions" before 0.35; the package id com.pathofchampions.offline and the signing key stay the same, so a new build installs over the old one and keeps your saves).
 
-Updating: install a newer APK over the old one. Every build is signed with the same key
-(tools/android/debug.keystore), so updates keep your saves. Uninstalling the app deletes its saves.
+Updating: from the first version with in-game updates, the main menu says when a new version is out (Settings >
+Updates can check by hand). Tap Update now: the game downloads the new APK, checks it against the release's
+SHA256SUMS.txt and opens Android's installer. The first time, Android asks to allow "Install unknown apps" for
+Realmsworn: allow it, come back and tap Install update again. You can still install a newer APK over the old one by
+hand. Every build is signed with the same key (tools/android/debug.keystore), so updates keep your saves.
+Uninstalling the app deletes its saves.
 
 ## Touch controls
 - Tap: what a mouse click does (play a card, select an attacker, press a button).

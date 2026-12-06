@@ -62,6 +62,8 @@ const Backdrop = preload("res://src/ui/backdrop.gd")
 const CentreLine = preload("res://src/ui/centre_line.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const ArtDownload = preload("res://src/ui/art_download.gd")
+const Updater = preload("res://src/update/updater.gd")
+const UpdateService = preload("res://src/update/update_service.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -161,8 +163,15 @@ var art_download = null  # ArtDownload: the phone card art download (src/content
 var art_offer_hidden = false   # "Later" on the main menu's card art panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
+var updater = null       # UpdateService (src/update/update_service.gd): in-game updates, only in the real game
+var update_offer_hidden = false   # "Later" on the main menu's update panel (until the next start)
 
 func _ready():
+	# An update being installed: this is the NEW exe, started from <game folder>/_update/new by the old one
+	# (src/update/updater.gd). It moves its files into place, starts the game again and quits; nothing else loads.
+	if Updater.apply_wanted():
+		get_tree().quit(Updater.run_apply(OS.get_cmdline_user_args(), VERSION))
+		return
 	# Saves from before the rename to Realmsworn live in the old folder: copy them over once
 	# (only for the real save folders; tests point save_root/packs_root elsewhere).
 	if save_root == "user://profiles" and packs_root == "user://packs":
@@ -215,6 +224,7 @@ func _ready():
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
+	_start_updater()
 	if _smoke_test_wanted():
 		_smoke_test.call_deferred()
 
@@ -238,6 +248,17 @@ func _on_art_installed(ok, text):
 	message = text
 	if screen == "menu":
 		show_menu()
+# In-game updates (src/update/): only for the real game (tests and tools keep their own save folders, and builds run
+# from the editor never install anything). The start-up check is skipped offline without a word.
+func _start_updater():
+	if save_root != "user://profiles" or _smoke_test_wanted() or DisplayServer.get_name() == "headless":
+		return
+	updater = UpdateService.new(VERSION)
+	add_child(updater)
+	updater.changed.connect(func():
+		if screen == "menu" or screen == "settings":
+			menus.refresh_update_box())
+	updater.startup(SettingsModel.value(profile.get("settings", {}), "update_check"))
 
 # Exported-build check: `Realmsworn.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
 func _smoke_test():

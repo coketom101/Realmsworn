@@ -41,9 +41,7 @@ func test_history_button_and_panel():
 	check(ui.board_log.any(func(e): return e["kind"] == "play"), "plays are recorded")
 	check(ui.board_log.all(func(e): return e.has("move") and e.has("round")), "entries keep their move and round")
 	ui.toggle_board_history()
-	var panels = ui.screen_root.get_parent().find_children("BattleHistory", "", true, false) if ui.screen_root.get_parent() != null else []
-	if panels.is_empty():
-		panels = ui.find_children("BattleHistory", "", true, false)
+	var panels = ui.screen_root.find_children("BattleHistory", "", true, false)
 	check(not panels.is_empty() and panels[-1].visible, "the button opens the panel")
 	check(not panels[-1].find_children("HistoryRow", "", true, false).is_empty(), "with a row per thing that happened")
 	var with_card = panels[-1].find_children("HistoryRow", "", true, false).filter(func(r): return r.has_meta("zoom_card"))

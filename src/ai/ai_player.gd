@@ -14,6 +14,14 @@ extends RefCounted
 # Personalities (ai_personality.gd) weight the same evaluation: aggressive, defensive, control, combo, midrange,
 # landmark, equipment, champion, boss (adapts to the damage race and its deck) and auto (reads its own deck).
 # The evaluation also counts champion level-up progress and alternative wins (ai_goals.gd: win_game effects).
+#
+# Smarter enemy (2026-12-06, every level): on a full board it replaces its weakest unit or landmark with a clearly
+# better card (Combat play "replace"); it swaps equipment for a clearly better piece; mill is worth more when the
+# enemy deck will run dry before the game ends, or when its own cards read the enemy deck; discards cost less from
+# a full hand; landmarks are worth what their countdown and round effects do; units and landmarks that hold a
+# win_game effect are worth more on either side. Normal and hard also plan the whole round's mana (the play that
+# leaves the best follow-ups), see lethal from spells to the Nexus plus the attack, and normal tries its best plays
+# on a copy to see which ones move its own win conditions and level-ups along (hard already sees that).
 const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
@@ -27,6 +35,10 @@ var tuning = {}
 var lookahead_runs = 0   # how many copies were played out (tests, tuning)
 var deck_style = ""      # archetype read from its own deck (auto and boss)
 var _w = {}              # the weights in use for this decision
+var _landmark_depth = 0     # landmark effects that score landmarks do not recurse
+var _plan_cache = {}     # per decision: what its own cards read (see _plan_reads)
+const PLAN_CARDS = 8     # cards the round plan looks at (2^8 subsets)
+const GOAL_CANDIDATES = 3   # plays normal tries on a copy for goal progress
 
 func _init(style = "midrange", level = "normal", extra_weights = {}):
 	personality = style if Personality.STYLES.has(style) else "midrange"
@@ -88,6 +100,7 @@ func _slip(c, every):
 # ---------- personality ----------
 # Sets the weights for this decision. auto and boss read their own deck once; boss also adapts to the race.
 func _prepare(c, p):
+	_plan_cache = {}
 	if personality != "auto" and personality != "boss":
 		_w = _deck_clock(c, p, Personality.weights(personality, tuning))
 		return
@@ -202,6 +215,9 @@ func evaluate(c, p):
 	score += 25.0 * pow(Goals.win_progress(c, p), 2) - 25.0 * pow(_public_win_progress(c, 1 - p), 2)
 	# Deck exhaustion: a side that cannot draw loses.
 	score += _deck_pressure(foe["deck"].size()) - _deck_pressure(me["deck"].size())
+	# A deck-out plan (its cards read the enemy deck): every card gone from the enemy deck is progress.
+	if _plan_reads(c, p, "enemy_deck"):
+		score += 0.3 * max(0, 30 - foe["deck"].size())
 	# Lethal threats on the board.
 	if potential_damage(c, 1 - p) >= me["nexus"]:
 		score -= 10.0 * float(w["safety"])
@@ -283,6 +299,8 @@ func _value(c, u):
 		v += 1.0 * float(_w.get("equipment", 1.0))
 	if c.is_champion(u):
 		v += 3.0 * float(_w.get("champion", 1.0))
+	if not u.get("silenced", false):
+		v += Goals.win_threat(c, u["owner"], u["card"], u["uid"])
 	if c.has_kw(u, "ephemeral") or u["doomed"]:
 		v *= 0.4
 	return v
@@ -296,11 +314,24 @@ static func _recurring_abilities(info):
 	return n
 
 func _landmark_value(c, l):
-	var info = c.card(l["card"])
+	return _landmark_worth(c, l["owner"], l["card"], l["countdown"])
+
+# A landmark is worth what it does: its round effects, its countdown payoff (sooner is worth more) and any
+# win condition it holds, from its owner's point of view.
+func _landmark_worth(c, owner, card_id, countdown):
+	if not c.db.cards.has(card_id):
+		return 1.5
+	var info = c.card(card_id)
 	var v = 1.5 + 0.8 * _recurring_abilities(info)
-	if l["countdown"] > 0:
-		v += 3.0 / max(1, l["countdown"])
-	return v
+	if _landmark_depth > 0:
+		return v
+	_landmark_depth += 1
+	v += 0.5 * clamp(_ability_effects_score(c, owner, info, ["round_start", "round_end"]), -2.0, 6.0)
+	if countdown > 0:
+		var payoff = clamp(_ability_effects_score(c, owner, info, ["on_countdown"]), 0.0, 12.0)
+		v += (3.0 + payoff) / max(1, countdown)
+	_landmark_depth -= 1
+	return v + Goals.win_threat(c, owner, card_id, -1)
 
 # Keywords are worth their keywords.json "ai_value" (or the built-in combat table), once per stack for
 # stacking keywords; curses (negative values) lower a unit's worth.
@@ -381,13 +412,21 @@ func _choose_hard(c, p) -> Variant:
 # The best few plays by the heuristic: [{action, h}], best first.
 func _top_plays(c, p, n):
 	var plays = []
-	for a in c.legal_actions(p):
-		if a["type"] != "play":
-			continue
+	for a in _play_actions(c, p):
 		var info = c.card(c.players[p]["hand"][a["index"]])
-		plays.append({"action": a, "h": _score_play(c, p, info, a.get("target", -1), a.get("targets", [])), "type": info["type"]})
+		plays.append({"action": a, "h": _score_action(c, p, info, a), "type": info["type"]})
 	plays.sort_custom(func(x, y): return x["h"] > y["h"])
-	return plays.slice(0, n)
+	if not (c.phase == "main" and c.stack.is_empty() and c.priority == p) or plays.size() <= n:
+		return plays.slice(0, n)
+	# In its own main phase: the best n by their own score, plus the two that leave the best round plan.
+	_add_plan(c, p, plays, "h")
+	var out = plays.slice(0, n)
+	var planned = plays.duplicate()
+	planned.sort_custom(func(x, y): return x["h"] + x.get("rest", 0.0) > y["h"] + y.get("rest", 0.0))
+	for e in planned.slice(0, 2):
+		if not out.has(e):
+			out.append(e)
+	return out
 
 func _hard_main(c, p):
 	var base = evaluate(c, p)
@@ -401,7 +440,7 @@ func _hard_main(c, p):
 		if s == null:
 			continue
 		# The look-ahead sees what happens now; a little of the heuristic keeps longer-term value (champions, draws).
-		var score = evaluate(s, p) - base + 0.25 * entry["h"]
+		var score = evaluate(s, p) - base + 0.25 * entry["h"] + 0.1 * entry.get("rest", 0.0)
 		# Set up an attack: play, the opponent passes (it may not; a small discount), then the best attack.
 		if can_attack and followups < 2 and s.phase == "main" and s.priority == 1 - p and s.stack.is_empty():
 			followups += 1
@@ -647,15 +686,203 @@ const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_
 const MULTI_PICKS = {"chosen": 0, "chosen2": 1, "chosen3": 2, "all_chosen": -1}
 
 func _best_play(c, p) -> Variant:
-	var best = null
-	for a in c.legal_actions(p):
-		if a["type"] != "play":
-			continue
+	var plays = []
+	for a in _play_actions(c, p):
 		var info = c.card(c.players[p]["hand"][a["index"]])
-		var score = _score_play(c, p, info, a.get("target", -1), a.get("targets", []))
-		if best == null or score > best["score"]:
-			best = {"action": a, "score": score}
+		plays.append({"action": a, "score": _score_action(c, p, info, a)})
+	if plays.is_empty():
+		return null
+	var planning = difficulty != "easy" and c.phase == "main" and c.stack.is_empty() and c.priority == p
+	if planning:
+		_add_plan(c, p, plays, "score")
+		_goal_lookahead(c, p, plays)
+	var best = null
+	for e in plays:
+		# Plays are ranked with the follow-ups they leave room for, but each must still be worth playing alone.
+		var rank = e["score"] + e.get("rest", 0.0)
+		if best == null or rank > best["rank"]:
+			best = {"action": e["action"], "score": e["score"], "rank": rank}
 	return best
+
+# A play's heuristic score; a replace play pays for the unit or landmark it obliterates.
+func _score_action(c, p, info, a):
+	var v = _score_play(c, p, info, a.get("target", -1), a.get("targets", []))
+	if a.has("replace"):
+		v -= _replace_cost(c, p, a["replace"])
+	return v
+
+# ---------- full board ----------
+# The plays legal_actions lists, plus (on a full board) unit and landmark plays that obliterate one of its two
+# least valuable units or landmarks to make room. Only cards clearly better than what they replace are tried.
+func _play_actions(c, p):
+	var out = []
+	for a in c.legal_actions(p):
+		if a["type"] == "play":
+			out.append(a)
+	if c.has_room(p) or c.phase != "main" or not c.stack.is_empty():
+		return out
+	var victims = _replace_victims(c, p)
+	if victims.is_empty():
+		return out
+	var hand = c.players[p]["hand"]
+	for i in range(hand.size()):
+		var info = c.card(hand[i])
+		if not info["type"] in ["unit", "landmark"] or c.target_specs(info).size() > 1:
+			continue
+		var worth = _card_unit_value(c, p, hand[i]) if info["type"] == "unit" else _landmark_worth(c, p, hand[i], int(info.get("countdown", -1)))
+		for v in victims:
+			# A clear upgrade only: the new card at least doubles what it replaces and adds 4 or more.
+			if worth < max(2.0 * v["value"], v["value"] + 4.0) or not c.can_play(p, i, v["uid"]):
+				continue
+			if c.needs_target(info):
+				for t in c.target_options(p, info).slice(0, 4):
+					if t != v["uid"]:
+						out.append({"type": "play", "player": p, "index": i, "target": t, "replace": v["uid"]})
+			else:
+				out.append({"type": "play", "player": p, "index": i, "replace": v["uid"]})
+	return out
+
+# Its two least valuable units (never a champion) or landmarks: [{uid, value}], cheapest first.
+func _replace_victims(c, p):
+	var all = []
+	for u in c.players[p]["board"]:
+		if not c.is_champion(u) and not _in_combat(c, u["uid"]):
+			all.append({"uid": u["uid"], "value": _value(c, u)})
+	for l in c.players[p]["landmarks"]:
+		all.append({"uid": l["uid"], "value": _landmark_value(c, l)})
+	all.sort_custom(func(x, y): return x["value"] < y["value"])
+	return all.slice(0, 2)
+
+# What obliterating its own unit or landmark costs, on the play-score scale (units score about half their value).
+func _replace_cost(c, p, uid):
+	var u = c.find_unit(uid)
+	if u != null:
+		return 1.5 + 0.7 * _value(c, u) * float(_w["board"])
+	var l = c.find_landmark(uid)
+	return 1.5 + 0.7 * _landmark_value(c, l) * float(_w["landmark"]) if l != null else 0.0
+
+# ---------- planning the round ----------
+# Adds "rest" to each play: the best value of the other good cards it can still afford this round (units and
+# landmarks need board room), and the lethal bonus when spells to the enemy Nexus plus its attack would finish
+# the enemy. `key` names the score field of the entries.
+func _add_plan(c, p, plays, key):
+	if difficulty == "easy" or plays.is_empty():
+		return
+	var me = c.players[p]
+	# The best play of each hand card (its score, face damage, cost and kind).
+	var by_card = {}
+	for e in plays:
+		var a = e["action"]
+		var i = a["index"]
+		var sc = float(e[key])
+		var info = c.card(me["hand"][i])
+		var face = _face_damage(c, p, info, a.get("target", -1))
+		if not by_card.has(i) or sc > by_card[i]["score"]:
+			by_card[i] = {"i": i, "score": sc, "face": face, "cost": int(info["cost"]), "type": info["type"]}
+	var cards = by_card.values().filter(func(x): return x["score"] > 0.0 or x["face"] > 0)
+	cards.sort_custom(func(x, y): return x["score"] > y["score"])
+	cards = cards.slice(0, PLAN_CARDS)
+	var foe_nexus = c.players[1 - p]["nexus"]
+	var swing = potential_damage(c, p) if me["attack_token"] else 0
+	var room = c.MAX_BOARD - me["board"].size() - me["landmarks"].size()
+	for e in plays:
+		var a = e["action"]
+		var info = c.card(me["hand"][a["index"]])
+		var cost = int(info["cost"])
+		var is_spell = info["type"] in c.SPELL_MANA_TYPES
+		var spell_left = max(0, me["spell_mana"] - cost) if is_spell else me["spell_mana"]
+		var mana_left = me["mana"] - max(0, cost - me["spell_mana"]) if is_spell else me["mana"] - cost
+		var room_left = room - (1 if info["type"] in ["unit", "landmark"] and not a.has("replace") else 0)
+		var face = _face_damage(c, p, info, a.get("target", -1))
+		var best = _best_rest(c, cards, a["index"], mana_left, spell_left, room_left, foe_nexus - face - swing)
+		var rest = 0.6 * best["score"]
+		# Lethal this round: this play is part of a set of Nexus hits (with the attack) that finishes the enemy.
+		if face > 0 and best["lethal"]:
+			rest += 60.0
+		e["rest"] = rest
+
+# The best subset of `cards` (not hand index `skip`) that fits the mana, spell mana and room left:
+# {score, lethal}, lethal when its face damage reaches `need`.
+func _best_rest(c, cards, skip, mana, spell_mana, room, need):
+	var pool = cards.filter(func(x): return x["i"] != skip)
+	var best = {"score": 0.0, "lethal": need <= 0}
+	var n = pool.size()
+	for mask in range(1, 1 << n):
+		var unit_cost = 0
+		var spell_cost = 0
+		var bodies = 0
+		var score = 0.0
+		var face = 0
+		for k in range(n):
+			if mask & (1 << k) == 0:
+				continue
+			var x = pool[k]
+			if x["type"] in c.SPELL_MANA_TYPES:
+				spell_cost += x["cost"]
+			else:
+				unit_cost += x["cost"]
+			if x["type"] in ["unit", "landmark"]:
+				bodies += 1
+			score += x["score"]
+			face += x["face"]
+		if unit_cost > mana or unit_cost + max(0, spell_cost - spell_mana) > mana or bodies > room:
+			continue
+		if face >= need and need > 0:
+			best["lethal"] = true
+		best["score"] = max(best["score"], score)
+	return best
+
+# Damage a play would deal to the enemy Nexus (spells and Play/Summon effects; Siege picks of the Nexus).
+func _face_damage(c, p, info, target):
+	var effects = info.get("effects", []).duplicate()
+	for ab in info.get("abilities", []):
+		if ab.get("trigger", "") in ["on_play", "on_summon"]:
+			effects.append_array(ab.get("effects", []))
+	var total = 0
+	for e in effects:
+		if typeof(e) != TYPE_DICTIONARY or not e.get("op", "") in ["damage", "drain"] or not e.get("conditions", []).is_empty():
+			continue
+		var spec = e.get("target", "chosen")
+		if spec == "enemy_nexus" or (spec in ["chosen", "all_chosen"] and c.is_nexus_pick(target) and target == c.nexus_id(1 - p)):
+			total += max(0, _amount(c, p, e, target))
+	return total
+
+# Normal: tries its best few plays on a copy and adds how far each moves its own win conditions and champion
+# level-ups along (counters, kills, cards played), which the card-by-card scores cannot see.
+func _goal_lookahead(c, p, plays):
+	if difficulty != "normal" or not _has_goals(c, p):
+		return
+	var ranked = plays.duplicate()
+	ranked.sort_custom(func(x, y): return x["score"] + x.get("rest", 0.0) > y["score"] + y.get("rest", 0.0))
+	var before = _goal_value(c, p)
+	for e in ranked.slice(0, GOAL_CANDIDATES):
+		if e["score"] < -1.0:
+			continue
+		var s = _simulate(c, p, e["action"])
+		if s == null:
+			continue
+		if s.phase == "over":
+			e["score"] += 100.0 if s.winner == p else -50.0
+			continue
+		e["score"] += clamp(_goal_value(s, p) - before, -3.0, 6.0)
+
+# Whether it has anything to work toward besides damage: a win_game effect or a champion that still levels.
+func _has_goals(c, p):
+	if Goals.win_progress(c, p) > 0.0:
+		return true
+	for u in c.players[p]["board"]:
+		if c.is_champion(u) and c.level_progress(p, u["card"], u["kills"]) != null:
+			return true
+	for id in c.players[p]["hand"]:
+		if c.db.cards.has(id) and (c.card(id).has("level_up") or c.card(id).has("level_paths")):
+			return true
+	return false
+
+func _goal_value(c, p):
+	var v = 25.0 * pow(Goals.win_progress(c, p), 2) + 6.0 * int(c.players[p]["counters"].get("champion_levelups", 0))
+	for u in c.players[p]["board"]:
+		v += 5.0 * Goals.level_fraction(c, u)
+	return v
 
 func _score_play(c, p, info, target, targets = []):
 	var v = _score_play_raw(c, p, info, target, targets)
@@ -681,7 +908,7 @@ func _score_play_raw(c, p, info, target, targets = []):
 			# Keep most board slots free for units.
 			if c.players[p]["landmarks"].size() >= int(_w["landmark_cap"]):
 				return -1.0
-			var lv = (0.5 + float(info["cost"]) + (1.0 if info.get("countdown", -1) > 0 else 0.0)) * float(_w["landmark"])
+			var lv = (0.5 + 0.5 * float(info["cost"]) + 0.5 * _landmark_worth(c, p, info["id"], int(info.get("countdown", -1)))) * float(_w["landmark"])
 			return lv + _ability_effects_score(c, p, info, ["on_play", "on_summon"])
 		"equipment":
 			return _score_equipment(c, info, c.find_unit(target)) * float(_w["equipment"])
@@ -711,12 +938,22 @@ func _ability_effects_score(c, p, info, triggers):
 				total += 0.6 * _score_effect(c, p, e, -1)
 	return total
 
+static func _equip_worth(info):
+	return 1.0 + float(info.get("power", 0)) + 0.8 * float(info.get("health", 0)) + info.get("keywords", []).size() + 1.5 * info.get("abilities", []).size()
+
 func _score_equipment(c, info, u):
-	# Never swaps equipment: the AI only equips bare units.
-	if u == null or u["equip"] != "" or c.has_kw(u, "ephemeral"):
+	if u == null or c.has_kw(u, "ephemeral"):
 		return -1.0
-	var score = 1.0 + info["power"] + 0.8 * info["health"]
-	score += info.get("keywords", []).size() + 1.5 * info.get("abilities", []).size()
+	if u["equip"] != "":
+		# A swap: the old piece goes back to hand (lost from a full hand) and its Forging is lost, so only a
+		# clearly better piece is worth it.
+		if c.db.strip_mods(u["equip"]) == c.db.strip_mods(info["id"]) or not c.db.cards.has(u["equip"]):
+			return -1.0
+		var old = c.card(u["equip"])
+		var back = 0.4 * _equip_worth(old) if c.players[u["owner"]]["hand"].size() <= c.MAX_HAND else 0.0
+		var gain = _equip_worth(info) - _equip_worth(old) + back - 1.0 * int(u.get("forge", 0)) - 1.5
+		return gain if gain > 0.0 else -1.0
+	var score = _equip_worth(info)
 	if c.is_champion(u):
 		score += 1.5 * float(_w["champion"])
 	if c.has_kw(u, "elusive") or c.has_kw(u, "overwhelm"):
@@ -738,7 +975,7 @@ func _score_landmark_effect(c, p, e, target):
 			continue
 		var mine = l["owner"] == p
 		if e["op"] == "destroy_landmark":
-			total += -5.0 if mine else 4.0
+			total += -(3.0 + _landmark_value(c, l)) if mine else 2.0 + _landmark_value(c, l)
 		elif l["countdown"] > 0:
 			total += 2.5 if mine else -2.5
 	return total * (float(_w["landmark"]) if total > 0 else 1.0) if total != 0.0 else -1.0
@@ -775,6 +1012,33 @@ func _listens(c, p, trigger):
 				if ab.get("trigger", "") == trigger:
 					return true
 	return false
+
+# Whether side p's board, landmarks, equipment, hand or powers mention `needle` in their data (for example
+# "enemy_deck": a deck-out plan). Cached for one decision.
+func _plan_reads(c, p, needle):
+	var key = "%d|%s" % [p, needle]
+	if _plan_cache.has(key):
+		return _plan_cache[key]
+	var found = false
+	var ids = c.players[p]["hand"].duplicate()
+	for u in c.players[p]["board"]:
+		ids.append(u["card"])
+		if u["equip"] != "":
+			ids.append(u["equip"])
+	for l in c.players[p]["landmarks"]:
+		ids.append(l["card"])
+	for id in ids:
+		if c.db.cards.has(id) and JSON.stringify(c.card(id).get("abilities", [])).contains(needle) or (c.db.cards.has(id) and JSON.stringify(c.card(id).get("effects", [])).contains(needle)):
+			found = true
+			break
+	if not found:
+		for power_id in c.players[p]["powers"]:
+			var src = c.db.ability_source(power_id)
+			if src != null and JSON.stringify(src.get("abilities", [])).contains(needle):
+				found = true
+				break
+	_plan_cache[key] = found
+	return found
 
 # The units an effect's target spec would hit, as [{u, share}] (share < 1 for a random pick). Never rolls.
 func _affected(c, p, e, target, source = -1):
@@ -941,7 +1205,17 @@ func _score_op(c, p, e, target, depth, source):
 			var n = _amount(c, p, e, target)
 			if e.get("side", "enemy") == "enemy":
 				var left = c.players[1 - p]["deck"].size()
-				return 0.5 * n + (3.0 if left <= n + 3 else 0.0)
+				n = min(n, left)
+				var mv = 0.5 * n + (3.0 if left <= n + 3 else 0.0)
+				# A deck that will run dry before the game is likely over (from both damage clocks) loses the enemy
+				# the game; its own cards that read the enemy deck (deck-out wins) make every card count.
+				var race = race_turns(c, p)
+				var rounds_left = clamp(min(race[0], race[1]) + 2, 3, 12)
+				if left - n <= rounds_left:
+					mv += 1.0 * n + (4.0 if left - n <= 1 else 0.0)
+				if _plan_reads(c, p, "enemy_deck"):
+					mv *= 2.0
+				return mv
 			var deep = c.players[p]["board"].any(func(x): return c.has_kw(x, "deep"))
 			return 0.4 * n if deep else -0.3 * n
 		"gain_spell_mana":
@@ -1153,11 +1427,22 @@ func _score_op(c, p, e, target, depth, source):
 		"discard":
 			if e.get("side", "own") == "enemy":
 				return 1.8 * min(c.players[1 - p]["hand"].size(), _amount(c, p, e, target))
-			var lost2 = min(c.players[p]["hand"].size(), _amount(c, p, e, target))
+			var hand2 = c.players[p]["hand"]
+			var lost2 = min(hand2.size(), _amount(c, p, e, target))
 			# Discard decks: discards that level a champion or set off discard abilities pay for themselves.
 			if _goal_counter(c, p, "cards_discarded"):
 				return 1.0 * lost2
-			return (-0.3 if _listens(c, p, "card_discarded") else -1.5) * lost2
+			if _listens(c, p, "card_discarded"):
+				return -0.3 * lost2
+			# The cheapest card goes first (unless the pick is random), and a full hand has cards it can't play
+			# anyway: a discard costs less then.
+			var per = 1.5
+			if hand2.size() >= 8:
+				per = 0.6
+			elif e.get("pick", "cheapest") == "cheapest" and not hand2.is_empty() and hand2.all(func(id): return c.db.cards.has(id)):
+				var cheapest = hand2.map(func(id): return int(c.card(id)["cost"])).min()
+				per = 1.0 if cheapest <= 1 and hand2.size() >= 5 else 1.5
+			return -per * lost2
 		"toss":
 			if c.players[p]["deck"].size() <= 8:
 				return -0.5 * _amount(c, p, e, target)

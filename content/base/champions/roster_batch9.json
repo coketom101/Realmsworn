@@ -12,8 +12,8 @@
       "signature_relic": "base:relic_copper_lancet",
       "unlock": {},
       "support_cards": [
-        "base:spring_warden",
-        "base:poultice"
+        "base:spring_guardian",
+        "base:second_wind"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
       "signature_relic": "base:relic_harbour_logbook",
       "unlock": {},
       "support_cards": [
-        "base:tide_pilot",
-        "base:salt_cache"
+        "base:homecoming_captain",
+        "base:ebb_and_flow"
       ],
       "level_rewards": [
         {
@@ -273,8 +273,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "base:tidecell_novice",
-        "base:drowned_choir"
+        "base:deep_leviathan",
+        "base:sink_the_past"
       ],
       "level_rewards": [
         {

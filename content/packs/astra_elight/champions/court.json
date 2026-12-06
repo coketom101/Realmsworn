@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_elight:acolyte_of_oils",
-        "astra_elight:holy_oil"
+        "astra_elight:reliquary_keeper",
+        "astra_elight:sacred_chrism"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_elight:shieldbearer_squire",
-        "astra_elight:holy_ward"
+        "astra_elight:aegis_captain",
+        "astra_elight:wall_of_light"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_elight:barefoot_novice",
-        "astra_elight:last_coin"
+        "astra_elight:hermit_saint",
+        "astra_elight:pilgrimage"
       ],
       "level_rewards": [
         {
@@ -381,8 +381,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_elight:lamp_bearer",
-        "astra_elight:mercy"
+        "astra_elight:seraph_singer",
+        "astra_elight:radiant_burst"
       ],
       "level_rewards": [
         {
@@ -501,8 +501,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_elight:banner_page",
-        "astra_elight:last_stand"
+        "astra_elight:old_siege_veteran",
+        "astra_elight:unbroken"
       ],
       "level_rewards": [
         {

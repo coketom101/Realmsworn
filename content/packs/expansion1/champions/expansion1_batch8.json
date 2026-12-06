@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:warband_drummer",
-        "expansion1:change_of_tempo"
+        "expansion1:crowd_chanter",
+        "expansion1:steady_rhythm"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:turn_of_the_year",
-        "expansion1:midsummer_reveller"
+        "expansion1:harvest_reveller",
+        "expansion1:turn_the_wheel"
       ],
       "level_rewards": [
         {

@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:netmender",
-        "expansion1:bowline_drill"
+        "expansion1:knot_master",
+        "expansion1:double_hitch"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:courtier_of_smoke",
-        "expansion1:gilded_mask"
+        "expansion1:ball_hostess",
+        "expansion1:unmasking"
       ],
       "level_rewards": [
         {

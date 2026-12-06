@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:first_year_runner",
-        "beyond:quick_pass"
+        "beyond:star_striker",
+        "beyond:final_sprint"
       ],
       "level_rewards": [
         {
@@ -139,8 +139,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:cadet_pilot",
-        "beyond:training_frame"
+        "beyond:hangar_chief",
+        "beyond:overdrive_core"
       ],
       "level_rewards": [
         {
@@ -259,8 +259,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:deja_vu_girl",
-        "beyond:hourglass_flip"
+        "beyond:tower_timekeeper",
+        "beyond:groundhog_day"
       ],
       "level_rewards": [
         {

@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:seed_spitter",
-        "beyond:spore_lance"
+        "beyond:skitter_matron",
+        "beyond:hatching_season"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:crane_disciple",
-        "beyond:thrown_gauntlet"
+        "beyond:duel_master",
+        "beyond:formal_challenge"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:first_year_pawn",
-        "beyond:knights_leap"
+        "beyond:silver_lancer",
+        "beyond:checkmate_line"
       ],
       "level_rewards": [
         {

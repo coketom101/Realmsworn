@@ -104,8 +104,8 @@
         }
       ],
       "support_cards": [
-        "base:siphon",
-        "base:mourner"
+        "base:red_vow_penitent",
+        "base:hall_of_scars"
       ],
       "homeland": "Crimson Reach",
       "playstyle": "midrange",
@@ -222,8 +222,8 @@
         }
       ],
       "support_cards": [
-        "base:charm",
-        "base:satchel"
+        "base:anvil_sentinel",
+        "base:wardensteel_buckler"
       ],
       "homeland": "Anvil Hold",
       "playstyle": "midrange",
@@ -340,8 +340,8 @@
         }
       ],
       "support_cards": [
-        "base:warcry",
-        "base:leech"
+        "base:hunt_master",
+        "base:blood_in_the_sand"
       ],
       "homeland": "The Pits",
       "playstyle": "aggro",
@@ -458,8 +458,8 @@
         }
       ],
       "support_cards": [
-        "base:rime_thrall",
-        "base:chill"
+        "base:frost_diviner",
+        "base:rime_hourglass"
       ],
       "homeland": "Frostmere",
       "playstyle": "control",
@@ -575,8 +575,8 @@
         }
       ],
       "support_cards": [
-        "base:gear_sprite",
-        "base:overclock"
+        "base:cog_familiar",
+        "base:arc_relay"
       ],
       "homeland": "Gearhaven",
       "playstyle": "aggro",
@@ -694,8 +694,8 @@
         }
       ],
       "support_cards": [
-        "base:bone_wisp",
-        "base:soul_harvest"
+        "base:corpse_lantern_bearer",
+        "base:fen_bargain"
       ],
       "homeland": "Hollowfen",
       "playstyle": "midrange",
@@ -814,8 +814,8 @@
         }
       ],
       "support_cards": [
-        "base:powder_imp",
-        "base:reef_runner"
+        "base:spray_runner",
+        "base:smugglers_beacon"
       ],
       "homeland": "Saltspire",
       "playstyle": "aggro",
@@ -931,8 +931,8 @@
         }
       ],
       "support_cards": [
-        "base:mountain_herb",
-        "base:palm_strike"
+        "base:cloud_stepper",
+        "base:hundred_palms"
       ],
       "homeland": "Skyreach",
       "playstyle": "midrange",
@@ -1051,8 +1051,8 @@
         }
       ],
       "support_cards": [
-        "base:rivals_call",
-        "base:ash_guard"
+        "base:proud_lancer",
+        "base:challenge_accepted"
       ],
       "homeland": "Ashfall Keep",
       "playstyle": "aggro",
@@ -1170,8 +1170,8 @@
         }
       ],
       "support_cards": [
-        "base:marsh_imp",
-        "base:gluttonous_grub"
+        "base:bog_glutton",
+        "base:larder_pit"
       ],
       "homeland": "Mawfen",
       "playstyle": "midrange",
@@ -1290,8 +1290,8 @@
         }
       ],
       "support_cards": [
-        "base:spend_the_ranks",
-        "base:dominion_recruiter"
+        "base:iron_standard",
+        "base:for_the_empress"
       ],
       "homeland": "Iron Dominion",
       "playstyle": "aggro",
@@ -1410,8 +1410,8 @@
         }
       ],
       "support_cards": [
-        "base:lab_drone",
-        "base:assimilate"
+        "base:assimilator_arm",
+        "base:growth_tank"
       ],
       "homeland": "Vatworks",
       "playstyle": "midrange",
@@ -1530,8 +1530,8 @@
         }
       ],
       "support_cards": [
-        "base:steppe_hound",
-        "base:war_howl"
+        "base:scarhide_brute",
+        "base:blood_for_blood"
       ],
       "homeland": "Shattered Steppe",
       "playstyle": "aggro",
@@ -1650,8 +1650,8 @@
         }
       ],
       "support_cards": [
-        "base:rift_fragment",
-        "base:rift_touch"
+        "base:void_tendril",
+        "base:spread_the_rot"
       ],
       "homeland": "The Rift",
       "playstyle": "control",
@@ -1768,8 +1768,8 @@
         }
       ],
       "support_cards": [
-        "base:apprentice_smith",
-        "base:hearthsteel_hammer"
+        "base:master_temperer",
+        "base:rune_hammer"
       ],
       "homeland": "Cinderholt",
       "playstyle": "midrange",
@@ -1885,8 +1885,8 @@
         }
       ],
       "support_cards": [
-        "base:seers_glance",
-        "base:lantern_ghost"
+        "base:fate_weaver",
+        "base:star_well"
       ],
       "homeland": "Starweald",
       "playstyle": "control",
@@ -2005,8 +2005,8 @@
         }
       ],
       "support_cards": [
-        "base:chant_of_echoes",
-        "base:echo_novice"
+        "base:chorus_mage",
+        "base:resounding_blast"
       ],
       "homeland": "Mirrorvale",
       "playstyle": "combo",
@@ -2124,8 +2124,8 @@
         }
       ],
       "support_cards": [
-        "base:night_watch",
-        "base:watchful_sentry"
+        "base:undying_watchman",
+        "base:watch_bell_tower"
       ],
       "homeland": "Greyhollow",
       "playstyle": "control",
@@ -2243,8 +2243,8 @@
         }
       ],
       "support_cards": [
-        "base:banner_squire",
-        "base:forward_march"
+        "base:veteran_sergeant",
+        "base:orders_from_above"
       ],
       "homeland": "Harrowgate",
       "playstyle": "aggro",
@@ -2362,8 +2362,8 @@
         }
       ],
       "support_cards": [
-        "base:junk_rat",
-        "base:rummage"
+        "base:junk_golem",
+        "base:scrap_cannon"
       ],
       "homeland": "Scraphollow",
       "playstyle": "combo",
@@ -2479,8 +2479,8 @@
         }
       ],
       "support_cards": [
-        "base:mask_carver",
-        "base:thornwild_elk"
+        "base:bear_mask_guardian",
+        "base:spirit_of_the_wild"
       ],
       "homeland": "Thornwild",
       "playstyle": "midrange",
@@ -2596,8 +2596,8 @@
         }
       ],
       "support_cards": [
-        "base:hearth_guard",
-        "base:warm_meal"
+        "base:oak_mother",
+        "base:hold_together"
       ],
       "homeland": "Hollowmere",
       "playstyle": "control",
@@ -2714,8 +2714,8 @@
         }
       ],
       "support_cards": [
-        "base:margin_scribbler",
-        "base:hush_warden"
+        "base:erasure_scholar",
+        "base:burn_the_library"
       ],
       "homeland": "The Hushed Stacks",
       "playstyle": "combo",
@@ -2832,8 +2832,8 @@
         }
       ],
       "support_cards": [
-        "base:kindling_acolyte",
-        "base:ember_pilgrim"
+        "base:pyre_keeper",
+        "base:rekindle"
       ],
       "homeland": "Embervault",
       "playstyle": "combo",

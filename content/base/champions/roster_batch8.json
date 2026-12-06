@@ -14,8 +14,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:greyward_pilgrim",
-        "base:last_coin"
+        "base:grey_ferryman",
+        "base:debt_collector"
       ],
       "level_rewards": [
         {
@@ -146,8 +146,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:moor_hound",
-        "base:fog_lullaby"
+        "base:fog_terror",
+        "base:dread_dreams"
       ],
       "level_rewards": [
         {
@@ -277,8 +277,8 @@
         "adventures_won": 1
       },
       "support_cards": [
-        "base:keepsake_peddler",
-        "base:pawn_ticket"
+        "base:hoard_keeper",
+        "base:rainy_day"
       ],
       "level_rewards": [
         {
@@ -406,8 +406,8 @@
       "signature_relic": "base:relic_silver_shuttle",
       "unlock": {},
       "support_cards": [
-        "base:pattern_apprentice",
-        "base:loose_thread"
+        "base:grand_weaver",
+        "base:pattern_book"
       ],
       "level_rewards": [
         {

@@ -102,8 +102,8 @@
       "signature_relic": "astra_elight:relic_sunforged_censer",
       "starter_deck": "astra_elight:deck",
       "support_cards": [
-        "astra_elight:elight_oracle",
-        "astra_elight:elight_shield"
+        "astra_elight:high_arbiter",
+        "astra_elight:eternal_verdict"
       ],
       "unlock": {},
       "playstyle": "control",

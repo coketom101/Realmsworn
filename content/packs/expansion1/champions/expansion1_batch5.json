@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:marsh_lantern",
-        "expansion1:bog_gift"
+        "expansion1:turncoat_warden",
+        "expansion1:siren_lantern"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:silvered_footman",
-        "expansion1:glass_gaze"
+        "expansion1:glass_shatterer",
+        "expansion1:hall_of_reflections"
       ],
       "level_rewards": [
         {

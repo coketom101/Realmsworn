@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:town_deputy",
-        "beyond:iron_bars"
+        "beyond:hanging_judge",
+        "beyond:lock_them_up"
       ],
       "level_rewards": [
         {
@@ -140,8 +140,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:powder_monkey",
-        "beyond:light_the_fuse"
+        "beyond:blast_foreman",
+        "beyond:powder_keg"
       ],
       "level_rewards": [
         {
@@ -260,8 +260,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:claim_staker",
-        "beyond:pan_for_gold"
+        "beyond:boomtown_boss",
+        "beyond:claim_jump"
       ],
       "level_rewards": [
         {

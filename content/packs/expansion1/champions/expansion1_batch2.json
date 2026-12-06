@@ -14,8 +14,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "expansion1:tithemarket_bailiff",
-        "expansion1:pact_of_blades"
+        "expansion1:market_witch",
+        "expansion1:paid_in_full"
       ],
       "level_rewards": [
         {
@@ -146,8 +146,8 @@
         "adventures_won": 1
       },
       "support_cards": [
-        "expansion1:clay_apprentice",
-        "expansion1:kiln_lesson"
+        "expansion1:glazed_guardian",
+        "expansion1:hard_lesson"
       ],
       "level_rewards": [
         {
@@ -277,8 +277,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "expansion1:budding_sapling",
-        "expansion1:grafting_knife"
+        "expansion1:orchard_keeper",
+        "expansion1:splice_and_bind"
       ],
       "level_rewards": [
         {

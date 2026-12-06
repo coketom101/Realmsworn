@@ -14,8 +14,8 @@
         "adventures_won": 1
       },
       "support_cards": [
-        "base:watchfire_cairn",
-        "base:cairn_oath"
+        "base:high_pass_fort",
+        "base:cairn_shield"
       ],
       "level_rewards": [
         {
@@ -131,8 +131,8 @@
       "signature_relic": "base:relic_bronze_matin_bell",
       "unlock": {},
       "support_cards": [
-        "base:matins_novice",
-        "base:bellrope_acolyte"
+        "base:matins_warden",
+        "base:first_light"
       ],
       "level_rewards": [
         {
@@ -263,8 +263,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "base:shellback_hermit",
-        "base:deep_rains"
+        "base:glacier_titan",
+        "base:slow_seasons"
       ],
       "level_rewards": [
         {

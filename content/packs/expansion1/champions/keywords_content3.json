@@ -14,8 +14,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:bitter_contender",
-        "base:call_out"
+        "expansion1:feud_captain",
+        "expansion1:settle_the_feud"
       ],
       "level_rewards": [
         {
@@ -144,8 +144,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:burrow_tick",
-        "base:lay_eggs"
+        "expansion1:brood_queen",
+        "expansion1:hatching_season"
       ],
       "level_rewards": [
         {
@@ -274,8 +274,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:oathsworn_page",
-        "base:banner_of_oaths"
+        "expansion1:oak_knight",
+        "expansion1:swear_the_oath"
       ],
       "level_rewards": [
         {
@@ -404,8 +404,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:raw_levy",
-        "base:drill_yard_sergeant"
+        "expansion1:militia_captain",
+        "expansion1:market_levy"
       ],
       "level_rewards": [
         {

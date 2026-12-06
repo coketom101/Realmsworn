@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:tiptoe_courier",
-        "expansion1:quiet_theft"
+        "expansion1:hush_sentry",
+        "expansion1:rouse_the_wyrm"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:read_the_field",
-        "expansion1:feint_captain"
+        "expansion1:war_planner",
+        "expansion1:checkmate"
       ],
       "level_rewards": [
         {

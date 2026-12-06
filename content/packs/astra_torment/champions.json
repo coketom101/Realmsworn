@@ -102,8 +102,8 @@
       "signature_relic": "astra_torment:relic_thorned_diadem",
       "starter_deck": "astra_torment:deck",
       "support_cards": [
-        "astra_torment:torment_warden",
-        "astra_torment:torment_temple"
+        "astra_torment:throne_warden",
+        "astra_torment:reign_of_agony"
       ],
       "unlock": {},
       "playstyle": "control",

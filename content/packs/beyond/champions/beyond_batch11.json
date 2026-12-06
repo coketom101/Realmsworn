@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:hall_monitor",
-        "beyond:late_slip"
+        "beyond:discipline_chair",
+        "beyond:school_rules"
       ],
       "level_rewards": [
         {
@@ -140,8 +140,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:psychic_novice",
-        "beyond:mind_over_matter"
+        "beyond:psychic_senior",
+        "beyond:mass_suggestion"
       ],
       "level_rewards": [
         {
@@ -260,8 +260,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:council_treasurer",
-        "beyond:motion_carried"
+        "beyond:council_president",
+        "beyond:council_motion"
       ],
       "level_rewards": [
         {

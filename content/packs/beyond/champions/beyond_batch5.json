@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:tax_collector",
-        "beyond:royal_decree"
+        "beyond:granary_keeper",
+        "beyond:empty_treasury"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:tomb_sphinx",
-        "beyond:linen_wrappings"
+        "beyond:royal_guard_mummy",
+        "beyond:eternal_rest"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:beetle_priest",
-        "beyond:dawn_of_wings"
+        "beyond:beetle_queen",
+        "beyond:golden_shell"
       ],
       "level_rewards": [
         {

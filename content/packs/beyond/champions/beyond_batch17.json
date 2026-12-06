@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:riddle_novice",
-        "beyond:answer_wrongly"
+        "beyond:oracle_sphinx",
+        "beyond:wrong_answer"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:hour_watcher",
-        "beyond:turn_the_glass"
+        "beyond:night_rower",
+        "beyond:final_hour"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:temple_kitten",
-        "beyond:nine_lives"
+        "beyond:lioness_guard",
+        "beyond:night_prowl"
       ],
       "level_rewards": [
         {

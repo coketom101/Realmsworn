@@ -14,8 +14,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:duet_busker",
-        "base:major_lift"
+        "base:chorus_wraith",
+        "base:crescendo"
       ],
       "level_rewards": [
         {
@@ -146,8 +146,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:storm_kite",
-        "base:catch_the_bolt"
+        "base:storm_eel",
+        "base:thunderhead"
       ],
       "level_rewards": [
         {

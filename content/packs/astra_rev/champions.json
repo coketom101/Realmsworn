@@ -102,8 +102,8 @@
       "signature_relic": "astra_rev:relic_sealbreaker_key",
       "starter_deck": "astra_rev:deck",
       "support_cards": [
-        "astra_rev:rev_guardian",
-        "astra_rev:rev_prophet"
+        "astra_rev:chosen_herald",
+        "astra_rev:dawn_of_the_absolute"
       ],
       "unlock": {},
       "playstyle": "ramp",

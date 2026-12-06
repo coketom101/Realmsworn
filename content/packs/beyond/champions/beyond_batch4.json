@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:nightborn_courtier",
-        "beyond:velvet_kiss"
+        "beyond:thrall_master",
+        "beyond:eternal_night"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:veiled_mourner",
-        "beyond:planchette"
+        "beyond:ghost_butler",
+        "beyond:full_seance"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:lab_assistant",
-        "beyond:lightning_rod"
+        "beyond:stitched_brute",
+        "beyond:galvanize"
       ],
       "level_rewards": [
         {

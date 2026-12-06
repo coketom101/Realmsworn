@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:deputy_gunhand",
-        "beyond:reload"
+        "beyond:gatling_crew",
+        "beyond:ammo_crate"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:wanted_poster",
-        "beyond:tin_star_deputy"
+        "beyond:tracker_hound",
+        "beyond:collect_reward"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:travelling_barker",
-        "beyond:patent_remedy"
+        "beyond:tonic_peddler",
+        "beyond:miracle_brew"
       ],
       "level_rewards": [
         {

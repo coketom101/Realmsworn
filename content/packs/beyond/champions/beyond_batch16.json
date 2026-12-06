@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:embalmer_apprentice",
-        "beyond:natron_salts"
+        "beyond:high_embalmer",
+        "beyond:jars_of_kings"
       ],
       "level_rewards": [
         {
@@ -140,8 +140,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:sand_wraith",
-        "beyond:linen_wrap"
+        "beyond:storm_priestess",
+        "beyond:blinding_storm"
       ],
       "level_rewards": [
         {
@@ -260,8 +260,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:little_obelisk",
-        "beyond:chisel_and_mallet"
+        "beyond:sphinx_guard",
+        "beyond:great_works"
       ],
       "level_rewards": [
         {
@@ -379,8 +379,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:sun_acolyte",
-        "beyond:sunbeam"
+        "beyond:golden_disc_bearer",
+        "beyond:sunrise_hymn"
       ],
       "level_rewards": [
         {

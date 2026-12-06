@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:apprentice_fitter",
-        "expansion1:masters_seal"
+        "expansion1:armoury_sergeant",
+        "expansion1:full_kit"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:bead_stringer",
-        "expansion1:four_leaf_pouch"
+        "expansion1:fortune_crone",
+        "expansion1:lucky_find"
       ],
       "level_rewards": [
         {

@@ -14,8 +14,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:horn_bearer",
-        "expansion1:steppe_outrider"
+        "expansion1:war_mare",
+        "expansion1:thundering_hooves"
       ],
       "level_rewards": [
         {
@@ -145,8 +145,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:tracker_hound",
-        "expansion1:wanted_poster"
+        "expansion1:harbour_marshal",
+        "expansion1:collect_the_reward"
       ],
       "level_rewards": [
         {
@@ -276,8 +276,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:gearwork_tinkerer",
-        "expansion1:spare_cog"
+        "expansion1:grand_mainspring",
+        "expansion1:spring_coil"
       ],
       "level_rewards": [
         {

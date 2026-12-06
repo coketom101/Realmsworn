@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:greenhorn_gunslinger",
-        "beyond:rapid_fire"
+        "beyond:duelist_mae",
+        "beyond:fan_six"
       ],
       "level_rewards": [
         {
@@ -139,8 +139,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:unbroken_colt",
-        "beyond:spur_on"
+        "beyond:trail_drover",
+        "beyond:round_up"
       ],
       "level_rewards": [
         {
@@ -258,8 +258,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:rattler",
-        "beyond:snakebite"
+        "beyond:viper_queen",
+        "beyond:snake_pit_spell"
       ],
       "level_rewards": [
         {
@@ -377,8 +377,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:rail_worker",
-        "beyond:golden_spike"
+        "beyond:freight_hauler",
+        "beyond:railhead"
       ],
       "level_rewards": [
         {

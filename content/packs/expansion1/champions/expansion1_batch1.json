@@ -14,8 +14,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:bonecaster_apprentice",
-        "expansion1:loaded_bone"
+        "expansion1:house_banker",
+        "expansion1:all_in"
       ],
       "level_rewards": [
         {
@@ -145,8 +145,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "expansion1:twinholt_shieldmaiden",
-        "expansion1:half_crown_vow"
+        "expansion1:crown_warden",
+        "expansion1:two_as_one"
       ],
       "level_rewards": [
         {
@@ -280,8 +280,8 @@
         "adventures_won": 4
       },
       "support_cards": [
-        "expansion1:inkblade_duelist",
-        "expansion1:wet_ink"
+        "expansion1:doorward",
+        "expansion1:inkblot_bolt"
       ],
       "level_rewards": [
         {

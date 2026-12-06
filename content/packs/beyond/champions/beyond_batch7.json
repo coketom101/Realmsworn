@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:probe_drone",
-        "beyond:sample_capsule"
+        "beyond:archive_curator",
+        "beyond:dissect_tactics"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:spine_drone",
-        "beyond:carapace_drone"
+        "beyond:brood_overseer",
+        "beyond:hive_call"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:star_acolyte",
-        "beyond:lift_up"
+        "beyond:radiant_choir",
+        "beyond:starlit_ascent"
       ],
       "level_rewards": [
         {

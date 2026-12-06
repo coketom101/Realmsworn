@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:mourning_maid",
-        "astra_torment:sorrows_grasp"
+        "astra_torment:lament_widow",
+        "astra_torment:drowning_grief"
       ],
       "level_rewards": [
         {
@@ -141,8 +141,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:marionette",
-        "astra_torment:sever"
+        "astra_torment:theatre_owner",
+        "astra_torment:grand_performance"
       ],
       "level_rewards": [
         {
@@ -261,8 +261,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:spiteful_page",
-        "astra_torment:open_the_gates"
+        "astra_torment:vengeance_knight",
+        "astra_torment:open_wounds"
       ],
       "level_rewards": [
         {
@@ -381,8 +381,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:cauldron_imp",
-        "astra_torment:witch_light"
+        "astra_torment:coven_elder",
+        "astra_torment:witch_curse"
       ],
       "level_rewards": [
         {
@@ -500,8 +500,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "astra_torment:axe_apprentice",
-        "astra_torment:notched_axe"
+        "astra_torment:grim_headsman",
+        "astra_torment:public_execution"
       ],
       "level_rewards": [
         {

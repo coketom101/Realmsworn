@@ -11,6 +11,7 @@ var radius = 24.0
 var pulse = 0.0
 var mark = ""   # a third line, such as the enemy effect of a battle stop; draws a small rune on the orb too
 const MARK_COLOR = Color(0.82, 0.6, 1.0)
+var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 
@@ -68,10 +69,13 @@ func _draw():
 	draw_circle(c + Vector2(0, 2), r + 1, Color(0, 0, 0, 0.5))
 	draw_circle(c, r, fill)
 	draw_circle(c + Vector2(-r * 0.25, -r * 0.3), r * 0.5, Color(1, 1, 1, 0.05))
+	if picture != null:
+		_picture_disc(c, r - 2.0)
 	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.2, true)
 	if glyph == "boss":
 		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
-	_glyph(c, r * 0.5, ink)
+	if picture == null:
+		_glyph(c, r * 0.5, ink)
 	if TIER_COLORS.has(tier):
 		var gat = c + Vector2(-r * 0.72, r * 0.62)
 		var g = 6.5 if tier == "epic" else 5.5
@@ -98,6 +102,21 @@ func _draw():
 		draw_polyline(rune, MARK_COLOR, 1.5, true)
 		_text_center(get_theme_default_font(), mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30)), 10,
 			Color(MARK_COLOR, 0.95 if state != "locked" else 0.65))
+
+# The picture cut to a disc (a polygon with UVs, so no shader or clipping node), dimmed while locked.
+func _picture_disc(c, r):
+	var pts = PackedVector2Array()
+	var uvs = PackedVector2Array()
+	for i in range(40):
+		var ang = TAU * i / 40.0
+		var d = Vector2(cos(ang), sin(ang))
+		pts.append(c + d * r)
+		uvs.append(Vector2(0.5, 0.5) + d * 0.5)
+	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else Color(0.38, 0.38, 0.45))
+	var cols = PackedColorArray()
+	cols.resize(pts.size())
+	cols.fill(tint)
+	draw_polygon(pts, cols, uvs, picture)
 
 func _text_center(font, s, at, fs, col):
 	var w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

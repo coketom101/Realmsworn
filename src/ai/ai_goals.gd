@@ -116,3 +116,14 @@ static func level_fraction(c, u):
 	if pr == null:
 		return 0.0
 	return clamp(float(pr["value"]) / max(1.0, float(pr["needed"])), 0.0, 1.0)
+
+# Extra worth of a unit or landmark card that holds a win_game effect, for side `owner` (public: its conditions
+# read counters and the board): a little for holding one, much more as its owner nears the win. Removal and blocks
+# go after it on either side.
+static func win_threat(c, owner, card_id, uid = -1):
+	if not c.db.cards.has(card_id):
+		return 0.0
+	var info = c.card(card_id)
+	if not _wins(c, card_id, info):
+		return 0.0
+	return 3.0 + 10.0 * _source_progress(c, owner, info.get("abilities", []), uid)

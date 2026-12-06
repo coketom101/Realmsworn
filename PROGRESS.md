@@ -2534,3 +2534,31 @@ follower against +1|+0 ... +2|+2 rows. About 30 keywords played far below what c
 - Not changed (for the balance pass): card_curve keyword weights (so enemy deck lines did not move), Quick Attack and
   Tough (a bit under their cost), SpellShield/Titanic (situational against these foes), Deep (strong, and stronger
   with 20-card starting decks).
+## Smarter enemy AI, part 2 (2026-12-06, thread "Make the enemy AI smarter")
+- Gap 2 of the player-expectation check: the enemy now handles the situations it used to fumble. All of it lives in
+  src/ai (combat.gd and effects.gd untouched) and reads only public state and its own cards.
+- Every level: on a full board it replaces its least valuable unit or landmark (never a champion or a unit in a fight)
+  with a clearly better card, using the engine's own `replace` play (`AIPlayer._play_actions`, `_replace_victims`,
+  `_replace_cost`; only when the new card is worth at least double and 4 more). It swaps equipment for a clearly better
+  piece (the old one returns to hand, Forging is lost; `_score_equipment`). Mill is worth more when the enemy deck will
+  run dry before the game is likely over, and double when its own cards read `enemy_deck` (`_plan_reads`; evaluate()
+  also counts every milled card then). Own discards cost less from a full hand. Landmarks are worth their round effects
+  and their countdown payoff, more as the countdown nears 0 (`_landmark_worth`, also used for playing and destroying
+  them). Units and landmarks that hold a win_game effect are worth more on either side, much more as their owner nears
+  the win (`Goals.win_threat`), so removal and blocks go after the player's win conditions.
+- Normal and Hard: the round's mana plan (`_add_plan`, `_best_rest`): each play is ranked with the best set of other
+  good cards it still leaves mana, spell mana and board room for (so 2 + 3 beats a lone 5-drop when that is worth
+  more), and spells to the enemy Nexus that together with the board's attack are lethal get a large bonus (two
+  3-damage spells finish a 6-Nexus enemy). Normal tries its best three plays on a copy and adds how far they move its
+  win conditions and level-ups along (`_goal_lookahead`, only when it has such goals). Easy keeps the plain one-card
+  choice (plus the full-board, equipment and value fixes).
+- Tests: tests/suites/ai_smarter.gd (8 tests, 38 checks; the pre-change AI fails 12 of them).
+- Sims (tools/foe_sim.gd, 90 base foes x 8 champions x 3 battles, level 1, no foe powers, Story + weaker; the player bot
+  held at the old AI with the new `player_ai=` option, the enemy level with `ai=`): player wins vs Easy 84.4% -> 84.0%,
+  vs Normal 75.8% -> 76.2% (noise about 1%), so Normal is not harder. AI against AI over base starter decks
+  (tools/ai/ai_versus.gd; new options `vs=` / `a=` take another AI script, `seed=` another sample): new Normal vs old
+  Normal 209-189 over two samples (control, old vs old: 105-93 on the first), Hard the same as its control. The new
+  moves rarely come up between starter decks (about 3% of plays replace on a full board; equipment swaps are rare);
+  they matter in the board states players make (full boards, equipment decks, landmark and deck-out plans).
+- Still open (KNOWN_ISSUES.md): no plan that spans several rounds; Hard still assumes the player answers only with
+  blocks.

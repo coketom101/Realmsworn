@@ -187,6 +187,9 @@ func _ready():
 		ArtPack.mount_installed()   # phones: the card art pack downloaded beside the APK
 	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
+	# Realmsworn 2.0: switches and drop-down lists anywhere in the game make astralab-style sounds
+	if is_inside_tree():
+		get_tree().node_added.connect(_sound_control)
 	touch_input = TouchInput.new()
 	touch_input.card_view_at = zoom_at
 	add_child(touch_input)
@@ -1850,6 +1853,7 @@ func _fade_in():
 	if not is_inside_tree() or UITheme.reduced_motion or effects_level() == "off":
 		return
 	screen_root.modulate.a = 0.0
+	sfx("screen")   # astralab's soft swell on a new screen
 	# the page owns its tween: a battle redraw swaps and frees the page, and the tween must stop with it
 	var t = screen_root.create_tween()
 	t.tween_property(screen_root, "modulate:a", 1.0, 0.2 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -1883,7 +1887,7 @@ func _add_button(parent, text, callback):
 		b.add_theme_font_override("font", ThemeDB.fallback_font)
 		b.add_theme_font_size_override("font_size", UITheme.fs(14))
 	b.pressed.connect(callback)
-	b.pressed.connect(_click.bind(text))
+	b.pressed.connect(_click.bind(b))
 	parent.add_child(b)
 	return b
 
@@ -1901,9 +1905,27 @@ static func click_sound(text = "") -> String:
 		return "confirm"
 	return "click"
 
-func _click(text = ""):
-	if sound != null:
-		sound.play(click_sound(text))
+# A button's sound: tabs tick (UITheme.tab marks them), the rest by their label (a button or a label may be given).
+func _click(what = ""):
+	if sound == null:
+		return
+	if what is Button:
+		sound.play(str(what.get_meta("sfx", "")) if what.has_meta("sfx") else click_sound(what.text))
+	else:
+		sound.play(click_sound(what))
+
+# Switches and drop-down lists sound wherever they are made (main._ready hooks every new node here).
+func _sound_control(node):
+	if node is CheckButton or node is CheckBox:
+		if not node.toggled.is_connected(_on_switch_sound):
+			node.toggled.connect(_on_switch_sound)
+	elif node is OptionButton:
+		if not node.pressed.is_connected(sfx.bind("open")):
+			node.pressed.connect(sfx.bind("open"))
+			node.item_selected.connect(func(_i): sfx("pick"))
+
+func _on_switch_sound(_on):
+	sfx("toggle")
 
 func _add_strip(parent, height):
 	var scroll = ScrollContainer.new()
@@ -2929,12 +2951,15 @@ func _show_inspect(text, w, info = {}):
 
 # A hand card that lifts and grows when hovered (not the opening hand's small lift).
 func _lifts_in_hand(w) -> bool:
-	return is_instance_valid(w) and hand_widgets.has(w) and "lift_by" in w and w.lift_by > 40.0
+	return is_instance_valid(w) and hand_widgets.has(w) and "small_lift" in w and not w.small_lift
 
 # Where a hovered hand card ends up once lifted and grown (page coordinates): it grows about its bottom middle.
 func lifted_hand_rect(w) -> Rect2:
 	var home = w.lift_home if "lift_home" in w and w.lift_home != null else w.position
-	var origin = w.get_parent().global_position - screen_root.global_position + home - Vector2(0, w.lift_by)
+	# the hand rises as a whole while the pointer is on it (hand_peek_px), and the card lifts the rest of the way
+	var base = hand_holder.global_position if is_instance_valid(hand_holder) and is_same(w.get_parent(), _hand_rise) else w.get_parent().global_position
+	var peek = hand_peek_px if is_same(w.get_parent(), _hand_rise) else 0.0
+	var origin = base - screen_root.global_position + home - Vector2(0, w.lift_by + peek)
 	var k = w.hover_scale() if w.has_method("hover_scale") else CardWidget.HAND_HOVER_SCALE
 	var size = w.size * k
 	return Rect2(origin + Vector2(w.size.x / 2.0 - size.x / 2.0, w.size.y - size.y), size)
@@ -3971,6 +3996,60 @@ const HAND_TURN_DOWN = 18.0   # ...and while the enemy acts it sinks down out of
 const HAND_TURN_TIME = 0.3
 var hand_turn_shift = 0.0   # where the hand rested last time it was drawn (for the rise/sink glide)
 
+const HAND_PEEK_TIME = 0.24   # the whole hand rising while the pointer is on it (astralab's hand hover timing)
+const HAND_PEEK_GAP = 4.0     # how much of the risen cards still stays below the screen's edge
+const HAND_PEEK_LEAVE = 0.12  # a short wait before it sinks, so moving from card to card does not bob it
+var hand_peek_on = false
+var hand_peek_px = 0.0
+var _hand_rise = null
+var _peek_serial = 0
+
+func _on_hand_enter():
+	_peek_serial += 1
+	set_hand_peek(true)
+
+func _on_hand_leave():
+	_peek_serial += 1
+	if not is_inside_tree():
+		set_hand_peek(false)
+		return
+	var serial = _peek_serial
+	get_tree().create_timer(HAND_PEEK_LEAVE).timeout.connect(func():
+		if serial == _peek_serial:
+			set_hand_peek(false))
+
+func set_hand_peek(on):
+	if game == null or game.phase == "mulligan" or game.phase == "over":
+		on = false
+	if on == hand_peek_on:
+		return
+	hand_peek_on = on
+	_peek_ribbons(on)
+	if not is_instance_valid(_hand_rise):
+		return
+	var to = Vector2(0, -hand_peek_px if on else 0.0)
+	if is_inside_tree() and effects_level() != "off" and not UITheme.reduced_motion:
+		var t = _hand_rise.create_tween()
+		Motion.prop(t, _hand_rise, "position", _hand_rise.position, to, HAND_PEEK_TIME, Motion.HOVER)
+	else:
+		_hand_rise.position = to
+
+# The name ribbons along the top of resting hand cards hide while the hand is risen (the cards show whole).
+func _peek_ribbons(up):
+	for w in hand_widgets:
+		var pk = w.get_node_or_null("HandPeek") if is_instance_valid(w) else null
+		if pk != null:
+			pk.set_meta("hand_up", up)
+			pk.visible = not up and not (w.is_hovered() if w.has_method("is_hovered") else false)
+
+# Whether the pointer is over the hand (its strip, or the risen cards above it): a redraw keeps the hand up.
+func _pointer_on_hand(holder) -> bool:
+	if not is_inside_tree() or not is_instance_valid(holder) or UITheme.touch:
+		return false
+	var r = holder.get_global_rect()
+	r = r.grow_side(SIDE_TOP, hand_peek_px)
+	return r.has_point(get_global_mouse_position())
+
 # How far the hand sits from its resting place now: up on your move, down while you wait.
 func hand_turn_offset() -> float:
 	if game == null or game.phase == "mulligan":
@@ -3989,17 +4068,27 @@ func _fill_hand(box):
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
+	# the hand stays risen through a redraw while the pointer is still on it (the old strip is laid out; the new is not yet)
+	var keep_peek = hand_peek_on and _pointer_on_hand(hand_holder)
 	hand_holder = holder
 	# the cards sit on one layer, so the whole hand can glide up as your move comes and down as it passes (astralab)
 	var rise = Control.new()
 	rise.name = "HandRise"
 	rise.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(rise)
+	_hand_rise = rise
+	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
+	# astralab: with the pointer on the hand the whole hand rises to show the cards in full (the hovered one also
+	# lifts and grows); it sinks back once the pointer leaves
+	hand_peek_px = max(0.0, card_size.y - (holder.custom_minimum_size.y - HAND_REST_Y) - HAND_PEEK_GAP)
+	if game.phase == "mulligan" or game.phase == "over" or not keep_peek:
+		hand_peek_on = false
+	var peek_base = Vector2(0, -hand_peek_px if hand_peek_on else 0.0)
+	rise.position = peek_base
 	var now_shift = hand_turn_offset()
 	if game.phase != "mulligan" and now_shift != hand_turn_shift and is_inside_tree() and effects_level() != "off":
 		var gt = rise.create_tween()
-		Motion.prop(gt, rise, "position", Vector2(0, hand_turn_shift - now_shift), Vector2.ZERO, HAND_TURN_TIME, Motion.HOVER)
-	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
+		Motion.prop(gt, rise, "position", peek_base + Vector2(0, hand_turn_shift - now_shift), peek_base, HAND_TURN_TIME, Motion.HOVER)
 	var avail = _table_w()
 	var n = hand.size()
 	# held cards overlap a little and fan out from the bottom edge (a deeper arc the more cards you hold);
@@ -4035,9 +4124,13 @@ func _fill_hand(box):
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
 		# (a lifted card ends in the same place wherever the hand rests, so it always shows whole)
-		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) + turn_shift if game.phase != "mulligan" else 16.0
+		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) + turn_shift - hand_peek_px if game.phase != "mulligan" else 16.0
+		w.small_lift = game.phase == "mulligan"
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		w.mouse_entered.connect(sfx.bind("hover"))
+		if game.phase != "mulligan":
+			w.mouse_entered.connect(_on_hand_enter)
+			w.mouse_exited.connect(_on_hand_leave)
 		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
@@ -4048,6 +4141,8 @@ func _fill_hand(box):
 			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
 			w.add_child(peek)
 	hand_turn_shift = hand_turn_offset()
+	if hand_peek_on:
+		_peek_ribbons(true)
 	if game.phase == "mulligan" and n > 0 and mulligan_shown != battle_serial:
 		# astralab's choice cards rise in: 0.34 s each, 28 px up, 0.9 -> 1 with a little overshoot, one after another
 		mulligan_shown = battle_serial
@@ -4958,9 +5053,9 @@ func screenshot_setup(scenario):
 					break
 			show_run()
 			open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
-		"adventure_setup", "setup_stars", "setup_journey":   # the page after picking a champion (src/ui/adventure_setup.gd)
+		"adventure_setup", "setup_stars", "setup_journey", "setup_deck":   # the page after picking a champion (src/ui/adventure_setup.gd)
 			saves.delete_run(PROFILE)
-			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure"}
+			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure", "setup_deck": "deck"}
 			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
 		"setup_adventures", "setup_nightmares":   # the paged picture choice on its adventure pages
 			saves.delete_run(PROFILE)

@@ -74,6 +74,7 @@ var stat_pop = 0.0:    # 0..1 swell of the health badge as a hit lands (battle_f
 		queue_redraw()
 var lift_home = null   # hand cards: where the card rests; hovering raises it, straight and in front
 var lift_by = 16.0      # hand cards: how far hovering raises it
+var small_lift = false  # the opening hand: a small lift and a slight grow instead of the hand's 1.45x
 var lift_rot = 0.0
 var held = false       # being dragged: hover does not move it
 var _lift_tween = null
@@ -304,9 +305,9 @@ func _name_font():
 	var font = UITheme.display(700, -1)
 	return font if font != null else get_theme_default_font()
 
-# How big a lifted hand card grows: astralab's 1.45 for the hand, a small lift for the opening hand (lift_by 16).
+# How big a lifted hand card grows: astralab's 1.45 for the hand, a small lift for the opening hand.
 func hover_scale() -> float:
-	return HAND_HOVER_SCALE if lift_by > 40.0 else 1.08
+	return 1.08 if small_lift else HAND_HOVER_SCALE
 
 func _hover(on):
 	if held:
@@ -314,7 +315,7 @@ func _hover(on):
 	var motion = not UITheme.reduced_motion
 	var peek = get_node_or_null("HandPeek")   # a hand card's name ribbon (hand_peek.gd): the lifted card shows whole
 	if peek != null:
-		peek.visible = not on
+		peek.visible = not on and not peek.get_meta("hand_up", false)   # the risen hand shows whole cards: no ribbons
 	if lift_home != null:
 		# a hand card rises from its bottom edge so the pointer stays on it, straightens and comes to the front
 		pivot_offset = Vector2(size.x / 2, size.y)

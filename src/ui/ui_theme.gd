@@ -334,6 +334,7 @@ static func caption(label, color = GOLD_DIM):
 
 # Underlined tab: gold text and a gold underline when active.
 static func tab(b, active):
+	b.set_meta("sfx", "tab")   # main._click plays the tab tick for it
 	var on = StyleBoxFlat.new()
 	on.bg_color = Color(0, 0, 0, 0)
 	on.border_color = GOLD if active else Color(0, 0, 0, 0)

@@ -1366,24 +1366,7 @@ func _champion_detail(box, id):
 				ic.modulate = Color.WHITE if got else Color(1, 1, 1, 0.45)
 				ui._add_label(r, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		"deck":
-			var counts = {}
-			for cid in db().deck_list(c["starter_deck"]) + b["cards"]:
-				counts[cid] = counts.get(cid, 0) + 1
-			var ids = counts.keys()
-			ids.sort_custom(func(x, y): return [db().cards[x]["cost"], db().cards[x]["name"]] < [db().cards[y]["cost"], db().cards[y]["name"]])
-			var flow = HFlowContainer.new()
-			flow.add_theme_constant_override("h_separation", 12)
-			flow.add_theme_constant_override("v_separation", 10)
-			body.add_child(flow)
-			for cid in ids:
-				var holder = VBoxContainer.new()
-				holder.add_theme_constant_override("separation", 0)
-				flow.add_child(holder)
-				var w = ui._card_widget(holder, ui._card_info(cid), "none", Vector2(96, 132), true, func(): pass, "")
-				w.tooltip_text = CardView.card_info(db(), cid)
-				var n = ui._add_label(holder, "x%d" % counts[cid], 13)
-				UITheme.heading(n, 13, UITheme.GOLD, 1, 800)
-				n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			starting_deck_view(body, id)
 		"journey":
 			_journey_tab(body, id)
 		"marks":
@@ -1394,6 +1377,51 @@ func _champion_detail(box, id):
 			_relic_tab(body, id)
 		_:
 			_gameplan_tab(body, id)
+
+# A champion's starting deck as cards (champion page Starting deck tab, adventure setup Deck tab): a count line,
+# then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.
+# Click (or tap) a card to see it full size.
+func starting_deck_view(body, id, card_size = Vector2(96, 132)):
+	var c = db().champions.get(id, {})
+	if c.is_empty() or not db().decks.has(str(c.get("starter_deck", ""))):
+		ui._add_label(body, "This champion has no starting deck.", 13, UITheme.DIM)
+		return
+	var b = prog().start_bonuses(id)
+	var cards = db().deck_list(c["starter_deck"]) + b.get("cards", [])
+	var counts = {}
+	var kinds = {}
+	for cid in cards:
+		counts[cid] = counts.get(cid, 0) + 1
+		var k = CardView.kind_of(db().cards[cid]) if db().cards.has(cid) else "card"
+		kinds[k] = kinds.get(k, 0) + 1
+	var parts = []
+	for k in ["champion", "unit", "spell", "equipment", "landmark"]:
+		if kinds.has(k):
+			parts.append("%d %s" % [kinds[k], k + ("s" if kinds[k] != 1 else "")])
+	var head = ui._add_label(body, "STARTING DECK  -  %d CARDS" % cards.size(), 13)
+	head.name = "StartingDeckCount"
+	UITheme.heading(head, 13, UITheme.GOLD, 2, 700)
+	ui._add_label(body, ", ".join(PackedStringArray(parts)) + ("  (with cards from stars and levels)" if not b.get("cards", []).is_empty() else "")
+		+ ("  -  tap a card to read it" if UITheme.touch else "  -  click a card to read it"), 12, UITheme.DIM)
+	var ids = counts.keys().filter(func(x): return db().cards.has(x))
+	ids.sort_custom(func(x, y): return [db().cards[x]["cost"], db().cards[x]["name"]] < [db().cards[y]["cost"], db().cards[y]["name"]])
+	var flow = HFlowContainer.new()
+	flow.name = "StartingDeck"
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 10)
+	body.add_child(flow)
+	for cid in ids:
+		var holder = VBoxContainer.new()
+		holder.add_theme_constant_override("separation", 0)
+		flow.add_child(holder)
+		var info = ui._card_info(cid)
+		var w = ui._card_widget(holder, info, "none", card_size, true, func(): ui.open_card_zoom(info), "")
+		w.name = "DeckCard_" + cid.replace(":", "_")
+		w.tooltip_text = CardView.card_info(db(), cid)
+		w.set_meta("zoom_card", cid)
+		var n = ui._add_label(holder, "x%d" % counts[cid], 13)
+		UITheme.heading(n, 13, UITheme.GOLD, 1, 800)
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 # A champion's record (src/progression/champion_stats.gd): wins, best adventure, Nightmare clears, recent runs.
 func champion_stats(id) -> Dictionary:

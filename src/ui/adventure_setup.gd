@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
 const TABS = [["relics", "Relics"], ["stars", "Stars"], ["journey", "Journey"], ["marks", "Mark"], ["gameplan", "Gameplan"]]
 
@@ -450,9 +451,12 @@ func _journey_champion_card(slot, champ):
 	var holder = VBoxContainer.new()
 	holder.add_theme_constant_override("separation", 2)
 	slot.add_child(holder)
-	var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, open_journey.bind(champ), "")
+	# the same portrait as the adventure champion choice; the full card opens with the card view
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
 	w.name = "JourneyPick_" + champ.replace(":", "_")
-	w.dim = why != ""
+	w.set_meta("zoom_card", c["card"])
+	w.pressed.connect(open_journey.bind(champ))
+	holder.add_child(w)
 	var legs = Journeys.new(db(), prog()).legs(champ)
 	var done = legs.filter(func(l): return l["done"]).size()
 	w.tooltip_text = (why if why != "" else "Choose a Journey leg for %s" % c["name"])

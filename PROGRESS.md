@@ -2325,10 +2325,10 @@ Thomas: on the PC in full screen, buttons and clicks were out of step; he wants 
   (exactly one 6-star Mark per champion), tests/suites/champion_marks.gd (Veyra, Kessa, Teremun/Linnet updated).
 - Pictures: relic names were kept, so their pictures still fit; no repaint was needed.
 
-## Items batch 2: 326 new card items in every pack (2026-12-06, thread "Add 400 new card items", overhaul Phase 2)
+## Items batch 2: 400 new card items in every pack (2026-12-06, thread "Add 400 new card items", overhaul Phase 2)
 Thomas asked for many more card items (68 -> ~470) with playstyle variety, effects tied to champions and subtypes,
-keyword givers and twists, items that grant Siege, and game-breaking legendaries, split over every pack. This PR
-holds 326; ~70 subtype items follow once every unit carries a subtype (PR 144).
+keyword givers and twists, items that grant Siege, and game-breaking legendaries, split over every pack. 400 in all:
+326 below plus 74 subtype items (tools/items_batch2/subtypes.py, on the subtypes of PR 144).
 - Designs: tools/items_batch2/<pack>.py (base, expansion1, astra, beyond; small builders in kit.py); run
   `python tools/make_items_batch2.py` to write each pack's content/<pack>/items/items_batch2.json and the picture
   looks in tools/art/item_looks.json (make_art_list.py reads them). `--check` reports drift.
@@ -2348,5 +2348,11 @@ holds 326; ~70 subtype items follow once every unit carries a subtype (PR 144).
   the schema (they were in vocabulary.gd already).
 - Draws on repeating triggers carry "Once per round"; nothing else is capped (Thomas, 11:44).
 - Tests: tests/suites/items_batch2.gd (every new item validates, fits some collectible card and plays; fit rules;
-  Siege at the Nexus; offer rules; a champion item feeds its counter; a keyword twist).
+  Siege at the Nexus; offer rules; a champion item feeds its counter; a keyword twist), tests/suites/items_subtypes.gd.
+- Subtype items (74: base 27, Expansion 1 12, Worlds Beyond 26, Astralab 3 per pack): each fits one subtype
+  (field "subtypes") or pays off for it (with_subtype, subtype_count, event_card_subtype, draw/recruit/conjure by
+  subtype), and is offered only when the deck holds enough of that subtype (requires/synergy on the subtype id).
+  Pack subtypes (alien, samurai, templar...) are used only inside their own pack; Expansion 1 uses base subtypes.
+- Icons: 400 OpenAI pictures at low quality ($10.12, ledger art/openai_run/items_batch2_ledger.jsonl), shrunk to
+  art/items/<pack>--<item>.jpg. Two looks were re-worded after moderation blocks (word weapons as objects softly).
 

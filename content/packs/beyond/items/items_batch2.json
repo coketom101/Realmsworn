@@ -1911,6 +1911,968 @@
           ]
         }
       ]
+    },
+    {
+      "id": "beyond:item_mothership_link",
+      "name": "Mothership Link",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Aliens +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "alien"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "alien"
+      ],
+      "requires": [
+        {
+          "deck": "alien",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_probe_array",
+      "name": "Probe Array",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Draw an Alien.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "alien"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "alien"
+      ],
+      "requires": [
+        {
+          "deck": "alien",
+          "at_least": 5
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_hive_relay",
+      "name": "Hive Relay",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When another allied Drone dies, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drone"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "drone"
+      ],
+      "requires": [
+        {
+          "deck": "drone",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_swarm_protocol",
+      "name": "Swarm Protocol",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: Summon the first Drone costing 2 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 2,
+              "subtype": "drone"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "drone",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "drone",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_ancestral_katana",
+      "name": "Ancestral Katana",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Grant me +1|+0 this round for each other allied Samurai.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "sub": [
+                  {
+                    "subtype_count": "samurai"
+                  },
+                  1
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "samurai"
+      ],
+      "requires": [
+        {
+          "deck": "samurai",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_dojo_seal",
+      "name": "Dojo Seal",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your Samurai Challenger.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "challenger",
+              "duration": "permanent",
+              "with_subtype": "samurai"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "samurai",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "samurai",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_spirit_lantern",
+      "name": "Spirit Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Yokai, grant it Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "yokai"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "yokai"
+      ],
+      "requires": [
+        {
+          "deck": "yokai",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_shrine_offering",
+      "name": "Shrine Offering",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Grant your Yokai +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "yokai"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "yokai"
+      ],
+      "requires": [
+        {
+          "deck": "yokai",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_club_badge",
+      "name": "Club Badge",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Students +0|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "student"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "student"
+      ],
+      "requires": [
+        {
+          "deck": "student",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_study_group",
+      "name": "Study Group",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Student, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "deck": "student",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "student",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_frame_upgrade",
+      "name": "Frame Upgrade",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+1|+2. When I attack: Grant me Overwhelm this round.",
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "mecha"
+      ],
+      "requires": [
+        {
+          "deck": "mecha",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_hangar_key",
+      "name": "Hangar Key",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Create a random Mecha in hand that costs 5 or less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "mecha",
+              "max_cost": 5
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "student"
+      ],
+      "requires": [
+        {
+          "deck": "mecha",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_wanted_gang",
+      "name": "Gang Bandana",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I strike the enemy Nexus: Grant your other Outlaws +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "outlaw"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "outlaw"
+      ],
+      "requires": [
+        {
+          "deck": "outlaw",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_loaded_dice",
+      "name": "Loaded Dice",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Deal 1 to the enemy Nexus for each allied Outlaw.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "subtype_count": "outlaw"
+              }
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "outlaw",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "outlaw",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_tin_star",
+      "name": "Tin Star",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Stun the strongest enemy if you have 2 or more Lawmen.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "lawman"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "lawman"
+      ],
+      "requires": [
+        {
+          "deck": "lawman",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_posse_whistle",
+      "name": "Posse Whistle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I block: Grant your Lawmen +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "lawman"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "lawman"
+      ],
+      "requires": [
+        {
+          "deck": "lawman",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_seance_candle",
+      "name": "Seance Candle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When another allied Phantom dies, drain 1 from the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "phantom"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "phantom"
+      ],
+      "requires": [
+        {
+          "deck": "phantom",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_haunted_mirror",
+      "name": "Haunted Mirror",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: Grant your Phantoms Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round",
+              "with_subtype": "phantom"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "phantom",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "phantom",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_golden_wraps",
+      "name": "Golden Wraps",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Grant your Mummies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "mummy"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "mummy"
+      ],
+      "requires": [
+        {
+          "deck": "mummy",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_tomb_procession",
+      "name": "Tomb Procession",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Mummy, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "mummy"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "mummy",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "mummy",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_guardian_glyph",
+      "name": "Guardian Glyph",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Sentinels Tough.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "tough",
+              "duration": "permanent",
+              "with_subtype": "sentinel"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "sentinel"
+      ],
+      "requires": [
+        {
+          "deck": "sentinel",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_sphinx_stone",
+      "name": "Sphinx Stone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+0|+3. When I block: Frostbite the attacker.",
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "sentinel"
+      ],
+      "requires": [
+        {
+          "deck": "sentinel",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_landing_party",
+      "name": "Landing Party",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: If you have 3 or more Aliens, grant them +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "alien"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "alien"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "alien",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "alien",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_ink_brush_seal",
+      "name": "Ink Brush Seal",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When you cast a spell, grant your Yokai +0|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "yokai"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "yokai"
+      ],
+      "requires": [
+        {
+          "deck": "yokai",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_pilot_suit",
+      "name": "Pilot Suit",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your Mechas +2|+0 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "mecha"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "mecha"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "mecha",
+          "at_least": 3
+        }
+      ],
+      "synergy": {
+        "deck": "mecha",
+        "at_least": 5,
+        "times": 2
+      }
+    },
+    {
+      "id": "beyond:item_colossus_core",
+      "name": "Colossus Core",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: Grant your Sentinels +0|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "sentinel"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "sentinel",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "sentinel",
+        "at_least": 6,
+        "times": 2
+      }
     }
   ]
 }

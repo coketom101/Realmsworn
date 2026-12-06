@@ -921,6 +921,451 @@
         "hushed",
         "elusive"
       ]
+    },
+    {
+      "id": "expansion1:item_knights_pennant",
+      "name": "Knight's Pennant",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Grant your other attacking Knights +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "knight"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "knight"
+      ],
+      "requires": [
+        {
+          "deck": "knight",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_crowd_roar",
+      "name": "Crowd's Roar",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I strike the enemy Nexus: Grant your Gladiators +0|+1.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gladiator"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "gladiator"
+      ],
+      "requires": [
+        {
+          "deck": "gladiator",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_old_growth_sap",
+      "name": "Old-Growth Sap",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round End: Grant your Treants +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "treant"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "treant",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "treant",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "expansion1:item_coven_bell",
+      "name": "Coven Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Deal 1 to the weakest enemy for each allied Witch. With 2 or more, it's also Vulnerable.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "witch"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": {
+                "subtype_count": "witch"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "witch"
+      ],
+      "requires": [
+        {
+          "deck": "witch",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_tinkers_spare",
+      "name": "Tinker's Spare",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Summon the first Construct costing 2 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 2,
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "construct"
+      ],
+      "requires": [
+        {
+          "deck": "construct",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_spell_tome",
+      "name": "Spell Tome",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Draw 1 if you have 2 or more Mages.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "mage"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "mage"
+      ],
+      "requires": [
+        {
+          "deck": "mage",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_boarding_hook",
+      "name": "Boarding Hook",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Deal 1 to the enemy Nexus for each allied Pirate.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "subtype_count": "pirate"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "pirate"
+      ],
+      "requires": [
+        {
+          "deck": "pirate",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_shield_wall",
+      "name": "Shield Wall",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When I block: Grant your Soldiers Tough this round.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "round",
+              "with_subtype": "soldier"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "soldier",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "soldier",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "expansion1:item_frost_horn",
+      "name": "Frost Horn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Frostbite the strongest enemy if you have 2 or more Rimeborn.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rimeborn"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "rimeborn"
+      ],
+      "requires": [
+        {
+          "deck": "rimeborn",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_halo_shard",
+      "name": "Halo Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Heal your Nexus 1 for each allied Celestial.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "subtype_count": "celestial"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "celestial"
+      ],
+      "requires": [
+        {
+          "deck": "celestial",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_twin_scabbard",
+      "name": "Twin Scabbard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Blades Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "quick_attack",
+              "duration": "permanent",
+              "with_subtype": "blade"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "blade"
+      ],
+      "requires": [
+        {
+          "deck": "blade",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_mourning_shroud",
+      "name": "Mourning Shroud",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When another allied Wraith dies, drain 1 from the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "wraith"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "wraith"
+      ],
+      "requires": [
+        {
+          "deck": "wraith",
+          "at_least": 4
+        }
+      ]
     }
   ]
 }

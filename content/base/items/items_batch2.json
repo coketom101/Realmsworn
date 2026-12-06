@@ -3765,6 +3765,1039 @@
           ]
         }
       ]
+    },
+    {
+      "id": "base:item_drill_banner",
+      "name": "Drill Banner",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Soldiers +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "soldier"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "soldier"
+      ],
+      "requires": [
+        {
+          "deck": "soldier",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_roll_call",
+      "name": "Roll Call",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Summon the first Soldier costing 3 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 3,
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "soldier",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "soldier",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_grave_lantern",
+      "name": "Grave Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When another allied Wraith dies, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "wraith"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "wraith"
+      ],
+      "requires": [
+        {
+          "deck": "wraith",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_bone_choir",
+      "name": "Bone Choir",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Drain 1 from the enemy Nexus for each allied Wraith.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": {
+                "subtype_count": "wraith"
+              }
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "wraith",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "wraith",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_pack_totem",
+      "name": "Pack Totem",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Beast, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "requires": [
+        {
+          "deck": "beast",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_alpha_collar",
+      "name": "Alpha Collar",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Grant your attacking Beasts Overwhelm and +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "beast"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "overwhelm",
+              "duration": "round",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beast",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "beast",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_rime_mantle",
+      "name": "Rime Mantle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Frostbite a random enemy, twice if you have 3 or more Rimeborn.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "random_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "random_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rimeborn"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "rimeborn"
+      ],
+      "requires": [
+        {
+          "deck": "rimeborn",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_gear_heart",
+      "name": "Gear Heart",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant me +1|+1 for each other allied Construct.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "sub": [
+                  {
+                    "subtype_count": "construct"
+                  },
+                  1
+                ]
+              },
+              "health": {
+                "sub": [
+                  {
+                    "subtype_count": "construct"
+                  },
+                  1
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "construct"
+      ],
+      "requires": [
+        {
+          "deck": "construct",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_assembly_line",
+      "name": "Assembly Line",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: Grant your Constructs +0|+1 and Tough this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "construct"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "round",
+              "with_subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "construct",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "construct",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_jolly_flag",
+      "name": "Jolly Flag",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I strike the enemy Nexus: Grant your other Pirates +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "pirate"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "pirate"
+      ],
+      "requires": [
+        {
+          "deck": "pirate",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_blood_pact_knife",
+      "name": "Blood Pact Knife",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Deal 1 to me and grant your Bloodsworn +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "bloodsworn"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "requires": [
+        {
+          "deck": "bloodsworn",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_tide_pearl",
+      "name": "Tide Pearl",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Draw a Deepkin.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "deepkin"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "deepkin"
+      ],
+      "requires": [
+        {
+          "deck": "deepkin",
+          "at_least": 5
+        }
+      ]
+    },
+    {
+      "id": "base:item_kindled_core",
+      "name": "Kindled Core",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Deal 1 to all enemies for each other allied Elemental.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "subtype_count": "elemental"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "elemental"
+      ],
+      "requires": [
+        {
+          "deck": "elemental",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_master_anvil",
+      "name": "Master Anvil",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Smith, grant your equipped allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "smith"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "smith",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "smith",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_heartwood_ring",
+      "name": "Heartwood Ring",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: Grant your Treants +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "treant"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "treant",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_arcane_focus",
+      "name": "Arcane Focus",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When you cast a spell, grant your Mages +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "mage"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "mage"
+      ],
+      "requires": [
+        {
+          "deck": "mage",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_arena_crown",
+      "name": "Arena Crown",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When I kill a unit, grant your Gladiators +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gladiator"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "gladiator",
+          "at_least": 4
+        }
+      ],
+      "synergy": {
+        "deck": "gladiator",
+        "at_least": 6,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_oath_shield",
+      "name": "Oath Shield",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Knights Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "barrier",
+              "duration": "round",
+              "with_subtype": "knight"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "knight"
+      ],
+      "requires": [
+        {
+          "deck": "knight",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_titans_belt",
+      "name": "Titan's Belt",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+2|+2. When summoned: Grant your other Giants +1|+1.",
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "giant"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "giant"
+      ],
+      "requires": [
+        {
+          "deck": "giant",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "base:item_star_atlas",
+      "name": "Star Atlas",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Create a random Celestial in hand that costs 4 or less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial",
+              "max_cost": 4
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "celestial"
+      ],
+      "requires": [
+        {
+          "deck": "celestial",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_prayer_censer",
+      "name": "Prayer Censer",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Heal your Acolytes 2 and grant them +0|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2,
+              "with_subtype": "acolyte"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "acolyte"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "acolyte"
+      ],
+      "requires": [
+        {
+          "deck": "acolyte",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_still_mind_beads",
+      "name": "Still-Mind Beads",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "Round End: If I didn't attack this round, grant your Monks +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "monk"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "attacks_round",
+                "value": 1
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "monk"
+      ],
+      "requires": [
+        {
+          "deck": "monk",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_blueprint_case",
+      "name": "Blueprint Case",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Draw a Construct if you have an Inventor.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "construct"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "inventor"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "inventor"
+      ],
+      "requires": [
+        {
+          "deck": "construct",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "base:item_thistle_crown",
+      "name": "Thistle Crown",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Thistling, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "thistling"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "thistling"
+      ],
+      "requires": [
+        {
+          "deck": "thistling",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_trackers_snare",
+      "name": "Tracker's Snare",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Deal 1 to the weakest enemy for each allied Hunter.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": {
+                "subtype_count": "hunter"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "hunter"
+      ],
+      "requires": [
+        {
+          "deck": "hunter",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "base:item_rat_kings_tail",
+      "name": "Rat King's Tail",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Summon the first Vermin costing 2 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 2,
+              "subtype": "vermin"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "vermin"
+      ],
+      "requires": [
+        {
+          "deck": "vermin",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_hex_doll",
+      "name": "Hex Doll",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Give the strongest enemy -1|-0 for each allied Witch.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": {
+                "mul": [
+                  {
+                    "subtype_count": "witch"
+                  },
+                  -1
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "witch"
+      ],
+      "requires": [
+        {
+          "deck": "witch",
+          "at_least": 3
+        }
+      ]
     }
   ]
 }

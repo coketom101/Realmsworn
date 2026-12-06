@@ -353,6 +353,117 @@
           ]
         }
       ]
+    },
+    {
+      "id": "astra_elight:item_templar_oath",
+      "name": "Templar Oath",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Templars +0|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "templar"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "templar"
+      ],
+      "requires": [
+        {
+          "deck": "templar",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:item_sunlit_reliquary",
+      "name": "Sunlit Reliquary",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When you summon another Templar, grant it Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "templar"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "templar",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "templar",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "astra_elight:item_pilgrim_staff",
+      "name": "Pilgrim Staff",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Heal your Nexus 1 for each allied Pilgrim.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "subtype_count": "pilgrim"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "pilgrim"
+      ],
+      "requires": [
+        {
+          "deck": "pilgrim",
+          "at_least": 3
+        }
+      ]
     }
   ]
 }

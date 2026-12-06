@@ -342,6 +342,118 @@
           ]
         }
       ]
+    },
+    {
+      "id": "astra_torment:item_cruel_ledger",
+      "name": "Cruel Ledger",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Deal 1 to the enemy Nexus for each allied Tormentor.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "subtype_count": "tormentor"
+              }
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "tormentor"
+      ],
+      "requires": [
+        {
+          "deck": "tormentor",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:item_whip_of_thorns",
+      "name": "Whip of Thorns",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Grant your attacking Tormentors +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "tormentor"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "tormentor",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "tormentor",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "astra_torment:item_hag_cauldron",
+      "name": "Hag's Cauldron",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "Round Start: Give a random enemy Vulnerable if you have a Witch.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "witch"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "witch"
+      ],
+      "requires": [
+        {
+          "deck": "witch",
+          "at_least": 3
+        }
+      ]
     }
   ]
 }

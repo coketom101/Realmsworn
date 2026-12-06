@@ -19,7 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 # pack module -> content folder
 PACKS = {"base": "content/base"}
-for mod, folder in (("expansion1", "content/packs/expansion1"), ("astra", None), ("beyond", "content/packs/beyond")):
+for mod, folder in (("expansion1", "content/packs/expansion1"), ("astra", None), ("beyond", "content/packs/beyond"),
+                    ("subtypes", None)):
     if os.path.exists(os.path.join(ROOT, "tools", "items_batch2", mod + ".py")):
         PACKS[mod] = folder
 LOOKS = os.path.join(ROOT, "tools", "art", "item_looks.json")

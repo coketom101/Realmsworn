@@ -274,6 +274,107 @@
           ]
         }
       ]
+    },
+    {
+      "id": "astra_rev:item_heralds_trumpet",
+      "name": "Herald's Trumpet",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Heralds +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "herald"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "herald"
+      ],
+      "requires": [
+        {
+          "deck": "herald",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:item_final_scroll",
+      "name": "Final Scroll",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "subtype",
+      "text": "Round End: Deal 1 to the enemy Nexus for each allied Herald.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "subtype_count": "herald"
+              }
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "herald",
+          "at_least": 5
+        }
+      ],
+      "synergy": {
+        "deck": "herald",
+        "at_least": 7,
+        "times": 2
+      }
+    },
+    {
+      "id": "astra_rev:item_void_egg",
+      "name": "Void Egg",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I die: Summon the first Voidborn costing 3 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 3,
+              "subtype": "voidborn"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "voidborn"
+      ],
+      "requires": [
+        {
+          "deck": "voidborn",
+          "at_least": 4
+        }
+      ]
     }
   ]
 }

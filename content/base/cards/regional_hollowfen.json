@@ -31,7 +31,10 @@
    "art": {
     "motif": "lantern",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith"
+   ]
   },
   {
    "id": "base:witherroot_crawler",
@@ -60,7 +63,10 @@
    "art": {
     "motif": "spiral",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "vermin"
+   ]
   },
   {
    "id": "base:rot_hound",
@@ -92,7 +98,10 @@
    "art": {
     "motif": "claw",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "beast"
+   ]
   },
   {
    "id": "base:fen_haunt",
@@ -123,7 +132,10 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith"
+   ]
   },
   {
    "id": "base:nightmare_foal",
@@ -155,7 +167,11 @@
     "motif": "horns",
     "hue": 275
    },
-   "text": "When summoned: Give the weakest enemy Wither 1."
+   "text": "When summoned: Give the weakest enemy Wither 1.",
+   "subtypes": [
+    "wraith",
+    "beast"
+   ]
   },
   {
    "id": "base:gibbet_lantern",
@@ -186,7 +202,10 @@
    "art": {
     "motif": "lantern",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith"
+   ]
   },
   {
    "id": "base:marrow_witch",
@@ -215,7 +234,10 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "witch"
+   ]
   },
   {
    "id": "base:blight_leech",
@@ -264,7 +286,10 @@
    "art": {
     "motif": "maw",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "vermin"
+   ]
   },
   {
    "id": "base:gloomcaller",
@@ -294,7 +319,10 @@
    "art": {
     "motif": "eye",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "witch"
+   ]
   },
   {
    "id": "base:swamp_broodmother",
@@ -329,7 +357,10 @@
    "art": {
     "motif": "maw",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "broodling"
+   ]
   },
   {
    "id": "base:barrow_wight",
@@ -361,7 +392,10 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith"
+   ]
   },
   {
    "id": "base:mourning_bride",
@@ -401,7 +435,10 @@
    "art": {
     "motif": "moon",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith"
+   ]
   },
   {
    "id": "base:drowned_king",
@@ -453,7 +490,10 @@
    "art": {
     "motif": "crown",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith"
+   ]
   },
   {
    "id": "base:bitter_offering",
@@ -673,7 +713,11 @@
    "art": {
     "motif": "claw",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "wraith",
+    "beast"
+   ]
   },
   {
    "id": "base:rotfly_swarm",
@@ -706,7 +750,11 @@
    "art": {
     "motif": "maw",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "broodling",
+    "vermin"
+   ]
   },
   {
    "id": "base:mire_lurker",
@@ -738,7 +786,10 @@
    "art": {
     "motif": "eye",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "deepkin"
+   ]
   },
   {
    "id": "base:wisp_caller",
@@ -767,7 +818,10 @@
    "art": {
     "motif": "lantern",
     "hue": 275
-   }
+   },
+   "subtypes": [
+    "witch"
+   ]
   }
  ]
 }

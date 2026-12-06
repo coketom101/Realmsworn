@@ -27,7 +27,10 @@
       "art": {
         "motif": "spiral",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:temple_scribe",
@@ -61,7 +64,11 @@
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "acolyte",
+        "mage"
+      ]
     },
     {
       "id": "beyond:royal_decree",
@@ -140,7 +147,10 @@
       "art": {
         "motif": "moon",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:counting_house",
@@ -241,7 +251,10 @@
       "art": {
         "motif": "spiral",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:teremun_2",
@@ -290,7 +303,10 @@
       "art": {
         "motif": "spiral",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:teremun_3",
@@ -329,7 +345,10 @@
       "art": {
         "motif": "spiral",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:tomb_sphinx",
@@ -359,7 +378,11 @@
         "motif": "moon",
         "hue": 40
       },
-      "text": "When summoned: Grant your weakest other ally +1|+1."
+      "text": "When summoned: Grant your weakest other ally +1|+1.",
+      "subtypes": [
+        "mummy",
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:shabti_servant",
@@ -388,7 +411,10 @@
       "art": {
         "motif": "spiral",
         "hue": 150
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:linen_wrappings",
@@ -442,7 +468,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:canopic_shrine",
@@ -539,7 +568,10 @@
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:nefrekka_2",
@@ -594,7 +626,10 @@
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:nefrekka_3",
@@ -649,7 +684,10 @@
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:sacred_scarab",
@@ -705,7 +743,10 @@
       "art": {
         "motif": "moon",
         "hue": 175
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "beyond:beetle_priest",
@@ -733,7 +774,11 @@
       "art": {
         "motif": "spiral",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "acolyte",
+        "vermin"
+      ]
     },
     {
       "id": "beyond:dawn_of_wings",
@@ -791,7 +836,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "beyond:sunrise_burrow",
@@ -881,7 +929,10 @@
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "beyond:takharu_2",
@@ -916,7 +967,10 @@
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "beyond:takharu_3",
@@ -964,7 +1018,10 @@
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     }
   ]
 }

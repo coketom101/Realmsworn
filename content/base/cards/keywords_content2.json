@@ -16,7 +16,10 @@
       "art": {
         "motif": "banner",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:gate_trumpeter",
@@ -34,7 +37,10 @@
       "art": {
         "motif": "banner",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:heralds_summons",
@@ -97,7 +103,10 @@
       "art": {
         "motif": "moon",
         "hue": 48
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "base:chronicle_warden",
@@ -125,7 +134,10 @@
       "art": {
         "motif": "eye",
         "hue": 52
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:heir_of_the_fallen",
@@ -160,7 +172,10 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:last_standard",
@@ -197,7 +212,10 @@
       "art": {
         "motif": "banner",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:war_drummer",
@@ -227,7 +245,10 @@
       "art": {
         "motif": "banner",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:howling_vanguard",
@@ -258,7 +279,10 @@
       "art": {
         "motif": "claw",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:votive_acolyte",
@@ -286,7 +310,10 @@
       "art": {
         "motif": "lantern",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "base:ashen_sworn",
@@ -316,7 +343,10 @@
       "art": {
         "motif": "lantern",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:hope_torchbearer",
@@ -333,7 +363,10 @@
       "art": {
         "motif": "flame",
         "hue": 42
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "base:rally_captain",
@@ -363,7 +396,10 @@
       "art": {
         "motif": "banner",
         "hue": 38
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:starlit_witness",
@@ -390,7 +426,10 @@
       "art": {
         "motif": "sun",
         "hue": 230
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "base:dawn_choir",
@@ -424,7 +463,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "base:mirror_dancer",
@@ -453,7 +495,10 @@
       "art": {
         "motif": "mirror",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "base:phantom_lancer",
@@ -481,7 +526,10 @@
       "art": {
         "motif": "blade",
         "hue": 250
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:fading_double",
@@ -536,7 +584,10 @@
       "art": {
         "motif": "eye",
         "hue": 60
-      }
+      },
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:bookwyrm",
@@ -564,7 +615,11 @@
       "art": {
         "motif": "maw",
         "hue": 65
-      }
+      },
+      "subtypes": [
+        "drake",
+        "mage"
+      ]
     },
     {
       "id": "base:tide_warden",
@@ -591,7 +646,10 @@
       "art": {
         "motif": "wave",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "deepkin"
+      ]
     },
     {
       "id": "base:riptide_colossus",
@@ -619,7 +677,11 @@
       "art": {
         "motif": "wave",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "deepkin",
+        "giant"
+      ]
     },
     {
       "id": "base:grieving_blade",
@@ -661,7 +723,11 @@
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "wraith",
+        "blade"
+      ]
     },
     {
       "id": "base:vengeful_ironclad",
@@ -699,7 +765,10 @@
       "art": {
         "motif": "crown",
         "hue": 5
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:charging_boar",
@@ -729,7 +798,10 @@
       "art": {
         "motif": "horns",
         "hue": 28
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:avalanche_rider",
@@ -757,7 +829,10 @@
       "art": {
         "motif": "horns",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:bramble_hog",
@@ -774,7 +849,10 @@
       "art": {
         "motif": "spiral",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:thornback_brute",
@@ -794,7 +872,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:briar_coat",
@@ -844,7 +925,10 @@
       "art": {
         "motif": "claw",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:bone_picker",
@@ -871,7 +955,10 @@
       "art": {
         "motif": "skull",
         "hue": 285
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "base:smoke_reader",
@@ -888,7 +975,10 @@
       "art": {
         "motif": "eye",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:star_chart_sibyl",
@@ -906,7 +996,10 @@
       "art": {
         "motif": "eye",
         "hue": 240
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "base:runeblade_novice",
@@ -933,7 +1026,11 @@
       "art": {
         "motif": "spiral",
         "hue": 220
-      }
+      },
+      "subtypes": [
+        "mage",
+        "blade"
+      ]
     },
     {
       "id": "base:glyph_knight",
@@ -960,7 +1057,11 @@
       "art": {
         "motif": "spiral",
         "hue": 225
-      }
+      },
+      "subtypes": [
+        "knight",
+        "mage"
+      ]
     }
   ]
 }

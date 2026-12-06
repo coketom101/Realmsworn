@@ -34,7 +34,10 @@
    "art": {
     "motif": "flame",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "drake"
+   ]
   },
   {
    "id": "base:kiln_guard",
@@ -66,7 +69,10 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "smith"
+   ]
   },
   {
    "id": "base:hammerhand_courier",
@@ -96,7 +102,10 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "smith"
+   ]
   },
   {
    "id": "base:molten_charger",
@@ -132,7 +141,11 @@
    "art": {
     "motif": "horns",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "elemental",
+    "beast"
+   ]
   },
   {
    "id": "base:lantern_warden",
@@ -162,7 +175,10 @@
    "art": {
     "motif": "lantern",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "elemental"
+   ]
   },
   {
    "id": "base:kilnmother",
@@ -193,7 +209,10 @@
    "art": {
     "motif": "flame",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "smith"
+   ]
   },
   {
    "id": "base:cinder_scholar",
@@ -223,7 +242,10 @@
    "art": {
     "motif": "flame",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "mage"
+   ]
   },
   {
    "id": "base:furnace_golem",
@@ -257,7 +279,11 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "construct",
+    "elemental"
+   ]
   },
   {
    "id": "base:tempered_duelist",
@@ -289,7 +315,11 @@
    "art": {
     "motif": "blade",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "smith",
+    "gladiator"
+   ]
   },
   {
    "id": "base:steelsworn_breaker",
@@ -323,7 +353,10 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "smith"
+   ]
   },
   {
    "id": "base:slag_colossus",
@@ -354,7 +387,11 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "giant",
+    "elemental"
+   ]
   },
   {
    "id": "base:eternal_flamekeeper",
@@ -399,7 +436,10 @@
    "art": {
     "motif": "lantern",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "elemental"
+   ]
   },
   {
    "id": "base:temper",
@@ -656,7 +696,10 @@
    "art": {
     "motif": "flame",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "acolyte"
+   ]
   },
   {
    "id": "base:cinderfist_raider",
@@ -689,7 +732,10 @@
    "art": {
     "motif": "flame",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "elemental"
+   ]
   },
   {
    "id": "base:anvilback_guardian",
@@ -722,7 +768,10 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "smith"
+   ]
   },
   {
    "id": "base:flare_up",
@@ -783,7 +832,10 @@
    "art": {
     "motif": "flame",
     "hue": 18
-   }
+   },
+   "subtypes": [
+    "elemental"
+   ]
   }
  ]
 }

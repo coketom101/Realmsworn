@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "herald",
+      "name": "Herald",
+      "plural": "Heralds",
+      "regions": [
+        "The Final Revelation"
+      ],
+      "text": "Prophets and wardens who announce the end."
+    },
+    {
+      "id": "voidborn",
+      "name": "Voidborn",
+      "plural": "Voidborn",
+      "regions": [
+        "The Final Revelation"
+      ],
+      "text": "Stars, larvae and things hatched from the void."
+    }
+  ]
+}

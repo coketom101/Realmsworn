@@ -15,7 +15,10 @@
       "art": {
         "motif": "eye",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:stone_sphinx",
@@ -31,7 +34,10 @@
       "art": {
         "motif": "eye",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:answer_wrongly",
@@ -81,7 +87,11 @@
       "art": {
         "motif": "eye",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "acolyte",
+        "mage"
+      ]
     },
     {
       "id": "beyond:great_sphinx",
@@ -98,7 +108,10 @@
       "art": {
         "motif": "eye",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:hall_of_riddles",
@@ -177,7 +190,10 @@
       "art": {
         "motif": "eye",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:hekau_2",
@@ -220,7 +236,10 @@
       "art": {
         "motif": "eye",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:hekau_3",
@@ -254,7 +273,10 @@
       "art": {
         "motif": "eye",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:hour_watcher",
@@ -270,7 +292,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:water_clock_keeper",
@@ -299,7 +324,10 @@
       "art": {
         "motif": "moon",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:turn_the_glass",
@@ -354,7 +382,11 @@
         "motif": "moon",
         "hue": 30
       },
-      "text": "When summoned: Give me 1 Sandglass."
+      "text": "When summoned: Give me 1 Sandglass.",
+      "subtypes": [
+        "mummy",
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:star_barge_rower",
@@ -383,7 +415,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:hall_of_hours",
@@ -469,7 +504,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:ourin_2",
@@ -505,7 +543,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:ourin_3",
@@ -543,7 +584,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:temple_kitten",
@@ -559,7 +603,10 @@
       "art": {
         "motif": "claw",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:sand_cat",
@@ -576,7 +623,10 @@
       "art": {
         "motif": "claw",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:nine_lives",
@@ -634,7 +684,11 @@
         "motif": "claw",
         "hue": 45
       },
-      "text": "When summoned: Grant your strongest other ally +1|+1."
+      "text": "When summoned: Grant your strongest other ally +1|+1.",
+      "subtypes": [
+        "beast",
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:great_lioness",
@@ -663,7 +717,10 @@
         "motif": "claw",
         "hue": 40
       },
-      "text": "When summoned: Deal 2 to the weakest enemy."
+      "text": "When summoned: Deal 2 to the weakest enemy.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:cat_shrine",
@@ -738,7 +795,10 @@
       "art": {
         "motif": "claw",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:abaket_2",
@@ -774,7 +834,10 @@
       "art": {
         "motif": "claw",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:abaket_3",
@@ -813,7 +876,10 @@
       "art": {
         "motif": "claw",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     }
   ]
 }

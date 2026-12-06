@@ -15,7 +15,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:quick_pass",
@@ -84,7 +87,10 @@
       "art": {
         "motif": "blade",
         "hue": 205
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:star_forward",
@@ -101,7 +107,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:school_stadium",
@@ -172,7 +181,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:koharu_2",
@@ -209,7 +221,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:koharu_3",
@@ -254,7 +269,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:cadet_pilot",
@@ -270,7 +288,11 @@
       "art": {
         "motif": "gear",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "mecha",
+        "student"
+      ]
     },
     {
       "id": "beyond:training_frame",
@@ -311,7 +333,11 @@
       "art": {
         "motif": "gear",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "mecha",
+        "student"
+      ]
     },
     {
       "id": "beyond:assault_frame",
@@ -344,7 +370,10 @@
       "art": {
         "motif": "gear",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "mecha"
+      ]
     },
     {
       "id": "beyond:mecha_hangar",
@@ -447,7 +476,11 @@
       "art": {
         "motif": "gear",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "mecha",
+        "student"
+      ]
     },
     {
       "id": "beyond:takumi_2",
@@ -481,7 +514,11 @@
       "art": {
         "motif": "gear",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "mecha",
+        "student"
+      ]
     },
     {
       "id": "beyond:takumi_3",
@@ -516,7 +553,11 @@
       "art": {
         "motif": "gear",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "mecha",
+        "student"
+      ]
     },
     {
       "id": "beyond:deja_vu_girl",
@@ -557,7 +598,10 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:clockwork_cat",
@@ -599,7 +643,11 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "construct",
+        "beast"
+      ]
     },
     {
       "id": "beyond:hourglass_flip",
@@ -667,7 +715,10 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "beyond:clock_tower_keeper",
@@ -701,7 +752,10 @@
       "art": {
         "motif": "gear",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:old_clock_tower",
@@ -831,7 +885,10 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:tokiko_2",
@@ -898,7 +955,10 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:tokiko_3",
@@ -967,7 +1027,10 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     }
   ]
 }

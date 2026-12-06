@@ -188,7 +188,10 @@
       "art": {
         "motif": "moon",
         "hue": 150
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     }
   ]
 }

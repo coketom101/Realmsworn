@@ -22,7 +22,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:celestine_2",
@@ -63,7 +66,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:celestine_3",
@@ -105,7 +111,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:acolyte_of_oils",
@@ -121,7 +130,11 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "templar",
+        "acolyte"
+      ]
     },
     {
       "id": "astra_elight:chrism_bearer",
@@ -137,7 +150,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:templar_of_the_vigil",
@@ -164,7 +180,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:elder_of_the_order",
@@ -181,7 +200,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:chrism_giant",
@@ -210,7 +232,11 @@
         "motif": "sun",
         "hue": 50
       },
-      "text": "When summoned: Grant the units in your hand +1|+1."
+      "text": "When summoned: Grant the units in your hand +1|+1.",
+      "subtypes": [
+        "templar",
+        "giant"
+      ]
     },
     {
       "id": "astra_elight:pour_the_oil",
@@ -322,7 +348,11 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight",
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:aldwin_2",
@@ -384,7 +414,11 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight",
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:aldwin_3",
@@ -448,7 +482,11 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight",
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:shieldbearer_squire",
@@ -465,7 +503,10 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "astra_elight:aegis_adept",
@@ -492,7 +533,11 @@
       "art": {
         "motif": "banner",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "templar",
+        "mage"
+      ]
     },
     {
       "id": "astra_elight:bulwark_knight",
@@ -524,7 +569,10 @@
         "motif": "banner",
         "hue": 205
       },
-      "text": "When summoned: Grant your other allies +0|+1."
+      "text": "When summoned: Grant your other allies +0|+1.",
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "astra_elight:holy_ward",
@@ -636,7 +684,11 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "templar",
+        "knight"
+      ]
     },
     {
       "id": "astra_elight:raise_the_shield",
@@ -680,7 +732,10 @@
       "art": {
         "motif": "lantern",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "pilgrim"
+      ]
     },
     {
       "id": "astra_elight:mirabel_2",
@@ -732,7 +787,10 @@
       "art": {
         "motif": "lantern",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "pilgrim"
+      ]
     },
     {
       "id": "astra_elight:mirabel_3",
@@ -784,7 +842,10 @@
       "art": {
         "motif": "lantern",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "pilgrim"
+      ]
     },
     {
       "id": "astra_elight:barefoot_novice",
@@ -824,7 +885,10 @@
         "motif": "lantern",
         "hue": 35
       },
-      "text": "When summoned: If your hand has 2 or fewer cards, grant me +1|+1."
+      "text": "When summoned: If your hand has 2 or fewer cards, grant me +1|+1.",
+      "subtypes": [
+        "pilgrim"
+      ]
     },
     {
       "id": "astra_elight:beggar_pilgrim",
@@ -859,7 +923,10 @@
       "art": {
         "motif": "lantern",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "pilgrim"
+      ]
     },
     {
       "id": "astra_elight:almoner",
@@ -889,7 +956,11 @@
         "motif": "lantern",
         "hue": 30
       },
-      "text": "When summoned: Grant the units in your hand +0|+1."
+      "text": "When summoned: Grant the units in your hand +0|+1.",
+      "subtypes": [
+        "pilgrim",
+        "acolyte"
+      ]
     },
     {
       "id": "astra_elight:last_coin",
@@ -999,7 +1070,11 @@
         "motif": "lantern",
         "hue": 30
       },
-      "text": "When summoned: Deal 2 to the strongest enemy."
+      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "subtypes": [
+        "pilgrim",
+        "knight"
+      ]
     },
     {
       "id": "astra_elight:saints_march",
@@ -1087,7 +1162,10 @@
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "astra_elight:seraphine_2",
@@ -1159,7 +1237,10 @@
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "astra_elight:seraphine_3",
@@ -1227,7 +1308,10 @@
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "astra_elight:lamp_bearer",
@@ -1253,7 +1337,10 @@
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "pilgrim"
+      ]
     },
     {
       "id": "astra_elight:font_keeper",
@@ -1282,7 +1369,11 @@
         "motif": "sun",
         "hue": 60
       },
-      "text": "When summoned: Heal your Nexus 2."
+      "text": "When summoned: Heal your Nexus 2.",
+      "subtypes": [
+        "pilgrim",
+        "acolyte"
+      ]
     },
     {
       "id": "astra_elight:dawn_chorister",
@@ -1308,7 +1399,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "astra_elight:mercy",
@@ -1420,7 +1514,10 @@
         "motif": "sun",
         "hue": 55
       },
-      "text": "When summoned: Heal your Nexus 3."
+      "text": "When summoned: Heal your Nexus 3.",
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "astra_elight:overflow",
@@ -1467,7 +1564,10 @@
       "art": {
         "motif": "banner",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:halvard_2",
@@ -1531,7 +1631,10 @@
       "art": {
         "motif": "banner",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:halvard_3",
@@ -1591,7 +1694,10 @@
       "art": {
         "motif": "banner",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:banner_page",
@@ -1621,7 +1727,10 @@
         "motif": "banner",
         "hue": 20
       },
-      "text": "When summoned: Grant your other allies +1|+0 this round."
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:oathsworn_militia",
@@ -1668,7 +1777,11 @@
         "motif": "banner",
         "hue": 25
       },
-      "text": "When summoned: If your Nexus is at half health or less, grant me +1|+1."
+      "text": "When summoned: If your Nexus is at half health or less, grant me +1|+1.",
+      "subtypes": [
+        "templar",
+        "knight"
+      ]
     },
     {
       "id": "astra_elight:blood_oath",
@@ -1809,7 +1922,10 @@
         "motif": "banner",
         "hue": 15
       },
-      "text": "When summoned: Grant your other allies +1|+0."
+      "text": "When summoned: Grant your other allies +1|+0.",
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:unbroken_line",
@@ -1840,7 +1956,10 @@
         "motif": "banner",
         "hue": 20
       },
-      "text": "When summoned: Grant your other allies +1|+1."
+      "text": "When summoned: Grant your other allies +1|+1.",
+      "subtypes": [
+        "templar"
+      ]
     },
     {
       "id": "astra_elight:rally_to_the_banner",

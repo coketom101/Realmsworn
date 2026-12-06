@@ -60,7 +60,10 @@
       "art": {
         "motif": "anvil",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:scaffold_crew",
@@ -85,7 +88,10 @@
       "art": {
         "motif": "anvil",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:foundation_rite",
@@ -188,7 +194,10 @@
       "art": {
         "motif": "anvil",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:hollis_2",
@@ -269,7 +278,10 @@
         "counter": "cornerstones",
         "at_least": 5,
         "into": "base:hollis_3"
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:burn_the_notes",
@@ -352,7 +364,10 @@
       "art": {
         "motif": "flame",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:kindled_script",
@@ -423,7 +438,11 @@
       "art": {
         "motif": "claw",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "beast",
+        "elemental"
+      ]
     },
     {
       "id": "base:feed_the_flame",
@@ -493,7 +512,10 @@
       "art": {
         "motif": "flame",
         "hue": 18
-      }
+      },
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:vesna_2",
@@ -550,7 +572,10 @@
         "counter": "cards_discarded",
         "at_least": 9,
         "into": "base:vesna_3"
-      }
+      },
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:glint_dart",
@@ -600,7 +625,10 @@
       "art": {
         "motif": "mirror",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:glassblower",
@@ -627,7 +655,10 @@
       "art": {
         "motif": "mirror",
         "hue": 180
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:shatterlight",
@@ -717,7 +748,10 @@
       "art": {
         "motif": "mirror",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:caius_2",
@@ -757,7 +791,10 @@
         "counter": "refractions",
         "at_least": 7,
         "into": "base:caius_3"
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:thistling",
@@ -806,7 +843,10 @@
       "art": {
         "motif": "moon",
         "hue": 105
-      }
+      },
+      "subtypes": [
+        "thistling"
+      ]
     },
     {
       "id": "base:whistle_up",
@@ -886,7 +926,10 @@
       "art": {
         "motif": "moon",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:swarming_bite",
@@ -960,7 +1003,10 @@
       "art": {
         "motif": "moon",
         "hue": 108
-      }
+      },
+      "subtypes": [
+        "thistling"
+      ]
     },
     {
       "id": "base:tibbet_2",
@@ -1010,7 +1056,10 @@
         "counter": "thistlings_called",
         "at_least": 14,
         "into": "base:tibbet_3"
-      }
+      },
+      "subtypes": [
+        "thistling"
+      ]
     }
   ]
 }

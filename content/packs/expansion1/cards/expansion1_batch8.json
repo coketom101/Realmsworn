@@ -32,7 +32,10 @@
       "art": {
         "motif": "horns",
         "hue": 5
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:hammer_the_skins",
@@ -126,7 +129,10 @@
       "art": {
         "motif": "claw",
         "hue": 8
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:crowds_roar",
@@ -209,7 +215,10 @@
       "art": {
         "motif": "horns",
         "hue": 5
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:kesh_2",
@@ -256,7 +265,10 @@
       "art": {
         "motif": "horns",
         "hue": 5
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:wheel_sprout",
@@ -271,7 +283,10 @@
       "art": {
         "motif": "spiral",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:midsummer_reveller",
@@ -335,7 +350,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:hoarfrost_shepherd",
@@ -384,7 +402,10 @@
       "art": {
         "motif": "snowflake",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:turn_of_the_year",
@@ -457,7 +478,10 @@
       "art": {
         "motif": "sun",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:harvest_feast",
@@ -605,7 +629,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:almer_2",
@@ -708,7 +735,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:kesh_3",
@@ -750,7 +780,10 @@
       "art": {
         "motif": "horns",
         "hue": 5
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:almer_3",
@@ -868,7 +901,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     }
   ]
 }

@@ -43,7 +43,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:jackal_priest",
@@ -71,7 +74,11 @@
         "motif": "sun",
         "hue": 45
       },
-      "text": "When summoned: Heal your Nexus 2."
+      "text": "When summoned: Heal your Nexus 2.",
+      "subtypes": [
+        "mummy",
+        "beast"
+      ]
     },
     {
       "id": "beyond:natron_salts",
@@ -126,7 +133,10 @@
         "motif": "sun",
         "hue": 45
       },
-      "text": "When summoned: Create a Canopic Jar in hand."
+      "text": "When summoned: Create a Canopic Jar in hand.",
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:mummified_bull",
@@ -155,7 +165,11 @@
         "motif": "horns",
         "hue": 40
       },
-      "text": "When summoned: Heal all allies 2."
+      "text": "When summoned: Heal all allies 2.",
+      "subtypes": [
+        "mummy",
+        "beast"
+      ]
     },
     {
       "id": "beyond:embalming_house",
@@ -234,7 +248,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:mereku_2",
@@ -268,7 +285,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:mereku_3",
@@ -316,7 +336,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:sand_wraith",
@@ -332,7 +355,11 @@
       "art": {
         "motif": "spiral",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "phantom",
+        "mummy"
+      ]
     },
     {
       "id": "beyond:dune_stalker",
@@ -348,7 +375,10 @@
       "art": {
         "motif": "spiral",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:linen_wrap",
@@ -390,7 +420,10 @@
       "art": {
         "motif": "spiral",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "beyond:desert_colossus",
@@ -406,7 +439,11 @@
       "art": {
         "motif": "spiral",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "sentinel",
+        "giant"
+      ]
     },
     {
       "id": "beyond:whispering_dunes",
@@ -485,7 +522,10 @@
       "art": {
         "motif": "spiral",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:ashenti_2",
@@ -527,7 +567,10 @@
       "art": {
         "motif": "spiral",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:ashenti_3",
@@ -560,7 +603,10 @@
       "art": {
         "motif": "spiral",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "mummy"
+      ]
     },
     {
       "id": "beyond:little_obelisk",
@@ -576,7 +622,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:quarry_worker",
@@ -592,7 +641,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:chisel_and_mallet",
@@ -635,7 +687,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:great_colossus",
@@ -652,7 +707,11 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "sentinel",
+        "giant"
+      ]
     },
     {
       "id": "beyond:avenue_of_sphinxes",
@@ -729,7 +788,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:nebkhet_2",
@@ -766,7 +828,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:nebkhet_3",
@@ -799,7 +864,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:sun_acolyte",
@@ -815,7 +883,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:sunbeam",
@@ -902,7 +973,10 @@
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:noon_blaze",
@@ -1006,7 +1080,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:saphiri_2",
@@ -1047,7 +1124,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:saphiri_3",
@@ -1089,7 +1169,10 @@
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     }
   ]
 }

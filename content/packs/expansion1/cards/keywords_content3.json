@@ -32,7 +32,10 @@
       "art": {
         "motif": "claw",
         "hue": 10
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:dain_2",
@@ -74,7 +77,10 @@
         "counter": "rivals_defeated",
         "at_least": 8,
         "into": "expansion1:dain_3"
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:vessa",
@@ -121,7 +127,10 @@
       "art": {
         "motif": "maw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "expansion1:vessa_2",
@@ -176,7 +185,10 @@
         "counter": "broodlings",
         "at_least": 10,
         "into": "expansion1:vessa_3"
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "expansion1:hallam",
@@ -218,7 +230,10 @@
       "art": {
         "motif": "banner",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:hallam_2",
@@ -275,7 +290,10 @@
         "counter": "oaths",
         "at_least": 4,
         "into": "expansion1:hallam_3"
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:ebba",
@@ -317,7 +335,10 @@
       "art": {
         "motif": "banner",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "expansion1:ebba_2",
@@ -362,7 +383,10 @@
         "counter": "recruited",
         "at_least": 9,
         "into": "expansion1:ebba_3"
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     }
   ]
 }

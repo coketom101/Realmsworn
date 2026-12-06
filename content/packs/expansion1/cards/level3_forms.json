@@ -67,7 +67,10 @@
       "art": {
         "motif": "skull",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "expansion1:corwen_3",
@@ -156,7 +159,10 @@
       "art": {
         "motif": "banner",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:ilka_3",
@@ -296,7 +302,10 @@
       "art": {
         "motif": "spiral",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:severine_3",
@@ -442,7 +451,10 @@
       "art": {
         "motif": "crown",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:sola_3",
@@ -500,7 +512,10 @@
       "art": {
         "motif": "helix",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:dagny_3",
@@ -545,7 +560,10 @@
       "art": {
         "motif": "banner",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:quenna_3",
@@ -614,7 +632,10 @@
       "art": {
         "motif": "eye",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "expansion1:juniper_3",
@@ -693,7 +714,10 @@
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:tansy_3",
@@ -754,7 +778,10 @@
       "art": {
         "motif": "eye",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "expansion1:seren_3",
@@ -784,7 +811,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "blade"
+      ]
     },
     {
       "id": "expansion1:brannoc_3",
@@ -825,7 +855,10 @@
       "art": {
         "motif": "anvil",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "expansion1:oriel_3",
@@ -868,7 +901,10 @@
       "art": {
         "motif": "spiral",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:dain_3",
@@ -906,7 +942,10 @@
       "art": {
         "motif": "claw",
         "hue": 10
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:vessa_3",
@@ -963,7 +1002,10 @@
       "art": {
         "motif": "maw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "expansion1:hallam_3",
@@ -1021,7 +1063,10 @@
       "art": {
         "motif": "banner",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "expansion1:ebba_3",
@@ -1061,7 +1106,10 @@
       "art": {
         "motif": "banner",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     }
   ]
 }

@@ -23,7 +23,10 @@
       "art": {
         "motif": "banner",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:steppe_outrider",
@@ -65,7 +68,10 @@
         "motif": "claw",
         "hue": 25
       },
-      "text": "When summoned: If you have attacked this round, grant me +1|+1."
+      "text": "When summoned: If you have attacked this round, grant me +1|+1.",
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:second_wave_lancer",
@@ -109,7 +115,10 @@
       "art": {
         "motif": "blade",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:call_the_riders",
@@ -191,7 +200,10 @@
       "art": {
         "motif": "banner",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:dagny_2",
@@ -247,7 +259,10 @@
         "counter": "gallops",
         "at_least": 4,
         "into": "expansion1:dagny_3"
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "expansion1:wanted_poster",
@@ -299,7 +314,11 @@
       "art": {
         "motif": "claw",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "beast",
+        "hunter"
+      ]
     },
     {
       "id": "expansion1:snare_line",
@@ -386,7 +405,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "expansion1:quenna",
@@ -466,7 +488,10 @@
       "art": {
         "motif": "eye",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "expansion1:quenna_2",
@@ -540,7 +565,10 @@
         "counter": "bounties",
         "at_least": 6,
         "into": "expansion1:quenna_3"
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "expansion1:spare_cog",
@@ -618,7 +646,10 @@
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:gearwork_tinkerer",
@@ -643,7 +674,10 @@
       "art": {
         "motif": "anvil",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "expansion1:overclock",
@@ -731,7 +765,10 @@
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:juniper_2",
@@ -806,7 +843,10 @@
         "counter": "flurries",
         "at_least": 6,
         "into": "expansion1:juniper_3"
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     }
   ]
 }

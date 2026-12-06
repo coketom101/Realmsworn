@@ -29,7 +29,11 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct",
+    "vermin"
+   ]
   },
   {
    "id": "base:formula_student",
@@ -62,7 +66,10 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "inventor"
+   ]
   },
   {
    "id": "base:brass_turret",
@@ -92,7 +99,10 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:junkyard_tinkerer",
@@ -121,7 +131,10 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "inventor"
+   ]
   },
   {
    "id": "base:vat_homunculus",
@@ -199,7 +212,10 @@
    "art": {
     "motif": "helix",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:scrapheap_construct",
@@ -229,7 +245,10 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:arc_lancer",
@@ -270,7 +289,10 @@
    "art": {
     "motif": "helix",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:piston_brawler",
@@ -303,7 +325,10 @@
    "art": {
     "motif": "anvil",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:lexicon_automaton",
@@ -333,7 +358,10 @@
    "art": {
     "motif": "eye",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:prototype_seven",
@@ -366,7 +394,10 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:clockwork_colossus",
@@ -446,7 +477,11 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "giant",
+    "construct"
+   ]
   },
   {
    "id": "base:tune_up",
@@ -814,7 +849,11 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct",
+    "soldier"
+   ]
   },
   {
    "id": "base:gyro_scout",
@@ -844,7 +883,11 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct",
+    "hunter"
+   ]
   },
   {
    "id": "base:pressure_cannon",
@@ -874,7 +917,10 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "subtypes": [
+    "construct"
+   ]
   },
   {
    "id": "base:ward_matrix",

@@ -17,7 +17,10 @@
       "art": {
         "motif": "spiral",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:brush_apprentice",
@@ -45,7 +48,10 @@
         "motif": "spiral",
         "hue": 0
       },
-      "text": "When summoned: The spells in your hand cost 1 less."
+      "text": "When summoned: The spells in your hand cost 1 less.",
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:flowing_stroke",
@@ -125,7 +131,10 @@
       "art": {
         "motif": "spiral",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:ink_tiger",
@@ -153,7 +162,11 @@
         "motif": "maw",
         "hue": 0
       },
-      "text": "When summoned: Create a Spark in hand."
+      "text": "When summoned: Create a Spark in hand.",
+      "subtypes": [
+        "yokai",
+        "beast"
+      ]
     },
     {
       "id": "beyond:inkstone_hermitage",
@@ -236,7 +249,10 @@
       "art": {
         "motif": "spiral",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:sumi_2",
@@ -271,7 +287,10 @@
       "art": {
         "motif": "spiral",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:sumi_3",
@@ -310,7 +329,10 @@
       "art": {
         "motif": "spiral",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:taiko_apprentice",
@@ -337,7 +359,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:festival_dancer",
@@ -364,7 +389,10 @@
       "art": {
         "motif": "spiral",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:rolling_thunder",
@@ -418,7 +446,11 @@
       "art": {
         "motif": "maw",
         "hue": 10
-      }
+      },
+      "subtypes": [
+        "samurai",
+        "yokai"
+      ]
     },
     {
       "id": "beyond:thunder_gate",
@@ -470,7 +502,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:thunder_finale",
@@ -535,7 +570,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:daigo_2",
@@ -571,7 +609,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:daigo_3",
@@ -609,7 +650,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:paper_kite",
@@ -636,7 +680,11 @@
         "motif": "spiral",
         "hue": 190
       },
-      "text": "When summoned: Foresee 2."
+      "text": "When summoned: Foresee 2.",
+      "subtypes": [
+        "yokai",
+        "beast"
+      ]
     },
     {
       "id": "beyond:kite_runner",
@@ -652,7 +700,11 @@
       "art": {
         "motif": "spiral",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "yokai",
+        "beast"
+      ]
     },
     {
       "id": "beyond:updraft",
@@ -714,7 +766,10 @@
       "art": {
         "motif": "spiral",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:wind_monk",
@@ -730,7 +785,10 @@
       "art": {
         "motif": "spiral",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:gale_shrine",
@@ -826,7 +884,10 @@
       "art": {
         "motif": "spiral",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:hisoka_2",
@@ -876,7 +937,10 @@
       "art": {
         "motif": "spiral",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:hisoka_3",
@@ -937,7 +1001,10 @@
       "art": {
         "motif": "spiral",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     }
   ]
 }

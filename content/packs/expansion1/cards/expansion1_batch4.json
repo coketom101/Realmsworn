@@ -25,7 +25,10 @@
       "art": {
         "motif": "anvil",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "expansion1:kitted_veteran",
@@ -71,7 +74,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "expansion1:grindstone_cart",
@@ -194,7 +200,10 @@
       "art": {
         "motif": "anvil",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "expansion1:gilda_2",
@@ -254,7 +263,10 @@
       "art": {
         "motif": "anvil",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "expansion1:talisman",
@@ -299,7 +311,10 @@
       "art": {
         "motif": "moon",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:four_leaf_pouch",
@@ -334,7 +349,10 @@
       "art": {
         "motif": "claw",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "expansion1:hedge_charmwife",
@@ -360,7 +378,10 @@
       "art": {
         "motif": "eye",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:lucky_streak",
@@ -432,7 +453,10 @@
       "art": {
         "motif": "moon",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:peregrine_2",
@@ -508,7 +532,10 @@
       "art": {
         "motif": "moon",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:gilda_3",
@@ -570,7 +597,10 @@
       "art": {
         "motif": "anvil",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "expansion1:peregrine_3",
@@ -613,7 +643,10 @@
       "art": {
         "motif": "moon",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     }
   ]
 }

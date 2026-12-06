@@ -32,7 +32,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:shieldwall_recruit",
@@ -74,7 +77,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:dominion_drummer",
@@ -105,7 +111,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:pikeline_lancer",
@@ -136,7 +145,10 @@
    "art": {
     "motif": "blade",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:honor_guard",
@@ -168,7 +180,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "knight"
+   ]
   },
   {
    "id": "base:duel_marshal",
@@ -215,7 +230,10 @@
    "art": {
     "motif": "crown",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "knight"
+   ]
   },
   {
    "id": "base:banner_captain",
@@ -248,7 +266,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:legion_quartermaster",
@@ -277,7 +298,10 @@
    "art": {
     "motif": "anvil",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:twin_blade_adept",
@@ -310,7 +334,10 @@
    "art": {
     "motif": "blade",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "blade"
+   ]
   },
   {
    "id": "base:dominion_centurion",
@@ -328,7 +355,10 @@
    "art": {
     "motif": "crown",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:oathkeeper_knight",
@@ -361,7 +391,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "knight"
+   ]
   },
   {
    "id": "base:legion_tribune",
@@ -403,7 +436,10 @@
    "art": {
     "motif": "crown",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:grand_marshal",
@@ -476,7 +512,10 @@
    "art": {
     "motif": "crown",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:hold_the_line",
@@ -728,7 +767,10 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:line_captain",
@@ -767,7 +809,10 @@
    "art": {
     "motif": "crown",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "soldier"
+   ]
   },
   {
    "id": "base:volunteers",
@@ -835,7 +880,11 @@
    "art": {
     "motif": "anvil",
     "hue": 30
-   }
+   },
+   "subtypes": [
+    "construct",
+    "soldier"
+   ]
   }
  ]
 }

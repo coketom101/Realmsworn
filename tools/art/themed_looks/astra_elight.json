@@ -120,5 +120,11 @@
   "relic_wooden_bowl": "a simple worn wooden begging bowl filled with warm golden light",
   "relic_brimming_cup": "a golden cup brimming over with liquid light that spills down its sides",
   "relic_torn_banner": "a torn white and gold sunburst banner on a broken pole, glowing at the frayed edges"
+ },
+ "powers": {
+  "foe_novice_choir": "an emblem of choir of mending, a sickly green mending glow, an enemy war sigil, sinister and menacing",
+  "foe_templar_vanguard": "an emblem of conviction, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_aegis_paladin": "an emblem of aegis of dawn, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_radiant_tribunal": "an emblem of radiant verdict, a hostile sigil hovering above, an enemy war sigil, sinister and menacing"
  }
 }

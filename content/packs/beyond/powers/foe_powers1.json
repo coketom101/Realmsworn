@@ -1,0 +1,666 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:foe_lantern_foxes",
+   "name": "Fox Lanterns",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Light 1 Foxfire on the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "beyond:foxfire",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "beyond:foe_rain_dojo",
+   "name": "Drums in the Rain",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Beat 1 on every ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:drumbeat",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "beyond:foe_petal_court",
+   "name": "Falling Petals",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Summon two Petal Spirits.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:petal_spirit",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "beyond:foe_still_rain_kensei",
+   "name": "Still Rain",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it Iai.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:iai",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "beyond:foe_nine_tailed_matriarch",
+   "name": "Ninefold Flame",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Light 1 Foxfire on every enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "beyond:foxfire",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "beyond:foe_drone_scouts",
+   "name": "Drone Bay",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Summon a Spine Drone.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:spine_drone"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_spore_gardeners",
+   "name": "Spore Rain",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Infest a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "beyond:infest",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_hive_swell",
+   "name": "Hive Swell",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Summon a Spine Drone and grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:spine_drone"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_spore_matron",
+   "name": "Brood Bloom",
+   "rarity": "rare",
+   "text": "Elite power. When an ally dies, Infest the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:infest",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_grey_archivists",
+   "name": "Gravity Well",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: The strongest enemy gets -1|-0 for good.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_track_club",
+   "name": "Starting Gun",
+   "rarity": "common",
+   "text": "Enemy power. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "beyond:foe_student_council",
+   "name": "Council Motion",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Grant all allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "beyond:foe_mecha_club",
+   "name": "Overdrive",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "beyond:foe_psychic_club",
+   "name": "Mind Press",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: The strongest enemy gets -2|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "beyond:foe_disciplinary_committee",
+   "name": "Detention Slip",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Give a random enemy Detention.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "beyond:detention",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_arcane"
+  },
+  {
+   "id": "beyond:foe_dust_riders",
+   "name": "Stampede",
+   "rarity": "common",
+   "text": "Enemy power. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "beyond:foe_bounty_posse",
+   "name": "Wanted Poster",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Post a Bounty on the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:bounty",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "beyond:foe_rail_barons",
+   "name": "Loaded Chambers",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Load 1 Round on every ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:rounds",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "beyond:foe_snake_oil_doctor",
+   "name": "Snake Bite",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Put 1 Venom on the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "beyond:venom",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "beyond:foe_hanging_judge",
+   "name": "Quick Verdict",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "beyond:foe_graveyard_crows",
+   "name": "Murder of Crows",
+   "rarity": "common",
+   "text": "Enemy power. When an enemy dies, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "beyond:foe_fog_stalkers",
+   "name": "Feral Fog",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally, grant it Feral.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:feral",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "beyond:foe_wailing_gallery",
+   "name": "Portrait Screams",
+   "rarity": "epic",
+   "text": "Enemy power. When you summon an ally, grant it Wail.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:wail",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "beyond:foe_crimson_countess",
+   "name": "Bloodied Toast",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Drain 1 from the enemy Nexus and grant your strongest ally Lifesteal.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "beyond:foe_night_vigil",
+   "name": "Endless Vigil",
+   "rarity": "epic",
+   "text": "Elite power. When you summon an ally, grant it Vigil and +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:vigil",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "beyond:foe_scarab_swarm",
+   "name": "Scarab Tide",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Summon a Sacred Scarab.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:sacred_scarab"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "beyond:foe_tomb_masons",
+   "name": "Raised Monument",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "beyond:foe_sun_priests",
+   "name": "Noon Hymn",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Gain 1 spell mana. When you cast a spell, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "beyond:foe_undying_pharaoh",
+   "name": "Embalmed Guard",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it Deathless.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "deathless",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "beyond:foe_tomb_tax_collector",
+   "name": "Tomb Tithe",
+   "rarity": "epic",
+   "text": "Elite power. When an ally dies, a random card in the enemy's hand costs 1 more.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "tax",
+       "cards": "hand",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  }
+ ]
+}

@@ -2129,3 +2129,11 @@ styles, and fights should last 2-5 minutes instead of ending on turn one.
   100% to Ashen Road 14/24, Crown 11-12/24, Gauntlet 9-12/24, battles 3.5-5.5 rounds. Normal adventures: L1 Ashen
   Road 21/24, Crown 15/24; L15 3 stars Crown 23/24 (4-6 rounds); L30 6 stars still 24/24 in about 3 rounds.
 - Tests: tests/suites/foes.gd (8 tests); adventure_flow and run_tests enemy Nexus checks use the new numbers.
+- Every bundled pack has foes too (Thomas: "i want new content to be added to all packs"; tools/foes_packs.py):
+  Worlds Beyond 30 (five per set, decks from the set's own cards), Expansion 1 12 (six champion themes), Astralab
+  4 per pack, each with its own power and a "style" line in the set's flavour. They join every adventure's roll while
+  their pack is on; a rolled pack foe keeps the stop's own enemy beside it ("fallback") and Foes.playable uses it if
+  the pack is switched off later. Studio Champions is an exported pack, not bundled, so it has none. Foe sims at
+  level 1 match the base foes (encounters 89-96% bot wins, elites 71-78%). Tests: tests/suites/foes_packs.gd.
+- Enemy power icons: 164 painted (OpenAI low, $4.17 in the spend log): looks from tools/art/foe_power_looks.py
+  (tools/art/foe_power_looks.json for base/Expansion 1, the themed_looks set files for Worlds Beyond and Astralab).

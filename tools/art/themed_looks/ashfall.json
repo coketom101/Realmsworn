@@ -170,5 +170,12 @@
   "relic_lucky_cartridge": "a single large brass cartridge with a scratched tally of marks, glowing faintly at the tip",
   "relic_tarnished_tin_star": "a tarnished five-pointed tin star badge with a dent in it, pinned to a scrap of dark blue cloth",
   "relic_cracked_dosing_spoon": "a cracked brown glass tonic bottle with a cork, a glowing amber liquid seeping from the crack"
+ },
+ "powers": {
+  "foe_dust_riders": "an emblem of stampede, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_bounty_posse": "an emblem of wanted poster, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_rail_barons": "an emblem of loaded chambers, rising hostile sparks, an enemy war sigil, sinister and menacing",
+  "foe_snake_oil_doctor": "an emblem of snake bite, rising hostile sparks, an enemy war sigil, sinister and menacing",
+  "foe_hanging_judge": "an emblem of quick verdict, a bolt of hostile magic striking out, an enemy war sigil, sinister and menacing"
  }
 }

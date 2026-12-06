@@ -643,6 +643,8 @@ func _encounter(e, extra):
 func _foe(f, extra):
 	if not Foes.ARCHETYPES.has(str(f.get("archetype", ""))):
 		_err("archetype must be one of " + ", ".join(PackedStringArray(Foes.ARCHETYPES.keys())))
+	if f.has("style") and (typeof(f["style"]) != TYPE_STRING or str(f["style"]).length() > 120):
+		_err("style must be text of at most 120 characters")
 	var t = f.get("tiers", null)
 	if typeof(t) != TYPE_ARRAY or t.size() != 2 or not _int_range(t[0], 0, 20) or not _int_range(t[1], 0, 20) or int(t[0]) > int(t[1]):
 		_err("tiers must be [lowest, highest] adventure difficulty, 0 to 20")

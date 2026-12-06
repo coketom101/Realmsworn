@@ -351,5 +351,5 @@
 - At level 1 a few Nightmare-tier foes are near-unbeatable for bots (Blank Page decks you out with mill plus discard,
   Unending March, Teeming Dark, Long Night). They only appear in Nightmares (tiers 10-13), but watch them in the
   balance pass.
-- Foe pictures: foes reuse their cards' art; the 90 enemy power icons fall back to the generic power picture until
-  they are painted.
+- Pack foes are not exported to the .astrapack files (Astralab has no enemy line-ups or powers; tools/export_astralab.py
+  only carries cards and champions). Studio Champions (an exported pack) has no foes.

@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "astra_elight:foe_novice_choir",
+   "name": "Choir of Mending",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Heal your Nexus 1 and grant your weakest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "astra_elight:foe_templar_vanguard",
+   "name": "Conviction",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally, grant it Conviction.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:conviction_keyword",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "astra_elight:foe_aegis_paladin",
+   "name": "Aegis of Dawn",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Grant your strongest ally Barrier.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  },
+  {
+   "id": "astra_elight:foe_radiant_tribunal",
+   "name": "Radiant Verdict",
+   "rarity": "epic",
+   "text": "Elite power. When you summon an ally, grant it Valor. Round Start: Heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:valor",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_bastion"
+  }
+ ]
+}

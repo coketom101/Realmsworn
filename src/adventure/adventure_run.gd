@@ -709,7 +709,7 @@ func encounter_config():
 	var n = current_node()
 	# An event's optional fight (src/adventure/wayfarers.gd) brings its own enemy.
 	var fight = state.get("fight", {})
-	var foe = fight["enemy"] if typeof(fight) == TYPE_DICTIONARY and fight.has("enemy") else n["enemy"]
+	var foe = fight["enemy"] if typeof(fight) == TYPE_DICTIONARY and fight.has("enemy") else foes().playable(n["enemy"])
 	var adv = adventure()
 	# Adventure mutators (Nightmare and others): extra enemy powers, Nexus and card items; player curses.
 	var mut = run_mutators()

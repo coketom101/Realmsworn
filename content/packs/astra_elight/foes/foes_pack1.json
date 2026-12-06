@@ -1,0 +1,195 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "astra_elight:foe_novice_choir",
+   "name": "Novice Choir",
+   "archetype": "bastion",
+   "style": "Order of the Eternal Light: blessed knights with Barrier, healing and conviction",
+   "description": "Their hymn mends cuts as fast as you make them.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "astra_elight:foe_novice_choir"
+   ],
+   "cards": [
+    "astra_elight:elight_initiate",
+    "astra_elight:elight_initiate",
+    "astra_elight:elight_initiate",
+    "astra_elight:lamp_bearer",
+    "astra_elight:lamp_bearer",
+    "astra_elight:lamp_bearer",
+    "astra_elight:beggar_pilgrim",
+    "astra_elight:beggar_pilgrim",
+    "astra_elight:beggar_pilgrim",
+    "astra_elight:elight_shield",
+    "astra_elight:elight_shield",
+    "astra_elight:elight_shield",
+    "astra_elight:overflow",
+    "astra_elight:overflow",
+    "astra_elight:overflow",
+    "astra_elight:rally_to_the_banner",
+    "astra_elight:rally_to_the_banner",
+    "astra_elight:rally_to_the_banner",
+    "astra_elight:dawn_chorister",
+    "astra_elight:dawn_chorister",
+    "astra_elight:dawn_chorister",
+    "astra_elight:elight_inquisitor",
+    "astra_elight:elight_oracle",
+    "astra_elight:overflowing_chalice"
+   ],
+   "regions": [
+    "Order of the Eternal Light"
+   ]
+  },
+  {
+   "id": "astra_elight:foe_templar_vanguard",
+   "name": "Templar Vanguard",
+   "archetype": "bastion",
+   "style": "Order of the Eternal Light: blessed knights with Barrier, healing and conviction",
+   "description": "They grow surer with every swing.",
+   "tiers": [
+    3,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "astra_elight:foe_templar_vanguard"
+   ],
+   "cards": [
+    "astra_elight:lamp_bearer",
+    "astra_elight:lamp_bearer",
+    "astra_elight:lamp_bearer",
+    "astra_elight:aegis_adept",
+    "astra_elight:aegis_adept",
+    "astra_elight:aegis_adept",
+    "astra_elight:elight_inquisitor",
+    "astra_elight:elight_inquisitor",
+    "astra_elight:elight_oracle",
+    "astra_elight:elight_oracle",
+    "astra_elight:elight_oracle",
+    "astra_elight:elight_sacrifice",
+    "astra_elight:elight_sacrifice",
+    "astra_elight:elight_sacrifice",
+    "astra_elight:overflowing_chalice",
+    "astra_elight:overflowing_chalice",
+    "astra_elight:overflowing_chalice",
+    "astra_elight:sunburst",
+    "astra_elight:sunburst",
+    "astra_elight:sunburst",
+    "astra_elight:templar_of_the_vigil",
+    "astra_elight:templar_of_the_vigil",
+    "astra_elight:elight_blade",
+    "astra_elight:unbroken_line"
+   ],
+   "regions": [
+    "Order of the Eternal Light"
+   ]
+  },
+  {
+   "id": "astra_elight:foe_aegis_paladin",
+   "name": "Aegis Paladin",
+   "archetype": "bastion",
+   "style": "Order of the Eternal Light: blessed knights with Barrier, healing and conviction",
+   "description": "Elite. The light wraps her best knight first.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "astra_elight:foe_aegis_paladin",
+    "astra_elight:foe_templar_vanguard"
+   ],
+   "cards": [
+    "astra_elight:lamp_bearer",
+    "astra_elight:lamp_bearer",
+    "astra_elight:lamp_bearer",
+    "astra_elight:beggar_pilgrim",
+    "astra_elight:beggar_pilgrim",
+    "astra_elight:beggar_pilgrim",
+    "astra_elight:elight_divine_blessing",
+    "astra_elight:elight_divine_blessing",
+    "astra_elight:elight_divine_blessing",
+    "astra_elight:aegis_rampart",
+    "astra_elight:aegis_rampart",
+    "astra_elight:aegis_rampart",
+    "astra_elight:dawn_chorister",
+    "astra_elight:dawn_chorister",
+    "astra_elight:dawn_chorister",
+    "astra_elight:sunburst",
+    "astra_elight:sunburst",
+    "astra_elight:sunburst",
+    "astra_elight:templar_of_the_vigil",
+    "astra_elight:templar_of_the_vigil",
+    "astra_elight:elder_of_the_order",
+    "astra_elight:elder_of_the_order",
+    "astra_elight:unbroken_line",
+    "astra_elight:chrism_giant"
+   ],
+   "regions": [
+    "Order of the Eternal Light"
+   ]
+  },
+  {
+   "id": "astra_elight:foe_radiant_tribunal",
+   "name": "The Radiant Tribunal",
+   "archetype": "bastion",
+   "style": "Order of the Eternal Light: blessed knights with Barrier, healing and conviction",
+   "description": "Elite. The court of light has judged you.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "astra_elight:foe_radiant_tribunal",
+    "astra_elight:foe_templar_vanguard"
+   ],
+   "cards": [
+    "astra_elight:overflow",
+    "astra_elight:overflow",
+    "astra_elight:overflow",
+    "astra_elight:elight_inquisitor",
+    "astra_elight:elight_inquisitor",
+    "astra_elight:elight_inquisitor",
+    "astra_elight:elight_oracle",
+    "astra_elight:elight_oracle",
+    "astra_elight:elight_oracle",
+    "astra_elight:elight_sacrifice",
+    "astra_elight:elight_sacrifice",
+    "astra_elight:elight_sacrifice",
+    "astra_elight:overflowing_chalice",
+    "astra_elight:overflowing_chalice",
+    "astra_elight:overflowing_chalice",
+    "astra_elight:elight_throne",
+    "astra_elight:elight_throne",
+    "astra_elight:elder_of_the_order",
+    "astra_elight:elder_of_the_order",
+    "astra_elight:paladin_of_the_aegis",
+    "astra_elight:paladin_of_the_aegis",
+    "astra_elight:chrism_giant",
+    "astra_elight:chrism_giant",
+    "astra_elight:elight_arbiter"
+   ],
+   "regions": [
+    "Order of the Eternal Light"
+   ]
+  }
+ ]
+}

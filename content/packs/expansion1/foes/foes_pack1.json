@@ -1,0 +1,539 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "expansion1:foe_gloamglass_tricksters",
+   "name": "Gloamglass Tricksters",
+   "archetype": "hex",
+   "style": "Gloamglass Tricksters: masks, mirrors and turncoats that weaken your best unit",
+   "description": "Nothing in their camp is what it looks like.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "expansion1:foe_gloamglass_tricksters"
+   ],
+   "cards": [
+    "base:blade_initiate",
+    "base:blade_initiate",
+    "base:blade_initiate",
+    "expansion1:mask_maker",
+    "expansion1:mask_maker",
+    "expansion1:mask_maker",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:sleight_of_hand",
+    "base:sleight_of_hand",
+    "base:sleight_of_hand",
+    "expansion1:whispered_promise",
+    "expansion1:whispered_promise",
+    "expansion1:whispered_promise",
+    "base:alley_fence",
+    "base:alley_fence",
+    "base:alley_fence",
+    "expansion1:wisp_herder",
+    "expansion1:wisp_herder",
+    "expansion1:wisp_herder",
+    "base:echo_duelist",
+    "expansion1:wisp_procession",
+    "expansion1:looking_glass_lancer"
+   ]
+  },
+  {
+   "id": "expansion1:foe_mirror_masquerade",
+   "name": "Mirror Masquerade",
+   "archetype": "hex",
+   "style": "Gloamglass Tricksters: masks, mirrors and turncoats that weaken your best unit",
+   "description": "Elite. Every guest wears your face.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "expansion1:foe_mirror_masquerade",
+    "expansion1:foe_gloamglass_tricksters"
+   ],
+   "cards": [
+    "base:recruit",
+    "base:recruit",
+    "base:recruit",
+    "base:ranger",
+    "base:ranger",
+    "base:ranger",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:veil_squire",
+    "expansion1:whispered_promise",
+    "expansion1:whispered_promise",
+    "expansion1:whispered_promise",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "expansion1:courtier_of_smoke",
+    "base:storm_of_edges",
+    "expansion1:looking_glass_lancer"
+   ]
+  },
+  {
+   "id": "expansion1:foe_hornblow_warband",
+   "name": "Hornblow Warband",
+   "archetype": "legion",
+   "style": "Hornblow Warband: horns, drums and twin wardens that attack together",
+   "description": "You hear the horns long before you see them.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "expansion1:foe_hornblow_warband"
+   ],
+   "cards": [
+    "expansion1:tiptoe_courier",
+    "expansion1:tiptoe_courier",
+    "expansion1:tiptoe_courier",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "expansion1:bonecaster_apprentice",
+    "expansion1:bonecaster_apprentice",
+    "expansion1:bonecaster_apprentice",
+    "expansion1:twinholt_shieldmaiden",
+    "expansion1:twinholt_shieldmaiden",
+    "expansion1:twinholt_shieldmaiden",
+    "expansion1:warband_drummer",
+    "expansion1:warband_drummer",
+    "expansion1:warband_drummer",
+    "expansion1:wyrm_bell",
+    "expansion1:wyrm_bell",
+    "expansion1:wyrm_bell",
+    "base:bolt",
+    "base:greyhollow_sentinel",
+    "expansion1:crowds_roar"
+   ]
+  },
+  {
+   "id": "expansion1:foe_twin_wardens",
+   "name": "Twin Wardens",
+   "archetype": "legion",
+   "style": "Hornblow Warband: horns, drums and twin wardens that attack together",
+   "description": "Elite. Two shields, one wall.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "expansion1:foe_twin_wardens",
+    "expansion1:foe_hornblow_warband"
+   ],
+   "cards": [
+    "expansion1:horn_bearer",
+    "expansion1:horn_bearer",
+    "expansion1:horn_bearer",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "expansion1:steppe_outrider",
+    "expansion1:steppe_outrider",
+    "expansion1:steppe_outrider",
+    "expansion1:warband_drummer",
+    "expansion1:warband_drummer",
+    "expansion1:warband_drummer",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "expansion1:crowds_roar",
+    "expansion1:crowds_roar",
+    "expansion1:crowds_roar",
+    "expansion1:second_wave_lancer",
+    "expansion1:high_roller",
+    "expansion1:hoard_sentinel"
+   ]
+  },
+  {
+   "id": "expansion1:foe_halloway_gamblers",
+   "name": "Halloway Gamblers",
+   "archetype": "arcane",
+   "style": "Halloway Gamblers: lucky charms, knotted spells and loaded dice",
+   "description": "The house always wins, and they are the house.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "combo",
+   "powers": [
+    "expansion1:foe_halloway_gamblers"
+   ],
+   "cards": [
+    "expansion1:called_shot",
+    "expansion1:called_shot",
+    "expansion1:called_shot",
+    "expansion1:deckhand_twins",
+    "expansion1:deckhand_twins",
+    "expansion1:deckhand_twins",
+    "expansion1:fishers_gamble",
+    "expansion1:fishers_gamble",
+    "expansion1:fishers_gamble",
+    "expansion1:pike_sergeant",
+    "expansion1:pike_sergeant",
+    "expansion1:pike_sergeant",
+    "expansion1:tracker_hound",
+    "expansion1:tracker_hound",
+    "expansion1:tracker_hound",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "expansion1:bait_banner",
+    "expansion1:bait_banner",
+    "expansion1:bait_banner",
+    "expansion1:dead_or_alive",
+    "expansion1:lucky_hound",
+    "expansion1:anchor_line"
+   ]
+  },
+  {
+   "id": "expansion1:foe_loaded_dice",
+   "name": "Loaded Dice",
+   "archetype": "arcane",
+   "style": "Halloway Gamblers: lucky charms, knotted spells and loaded dice",
+   "description": "Elite. Every roll lands on your units.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "combo",
+   "powers": [
+    "expansion1:foe_loaded_dice",
+    "expansion1:foe_halloway_gamblers"
+   ],
+   "cards": [
+    "expansion1:wanted_poster",
+    "expansion1:wanted_poster",
+    "expansion1:wanted_poster",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "expansion1:called_shot",
+    "expansion1:called_shot",
+    "expansion1:called_shot",
+    "expansion1:netmender",
+    "expansion1:netmender",
+    "expansion1:netmender",
+    "expansion1:read_the_field",
+    "expansion1:read_the_field",
+    "expansion1:read_the_field",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "expansion1:bait_banner",
+    "expansion1:bait_banner",
+    "expansion1:bait_banner",
+    "base:troll",
+    "expansion1:hedge_charmwife",
+    "expansion1:anchor_line"
+   ]
+  },
+  {
+   "id": "expansion1:foe_rivetbright_guild",
+   "name": "Rivetbright Guild",
+   "archetype": "forge",
+   "style": "Rivetbright Guild: outfitted crews and marked targets",
+   "description": "Their crews are kitted out before the fight starts.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "expansion1:foe_rivetbright_guild"
+   ],
+   "cards": [
+    "expansion1:wet_ink",
+    "expansion1:wet_ink",
+    "expansion1:wet_ink",
+    "base:recruit",
+    "base:recruit",
+    "base:recruit",
+    "expansion1:ash_seal",
+    "expansion1:ash_seal",
+    "expansion1:ash_seal",
+    "expansion1:wind_up_sparrow",
+    "expansion1:wind_up_sparrow",
+    "expansion1:wind_up_sparrow",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "expansion1:gearwork_tinkerer",
+    "expansion1:gearwork_tinkerer",
+    "expansion1:gearwork_tinkerer",
+    "expansion1:inkblade_duelist",
+    "base:scribe",
+    "expansion1:doorframe_golem"
+   ]
+  },
+  {
+   "id": "expansion1:foe_seven_marks",
+   "name": "The Seven Marks",
+   "archetype": "forge",
+   "style": "Rivetbright Guild: outfitted crews and marked targets",
+   "description": "Elite. They mark a target, then they hit it.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "expansion1:foe_seven_marks",
+    "expansion1:foe_rivetbright_guild"
+   ],
+   "cards": [
+    "expansion1:wet_ink",
+    "expansion1:wet_ink",
+    "expansion1:wet_ink",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "expansion1:apprentice_fitter",
+    "expansion1:apprentice_fitter",
+    "expansion1:apprentice_fitter",
+    "expansion1:gearwork_tinkerer",
+    "expansion1:gearwork_tinkerer",
+    "expansion1:gearwork_tinkerer",
+    "expansion1:inkblade_duelist",
+    "expansion1:inkblade_duelist",
+    "expansion1:inkblade_duelist",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "base:greyhollow_sentinel",
+    "base:scribe",
+    "expansion1:kitted_veteran",
+    "expansion1:doorframe_golem"
+   ]
+  },
+  {
+   "id": "expansion1:foe_marrow_bloom",
+   "name": "Marrow Bloom",
+   "archetype": "wild",
+   "style": "Marrow Bloom: grafted growths that get bigger every season",
+   "description": "Things grow strangely where they walk.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "expansion1:foe_marrow_bloom"
+   ],
+   "cards": [
+    "base:recruit",
+    "base:recruit",
+    "base:recruit",
+    "expansion1:budding_sapling",
+    "expansion1:budding_sapling",
+    "expansion1:budding_sapling",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "base:ranger",
+    "base:ranger",
+    "base:ranger",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "expansion1:hoarfrost_shepherd",
+    "expansion1:hoarfrost_shepherd",
+    "expansion1:hoarfrost_shepherd",
+    "expansion1:mirror_glaze",
+    "expansion1:mirror_glaze",
+    "expansion1:mirror_glaze",
+    "expansion1:rootstock_guard",
+    "expansion1:tithemarket_bailiff",
+    "base:troll"
+   ]
+  },
+  {
+   "id": "expansion1:foe_turning_wheel",
+   "name": "The Turning Wheel",
+   "archetype": "wild",
+   "style": "Marrow Bloom: grafted growths that get bigger every season",
+   "description": "Elite. Every season makes their grove stronger.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "expansion1:foe_turning_wheel",
+    "expansion1:foe_marrow_bloom"
+   ],
+   "cards": [
+    "base:let_it_roar",
+    "base:let_it_roar",
+    "base:let_it_roar",
+    "expansion1:hoarfrost_shepherd",
+    "expansion1:hoarfrost_shepherd",
+    "expansion1:hoarfrost_shepherd",
+    "expansion1:mirror_glaze",
+    "expansion1:mirror_glaze",
+    "expansion1:mirror_glaze",
+    "expansion1:orchard_hound",
+    "expansion1:orchard_hound",
+    "expansion1:orchard_hound",
+    "expansion1:rootstock_guard",
+    "expansion1:rootstock_guard",
+    "expansion1:rootstock_guard",
+    "base:slagbreaker",
+    "base:slagbreaker",
+    "base:slagbreaker",
+    "base:troll",
+    "base:troll",
+    "base:cinder_ram",
+    "base:cinder_ram",
+    "base:heartwood_giant",
+    "expansion1:hundred_branch_tree"
+   ]
+  },
+  {
+   "id": "expansion1:foe_marchland_host",
+   "name": "Marchland Host",
+   "archetype": "horde",
+   "style": "Marchland Hosts: hive-folk and stone villages that turn out everyone",
+   "description": "Every village on the march sends its people.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "expansion1:foe_marchland_host"
+   ],
+   "cards": [
+    "base:lay_eggs",
+    "base:lay_eggs",
+    "base:lay_eggs",
+    "base:recruit",
+    "base:recruit",
+    "base:recruit",
+    "base:ash_guard",
+    "base:ash_guard",
+    "base:ash_guard",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:levy_captain",
+    "base:levy_captain",
+    "base:levy_captain",
+    "base:hive_tyrant",
+    "base:knight_errant",
+    "base:arena_champion"
+   ]
+  },
+  {
+   "id": "expansion1:foe_hive_keeper",
+   "name": "Hive Keeper",
+   "archetype": "horde",
+   "style": "Marchland Hosts: hive-folk and stone villages that turn out everyone",
+   "description": "Elite. Each fallen worker stings on the way out.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "expansion1:foe_hive_keeper",
+    "expansion1:foe_marchland_host"
+   ],
+   "cards": [
+    "base:recruit",
+    "base:recruit",
+    "base:recruit",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:brood_warden",
+    "base:drill_yard_sergeant",
+    "base:drill_yard_sergeant",
+    "base:drill_yard_sergeant",
+    "base:muster_horn",
+    "base:muster_horn",
+    "base:muster_horn",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:veil_squire",
+    "base:levy_captain",
+    "base:levy_captain",
+    "base:levy_captain",
+    "base:hive_tyrant",
+    "base:hive_tyrant",
+    "base:knight_errant",
+    "base:knight_errant",
+    "base:arena_champion",
+    "base:call_to_colours"
+   ]
+  }
+ ]
+}

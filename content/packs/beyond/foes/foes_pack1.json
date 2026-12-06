@@ -1,0 +1,1427 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "beyond:foe_lantern_foxes",
+   "name": "Lantern Foxes",
+   "archetype": "legion",
+   "style": "Moonward Isles: duellists, drums and foxfire that burns your units each round",
+   "description": "Fox lights bob along the shrine path, and something follows them.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_lantern_foxes"
+   ],
+   "cards": [
+    "beyond:shrine_of_lanterns",
+    "beyond:shrine_of_lanterns",
+    "beyond:shrine_of_lanterns",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:tea_house",
+    "beyond:tea_house",
+    "beyond:tea_house",
+    "beyond:wind_through_the_garden",
+    "beyond:wind_through_the_garden",
+    "beyond:wind_through_the_garden",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "beyond:lantern_procession",
+    "beyond:lantern_procession",
+    "beyond:lantern_procession",
+    "beyond:scroll_painter",
+    "beyond:scroll_painter",
+    "beyond:scroll_painter",
+    "beyond:war_drum_bearer",
+    "beyond:master_gardener",
+    "beyond:old_pine"
+   ],
+   "regions": [
+    "The Moonward Isles"
+   ]
+  },
+  {
+   "id": "beyond:foe_rain_dojo",
+   "name": "Rain Dojo",
+   "archetype": "legion",
+   "style": "Moonward Isles: duellists, drums and foxfire that burns your units each round",
+   "description": "Students who train in the downpour and never flinch.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_rain_dojo"
+   ],
+   "cards": [
+    "beyond:fox_kit",
+    "beyond:fox_kit",
+    "beyond:fox_kit",
+    "beyond:scatter_the_petals",
+    "beyond:scatter_the_petals",
+    "beyond:scatter_the_petals",
+    "beyond:shrine_of_lanterns",
+    "beyond:shrine_of_lanterns",
+    "beyond:shrine_of_lanterns",
+    "beyond:will_o_wisp",
+    "beyond:will_o_wisp",
+    "beyond:will_o_wisp",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:tea_house",
+    "beyond:tea_house",
+    "beyond:tea_house",
+    "beyond:night_watch_ambusher",
+    "beyond:night_watch_ambusher",
+    "beyond:night_watch_ambusher",
+    "beyond:old_pine",
+    "beyond:oni_drummer",
+    "beyond:wind_monk"
+   ],
+   "regions": [
+    "The Moonward Isles"
+   ]
+  },
+  {
+   "id": "beyond:foe_petal_court",
+   "name": "Thousand Petal Court",
+   "archetype": "legion",
+   "style": "Moonward Isles: duellists, drums and foxfire that burns your units each round",
+   "description": "The court dances, and every petal is a blade.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_petal_court"
+   ],
+   "cards": [
+    "beyond:blossom_dancer",
+    "beyond:blossom_dancer",
+    "beyond:blossom_dancer",
+    "beyond:sheathed_blade",
+    "beyond:sheathed_blade",
+    "beyond:sheathed_blade",
+    "beyond:taiko_apprentice",
+    "beyond:taiko_apprentice",
+    "beyond:taiko_apprentice",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:garden_apprentice",
+    "beyond:garden_apprentice",
+    "beyond:garden_apprentice",
+    "beyond:tea_house",
+    "beyond:tea_house",
+    "beyond:tea_house",
+    "beyond:wind_through_the_garden",
+    "beyond:wind_through_the_garden",
+    "beyond:wind_through_the_garden",
+    "beyond:moon_viewing_pavilion",
+    "beyond:oni_drummer",
+    "beyond:wind_monk"
+   ],
+   "regions": [
+    "The Moonward Isles"
+   ]
+  },
+  {
+   "id": "beyond:foe_still_rain_kensei",
+   "name": "Kensei of the Still Rain",
+   "archetype": "legion",
+   "style": "Moonward Isles: duellists, drums and foxfire that burns your units each round",
+   "description": "Elite. A swordmaster who waits for you to move first.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_still_rain_kensei",
+    "beyond:foe_petal_court"
+   ],
+   "cards": [
+    "beyond:fox_kit",
+    "beyond:fox_kit",
+    "beyond:fox_kit",
+    "beyond:shadow_genin",
+    "beyond:shadow_genin",
+    "beyond:shadow_genin",
+    "beyond:will_o_wisp",
+    "beyond:will_o_wisp",
+    "beyond:will_o_wisp",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:festival_dancer",
+    "beyond:kite_runner",
+    "beyond:kite_runner",
+    "beyond:kite_runner",
+    "beyond:night_watch_ambusher",
+    "beyond:night_watch_ambusher",
+    "beyond:night_watch_ambusher",
+    "beyond:oni_drummer",
+    "beyond:great_typhoon",
+    "beyond:wind_monk"
+   ],
+   "regions": [
+    "The Moonward Isles"
+   ]
+  },
+  {
+   "id": "beyond:foe_nine_tailed_matriarch",
+   "name": "Nine-Tailed Matriarch",
+   "archetype": "legion",
+   "style": "Moonward Isles: duellists, drums and foxfire that burns your units each round",
+   "description": "Elite. Her foxfire never quite goes out.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_nine_tailed_matriarch",
+    "beyond:foe_petal_court"
+   ],
+   "cards": [
+    "beyond:brush_apprentice",
+    "beyond:brush_apprentice",
+    "beyond:brush_apprentice",
+    "beyond:fox_kit",
+    "beyond:fox_kit",
+    "beyond:fox_kit",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:dojo_of_still_rain",
+    "beyond:dojo_of_still_rain",
+    "beyond:dojo_of_still_rain",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "beyond:lantern_procession",
+    "beyond:lantern_procession",
+    "beyond:lantern_procession",
+    "beyond:still_water_sentinel",
+    "beyond:still_water_sentinel",
+    "beyond:still_water_sentinel",
+    "beyond:wandering_kensei",
+    "beyond:thunder_finale",
+    "beyond:wind_monk"
+   ],
+   "regions": [
+    "The Moonward Isles"
+   ]
+  },
+  {
+   "id": "beyond:foe_drone_scouts",
+   "name": "Drone Scouts",
+   "archetype": "horde",
+   "style": "Starfall: drones, spores and strange growths from beyond the sky",
+   "description": "A buzzing picket line that tests your defences.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_drone_scouts"
+   ],
+   "cards": [
+    "beyond:hold_the_feast",
+    "beyond:hold_the_feast",
+    "beyond:hold_the_feast",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "beyond:seed_spitter",
+    "beyond:seed_spitter",
+    "beyond:seed_spitter",
+    "beyond:call_from_above",
+    "beyond:call_from_above",
+    "beyond:call_from_above",
+    "beyond:gene_sculptor",
+    "beyond:gene_sculptor",
+    "beyond:gene_sculptor",
+    "beyond:probe_technician",
+    "beyond:radiant_pilgrim",
+    "beyond:radiant_pilgrim",
+    "beyond:radiant_pilgrim",
+    "beyond:study_chamber",
+    "beyond:study_chamber",
+    "beyond:study_chamber",
+    "beyond:brute_drone",
+    "beyond:grey_attendant"
+   ],
+   "regions": [
+    "The Starfall"
+   ]
+  },
+  {
+   "id": "beyond:foe_spore_gardeners",
+   "name": "Spore Gardeners",
+   "archetype": "horde",
+   "style": "Starfall: drones, spores and strange growths from beyond the sky",
+   "description": "They plant something in everything they touch.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_spore_gardeners"
+   ],
+   "cards": [
+    "beyond:lift_up",
+    "beyond:lift_up",
+    "beyond:lift_up",
+    "beyond:probe_drone",
+    "beyond:probe_drone",
+    "beyond:probe_drone",
+    "beyond:void_larva",
+    "beyond:void_larva",
+    "beyond:void_larva",
+    "beyond:xenologist",
+    "beyond:xenologist",
+    "beyond:xenologist",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "beyond:gene_sculptor",
+    "beyond:gene_sculptor",
+    "beyond:gene_sculptor",
+    "base:obelisk",
+    "base:troll",
+    "base:troll",
+    "beyond:grey_attendant",
+    "beyond:grey_attendant",
+    "beyond:hive_sire"
+   ],
+   "regions": [
+    "The Starfall"
+   ]
+  },
+  {
+   "id": "beyond:foe_hive_swell",
+   "name": "The Hive Swell",
+   "archetype": "horde",
+   "style": "Starfall: drones, spores and strange growths from beyond the sky",
+   "description": "The hive grows a new limb every time you look.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_hive_swell"
+   ],
+   "cards": [
+    "beyond:lift_up",
+    "beyond:lift_up",
+    "beyond:lift_up",
+    "beyond:orbiting_debris",
+    "beyond:orbiting_debris",
+    "beyond:orbiting_debris",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:hull_drone",
+    "beyond:hull_drone",
+    "beyond:hull_drone",
+    "beyond:xenologist",
+    "beyond:xenologist",
+    "beyond:xenologist",
+    "beyond:probe_technician",
+    "beyond:probe_technician",
+    "beyond:probe_technician",
+    "beyond:specimen_jar",
+    "beyond:specimen_jar",
+    "beyond:specimen_jar",
+    "base:obelisk",
+    "beyond:choir_of_light",
+    "beyond:starving_maw"
+   ],
+   "regions": [
+    "The Starfall"
+   ]
+  },
+  {
+   "id": "beyond:foe_spore_matron",
+   "name": "Spore Matron",
+   "archetype": "horde",
+   "style": "Starfall: drones, spores and strange growths from beyond the sky",
+   "description": "Elite. Every death feeds her brood.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_spore_matron",
+    "beyond:foe_hive_swell"
+   ],
+   "cards": [
+    "beyond:lift_up",
+    "beyond:lift_up",
+    "beyond:lift_up",
+    "beyond:spine_drone",
+    "beyond:spine_drone",
+    "beyond:spine_drone",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "base:summit_dojo",
+    "beyond:radiant_pilgrim",
+    "beyond:radiant_pilgrim",
+    "beyond:radiant_pilgrim",
+    "beyond:study_chamber",
+    "beyond:study_chamber",
+    "beyond:study_chamber",
+    "base:obelisk",
+    "base:obelisk",
+    "beyond:grey_attendant",
+    "beyond:spore_tide",
+    "beyond:spore_tide",
+    "beyond:tidal_lurker",
+    "beyond:tidal_lurker",
+    "beyond:choir_of_light",
+    "beyond:choir_of_light"
+   ],
+   "regions": [
+    "The Starfall"
+   ]
+  },
+  {
+   "id": "beyond:foe_grey_archivists",
+   "name": "The Grey Archivists",
+   "archetype": "horde",
+   "style": "Starfall: drones, spores and strange growths from beyond the sky",
+   "description": "Elite. They study you, and you grow weaker for it.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_grey_archivists",
+    "beyond:foe_hive_swell"
+   ],
+   "cards": [
+    "base:recruit",
+    "base:recruit",
+    "base:recruit",
+    "beyond:spore_larva",
+    "beyond:spore_larva",
+    "beyond:spore_larva",
+    "beyond:star_acolyte",
+    "beyond:star_acolyte",
+    "beyond:star_acolyte",
+    "beyond:pillar_of_dawn",
+    "beyond:pillar_of_dawn",
+    "beyond:pillar_of_dawn",
+    "beyond:call_from_above",
+    "beyond:call_from_above",
+    "beyond:call_from_above",
+    "base:obelisk",
+    "base:obelisk",
+    "beyond:devour_a_star",
+    "beyond:devour_a_star",
+    "beyond:choir_of_light",
+    "beyond:choir_of_light",
+    "beyond:prime_specimen",
+    "beyond:prime_specimen",
+    "beyond:starving_maw"
+   ],
+   "regions": [
+    "The Starfall"
+   ]
+  },
+  {
+   "id": "beyond:foe_track_club",
+   "name": "Track Club",
+   "archetype": "arcane",
+   "style": "Hikari Academy: club rivals with psychic tricks, mecha frames and detention",
+   "description": "Fast, loud and very sure of themselves.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_track_club"
+   ],
+   "cards": [
+    "beyond:council_treasurer",
+    "beyond:council_treasurer",
+    "beyond:council_treasurer",
+    "beyond:defence_force_cadet",
+    "beyond:defence_force_cadet",
+    "beyond:defence_force_cadet",
+    "beyond:first_year_runner",
+    "beyond:first_year_runner",
+    "beyond:first_year_runner",
+    "beyond:psychic_novice",
+    "beyond:psychic_novice",
+    "beyond:psychic_novice",
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:hangar_mechanic",
+    "beyond:hangar_mechanic",
+    "beyond:hangar_mechanic",
+    "beyond:rooftop_promise",
+    "beyond:rooftop_promise",
+    "beyond:rooftop_promise",
+    "beyond:school_stadium",
+    "beyond:track_captain",
+    "beyond:all_together_now"
+   ],
+   "regions": [
+    "Hikari Academy"
+   ]
+  },
+  {
+   "id": "beyond:foe_student_council",
+   "name": "Student Council",
+   "archetype": "arcane",
+   "style": "Hikari Academy: club rivals with psychic tricks, mecha frames and detention",
+   "description": "The council votes, and the vote is always to win.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_student_council"
+   ],
+   "cards": [
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:rooftop_promise",
+    "beyond:rooftop_promise",
+    "beyond:rooftop_promise",
+    "beyond:shogi_club_room",
+    "beyond:shogi_club_room",
+    "beyond:shogi_club_room",
+    "beyond:assault_frame",
+    "beyond:assault_frame",
+    "beyond:assault_frame",
+    "beyond:strict_prefect",
+    "beyond:strict_prefect",
+    "beyond:strict_prefect",
+    "base:troll",
+    "base:troll",
+    "beyond:star_forward",
+    "beyond:star_forward",
+    "base:steelsworn_breaker",
+    "base:steelsworn_breaker",
+    "beyond:library_golem",
+    "beyond:library_golem",
+    "beyond:school_lockdown"
+   ],
+   "regions": [
+    "Hikari Academy"
+   ]
+  },
+  {
+   "id": "beyond:foe_mecha_club",
+   "name": "Mecha Club",
+   "archetype": "arcane",
+   "style": "Hikari Academy: club rivals with psychic tricks, mecha frames and detention",
+   "description": "Their frames are home-made and very, very loud.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_mecha_club"
+   ],
+   "cards": [
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:motion_carried",
+    "beyond:motion_carried",
+    "beyond:motion_carried",
+    "beyond:rooftop_promise",
+    "beyond:rooftop_promise",
+    "beyond:rooftop_promise",
+    "beyond:school_stadium",
+    "beyond:school_stadium",
+    "beyond:school_stadium",
+    "beyond:shogi_club_room",
+    "beyond:shogi_club_room",
+    "beyond:shogi_club_room",
+    "beyond:track_captain",
+    "beyond:track_captain",
+    "beyond:track_captain",
+    "base:troll",
+    "base:troll",
+    "beyond:all_together_now",
+    "beyond:all_together_now",
+    "beyond:library_golem",
+    "beyond:telekinetic_senior"
+   ],
+   "regions": [
+    "Hikari Academy"
+   ]
+  },
+  {
+   "id": "beyond:foe_psychic_club",
+   "name": "Psychic Club",
+   "archetype": "arcane",
+   "style": "Hikari Academy: club rivals with psychic tricks, mecha frames and detention",
+   "description": "Elite. They know where you will strike before you do.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_psychic_club",
+    "beyond:foe_mecha_club"
+   ],
+   "cards": [
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "base:duelist",
+    "base:duelist",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "beyond:hangar_mechanic",
+    "beyond:hangar_mechanic",
+    "beyond:hangar_mechanic",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "base:troll",
+    "base:troll",
+    "beyond:final_whistle",
+    "beyond:final_whistle",
+    "beyond:loop_knight",
+    "beyond:loop_knight",
+    "beyond:library_golem",
+    "beyond:library_golem",
+    "beyond:telekinetic_senior",
+    "beyond:telekinetic_senior"
+   ],
+   "regions": [
+    "Hikari Academy"
+   ]
+  },
+  {
+   "id": "beyond:foe_disciplinary_committee",
+   "name": "Disciplinary Committee",
+   "archetype": "arcane",
+   "style": "Hikari Academy: club rivals with psychic tricks, mecha frames and detention",
+   "description": "Elite. Someone always ends up in detention.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_disciplinary_committee",
+    "beyond:foe_mecha_club"
+   ],
+   "cards": [
+    "beyond:first_year_runner",
+    "beyond:first_year_runner",
+    "beyond:first_year_runner",
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:warm_up",
+    "beyond:hall_monitor",
+    "beyond:hall_monitor",
+    "beyond:hall_monitor",
+    "beyond:school_stadium",
+    "beyond:school_stadium",
+    "beyond:school_stadium",
+    "beyond:shogi_club_room",
+    "beyond:shogi_club_room",
+    "beyond:shogi_club_room",
+    "base:troll",
+    "base:troll",
+    "beyond:all_together_now",
+    "beyond:all_together_now",
+    "beyond:library_golem",
+    "beyond:library_golem",
+    "beyond:school_lockdown",
+    "beyond:school_lockdown",
+    "beyond:telekinetic_senior"
+   ],
+   "regions": [
+    "Hikari Academy"
+   ]
+  },
+  {
+   "id": "beyond:foe_dust_riders",
+   "name": "Dust Riders",
+   "archetype": "raiders",
+   "style": "Ashfall Frontier: outlaws with bounties, loaded rounds and snake venom",
+   "description": "A cloud on the horizon, then hooves.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_dust_riders"
+   ],
+   "cards": [
+    "beyond:rail_worker",
+    "beyond:rail_worker",
+    "beyond:rail_worker",
+    "beyond:town_deputy",
+    "beyond:town_deputy",
+    "beyond:town_deputy",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:blasting_shed",
+    "beyond:blasting_shed",
+    "beyond:blasting_shed",
+    "beyond:iron_bars",
+    "beyond:iron_bars",
+    "beyond:iron_bars",
+    "beyond:runaway_mine_cart",
+    "beyond:runaway_mine_cart",
+    "beyond:runaway_mine_cart",
+    "beyond:boomtown_brawler",
+    "beyond:boomtown_brawler",
+    "beyond:dead_eye_duelist",
+    "beyond:dead_eye_duelist",
+    "beyond:diamondback",
+    "beyond:posse_ride"
+   ],
+   "regions": [
+    "The Ashfall Frontier"
+   ]
+  },
+  {
+   "id": "beyond:foe_bounty_posse",
+   "name": "Bounty Posse",
+   "archetype": "raiders",
+   "style": "Ashfall Frontier: outlaws with bounties, loaded rounds and snake venom",
+   "description": "They have your picture, and they want the reward.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_bounty_posse"
+   ],
+   "cards": [
+    "beyond:greenhorn_gunslinger",
+    "beyond:greenhorn_gunslinger",
+    "beyond:greenhorn_gunslinger",
+    "beyond:shooting_gallery",
+    "beyond:shooting_gallery",
+    "beyond:shooting_gallery",
+    "beyond:iron_bars",
+    "beyond:iron_bars",
+    "beyond:iron_bars",
+    "beyond:railway_depot",
+    "beyond:railway_depot",
+    "beyond:railway_depot",
+    "beyond:snake_pit",
+    "beyond:snake_pit",
+    "beyond:snake_pit",
+    "beyond:survey_crew",
+    "beyond:survey_crew",
+    "beyond:survey_crew",
+    "beyond:trick_shooter",
+    "beyond:wild_mustang",
+    "beyond:wild_mustang",
+    "beyond:wild_mustang",
+    "beyond:dead_or_alive",
+    "beyond:trail_boss"
+   ],
+   "regions": [
+    "The Ashfall Frontier"
+   ]
+  },
+  {
+   "id": "beyond:foe_rail_barons",
+   "name": "Rail Barons",
+   "archetype": "raiders",
+   "style": "Ashfall Frontier: outlaws with bounties, loaded rounds and snake venom",
+   "description": "Every gun on the train is loaded.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_rail_barons"
+   ],
+   "cards": [
+    "beyond:light_the_fuse",
+    "beyond:light_the_fuse",
+    "beyond:light_the_fuse",
+    "beyond:powder_monkey",
+    "beyond:powder_monkey",
+    "beyond:powder_monkey",
+    "beyond:rattler",
+    "beyond:rattler",
+    "beyond:rattler",
+    "beyond:tonic_tester",
+    "beyond:tonic_tester",
+    "beyond:tonic_tester",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "base:shieldbearer",
+    "beyond:iron_bars",
+    "beyond:iron_bars",
+    "beyond:iron_bars",
+    "beyond:sluice_digger",
+    "beyond:prison_wagon",
+    "beyond:iron_horse"
+   ],
+   "regions": [
+    "The Ashfall Frontier"
+   ]
+  },
+  {
+   "id": "beyond:foe_snake_oil_doctor",
+   "name": "Snake-Oil Doctor",
+   "archetype": "raiders",
+   "style": "Ashfall Frontier: outlaws with bounties, loaded rounds and snake venom",
+   "description": "Elite. His tonic cures nothing, and his snakes bite.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_snake_oil_doctor",
+    "beyond:foe_rail_barons"
+   ],
+   "cards": [
+    "beyond:light_the_fuse",
+    "beyond:light_the_fuse",
+    "beyond:light_the_fuse",
+    "beyond:ammunition_wagon",
+    "beyond:ammunition_wagon",
+    "beyond:ammunition_wagon",
+    "beyond:greenhorn_gunslinger",
+    "beyond:greenhorn_gunslinger",
+    "beyond:greenhorn_gunslinger",
+    "beyond:rattler",
+    "beyond:rattler",
+    "beyond:rattler",
+    "beyond:horse_corral",
+    "beyond:horse_corral",
+    "beyond:horse_corral",
+    "beyond:posse_rider",
+    "beyond:posse_rider",
+    "beyond:posse_rider",
+    "beyond:railway_depot",
+    "beyond:railway_depot",
+    "beyond:railway_depot",
+    "beyond:stagecoach_guard",
+    "beyond:big_bang",
+    "beyond:prison_wagon"
+   ],
+   "regions": [
+    "The Ashfall Frontier"
+   ]
+  },
+  {
+   "id": "beyond:foe_hanging_judge",
+   "name": "The Hanging Judge",
+   "archetype": "raiders",
+   "style": "Ashfall Frontier: outlaws with bounties, loaded rounds and snake venom",
+   "description": "Elite. Court is in session, and the verdict is in.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_hanging_judge",
+    "beyond:foe_rail_barons"
+   ],
+   "cards": [
+    "beyond:ammunition_wagon",
+    "beyond:ammunition_wagon",
+    "beyond:ammunition_wagon",
+    "beyond:bounty_hunter",
+    "beyond:bounty_hunter",
+    "beyond:bounty_hunter",
+    "beyond:charmed_cobra",
+    "beyond:charmed_cobra",
+    "beyond:charmed_cobra",
+    "beyond:boomtown_brawler",
+    "beyond:boomtown_brawler",
+    "beyond:dead_eye_duelist",
+    "beyond:dead_eye_duelist",
+    "beyond:dead_eye_duelist",
+    "beyond:diamondback",
+    "beyond:diamondback",
+    "beyond:mother_lode",
+    "beyond:mother_lode",
+    "beyond:posse_ride",
+    "beyond:posse_ride",
+    "beyond:trail_boss",
+    "beyond:trail_boss",
+    "beyond:iron_horse",
+    "beyond:iron_horse"
+   ],
+   "regions": [
+    "The Ashfall Frontier"
+   ]
+  },
+  {
+   "id": "beyond:foe_graveyard_crows",
+   "name": "Graveyard Crows",
+   "archetype": "grave",
+   "style": "Gaslit Veil: crows, wailing spirits and night hunters in the fog",
+   "description": "They wait on the headstones for whatever falls.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "beyond:foe_graveyard_crows"
+   ],
+   "cards": [
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:rookery",
+    "beyond:rookery",
+    "beyond:rookery",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "beyond:candle_widow",
+    "beyond:candle_widow",
+    "beyond:candle_widow",
+    "beyond:cathedral_sentinel",
+    "beyond:cathedral_sentinel",
+    "beyond:cathedral_sentinel",
+    "beyond:gnarled_stalker",
+    "beyond:gnarled_stalker",
+    "beyond:gnarled_stalker",
+    "beyond:grieving_widow",
+    "beyond:night_watchman",
+    "beyond:turn_to_stone"
+   ],
+   "regions": [
+    "The Gaslit Veil"
+   ]
+  },
+  {
+   "id": "beyond:foe_fog_stalkers",
+   "name": "Fog Stalkers",
+   "archetype": "grave",
+   "style": "Gaslit Veil: crows, wailing spirits and night hunters in the fog",
+   "description": "Shapes in the gaslight that grow bolder as you weaken.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "beyond:foe_fog_stalkers"
+   ],
+   "cards": [
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:lab_assistant",
+    "beyond:lab_assistant",
+    "beyond:lab_assistant",
+    "beyond:nightborn_courtier",
+    "beyond:nightborn_courtier",
+    "beyond:nightborn_courtier",
+    "beyond:novice_exorcist",
+    "beyond:novice_exorcist",
+    "beyond:novice_exorcist",
+    "beyond:raven_familiar",
+    "beyond:raven_familiar",
+    "beyond:raven_familiar",
+    "beyond:rookery",
+    "beyond:rookery",
+    "beyond:rookery",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "beyond:music_box",
+    "beyond:porcelain_guard",
+    "beyond:the_reveal"
+   ],
+   "regions": [
+    "The Gaslit Veil"
+   ]
+  },
+  {
+   "id": "beyond:foe_wailing_gallery",
+   "name": "Wailing Gallery",
+   "archetype": "grave",
+   "style": "Gaslit Veil: crows, wailing spirits and night hunters in the fog",
+   "description": "The portraits scream when anything dies.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "beyond:foe_wailing_gallery"
+   ],
+   "cards": [
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:peck_the_eyes",
+    "beyond:peck_the_eyes",
+    "beyond:peck_the_eyes",
+    "beyond:silver_scratch",
+    "beyond:silver_scratch",
+    "beyond:silver_scratch",
+    "beyond:veiled_mourner",
+    "beyond:veiled_mourner",
+    "beyond:veiled_mourner",
+    "beyond:marionette",
+    "beyond:marionette",
+    "beyond:marionette",
+    "beyond:music_box",
+    "beyond:music_box",
+    "beyond:music_box",
+    "base:troll",
+    "base:troll",
+    "beyond:crimson_seneschal",
+    "beyond:pack_alpha",
+    "beyond:porcelain_guard",
+    "beyond:porcelain_guard"
+   ],
+   "regions": [
+    "The Gaslit Veil"
+   ]
+  },
+  {
+   "id": "beyond:foe_crimson_countess",
+   "name": "Crimson Countess",
+   "archetype": "grave",
+   "style": "Gaslit Veil: crows, wailing spirits and night hunters in the fog",
+   "description": "Elite. She drinks to your health, and takes it.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "beyond:foe_crimson_countess",
+    "beyond:foe_wailing_gallery"
+   ],
+   "cards": [
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:silver_scratch",
+    "beyond:silver_scratch",
+    "beyond:silver_scratch",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:novice_exorcist",
+    "beyond:novice_exorcist",
+    "beyond:novice_exorcist",
+    "beyond:raven_familiar",
+    "beyond:raven_familiar",
+    "beyond:raven_familiar",
+    "beyond:rookery",
+    "beyond:rookery",
+    "beyond:rookery",
+    "base:bolt",
+    "base:bolt",
+    "base:bolt",
+    "beyond:marionette",
+    "beyond:music_box",
+    "beyond:pack_alpha"
+   ],
+   "regions": [
+    "The Gaslit Veil"
+   ]
+  },
+  {
+   "id": "beyond:foe_night_vigil",
+   "name": "The Night Vigil",
+   "archetype": "grave",
+   "style": "Gaslit Veil: crows, wailing spirits and night hunters in the fog",
+   "description": "Elite. They have kept watch for a hundred years.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "beyond:foe_night_vigil",
+    "beyond:foe_wailing_gallery"
+   ],
+   "cards": [
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:galvanic_battery",
+    "beyond:lab_assistant",
+    "beyond:lab_assistant",
+    "beyond:lab_assistant",
+    "beyond:veiled_mourner",
+    "beyond:veiled_mourner",
+    "beyond:veiled_mourner",
+    "beyond:doll_collector",
+    "beyond:doll_collector",
+    "beyond:doll_collector",
+    "beyond:raven_familiar",
+    "beyond:raven_familiar",
+    "beyond:raven_familiar",
+    "beyond:velvet_kiss",
+    "beyond:velvet_kiss",
+    "beyond:velvet_kiss",
+    "base:bolt",
+    "beyond:night_watchman",
+    "beyond:night_watchman",
+    "beyond:night_watchman",
+    "beyond:crimson_seneschal",
+    "beyond:porcelain_guard"
+   ],
+   "regions": [
+    "The Gaslit Veil"
+   ]
+  },
+  {
+   "id": "beyond:foe_scarab_swarm",
+   "name": "Scarab Swarm",
+   "archetype": "bastion",
+   "style": "Gilded Necropolis: tomb guards that refuse to die, scarabs and the burning sun",
+   "description": "The sand moves, and it has legs.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "beyond:foe_scarab_swarm"
+   ],
+   "cards": [
+    "beyond:dawn_hymn",
+    "beyond:dawn_hymn",
+    "beyond:dawn_hymn",
+    "beyond:dune_stalker",
+    "beyond:dune_stalker",
+    "beyond:dune_stalker",
+    "beyond:embalming_house",
+    "beyond:embalming_house",
+    "beyond:embalming_house",
+    "beyond:stone_sphinx",
+    "beyond:stone_sphinx",
+    "beyond:stone_sphinx",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:tomb_sphinx",
+    "beyond:tomb_sphinx",
+    "beyond:tomb_sphinx",
+    "beyond:water_clock_keeper",
+    "beyond:water_clock_keeper",
+    "beyond:water_clock_keeper",
+    "beyond:sandstorm_sorceress",
+    "beyond:tomb_guard",
+    "beyond:seize_the_granary"
+   ],
+   "regions": [
+    "The Gilded Necropolis"
+   ]
+  },
+  {
+   "id": "beyond:foe_tomb_masons",
+   "name": "Tomb Masons",
+   "archetype": "bastion",
+   "style": "Gilded Necropolis: tomb guards that refuse to die, scarabs and the burning sun",
+   "description": "They raise a monument for every fallen guard.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "beyond:foe_tomb_masons"
+   ],
+   "cards": [
+    "beyond:hour_watcher",
+    "beyond:hour_watcher",
+    "beyond:hour_watcher",
+    "beyond:riddle_novice",
+    "beyond:riddle_novice",
+    "beyond:riddle_novice",
+    "beyond:sunbeam",
+    "beyond:sunbeam",
+    "beyond:sunbeam",
+    "beyond:whispering_dunes",
+    "beyond:whispering_dunes",
+    "beyond:whispering_dunes",
+    "beyond:water_clock_keeper",
+    "beyond:water_clock_keeper",
+    "beyond:water_clock_keeper",
+    "beyond:dune_matron",
+    "beyond:mummified_bull",
+    "beyond:mummified_bull",
+    "beyond:sarcophagus_bearer",
+    "beyond:sarcophagus_bearer",
+    "beyond:seize_the_granary",
+    "beyond:seize_the_granary",
+    "beyond:star_barge_rower",
+    "beyond:star_barge_rower"
+   ],
+   "regions": [
+    "The Gilded Necropolis"
+   ]
+  },
+  {
+   "id": "beyond:foe_sun_priests",
+   "name": "Sun Priests",
+   "archetype": "bastion",
+   "style": "Gilded Necropolis: tomb guards that refuse to die, scarabs and the burning sun",
+   "description": "Their hymn makes the noon sun burn hotter.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "beyond:foe_sun_priests"
+   ],
+   "cards": [
+    "beyond:sunbeam",
+    "beyond:sunbeam",
+    "beyond:sunbeam",
+    "beyond:cat_shrine",
+    "beyond:cat_shrine",
+    "beyond:cat_shrine",
+    "beyond:dawn_hymn",
+    "beyond:dawn_hymn",
+    "beyond:dawn_hymn",
+    "beyond:jackal_priest",
+    "beyond:jackal_priest",
+    "beyond:jackal_priest",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:tomb_guard",
+    "beyond:tomb_guard",
+    "beyond:tomb_guard",
+    "base:troll",
+    "base:troll",
+    "beyond:great_lioness",
+    "beyond:great_lioness",
+    "beyond:star_barge_rower",
+    "beyond:great_sphinx"
+   ],
+   "regions": [
+    "The Gilded Necropolis"
+   ]
+  },
+  {
+   "id": "beyond:foe_undying_pharaoh",
+   "name": "The Undying Pharaoh",
+   "archetype": "bastion",
+   "style": "Gilded Necropolis: tomb guards that refuse to die, scarabs and the burning sun",
+   "description": "Elite. His guards rise as often as they fall.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "beyond:foe_undying_pharaoh",
+    "beyond:foe_sun_priests"
+   ],
+   "cards": [
+    "beyond:hour_watcher",
+    "beyond:hour_watcher",
+    "beyond:hour_watcher",
+    "beyond:riddle_novice",
+    "beyond:riddle_novice",
+    "beyond:riddle_novice",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:water_clock_keeper",
+    "beyond:water_clock_keeper",
+    "beyond:water_clock_keeper",
+    "beyond:disc_bearer",
+    "beyond:disc_bearer",
+    "beyond:disc_bearer",
+    "beyond:tomb_guard",
+    "beyond:tomb_guard",
+    "beyond:tomb_guard",
+    "beyond:blazing_zenith",
+    "beyond:blazing_zenith",
+    "beyond:mummified_bull",
+    "beyond:seize_the_granary",
+    "beyond:seize_the_granary",
+    "beyond:star_barge_rower"
+   ],
+   "regions": [
+    "The Gilded Necropolis"
+   ]
+  },
+  {
+   "id": "beyond:foe_tomb_tax_collector",
+   "name": "Tax Collector of the Dead",
+   "archetype": "bastion",
+   "style": "Gilded Necropolis: tomb guards that refuse to die, scarabs and the burning sun",
+   "description": "Elite. Even the dead pay their dues.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "beyond:foe_tomb_tax_collector",
+    "beyond:foe_sun_priests"
+   ],
+   "cards": [
+    "beyond:hour_watcher",
+    "beyond:hour_watcher",
+    "beyond:hour_watcher",
+    "beyond:sun_acolyte",
+    "beyond:sun_acolyte",
+    "beyond:sun_acolyte",
+    "base:duelist",
+    "base:duelist",
+    "base:duelist",
+    "beyond:cat_shrine",
+    "beyond:cat_shrine",
+    "beyond:cat_shrine",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:sun_temple",
+    "beyond:counting_house",
+    "beyond:counting_house",
+    "beyond:counting_house",
+    "beyond:royal_decree",
+    "beyond:royal_decree",
+    "beyond:royal_decree",
+    "beyond:the_twelfth_hour",
+    "beyond:great_colossus",
+    "beyond:great_sphinx"
+   ],
+   "regions": [
+    "The Gilded Necropolis"
+   ]
+  }
+ ]
+}

@@ -122,5 +122,11 @@
   "relic_cracked_hourglass": "a cracked golden hourglass leaking glowing sand",
   "relic_upturned_prism": "a silver prism hanging point-up with light pouring out of it upward",
   "relic_cold_star": "a small dim star sealed in a frosted crystal globe, faint cold light"
+ },
+ "powers": {
+  "foe_star_seed_cult": "an emblem of seeded stars, figures stepping out of a dark circle, an enemy war sigil, sinister and menacing",
+  "foe_doomsayers": "an emblem of doom foretold, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_preserving_choir": "an emblem of preservation, a sickly green mending glow, an enemy war sigil, sinister and menacing",
+  "foe_petrifying_gaze": "an emblem of ash gaze, flesh turning to grey stone, an enemy war sigil, sinister and menacing"
  }
 }

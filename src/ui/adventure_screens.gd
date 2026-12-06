@@ -602,7 +602,7 @@ func node_details(n):
 	if n.get("description", "") != "":
 		lines.append(n["description"])
 	if n["type"] in ["encounter", "elite", "boss"]:
-		var foe = n["enemy"]
+		var foe = run().foes().playable(n["enemy"])
 		var deck_name = db().decks[foe["deck"]]["name"] if foe.has("deck") and db().decks.has(foe["deck"]) else "custom deck"
 		var nexus = run().enemy_base_nexus(n)
 		var grown = run().enemy_nexus_bonus(nexus)

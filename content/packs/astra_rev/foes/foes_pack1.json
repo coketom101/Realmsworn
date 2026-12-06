@@ -1,0 +1,195 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "astra_rev:foe_star_seed_cult",
+   "name": "Star-Seed Cult",
+   "archetype": "clockwork",
+   "style": "The Final Revelation: star-seed cults that petrify and outlast you",
+   "description": "They plant seeds that hatch into stranger things.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_rev:foe_star_seed_cult"
+   ],
+   "cards": [
+    "astra_rev:cinder_herald",
+    "astra_rev:cinder_herald",
+    "astra_rev:cinder_herald",
+    "astra_rev:eternal_ember",
+    "astra_rev:eternal_ember",
+    "astra_rev:eternal_ember",
+    "astra_rev:nebula_larva",
+    "astra_rev:nebula_larva",
+    "astra_rev:nebula_larva",
+    "astra_rev:sand_seer",
+    "astra_rev:sand_seer",
+    "astra_rev:sand_seer",
+    "astra_rev:turn_the_sky",
+    "astra_rev:turn_the_sky",
+    "astra_rev:turn_the_sky",
+    "astra_rev:comet_hatchling",
+    "astra_rev:comet_hatchling",
+    "astra_rev:comet_hatchling",
+    "astra_rev:void_monk",
+    "astra_rev:void_monk",
+    "astra_rev:void_monk",
+    "astra_rev:stillness_warden",
+    "astra_rev:rev_sacrificial",
+    "astra_rev:turnabout"
+   ],
+   "regions": [
+    "The Final Revelation"
+   ]
+  },
+  {
+   "id": "astra_rev:foe_doomsayers",
+   "name": "Doomsayers",
+   "archetype": "clockwork",
+   "style": "The Final Revelation: star-seed cults that petrify and outlast you",
+   "description": "Their prophecies get worse each round, and truer.",
+   "tiers": [
+    3,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_rev:foe_doomsayers"
+   ],
+   "cards": [
+    "astra_rev:nebula_larva",
+    "astra_rev:nebula_larva",
+    "astra_rev:nebula_larva",
+    "astra_rev:sand_seer",
+    "astra_rev:sand_seer",
+    "astra_rev:sand_seer",
+    "astra_rev:hourwatch_sentinel",
+    "astra_rev:hourwatch_sentinel",
+    "astra_rev:hourwatch_sentinel",
+    "astra_rev:urn_bearer",
+    "astra_rev:urn_bearer",
+    "astra_rev:urn_bearer",
+    "astra_rev:void_monk",
+    "astra_rev:void_monk",
+    "astra_rev:void_monk",
+    "astra_rev:hour_is_late",
+    "astra_rev:hour_is_late",
+    "astra_rev:hour_is_late",
+    "astra_rev:mirror_pool",
+    "astra_rev:mirror_pool",
+    "astra_rev:mirror_pool",
+    "astra_rev:rev_intervention",
+    "astra_rev:the_last_star",
+    "base:starfall_herald"
+   ],
+   "regions": [
+    "The Final Revelation"
+   ]
+  },
+  {
+   "id": "astra_rev:foe_preserving_choir",
+   "name": "Preserving Choir",
+   "archetype": "clockwork",
+   "style": "The Final Revelation: star-seed cults that petrify and outlast you",
+   "description": "Elite. Nothing they guard is allowed to end.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_rev:foe_preserving_choir",
+    "astra_rev:foe_doomsayers"
+   ],
+   "cards": [
+    "astra_rev:eternal_ember",
+    "astra_rev:eternal_ember",
+    "astra_rev:eternal_ember",
+    "astra_rev:nebula_larva",
+    "astra_rev:nebula_larva",
+    "astra_rev:nebula_larva",
+    "astra_rev:long_night",
+    "astra_rev:long_night",
+    "astra_rev:long_night",
+    "astra_rev:upside_sentinel",
+    "astra_rev:upside_sentinel",
+    "astra_rev:upside_sentinel",
+    "astra_rev:heat_death",
+    "astra_rev:heat_death",
+    "astra_rev:heat_death",
+    "astra_rev:mirror_pool",
+    "astra_rev:mirror_pool",
+    "astra_rev:mirror_pool",
+    "astra_rev:patient_doomsayer",
+    "astra_rev:patient_doomsayer",
+    "astra_rev:moon_leviathan",
+    "astra_rev:moon_leviathan",
+    "astra_rev:pillar_colossus",
+    "astra_rev:the_last_star"
+   ],
+   "regions": [
+    "The Final Revelation"
+   ]
+  },
+  {
+   "id": "astra_rev:foe_petrifying_gaze",
+   "name": "The Petrifying Gaze",
+   "archetype": "clockwork",
+   "style": "The Final Revelation: star-seed cults that petrify and outlast you",
+   "description": "Elite. Whatever it looks at turns to ash and stone.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_rev:foe_petrifying_gaze",
+    "astra_rev:foe_doomsayers"
+   ],
+   "cards": [
+    "astra_rev:eternal_ember",
+    "astra_rev:eternal_ember",
+    "astra_rev:eternal_ember",
+    "astra_rev:sand_seer",
+    "astra_rev:sand_seer",
+    "astra_rev:sand_seer",
+    "astra_rev:stone_gaze",
+    "astra_rev:stone_gaze",
+    "astra_rev:stone_gaze",
+    "astra_rev:urn_bearer",
+    "astra_rev:urn_bearer",
+    "astra_rev:urn_bearer",
+    "astra_rev:mirror_pool",
+    "astra_rev:mirror_pool",
+    "astra_rev:grey_rain",
+    "astra_rev:grey_rain",
+    "astra_rev:moon_leviathan",
+    "astra_rev:moon_leviathan",
+    "astra_rev:pillar_colossus",
+    "astra_rev:pillar_colossus",
+    "astra_rev:the_last_star",
+    "astra_rev:the_last_star",
+    "astra_rev:endtimes_titan",
+    "astra_rev:endtimes_titan"
+   ],
+   "regions": [
+    "The Final Revelation"
+   ]
+  }
+ ]
+}

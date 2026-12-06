@@ -4,7 +4,8 @@ extends RefCounted
 # different deck styles and archetypes").
 #
 # A foe: {id, name, archetype, description, tiers [lo, hi], stops ["encounter", "elite"], cards [...] or deck,
-#   personality, ai_weights, powers [...], regions [...], weight, gems, board, hand, spell_mana}.
+#   personality, ai_weights, powers [...], regions [...], weight, gems, board, hand, spell_mana, style}.
+# "style" is an optional player-facing line that replaces the archetype's (pack foes use it for their set's flavour).
 # "tiers" is the range of adventure difficulty it fits; a Nightmare adventure counts as its difficulty + 3
 # (as in map_generator.gd), so tier 10-13 foes meet only Nightmares.
 #
@@ -127,7 +128,21 @@ func enemy_with(authored, foe_id) -> Dictionary:
 	e["powers"] = powers
 	e["foe"] = foe_id
 	e["foe_rolled"] = true
+	# A foe from a content pack keeps the stop's own enemy beside it, so a run still plays if the pack is
+	# switched off later (playable()).
+	if not foe_id.begins_with("base:"):
+		var keep = authored.duplicate(true)
+		keep.erase("fallback")
+		e["fallback"] = keep
 	return e
+
+# The enemy block a battle uses: a rolled foe whose pack is no longer loaded falls back to the stop's own enemy.
+func playable(enemy) -> Dictionary:
+	if typeof(enemy) != TYPE_DICTIONARY:
+		return {}
+	if enemy.get("foe_rolled", false) and not db.foes.has(str(enemy.get("foe", ""))) and enemy.has("fallback"):
+		return enemy["fallback"]
+	return enemy
 
 # Rolls every rollable stop of `nodes` (changed in place). Returns how many stops met a foe.
 func cast(adv, nodes, seed_text) -> int:
@@ -151,4 +166,6 @@ func archetype_text(enemy) -> String:
 	var id = str(enemy.get("foe", "")) if typeof(enemy) == TYPE_DICTIONARY else ""
 	if id == "" or not db.foes.has(id):
 		return ""
+	if db.foes[id].has("style"):   # a pack foe's own line (its set's flavour on top of the archetype)
+		return str(db.foes[id]["style"])
 	return str(ARCHETYPES.get(str(db.foes[id].get("archetype", "")), ""))

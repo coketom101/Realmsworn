@@ -168,5 +168,12 @@
   "relic_fox_mask": "a white porcelain fox mask with red markings and narrow eye slits, a blue flame glowing behind one eye",
   "relic_tea_bowl": "a rustic dark tea bowl with a crack mended in gold, a wisp of steam rising",
   "relic_bonsai_shears": "a pair of old iron bonsai shears with butterfly handles and a sprig of pine caught in the blades"
+ },
+ "powers": {
+  "foe_lantern_foxes": "an emblem of fox lanterns, feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents, rising hostile sparks, an enemy war sigil, sinister and menacing",
+  "foe_rain_dojo": "an emblem of drums in the rain, feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents, rising hostile sparks, an enemy war sigil, sinister and menacing",
+  "foe_petal_court": "an emblem of falling petals, feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents, figures stepping out of a dark circle, an enemy war sigil, sinister and menacing",
+  "foe_still_rain_kensei": "an emblem of still rain, feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_nine_tailed_matriarch": "an emblem of ninefold flame, feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents, rising hostile sparks, an enemy war sigil, sinister and menacing"
  }
 }

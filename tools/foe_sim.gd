@@ -3,7 +3,8 @@ extends SceneTree
 # champions against every foe, with and without the foe's powers, and against the authored enemies of the adventures
 # in the same tiers, then reports win rate, rounds and Nexus lost per foe, per archetype and per tier.
 # godot --headless --path . -s tools/foe_sim.gd -- [battles=N] [champs=N] [level=N] [stars=N] [only=part,part]
-#     [power=story|normal|heroic] [enemy=weaker|printed] [nopowers] [authored] [out=path]
+#     [power=story|normal|heroic] [enemy=weaker|printed] [nopowers] [authored] [packs] [out=path]
+#   packs: load the bundled packs too (their foes; champions stay the base roster)
 #   battles: battles per champion per foe (default 2); champs: how many champions (default 8, spread over the roster)
 #   level / stars: the champions' level rewards and main stars 1..N (default level 1, no stars)
 #   only: foes whose id contains one of these parts; nopowers: skip the without-powers comparison
@@ -52,9 +53,13 @@ func _initialize():
 			strength = load("res://src/engine/power_fantasy.gd").enemy_strength(a.substr(6))
 	db = CardDB.new()
 	db.load_pack("res://content/base")
+	if args.has("packs"):   # the bundled packs' foes too (the champions stay the base roster)
+		var problems = preload("res://src/packs/pack_manager.gd").new("user://foe_sim_packs", "res://content/packs").load_into(db)
+		if not problems.is_empty():
+			print("pack problems: ", problems)
 	var profile = SaveSystem.new().new_profile("foe_sim")
 	prog = Progression.new(db, profile)
-	var roster = db.champions.keys()
+	var roster = db.champions.keys().filter(func(id): return id.begins_with("base:"))
 	roster.sort()
 	var champs = []
 	for i in range(champ_count):

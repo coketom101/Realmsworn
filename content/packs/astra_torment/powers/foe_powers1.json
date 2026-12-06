@@ -1,0 +1,90 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "astra_torment:foe_mourning_court",
+   "name": "Bitter Tears",
+   "rarity": "common",
+   "text": "Enemy power. Round End: Deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "astra_torment:foe_spiteful_courtiers",
+   "name": "Spite",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally, grant it Spite.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_torment:spite",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "astra_torment:foe_headsmans_block",
+   "name": "Execution",
+   "rarity": "rare",
+   "text": "Elite power. Round End: Kill each enemy with 1 Health or less.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "execute",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  },
+  {
+   "id": "astra_torment:foe_hag_queen",
+   "name": "Hag's Curse",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: A random card in the enemy's hand costs 1 more. Deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "tax",
+       "cards": "hand",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hex"
+  }
+ ]
+}

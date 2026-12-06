@@ -1,0 +1,195 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "astra_torment:foe_mourning_court",
+   "name": "Mourning Court",
+   "archetype": "hex",
+   "style": "Reign of Torment: spiteful courtiers, hexes and the headsman's axe",
+   "description": "Every tear they shed stings your Nexus.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_torment:foe_mourning_court"
+   ],
+   "cards": [
+    "astra_torment:cauldron_imp",
+    "astra_torment:cauldron_imp",
+    "astra_torment:cauldron_imp",
+    "astra_torment:bitter_courtier",
+    "astra_torment:bitter_courtier",
+    "astra_torment:bitter_courtier",
+    "astra_torment:cell_torturer",
+    "astra_torment:cell_torturer",
+    "astra_torment:cell_torturer",
+    "astra_torment:grudge",
+    "astra_torment:grudge",
+    "astra_torment:grudge",
+    "astra_torment:hall_of_grievances",
+    "astra_torment:hall_of_grievances",
+    "astra_torment:hall_of_grievances",
+    "astra_torment:hollow_jester",
+    "astra_torment:hollow_jester",
+    "astra_torment:hollow_jester",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_warden",
+    "astra_torment:death_sentence",
+    "astra_torment:grief_hound",
+    "astra_torment:torment_harvester"
+   ],
+   "regions": [
+    "Reign of Torment"
+   ]
+  },
+  {
+   "id": "astra_torment:foe_spiteful_courtiers",
+   "name": "Spiteful Courtiers",
+   "archetype": "hex",
+   "style": "Reign of Torment: spiteful courtiers, hexes and the headsman's axe",
+   "description": "Hurt them, and they hurt you back.",
+   "tiers": [
+    3,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_torment:foe_spiteful_courtiers"
+   ],
+   "cards": [
+    "astra_torment:mourning_maid",
+    "astra_torment:mourning_maid",
+    "astra_torment:mourning_maid",
+    "astra_torment:hags_familiar",
+    "astra_torment:hags_familiar",
+    "astra_torment:hags_familiar",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_warden",
+    "astra_torment:death_sentence",
+    "astra_torment:death_sentence",
+    "astra_torment:death_sentence",
+    "astra_torment:torment_inquisitor",
+    "astra_torment:torment_inquisitor",
+    "astra_torment:torment_inquisitor",
+    "astra_torment:torment_harvester",
+    "astra_torment:torment_harvester",
+    "astra_torment:velvet_curtain",
+    "astra_torment:velvet_curtain",
+    "astra_torment:coven_matron",
+    "astra_torment:coven_matron",
+    "astra_torment:torment_throne",
+    "astra_torment:torment_throne",
+    "astra_torment:curtain_call"
+   ],
+   "regions": [
+    "Reign of Torment"
+   ]
+  },
+  {
+   "id": "astra_torment:foe_headsmans_block",
+   "name": "The Headsman's Block",
+   "archetype": "hex",
+   "style": "Reign of Torment: spiteful courtiers, hexes and the headsman's axe",
+   "description": "Elite. The weak do not leave this court.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_torment:foe_headsmans_block",
+    "astra_torment:foe_spiteful_courtiers"
+   ],
+   "cards": [
+    "astra_torment:notched_axe",
+    "astra_torment:notched_axe",
+    "astra_torment:notched_axe",
+    "astra_torment:torment_acolyte",
+    "astra_torment:torment_acolyte",
+    "astra_torment:torment_acolyte",
+    "astra_torment:bitter_courtier",
+    "astra_torment:bitter_courtier",
+    "astra_torment:bitter_courtier",
+    "astra_torment:hollow_jester",
+    "astra_torment:hollow_jester",
+    "astra_torment:hollow_jester",
+    "astra_torment:torment_collector",
+    "astra_torment:torment_collector",
+    "astra_torment:torment_collector",
+    "astra_torment:torment_inquisitor",
+    "astra_torment:torment_inquisitor",
+    "astra_torment:torment_inquisitor",
+    "astra_torment:weep",
+    "astra_torment:weep",
+    "astra_torment:weep",
+    "astra_torment:coven_matron",
+    "astra_torment:hooded_brute",
+    "astra_torment:torment_throne"
+   ],
+   "regions": [
+    "Reign of Torment"
+   ]
+  },
+  {
+   "id": "astra_torment:foe_hag_queen",
+   "name": "The Hag Queen",
+   "archetype": "hex",
+   "style": "Reign of Torment: spiteful courtiers, hexes and the headsman's axe",
+   "description": "Elite. Her curses find your hand before you do.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "astra_torment:foe_hag_queen",
+    "astra_torment:foe_spiteful_courtiers"
+   ],
+   "cards": [
+    "astra_torment:hollow_jester",
+    "astra_torment:hollow_jester",
+    "astra_torment:hollow_jester",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_warden",
+    "astra_torment:torment_collector",
+    "astra_torment:torment_collector",
+    "astra_torment:torment_collector",
+    "astra_torment:weep",
+    "astra_torment:weep",
+    "astra_torment:weep",
+    "astra_torment:empty_hands",
+    "astra_torment:empty_hands",
+    "astra_torment:torment_harvester",
+    "astra_torment:torment_harvester",
+    "astra_torment:vengeful_knight",
+    "astra_torment:vengeful_knight",
+    "base:obelisk",
+    "base:obelisk",
+    "base:obelisk",
+    "astra_torment:coven_matron",
+    "astra_torment:coven_matron",
+    "astra_torment:torment_throne"
+   ],
+   "regions": [
+    "Reign of Torment"
+   ]
+  }
+ ]
+}

@@ -622,6 +622,12 @@ if os.path.exists(_LOOKS_FILE):
     with open(_LOOKS_FILE, encoding="utf-8") as _f:
         for _k, _v in json.load(_f).items():
             OBJECT_LOOKS.setdefault(_k, _v)
+# Enemy foe powers and enemy effects (tools/art/foe_power_looks.py writes it).
+_FOE_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "foe_power_looks.json")
+if os.path.exists(_FOE_LOOKS_FILE):
+    with open(_FOE_LOOKS_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
 
 MOTIF_CUES = {
     "horns": "horned beast mask motif", "sun": "radiant sunlight", "blade": "gleaming blades", "banner": "war banners",

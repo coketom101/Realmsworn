@@ -367,4 +367,3 @@
 
 ## Star powers rebuilt (2026-12-06)
 - The new stars of all 145 champions are not balanced by sims yet (overhaul Phase 3 balance pass).
-- The new star powers have no pictures yet: icons are painted after every batch is written.

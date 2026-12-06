@@ -16,6 +16,15 @@ const PANEL = NAVY
 const PANEL_LIGHT = NAVY_LIGHT
 const SKY_TOP = Color("#03061a")
 const SKY_BOTTOM = Color("#0a0b24")
+# astralab-style page parts (measured from its screens, 2026-12-06): panel rims, button boxes, fields
+const RIM = Color(0.80, 0.82, 0.92, 0.30)       # a panel's pale rim
+const BOX_FILL = Color("#0c112a")               # a quiet button or unpicked choice box
+const BOX_RIM = Color("#37406b")
+const CHOSEN_FILL = Color("#1f1f34")            # a picked choice box (warm dark under a gold rim)
+const CTA_FILL = Color("#171f48")               # START / PLAY: navy under a gold rim
+const FIELD_FILL = Color("#070a1e")
+const FIELD_RIM = Color("#2c3563")
+const READY = Color("#5fd39a")                  # the green "Ready" dot
 const GOOD = Color(0.45, 0.95, 0.60)
 const BAD = Color(1.0, 0.45, 0.45)
 const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
@@ -140,8 +149,8 @@ static func glow_box(bg, border, glow, width = 1, radius = 8, glow_size = 8):
 	s.shadow_size = glow_size
 	return s
 
-static func panel_box(radius = 12):
-	var s = box(NAVY, LINE, 1, radius)
+static func panel_box(radius = 8):
+	var s = box(Color(0.055, 0.075, 0.18, 0.88), RIM, 1, radius)
 	s.shadow_color = Color(0, 0, 0, 0.45)
 	s.shadow_size = 14
 	s.content_margin_left = 16
@@ -169,15 +178,15 @@ static func build():
 	t.set_font_size("font_size", "Button", fs(15))
 	t.set_font_size("font_size", "OptionButton", fs(14))
 	t.set_default_font_size(fs(16))
-	t.set_stylebox("normal", "Button", box(Color("#0b1436"), Color("#2a3770")))
-	t.set_stylebox("hover", "Button", glow_box(Color("#101c48"), GOLD, Color(GOLD, 0.22), 1, 8, 6))
-	t.set_stylebox("pressed", "Button", box(Color("#1d1a24"), GOLD, 2))
-	t.set_stylebox("hover_pressed", "Button", box(Color("#1d1a24"), GOLD_BRIGHT, 2))
-	t.set_stylebox("disabled", "Button", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246")))
+	t.set_stylebox("normal", "Button", box(BOX_FILL, BOX_RIM, 1, 5))
+	t.set_stylebox("hover", "Button", glow_box(Color("#121a40"), GOLD, Color(GOLD, 0.22), 1, 5, 6))
+	t.set_stylebox("pressed", "Button", box(CHOSEN_FILL, GOLD, 1, 5))
+	t.set_stylebox("hover_pressed", "Button", box(CHOSEN_FILL, GOLD_BRIGHT, 1, 5))
+	t.set_stylebox("disabled", "Button", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246"), 1, 5))
 	t.set_stylebox("panel", "PanelContainer", panel_box())
-	t.set_stylebox("normal", "OptionButton", box(Color("#0b1436"), Color("#2a3770")))
-	t.set_stylebox("hover", "OptionButton", box(Color("#101c48"), GOLD))
-	t.set_stylebox("pressed", "OptionButton", box(Color("#101c48"), GOLD))
+	t.set_stylebox("normal", "OptionButton", box(FIELD_FILL, Color(0.80, 0.82, 0.92, 0.55), 1, 4))
+	t.set_stylebox("hover", "OptionButton", box(Color("#0d1434"), GOLD, 1, 4))
+	t.set_stylebox("pressed", "OptionButton", box(Color("#0d1434"), GOLD, 1, 4))
 	t.set_stylebox("disabled", "OptionButton", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246")))
 	t.set_color("font_disabled_color", "OptionButton", Color("#4f5878"))
 	var popup = box(Color("#0a1230"), LINE_BRIGHT, 1, 6)
@@ -188,9 +197,9 @@ static func build():
 	t.set_color("font_color", "PopupMenu", TEXT)
 	t.set_color("font_hover_color", "PopupMenu", GOLD_BRIGHT)
 	for cls in ["LineEdit", "TextEdit"]:
-		t.set_stylebox("normal", cls, box(Color("#060c24"), Color("#24306a"), 1, 6))
-		t.set_stylebox("focus", cls, box(Color("#060c24"), GOLD, 1, 6))
-		t.set_stylebox("read_only", cls, box(Color("#060c24"), LINE, 1, 6))
+		t.set_stylebox("normal", cls, box(FIELD_FILL, FIELD_RIM, 1, 4))
+		t.set_stylebox("focus", cls, box(FIELD_FILL, GOLD, 1, 4))
+		t.set_stylebox("read_only", cls, box(FIELD_FILL, LINE, 1, 4))
 		t.set_color("font_color", cls, TEXT)
 		t.set_color("font_placeholder_color", cls, FAINT)
 		t.set_color("caret_color", cls, GOLD)
@@ -217,18 +226,51 @@ static func build():
 		t.set_stylebox("hover", cls, StyleBoxEmpty.new())
 		t.set_stylebox("pressed", cls, StyleBoxEmpty.new())
 		t.set_stylebox("hover_pressed", cls, StyleBoxEmpty.new())
+	# Switches (CheckButton): astralab's gold pill with a pale knob; a dark pill with a dim knob when off.
+	t.set_icon("checked", "CheckButton", switch_icon(true, true))
+	t.set_icon("unchecked", "CheckButton", switch_icon(false, true))
+	t.set_icon("checked_disabled", "CheckButton", switch_icon(true, false))
+	t.set_icon("unchecked_disabled", "CheckButton", switch_icon(false, false))
+	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		t.set_stylebox(st, "CheckButton", StyleBoxEmpty.new())
 	return t
+
+# A 36 x 20 switch drawn in code: a rounded track and a round knob (right and gold when on).
+static func switch_icon(on, enabled = true) -> ImageTexture:
+	var w = 36
+	var h = 20
+	var img = Image.create(w * 2, h * 2, false, Image.FORMAT_RGBA8)   # drawn at 2x, then halved: soft edges
+	img.fill(Color(0, 0, 0, 0))
+	var track = GOLD if on else Color("#1a2148")
+	var rim = GOLD_BRIGHT if on else Color("#46507e")
+	var knob = Color("#fbf3dc") if on else Color("#9aa3c4")
+	if not enabled:
+		track = Color(track, 0.4)
+		rim = Color(rim, 0.4)
+		knob = Color(knob, 0.5)
+	var r = h   # track radius at 2x
+	for y in range(h * 2):
+		for x in range(w * 2):
+			var cx = clamp(x, r, w * 2 - r)
+			var d = Vector2(x - cx, y - r).length()
+			if d <= r - 0.5:
+				img.set_pixel(x, y, rim if d > r - 3 else track)
+	var kc = Vector2(w * 2 - r, r) if on else Vector2(r, r)
+	for y in range(h * 2):
+		for x in range(w * 2):
+			if Vector2(x, y).distance_to(kc) <= r - 6:
+				img.set_pixel(x, y, knob)
+	img.resize(w, h, Image.INTERPOLATE_BILINEAR)
+	return ImageTexture.create_from_image(img)
 
 # ---------- styling helpers ----------
 # Engraved serif heading.
 # The title bar across the top of a screen: a dark strip with a gold hairline along its bottom.
 static func title_bar() -> StyleBoxFlat:
 	var s = StyleBoxFlat.new()
-	s.bg_color = Color(0.02, 0.03, 0.10, 0.78)
-	s.border_color = Color(GOLD, 0.35)
+	s.bg_color = Color(0.043, 0.063, 0.18, 0.92)
+	s.border_color = Color(GOLD, 0.45)
 	s.border_width_bottom = 1
-	s.corner_radius_top_left = 10
-	s.corner_radius_top_right = 10
 	s.content_margin_left = 12
 	s.content_margin_right = 12
 	s.content_margin_top = 8
@@ -238,8 +280,8 @@ static func title_bar() -> StyleBoxFlat:
 # A glass panel: dark, see-through, with a thin pale rim (gold and warmer when chosen).
 static func glass(chosen = false, radius = 10) -> StyleBoxFlat:
 	var s = StyleBoxFlat.new()
-	s.bg_color = Color(0.10, 0.08, 0.06, 0.82) if chosen else Color(0.03, 0.04, 0.12, 0.78)
-	s.border_color = Color(GOLD, 0.85) if chosen else Color(0.70, 0.76, 0.95, 0.22)
+	s.bg_color = Color(CHOSEN_FILL, 0.92) if chosen else Color(0.055, 0.075, 0.18, 0.88)
+	s.border_color = Color(GOLD, 0.9) if chosen else RIM
 	s.set_border_width_all(1)
 	s.set_corner_radius_all(radius)
 	s.shadow_color = Color(0, 0, 0, 0.35)
@@ -339,17 +381,59 @@ static func back(b):
 	var f = display(700, 3)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", fs(13))
+	b.add_theme_font_size_override("font_size", fs(12))
 	b.add_theme_color_override("font_color", Color("#aab2d4"))
-	b.add_theme_stylebox_override("normal", glow_box(Color("#081030"), Color("#2a3770"), Color(0.2, 0.3, 0.8, 0.18), 1, 6, 6))
-	b.custom_minimum_size = Vector2(120, 48) if touch else Vector2(104, 36)
+	var n = box(Color("#0f122b"), Color("#383f60"), 1, 3)
+	n.content_margin_left = 12
+	n.content_margin_right = 14
+	b.add_theme_stylebox_override("normal", n)
+	var h = n.duplicate()
+	h.border_color = GOLD
+	b.add_theme_stylebox_override("hover", h)
+	b.custom_minimum_size = Vector2(110, 46) if touch else Vector2(84, 32)
 	return b
 
 # Big call-to-action (gold border, warm glow).
+# astralab's START / PLAY: tracked serif caps on navy inside a thin gold rim, a soft glow on hover.
 static func primary(b):
-	b.add_theme_stylebox_override("normal", glow_box(Color("#1a1608"), GOLD, Color(GOLD, 0.18), 1, 8, 8))
-	b.add_theme_stylebox_override("hover", glow_box(Color("#2a210c"), GOLD_BRIGHT, Color(GOLD, 0.35), 2, 8, 12))
+	var n = glow_box(CTA_FILL, Color("#eaca7a"), Color(GOLD, 0.10), 1, 3, 6)
+	n.content_margin_left = 18
+	n.content_margin_right = 18
+	b.add_theme_stylebox_override("normal", n)
+	var h = glow_box(Color("#1f2a5e"), GOLD_BRIGHT, Color(GOLD, 0.35), 1, 3, 12)
+	h.content_margin_left = 18
+	h.content_margin_right = 18
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
 	b.add_theme_color_override("font_color", GOLD_BRIGHT)
+	b.add_theme_color_override("font_hover_color", Color("#fff0c4"))
+	var f = display(700, 4)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", fs(16))   # Cinzel draws lower case as small caps, as astralab's buttons read
+	return b
+
+# A picked / unpicked choice box (astralab's "VS BOT" and "HOTSEAT" mode boxes): serif caps in a box.
+static func choice_box(b, chosen):
+	var n = box(CHOSEN_FILL if chosen else BOX_FILL, Color("#f0d58a") if chosen else BOX_RIM, 1, 3)
+	n.content_margin_left = 18
+	n.content_margin_right = 18
+	n.content_margin_top = 12
+	n.content_margin_bottom = 12
+	if chosen:
+		n.shadow_color = Color(GOLD, 0.18)
+		n.shadow_size = 8
+	var h = n.duplicate()
+	h.border_color = GOLD_BRIGHT if chosen else GOLD
+	for st in ["normal", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("hover_pressed", h)
+	var f = display(700, 2)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", fs(16))
+	b.add_theme_color_override("font_color", GOLD_BRIGHT if chosen else TEXT)
 	return b
 
 # A 22-pixel check box icon drawn in code: a rounded outline, filled gold with a tick when checked.

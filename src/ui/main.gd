@@ -1713,7 +1713,19 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
+	if astral_page():
+		# astralab-style pages (library, battles, studio, settings...): the plain navy page, no painting
+		if background != null:
+			background.set_mood("page")
+		backdrop.show_picture("")
+		return
 	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
+
+# Pages drawn on astralab's plain navy page rather than a painting (adventure pages keep their paintings).
+const ASTRAL_PAGES = ["cards", "battles", "sandbox", "studio", "settings", "packs", "tutorials", "credits", "codex",
+	"high_scores", "cosmetics"]
+func astral_page() -> bool:
+	return screen in ASTRAL_PAGES
 
 # What the background should suit now (Backgrounds.candidates ctx).
 func backdrop_context() -> Dictionary:
@@ -4861,6 +4873,10 @@ func screenshot_setup(scenario):
 			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
 			menus.local.random_seed = false
 			menus.local.start()
+		"library_board_frames":   # astralab's Board frames switch: each unit's board tile under its card
+			show_cards()
+			cards_ui.filters["kinds"] = ["unit"]
+			cards_ui.set_board_frames(true)
 		"library_detail":
 			show_cards()
 			cards_ui.filters["kinds"] = ["champion"]

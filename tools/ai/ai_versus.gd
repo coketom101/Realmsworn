@@ -3,6 +3,9 @@ extends SceneTree
 # two levels of the new AI, over the base starter decks with seats swapped every other game.
 # godot --headless --path . -s tools/ai/ai_versus.gd -- <new_level> <old_level> [games=60] [style=midrange] [old|new]
 #   last argument "new": the second side is the new AI too (compare levels or personalities: style2=<style>).
+#   seed=<n>: first game seed (default 100), for another sample of games.
+#   a=<script>: the first side is that AI script (a control run: the same script on both sides).
+#   vs=<script>: the second side is that AI script instead (a frozen copy of the AI before a change, say).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -56,7 +59,19 @@ func _initialize():
 	for a in args:
 		if a.begins_with("style2="):
 			style2 = a.substr(7)
-	var r = duel(db, func(): return AIPlayer.new(style, a_level), func(): return AIPlayer.new(style2, b_level) if b_new else LegacyAI.new(style2, b_level), games)
+	var other = AIPlayer if b_new else LegacyAI
+	for a in args:
+		if a.begins_with("vs="):
+			other = load(a.substr(3))
+	var first_seed = 100
+	for a in args:
+		if a.begins_with("seed="):
+			first_seed = int(a.substr(5))
+	var mine = AIPlayer
+	for a in args:
+		if a.begins_with("a="):
+			mine = load(a.substr(2))
+	var r = duel(db, func(): return mine.new(style, a_level), func(): return other.new(style2, b_level), games, first_seed)
 	print("new %s (%s) vs %s %s (%s): %d - %d, draws %d, illegal %d, avg rounds %.1f, %d ms, %.2f ms/decision" % [a_level, style,
 		"new" if b_new else "old", b_level, style2, r["a"], r["b"], r["draws"], r["illegal"], float(r["rounds"]) / games, r["ms"], float(r["ms"]) / max(1, r["decisions"])])
 	quit()

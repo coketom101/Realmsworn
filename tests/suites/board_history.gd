@@ -44,7 +44,8 @@ func test_history_button_and_panel():
 	var panels = ui.screen_root.find_children("BattleHistory", "", true, false)
 	check(not panels.is_empty() and panels[-1].visible, "the button opens the panel")
 	check(not panels[-1].find_children("HistoryRow", "", true, false).is_empty(), "with a row per thing that happened")
-	var with_card = panels[-1].find_children("HistoryRow", "", true, false).filter(func(r): return r.has_meta("zoom_card"))
+	# Sibling rows share a name, so Godot renames all but one: look at every row panel, not only the one still named HistoryRow.
+	var with_card = panels[-1].find_children("*", "PanelContainer", true, false).filter(func(r): return r.has_meta("zoom_card"))
 	check(not with_card.is_empty(), "rows open their card")
 	ui.toggle_board_history()
 	check(not ui.board_history_open, "and closes it")

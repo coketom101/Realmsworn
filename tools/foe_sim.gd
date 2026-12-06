@@ -9,6 +9,8 @@ extends SceneTree
 #   level / stars: the champions' level rewards and main stars 1..N (default level 1, no stars)
 #   only: foes whose id contains one of these parts; nopowers: skip the without-powers comparison
 #   authored: also play the authored encounter/elite enemies of the base adventures (the old enemies) per tier
+#   ai=easy|normal|hard: the enemy AI level (default normal); player_ai=<script> / enemy_ai=<script>: another AI
+#   script for that side (e.g. a frozen copy of the old AI, to measure an AI change with the player bot held still)
 # The enemy's Nexus is the usual authored Nexus of its tier (TIER_NEXUS) times AdventureRun.NEXUS_MULT for its stop.
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -25,6 +27,9 @@ var db
 var prog
 var power = "base:power_story"
 var strength = 0.85
+var enemy_level = "normal"
+var player_script = AIPlayer
+var enemy_script = AIPlayer
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -51,6 +56,12 @@ func _initialize():
 			power = "base:power_" + a.substr(6)
 		elif a.begins_with("enemy="):
 			strength = load("res://src/engine/power_fantasy.gd").enemy_strength(a.substr(6))
+		elif a.begins_with("ai="):
+			enemy_level = a.substr(3)
+		elif a.begins_with("player_ai="):
+			player_script = load(a.substr(10))
+		elif a.begins_with("enemy_ai="):
+			enemy_script = load(a.substr(9))
 	db = CardDB.new()
 	db.load_pack("res://content/base")
 	if args.has("packs"):   # the bundled packs' foes too (the champions stay the base roster)
@@ -128,6 +139,17 @@ func _initialize():
 			var line = "%-26s %2d foes: win %5.1f  rounds %4.1f  lost %4.0f%%" % [k, acc["n"], acc["win"] / acc["n"], acc["rounds"] / acc["n"], acc["lost"] / acc["n"]]
 			lines.append("    " + line)
 			print(line)
+	var all_n = 0
+	var all_win = 0.0
+	var all_rounds = 0.0
+	for k in by_arch:
+		all_n += by_arch[k]["n"]
+		all_win += by_arch[k]["win"]
+		all_rounds += by_arch[k]["rounds"]
+	var overall = "overall %d foes: win %5.1f  rounds %4.1f" % [all_n, all_win / max(1, all_n), all_rounds / max(1, all_n)]
+	lines.append("")
+	lines.append(overall)
+	print(overall)
 	if out_path != "":
 		var fo = FileAccess.open(out_path, FileAccess.WRITE)
 		fo.store_string("\n".join(PackedStringArray(lines)) + "\n")
@@ -171,7 +193,7 @@ func _play_all(champs, players, enemy, battles) -> Dictionary:
 		for i in range(battles):
 			var g = Combat.new(db, 9000 + i * 131 + games * 17)
 			g.setup({"power_fantasy": power, "enemy_strength": strength, "player": players[c].duplicate(true), "enemy": enemy.duplicate(true)})
-			var bots = [AIPlayer.new("midrange", "normal"), AIPlayer.new(enemy.get("personality", "midrange"), "normal")]
+			var bots = [player_script.new("midrange", "normal"), enemy_script.new(enemy.get("personality", "midrange"), enemy.get("ai_level", enemy_level))]
 			var steps = 0
 			while g.phase != "over" and g.error == "" and steps < 3000:
 				steps += 1

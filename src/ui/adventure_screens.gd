@@ -318,6 +318,15 @@ func _deck_row(line):
 	n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hover(bar, "%s (%d): %s" % [line["name"], line["cost"], data.get("text", "")])
 	bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	# A tap (or click) on a deck row opens the card full size (card_zoom.gd); right-click works as on any card.
+	bar.set_meta("zoom_card", line["id"])
+	bar.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				bar.set_meta("press_at", e.position)
+			elif bar.has_meta("press_at") and e.position.distance_to(bar.get_meta("press_at")) < 12.0:
+				bar.remove_meta("press_at")
+				ui.open_card_zoom(ui._card_info(line["id"])))
 	return bar
 
 func deck_summary():
@@ -1088,6 +1097,7 @@ func show_shop():
 			shown[deck[i]] = true
 			var b = ui._add_button(flow, "%s  x%d" % [db().cards[deck[i]]["name"], deck.count(deck[i])], _on_remove.bind(i))
 			UITheme.chip(b, false)
+			b.set_meta("zoom_card", deck[i])   # right-click or hold-and-let-go shows the card full size
 			b.disabled = run().why_cannot_remove(i) != ""
 			# the card itself pops up beside the chip, as for the wares (the Details panel may be put away)
 			b.mouse_entered.connect(ui._show_inspect.bind(CardView.card_info(db(), deck[i]), b, ui._card_info(deck[i])))

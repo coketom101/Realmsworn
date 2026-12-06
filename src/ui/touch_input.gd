@@ -48,6 +48,8 @@ var _last_pos = Vector2.ZERO
 var _last_usec = 0
 var _gliding = false
 var test_under = null        # tests (outside the scene tree): the control a press lands on
+var card_view_at = Callable()   # main.zoom_at: letting go of a long-press on a card opens the full card view
+var _armed = false           # a long-press fired and the finger has not moved away since
 var _blocked = ""            # "h" or "v": the control under the finger drags along that axis itself (sliders, text boxes)
 
 static func is_touch() -> bool:
@@ -145,18 +147,23 @@ func _input(event):
 		if event.pressed:
 			hide_tip()
 			_down = true
+			_armed = false
 			_start = event.position
 			_held = 0.0
 			set_process(true)
 		else:
 			_down = false
 			set_process(false)
-	elif event is InputEventScreenDrag and event.index == 0 and _down:
+			if _armed:
+				release_long_press(event.position)
+	elif event is InputEventScreenDrag and event.index == 0 and (_down or _armed):
 		if event.position.distance_to(_start) > MOVE_SLOP:
 			_down = false
+			_armed = false   # held, then dragged (a unit to the lane): no card view
 			set_process(false)
 	elif event is InputEventScreenTouch and event.index > 0:
 		_down = false   # a second finger: a gesture, not a long-press
+		_armed = false
 		set_process(false)
 
 func _process(delta):
@@ -174,6 +181,18 @@ func _process(delta):
 		if c == null:
 			c = control_at(get_tree().root, _start)
 		long_press(c, _start)
+		_armed = true
+
+# The finger comes up after a long-press without having moved: a card under it opens in the full card view (the
+# hover preview the long-press showed stays a quick look while the finger is down). Returns true when one opened.
+func release_long_press(pos) -> bool:
+	_armed = false
+	if not card_view_at.is_valid():
+		return false
+	if card_view_at.call(pos):
+		hide_tip()
+		return true
+	return false
 
 # ---------- drag to scroll ----------
 # Handles the mouse events Godot makes from a finger (device DEVICE_ID_EMULATION). Returns true when the event

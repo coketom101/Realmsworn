@@ -1697,3 +1697,29 @@ only showed a small tag when a unit gained it; nothing showed when it did its jo
 - tools/keyword_moments_frames.gd records a fight with Barrier, Tough, Overwhelm, Lifesteal, Quick Attack, Double
   Attack and Fury as PNG frames. Tests: tests/suites/keyword_moments.gd.
 - Does not touch the paused Volley blade work (branch claude/project-thread-el42wk): that adds its own steps.
+## Full card view, champion levels on one view, living cards (thread "Add animated cards and full card view", 2026-12-06)
+Thomas asked for animated cards, a way to look at any card full size everywhere, and champion cards that show all
+their levels on one view.
+- Full card view (src/ui/card_zoom.gd): right-click any card (mouse), or hold a finger on it and let go without
+  moving (touch; the hold still shows the quick hover preview, and a hold that turns into a drag stays a drag), on
+  every screen: battle hand and board, deck lists, shop, rewards, drafts, removal, collection, champion page, Codex.
+  main.zoom_at finds the topmost card under the pointer whatever its mouse filter (CardZoom.card_at, cards clipped
+  out of a scroll list don't count); rows that only name a card carry meta "zoom_card" (run panel deck rows, which
+  also open on a tap, and the removal chips). One card: a big card (420x588) with its type line, rules text,
+  keyword boxes (icons), rules reminders, flavour and Related cards (cards its rules create or summon; they open in
+  the same view and Back returns). Esc, right-click, a tap on the dark backdrop or CLOSE shut it; the phone back
+  gesture presses CLOSE. Battle hover panels say how to open it.
+- Champion levels (src/content/card_forms.gd chain/root_of/label): every form side by side, "LEVEL 2 · Apex Hunter"
+  above each, how it is reached under it; pick a form to read its keywords below. Any form opens the whole chain;
+  forms reached from a champion's own card belong to that chain first (Oren's masks, Rosalind's stances). A board
+  unit's live stats and gained keywords show on its own form.
+- Living cards (src/ui/card_shine.gd): a ColorRect with a canvas shader over the card (no per-frame redraw of the
+  card): a foil band sweeps the picture every 4.5-7 s (rainbow on epic and legendary), champion frames breathe in
+  gold, sparks drift up through champion and legendary pictures. The big card in the full view always shines, its
+  picture drifts inside the frame and follows the mouse (CardWidget.art_zoom/art_pan), and the foil follows the
+  pointer. Settings > Display "Living cards": Every card / Champions and rare cards (default) / Off; Reduce motion
+  keeps the glow only. Cards make the layer in _ready (on screen), so tests and off-screen lists stay light.
+  main._card_info now carries "rarity". Board tiles keep their keyword looks and get no shine.
+- No art, no AI spend. Tools: tools/card_zoom_shot.gd -- <screenshot scenario> <card id|under|none> <out.png> [WxH]
+  [frames] ("under" right-clicks the first card through the real input path; frames N saves N pictures 0.4 s apart).
+- Tests: tests/suites/card_zoom.gd.

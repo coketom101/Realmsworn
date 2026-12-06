@@ -257,6 +257,8 @@ func _display(v):
 	ui._add_button(art_row, "Reload art", menus.reload_art).tooltip_text = "Look for new pictures without restarting"
 	var bg = _toggle(v, "backgrounds", "Painted backgrounds", "Painted scenes behind menus, maps and battles, chosen by adventure and region. Off shows the starfield only.")
 	bg.toggled.connect(func(_on): ui.update_backdrop())
+	_choices(v, "Living cards", "card_motion", SettingsModel.CHOICES["card_motion"])
+	_hint(v, "Light sweeps across card pictures, champion frames glow and sparks drift up through them. Reduce motion keeps the glow and stops the rest. Right-click a card, or hold a finger on it and let go, to see it full size with every keyword explained and every champion level.")
 
 func _sound(v):
 	UITheme.caption(ui._add_label(v, "VOLUME", 13))

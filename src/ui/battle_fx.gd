@@ -182,10 +182,19 @@ static func plan(before, after, events, level):
 			out.append({"anim": "draw", "at": 0.1 + k * 0.12, "index": i, "side": 0, "fly": full})
 			k += 1
 	# mana: spent gems fade out, refilled and new gems light up
+	# (a new round refills them one gem after another, once its banner is up)
+	var new_round = int(after.get("round", 0)) > int(before.get("round", 0)) and int(after.get("round", 0)) > 0
 	if before.has("mana") and after.has("mana"):
 		for p in range(2):
 			if before["mana"][p] != after["mana"][p]:
-				out.append({"anim": "mana", "at": after_cast, "side": p, "from": before["mana"][p], "to": after["mana"][p]})
+				out.append({"anim": "mana", "at": max(after_cast, 0.35) if new_round else after_cast, "side": p,
+					"from": before["mana"][p], "to": after["mana"][p], "refill": new_round and full})
+	# the attack token pops on the side that holds it this round
+	if new_round:
+		var toks = after.get("token", [false, false])
+		for p in range(2):
+			if toks[p]:
+				out.append({"anim": "token", "at": 0.3, "side": p})
 	# champion level-ups: once the blows that caused them have landed, the card flips over to its new form
 	# (from: the face it showed before; a chain of forms in one move flips once, from the first to the last)
 	var flipped = {}
@@ -383,7 +392,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						origin_used = true
 						_arrive_from(layer, w, origin["rect"], at)
 					else:
-						_arrive(w, s["side"], s.get("fly", false), at)
+						_arrive(w, s["side"], s.get("fly", false), at, layer)
 			"death":
 				if old_rects.has(s["uid"]) and make_card.is_valid():
 					var r = old_rects[s["uid"]]
@@ -426,7 +435,11 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			"mana":
 				var mw = more.get("mana", [null, null])[s["side"]]
 				if is_instance_valid(mw):
-					mw.play_mana(s["from"], s["to"], at)
+					mw.play_mana(s["from"], s["to"], at, s.get("refill", false))
+			"token":
+				var tw = more.get("token", [null, null])[s["side"]]
+				if is_instance_valid(tw):
+					tw.pop_token(at)
 			"clash":
 				var wa = widgets.get(s["a"])
 				var wb = widgets.get(s["b"])
@@ -684,19 +697,30 @@ static func _shake(w, at, strength = 1.0):
 		t.tween_property(w, "position", home + Vector2(dx * strength, 0), 0.04)
 	t.tween_property(w, "position", home, 0.05)
 
-static func _arrive(w, side, fly, at):
+static func _arrive(w, side, fly, at, layer = null):
 	var home = w.position
 	w.modulate.a = 0.0
 	w.pivot_offset = w.size / 2
 	var t = _tween(w)
 	t.tween_interval(at)
 	if fly:
-		w.position = home + Vector2(0, 110 if side == 0 else -110)
-		w.scale = Vector2(0.7, 0.7)
+		# a card put on the table is dropped onto it: it comes in large, as if lifted towards you, falls faster as
+		# it nears the table, and lands with a thump of dust (the enemy's from their side, so you see each play land)
+		w.position = home + Vector2(0, 46 if side == 0 else -46)
+		w.scale = Vector2(1.32, 1.32)
+		w.z_index = 6
+		t.tween_property(w, "modulate:a", 1.0, 0.08)
 		t.set_parallel(true)
-		t.tween_property(w, "position", home, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(at)
-		t.tween_property(w, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(at)
-		t.tween_property(w, "modulate:a", 1.0, 0.18).set_delay(at)
+		t.tween_property(w, "position", home, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_property(w, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.chain().tween_callback(func():
+			w.z_index = 0
+			if layer != null and is_instance_valid(layer) and is_instance_valid(w):
+				var c = w.get_global_rect().get_center()
+				_burst(layer, c + Vector2(0, w.size.y * 0.3 * (1 if side == 0 else -1)), Color(0.75, 0.82, 1.0) if side == 0 else Color(1.0, 0.72, 0.6), 0.0, 1.0)
+				_quake(layer.get_parent(), 2.0, 0.0))
+		t.chain().tween_property(w, "scale", Vector2(1.05, 0.95), 0.05)
+		t.chain().tween_property(w, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:
 		t.tween_property(w, "modulate:a", 1.0, 0.22)
 

@@ -248,6 +248,10 @@ func _draw_stack():
 			var enemy = item["player"] != 0
 			var x = top.get_global_rect().get_center().x + (i - (host.game.stack.size() - 1) / 2.0) * 60.0
 			var from = Vector2(x, top.get_global_rect().position.y - 18) if enemy else Vector2(x, bottom_y)
+			var sv = host.get("stack_view")
+			if sv != null and is_instance_valid(sv) and sv.card_point(i) != Vector2.ZERO:
+				from = sv.card_point(i)   # from the spell's card on the stack, which shows its name
+				named = true
 			var to = tw.get_global_rect().get_center()
 			var col = COL_ENEMY_SPELL if enemy else COL_AIM
 			_arrow(from - global_position, to - global_position, col)

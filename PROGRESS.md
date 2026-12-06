@@ -1731,3 +1731,24 @@ their levels on one view.
 - Why music cut off: (1) many tracks had silence at their ends (Medieval: Battle 7.6 s, several 1-2 s), so loops went quiet and jumped; (2) a fast screen change could let an old fade-out tween stop the track that had just started on the same player; (3) after a victory/defeat stinger on a screen that stays (a battle's result, a finished run) nothing played.
 - Fixes: tools/music/loop_points.py writes `start` / `loop_end` per track; MusicPlayer loops tracks itself with a 1.2 s crossfade before loop_end back to loop_offset/start (and restarts at once if a track ends first), keeps one fade tween per player and kills it before reuse, and emits stinger_ended so main.music_request hands back to the map or menu music ("after:<key>").
 - Checks: tests/suites/music_flow.gd (loop points, looping, stinger hand-back, every menu screen and run stop has a track that loads), tests/suites/region_music.gd (every region's battles play its own battle music). tools/music_check.gd plays the playtest route in the real game (Dummy audio plays in real time) and reports every stretch over 2 s without music; `loops` jumps every track to just before its loop point and listens through the loop.
+
+## PoC look and feel, part 3: stack, plays, rounds, opening hand, result (2026-12-06, thread "Match the Path of Champions look and feel")
+Gap list items 6-10 (docs/designs/poc_feel_gap_list.md).
+- Spell stack on the table: src/ui/stack_view.gd shows the spells waiting to resolve as cards at the right end of
+  the lanes, newest on top (it resolves first), each glowing in its owner's colour, the top one pulsing. The aim
+  layer's stack arrows (aim_layer._draw_stack) now start from those cards (StackView.card_point). main.stack_view
+  is built in _build_overlays while game.stack is not empty. Screenshot scenario "stack".
+- Plays land: a card put on the table (both sides, not from your hand) drops onto it large, falls faster as it
+  nears the table and lands with dust and a small shake (BattleFx._arrive; your own plays already flew from the
+  hand with a thump).
+- Round start: on a new round BattleFx.plan marks the mana steps "refill" (full effects; once the banner is up)
+  and the gems light one after another (HudWidgets.gem_t); a "token" step pops the attack token of the side that
+  holds it (HudWidgets.pop_token; main passes token_widgets in `more`).
+- Opening hand: the cards lie flat side by side (no fan), with an OPENING HAND heading and a caption counting the
+  cards going back; each picked card carries a SwapMark (dark veil, turning arrows, SWAP). src/ui/table_moments.gd.
+  Screenshot scenario "mulligan_swap".
+- Result: TableMoments.ResultScreen replaces the VICTORY/DEFEAT label: a veil over the table, a crest (crown and
+  rays for a win, a broken blade for a loss), the word and a line on how it went (TableMoments.result_of). It never
+  takes clicks; the finishing blow still holds it back (main.result_banner). The "victory" screenshot scenario now
+  plays the battle on the engine and draws once (redrawing after every move ran out of memory).
+- Tests: tests/suites/poc_battle_feel.gd.

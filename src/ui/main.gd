@@ -38,6 +38,8 @@ const UndoGuard = preload("res://src/ui/undo_guard.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleMenu = preload("res://src/ui/battle_menu.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
+const StackView = preload("res://src/ui/stack_view.gd")
+const TableMoments = preload("res://src/ui/table_moments.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
@@ -1837,6 +1839,7 @@ func _bar_button(parent, text, callback):
 # The top edge stays clear like a card table: the gear menu and Take back on the left (BattleMenu), the battle's
 # name and its rule chips in the middle, Skip and the battle speed on the right.
 var battle_menu_open = false
+var stack_view = null   # StackView while spells wait to resolve
 var battle_menu_game = null   # the battle the open menu belongs to (a new battle starts with it closed)
 
 func toggle_battle_menu():
@@ -2236,6 +2239,10 @@ func _build_overlays():
 	screen_root.add_child(aim)
 	if _my_choice():
 		_choice_panel(overlay)
+	stack_view = null
+	if not game.stack.is_empty():
+		stack_view = StackView.new().setup(self, game, ME)   # spells waiting, as cards (the aim layer draws their arrows)
+		overlay.add_child(stack_view)
 	inspect_panel = Control.new()
 	inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inspect_panel.visible = false
@@ -2271,19 +2278,12 @@ func _build_overlays():
 		var st = _add_label(ss, state_text(), 12)
 		st.custom_minimum_size.x = 510
 	if game.phase == "over":
-		var banner = _add_label(overlay, "VICTORY" if game.winner == ME else ("DRAW" if game.winner == 2 else "DEFEAT"), 72)
-		UITheme.heading(banner, 72, UITheme.GOLD_BRIGHT if game.winner == ME else Color(0.85, 0.55, 0.55), 14, 900)
-		banner.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-		banner.add_theme_constant_override("outline_size", 10)
-		banner.add_theme_color_override("font_shadow_color", Color(UITheme.GOLD, 0.35) if game.winner == ME else Color(0, 0, 0, 0.5))
-		banner.add_theme_constant_override("shadow_outline_size", 24)
-		banner.position = Vector2(_content_w() - RIGHT_W - 10 - _table_w(), 300)
-		banner.size = Vector2(_table_w(), 100)
-		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		banner.pivot_offset = banner.size / 2
+		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
+		var area = Rect2(_content_w() - RIGHT_W - 10 - _table_w(), 0, _table_w(), max(600.0, size.y))
+		var banner = TableMoments.ResultScreen.new().setup(TableMoments.result_of(game, ME), area)
+		overlay.add_child(banner)
 		if effects_level() != "off":
-			banner.scale = Vector2(0.8, 0.8) if effects_level() == "full" else Vector2.ONE
+			banner.scale = Vector2(0.92, 0.92) if effects_level() == "full" else Vector2.ONE
 			banner.modulate.a = 0.0
 			var t = banner.create_tween().set_parallel(true)
 			t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -2789,7 +2789,7 @@ func _plan_fx(old_rects, stale = null):
 		if is_inside_tree():
 			_restore_hover.call_deferred()
 		return
-	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "deck_nodes": deck_piles.duplicate(),
+	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "token": token_widgets.duplicate(), "deck_nodes": deck_piles.duplicate(),
 		"sfx": sfx, "keyword": _fx_keyword, "banner": result_banner, "flawless_reward": _flawless_text()}
 	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets, more)
 	var layer = Control.new()
@@ -3040,7 +3040,7 @@ func _prompt():
 			return "DRAW"
 		return "VICTORY!" if game.winner == ME else "DEFEAT"
 	if game.phase == "mulligan":
-		return "Mulligan: click any cards you want to swap, then confirm."
+		return "Tap cards to swap them, then confirm."
 	if _my_choice():
 		return "Choose one of the cards."
 	if game.priority != ME:
@@ -3563,7 +3563,7 @@ func _fill_hand(box):
 	var n = hand.size()
 	# held cards overlap a little and fan out from the bottom edge (a deeper arc the more cards you hold);
 	# the card under the pointer comes to the front, so overlapping hides nothing you need
-	var max_step = 142.0 if game.phase == "mulligan" else 116.0
+	var max_step = card_size.x + 22.0 if game.phase == "mulligan" else 116.0   # the opening hand lies side by side
 	var step = max_step if n <= 1 else min(max_step, (avail - card_size.x - 20) / float(n - 1))
 	var total = card_size.x + step * max(0, n - 1)
 	var left = max(0.0, (avail - total) / 2.0)
@@ -3575,7 +3575,6 @@ func _fill_hand(box):
 		if game.phase == "mulligan":
 			if mulligan_pick.has(i):
 				mark = "committed"
-				info["status"] = ["SWAP"]
 		elif selected_hand == i:
 			mark = "selected"
 		elif game.can_play(ME, i) or game.needs_replace(ME, i):
@@ -3586,7 +3585,7 @@ func _fill_hand(box):
 		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y
 		var t = offset / max(1.0, mid)   # -1 at the left end of the fan, 1 at the right
 		var arc_drop = 0.0 if game.phase == "mulligan" else min(30.0, 7.0 * mid)
-		var arc_turn = 2.0 * mid if game.phase == "mulligan" else min(13.0, 3.8 * mid)
+		var arc_turn = 0.0 if game.phase == "mulligan" else min(13.0, 3.8 * mid)
 		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
 		w.rotation_degrees = t * arc_turn
 		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
@@ -3597,6 +3596,14 @@ func _fill_hand(box):
 		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
+		if game.phase == "mulligan" and mulligan_pick.has(i):
+			w.add_child(TableMoments.SwapMark.new())   # a clear mark on each card going back
+	if game.phase == "mulligan" and n > 0:
+		# a heading over the opening hand saying what to do
+		var head = TableMoments.mulligan_heading(mulligan_pick.size())
+		head.position = Vector2(0, CENTRE_Y - card_size.y / 2 - TABLE_H - 100)
+		head.size = Vector2(avail, 50)
+		holder.add_child(head)
 
 # ---------- highlighting ----------
 func _unit_name(uid):
@@ -4172,12 +4179,30 @@ func screenshot_setup(scenario):
 		"combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+		"stack":
+			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			profile["settings"]["enemy_pace"] = "instant"
+			var mine = game.summon(ME, "base:recruit")
+			var theirs = game.summon(FOE, "base:recruit")
+			game.events.clear()
+			game.stack.append({"player": FOE, "card": "base:bolt", "target": mine["uid"], "targets": [mine["uid"]]})
+			game.stack.append({"player": ME, "card": "base:spark", "target": theirs["uid"], "targets": [theirs["uid"]]})
+			game.priority = FOE
+			ai_enabled = false
+			_refresh()
 		"battle_menu":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
 			toggle_battle_menu()
 		"mulligan":
 			start_game("base:enc_hours", 21)
+		"mulligan_swap":
+			# two cards marked to go back
+			start_game("base:enc_hours", 21)
+			mulligan_pick = [0, 2]
+			_refresh()
 		"mythic_combat":
 			# Power Fantasy at Mythic: scaled stats in hand and on the board
 			profile["settings"]["power_fantasy"] = "base:power_mythic"
@@ -4237,11 +4262,24 @@ func screenshot_setup(scenario):
 		"victory":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+			# play it out on the engine and draw once (redrawing the table after every move ran out of memory)
 			var bot2 = AIPlayer.new("aggressive")
+			var foe_bot = AIPlayer.new("defensive")
 			var n = 0
-			while n < 2000 and game.phase != "over":
+			while n < 4000 and game.phase != "over":
 				n += 1
-				_do(bot2.choose(game, ME))
+				var who = game.priority
+				if game.phase == "mulligan":
+					who = ME if not game.players[ME]["mulligan_done"] else FOE
+				game.apply(bot2.choose(game, ME) if who == ME else foe_bot.choose(game, FOE))
+			_reset_animation_memory()
+			fx_before = {}
+			_refresh()
+			if result_banner != null:
+				if result_banner.has_meta("tween"):
+					result_banner.get_meta("tween").kill()
+				result_banner.modulate.a = 1.0
+				result_banner.scale = Vector2.ONE
 		"champions":
 			progression.add_xp("base:champ_veyra", 2500)
 			progression.grant_relic("base:relic_old_tome")

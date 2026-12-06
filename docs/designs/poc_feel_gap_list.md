@@ -13,11 +13,13 @@ Ordered by impact on feel. Status in brackets.
 3. A table surface instead of labelled boxes. [done, part 1]
 4. Hand: deeper fan from the bottom edge, cards overlap and rise; enemy backs fanned at the top. [done, part 1]
 5. Turn button with a colour and word per state (Pass, End round, Attack, Block, Enemy turn, Keep). [done, part 1]
-6. Spell stack as big cards on the right with target arrows and a short response pause.
-7. Play feel: card slams onto the bench, attackers slide forward together, strikes left to right with a lunge.
-8. Round start: banner, gems refilling one by one, attack token flipping across.
-9. Mulligan: bigger cards, clear swap mark, Confirm.
-10. Victory/defeat: full-screen banner, champion XP bar filling, then rewards.
+6. Spell stack as big cards on the right with target arrows and a short response pause. [done, part 3: src/ui/stack_view.gd]
+7. Play feel: card slams onto the bench, attackers slide forward together, strikes left to right with a lunge. [part 3: every
+   card put on the table drops onto it with dust and a small shake, the enemy's from their side]
+8. Round start: banner, gems refilling one by one, attack token flipping across. [done, part 3]
+9. Mulligan: bigger cards, clear swap mark, Confirm. [done, part 3: flat row, OPENING HAND heading, swap mark]
+10. Victory/defeat: full-screen banner, champion XP bar filling, then rewards. [part 3: result screen with a crest over the
+    table; the XP bar belongs to the run's end screen, part 4]
 11. (Thomas, 2026-12-06) Keyword interactions: every keyword gets a stronger combat moment (trigger flash, impact,
     sound) and the whole hit feel is stronger. [done, part 2: src/ui/keyword_moments.gd, Nexus cracks]
 

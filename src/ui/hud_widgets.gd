@@ -17,6 +17,7 @@ var mana_t = 1.0:      # 0..1 progress of that change
 	set(v):
 		mana_t = v
 		queue_redraw()
+var mana_ripple = false   # a new round's refill: gems light one after another, left to right
 var pop = 0.0:         # Nexus: 0..1 swell of the number as a hit lands
 	set(v):
 		pop = v
@@ -61,12 +62,26 @@ func hold_mana(from):
 	mana_from = from.duplicate()
 	mana_t = 0.0
 
-func play_mana(from, _to, at):
+func play_mana(from, _to, at, ripple = false):
 	mana_from = from.duplicate()
 	mana_t = 0.0
+	mana_ripple = ripple
 	var t = create_tween()
 	t.tween_interval(at)
-	t.tween_property(self, "mana_t", 1.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(self, "mana_t", 1.0, 0.9 if ripple else 0.4).set_trans(Tween.TRANS_LINEAR if ripple else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+# The share of a change gem i has made at overall progress t: all at once, or (ripple) one gem after another.
+static func gem_t(t, i, ripple) -> float:
+	if not ripple:
+		return t
+	return clamp(t * 2.0 - i * 0.1, 0.0, 1.0)
+
+# Token pop (a new round hands it over): the token swells and flashes.
+func pop_token(at):
+	var tw = create_tween()
+	tw.tween_interval(at)
+	tw.tween_property(self, "pop", 1.0, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "pop", 0.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
 static func floating(text, color, font_size = 28):
 	var w = new()
@@ -119,8 +134,10 @@ func _draw():
 			draw_string(font, npos, str(shown), HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, Color("#bfe2ff") if value > 0 else Color(UITheme.DIM, 0.8))
 			for i in range(10):
 				var center = Vector2(38 + i * 9.6, cy)
-				var slot = lerp(1.0 if i < was[1] else 0.0, 1.0 if i < max_value else 0.0, t)
-				var lit = lerp(1.0 if i < was[0] else 0.0, 1.0 if i < value else 0.0, t)
+				var gt = gem_t(t, i, mana_ripple and mana_from.size() == 3)
+				glow = sin(gt * PI)
+				var slot = lerp(1.0 if i < was[1] else 0.0, 1.0 if i < max_value else 0.0, gt)
+				var lit = lerp(1.0 if i < was[0] else 0.0, 1.0 if i < value else 0.0, gt)
 				draw_circle(center, 3.9, Color(Color("#0c1534"), 0.55 + 0.45 * slot))
 				if lit > 0.0:
 					draw_circle(center, 3.9, Color(Color("#4aa8ff"), lit))
@@ -129,6 +146,7 @@ func _draw():
 					var gc = Color("#bfe6ff") if i < value else Color("#ffffff")
 					draw_circle(center, 4.0 + 4.0 * glow, Color(gc, 0.35 * glow))
 				draw_arc(center, 3.9, 0, TAU, 14, Color(0.6, 0.8, 1.0, 0.18 + 0.6 * slot), 1.0, true)
+			glow = sin(t * PI)
 			for i in range(3):
 				var center = Vector2(38 + 10 * 9.6 + 6 + i * 12.5, cy)
 				var on = lerp(1.0 if i < was[2] else 0.0, 1.0 if i < extra else 0.0, t)
@@ -142,8 +160,10 @@ func _draw():
 		"token":
 			# the attack token: a small grey moon, lit gold with a sword across it while this side holds the token
 			var c = size / 2
-			var r = min(size.x, size.y) / 2 - 3
+			var r = (min(size.x, size.y) / 2 - 3) * (1.0 + 0.35 * pop)
 			var on = value > 0
+			if pop > 0.01:
+				draw_circle(c, r + 10 * pop, Color(UITheme.GOLD_BRIGHT, 0.3 * pop))
 			if on:
 				for i in range(5):
 					draw_circle(c, r + 7 - i * 1.5, Color(UITheme.GOLD, 0.05 + i * 0.03))

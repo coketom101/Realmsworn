@@ -5,14 +5,14 @@
       "id": "beyond:relic_ledger_of_debts",
       "name": "Ledger of Debts",
       "rarity": "epic",
-      "text": "Teremun only. Game Start: Every card in the enemy's hand costs 1 more.",
+      "text": "Teremun only. Round Start: The costliest card in the enemy's hand costs 1 more.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "tax",
-              "cards": "hand",
+              "cards": "costliest_hand_card",
               "amount": 1
             }
           ]
@@ -24,7 +24,7 @@
       "id": "beyond:relic_scarab_of_the_heart",
       "name": "Scarab of the Heart",
       "rarity": "epic",
-      "text": "Nefrekka only. The first ally you summon each round gets Deathless.",
+      "text": "Nefrekka only. When you summon an ally, grant it Deathless.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -44,7 +44,7 @@
       "id": "beyond:relic_winged_scarab",
       "name": "Winged Scarab",
       "rarity": "epic",
-      "text": "Takharu only. When a Sacred Scarab dies, deal 1 to the enemy Nexus.",
+      "text": "Takharu only. When a Sacred Scarab dies, deal 1 to the enemy Nexus and grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -53,6 +53,13 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [

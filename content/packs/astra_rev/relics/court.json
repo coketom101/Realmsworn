@@ -5,18 +5,14 @@
       "id": "astra_rev:relic_cosmic_egg",
       "name": "Cosmic Egg",
       "rarity": "epic",
-      "text": "Ilyth only. Game Start: Create a Star-Seed in hand that has already grown twice.",
+      "text": "Ilyth only. Round Start: Grant the costliest unit in your hand +2|+2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_rev:star_seed"
-            },
-            {
               "op": "buff_hand",
-              "cards": "newest_hand_card",
+              "cards": "costliest_hand_unit",
               "power": 2,
               "health": 2
             }
@@ -29,15 +25,15 @@
       "id": "astra_rev:relic_cinder_gavel",
       "name": "Cinder Gavel",
       "rarity": "epic",
-      "text": "Azrakel only. Game Start: You have already made 2 Ash Statues.",
+      "text": "Azrakel only. When an enemy dies, deal 1 to the enemy Nexus.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "petrified",
-              "amount": 2
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
@@ -48,7 +44,7 @@
       "id": "astra_rev:relic_cracked_hourglass",
       "name": "Cracked Hourglass",
       "rarity": "epic",
-      "text": "Vaeth only. Round Start: Grant your allies with Doom +1|+0.",
+      "text": "Vaeth only. Round Start: Grant your allies with Doom +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -57,7 +53,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent",
               "with_keyword": "astra_rev:doom"
             }
@@ -70,15 +66,17 @@
       "id": "astra_rev:relic_upturned_prism",
       "name": "Upturned Prism",
       "rarity": "epic",
-      "text": "Thessilune only. Game Start: You have already swapped 2 times.",
+      "text": "Thessilune only. When you Invert a unit, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "you_invert",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "inverts",
-              "amount": 2
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -89,15 +87,25 @@
       "id": "astra_rev:relic_cold_star",
       "name": "Cold Star",
       "rarity": "epic",
-      "text": "Morvath only. Game Start: Entropy has already worn down 4 units.",
+      "text": "Morvath only. Round End: Deal 1 to all enemies.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "entropy",
-              "amount": 4
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

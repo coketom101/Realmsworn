@@ -5,14 +5,24 @@
       "id": "expansion1:relic_tide_knot",
       "name": "Tide Knot",
       "rarity": "epic",
-      "text": "Tessaly only. Game Start: Knot your two cheapest cards in hand.",
+      "text": "Tessaly only. Round Start: Knot your two cheapest cards in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "knot",
               "pick": "cheapest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -23,15 +33,25 @@
       "id": "expansion1:relic_star_court_fan",
       "name": "Star-Court Fan",
       "rarity": "epic",
-      "text": "Sabine only. When one of your Masks shatters, deal 1 to the enemy Nexus.",
+      "text": "Sabine only. Round Start: Your strongest ally summons a Mask of itself.",
       "abilities": [
         {
-          "trigger": "mask_shatters",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "op": "masquerade",
+              "target": "strongest_ally",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

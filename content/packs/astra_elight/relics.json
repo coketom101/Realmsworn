@@ -3,20 +3,22 @@
     {
       "abilities": [
         {
+          "trigger": "round_start",
           "effects": [
             {
-              "card": "astra_elight:elight_retribution",
-              "op": "create"
+              "op": "create",
+              "card": "astra_elight:elight_divine_blessing",
+              "count": 1,
+              "fleeting": true
             }
-          ],
-          "trigger": "game_start"
+          ]
         }
       ],
       "champion": "astra_elight:champ_elight_aurelian",
       "id": "astra_elight:relic_sunforged_censer",
       "name": "Sunforged Censer",
       "rarity": "epic",
-      "text": "Aurelian only. Game Start: Create a Holy Retribution in hand."
+      "text": "Aurelian only. Round Start: Create a Fleeting Divine Blessing in hand."
     }
   ],
   "schema_version": 1

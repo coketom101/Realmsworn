@@ -72,6 +72,78 @@
     "gemstones": 50
    },
    "text": "Only what endures is still there when she has passed."
+  },
+  {
+   "id": "astra_rev:mark_rev_eternus_6",
+   "name": "Mark of the Final Seal",
+   "champion": "astra_rev:champ_rev_eternus",
+   "power": "astra_rev:power_mark_rev_eternus_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every life given is a lock undone."
+  },
+  {
+   "id": "astra_rev:mark_ilyth_6",
+   "name": "Mark of the Star Nursery",
+   "champion": "astra_rev:champ_ilyth",
+   "power": "astra_rev:power_mark_ilyth_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Something vast is waking in the dark between stars."
+  },
+  {
+   "id": "astra_rev:mark_azrakel_6",
+   "name": "Mark of the Grey Court",
+   "champion": "astra_rev:champ_azrakel",
+   "power": "astra_rev:power_mark_azrakel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Kneel, and become part of the gallery."
+  },
+  {
+   "id": "astra_rev:mark_vaeth_6",
+   "name": "Mark of the Final Hour",
+   "champion": "astra_rev:champ_vaeth",
+   "power": "astra_rev:power_mark_vaeth_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The longer the night, the stronger the dawn that ends it."
+  },
+  {
+   "id": "astra_rev:mark_thessilune_6",
+   "name": "Mark of the Inverted Heavens",
+   "champion": "astra_rev:champ_thessilune",
+   "power": "astra_rev:power_mark_thessilune_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Up is down. Strength is frailty. She decides which."
+  },
+  {
+   "id": "astra_rev:mark_morvath_6",
+   "name": "Mark of the Heat Death",
+   "champion": "astra_rev:champ_morvath",
+   "power": "astra_rev:power_mark_morvath_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything ends. He just helps it along."
   }
  ]
 }

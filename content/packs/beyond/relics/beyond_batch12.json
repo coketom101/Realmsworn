@@ -5,11 +5,18 @@
       "id": "beyond:relic_sheriffs_star",
       "name": "Sheriff's Star",
       "rarity": "epic",
-      "text": "Ezra only. When you capture an enemy, heal your Nexus 2.",
+      "text": "Ezra only. When one of your units captures, grant it +1|+1 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "you_capture",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
             {
               "op": "heal",
               "target": "own_nexus",
@@ -24,15 +31,26 @@
       "id": "beyond:relic_lucky_detonator",
       "name": "Lucky Detonator",
       "rarity": "epic",
-      "text": "Grady only. Round Start: Deal 1 to the enemy Nexus.",
+      "text": "Grady only. Round Start: Give your weakest ally Fuse 2.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "beyond:fuse",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -43,18 +61,16 @@
       "id": "beyond:relic_gold_pan",
       "name": "Battered Gold Pan",
       "rarity": "epic",
-      "text": "Jed only. Game Start: Create 2 Gold Nuggets in hand.",
+      "text": "Jed only. Round Start: Create a Fleeting Gold Nugget in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "create",
-              "card": "beyond:gold_nugget"
-            },
-            {
-              "op": "create",
-              "card": "beyond:gold_nugget"
+              "card": "beyond:gold_nugget",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }

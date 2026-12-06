@@ -7,20 +7,14 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 
 const CHAMP = "base:champ_veyra"
 const MARK6 = "base:mark_veyra_6"
-const POWER6 = "base:power_test_mark_veyra_6"
+const POWER6 = "base:power_mark_veyra_6"   # every champion has its own 6-star mark (tools/kits)
 
+# Veyra's own 6-star mark (tools/kits/base.py) is in the content now: nothing to add or take away.
 func _add_mark6(d):
-	var p3 = d.marks["base:mark_veyra"]["power"]
-	var pw = d.powers[p3].duplicate(true)
-	pw["id"] = POWER6
-	pw["name"] = "Test Great Mark"
-	d.powers[POWER6] = pw
-	d.marks[MARK6] = {"id": MARK6, "name": "Veyra's Great Mark", "champion": CHAMP, "stars": 6,
-		"power": POWER6, "cost": {"stardust": 500, "gemstones": 150}}
+	assert(d.marks.has(MARK6) and d.powers.has(POWER6))
 
-func _drop_mark6(d):
-	d.marks.erase(MARK6)
-	d.powers.erase(POWER6)
+func _drop_mark6(_d):
+	pass
 
 func _set_stars(prog, n):
 	var c = prog.active_constellation(CHAMP)
@@ -79,7 +73,6 @@ func test_marks_tab_shows_the_6_star_slot():
 	ui.menus.champion_tab = "marks"
 	ui.menus.show_champions(CHAMP)
 	check(_named(ui, "MarkSlot3") != null, "the 3-star slot shows")
-	check(_named(ui, "MarkSlot6") == null, "no 6-star slot without a 6-star mark")
 	_add_mark6(d)
 	ui.menus.show_champions(CHAMP)
 	check(_named(ui, "MarkSlot6") != null, "the 6-star slot shows once the champion has one")

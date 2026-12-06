@@ -5,21 +5,16 @@
       "id": "beyond:relic_glass_eye",
       "name": "Doll's Glass Eye",
       "rarity": "epic",
-      "text": "Linnet only. When an enemy Cursed Doll dies, heal your Nexus 1.",
+      "text": "Linnet only. Round Start: Summon a Cursed Doll on the enemy's side.",
       "abilities": [
         {
-          "trigger": "enemy_dies",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is",
-              "card": "beyond:cursed_doll"
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "count": 1,
+              "side": "enemy"
             }
           ]
         }
@@ -30,15 +25,22 @@
       "id": "beyond:relic_deerstalker",
       "name": "Inspector's Pocket Watch",
       "rarity": "epic",
-      "text": "Thale only. Game Start: You've gathered 2 Clues.",
+      "text": "Thale only. When an ally kills a unit, gain 1 Clue and grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_kills",
           "effects": [
             {
               "op": "add_counter",
               "counter": "clues",
-              "amount": 2
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -49,11 +51,18 @@
       "id": "beyond:relic_silver_locket",
       "name": "Silver Locket",
       "rarity": "epic",
-      "text": "Edmund only. When an ally survives damage, heal your Nexus 1.",
+      "text": "Edmund only. When an ally survives damage, grant it +1|+0 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
             {
               "op": "heal",
               "target": "own_nexus",

@@ -5,8 +5,29 @@
       "id": "beyond:relic_seed_vault_key",
       "name": "Seed-Vault Key",
       "rarity": "epic",
-      "text": "Seskra only. Skitterlings you summon get +1|+1.",
+      "text": "Seskra only. Round Start: Infest the weakest enemy. Skitterlings you summon get +1|+1.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -32,19 +53,28 @@
       "id": "beyond:relic_crane_feather_cord",
       "name": "Crane-Feather Cord",
       "rarity": "epic",
-      "text": "Tomoe only. When an ally wins a duel, draw 1 (once a round).",
+      "text": "Tomoe only. Round Start: Grant your strongest ally Duel.",
       "abilities": [
         {
-          "trigger": "ally_wins_duel",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:duel",
+              "duration": "permanent"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
       "champion": "beyond:champ_tomoe"
@@ -53,19 +83,28 @@
       "id": "beyond:relic_folding_shogi_board",
       "name": "Folding Shogi Board",
       "rarity": "epic",
-      "text": "Rin only. When an ally strikes the enemy Nexus, draw 1 (once a round).",
+      "text": "Rin only. Round Start: Grant your strongest ally Promote.",
       "abilities": [
         {
-          "trigger": "ally_strikes_nexus",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
       "champion": "beyond:champ_rin"

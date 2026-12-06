@@ -72,6 +72,78 @@
     "gemstones": 50
    },
    "text": "He held the banner until morning."
+  },
+  {
+   "id": "astra_elight:mark_elight_aurelian_6",
+   "name": "Mark of the Dawn Tribunal",
+   "champion": "astra_elight:champ_elight_aurelian",
+   "power": "astra_elight:power_mark_elight_aurelian_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The light judges, and the light forgives, in that order."
+  },
+  {
+   "id": "astra_elight:mark_celestine_6",
+   "name": "Mark of the Holy Chrism",
+   "champion": "astra_elight:champ_celestine",
+   "power": "astra_elight:power_mark_celestine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One drop of oil, and every hand in the chapel is blessed."
+  },
+  {
+   "id": "astra_elight:mark_aldwin_6",
+   "name": "Mark of the Shield Wall",
+   "champion": "astra_elight:champ_aldwin",
+   "power": "astra_elight:power_mark_aldwin_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Behind the first shield stands a second. Behind that, a hundred."
+  },
+  {
+   "id": "astra_elight:mark_mirabel_6",
+   "name": "Mark of the Pilgrim's Road",
+   "champion": "astra_elight:champ_mirabel",
+   "power": "astra_elight:power_mark_mirabel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Carry nothing, and the road carries you."
+  },
+  {
+   "id": "astra_elight:mark_seraphine_6",
+   "name": "Mark of the Sun's Chalice",
+   "champion": "astra_elight:champ_seraphine",
+   "power": "astra_elight:power_mark_seraphine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The cup runs over, and the overflow burns."
+  },
+  {
+   "id": "astra_elight:mark_halvard_6",
+   "name": "Mark of the Last Stand",
+   "champion": "astra_elight:champ_halvard",
+   "power": "astra_elight:power_mark_halvard_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "With his back to the wall, the wall moves forward."
   }
  ]
 }

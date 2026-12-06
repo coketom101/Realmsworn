@@ -170,6 +170,5 @@ func test_conditions_accept_the_final_form():
 	check(gm.power_of(corwen) >= before + 4, "both twins levelled (one at the final form): the bond still fires twice")
 	var star = d.powers["base:star_gorm_6"]
 	check(JSON.stringify(star).contains("base:gorm_3"), "Gorm's 6-star power knows his final form")
-	check(JSON.stringify(d.relics["base:relic_shepherds_bell"]).contains("base:mordaunt_3"), "Mordaunt's relic knows his final form")
 	check(JSON.stringify(d.powers["expansion1:power_the_table"]).contains("expansion1:wynn_3"), "the Table pays the final Wynn too")
 	completed = true

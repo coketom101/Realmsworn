@@ -12,13 +12,25 @@
     "elusive",
     "pickpocket"
    ],
-   "abilities": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "mill",
+       "side": "enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
    "rarity": "common",
    "region": "Saltspire",
    "art": {
     "motif": "claw",
     "hue": 190
-   }
+   },
+   "text": "When summoned: The enemy discards the top card of their deck."
   },
   {
    "id": "base:pearl_diver",
@@ -242,13 +254,25 @@
     "lurk",
     "pickpocket"
    ],
-   "abilities": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "steal_card",
+       "from": "deck",
+       "amount": 1
+      }
+     ]
+    }
+   ],
    "rarity": "common",
    "region": "Saltspire",
    "art": {
     "motif": "blade",
     "hue": 190
-   }
+   },
+   "text": "When summoned: Filch 1 from the top of the enemy deck."
   },
   {
    "id": "base:tidal_wrangler",

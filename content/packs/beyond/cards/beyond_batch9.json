@@ -504,11 +504,23 @@
         "beyond:serenity",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 110
-      }
+      },
+      "text": "When summoned: Heal your Nexus 3."
     },
     {
       "id": "beyond:tea_house",

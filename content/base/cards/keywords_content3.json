@@ -6,13 +6,27 @@
       "name": "Bitter Contender",
       "type": "unit",
       "cost": 2,
-      "power": 3,
+      "power": 2,
       "health": 3,
       "keywords": [
         "rivalry"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "rivalry"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies with Rivalry +1|+0.",
       "art": {
         "motif": "claw",
         "hue": 10
@@ -29,8 +43,19 @@
         "quick_attack",
         "rivalry"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the strongest enemy.",
       "art": {
         "motif": "claw",
         "hue": 15
@@ -47,8 +72,20 @@
         "tough",
         "rivalry"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the strongest enemy Vulnerable.",
       "art": {
         "motif": "crown",
         "hue": 20
@@ -141,13 +178,25 @@
       "name": "Burrow Tick",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 3,
+      "power": 1,
+      "health": 2,
       "keywords": [
         "brood"
       ],
-      "abilities": [],
-      "text": "Brood 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_other_ally",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Brood 1. When summoned: Give your weakest other ally Brood 1.",
       "art": {
         "motif": "maw",
         "hue": 95
@@ -194,13 +243,23 @@
       "name": "Skittering Matron",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 2,
       "health": 3,
       "keywords": [
         "brood"
       ],
-      "abilities": [],
-      "text": "Brood 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "text": "Brood 2. When summoned: Summon a Broodling.",
       "stacks": {
         "brood": 2
       },
@@ -214,14 +273,24 @@
       "name": "Hive Tyrant",
       "type": "unit",
       "cost": 5,
-      "power": 5,
-      "health": 5,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "overwhelm",
         "brood"
       ],
-      "abilities": [],
-      "text": "Brood 3.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "text": "Brood 3. When summoned: Summon a Broodling.",
       "stacks": {
         "brood": 3
       },
@@ -299,14 +368,24 @@
       "name": "Veteran of the Oak",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 2,
       "health": 3,
       "keywords": [
         "oathbound",
         "legacy"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oathsworn_page"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Oathsworn Page in hand.",
       "art": {
         "motif": "banner",
         "hue": 125
@@ -386,12 +465,35 @@
       "type": "unit",
       "cost": 1,
       "power": 2,
-      "health": 3,
+      "health": 2,
       "keywords": [
         "warcry"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "champion_on_board"
+                }
+              ],
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 0,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have a champion on the board, grant me +1|+0.",
       "art": {
         "motif": "banner",
         "hue": 30

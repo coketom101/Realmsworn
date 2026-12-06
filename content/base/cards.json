@@ -1657,12 +1657,23 @@
       "name": "Reef Runner",
       "type": "unit",
       "cost": 2,
-      "power": 3,
+      "power": 2,
       "health": 3,
       "keywords": [
         "elusive"
       ],
-      "abilities": []
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 spell mana."
     },
     {
       "id": "base:powder_imp",
@@ -2094,11 +2105,23 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 4,
+      "health": 3,
       "keywords": [
         "challenger"
       ],
-      "abilities": []
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy."
     },
     {
       "id": "base:prideful_strike",
@@ -2943,12 +2966,25 @@
       "name": "Steppe Hound",
       "type": "unit",
       "cost": 2,
-      "power": 4,
+      "power": 3,
       "health": 3,
       "keywords": [
         "fury"
       ],
-      "abilities": []
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the weakest enemy Vulnerable this round."
     },
     {
       "id": "base:scarred_veteran",
@@ -5016,11 +5052,23 @@
       "keywords": [
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "horns",
         "hue": 80
-      }
+      },
+      "text": "When summoned: Heal your Nexus 2."
     },
     {
       "id": "base:wild_stampede",

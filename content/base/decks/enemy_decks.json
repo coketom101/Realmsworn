@@ -236,11 +236,11 @@
       "cards": {
         "base:mordaunt": 2,
         "base:fog_lamb": 3,
-        "base:blot_out": 1,
+        "base:blot_out": 3,
         "base:troll": 3,
         "base:chill": 3,
         "base:nightmare_foal": 3,
-        "base:barrow_wight": 3,
+        "base:barrow_wight": 1,
         "base:spectral_hound": 3,
         "base:mire_lurker": 3,
         "base:black_bile": 3
@@ -258,10 +258,9 @@
         "base:riptide": 3,
         "base:bolt": 3,
         "base:troll": 1,
-        "base:gull_thief": 2,
-        "base:brine_swimmer": 2,
+        "base:brine_swimmer": 3,
         "base:deckhand_cutthroat": 3,
-        "base:smugglers_cove": 2,
+        "base:smugglers_cove": 3,
         "base:tidecallers_summons": 2
       }
     },
@@ -275,8 +274,7 @@
         "base:mask_carver": 3,
         "base:spirit_call": 3,
         "base:thornwild_elk": 3,
-        "base:hedgerow_archer": 1,
-        "base:stonewright": 1,
+        "base:stonewright": 2,
         "base:thornback_boar": 3,
         "base:overgrowth": 3,
         "base:herbwife": 3,
@@ -349,13 +347,13 @@
         "base:sorvane": 2,
         "base:dominion_recruiter": 3,
         "base:spend_the_ranks": 3,
-        "base:legion_muster": 1,
         "base:war_camp": 3,
         "base:mourner": 3,
         "base:bolt": 3,
         "base:sworn_second": 3,
         "base:shieldwall_recruit": 3,
-        "base:legion_tribune": 1
+        "base:legion_tribune": 1,
+        "base:decimate_the_ranks": 1
       }
     },
     {

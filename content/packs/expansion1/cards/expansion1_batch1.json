@@ -670,11 +670,28 @@
       "keywords": [
         "elusive"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "claw",
         "hue": 220
-      }
+      },
+      "text": "When summoned: Deal 1 to the weakest enemy. Add 1 Hunt."
     },
     {
       "id": "expansion1:corwen",
@@ -1077,16 +1094,27 @@
       "name": "Inkblade Duelist",
       "type": "unit",
       "cost": 2,
-      "power": 4,
+      "power": 3,
       "health": 3,
       "keywords": [
         "challenger"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:wet_ink"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "blade",
         "hue": 220
-      }
+      },
+      "text": "When summoned: Create a Wet Ink in hand."
     },
     {
       "id": "expansion1:salve_seal",

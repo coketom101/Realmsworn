@@ -35,11 +35,37 @@
       "keywords": [
         "scout"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "attacks_round",
+                  "value": 1
+                }
+              ],
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "claw",
         "hue": 25
-      }
+      },
+      "text": "When summoned: If you have attacked this round, grant me +1|+1."
     },
     {
       "id": "expansion1:second_wave_lancer",

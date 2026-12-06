@@ -71,11 +71,22 @@
       "keywords": [
         "challenger"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "text": "When summoned: Stun the weakest enemy."
     },
     {
       "id": "beyond:stern_lecture",

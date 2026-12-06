@@ -27,11 +27,23 @@
       "keywords": [
         "beyond:wail"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "skull",
         "hue": 205
-      }
+      },
+      "text": "When summoned: Deal 1 to the weakest enemy."
     },
     {
       "id": "beyond:final_lament",
@@ -62,16 +74,39 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 3,
       "keywords": [
         "beyond:wail",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "allies_died",
+                  "value": 1
+                }
+              ],
+              "effects": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "skull",
         "hue": 205
-      }
+      },
+      "text": "When summoned: If an ally has died this battle, draw 1."
     },
     {
       "id": "beyond:wailing_wraith",
@@ -84,11 +119,23 @@
         "beyond:wail",
         "elusive"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "skull",
         "hue": 200
-      }
+      },
+      "text": "When summoned: Deal 1 to the strongest enemy."
     },
     {
       "id": "beyond:lonely_moor",
@@ -530,11 +577,23 @@
         "beyond:carrion",
         "elusive"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "claw",
         "hue": 270
-      }
+      },
+      "text": "When summoned: Deal 1 to the weakest enemy."
     },
     {
       "id": "beyond:peck_the_eyes",
@@ -610,16 +669,27 @@
       "type": "unit",
       "cost": 4,
       "power": 3,
-      "health": 5,
+      "health": 3,
       "keywords": [
         "beyond:carrion",
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:carrion_crow"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "claw",
         "hue": 270
-      }
+      },
+      "text": "When summoned: Summon a Carrion Crow."
     },
     {
       "id": "beyond:rookery",
@@ -838,16 +908,30 @@
       "type": "unit",
       "cost": 4,
       "power": 3,
-      "health": 7,
+      "health": 5,
       "keywords": [
         "beyond:vigil",
         "regeneration"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "horns",
         "hue": 35
-      }
+      },
+      "text": "When summoned: Grant your other allies +0|+1."
     },
     {
       "id": "beyond:cathedral_sentinel",

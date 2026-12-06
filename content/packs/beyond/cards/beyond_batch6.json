@@ -67,15 +67,29 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 3,
+      "health": 2,
       "keywords": [
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "moon",
         "hue": 255
-      }
+      },
+      "text": "When summoned: Grant your strongest other ally +0|+2."
     },
     {
       "id": "beyond:event_horizon",

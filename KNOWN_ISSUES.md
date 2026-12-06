@@ -328,7 +328,8 @@
   releases page by hand.
 - A Windows antivirus could still dislike a program that replaces its own files. The swap uses no scripts, and every
   release is Defender-scanned before publishing; if a player reports a flag, see docs/SECURITY_WARNINGS.md.
-- GitHub allows 60 unauthenticated API calls an hour per address; the game checks at most every 6 hours (Check now
+- GitHub allows 60 unauthenticated API calls an hour per address; the game checks by itself at most every 10 minutes
+  (at start and when the main menu opens; 0.39 and 0.40 only at start, at most every 6 hours) (Check now
   can hit the limit and then says so).
 - A Windows game folder that the game can't write to (for example under Program Files) can't update in place.
 
@@ -365,3 +366,9 @@
 - Pack powers were not simmed in tools/power_sim.gd (it loads the base game only); they play out in bot games
   without errors. The Phase 3 balance pass should sim them with their packs.
 - Reward screens do not mark a power that fits the run's synergy buckets (cards get a SYNERGY mark).
+
+## Update offer on the main menu (after 0.40)
+- 0.39 and 0.40 themselves still ask only at start-up and at most every 6 hours, so the offer of the next version
+  can again be missing on their main menu for up to 6 hours after their last check: Settings > Updates > Check now
+  finds it at once. Versions after 0.40 ask on every visit to the main menu (at most every 10 minutes).
+

@@ -2243,3 +2243,17 @@ rarity ladder, keyword givers and twists, build-arounds, run-shaping, chains, ga
   Colossus Engine +27, Thousand Banners +25 (cut from +46), Infinite Library +21 points of win rate.
 - Tests: tests/suites/adventure_powers3.gd (counts, validity, tags, every new power in 102 bot games, offer weights,
   run rules, elite/boss pay).
+
+## Update offer missing on the main menu (polish thread, 2026-12-06)
+Thomas's first in-game update (0.39 to 0.40): the main menu showed no UPDATE AVAILABLE; Settings > Updates > Check now
+found it. Cause: the automatic check ran only at start-up and at most every 6 hours (Updater.CHECK_HOURS). He had
+started 0.39 about two hours earlier, when 0.39 was the newest, so the next start asked nothing.
+- The check now runs at start-up and every time the main menu opens (MenuScreens.show_menu -> UpdateService.auto_check),
+  at most every Updater.CHECK_MINUTES (10), and not within a minute of a try that failed. A phone keeps the game open
+  for days without a new start, so asking only at start-up would miss releases there anyway.
+- Automatic checks are quiet (UpdateService.quiet): no CHECKING panel on the menu, and the menu is redrawn only when
+  what it shows about updates changes (MenuScreens.update_signature), so nothing moves under a finger.
+- Settings text and PRIVACY.md say when the game asks GitHub. tools/update_check.gd has `auto=<minutes>` to try the
+  automatic check against the live release (as=0.39 auto=120: asks, offers 0.40; auto=5: asks nothing).
+- 0.39 and 0.40 keep the old rule, so the first update away from them may still need Check now (KNOWN_ISSUES.md).
+

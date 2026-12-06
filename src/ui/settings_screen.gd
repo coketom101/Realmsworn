@@ -334,5 +334,5 @@ func _controls(v):
 
 # In-game updates (src/update/updater.gd): the start-up check and the same box as the main menu's update panel.
 func _updates(v):
-	_toggle(v, "update_check", "Check for updates", "When the game starts (at most every few hours), ask GitHub whether a newer Realmsworn is out. Nothing is downloaded until you choose Update now, and the game works the same without a connection.")
+	_toggle(v, "update_check", "Check for updates", "When the game starts and when you open the main menu (at most every ten minutes), ask GitHub whether a newer Realmsworn is out. Nothing is downloaded until you choose Update now, and the game works the same without a connection.")
 	menus.update_box(v, true)

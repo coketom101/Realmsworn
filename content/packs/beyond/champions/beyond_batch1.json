@@ -873,7 +873,7 @@
         }
       ],
       "synergies": [
-        "base:syn_lockdown",
+        "base:syn_removal",
         "base:syn_engine"
       ],
       "reward_cards": [

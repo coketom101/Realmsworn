@@ -1338,22 +1338,28 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, heal your Nexus 1 and grant it +0|+1.",
+   "text": "When you summon an ally with Sanctify, grant it +1|+1 and heal your Nexus 1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
        "op": "heal",
        "target": "own_nexus",
        "amount": 1
-      },
+      }
+     ],
+     "conditions": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 0,
-       "health": 1,
-       "duration": "permanent"
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:sanctify"
       }
      ]
     }

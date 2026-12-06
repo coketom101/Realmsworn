@@ -735,7 +735,7 @@ func test_adventure_shop_and_healer():
 	check(run.available_nodes() == ["e1", "e2"], "past the mid-boss")
 	run.enter("e1")
 	check(run.use_healer() and run.state["nexus"] == 13, "healer heals 8")
-	check(run.available_nodes() == ["f1"], "boss is next")
+	check(run.available_nodes() == ["ext_0_0", "ext_0_1"], "the long road goes on (tools/adventure_length.py)")
 	completed = true
 
 func test_adventure_full_run_is_deterministic():
@@ -743,7 +743,7 @@ func test_adventure_full_run_is_deterministic():
 	for attempt in range(2):
 		var run = new_run(1234, "base:starter_orla")
 		var guard = 0
-		while not run.is_over() and guard < 40:
+		while not run.is_over() and guard < 200:
 			guard += 1
 			match run.state["status"]:
 				"map":
@@ -961,8 +961,8 @@ func test_unlock_and_run_result():
 
 func test_boss_gives_relic_choice_and_xp():
 	var run = new_run(9, "base:champ_veyra")
-	run.state["position"] = "e1"
-	run.state["completed"] = ["a1", "b1", "c1", "d1", "e1"]
+	run.state["position"] = "ext_3_0"   # the rest stop before the boss (tools/adventure_length.py)
+	run.state["completed"] = ["a1", "b1", "c1", "d1", "e1", "ext_3_0"]
 	run.enter("f1")
 	run.finish_combat(0, 10)
 	check(run.state["status"] == "reward" and run.state["offer"]["kind"] == "relic", "relic offered by boss")
@@ -2939,7 +2939,7 @@ func test_new_adventures_play_through():
 		var run = AdventureRun.new(db)
 		run.start(aid, "base:champ_rhoswen", 11)
 		var guard = 0
-		while not run.is_over() and guard < 60:
+		while not run.is_over() and guard < 200:
 			guard += 1
 			match run.state["status"]:
 				"map":

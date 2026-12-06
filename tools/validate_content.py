@@ -864,8 +864,8 @@ def validate_modes(modes, power_ids, adv_ids=None, relic_ids=frozenset()):
             errs += validate_world(m, adv_ids, relic_ids)
         if m.get("kind") not in MODE_KINDS:
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
-        if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 12:
-            errs.append(f"{mid}: difficulty 1-5 and columns 5-12")
+        if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 28:
+            errs.append(f"{mid}: difficulty 1-5 and columns 5-28")
         if m.get("seed", "") not in ("", "day", "week", "month"):
             errs.append(f"{mid}: seed must be day, week or month")
         for key in ("enemy_power_pool", "player_power_pool"):

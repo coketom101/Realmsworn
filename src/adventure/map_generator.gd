@@ -15,7 +15,8 @@ func _init(card_db):
 # opts:
 #   id, name, description: shown in menus (id must look like pack:name)
 #   difficulty 1-5: which source adventures enemies come from and how much Nexus they get
-#   columns: map length, including the start and the boss (5-12; the opening adds 2)
+#   columns: map length, including the start and the boss (5-26; the opening adds 2). Maps with 10 or more columns
+#            between the opening and the rest column get a second mid-boss (longer adventures, 2026-12-06).
 #   boss_rush: every battle is a boss, with a healer or reward between bosses
 #   enemy_powers: powers given to every enemy (weekly mutators)
 #   enemy_nexus: extra Nexus for every enemy (endless floors)
@@ -29,7 +30,7 @@ func generate(seed_value, opts = {}):
 	var difficulty = clamp(int(opts.get("difficulty", 2)), 1, 5)
 	var opening = opts.get("opening", true)
 	# The opening adds two columns in front of the map's own length.
-	var columns = clamp(int(opts.get("columns", 7)) + (2 if opening and not opts.get("boss_rush", false) else 0), 5, 14)
+	var columns = clamp(int(opts.get("columns", 7)) + (2 if opening and not opts.get("boss_rush", false) else 0), 5, MAX_COLUMNS)
 	var src = _sources(difficulty)
 	var base = src["base"]
 	var nodes = []
@@ -114,18 +115,26 @@ func _sources(difficulty):
 # Stop types per column. With the opening: a power, one battle, then a support champion; otherwise column 0 is a
 # battle. A mid-boss stands alone in a middle column, one column offers a champion item stop ("champion_item"),
 # the last column is the boss and the one before it offers rest.
+const MAX_COLUMNS = 28
+const SECOND_MIDBOSS_SPAN = 10
+
 func _layout(columns, opening = true):
 	var out = [["power"], ["encounter"], ["champion"]] if opening else [["encounter"]]
 	var first = out.size()
 	var last = columns - 2   # the rest column
 	var mid_at = first + max(1, (last - first) / 2)
+	# Long maps: two mid-bosses, at a third and two thirds of the road (no extra rolls, so shorter maps stay the same).
+	var mid2_at = -1
+	if last - first >= SECOND_MIDBOSS_SPAN:
+		mid_at = first + (last - first) / 3
+		mid2_at = first + 2 * (last - first) / 3
 	var shop_at = first + rng.next_int(max(1, mid_at - first))
 	var item_at = first + rng.next_int(max(1, last - first))
-	if item_at == mid_at:
+	if item_at == mid_at or item_at == mid2_at:
 		item_at = first
 	var support_at = -1 if opening else 1 + rng.next_int(max(1, columns - 3))
 	for x in range(first, last):
-		if x == mid_at:
+		if x == mid_at or x == mid2_at:
 			out.append(["boss"])
 			continue
 		var count = 2 + rng.next_int(2)

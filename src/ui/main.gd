@@ -4853,8 +4853,10 @@ func screenshot_setup(scenario):
 			profile["sandbox"] = true
 			start_adventure("base:adv_crown_of_ash", "base:starter_veyra", 42)
 			if scenario == "boss_phase":
-				run.state["position"] = "j1"
-				run.state["completed"] = ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1", "i1", "j1"]
+				# The stop just before the final boss (the road is longer since tools/adventure_length.py).
+				var before = run.adventure()["nodes"].filter(func(n): return n["next"].has("k1") and not n.has("secret"))[0]["id"]
+				run.state["position"] = before
+				run.state["completed"] = ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1", "i1", "j1", before]
 				run.enter("k1")
 				show_run()
 				_on_confirm_mulligan()

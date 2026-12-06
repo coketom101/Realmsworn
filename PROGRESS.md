@@ -2160,3 +2160,25 @@ Gameplay overhaul, Phase 2 content. Thomas: one copy of each champion on the boa
   make_art_list.py), shrunk into art/cards. They ship in the phone art pack like all card art.
 - Tests: tests/suites/champion_spells_all.gd (every champion has a spell in its deck; every spell plays on a plain
   board and calls its champion).
+
+## Longer adventures (2026-12-06, thread "Make adventures longer", gameplay overhaul)
+Thomas asked for much longer adventures, using the inspiration game's lengths per difficulty as the yardstick (it does
+not publish stop counts; its XP per adventure grows about 15x from 1 to 5 stars, and its long maps have a mid-boss at
+about the halfway mark plus extra bosses at the top end).
+- tools/adventure_length.py puts a new stretch of stops (ids `ext_*`) in front of every base adventure's final boss:
+  battle columns (an encounter and, from 2 stars, an elite to pick between), stop columns (2, or 3 from 5 stars, of
+  shop, event, champion item, power, treasure, healer, relic, upgrade, removal, gold), extra mid-bosses (champion item +
+  power, each followed by a rest column) and a rest column before the final boss. The hidden trail and secret boss move
+  to the new end of the road with their tuned enemies kept. Re-runnable (it takes out its own stops first); run it
+  after adventures_batch3 -> wayfarers_batch1 -> run_extras_batch1.
+- Stops on one walk, before -> after: 1 star 9 -> 13, 2 stars 11 -> 15, 3 stars 10 -> 17, 4 stars 11 -> 18,
+  5 stars 13 -> 20, 6 stars 10 -> 21, 7 stars 12 -> 23, Nightmares 9-13 -> 26-28 (four or five bosses on the road).
+  Stops on a whole map: 16-23 -> 24-55.
+- New battle stops reuse enemies of that adventure plus the region's enemy starter decks (least-used first); the enemies
+  thread's foes (PR 139) roll on top at run time. Names and flavour per adventure live in the script (T).
+- Generated maps: MapGenerator takes up to 28 columns and puts a second mid-boss on long maps; mode lengths in
+  modes.json went up (random 10, daily 11, weekly 13, monthly 16, nightmare week 18, drafts 10, double 13, trials 13/10).
+- tools/map_shot.gd draws a whole map zoomed out; tools/simulate_adventure.gd allows 200 steps per run.
+- Sims (enemy=weaker): max-star Nightmares at level 30, old -> new wins of 290: Nightmare Ashen Road 248 -> 235,
+  Ninefold Gauntlet 216 -> 199. Level 1 bots of 580: Ashen Road 230 -> 159, Crown of Ash 208 -> 184, Undercity 42 -> 25.
+  The Phase 3 balance pass tunes these together with the new foes and Nexus.

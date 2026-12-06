@@ -258,23 +258,23 @@ class Blade extends Control:
 		var head = a.lerp(b, t)
 		# the wake: a tapering wedge of light from where it was launched to the blade's hilt
 		var tail = a.lerp(head, 0.35)
-		draw_colored_polygon(PackedVector2Array([tail, head - d * 20.0 + n * 6.0, head - d * 20.0 - n * 6.0]), Color(color, 0.25))
-		draw_colored_polygon(PackedVector2Array([a.lerp(head, 0.7), head - d * 20.0 + n * 2.5, head - d * 20.0 - n * 2.5]), Color(1, 1, 1, 0.45))
+		draw_colored_polygon(PackedVector2Array([tail, head - d * 30.0 + n * 10.0, head - d * 30.0 - n * 10.0]), Color(color, 0.3))
+		draw_colored_polygon(PackedVector2Array([a.lerp(head, 0.7), head - d * 30.0 + n * 3.5, head - d * 30.0 - n * 3.5]), Color(1, 1, 1, 0.5))
 		if cut < 1.0:
 			# the sword: a glowing blade (point first), a crossguard and a short grip
-			var tip = head + d * 26.0
-			var base = head - d * 18.0
-			draw_colored_polygon(PackedVector2Array([tip, base + n * 9.0, base - n * 9.0]), Color(color, 0.3))
-			draw_colored_polygon(PackedVector2Array([tip, base + n * 4.5, base - n * 4.5]), Color(color.lightened(0.35), 0.95))
-			draw_line(base + d * 2.0, tip - d * 4.0, Color(1, 1, 1, 0.95), 1.6)
-			draw_line(base + n * 9.0, base - n * 9.0, Color(color.lightened(0.5), 0.95), 3.0)
-			draw_line(base, base - d * 9.0, Color(color.darkened(0.2), 0.95), 3.0)
+			var tip = head + d * 40.0
+			var base = head - d * 26.0
+			draw_colored_polygon(PackedVector2Array([tip, base + n * 15.0, base - n * 15.0]), Color(color, 0.35))
+			draw_colored_polygon(PackedVector2Array([tip, base + n * 7.0, base - n * 7.0]), Color(color.lightened(0.35), 0.95))
+			draw_line(base + d * 2.0, tip - d * 4.0, Color(1, 1, 1, 0.95), 2.2)
+			draw_line(base + n * 14.0, base - n * 14.0, Color(color.lightened(0.5), 0.95), 4.0)
+			draw_line(base, base - d * 13.0, Color(color.darkened(0.2), 0.95), 4.0)
 		if cut > 0.0:
 			# two crossing cuts of light at the target, growing from the middle
 			for k in [-1.0, 1.0]:
-				var arm = (d + n * 0.85 * k).normalized() * 34.0 * cut
-				draw_line(b - arm, b + arm, Color(color, 0.5), 7.0)
-				draw_line(b - arm, b + arm, Color(1, 1, 1, 0.95), 2.5)
+				var arm = (d + n * 0.85 * k).normalized() * 48.0 * cut
+				draw_line(b - arm, b + arm, Color(color, 0.5), 9.0)
+				draw_line(b - arm, b + arm, Color(1, 1, 1, 0.95), 3.0)
 
 class Bolt extends Control:
 	var a = Vector2.ZERO

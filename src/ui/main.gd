@@ -4191,6 +4191,7 @@ func fx_demo_step(n):
 			game.players[ME]["mana"] = 10
 			game.priority = ME
 			game.players[FOE]["nexus"] = 20
+			game.round_num = max(1, game.round_num)   # a Volley before round 1 makes no attack
 			_do({"type": "play", "player": ME, "index": 0})
 			if not game.stack.is_empty() and game.priority == FOE:
 				_do({"type": "pass", "player": FOE})

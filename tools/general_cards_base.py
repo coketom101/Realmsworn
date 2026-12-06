@@ -20,7 +20,7 @@ B.at("Crimson Reach", motif="blade")
 B.unit("vein_oath_squire", "Vein-Oath Squire", 1, 2, 3, [],
        "When summoned: Deal 1 to me and grant me +2|+0.",
        [ab("on_summon", [dmg("self", 1), perm("self", 2, 0)])], "common", ["bloodsworn"],
-       "a young squire in red-lacquered armour drawing a thin blade across her own palm, blood glowing on the steel")
+       "a young squire in red-lacquered armour kneeling to swear an oath on her sword, red runes glowing along the steel")
 B.unit("pitside_bookmaker", "Pitside Bookmaker", 2, 2, 3, [],
        "When an ally kills a unit, grant it +1|+1.",
        [ab("ally_kills", [perm("event_unit", 1, 1)])], "common", ["gladiator"],

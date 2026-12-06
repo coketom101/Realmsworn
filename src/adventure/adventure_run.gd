@@ -1413,7 +1413,9 @@ var _open_card_ids = null
 func _open_cards() -> Array:
 	if _open_card_ids == null:
 		var ids = []
-		for id in db.cards:
+		# Only content cards: derived copies (items, cost changes, knots) made during an earlier run keep the
+		# base card's fields, and would otherwise join the pool of every later run in the same session.
+		for id in db.content_card_ids():
 			var c = db.cards[id]
 			if (c.get("reward_pool", false) or c.has("support_of")) and not c.get("loot", false) and not c.get("token", false):
 				ids.append(id)

@@ -12,8 +12,8 @@ concurrency:
 
 env:
   GODOT_VERSION: 4.7.2
-  MEMORY_WARN_MB: 6500
-  MEMORY_STOP_MB: 8500
+  MEMORY_WARN_MB: 3000
+  MEMORY_STOP_MB: 6000
 
 jobs:
   content:
@@ -28,9 +28,9 @@ jobs:
       - run: python tools/validate_content.py
       - run: python -m pytest -q tests
 
-  # The whole Godot run in one process needs more memory than one runner has (it was killed with exit 143 once main
-  # passed about 31,000 checks), so it runs as three parts side by side: tests/run_tests.gd deals its own tests and the
-  # suite files out by TEST_SHARD=<part>/<parts>. To add a part, change the matrix and the "/3" below together.
+  # The Godot run goes as three parts side by side: tests/run_tests.gd deals its own tests and the suite files out by
+  # TEST_SHARD=<part>/<parts>. (One process once held 14 GB and was killed with exit 143; since the runner frees every
+  # test's left-over nodes a part holds about 1 GB.) To add a part, change the matrix and the "/3" below together.
   godot-parts:
     name: Godot tests (part ${{ matrix.part }} of 3)
     runs-on: ubuntu-latest

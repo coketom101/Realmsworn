@@ -390,7 +390,7 @@ static func back(b):
 	var h = n.duplicate()
 	h.border_color = GOLD
 	b.add_theme_stylebox_override("hover", h)
-	b.custom_minimum_size = Vector2(110, 46) if touch else Vector2(84, 32)
+	b.custom_minimum_size = Vector2(110, 48) if touch else Vector2(84, 32)
 	return b
 
 # Big call-to-action (gold border, warm glow).

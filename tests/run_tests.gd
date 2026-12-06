@@ -2989,6 +2989,10 @@ func test_new_adventures_play_through():
 						run.leave()
 				"event":
 					run.pick_event(run.event_options().size() - 1)
+				"defeated":
+					# a lost battle with a revive token left waits for a choice
+					if not run.use_revive():
+						run.give_up()
 		check(run.is_over(), aid + " reaches an end: " + run.state["status"])
 	completed = true
 

@@ -471,7 +471,7 @@ def enemy_lists(visit):
     """Calls visit(where, list) for every inline enemy card list; the visitor may change the list in place.
     Returns the paths of files whose lists changed (visit returned True)."""
     changed = []
-    for kind in ("adventures", "encounters", "modes", "stops"):
+    for kind in ("adventures", "encounters", "modes", "stops", "foes"):
         for r in roots():
             for path in files(r, kind):
                 with open(path, encoding="utf-8") as f:
@@ -492,7 +492,7 @@ def enemy_lists(visit):
                         for v in x:
                             walk(v, side, where)
 
-                walk(data, "player", os.path.relpath(path, ROOT))
+                walk(data, "enemy" if kind == "foes" else "player", os.path.relpath(path, ROOT))   # foes are all enemy
                 if hit[0]:
                     changed.append((path, data))
     return changed
@@ -502,7 +502,7 @@ def enemy_deck_refs(visit):
     """Calls visit(where, holder) for every dict that names a deck under an "enemy" key ({"deck": id, ...});
     the visitor may change holder["deck"]. Returns (path, data) of files whose references changed."""
     changed = []
-    for kind in ("adventures", "encounters", "modes", "stops"):
+    for kind in ("adventures", "encounters", "modes", "stops", "foes"):
         for r in roots():
             for path in files(r, kind):
                 with open(path, encoding="utf-8") as f:
@@ -521,7 +521,7 @@ def enemy_deck_refs(visit):
                         for v in x:
                             walk(v, side, where)
 
-                walk(data, "player", os.path.relpath(path, ROOT))
+                walk(data, "enemy" if kind == "foes" else "player", os.path.relpath(path, ROOT))
                 if hit[0]:
                     changed.append((path, data))
     return changed

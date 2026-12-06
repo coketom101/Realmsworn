@@ -657,7 +657,7 @@ func test_adventure_starts_on_map():
 	check(run.enter("a1") and s["status"] == "combat", "battle entered")
 	check(run.available_nodes().is_empty(), "no moving mid-battle")
 	var cfg = run.encounter_config()
-	check(cfg["player"]["cards"].size() == size and cfg["enemy"]["nexus"] == run.node("a1")["enemy"]["nexus"], "battle config uses run deck and enemy stats")
+	check(cfg["player"]["cards"].size() == size and cfg["enemy"]["nexus"] == run.enemy_base_nexus(run.node("a1")), "battle config uses run deck and enemy stats")
 	completed = true
 
 func test_adventure_victory_gives_rewards_and_loss_ends_run():
@@ -826,7 +826,7 @@ func test_ui_plays_a_whole_adventure_and_resumes():
 	check(ui.run.state["status"] == "reward" and ui.run.state["offer"]["kind"] == "power", "the run opens with a power")
 	ui.adventure_ui._on_reward(0)
 	ui.adventure_ui._on_node("a1")
-	check(ui.screen == "combat" and ui.battle_name == "Roadside Ambush", "battle opened from map")
+	check(ui.screen == "combat" and ui.battle_name == ui.run.node("a1")["name"], "battle opened from map")
 	ui._on_confirm_mulligan()
 	# Quit mid-battle, then resume in a fresh UI: the battle must come back exactly.
 	var bot = AIPlayer.new("midrange")
@@ -2892,7 +2892,7 @@ func test_encounter_setup_and_mutators_reach_the_battle():
 	nm.state["node"] = "a1"
 	var ncfg = nm.encounter_config()
 	var plain = db.adventures["base:adv_crown_of_ash"]["nodes"][1]["enemy"]["nexus"]
-	check(ncfg["enemy"]["nexus"] == plain + 6, "Nightmare adds enemy Nexus")
+	check(ncfg["enemy"]["nexus"] == nm.enemy_base_nexus(nm.node("a1")) and ncfg["enemy"]["nexus"] > plain + 6, "Nightmare adds enemy Nexus (on top of the stop-type multiplier)")
 	check(ncfg["enemy"]["powers"].has("base:nightmare_vigor") and ncfg["enemy"]["powers"].has("base:nightmare_dread"), "Nightmare powers")
 	check(ncfg["enemy"]["items"].has({"card": "base:recruit", "item": "base:item_whetstone"}), "Nightmare enemy items")
 	completed = true

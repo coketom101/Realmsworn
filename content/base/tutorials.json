@@ -504,6 +504,7 @@
       "id": "tutorial:first_path",
       "name": "The Proving Path",
       "difficulty": 0,
+      "foes": false,
       "region": "Crimson Reach",
       "description": "A guided first adventure: three battles, a reward after each, a power, and a fork between a shop and a healer.",
       "any_champion": true,

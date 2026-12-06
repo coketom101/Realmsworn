@@ -120,5 +120,11 @@
   "relic_ledger_of_slights": "a thick black leather ledger bound with thorns, crimson writing glowing on its pages",
   "relic_black_candle": "a melted black candle with a sickly green flame on an iron dish carved with hex runes",
   "relic_executioners_hood": "a black leather executioner's hood resting on a dark wooden block"
+ },
+ "powers": {
+  "foe_mourning_court": "an emblem of bitter tears, a bolt of hostile magic striking out, an enemy war sigil, sinister and menacing",
+  "foe_spiteful_courtiers": "an emblem of spite, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_headsmans_block": "an emblem of execution, an executioner's axe, an enemy war sigil, sinister and menacing",
+  "foe_hag_queen": "an emblem of hag's curse, gold coins locked in chains, an enemy war sigil, sinister and menacing"
  }
 }

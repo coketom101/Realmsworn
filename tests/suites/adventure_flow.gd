@@ -186,6 +186,7 @@ func test_node_effects_rolled_stable_and_mild():
 func test_named_none_and_switched_off_effects():
 	var adv = db.adventures[ADV].duplicate(true)
 	adv["id"] = "test:adv_fx"
+	adv["foes"] = false   # the run shares this map, so the changes below reach it (foes would give the run its own copy)
 	for n in adv["nodes"]:
 		if n["id"] == "a1":
 			n["enemy"]["effect"] = "base:fx_war_drums"
@@ -246,32 +247,39 @@ func test_every_effect_plays_a_battle():
 	completed = true
 
 func test_enemy_nexus_grows_with_your_strength():
+	# Enemy rules version 2 (tests/suites/foes.gd): the percents come from AdventureRun.ENEMY_SCALING.
+	var sc = AdventureRun.ENEMY_SCALING
 	var run = _run(71)
 	check(run.enemy_scaling_percent() == 0.0 and run.enemy_nexus_bonus(10) == 0, "a fresh run: no growth")
 	run.state["powers"] = ["base:power_red_harvest", "base:power_thick_hide"]
-	check(is_equal_approx(run.enemy_scaling_percent(), 8.0), "4% per power")
+	check(is_equal_approx(run.enemy_scaling_percent(), 2.0 * sc["per_power"]), "a percent per power")
 	run.state["supports"] = ["base:champ_orla"]
 	run.state["deck"].append("base:siphon@base:item_whetstone")
-	check(is_equal_approx(run.enemy_scaling_percent(), 16.0), "+6% per support, +2% per item")
-	check(run.enemy_nexus_bonus(10) == 2 and run.enemy_nexus_bonus(25) == 4, "rounded share of the Nexus")
-	for i in range(30):
+	var pct = 2.0 * sc["per_power"] + sc["per_support"] + sc["per_item"]
+	check(is_equal_approx(run.enemy_scaling_percent(), pct), "+ per support, + per item")
+	check(run.enemy_nexus_bonus(10) == int(round(10 * pct / 100.0)) and run.enemy_nexus_bonus(25) == int(round(25 * pct / 100.0)), "rounded share of the Nexus")
+	for i in range(40):
 		run.state["powers"].append("base:x%d" % i)
-	check(run.enemy_scaling_percent() == 60.0, "capped at 60%")
+	check(run.enemy_scaling_percent() == float(sc["max"]), "capped at the max")
 	_stand_at(run, "boon0")
 	run.enter("a1")
-	var base_nexus = int(run.node("a1")["enemy"]["nexus"])
+	var base_nexus = run.enemy_base_nexus(run.node("a1"))
+	check(base_nexus == int(round(int(run.node("a1")["enemy"]["nexus"]) * AdventureRun.NEXUS_MULT["encounter"])), "authored Nexus x the stop multiplier")
 	var cfg = run.encounter_config()
-	check(cfg["enemy"]["nexus"] == base_nexus + int(round(base_nexus * 0.6)) and cfg["enemy_nexus_bonus"] == int(round(base_nexus * 0.6)), "the battle uses the grown Nexus")
+	var grown = int(round(base_nexus * float(sc["max"]) / 100.0))
+	check(cfg["enemy"]["nexus"] == base_nexus + grown and cfg["enemy_nexus_bonus"] == grown, "the battle uses the grown Nexus")
 	# An adventure can change or switch off the growth.
 	var adv = db.adventures[ADV].duplicate(true)
 	adv["id"] = "test:adv_scaling"
+	adv["foes"] = false   # keep sharing this map, so the changes below reach the run
 	adv["enemy_scaling"] = {"max": 0}
 	db.adventures[adv["id"]] = adv
 	var r2 = _run(72, adv["id"])
 	r2.state["powers"] = ["base:power_red_harvest"]
 	check(r2.enemy_scaling_percent() == 0.0, "max 0 switches it off")
-	adv["enemy_scaling"] = {"per_power": 10}
+	adv["enemy_scaling"] = {"per_power": 10, "nexus": {"boss": 2.5}}
 	check(is_equal_approx(r2.enemy_scaling_percent(), 10.0), "own per-power percent")
+	check(is_equal_approx(r2.enemy_scaling()["nexus"]["boss"], 2.5), "own Nexus multiplier")
 	check(Validator.new(db).validate("adventures", adv).is_empty(), "enemy_scaling validates")
 	db.adventures.erase(adv["id"])
 	completed = true
@@ -426,38 +434,43 @@ func test_support_offer_panel_shows_armed_cards_and_hover():
 
 
 func test_nightmare_enemy_stats_grow_with_powers():
-	# The star powers thread's Nightmare tuning: enemy stats, effects and starting gems grow with powers held.
+	# Enemy strength grows with powers held: AdventureRun.THREAT in every adventure, NIGHTMARE_THREAT in Nightmares
+	# (enemy rules version 2; version 1 had it in the Nightmares only, from their own stats_from_powers).
+	var T = AdventureRun.THREAT
+	var N = AdventureRun.NIGHTMARE_THREAT
 	var plain = _run(81)
 	plain.state["powers"] = []
-	for i in range(10):
+	for i in range(int(T["start"])):
 		plain.state["powers"].append("base:x%d" % i)
-	check(plain.enemy_power_growth() == 0.0, "off on a normal adventure")
+	check(plain.enemy_power_growth() == 0.0, "a normal adventure: none up to the start")
+	for i in range(10):
+		plain.state["powers"].append("base:z%d" % i)
+	check(plain.enemy_power_growth() > 0.0 and plain.enemy_power_growth() <= T["max"], "a normal adventure grows too")
 	var NM = "base:adv_nightmare_ashen_road"
-	check(db.adventures[NM].get("enemy_scaling", {}).has("stats_from_powers") and db.adventures["base:adv_nightmare_crown"].get("enemy_scaling", {}).has("stats_from_powers"), "on for both Nightmares")
 	var run = _run(82, NM)
-	run.state["powers"] = ["base:x0", "base:x1", "base:x2"]
-	check(run.enemy_power_growth() == 0.0, "3 powers: below the 3.5 start")
-	run.state["powers"].append_array(["base:x3", "base:x4", "base:x5", "base:x6"])   # 7 powers
+	run.state["powers"] = []
+	check(run.enemy_power_growth() == 0.0, "no powers: no growth")
+	run.state["powers"] = ["base:x0", "base:x1", "base:x2", "base:x3", "base:x4", "base:x5", "base:x6"]   # 7 powers
 	var x = run.enemy_power_growth()
-	check(is_equal_approx(x, (7.0 - 3.5) / 4.0), "x = (powers - 3.5) / 4")
+	check(is_equal_approx(x, clamp((7.0 - N["start"]) / N["per"], 0.0, N["max"])), "x = (powers - start) / per")
 	var mult = run.enemy_power_mult(x)
-	check(is_equal_approx(mult["unit_stats"], 1.0 + 0.9 * x) and is_equal_approx(mult["champion_stats"], 1.0 + 0.9 * x) and is_equal_approx(mult["effects"], 1.0 + 0.45 * x), "stats and effects multipliers")
-	check(run.enemy_extra_gems(x) == 2, "two extra gems near full growth")
+	check(is_equal_approx(mult["unit_stats"], 1.0 + N["stats"] * x) and is_equal_approx(mult["champion_stats"], 1.0 + N["stats"] * x) and is_equal_approx(mult["effects"], 1.0 + N["effects"] * x), "stats and effects multipliers")
+	check(run.enemy_extra_gems(x) == int(round(N["gems"] * min(x, 1.0))), "extra gems")
 	for i in range(20):
 		run.state["powers"].append("base:y%d" % i)
-	check(is_equal_approx(run.enemy_power_growth(), 1.1), "capped at 1.1")
-	run.state["powers"] = ["base:x0", "base:x1", "base:x2", "base:x3", "base:x4", "base:x5"]   # x = 0.625
+	check(is_equal_approx(run.enemy_power_growth(), N["max"]), "capped at the max")
+	run.state["powers"] = ["base:x0", "base:x1", "base:x2"]
 	_stand_at(run, "boon0")
 	run.enter("a1")
 	var cfg = run.encounter_config()
 	var gr = run.enemy_power_growth()
-	check(cfg["enemy_power_growth"] == gr and is_equal_approx(cfg["enemy"]["power_mult"]["unit_stats"], 1.0 + 0.9 * gr), "battle config carries the multipliers")
-	check(cfg["enemy"]["gems"] == 1 + int(round(2 * gr)), "extra starting gems")
+	check(cfg["enemy_power_growth"] == gr and is_equal_approx(cfg["enemy"]["power_mult"]["unit_stats"], 1.0 + N["stats"] * gr), "battle config carries the multipliers")
+	check(cfg["enemy"]["gems"] == 1 + int(round(N["gems"] * min(gr, 1.0))), "extra starting gems")
 	# It multiplies the Power Fantasy enemy numbers: Story keeps its 0.85.
 	cfg["power_fantasy"] = "base:power_story"
 	var game = Combat.new(db, 5)
 	game.setup(cfg)
-	check(is_equal_approx(game.players[1]["pf"]["unit_stats"], 0.85 * (1.0 + 0.9 * gr)), "Story enemy stats are multiplied, not replaced")
+	check(is_equal_approx(game.players[1]["pf"]["unit_stats"], 0.85 * (1.0 + N["stats"] * gr)), "Story enemy stats are multiplied, not replaced")
 	check(is_equal_approx(game.players[0]["pf"]["unit_stats"], 1.0) or game.players[0]["pf"]["unit_stats"] > 1.0, "the player side is untouched by the enemy growth")
 	check(game.players[1]["gems"] == int(cfg["enemy"]["gems"]) - 1, "the enemy starts with the extra gems")
 	var ui = runner.make_adventure_ui()
@@ -467,6 +480,8 @@ func test_nightmare_enemy_stats_grow_with_powers():
 	ui.run.state["adventure"] = NM
 	ui.run.state["powers"] = run.state["powers"].duplicate()
 	var text = ui.adventure_ui.node_details(ui.run.node("a1"))
-	check(text.contains("Enemy grows with your powers: stats +56%, effects +28%, +1 starting mana"), "map details show the growth: " + text)
+	var gx = ui.run.enemy_power_growth()
+	var want = "Enemy grows with your powers: stats +%d%%" % int(round(N["stats"] * gx * 100))
+	check(text.contains(want), "map details show the growth: " + text)
 	check(Validator.new(db).validate("adventures", db.adventures[NM]).is_empty(), "Nightmare validates")
 	completed = true

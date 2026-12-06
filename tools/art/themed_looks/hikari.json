@@ -178,5 +178,12 @@
   "relic_bent_spoon": "a silver spoon bent into a spiral, floating in a faint violet glow",
   "relic_council_gavel": "a polished wooden gavel with a gold band on its block, wrapped in golden light",
   "relic_folding_shogi_board": "a small folding wooden game board with a few five-sided wooden pieces, one glowing gold"
+ },
+ "powers": {
+  "foe_track_club": "an emblem of starting gun, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_student_council": "an emblem of council motion, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_mecha_club": "an emblem of overdrive, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_psychic_club": "an emblem of mind press, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_disciplinary_committee": "an emblem of detention slip, a hostile sigil hovering above, an enemy war sigil, sinister and menacing"
  }
 }

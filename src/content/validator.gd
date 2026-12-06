@@ -4,6 +4,7 @@ extends RefCounted
 const Vocab = preload("res://src/content/vocabulary.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const Synergies = preload("res://src/content/synergies.gd")
+const Foes = preload("res://src/adventure/foes.gd")
 const MAX_DEPTH = 8
 
 var db
@@ -103,6 +104,8 @@ func validate(kind, entry, extra = {}) -> Array:
 			_deck(entry, extra)
 		"encounters":
 			_encounter(entry, extra)
+		"foes":
+			_foe(entry, extra)
 		"champions":
 			_champion(entry, extra)
 		"constellations":
@@ -536,6 +539,10 @@ func _power(p, extra):
 					_err("node_effect nodes must be encounter, elite or boss")
 			if ne.has("weight") and not _int_range(ne["weight"], 0, 100):
 				_err("node_effect weight must be 0 to 100")
+			if ne.has("only") and str(ne["only"]) != "nightmare":
+				_err("node_effect only must be \"nightmare\"")
+			if ne.has("since") and not _int_range(ne["since"], 1, 99):
+				_err("node_effect since must be 1 to 99")
 
 # Adventure power rules (src/adventure/adventure_run.gd "power rules").
 const POWER_BONUS_KEYS = ["gold", "heal", "max_nexus", "rerolls", "revives"]
@@ -631,6 +638,44 @@ func _encounter(e, extra):
 	if not Vocab.PERSONALITIES.has(e.get("enemy", {}).get("personality", "midrange")):
 		_err("unknown AI personality")
 	_ai_weights(e.get("enemy", {}), "enemy")
+
+# Archetype foes (src/adventure/foes.gd) that normal and elite battle stops roll from.
+func _foe(f, extra):
+	if not Foes.ARCHETYPES.has(str(f.get("archetype", ""))):
+		_err("archetype must be one of " + ", ".join(PackedStringArray(Foes.ARCHETYPES.keys())))
+	if f.has("style") and (typeof(f["style"]) != TYPE_STRING or str(f["style"]).length() > 120):
+		_err("style must be text of at most 120 characters")
+	var t = f.get("tiers", null)
+	if typeof(t) != TYPE_ARRAY or t.size() != 2 or not _int_range(t[0], 0, 20) or not _int_range(t[1], 0, 20) or int(t[0]) > int(t[1]):
+		_err("tiers must be [lowest, highest] adventure difficulty, 0 to 20")
+	var stops = _ids_list(f.get("stops", []), "stops")
+	if stops.is_empty() or stops.any(func(x): return not Foes.STOP_TYPES.has(x)):
+		_err("stops must list encounter and/or elite")
+	if typeof(f.get("cards")) == TYPE_ARRAY:
+		if f["cards"].size() < 12 or f["cards"].size() > 40:
+			_err("a foe deck needs 12 to 40 cards")
+		for cid in f["cards"]:
+			_card_ref(cid, extra)
+	elif not _has(null, f.get("deck", ""), extra, "decks"):
+		_err("needs a card list or a known deck")
+	for pw in _ids_list(f.get("powers", []), "powers"):
+		if not _is_power(pw, extra):
+			_err("unknown power " + str(pw))
+	if not Vocab.PERSONALITIES.has(f.get("personality", "midrange")):
+		_err("unknown AI personality")
+	if not Vocab.AI_LEVELS.has(f.get("ai_level", "normal")):
+		_err("ai_level must be easy, normal or hard")
+	_ai_weights(f, "foe")
+	if not _int_range(f.get("weight", 1), 0, 20):
+		_err("weight must be 0 to 20")
+	if f.has("gems") and not _int_range(f["gems"], 1, 10):
+		_err("gems must be 1 to 10")
+	for key in ["hand", "board"]:
+		var ids = _ids_list(f.get(key, []), key)
+		if ids.size() > (10 if key == "hand" else 6):
+			_err("starting %s is too big" % key)
+		for cid in ids:
+			_card_ref(cid, extra)
 
 # "ai_weights": {weight name: number from 0 to 6} tunes the enemy's personality (Vocab.AI_WEIGHTS).
 func _ai_weights(foe, where):
@@ -868,6 +913,8 @@ func _loops(id, nodes, key, state):
 func _adventure(a, extra):
 	if not _int_range(a.get("difficulty", 1), 0, 10):
 		_err("difficulty must be 0 to 10")
+	if a.has("foes") and typeof(a["foes"]) != TYPE_BOOL and str(a["foes"]) != "region":
+		_err("foes must be true, false or \"region\" (only foes of the adventure's region or pack)")
 	var req = a.get("unlock", {})
 	if typeof(req) != TYPE_DICTIONARY:
 		_err("unlock must be an object")
@@ -894,14 +941,23 @@ func _adventure(a, extra):
 		_err("enemy_scaling must be an object")
 	else:
 		for k in scaling:
-			if k == "stats_from_powers":
+			if k == "nexus":
+				var nm = scaling[k]
+				if typeof(nm) != TYPE_DICTIONARY:
+					_err("enemy_scaling nexus must be an object")
+					continue
+				for t in nm:
+					if not Vocab.COMBAT_NODE_TYPES.has(t) or not typeof(nm[t]) in [TYPE_INT, TYPE_FLOAT] or float(nm[t]) < 0.1 or float(nm[t]) > 10:
+						_err("enemy_scaling nexus %s must be encounter, elite or boss, 0.1 to 10" % str(t))
+				continue
+			if k == "stats_from_powers" or k == "threat":
 				var sfp = scaling[k]
 				if typeof(sfp) != TYPE_DICTIONARY:
-					_err("enemy_scaling stats_from_powers must be an object")
+					_err("enemy_scaling %s must be an object" % k)
 					continue
 				for k2 in sfp:
 					if not Vocab.STATS_FROM_POWERS_KEYS.has(k2) or not typeof(sfp[k2]) in [TYPE_INT, TYPE_FLOAT] or float(sfp[k2]) < 0 or float(sfp[k2]) > 20:
-						_err("enemy_scaling stats_from_powers %s must be one of %s, 0 to 20" % [str(k2), Vocab.STATS_FROM_POWERS_KEYS])
+						_err("enemy_scaling %s %s must be one of %s, 0 to 20" % [k, str(k2), Vocab.STATS_FROM_POWERS_KEYS])
 				continue
 			if not Vocab.ENEMY_SCALING_KEYS.has(k) or not typeof(scaling[k]) in [TYPE_INT, TYPE_FLOAT] or float(scaling[k]) < 0 or float(scaling[k]) > 200:
 				_err("enemy_scaling %s must be one of %s, 0 to 200" % [str(k), Vocab.ENEMY_SCALING_KEYS])

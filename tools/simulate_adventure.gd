@@ -14,6 +14,8 @@ extends SceneTree
 # only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
 # relics=a,b equips those relics (ids or the part after "base:"); "signature" adds each champion's signature relic
 # (its own fourth slot); "noloot" turns boss loot off.
+# "rounds" prints how many rounds the battles took (wins only) per stop type, plus the enemy Nexus they started with,
+# so fight length can be tuned (Thomas, 2026-12-06: fights of 2-5 minutes, about 4-7 rounds).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -73,6 +75,7 @@ func _initialize():
 		if a.begins_with("only="):
 			var wanted = a.substr(5).split(",")
 			champs = champs.filter(func(id): return wanted.has(id) or wanted.has(id.get_slice(":", 1)))
+	var round_stats = {}
 	for deck in champs:
 		floors = 0
 		var won = 0
@@ -172,6 +175,14 @@ func _initialize():
 						else:
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
+							if g.winner == 0:
+								var kind_key = str(run.current_node().get("type", "?"))
+								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0})
+								rs["n"] += 1
+								rs["rounds"] += g.round_num
+								rs["nexus"] += int(g.players[1]["max_nexus"])
+								rs["max"] = max(rs["max"], g.round_num)
+								round_stats[kind_key] = rs
 							run.finish_combat(g.winner, g.base_nexus(0))
 						# "forms": how often your champions level up once and twice (a levelled form levelling again)
 						battles += 1
@@ -213,4 +224,8 @@ func _initialize():
 		if args.has("forms"):
 			print("  %s level-ups: first in %d of %d battles, second in %d" % [deck, first_battles, battles, second_battles])
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
+	if args.has("rounds"):
+		for k in round_stats:
+			var rs = round_stats[k]
+			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"])])
 	quit()

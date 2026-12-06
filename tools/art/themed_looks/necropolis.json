@@ -167,5 +167,12 @@
   "relic_ledger_of_debts": "a rolled papyrus ledger tied with a gold-striped ribbon, a reed pen and a small unlit oil lamp beside it",
   "relic_scarab_of_the_heart": "a carved green stone scarab amulet set in gold with a faint heartbeat of amber light",
   "relic_winged_scarab": "a gold and lapis scarab brooch with wide inlaid wings spread, holding a small red sun stone"
+ },
+ "powers": {
+  "foe_scarab_swarm": "an emblem of scarab tide, figures stepping out of a dark circle, an enemy war sigil, sinister and menacing",
+  "foe_tomb_masons": "an emblem of raised monument, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_sun_priests": "an emblem of noon hymn, a dark mana crystal, an enemy war sigil, sinister and menacing",
+  "foe_undying_pharaoh": "an emblem of embalmed guard, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_tomb_tax_collector": "an emblem of tomb tithe, gold coins locked in chains, an enemy war sigil, sinister and menacing"
  }
 }

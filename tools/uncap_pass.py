@@ -25,7 +25,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("cards", "keywords", "relics", "powers")
-ENEMY_PREFIXES = ("boss_", "elite_", "fx_", "nightmare_", "curse_", "miniboss_")
+ENEMY_PREFIXES = ("boss_", "elite_", "fx_", "nightmare_", "curse_", "miniboss_", "foe_")
 ENEMY_TEXT = ("Boss power", "Miniboss power", "Elite power", "Enemy effect", "Nightmare", "Curse.")
 
 # trigger -> ops that can make the same trigger fire again inside one resolution

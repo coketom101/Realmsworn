@@ -26,6 +26,7 @@ var curses = {}   # optional run curses (src/adventure/run_extras.gd)
 var duos = {}   # champion duo bonuses (src/adventure/run_extras.gd)
 var synergies = {}   # synergy buckets that favour fitting card and champion offers (src/content/synergies.gd)
 var subtypes = {}   # unit subtypes (content/base/subtypes.json): plain lowercase ids shared by every pack (cards' "subtypes")
+var foes = {}   # archetype enemies that battle stops roll from, per run (src/adventure/foes.gd)
 var relic_rank_rules = {}   # relic upgrade rules of the active economy ({} = RelicRanks.DEFAULT_RULES); main sets it
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
@@ -53,7 +54,7 @@ func invalidate_champion_index():
 
 func load_pack(dir_path):
 	invalidate_champion_index()
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes"]:
+	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]:
 		for path in content_files(dir_path, kind):
 			_load_file(path, kind)
 	return errors.is_empty()
@@ -111,7 +112,7 @@ func ability_source(id) -> Variant:
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
 # the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
 # Order matters: an entry is checked only after the kinds it can refer to.
-const USER_KINDS = ["music", "keywords", "synergies", "subtypes", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests", "stops", "relic_sets", "journeys", "curses", "duos", "marks"]
+const USER_KINDS = ["music", "keywords", "synergies", "subtypes", "cards", "items", "powers", "relics", "decks", "foes", "encounters", "champions", "constellations", "adventures", "economy", "quests", "stops", "relic_sets", "journeys", "curses", "duos", "marks"]
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:

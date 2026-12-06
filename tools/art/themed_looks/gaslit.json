@@ -166,5 +166,12 @@
   "relic_garnet_cameo": "an oval cameo brooch carved in deep red garnet showing a lady's profile, set in blackened silver",
   "relic_mourning_locket": "a black jet mourning locket with a lock of pale hair behind its glass, a faint ghostly glow",
   "relic_cracked_galvanometer": "a brass laboratory dial instrument with a cracked glass face and a trembling needle, blue sparks at its terminals"
+ },
+ "powers": {
+  "foe_graveyard_crows": "an emblem of murder of crows, surging with menacing power, an enemy war sigil, sinister and menacing",
+  "foe_fog_stalkers": "an emblem of feral fog, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_wailing_gallery": "an emblem of portrait screams, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_crimson_countess": "an emblem of bloodied toast, red life energy pulled away, an enemy war sigil, sinister and menacing",
+  "foe_night_vigil": "an emblem of endless vigil, a hostile sigil hovering above, an enemy war sigil, sinister and menacing"
  }
 }

@@ -165,5 +165,12 @@
   "relic_listening_shell": "a smooth spiral alien seashell of silver-grey with faint blue light pulsing from its opening",
   "relic_queens_comb": "a piece of golden honeycomb shaped like an ornate hair comb, one drone resting on it, dripping glowing amber",
   "relic_halo_shard": "a single curved shard of white-gold light like a piece of a broken halo, floating above a dark cloth"
+ },
+ "powers": {
+  "foe_drone_scouts": "an emblem of drone bay, alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology, figures stepping out of a dark circle, an enemy war sigil, sinister and menacing",
+  "foe_spore_gardeners": "an emblem of spore rain, alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_hive_swell": "an emblem of hive swell, alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology, figures stepping out of a dark circle, an enemy war sigil, sinister and menacing",
+  "foe_spore_matron": "an emblem of brood bloom, alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+  "foe_grey_archivists": "an emblem of gravity well, alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology, surging with menacing power, an enemy war sigil, sinister and menacing"
  }
 }

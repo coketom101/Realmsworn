@@ -128,6 +128,20 @@ func test_scene_backdrops_and_the_shop_stall():
 	check(a.drawer_mode and _newest(ui, "RunPanelToggle") != null, "the shop's deck waits behind its button")
 	check(_newest(ui, "LeaveShop") != null and _newest(ui, "LeaveShop").is_visible_in_tree() == _newest(ui, "PageFooter").is_visible_in_tree(), "Leave shop stays in the footer")
 	check(a.ware_room(true).x > ui._content_w() - 60, "the wares have the whole width")
+	# Thomas: the card removal shows the cards themselves, in their own ember tray
+	var tray = _newest(ui, "RemovalTray")
+	var cards = tray.find_children("*", "Button", true, false).filter(func(x): return x.has_meta("remove_card")) if tray != null else []
+	var kinds = {}
+	for id in ui.run.state["deck"]:
+		kinds[id] = true
+	check(tray != null and cards.size() == kinds.size(), "one card per different card in the deck (%d)" % cards.size())
+	if cards.size() > 0:
+		var c = cards.filter(func(x): return not x.disabled)[0]
+		check(c.find_child("RemoveMark", true, false) != null and c.has_meta("zoom_card"), "each shows REMOVE when pointed at and opens full size")
+		var size_before = ui.run.state["deck"].size()
+		c.pressed.emit()
+		check(ui.run.state["deck"].size() == size_before - 1, "tapping a card removes one copy")
+		check(ui.run.state["offer"]["removed"], "and the removal is used up for this shop")
 	completed = true
 
 func test_token_walk():

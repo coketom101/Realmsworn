@@ -9,6 +9,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
+const LazyList = preload("res://src/ui/lazy_list.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
@@ -1303,26 +1304,47 @@ func show_shop():
 		fit = _fit_wares(ware_box, offer, ware_room(false, bar))
 	ware_scale = fit[1]
 	var removed = offer["removed"]
-	main.add_child(UITheme.SectionTitle.new("Card removal: already used here" if removed else
-		"Remove a card for %d gold" % offer["removal_price"]))
-	if not removed:
+	if removed:
+		main.add_child(UITheme.SectionTitle.new("Card removal: already used here"))
+	else:
+		# Thomas (2026-12-06): the cards themselves, in an ember-lit tray; the one under the pointer shows REMOVE and
+		# its price (SceneBackdrop.RemoveMark). Tap a card to remove one copy.
+		var tray = PanelContainer.new()
+		tray.name = "RemovalTray"
+		tray.add_theme_stylebox_override("panel", SceneBackdrop.removal_tray_style())
+		main.add_child(tray)
+		var tray_box = VBoxContainer.new()
+		tray_box.add_theme_constant_override("separation", 8)
+		tray.add_child(tray_box)
+		var price = int(offer["removal_price"])
+		tray_box.add_child(UITheme.SectionTitle.new("Remove a card for %d gold" % price, "tap the card to remove one copy"))
 		var flow = HFlowContainer.new()
 		flow.name = "RemovalList"
-		main.add_child(flow)
+		flow.add_theme_constant_override("h_separation", 10)
+		flow.add_theme_constant_override("v_separation", 10)
+		tray_box.add_child(flow)
 		var shown = {}
 		var deck = run().state["deck"]
 		for i in range(deck.size()):
 			if shown.has(deck[i]):
 				continue
 			shown[deck[i]] = true
-			var b = ui._add_button(flow, "%s  x%d" % [db().cards[deck[i]]["name"], deck.count(deck[i])], _on_remove.bind(i))
-			UITheme.chip(b, false)
-			b.set_meta("zoom_card", deck[i])   # right-click or hold-and-let-go shows the card full size
-			b.disabled = run().why_cannot_remove(i) != ""
-			# the card itself pops up beside the chip, as for the wares (the Details panel may be put away)
-			b.mouse_entered.connect(ui._show_inspect.bind(CardView.card_info(db(), deck[i]), b, ui._card_info(deck[i])))
-			b.mouse_exited.connect(ui._hide_inspect)
+			LazyList.slot(flow, SceneBackdrop.REMOVE_CARD, _removal_card.bind(deck[i], deck.count(deck[i]), i, run().why_cannot_remove(i), price))
 	ui.render_count += 1
+
+# One card of the shop's removal tray (built inside its LazyList slot).
+func _removal_card(parent, id, copies, i, why, price):
+	var info = ui._card_info(id)
+	if copies > 1:
+		info["status"] = ["x%d in deck" % copies]
+	var b = ui._card_widget(parent, info, "none" if why != "" else "playable", SceneBackdrop.REMOVE_CARD, true, _on_remove.bind(i),
+		CardView.card_info(db(), id) + ("" if why == "" else "\n\n" + why))
+	b.name = "RemoveCard"
+	b.set_meta("remove_card", id)   # (in the tests the cards share one parent, so only the first keeps the name)
+	b.set_meta("zoom_card", id)   # right-click or hold-and-let-go shows the card full size
+	b.dim = why != ""
+	b.disabled = why != ""
+	b.add_child(SceneBackdrop.RemoveMark.new().setup(b, price))
 
 const ShopStallAwning = 24               # room at the top of the shop counter for its stall's awning
 const WARE_CARD = Vector2(150, 210)      # a card or power for sale at full size

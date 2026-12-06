@@ -1976,6 +1976,9 @@ The 15 court champions (PR 109) were already in style. The .astrapack exports st
   opens at once.
 - The end-of-run XP bar (RewardFeel.XpFill, segments from RewardFeel.xp_segments) fills through every level reached
   with a flash and LEVEL UP at each, while "+N XP" counts up.
+- Shop card removal (Thomas, 2026-12-06: "can the remove a card display the cards as well make it unique"): the chips
+  became the cards themselves in an ember-lit tray (RemovalTray, cards in LazyList slots, meta remove_card); the
+  card under the pointer glows and shows REMOVE and the price (SceneBackdrop.RemoveMark). tools/removal_hover_shot.gd.
 - Title bar gaps shrink on a 1280-wide layout with the DECK button (a late run's numbers overflowed at 1280x800).
 - Screenshots: tools/screenshot.gd takes frames=N to wait for animations; new scenarios power_reward, relic_reward,
   healer_stop, trader_stop. Tests: tests/suites/poc_adventure_feel2.gd (6 tests); page_fits, fullscreen_map_pan and

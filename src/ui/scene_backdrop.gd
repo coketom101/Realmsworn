@@ -134,3 +134,61 @@ class ShopStall extends Control:
 		draw_rect(Rect2(-6, y, w + 12, 12), Color("#3b2514"))
 		draw_rect(Rect2(-6, y, w + 12, 3), Color("#6a4423"))
 		draw_line(Vector2(-6, y + 12), Vector2(w + 6, y + 12), Color(UITheme.GOLD_DIM, 0.6), 1.0)
+
+# The shop's card removal tray (Thomas, 2026-12-06: "can the remove a card display the cards as well make it unique"):
+# each card of the deck sits in an ember-lit tray, and the one under the pointer glows like a coal with a REMOVE
+# banner and its price, so it reads as "this one goes" before you tap it. A child of the card widget.
+const REMOVE_CARD = Vector2(100, 140)
+
+static func removal_tray_style() -> StyleBoxFlat:
+	var s = StyleBoxFlat.new()
+	s.bg_color = Color(0.09, 0.03, 0.03, 0.86)
+	s.border_color = Color(0.85, 0.35, 0.18, 0.55)
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(10)
+	s.shadow_color = Color(0.6, 0.15, 0.05, 0.25)
+	s.shadow_size = 10
+	s.content_margin_left = 14
+	s.content_margin_right = 14
+	s.content_margin_top = 10
+	s.content_margin_bottom = 12
+	s.anti_aliasing = true
+	return s
+
+class RemoveMark extends Control:
+	var price = 0
+	var card = null
+
+	func setup(widget: Control, cost: int) -> Control:
+		name = "RemoveMark"
+		card = widget
+		price = cost
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		widget.mouse_entered.connect(queue_redraw)
+		widget.mouse_exited.connect(queue_redraw)
+		return self
+
+	func _draw():
+		if card == null or not card.is_hovered() or (card is BaseButton and card.disabled):
+			return
+		var r = Rect2(Vector2.ZERO, size)
+		# an ember glow round the card and a dark red veil over its picture
+		for i in range(4):
+			draw_rect(r.grow(2 + i * 2), Color(1.0, 0.45, 0.15, 0.22 - i * 0.05), false, 2.0)
+		draw_rect(r, Color(0.35, 0.02, 0.0, 0.28))
+		# the banner across the lower middle: REMOVE and its price
+		var font = UITheme.display(800, 2)
+		if font == null:
+			font = get_theme_default_font()
+		var band = Rect2(Vector2(0, size.y * 0.42), Vector2(size.x, 34))
+		draw_rect(band, Color(0.12, 0.02, 0.01, 0.9))
+		draw_line(band.position, Vector2(band.end.x, band.position.y), Color(1.0, 0.55, 0.2, 0.9), 1.5)
+		draw_line(Vector2(band.position.x, band.end.y), band.end, Color(1.0, 0.55, 0.2, 0.9), 1.5)
+		var t = "REMOVE"
+		var fs = 13
+		var ts = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		draw_string(font, Vector2((size.x - ts.x) / 2, band.position.y + 15), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#ffb070"))
+		var p = "%d GOLD" % price
+		var ps = font.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+		draw_string(font, Vector2((size.x - ps.x) / 2, band.position.y + 29), p, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UITheme.GOLD_BRIGHT)

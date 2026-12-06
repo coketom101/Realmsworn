@@ -15,11 +15,8 @@
         "beyond:dead_eye_duelist": 2,
         "beyond:shooting_gallery": 1,
         "beyond:high_noon": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -36,11 +33,8 @@
         "beyond:trail_boss": 2,
         "beyond:horse_corral": 1,
         "beyond:thundering_herd": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -57,11 +51,8 @@
         "beyond:diamondback": 2,
         "beyond:snake_pit": 1,
         "beyond:den_of_vipers": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -78,11 +69,8 @@
         "beyond:iron_horse": 2,
         "beyond:railway_depot": 1,
         "beyond:transcontinental": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     }
   ]

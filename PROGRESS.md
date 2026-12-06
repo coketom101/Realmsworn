@@ -2414,3 +2414,74 @@ tables in tools/relic_designs/ (base.py, exp1.py, beyond.py, astra.py, upgrades.
 - Art: looks in tools/art/relic_looks.json (base, Expansion 1) and tools/art/themed_looks/<set>.json "relics"
   (Worlds Beyond, Astralab). 300 OpenAI pictures in art/relics/ ($9.73: epic and legendary at medium, common and rare
   at low; ledger /mnt/project-files/art/openai_run/relics_batch2_ledger.jsonl, contact sheets art/relics_batch2/).
+## General reward cards and the open card pool (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- 300 new general cards, original designs, spread over every bundled pack (Thomas: new content goes into all packs):
+  base 85 (tools/general_cards_base.py), Expansion 1 50 (tools/general_cards_exp1.py), Worlds Beyond 105, 17-18 per
+  set (tools/general_cards_beyond.py), Astralab 20 per pack (tools/general_cards_astralab.py). Each script writes its
+  own fragment `<pack>/cards/general_overhaul1.json` through the shared helper tools/overhaul_cards.py (Batch: id/name
+  clash checks, picture subjects into tools/art/overhaul_card_looks.json or the set's themed_looks file, a curve report).
+- They build on each region's or set's own subtypes and keywords (Drones, Samurai, Templars, Foxfire, Detention,
+  Despair, Petrify...); about half of the new units do something when summoned; damage spells in every region print
+  Siege (they may hit the enemy Nexus). All are player cards on the curve (0.8 floor; most 0.95-1.45).
+- Open card pool (src/adventure/adventure_run.gd `_pool`, `_open_cards`, `champion_cards_in`): cards with
+  `reward_pool: true` join every adventure's card pool, and champion cards (`support_of: <champion id>`, for the
+  coming support cards) join the runs of that champion only. `champion_card_chance` (default 50) swaps one offer
+  slot for a champion card when none is offered; an adventure can opt out with `open_card_pool: false`. Schema,
+  validator (support_of must name a champion), CONTENT_SCHEMA.md, tests/suites/open_card_pool.gd.
+- Art: 300 medium OpenAI pictures ($10.47, spend_log.csv), display copies in art/cards; contact sheets in
+  /mnt/project-files/art/general_cards1/.
+- Tests: tests/suites/overhaul_general_cards.gd (every pack has its cards; every general card can be played on a
+  plain board and the round then turns over).
+
+## Enemy powers on the stop preview, champion Record tab (2026-12-06, thread "Show enemy powers and champion stats")
+Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as text only, and the champion page had no record of a champion's runs.
+- Stop preview (src/ui/adventure_feel.gd): the enemy's style (archetype chip, the foe's style line) and deck at a glance (units/spells, average cost, its three most common keywords) under the stop's name, then ENEMY POWERS: each power and the stop's enemy effect as a round painted icon (red ring for powers, violet for the stop effect, a drawn crest when there is no picture) with its name and full words. The words below keep the Nexus, growth and reward lines (AdventureScreens.node_details(n, drawn=true) leaves out what is drawn). AdventureRun.stop_enemy_powers(n) lists the same powers encounter_config() gives the enemy (foe, adventure, mutators, effect); AdventureFeel.enemy_brief/deck_summary are pure.
+- Holding a finger on a battle stop (or right-clicking it) opens its preview even when a tap goes straight in (stop buttons carry meta preview_stop; main.zoom_at falls back to AdventureScreens.preview_at). Settings text updated.
+- Champion page Record tab (src/progression/champion_stats.gd, pure): wins, losses, win rate, adventures cleared, Nightmare clears from Progression.record(id)["adventures"] (kept for good), the best adventure (Nightmares first, then difficulty), recent-run numbers from the run history (battles won, damage, biggest hit, fastest win in rounds, last results) and every adventure with its won/lost. A "N wins, M losses" chip sits by the stars. The champion tabs now wrap (HFlowContainer "ChampionTabs") so seven fit on 1024-wide pages.
+- Checks: tests/suites/stop_preview_record.gd; screenshot/scroll_check scenario champion_record; scroll_check 0 problems at 1280x800, 1024x768 and 1733x800 touch.
+## Champion support cards (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- 580 new cards, four for every one of the 145 champions, built on that champion's own engine words, keywords,
+  subtypes and tokens (Fortune, Graft, Reflect, Knot, Foxfire, Venom, Detention, Despair, Awakening...): base 160
+  (tools/support_cards_base.py), Expansion 1 108 (tools/support_cards_exp1.py), Worlds Beyond 240
+  (tools/support_cards_beyond.py), Astralab 72 (tools/support_cards_astralab.py, game only). Each prints
+  `support_of: <champion id>`, so it only shows up in that champion's runs (open card pool above). Every card is on
+  the curve (0.8 floor); triggered draws on repeating triggers keep a once-a-round limit, nothing else is capped.
+- Each champion's `support_cards` (what it brings as a support or duo champion) are now its two best own support
+  cards: tools/support_cards_pick.py (one unit and one other card, rare first, then curve ratio; `--check`). Re-run it
+  after the support card scripts or anything that rewrites champion files (balance_astralab.py, astralab_court.py
+  and the roster batches write their own old picks). Note tools/foes_packs.py reads support_cards for pack foe pools:
+  re-check the enemy deck line (validate_content.py) if it is re-run.
+- Art: low quality OpenAI pictures (base 160 $3.00, Expansion 1 108 $2.09, Worlds Beyond 240 $4.58, Astralab 72),
+  logged in spend_log.csv; display copies in art/cards.
+- Tests: tests/suites/overhaul_general_cards.gd also plays every support card on a plain board (a Volley opens an
+  attack, so the loop confirms blocks); describe.gd names subtype counts.
+
+## Smaller starting decks (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- tools/smaller_decks.py cut all 145 starting decks from 24-40 cards to 20 (122 at exactly 20; 23 keep 21-23 because
+  their champion copies, champion spells and the cards their champion or its level rewards name all stay). Copies of
+  the cards with the most copies go first, generic (shared by many decks) and weaker cards before the champion's own.
+- The 731 cut cards are listed on each champion as `reward_cards`: AdventureRun._pool adds them to the card pool of
+  that champion's runs (main, second or support) and champion_cards_in counts them as its own cards.
+- tools/card_power_pass.py rebuilt the foe copies of the starting decks from the smaller decks (two adventure stops now
+  use base:foe_starter_lio / base:foe_starter_hessa, since the cut starters average over the enemy deck line).
+- Tests that pinned old deck sizes or contents now take 18-23 cards (roster suites, skarn_lio_balance, six_star
+  Kettu); skarn_lio_balance games last past round 6 (was 7); ai_upgrade margin 5 (was 8: 20-card decks leave less
+  room to outplay); take-back test seed 2024 (the first Ashen Road battle ends by round 3-5 now). New suite
+  tests/suites/smaller_decks.gd.
+- Re-run tools/smaller_decks.py (then tools/card_power_pass.py) after anything that rewrites starting decks.
+## Move saves between PC and phone (2026-12-06, thread "Move saves between PC and phone")
+- Settings > Saves (src/ui/saves_tab.gd) exports the whole profile in use: the profile, the adventure in progress
+  (mid-battle too), match history and run history. "Save to file" writes realmsworn-save-<date>.json (system file
+  picker on Android, as Packs > Browse); "Copy as code" puts the same save on the clipboard as `RWSAVE1.` + base64 of
+  the gzipped JSON (a fresh profile is about 2 KB). "Open a save file" / "Paste code" read one back.
+- src/save/save_transfer.gd (no UI, tested): bundle/to_text/to_code; read() treats imports as untrusted (size cap
+  32 MB, format and versions, newer saves refused with "update this copy first", every profile part the game reads
+  as a dictionary or list, champions/currencies/adventure records, the run's status/deck/powers/relics, history
+  entries), then SaveSystem.migrate brings old profile versions up. Nothing is written until the player confirms on
+  a summary (champions levelled, adventures won, battles, adventure in progress, packs this device lacks).
+- apply() backs up this device's files to <save root>/import_backups/<profile>_<time>/ first (newest 5 kept), keeps
+  the device's display/sound/accessibility/controls/updates settings unless the box is unticked (gameplay settings
+  come with the save), notes profile["imported"], and main.use_profile reloads everything. "Undo last import" puts
+  the newest backup back. A sandbox save only imports into the sandbox.
+- Tests: tests/suites/save_transfer.gd (round trips by file and code, wrapped codes, 20 kinds of damaged or newer
+  saves, migration, sandbox rule, backups capped, undo, and the Settings tab end to end).

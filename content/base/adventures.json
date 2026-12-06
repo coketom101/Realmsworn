@@ -3709,7 +3709,7 @@
             "hidden_cache"
           ],
           "enemy": {
-            "deck": "base:starter_lio",
+            "deck": "base:foe_starter_lio",
             "nexus": 11,
             "powers": [
               "base:boss_gatekeeper"
@@ -3930,7 +3930,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_lio",
+            "deck": "base:foe_starter_lio",
             "nexus": 18,
             "personality": "combo",
             "powers": [
@@ -8816,7 +8816,7 @@
           "name": "Ember Thieves",
           "description": "Quick hands and quicker knives.",
           "enemy": {
-            "deck": "base:starter_hessa",
+            "deck": "base:foe_starter_hessa",
             "personality": "midrange",
             "powers": [],
             "nexus": 13
@@ -10794,7 +10794,7 @@
           "name": "Stable Guard",
           "description": "The horses are on their side.",
           "enemy": {
-            "deck": "base:starter_hessa",
+            "deck": "base:foe_starter_hessa",
             "personality": "midrange",
             "powers": [],
             "nexus": 11

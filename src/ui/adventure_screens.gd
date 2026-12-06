@@ -577,6 +577,8 @@ func show_map():
 		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_stop.bind(n["id"]))
 		_hover(b, node_details(n))
+		if AdventureFeel.previews(n) and state != "done":
+			b.set_meta("preview_stop", str(n["id"]))   # hold (phone) or right-click (PC): its preview, open or not
 		view.add_child(b)
 	# your champion stands on the road where you are (PoC feel part 4)
 	var at = AdventureFeel.token_stop(run().state, nodes)
@@ -599,7 +601,8 @@ func node_label(n):
 		return "Champion item"
 	return NODE_LABELS.get(n["type"], n["type"])
 
-func node_details(n):
+# drawn: the stop preview draws the enemy's style and powers itself (AdventureFeel.enemy_brief), so leave them out.
+func node_details(n, drawn = false):
 	var lines = ["%s: %s" % [node_label(n), n.get("name", "")]]
 	if n.get("description", "") != "":
 		lines.append(n["description"])
@@ -610,7 +613,7 @@ func node_details(n):
 		var grown = run().enemy_nexus_bonus(nexus)
 		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
 		var style = run().foes().archetype_text(foe)
-		if style != "":
+		if style != "" and not drawn:
 			lines.append(style)
 		var growth = run().enemy_power_growth()
 		if growth > 0.0:
@@ -619,9 +622,9 @@ func node_details(n):
 			lines.append("Enemy grows with your powers: stats +%d%%, effects +%d%%%s" % [int(round((mult["unit_stats"] - 1.0) * 100)),
 				int(round((mult["effects"] - 1.0) * 100)), (", +%d starting mana" % gems) if gems > 0 and not foe.has("gems") else ""])
 		var fx = run().node_effect(n)
-		if fx != "":
+		if fx != "" and not drawn:
 			lines.append("Enemy effect: %s - %s" % [db().ability_source(fx)["name"], db().ability_source(fx)["text"].trim_prefix("Enemy effect. ")])
-		for pw in foe.get("powers", []):
+		for pw in ([] if drawn else foe.get("powers", [])):
 			lines.append("Enemy power: %s - %s" % [db().powers[pw]["name"], db().powers[pw]["text"]])
 	if n["type"] == "healer":
 		lines.append("Heals %d Nexus health." % int(n.get("heal", run().adventure().get("healer_amount", 8))))
@@ -692,6 +695,31 @@ func _on_stop(id):
 		open_stop_preview(id)
 	else:
 		_on_node(id)
+
+# Holding a finger on a battle stop (or right-clicking it) shows its preview even when a tap would go straight in
+# (main.zoom_at asks here when no card is under the point). True when one opened.
+func preview_at(pos) -> bool:
+	if ui.run == null or ui.screen != "adventure" or str(ui.run.state.get("status", "")) != "map" or stop_preview != null \
+			or not is_instance_valid(ui.screen_root):
+		return false
+	var hit = _stop_at(ui.screen_root, pos)
+	if hit == null:
+		return false
+	open_stop_preview(str(hit.get_meta("preview_stop")))
+	return stop_preview != null
+
+func _stop_at(n, pos) -> Variant:
+	if n is CanvasItem and not n.visible:
+		return null
+	if n is Control and n.clip_contents and not n.get_global_rect().has_point(pos):
+		return null
+	if n is Control and n.has_meta("preview_stop"):
+		return n if n.get_global_rect().has_point(pos) else null
+	for c in n.get_children():
+		var hit = _stop_at(c, pos)
+		if hit != null:
+			return hit
+	return null
 
 func preview_battles() -> bool:
 	return bool(SettingsModel.value(ui.profile.get("settings", {}), "stop_preview"))

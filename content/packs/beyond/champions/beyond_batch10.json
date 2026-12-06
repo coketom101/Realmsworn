@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:first_year_runner",
-        "beyond:quick_pass"
+        "beyond:star_striker",
+        "beyond:final_sprint"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,14 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:quick_pass"
       ]
     },
     {
@@ -139,8 +147,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:cadet_pilot",
-        "beyond:training_frame"
+        "beyond:hangar_chief",
+        "beyond:overdrive_core"
       ],
       "level_rewards": [
         {
@@ -237,6 +245,14 @@
       "synergies": [
         "base:syn_equipment",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:assault_frame"
       ]
     },
     {
@@ -259,8 +275,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:deja_vu_girl",
-        "beyond:hourglass_flip"
+        "beyond:tower_timekeeper",
+        "beyond:groundhog_day"
       ],
       "level_rewards": [
         {
@@ -357,6 +373,14 @@
       "synergies": [
         "base:syn_death",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:clock_tower_keeper"
       ]
     }
   ]

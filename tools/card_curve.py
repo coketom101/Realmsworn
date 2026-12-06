@@ -212,6 +212,10 @@ class Db:
         for kind in ("adventures", "encounters", "modes", "stops", "journeys"):
             for _, e in entries(kind):
                 walk(e, "player")
+        # cards that join card pools by themselves (packs' general cards, champions' own cards)
+        for c in self.cards.values():
+            if c.get("reward_pool") or c.get("support_of"):
+                player.add(c["id"])
         for d in enemy_decks:
             enemy |= set(self.decks[d]["cards"])
         self.player = self._close(player & set(self.cards))

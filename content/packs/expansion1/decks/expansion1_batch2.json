@@ -15,10 +15,6 @@
         "expansion1:settle_accounts": 2,
         "base:duelist": 3,
         "base:ash_guard": 2,
-        "base:skirmisher": 1,
-        "base:shieldbearer": 2,
-        "base:greyhollow_sentinel": 2,
-        "base:bolt": 2,
         "expansion1:read_the_small_print": 2
       }
     },
@@ -34,11 +30,7 @@
         "expansion1:unfired_golem": 1,
         "expansion1:mirror_glaze": 2,
         "expansion1:sculptors_patience": 2,
-        "base:bolt": 1,
         "base:duelist": 3,
-        "base:shieldbearer": 2,
-        "base:troll": 2,
-        "base:greyhollow_sentinel": 2,
         "base:ash_guard": 2,
         "expansion1:borrowed_face": 2
       }
@@ -54,11 +46,7 @@
         "expansion1:budding_sapling": 3,
         "expansion1:rootstock_guard": 3,
         "expansion1:orchard_hound": 3,
-        "expansion1:hundred_branch_tree": 1,
         "base:recruit": 2,
-        "base:moth": 2,
-        "base:steppe_hound": 1,
-        "base:leech": 2,
         "base:skirmisher": 3,
         "expansion1:cleft_and_bind": 2
       }

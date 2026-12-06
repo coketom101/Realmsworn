@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:brush_apprentice",
-        "beyond:flowing_stroke"
+        "beyond:scroll_master",
+        "beyond:ink_flood_scroll"
       ],
       "level_rewards": [
         {
@@ -119,6 +119,13 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -140,8 +147,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:taiko_apprentice",
-        "beyond:rolling_thunder"
+        "beyond:oni_taiko",
+        "beyond:war_rhythm"
       ],
       "level_rewards": [
         {
@@ -238,6 +245,14 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:war_drum_bearer"
       ]
     },
     {
@@ -260,8 +275,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:paper_kite",
-        "beyond:updraft"
+        "beyond:storm_monk",
+        "beyond:tailwind"
       ],
       "level_rewards": [
         {
@@ -358,6 +373,13 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

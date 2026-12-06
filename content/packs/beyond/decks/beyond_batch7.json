@@ -14,11 +14,11 @@
         "beyond:grey_attendant": 2,
         "beyond:archive_of_worlds": 1,
         "beyond:total_comprehension": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:recruit": 1,
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -29,17 +29,17 @@
       "cards": {
         "beyond:vrell": 2,
         "beyond:spine_drone": 3,
-        "beyond:carapace_drone": 3,
+        "beyond:carapace_drone": 1,
         "beyond:leech_drone": 3,
         "beyond:brute_drone": 2,
         "beyond:pheromone_call": 2,
         "beyond:brood_spire": 1,
         "beyond:swarm_mind": 1,
         "base:recruit": 1,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -55,11 +55,11 @@
         "beyond:choir_of_light": 2,
         "beyond:pillar_of_dawn": 1,
         "beyond:apotheosis": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:recruit": 1,
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     }
   ]

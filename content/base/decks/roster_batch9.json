@@ -11,13 +11,8 @@
         "base:poultice": 3,
         "base:spring_warden": 3,
         "base:bathhouse_orderly": 3,
-        "base:scalding_draught": 1,
-        "base:tidewell_rite": 1,
         "base:warm_meal": 2,
-        "base:hearth_guard": 2,
-        "base:village_lookout": 2,
         "base:dew_sprite": 3,
-        "base:herbwife": 2,
         "base:shared_supper": 2,
         "base:spring_flood": 2
       }
@@ -33,11 +28,8 @@
         "base:dockside_recruiter": 3,
         "base:tide_pilot": 3,
         "base:salt_cache": 3,
-        "base:homecoming_feast": 1,
         "base:homeward": 2,
         "base:scribe": 3,
-        "base:lantern_ghost": 1,
-        "base:pearl_diver": 1,
         "base:flood_tide": 2
       }
     },
@@ -51,13 +43,9 @@
         "base:tidecell_novice": 3,
         "base:drowned_choir": 3,
         "base:sunken_toll": 3,
-        "base:barnacled_abbot": 1,
-        "base:low_tide_prayer": 1,
         "base:abyss_lurker": 3,
         "base:clear_the_clutter": 3,
         "base:abyssal_diver": 2,
-        "base:barnacle_brute": 2,
-        "base:salvage_the_wreck": 2,
         "base:bell_under_the_sea": 2
       }
     }

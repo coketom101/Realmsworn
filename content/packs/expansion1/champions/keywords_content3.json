@@ -14,8 +14,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:bitter_contender",
-        "base:call_out"
+        "expansion1:feud_captain",
+        "expansion1:settle_the_feud"
       ],
       "level_rewards": [
         {
@@ -129,6 +129,12 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:arena_champion",
+        "base:bolt",
+        "base:duelist",
+        "base:riposte"
       ]
     },
     {
@@ -144,8 +150,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:burrow_tick",
-        "base:lay_eggs"
+        "expansion1:brood_queen",
+        "expansion1:hatching_season"
       ],
       "level_rewards": [
         {
@@ -259,6 +265,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:gluttonous_grub",
+        "base:hive_tyrant",
+        "base:marsh_imp",
+        "base:shieldbearer"
       ]
     },
     {
@@ -274,8 +286,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:oathsworn_page",
-        "base:banner_of_oaths"
+        "expansion1:oak_knight",
+        "expansion1:swear_the_oath"
       ],
       "level_rewards": [
         {
@@ -389,6 +401,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:knight_errant",
+        "base:shieldbearer",
+        "base:veil_squire"
       ]
     },
     {
@@ -404,8 +422,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:raw_levy",
-        "base:drill_yard_sergeant"
+        "expansion1:militia_captain",
+        "expansion1:market_levy"
       ],
       "level_rewards": [
         {
@@ -519,6 +537,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:duelist",
+        "base:garrison_commander",
+        "base:shieldbearer",
+        "base:skirmisher"
       ]
     }
   ]

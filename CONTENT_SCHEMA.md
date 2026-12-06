@@ -12,6 +12,8 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |
 
+Any card may also have `reward_pool: true` (joins every adventure's default card pool, rewards and shops, while its pack is on; packs' general cards use it) or `support_of: <champion id>` (that champion's own card: in card pools only while the champion is the run's main, second or support champion, and with adventure setting `champion_card_chance` (percent, default 50) one card of each offer is one of them). Adventures can opt out with `open_card_pool: false`. Champions can list `reward_cards` (card ids, usually the cards cut from their starting deck by tools/smaller_decks.py): they join the card pool while that champion is in the run and count as its own cards for `champion_card_chance`.
+
 Spell targets: any_unit, ally_unit, enemy_unit, any_landmark, ally_landmark, enemy_landmark, ally_countdown.
 Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks (0.15), grafts, attacks, attacks_round, gold_gained (expansion 1), hones, talismans, talismans_drawn (expansion 1 batch 4), or any custom counter name (lowercase letter first, then a-z, 0-9, _; up to 40 characters) that add_counter raises. A levelled form may level up again.
 

@@ -15,11 +15,8 @@
         "beyond:prison_wagon": 2,
         "beyond:frontier_jailhouse": 1,
         "beyond:long_arm_of_the_law": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -36,11 +33,8 @@
         "beyond:demolition_foreman": 2,
         "beyond:blasting_shed": 1,
         "beyond:big_bang": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -57,11 +51,8 @@
         "beyond:boomtown_brawler": 2,
         "beyond:assay_office": 1,
         "beyond:mother_lode": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     }
   ]

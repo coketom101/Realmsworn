@@ -11,15 +11,14 @@
         "beyond:fox_kit": 3,
         "beyond:will_o_wisp": 3,
         "beyond:lantern_procession": 3,
-        "beyond:fox_wedding_rain": 2,
+        "beyond:fox_wedding_rain": 1,
         "beyond:nine_tailed_matron": 2,
         "beyond:shrine_of_lanterns": 1,
         "beyond:foxfire_bloom": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -33,14 +32,13 @@
         "beyond:garden_sweeper": 3,
         "beyond:whisked_matcha": 3,
         "beyond:stone_lantern_guard": 2,
-        "beyond:still_water": 2,
+        "beyond:still_water": 1,
         "beyond:tea_house": 1,
         "beyond:the_long_ceremony": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -57,11 +55,9 @@
         "beyond:master_gardener": 2,
         "beyond:moss_garden": 1,
         "beyond:thousand_year_tree": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1
       }
     }
   ]

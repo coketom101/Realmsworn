@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:hall_monitor",
-        "beyond:late_slip"
+        "beyond:discipline_chair",
+        "beyond:school_rules"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,14 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:stern_lecture"
       ]
     },
     {
@@ -140,8 +148,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:psychic_novice",
-        "beyond:mind_over_matter"
+        "beyond:psychic_senior",
+        "beyond:mass_suggestion"
       ],
       "level_rewards": [
         {
@@ -238,6 +246,13 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -260,8 +275,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:council_treasurer",
-        "beyond:motion_carried"
+        "beyond:council_president",
+        "beyond:council_motion"
       ],
       "level_rewards": [
         {
@@ -358,6 +373,13 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

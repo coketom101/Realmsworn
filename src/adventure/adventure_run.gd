@@ -829,6 +829,22 @@ func node_effect_pool(node_type):
 	out.sort()
 	return out
 
+# Every enemy power a battle stop's enemy will have, as encounter_config() builds them (the foe's own, the
+# adventure's and its mutators', then the stop's enemy effect), for the map's stop preview: [[id, "power"|"effect"]].
+func stop_enemy_powers(n) -> Array:
+	var out = []
+	if n == null or not COMBAT_TYPES.has(n.get("type", "")):
+		return out
+	var foe = foes().playable(n.get("enemy", {}))
+	var mut = run_mutators()
+	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []):
+		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
+			out.append([str(pw), "power"])
+	var effect = node_effect(n)
+	if effect != "" and not out.any(func(e): return e[0] == effect):
+		out.append([effect, "effect"])
+	return out
+
 func node_effect(n) -> String:
 	if n == null or not COMBAT_TYPES.has(n.get("type", "")):
 		return ""
@@ -1377,6 +1393,25 @@ func _pool(kind, pool_name):
 		rextra.sort()
 		rout.append_array(rextra)
 		return rout
+	if kind == "card" and pool_name == "" and adventure().get("open_card_pool", true) and not state.has("guided"):
+		# Cards marked "reward_pool" (packs' general cards) join every adventure's card pool, and a champion's own
+		# cards ("support_of") join while that champion is in the run (main, second or support).
+		var out = pools.get(key, []).duplicate()
+		var seen = {}
+		for id in out:
+			seen[id] = true
+		var mine = run_champions()
+		for id in _open_cards():
+			var of = str(db.cards[id].get("support_of", ""))
+			if not seen.has(id) and (of == "" or mine.has(of)):
+				out.append(id)
+				seen[id] = true
+		# cards cut from a champion's starting deck ("reward_cards", tools/smaller_decks.py) come back as its rewards
+		for id in _champion_reward_cards():
+			if not seen.has(id):
+				out.append(id)
+				seen[id] = true
+		return out
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
 		# Powers marked "universal" join every adventure's power pool (packs' powers too).
 		var out = pools.get(key, []).duplicate()
@@ -1388,6 +1423,39 @@ func _pool(kind, pool_name):
 		out.append_array(extra)
 		return out
 	return pools.get(key, [])
+
+# Every card of the loaded content that may join card pools on its own: "reward_pool" cards and champions' own
+# cards ("support_of"), sorted so rolls stay reproducible.
+var _open_card_ids = null
+func _open_cards() -> Array:
+	if _open_card_ids == null:
+		var ids = []
+		# Only content cards: derived copies (items, cost changes, knots) made during an earlier run keep the
+		# base card's fields, and would otherwise join the pool of every later run in the same session.
+		for id in db.content_card_ids():
+			var c = db.cards[id]
+			if (c.get("reward_pool", false) or c.has("support_of")) and not c.get("loot", false) and not c.get("token", false):
+				ids.append(id)
+		ids.sort()
+		_open_card_ids = ids
+	return _open_card_ids
+
+# The run champions' own cards ("support_of", and the "reward_cards" cut from their starting decks) among offer
+# candidates.
+func champion_cards_in(ids) -> Array:
+	var mine = run_champions()
+	var cut = _champion_reward_cards()
+	return ids.filter(func(id): return db.cards.has(id) and (mine.has(str(db.cards[id].get("support_of", ""))) or cut.has(id)))
+
+# Cards cut from the run champions' starting decks (champion field "reward_cards").
+func _champion_reward_cards() -> Array:
+	var out = []
+	for champ in run_champions():
+		if db.champions.has(champ):
+			for id in db.champions[champ].get("reward_cards", []):
+				if db.cards.has(id) and not out.has(id):
+					out.append(id)
+	return out
 
 # ---------- power rules: champion powers, prerequisites, exclusions, weights, stacking ----------
 # Power fields (all optional): champion / champions (only offered when one of them is your champion or a support),
@@ -1712,6 +1780,12 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 			out = _favour_support_synergy(candidates, count)
 		if kind == "card":
 			out = _favour_regions(candidates, count)
+			# A champion's own cards: with `champion_card_chance` percent (adventure setting, default 50) one card of
+			# the offer is one of them, when the offer has none yet.
+			var own = champion_cards_in(candidates)
+			if not own.is_empty() and not out.is_empty() and champion_cards_in(out).is_empty() \
+					and rng.next_int(100) < int(adventure().get("champion_card_chance", 50)):
+				out[out.size() - 1] = own[rng.next_int(own.size())]
 			# A Treasury card (boss loot claimed in an earlier run) may take the last slot.
 			var t = _treasury_pick(exclude + out) if not state.get("treasury", []).is_empty() else ""
 			if t != "" and not out.is_empty():

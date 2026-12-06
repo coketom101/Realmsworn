@@ -16,12 +16,12 @@ extends SceneTree
 # screen). "rich" gives the profile every champion at top level, three of every relic and plenty of every currency
 # before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
-const SCENARIOS = ["menu", "champions", "champion_gameplan", "relic_picker", "level_rewards", "roster", "roster2", "roster3",
+const SCENARIOS = ["menu", "champions", "champion_gameplan", "champion_record", "relic_picker", "level_rewards", "roster", "roster2", "roster3",
 	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "adventures", "adventures2",
 	"modes", "adventure_pick", "adventure_setup", "setup_stars", "setup_journey", "setup_adventures", "setup_nightmares", "journey_pick", "setup_champion_first", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "codex", "codex_keyword",
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",
-	"settings_gameplay", "settings_sound", "packs", "studio", "studio_rules", "studio_stars", "studio_map",
+	"settings_gameplay", "settings_sound", "settings_saves", "packs", "studio", "studio_rules", "studio_stars", "studio_map",
 	"studio_rewards", "studio_items", "simulation", "simulation_all", "tournament_setup", "tournament_bracket",
 	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",

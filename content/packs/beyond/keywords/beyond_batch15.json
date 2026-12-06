@@ -47,7 +47,7 @@
     {
       "id": "beyond:carrion",
       "name": "Carrion",
-      "text": "When an enemy dies, I get +1|+0.",
+      "text": "When an enemy dies, I get +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -55,7 +55,7 @@
             {
               "op": "buff",
               "target": "self",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -66,12 +66,34 @@
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "enemy_dies",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "add_counter",
+                "counter": "feasts",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "beyond:vigil",
       "name": "Vigil",
-      "text": "When I block, I get +1|+1.",
+      "text": "When I block, I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -79,8 +101,8 @@
             {
               "op": "buff",
               "target": "self",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -90,7 +112,29 @@
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_block",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "add_counter",
+                "counter": "vigils",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

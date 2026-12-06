@@ -4,19 +4,19 @@
     {
       "id": "challenger",
       "name": "Challenger",
-      "text": "When attacking, can choose which enemy must block it."
+      "text": "When attacking, can choose which enemy must block it, and strikes that enemy first."
     },
     {
       "id": "vulnerable",
       "name": "Vulnerable",
-      "text": "Any attacker can force this unit to block.",
+      "text": "Takes 1 more damage. Any attacker can force this unit to block.",
       "harmful": true,
       "ai_value": -1.5
     },
     {
       "id": "overwhelm",
       "name": "Overwhelm",
-      "text": "Excess damage dealt to a blocker hits the enemy Nexus."
+      "text": "Excess damage dealt to a blocker hits the enemy Nexus. Its hits on the enemy Nexus deal 1 more."
     },
     {
       "id": "quick_attack",
@@ -46,7 +46,7 @@
     {
       "id": "regeneration",
       "name": "Regeneration",
-      "text": "Heals fully at Round Start."
+      "text": "Heals fully at Round Start and gets +0|+1."
     },
     {
       "id": "lifesteal",
@@ -61,7 +61,7 @@
     {
       "id": "fearsome",
       "name": "Fearsome",
-      "text": "Can only be blocked by units with 3 or more Power."
+      "text": "Can only be blocked by units with 4 or more Power."
     },
     {
       "id": "ephemeral",
@@ -76,12 +76,30 @@
     {
       "id": "fury",
       "name": "Fury",
-      "text": "Gains +1|+1 each time it kills a unit."
+      "text": "Gets +2|+2 each time it kills a unit."
     },
     {
       "id": "scout",
       "name": "Scout",
-      "text": "The first all-Scout attack each round keeps your attack token."
+      "text": "When I attack, I get +1|+0 this round. The first all-Scout attack each round keeps your attack token.",
+      "abilities_before": {
+        "rules": 4,
+        "abilities": []
+      },
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "immobile",
@@ -101,12 +119,12 @@
     {
       "id": "attune",
       "name": "Attune",
-      "text": "When summoned, gain 1 spell mana."
+      "text": "When summoned, gain 2 spell mana."
     },
     {
       "id": "hallowed",
       "name": "Hallowed",
-      "text": "When this dies, your other allies get +1|+0 this round."
+      "text": "When this dies, your other allies get +1|+0 for good."
     },
     {
       "id": "impact",
@@ -116,7 +134,7 @@
     {
       "id": "fated",
       "name": "Fated",
-      "text": "The first time each round you target this with a spell, it gets +1|+1."
+      "text": "Each time you target this with a spell, it gets +1|+1."
     },
     {
       "id": "corrupted",
@@ -128,7 +146,7 @@
     {
       "id": "formidable",
       "name": "Formidable",
-      "text": "Strikes with its Health instead of its Power."
+      "text": "Strikes with its Health instead of its Power, and gets +0|+1 each time it strikes."
     },
     {
       "id": "titanic",
@@ -138,7 +156,7 @@
     {
       "id": "brash",
       "name": "Brash",
-      "text": "Can only be blocked by units with 3 or more Health."
+      "text": "Can only be blocked by units with 4 or more Health."
     },
     {
       "id": "deathless",
@@ -153,22 +171,22 @@
     {
       "id": "gloom",
       "name": "Gloom",
-      "text": "Has +2|+0 while your Nexus has 10 or less health."
+      "text": "Has +2|+0 while your Nexus is at half health or less (or at 10 or less)."
     },
     {
       "id": "augment",
       "name": "Augment",
-      "text": "Gets +1|+0 each time you create a card."
+      "text": "Gets +1|+1 each time you create a card."
     },
     {
       "id": "evolve",
       "name": "Evolve",
-      "text": "Gets +2|+2 once your other allies together have 6 or more different keywords."
+      "text": "Gets +2|+2 once your allies, this one included, have 5 or more different keywords."
     },
     {
       "id": "lurk",
       "name": "Lurk",
-      "text": "While in your hand, gets +1|+0 each time you attack."
+      "text": "While in your hand or deck, gets +1|+0 each time you attack."
     },
     {
       "id": "support",
@@ -178,8 +196,31 @@
     {
       "id": "oathbound",
       "name": "Oathbound",
-      "text": "When one of your champions attacks, I join the attack.",
-      "ai_value": 0.8
+      "text": "When one of your champions attacks, I join the attack and get +1|+0 this round.",
+      "ai_value": 0.8,
+      "abilities_before": {
+        "rules": 4,
+        "abilities": []
+      },
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rivalry",
@@ -319,19 +360,39 @@
       "id": "pickpocket",
       "name": "Pickpocket",
       "ai_value": 1.0,
-      "text": "When I strike the enemy Nexus, steal the top card of the enemy deck into your hand.",
+      "text": "When I attack, steal the top card of the enemy deck into your hand. It costs 1 less.",
       "abilities": [
         {
-          "trigger": "on_nexus_strike",
+          "trigger": "on_attack",
           "effects": [
             {
               "op": "steal_card",
               "from": "deck",
               "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_nexus_strike",
+            "effects": [
+              {
+                "op": "steal_card",
+                "from": "deck",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "muster",
@@ -381,7 +442,7 @@
       "id": "echo_of_legend",
       "name": "Echo of Legend",
       "ai_value": 0.8,
-      "text": "When one of your champions levels up, I get +2|+2.",
+      "text": "When one of your champions levels up, I get +3|+3.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -389,27 +450,39 @@
             {
               "op": "buff",
               "target": "self",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "champion_levels_up",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 2,
+                "health": 2,
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mantle",
       "name": "Mantle",
       "ai_value": 0.8,
-      "text": "When an allied champion dies, I take its keywords and get +1|+1.",
+      "text": "When another ally dies, I take its keywords and get +1|+1 (+3|+3 if it was a champion).",
       "abilities": [
         {
           "trigger": "ally_dies",
-          "conditions": [
-            {
-              "type": "event_card_is_champion"
-            }
-          ],
           "effects": [
             {
               "op": "inherit",
@@ -423,14 +496,57 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "conditions": [
+            {
+              "type": "event_card_is_champion"
+            }
+          ],
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "ally_dies",
+            "conditions": [
+              {
+                "type": "event_card_is_champion"
+              }
+            ],
+            "effects": [
+              {
+                "op": "inherit",
+                "target": "self"
+              },
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "warcry",
       "name": "Warcry",
       "ai_value": 0.7,
-      "text": "When one of your champions attacks, I get +1|+1 this round.",
+      "text": "When one of your champions attacks, I get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -445,29 +561,66 @@
               "target": "self",
               "power": 1,
               "health": 1,
-              "duration": "round"
+              "duration": "permanent"
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "ally_attacks",
+            "conditions": [
+              {
+                "type": "event_unit_is_champion"
+              }
+            ],
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 1,
+                "duration": "round"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "afterimage",
       "name": "Afterimage",
       "ai_value": 1.0,
-      "text": "When I die, summon an Ephemeral copy of me without Afterimage.",
+      "text": "When I die, summon a copy of me without Afterimage.",
       "abilities": [
         {
           "trigger": "on_death",
           "effects": [
             {
               "op": "summon_copy",
-              "ephemeral": true,
+              "ephemeral": false,
               "without": "afterimage"
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_death",
+            "effects": [
+              {
+                "op": "summon_copy",
+                "ephemeral": true,
+                "without": "afterimage"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "brimming",
@@ -485,21 +638,15 @@
       "id": "undertow",
       "name": "Undertow",
       "ai_value": 1.0,
-      "text": "When I block a unit with less Power than me, return it to its owner's hand.",
+      "text": "When I block a follower, return it to its owner's hand.",
       "abilities": [
         {
           "trigger": "on_block",
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "stat": "power",
-                "of": "event_unit"
-              },
-              "op": "<",
-              "right": {
-                "stat": "power",
-                "of": "self"
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
               }
             }
           ],
@@ -510,13 +657,41 @@
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_block",
+            "conditions": [
+              {
+                "type": "compare",
+                "left": {
+                  "stat": "power",
+                  "of": "event_unit"
+                },
+                "op": "<",
+                "right": {
+                  "stat": "power",
+                  "of": "self"
+                }
+              }
+            ],
+            "effects": [
+              {
+                "op": "recall",
+                "target": "event_unit"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "grudge",
       "name": "Grudge",
       "ai_value": 0.7,
-      "text": "When another ally dies, I get +1|+0.",
+      "text": "When another ally dies, I get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -525,18 +700,35 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "ally_dies",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "momentum",
       "name": "Momentum",
       "ai_value": 0.8,
-      "text": "When I attack, I get +1|+0 for good.",
+      "text": "When I attack, I get +1|+1 for good.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -545,12 +737,29 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_attack",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "thorns",
@@ -577,7 +786,7 @@
       "id": "martyr",
       "name": "Martyr",
       "ai_value": 0.8,
-      "text": "When I die, grant your champions +2|+2.",
+      "text": "When I die, grant your champions in play and in hand +2|+2.",
       "abilities": [
         {
           "trigger": "on_death",
@@ -588,10 +797,33 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_champions",
+              "power": 2,
+              "health": 2
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_death",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "ally_champions",
+                "power": 2,
+                "health": 2,
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "scavenger",
@@ -617,7 +849,7 @@
       "id": "omen",
       "name": "Omen",
       "ai_value": 0.6,
-      "text": "When summoned, Foresee 2.",
+      "text": "When summoned, Foresee 2, then draw 1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -625,16 +857,34 @@
             {
               "op": "foresee",
               "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_summon",
+            "effects": [
+              {
+                "op": "foresee",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "spellbound",
       "name": "Spellbound",
       "ai_value": 0.7,
-      "text": "When you cast a spell, I get +1|+0 this round.",
+      "text": "When you cast a spell, I get +1|+1 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -643,12 +893,29 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "spell_cast",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "self",
+                "power": 1,
+                "health": 0,
+                "duration": "round"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ascendant",
@@ -666,7 +933,7 @@
       "id": "inspire",
       "name": "Inspire",
       "ai_value": 0.8,
-      "text": "When summoned, grant your champions +1|+1.",
+      "text": "When summoned, grant your champions in play and in hand +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -677,10 +944,33 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_champions",
+              "power": 1,
+              "health": 1
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_summon",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "ally_champions",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fickle",

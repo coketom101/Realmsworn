@@ -519,7 +519,7 @@ func enter(node_id):
 	match n["type"]:
 		"encounter", "elite", "boss":
 			state["status"] = "combat"
-			state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": []}
+			state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": [], "rules": CombatRules.RULES}   # frozen: a resumed battle replays under its own rules
 			_log("Battle: " + n.get("name", n["type"]))
 		"shop":
 			state["status"] = "shop"
@@ -1208,7 +1208,7 @@ func use_revive():
 	if state.get("revive_full", false):
 		state["nexus"] = state["max_nexus"]
 	state["status"] = "combat"
-	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": []}
+	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": [], "rules": CombatRules.RULES}   # frozen: a resumed battle replays under its own rules
 	_log("Revived: retrying " + current_node().get("name", "the battle"))
 	_sync_rng()
 	return true

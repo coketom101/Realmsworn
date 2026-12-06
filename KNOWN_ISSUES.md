@@ -395,3 +395,11 @@
 - No bundled card uses unequip, the equipped target kinds or spells_cast_round yet (new content can).
 - The AI answers in the longer trick window with its normal reaction logic; it does not plan a chain of tricks.
 - The deck view lists cards by name and cost only; it was checked by tests and not yet seen on a phone.
+
+## Keyword buffs (2026-12-06)
+- tools/power_sim.gd, mark_sim.gd and ai_duel.gd still set up battles without a rules version, so they play rules 1
+  (no Phase 1 rules, no keyword buffs). tools/keyword_sim.gd, simulate_adventure.gd (through encounter_config) and the
+  game's BatchSim use the current rules.
+- Omen and Riddle now draw a card: in the keyword sim, where every follower drew, the deck ran out in about 1 battle in 5.
+  With 20-card starting decks, watch for deck-outs in decks with many of them (balance pass).
+- card_curve.py still charges the old keyword weights, so buffed-keyword cards score as before.

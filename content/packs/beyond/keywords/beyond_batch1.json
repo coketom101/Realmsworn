@@ -98,7 +98,7 @@
     {
       "id": "beyond:iai",
       "name": "Iai",
-      "text": "When I block, I draw and cut first: deal 2 to the attacker.",
+      "text": "When I block, I draw and cut first: deal 3 to the attacker.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -106,11 +106,26 @@
             {
               "op": "damage",
               "target": "event_unit",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_block",
+            "effects": [
+              {
+                "op": "damage",
+                "target": "event_unit",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "beyond:blossom",

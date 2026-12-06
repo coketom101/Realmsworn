@@ -32,7 +32,7 @@
     {
       "id": "beyond:psi",
       "name": "Psi",
-      "text": "When summoned: The strongest enemy gets -2|-0 this round.",
+      "text": "When summoned: The strongest enemy gets -3|-0 this round.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -40,7 +40,7 @@
             {
               "op": "buff",
               "target": "strongest_enemy",
-              "power": -2,
+              "power": -3,
               "health": 0,
               "duration": "round"
             },
@@ -51,7 +51,29 @@
             }
           ]
         }
-      ]
+      ],
+      "abilities_before": {
+        "rules": 4,
+        "abilities": [
+          {
+            "trigger": "on_summon",
+            "effects": [
+              {
+                "op": "buff",
+                "target": "strongest_enemy",
+                "power": -2,
+                "health": 0,
+                "duration": "round"
+              },
+              {
+                "op": "add_counter",
+                "counter": "psi",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "beyond:council",

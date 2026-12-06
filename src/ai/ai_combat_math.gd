@@ -14,11 +14,19 @@ const KEYWORD_VALUES = {
 	"lurk": 0.3, "support": 0.6, "attune": 0.2,
 	"ephemeral": -1.0, "immobile": -2.0, "cant_block": -0.8, "vulnerable": -1.5, "corrupted": -1.5,
 }
+# The same keywords after the keyword buffs (Combat.KW_RULES): used only in battles that play them.
+const BUFFED_VALUES = {
+	"overwhelm": 1.0, "regeneration": 1.4, "fearsome": 1.2, "challenger": 1.2, "scout": 0.8, "fury": 1.3,
+	"formidable": 0.8, "brash": 1.0, "hallowed": 0.8, "fated": 0.5, "gloom": 0.8, "augment": 0.7, "evolve": 0.8,
+	"lurk": 0.4, "attune": 0.4, "vulnerable": -1.8,
+}
 
 static func keyword_worth(c, kw):
 	var info = c.db.keywords.get(kw, {})
 	if info.has("ai_value"):
 		return float(info["ai_value"])
+	if BUFFED_VALUES.has(kw) and c.kw_buffs_on():
+		return float(BUFFED_VALUES[kw])
 	return float(KEYWORD_VALUES.get(kw, 0.5))
 
 # One side of a fight: [hp, barrier, tough, deathless, thorns] (an array is cheaper than a dictionary here).
@@ -52,7 +60,8 @@ static func _dead(body):
 # What happens when `att` attacks and `blk` blocks (blk may be null: an unblocked attack).
 # Returns {att_dies, blk_dies, nexus (damage to the defender's Nexus)}.
 # att_bonus/blk_bonus let callers ask "what if this unit had +X|+Y" (combat tricks).
-static func duel(c, att, blk, att_bonus = Vector2i.ZERO, blk_bonus = Vector2i.ZERO):
+# challenged: the attacker pulled this blocker with Challenger (keyword buffs, rules 4: it then strikes first).
+static func duel(c, att, blk, att_bonus = Vector2i.ZERO, blk_bonus = Vector2i.ZERO, challenged = false):
 	if blk == null:
 		var dmg = unblocked_damage(c, att)
 		if att_bonus.x != 0 and dmg > 0:
@@ -64,7 +73,7 @@ static func duel(c, att, blk, att_bonus = Vector2i.ZERO, blk_bonus = Vector2i.ZE
 		ap *= 2
 	if blk.get("rival", -1) == att["uid"] and c.has_kw(blk, "rivalry"):
 		bp *= 2
-	var quick = c.has_kw(att, "quick_attack")
+	var quick = c.has_kw(att, "quick_attack") or (challenged and c.kw_buffs_on() and c.has_kw(att, "challenger"))
 	var twice = c.has_kw(att, "double_attack")
 	var overwhelm = c.has_kw(att, "overwhelm")
 	var a = _body(c, att, att_bonus.y)
@@ -121,5 +130,5 @@ static func unblocked_damage(c, att):
 	var ap = c.strike_power(att)
 	if ap <= 0:
 		return 0
-	var per_hit = ap + (1 if c.has_kw(att, "impact") else 0) + (c.stacks_of(att, "sunder") if c.has_kw(att, "sunder") else 0)
+	var per_hit = ap + (1 if c.has_kw(att, "impact") else 0) + (1 if c.kw_buffs_on() and c.has_kw(att, "overwhelm") else 0) + (c.stacks_of(att, "sunder") if c.has_kw(att, "sunder") else 0)
 	return per_hit * (2 if c.has_kw(att, "double_attack") else 1)

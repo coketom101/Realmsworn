@@ -9,6 +9,8 @@ extends RefCounted
 #   nexus            multiplies starting and maximum Nexus health (an adventure keeps the unscaled value)
 #   level_up_needed  multiplies champion level-up thresholds (0.5 = level up in half the time; never below 1)
 #   level_up         {power, health, keywords, heal}: an extra payoff each time a champion levels up
+#   keyword_rules    {"<keyword>.<rule>": n}: keyword rules for that side's units (Vocabulary.KEYWORD_RULES, the same
+#                    numbers relics add with op keyword_rule), e.g. {"impact.damage": 1}; from rules version 4 (Combat.KW_RULES)
 # Combat.setup takes config "power_fantasy": a level id; a side's own "power" block overrides keys of its side,
 # and its "power_mult" block multiplies them (adventure enemy growth, AdventureRun.enemy_power_mult).
 
@@ -50,6 +52,13 @@ static func side(db, level_id, side_name, override = {}, mult = {}) -> Dictionar
 	var lu = src.get("level_up", {})
 	out["level_up"] = {"power": int(lu.get("power", 0)), "health": int(lu.get("health", 0)),
 		"keywords": lu.get("keywords", []).duplicate(), "heal": bool(lu.get("heal", false))}
+	var kr = {}
+	var raw = src.get("keyword_rules", {})
+	if typeof(raw) == TYPE_DICTIONARY:
+		for key in raw:
+			if int(raw[key]) != 0:
+				kr[str(key)] = int(raw[key])
+	out["keyword_rules"] = kr
 	return out
 
 static func plain() -> Dictionary:
@@ -92,9 +101,15 @@ static func summary(db, level_id) -> String:
 		var lu = s["level_up"]
 		if lu["power"] != 0 or lu["health"] != 0:
 			bits.append("level-up +%d|+%d" % [lu["power"], lu["health"]])
+		if not s["keyword_rules"].is_empty():
+			bits.append("stronger keywords (%s)" % ", ".join(PackedStringArray(s["keyword_rules"].keys().map(func(k): return _rule_name(k)))))
 		if not bits.is_empty():
 			parts.append(("You: " if who == "player" else "Enemies: ") + ", ".join(PackedStringArray(bits)))
 	return "No changes" if parts.is_empty() else "\n".join(PackedStringArray(parts))
+
+# "impact.damage" -> "Impact"
+static func _rule_name(key) -> String:
+	return str(key).get_slice(".", 0).replace("_", " ").capitalize()
 
 static func _num(f):
 	return str(snapped(f, 0.01)).trim_suffix(".0")

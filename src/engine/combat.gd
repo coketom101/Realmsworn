@@ -41,6 +41,9 @@ var choices = []
 const CONJURE_OPTIONS = 3
 const GLOOM_NEXUS = 10
 const EVOLVE_KEYWORDS = 6
+const EVOLVE_KEYWORDS_NEW = 5   # KW_RULES: the Evolve unit's own keywords count too
+const BLOCK_NEEDS = 3         # Fearsome (Power) and Brash (Health): what a blocker needs...
+const BLOCK_NEEDS_NEW = 4       # ...under KW_RULES
 const LEGACY_CAP = 10    # Legacy remembers at most this much extra Power and Health per card
 const VOLLEY_CARD = "base:volley_blade"
 # Rules version. Battles are rebuilt from their seed and moves (resume, undo, match replays), so a battle keeps
@@ -50,7 +53,12 @@ const VOLLEY_CARD = "base:volley_blade"
 # Rules 3 (2026-12-06): combat tricks go back and forth (after spells resolve in a fight both sides may answer again;
 # the fight starts when both pass in a row), a copied spell keeps every target it was cast on, and a Nexus at 0 ends
 # the game at once, between two triggers of the same chain.
-const RULES = 3
+# Rules 4 = KW_RULES (keyword buffs, 2026-12-06): stronger engine keywords (Challenger strikes its pick first, Fearsome/Brash 4,
+# Overwhelm +1 to the Nexus, Fated every time, Hallowed for good, Lurk in the deck too, Gloom at half Nexus, Augment
+# +1|+1, Evolve counts itself at 5, Attune 2, Regeneration grows, Fury +2|+2, Formidable grows, Vulnerable takes +1)
+# and the keyword abilities in keywords.json (a keyword's "abilities_before" keeps the old ones for older battles).
+const RULES = 4
+const KW_RULES = 4
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -68,6 +76,10 @@ func _init(card_db, seed_value = 1):
 
 func rules_at_least(n) -> bool:
 	return rules >= n
+
+# The keyword buffs (rules 4) are on in this battle.
+func kw_buffs_on() -> bool:
+	return rules >= KW_RULES
 
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
@@ -107,6 +119,12 @@ func setup(config):
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
+	# Power Fantasy keyword rules (rules 4): a level can make one side's keywords stronger (power_levels.json).
+	if rules >= KW_RULES:
+		for p in range(2):
+			var kr = players[p]["pf"].get("keyword_rules", {})
+			for key in kr:
+				add_keyword_rule(p, key, kr[key])
 	if players[0]["pf"]["level"] != "":
 		_log("Power Fantasy: " + players[0]["pf"]["name"])
 	# config "first": 0 (you, the default), 1 (the enemy) or "random" (decided by the seed)
@@ -389,7 +407,7 @@ func spell_bonus(p) -> int:
 	if own.is_empty():
 		return 0
 	var n = int(own.get("spells.damage", 0))
-	if players[p]["nexus"] <= GLOOM_NEXUS + int(own.get("gloom.threshold", 0)):
+	if players[p]["nexus"] <= gloom_line(p) + int(own.get("gloom.threshold", 0)):
 		n += int(own.get("gloom.spell_damage", 0))
 	return n
 
@@ -399,11 +417,17 @@ func strike_power(u):
 		return 0 if u["frozen"] else max(0, health_of(u))
 	return power_of(u)
 
-# Gloom: +2|+0 while its owner's Nexus has 10 or less health.
+# Gloom: +2|+0 while its owner's Nexus has 10 or less health (rules 4: or half its maximum, gloom_line).
 func _gloom_bonus(u):
-	if not has_kw(u, "gloom") or players[u["owner"]]["nexus"] > GLOOM_NEXUS + kw_bonus(u, "gloom.threshold"):
+	if not has_kw(u, "gloom") or players[u["owner"]]["nexus"] > gloom_line(u["owner"]) + kw_bonus(u, "gloom.threshold"):
 		return 0
 	return 2 + kw_bonus(u, "gloom.power")
+
+# The Nexus health at or under which Gloom wakes: 10 (rules 4: or half the Nexus's maximum, if that is more).
+func gloom_line(p) -> int:
+	if rules < KW_RULES:
+		return GLOOM_NEXUS
+	return max(GLOOM_NEXUS, int(players[p]["max_nexus"]) / 2)
 
 # Challenger and Vulnerable cannot pull a Titanic unit.
 func can_be_pulled(u):
@@ -648,9 +672,10 @@ func can_block(blocker, attacker):
 		return false
 	if has_kw(attacker, "elusive") and not (has_kw(blocker, "elusive") or has_kw(blocker, "spirit")):
 		return false
-	if has_kw(attacker, "fearsome") and power_of(blocker) < 3:
+	var need = BLOCK_NEEDS_NEW if rules >= KW_RULES else BLOCK_NEEDS
+	if has_kw(attacker, "fearsome") and power_of(blocker) < need:
 		return false
-	if has_kw(attacker, "brash") and health_of(blocker) < 3:
+	if has_kw(attacker, "brash") and health_of(blocker) < need:
 		return false
 	return true
 
@@ -927,8 +952,8 @@ func _check_target(item, c, spec, t):
 			_remove_kw(u, "spellshield")
 			_log("SpellShield blocks " + c["name"])
 			return -1
-		# Fated: the first time each round an ally targets it, it gets +1|+1.
-		if board_ids(item["player"]).has(t) and has_kw(u, "fated") and u.get("fated_round", 0) != round_num:
+		# Fated: the first time each round (rules 4: every time) an ally targets it, it gets +1|+1.
+		if board_ids(item["player"]).has(t) and has_kw(u, "fated") and (rules >= KW_RULES or u.get("fated_round", 0) != round_num):
 			u["fated_round"] = round_num
 			u["power"] += 1
 			u["health"] += 1
@@ -956,7 +981,8 @@ func _attack(p, list):
 			if not (has_kw(u, "challenger") or has_kw(d, "vulnerable")) or not can_be_pulled(d):
 				return false
 			pulled.append(forced)
-		built.append({"attacker": u["uid"], "blocker": forced, "was_blocked": forced != -1, "forced": forced != -1})
+		built.append({"attacker": u["uid"], "blocker": forced, "was_blocked": forced != -1, "forced": forced != -1,
+			"challenged": forced != -1 and has_kw(u, "challenger")})
 	# Oathbound: when one of your champions attacks, your Oathbound allies join the attack.
 	var champion_attacks = false
 	for uid in used:
@@ -994,11 +1020,18 @@ func _attack(p, list):
 		# Support: an attacker helps the ally attacking to its right (the next one in the attack order).
 		if i + 1 < used.size() and has_kw(find_unit(uid), "support"):
 			_queue_unit(find_unit(uid), "on_support", {"event_unit": used[i + 1]})
-	# Lurk: units with Lurk in hand grow each time you attack.
+	# Lurk: units with Lurk in hand (rules 4: and in the deck) grow each time you attack.
 	var hand = players[p]["hand"]
 	for i in range(hand.size()):
 		if card(hand[i])["type"] == "unit" and card(hand[i]).get("keywords", []).has("lurk"):
 			change_hand_card(p, i, 0, 1, 0)
+	if rules >= KW_RULES:
+		var deck = players[p]["deck"]
+		for i in range(deck.size()):
+			if card(deck[i])["type"] == "unit" and card(deck[i]).get("keywords", []).has("lurk"):
+				var grown = db.with_mods(deck[i], 0, 1, 0)
+				if grown != "":
+					deck[i] = grown
 	_resolve_events()
 	return true
 
@@ -1104,7 +1137,7 @@ func _resolve_combat():
 		var att = find_unit(a["attacker"])
 		if att == null:
 			continue
-		var quick = has_kw(att, "quick_attack")
+		var quick = has_kw(att, "quick_attack") or challenger_first(att, a)
 		var twice = has_kw(att, "double_attack")
 		if quick or twice:
 			_strike_attacker(a, defender)
@@ -1131,6 +1164,14 @@ func _resolve_combat():
 		passes = 0
 		priority = defender
 
+# Challenger (rules 4): strikes the enemy it pulled into the block first, as if it had Quick Attack.
+func challenger_first(att, a) -> bool:
+	return rules >= KW_RULES and a.get("challenged", false) and a["blocker"] != -1 and has_kw(att, "challenger")
+
+# Overwhelm (rules 4): every hit an Overwhelm unit lands on the enemy Nexus deals 1 more.
+func overwhelm_extra(att) -> int:
+	return (1 if rules >= KW_RULES else 0) + kw_bonus(att, "overwhelm.extra")
+
 func _strike_attacker(a, defender):
 	var att = find_unit(a["attacker"])
 	if att == null:
@@ -1150,16 +1191,17 @@ func _strike_attacker(a, defender):
 			excess = max(0, power - needed)
 		_strike(att, blk, power - excess)
 		if excess > 0:
-			_lifesteal(att, damage_nexus(defender, excess + kw_bonus(att, "overwhelm.extra")))
+			_lifesteal(att, damage_nexus(defender, excess + overwhelm_extra(att)))
 		if has_kw(att, "impact") and power > 0:
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 	elif not a["was_blocked"] or has_kw(att, "overwhelm"):
 		if strike_power(att) <= 0:
 			return
-		var dealt = damage_nexus(defender, strike_power(att))
+		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0))
 		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
 			"card": att["card"], "blade": att.get("volley", false)})
 		_lifesteal(att, dealt)
+		_formidable_grows(att)
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 		_queue_unit(att, "on_nexus_strike", {})
@@ -1182,17 +1224,24 @@ func _strike(source, target, amount = -1):
 	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target),
 		"card": source["card"], "blade": source.get("volley", false)})
 	_lifesteal(source, dealt)
+	_formidable_grows(source)
 	_queue_unit(source, "on_strike", {})
 	_queue_unit(target, "on_struck", {"event_unit": source["uid"]})
 	if health_of(target) <= 0:
 		_count(source["owner"], "ally_kills", 1)
 		source["kills"] += 1
 		if has_kw(source, "fury"):
-			source["power"] += 1 + kw_bonus(source, "fury.power")
-			source["health"] += 1 + kw_bonus(source, "fury.health")
+			var fury = 2 if rules >= KW_RULES else 1
+			source["power"] += fury + kw_bonus(source, "fury.power")
+			source["health"] += fury + kw_bonus(source, "fury.health")
 		_queue_unit(source, "on_kill", {"event_card": target["card"]})   # the card it killed (Seal copies it)
 		_broadcast(source["owner"], "ally_kills", {"event_unit": source["uid"], "event_card": target["card"]})
 	_after_strike(source)
+
+# Formidable (rules 4): it grows +0|+1 each time it strikes a unit or the Nexus (it strikes with its Health).
+func _formidable_grows(u):
+	if rules >= KW_RULES and has_kw(u, "formidable"):
+		u["health"] += 1
 
 func _after_strike(u):
 	# Applied at the next death check, so simultaneous strikes still land.
@@ -1227,7 +1276,7 @@ func summon(p, card_id) -> Variant:
 		u["health"] += int(kept.get("h", 0))
 	mark_rival(u)
 	if has_kw(u, "attune"):
-		players[p]["spell_mana"] = min(MAX_SPELL_MANA, players[p]["spell_mana"] + 1)
+		players[p]["spell_mana"] = min(MAX_SPELL_MANA, players[p]["spell_mana"] + (2 if rules >= KW_RULES else 1))
 		fx.append({"t": "keyword", "uid": u["uid"], "kw": "attune"})
 	_queue_unit(u, "on_summon", {})
 	_broadcast(p, "ally_summoned", {"event_unit": u["uid"]})
@@ -1439,6 +1488,8 @@ func create_in_hand(p, card_id, fleeting = false):
 	for u in players[p]["board"]:
 		if has_kw(u, "augment"):
 			u["power"] += 1
+			if rules >= KW_RULES:
+				u["health"] += 1
 	_broadcast(p, "card_created", {"event_card": card_id})
 
 # Event hooks used by Effects for heals and Frostbite.
@@ -2199,7 +2250,7 @@ func damage_unit(u, amount, noncombat):
 	if has_kw(u, "tough"):
 		amount -= 1 + kw_bonus(u, "tough.amount")
 	if has_kw(u, "vulnerable"):
-		amount += kw_bonus(u, "vulnerable.damage")
+		amount += kw_bonus(u, "vulnerable.damage") + (1 if rules >= KW_RULES else 0)
 	if amount <= 0:
 		return 0
 	var dealt = min(amount, max(0, health_of(u)))
@@ -2283,7 +2334,10 @@ func _check_deaths():
 				if has_kw(u, "hallowed"):
 					fx.append({"t": "keyword", "uid": u["uid"], "kw": "hallowed"})
 					for ally in players[p]["board"]:
-						ally["power_temp"] += 1
+						if rules >= KW_RULES:
+							ally["power"] += 1   # rules 4: for good
+						else:
+							ally["power_temp"] += 1
 				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u), "event_stacks": stack_counts(u)}
 				_count(p, "allies_died", 1)
 				_count(1 - p, "enemies_died", 1)
@@ -2321,9 +2375,17 @@ func _queue_unit(u, trigger, info, p = -1):
 		for kw in keywords_of(u):
 			var k = db.keywords.get(kw)
 			if k != null and k.has("abilities"):
-				_queue_list(k["abilities"], trigger, info, p, u["uid"], "k%d:%s" % [u["uid"], kw], kw)
+				_queue_list(keyword_abilities(k), trigger, info, p, u["uid"], "k%d:%s" % [u["uid"], kw], kw)
 	if u["equip"] != "":
 		_queue_abilities(u["equip"], trigger, info, p, u["uid"], "q%d:%s" % [u["uid"], u["equip"]])
+
+# A keyword's abilities under this battle's rules: "abilities_before" {"rules": n, "abilities": [...]} keeps the
+# abilities it had before rules n, so a battle started under older rules replays the same (keyword buffs, KW_RULES).
+func keyword_abilities(k) -> Array:
+	var old = k.get("abilities_before", {})
+	if typeof(old) == TYPE_DICTIONARY and old.has("rules") and rules < int(old["rules"]):
+		return old.get("abilities", [])
+	return k.get("abilities", [])
 
 func _queue_landmark(l, trigger, info):
 	if l == null:
@@ -2518,10 +2580,10 @@ func _check_evolve():
 				continue
 			var seen = {}
 			for ally in players[p]["board"]:
-				if ally != u:
+				if ally != u or rules >= KW_RULES:
 					for kw in keywords_of(ally):
 						seen[kw] = true
-			if seen.size() >= EVOLVE_KEYWORDS:
+			if seen.size() >= (EVOLVE_KEYWORDS_NEW if rules >= KW_RULES else EVOLVE_KEYWORDS):
 				u["evolved"] = true
 				u["power"] += 2
 				u["health"] += 2
@@ -2707,6 +2769,8 @@ func _start_round():
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0
 				u["power"] += kw_bonus(u, "regeneration.grow")
+				if rules >= KW_RULES:
+					u["health"] += 1   # rules 4: it regrows +0|+1 for good
 		draw_card(p)
 		_grow_hand(p)
 	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).

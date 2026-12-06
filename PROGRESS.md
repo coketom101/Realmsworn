@@ -2503,3 +2503,34 @@ Thomas asked what players of the genre would expect that is missing; this sectio
 - Tests: tests/suites/gap_rules3.gd (17 tests: the trick window under rules 1 and 3, two bots finishing a rules 3
   battle, copies, mid-chain win, unequip into hand/destroy/steal and death from lost Health, target kinds, AI score,
   landmark summon, the round spell count, deck view data and panel), tests/test_content.py (summon/unequip validation).
+
+## Keyword buffs (2026-12-06, gameplay overhaul Phase 3)
+Thomas: buff the current keywords since enemies get stronger, so every archetype is worth building (all packs,
+Astralab in the game only). tools/keyword_sim.gd measured every keyword in bot battles: each follower of 20 champions'
+starting decks gets the keyword (harmful ones go on the foe's followers), 320 battles per row, read in stat points per
+follower against +1|+0 ... +2|+2 rows. About 30 keywords played far below what cards pay for them
+(tools/card_curve.py KEYWORDS). Report: docs/balance/keyword_buffs_2026-12-06.md.
+- Engine (combat.gd, rules version 4 = Combat.KW_RULES, so battles saved under older rules replay unchanged): Challenger strikes the
+  enemy it pulled first, Fearsome/Brash need 4+ Power/Health to block, Overwhelm +1 on every Nexus hit, Fated grows
+  every time (no round cap), Hallowed +1|+0 for good, Lurk grows in hand and deck, Gloom wakes at half the Nexus
+  maximum (or 10), Augment +1|+1, Evolve counts itself and needs 5, Attune 2 spell mana, Regeneration also +0|+1,
+  Fury +2|+2, Formidable +0|+1 per strike, Vulnerable takes 1 more damage. AI combat math knows the Challenger and
+  Overwhelm changes; its keyword worths moved with them.
+- Ability keywords: tools/keyword_buffs.py rewrites 34 keyword texts/abilities in every pack in place by id and keeps the
+  old abilities as `abilities_before` {rules: 4} (Combat.keyword_abilities picks them for older battles): Scout,
+  Warcry, Oathbound, Mantle, Martyr, Inspire, Echo of Legend, Spellbound, Grudge, Momentum, Afterimage, Undertow,
+  Pickpocket, Omen, and Worlds Beyond Iai, Psi, Vigil, Carrion, Riddle.
+- Result (same battles, old rules against new): the buffed keywords went from about +0.2 to about +0.9 stat points per
+  follower on average (Regeneration 0.5 -> 1.8, Fearsome 0.2 -> 1.2, Scout 0.5 -> 1.3, Afterimage 0.3 -> 1.1). The
+  foes' printed keywords got the same buffs, so the plain baseline fell from 58.1% to 55.3% wins; to keep the
+  player ahead, Power Fantasy levels now give the player side keyword rules (`keyword_rules` in power_levels.json):
+  Story (the default) Impact, Lifesteal and Overwhelm +1; Heroic adds Fury, Barrier and Gloom; Mythic adds Tough,
+  Regeneration, Ephemeral and Deep.
+- The pack keyword changes raised three Necropolis foe decks and two pack-adventure hidden bosses over the enemy deck
+  line: tools/foes_packs.py and tools/pack_adventures.py were re-run (small deck swaps only).
+- BatchSim (Simulation screen, tournament bot games) now plays the current rules; it ran rules 1 before.
+- Tests: tests/suites/keyword_buffs.gd (each engine change under rules 4 and the old behaviour under rules 3, ability
+  keywords and abilities_before, Power Fantasy keyword rules), tests/test_keyword_buffs.py (the pass is applied).
+- Not changed (for the balance pass): card_curve keyword weights (so enemy deck lines did not move), Quick Attack and
+  Tough (a bit under their cost), SpellShield/Titanic (situational against these foes), Deep (strong, and stronger
+  with 20-card starting decks).

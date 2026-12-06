@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Clean Water I",
+          "name": "1 Star: Clean Water",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:tidewell_rite"
-            ],
             "powers": [
               "base:star_maren_5"
+            ],
+            "items": [
+              {
+                "card": "base:maren",
+                "item": "base:sig_maren"
+              }
             ]
           }
         },
@@ -252,7 +255,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Homeward I",
+          "name": "1 Star: Homeward",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -349,11 +352,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:homecoming_feast"
-            ],
             "powers": [
               "base:star_anselm_5"
+            ],
+            "items": [
+              {
+                "card": "base:anselm",
+                "item": "base:sig_anselm"
+              }
             ]
           }
         },
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Sinking Hymn I",
+          "name": "1 Star: Sinking Hymn",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -591,11 +597,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:barnacled_abbot"
-            ],
             "powers": [
               "base:star_oswin_5"
+            ],
+            "items": [
+              {
+                "card": "base:oswin",
+                "item": "base:sig_oswin"
+              }
             ]
           }
         },

@@ -356,7 +356,7 @@ func _rule_power(u):
 # The engine-run keywords read kw_bonus. Rules (Vocabulary.KEYWORD_RULES): impact.damage, corrupted.damage,
 # wither.amount, gloom.power, gloom.threshold, gloom.spell_damage, tough.amount, fury.power, fury.health,
 # lifesteal.extra, regeneration.grow, overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage,
-# ephemeral.power, barrier.power, <any stacking keyword>.stacks (more stacks each time some are added),
+# frostbite.shatter (a Frostbitten unit dealt damage dies), deep.threshold (Deep works with more cards left), ephemeral.power, barrier.power, <any stacking keyword>.stacks (more stacks each time some are added),
 # spells.damage (your spells' damage and drain, no keyword needed).
 # (the rule list itself lives in src/content/vocabulary.gd KEYWORD_RULES)
 
@@ -411,7 +411,7 @@ func health_of(u):
 
 # Deep: +3|+3 while its owner's deck has 15 or fewer cards.
 func _deep_bonus(u):
-	return 3 if has_kw(u, "deep") and players[u["owner"]]["deck"].size() <= DEEP_THRESHOLD else 0
+	return 3 if has_kw(u, "deep") and players[u["owner"]]["deck"].size() <= DEEP_THRESHOLD + kw_bonus(u, "deep.threshold") else 0
 
 # How close a champion card is to levelling up: {value, needed, counter, into}, or null if it never levels.
 # A card with level_paths also gets "paths": the progress of each path open to this side (see level_paths),
@@ -2132,6 +2132,9 @@ func damage_unit(u, amount, noncombat):
 		return 0
 	var dealt = min(amount, max(0, health_of(u)))
 	u["damage"] += amount
+	# Keyword rule frostbite.shatter: a Frostbitten unit that is dealt damage shatters (dies).
+	if u["frozen"] and kw_bonus(u, "frostbite.shatter") > 0:
+		u["doomed"] = true
 	_queue_unit(u, "on_damaged", {"event_unit": u["uid"], "noncombat": noncombat})
 	if health_of(u) > 0:
 		var p = u["owner"]
@@ -2267,11 +2270,22 @@ func _queue_list(abilities, trigger, info, p, source, key_prefix, adv_id):
 
 # Side-wide events reach that side's units, landmarks, powers and relics.
 func _broadcast(p, trigger, info):
-	for u in players[p]["board"]:
-		_queue_unit(u, trigger, info)
-	for l in players[p]["landmarks"]:
-		_queue_landmark(l, trigger, info)
-	_fire_powers(p, trigger, info)
+	# Echo (op echo, star powers): a side's event of this trigger goes off 1 + echo times (at most 1 + MAX_ECHO).
+	var times = 1 + min(MAX_ECHO, int(players[p].get("echo", NO_ECHO).get(trigger, 0)))
+	for i in range(times):
+		for u in players[p]["board"]:
+			_queue_unit(u, trigger, info)
+		for l in players[p]["landmarks"]:
+			_queue_landmark(l, trigger, info)
+		_fire_powers(p, trigger, info)
+const NO_ECHO = {}
+const MAX_ECHO = 2
+
+# Op echo: from now on this side's `trigger` events go off `amount` more times (for the rest of the battle).
+func add_echo(p, trigger, amount):
+	if not players[p].has("echo"):
+		players[p]["echo"] = {}
+	players[p]["echo"][trigger] = int(players[p]["echo"].get(trigger, 0)) + int(amount)
 
 func _fire_powers(p, trigger, info):
 	var copies = {}

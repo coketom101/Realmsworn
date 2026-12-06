@@ -458,6 +458,41 @@ static func run(c, effect, ctx, depth = 0):
 					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
 		"rally":
 			c.players[p]["attack_token"] = true
+		"share_keywords":
+			# The target units (with_subtype / with_keyword narrow them) each get every keyword any of them has
+			# for good. Harmful keywords (keywords.json "harmful") and Ephemeral are never shared.
+			var group = _filtered_units(c, effect, ctx)
+			var pool = []
+			for u in group:
+				for k in u["keywords"]:
+					var kd = c.db.keywords.get(k, {})
+					if not pool.has(k) and k != "ephemeral" and not kd.get("harmful", false) and not c.is_stacking(k):
+						pool.append(k)
+			for u in group:
+				for k in pool:
+					if not u["keywords"].has(k):
+						u["keywords"].append(k)
+		"mirror_strongest":
+			# Each target unit takes the Power, Health and keywords of the strongest other unit on its side that
+			# matches the same with_subtype / with_keyword filter (it never shrinks).
+			for u in _filtered_units(c, effect, ctx):
+				var best = null
+				for o in c.players[u["owner"]]["board"]:
+					if o["uid"] == u["uid"] or not _passes(c, effect, o):
+						continue
+					if best == null or c.power_of(o) > c.power_of(best):
+						best = o
+				if best == null:
+					continue
+				u["power"] += max(0, c.power_of(best) - c.power_of(u))
+				u["health"] += max(0, c.health_of(best) - c.health_of(u))
+				for k in best["keywords"]:
+					var kd2 = c.db.keywords.get(k, {})
+					if not u["keywords"].has(k) and k != "ephemeral" and not kd2.get("harmful", false) and not c.is_stacking(k):
+						u["keywords"].append(k)
+		"echo":
+			# This side's events of a trigger go off `amount` more times for the rest of the battle (Combat.add_echo).
+			c.add_echo(p, str(effect.get("trigger", "")), max(1, amount))
 		"keyword_rule":
 			# Twists how a keyword works for this side (Combat.KEYWORD_RULES): on "allies" (your units, default) or
 			# "enemies" (units of the other side), for the rest of the battle.
@@ -688,6 +723,11 @@ static func run(c, effect, ctx, depth = 0):
 						if su2 == null or (effect.has("with_subtype") and not c.has_subtype(su2, effect["with_subtype"])) \
 								or (effect.has("without_subtype") and c.has_subtype(su2, effect["without_subtype"])):
 							continue
+					# max_power: only the units whose Power is at most this value ("every enemy with 3 or less Power").
+					if effect.has("max_power") and typeof(t) == TYPE_INT:
+						var mp = c.find_unit(t)
+						if mp == null or c.power_of(mp) > value(c, effect["max_power"], ctx):
+							continue
 					# without_keyword: skips the targets that have that keyword (Endure shrugs off Entropy).
 					if effect.has("without_keyword") and typeof(t) == TYPE_INT:
 						var wu = c.find_unit(t)
@@ -699,6 +739,22 @@ static func run(c, effect, ctx, depth = 0):
 						c._count(p, effect["count_as"], 1)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
+
+# The units an effect's target names that pass its with_subtype / with_keyword filters (share_keywords, mirror_strongest).
+static func _filtered_units(c, effect, ctx):
+	var out = []
+	for t in targets(c, effect.get("target", "all_allies"), ctx):
+		var u = c.find_unit(t) if typeof(t) == TYPE_INT else null
+		if u != null and _passes(c, effect, u):
+			out.append(u)
+	return out
+
+static func _passes(c, effect, u):
+	if effect.has("with_subtype") and not c.has_subtype(u, effect["with_subtype"]):
+		return false
+	if effect.has("with_keyword") and not c.has_kw(u, effect["with_keyword"]):
+		return false
+	return true
 
 # Effects on a unit that fly from their source as a bolt of this colour (BattleFx "zap"; damage and drain are "hurt").
 const ZAP_KINDS = {"kill": "hurt", "recall": "magic", "obliterate": "curse", "transform": "magic", "swap_stats": "curse",

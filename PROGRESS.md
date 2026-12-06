@@ -2233,3 +2233,16 @@ started 0.39 about two hours earlier, when 0.39 was the newest, so the next star
   automatic check against the live release (as=0.39 auto=120: asks, offers 0.40; auto=5: asks nothing).
 - 0.39 and 0.40 keep the old rule, so the first update away from them may still need Check now (KNOWN_ISSUES.md).
 
+## Star powers rebuilt, batch 1: base champions (2026-12-06, thread "Rewrite star powers for all champions", overhaul Phase 2)
+- tools/star_rewrite.py (framework, apply/--check/--list) + one design module per pack (tools/star_rewrite_base.py now;
+  _exp1, _beyond, _astra follow). It rewrites the six star powers of every listed champion in place by id, renames
+  the constellation nodes and writes the signature items. Run it LAST, after any script that rewrites star powers or
+  constellations (star_powers_rework, star_uniqueness_pass, balance_astralab, beyond_batchN...).
+- Style (Thomas approved the six examples, 08:29): 1/3-star = level-up head start + an engine (3 replaces 1), 2-star =
+  Game Start +1 mana gem + a small perk, 4-star = a rule change of the champion's mechanic, 5-star = a signature card
+  item on the champion card (keyword + stats, `<pack>:sig_<champion>`) + an ongoing team effect (replaces the old
+  "when summoned grant +1|+1 and a keyword" stars and the 5-star champion draw cards), 6-star = capstone.
+- Engine words: op echo, op share_keywords, op mirror_strongest, `max_power` filter, keyword rules frostbite.shatter and
+  deep.threshold (EFFECT_ENGINE.md). Tests tests/suites/star_rewrite.gd, tests/test_star_rewrite.py.
+- tools/star_uniqueness_pass.py now skips rewritten champions; tools/uncap_pass.py covers their star powers
+  (no per-round caps except triggered draws).

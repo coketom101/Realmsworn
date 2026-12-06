@@ -2013,7 +2013,7 @@ func test_roster_ysolde_frost_and_countdowns():
 	play_on(g)
 	end_round(g)
 	end_round(g)
-	check(y["card"] == "base:ysolde_2", "levelled after two countdowns")
+	check(y["card"] == "base:ysolde_3", "the 3-star's head start of 2 plus two countdowns: both level-ups")
 	completed = true
 
 func test_roster_tamsin_spells():
@@ -2066,19 +2066,9 @@ func test_roster_nerra_nexus_strikes():
 	check(g.apply({"type": "attack", "player": 0, "attackers": [{"attacker": imp["uid"]}]}), "attack")
 	g.apply({"type": "block", "player": 1, "blocks": {}})
 	g.apply({"type": "pass", "player": 0})
-	check(g.players[1]["nexus"] == nexus - 4, "imp strike 2 + imp ability 1 + Undertow 1: %d" % (nexus - g.players[1]["nexus"]))
-	check(g.power_of(n) == 5, "Nerra grows when another ally strikes the Nexus")
-	g.players[0]["counters"]["nexus_strikes"] = 2
-	g.players[0]["attack_token"] = true
-	end_round(g)
-	end_round(g)
-	g.players[0]["attack_token"] = true
-	if g.priority != 0:
-		g.apply({"type": "pass", "player": g.priority})
-	check(g.apply({"type": "attack", "player": 0, "attackers": [{"attacker": imp["uid"]}]}), "second attack")
-	g.apply({"type": "block", "player": 1, "blocks": {}})
-	g.apply({"type": "pass", "player": 0})
-	check(n["card"] == "base:nerra_2", "levelled after three Nexus strikes")
+	check(g.players[1]["nexus"] == nexus - 5, "imp strike 2 + imp ability 1 + the 3-star's 2: %d" % (nexus - g.players[1]["nexus"]))
+	# the 3-star counts 2 Nexus strikes at Game Start, so the first strike levels Nerra
+	check(n["card"] == "base:nerra_2", "levelled after three Nexus strikes (2 from the 3-star)")
 	completed = true
 
 func test_roster_champions_are_complete():
@@ -6977,30 +6967,19 @@ func test_level_paths_chain_and_constellation_gate():
 	completed = true
 
 func test_level_paths_star_power_hook():
-	# Corvin's 6-star power (Both Shores) gives him the gift of the path he did not take (condition took_path).
-	var g = make_game(["base:star_corvin_6"])
+	# Condition took_path: which path a champion levelled along (Corvin's old 6-star used it; the overhaul star
+	# rewrite, tools/star_rewrite.py, replaced that star, so this checks the condition on its own).
+	var g = make_game()
 	put(g, 0, "base:corvin")
-	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": put(g, 1, "base:recruit")["uid"]})
-	check(g.players[0]["counters"].get("enemies_died", 0) == 3, "the enemy died (Both Shores counts 2 at Game Start)")
-	check(not g.players[0]["board"].any(func(u): return u["card"] == "base:bone_wisp"), "no path yet: nothing extra")
 	g.players[0]["counters"]["enemies_died"] = 4
 	g._settle()
 	check(Effects.condition(g, {"type": "took_path", "path": "ferryman"}, {"player": 0}), "took_path holds")
 	check(not Effects.condition(g, {"type": "took_path", "path": "fen_lord"}, {"player": 0}), "other path does not")
-	# As the Ferryman he also revives at Round End, like the Lord of the Fen.
-	var w = put(g, 0, "base:recruit")
-	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": w["uid"]})
-	end_round(g)
-	check(g.players[0]["board"].any(func(u): return u["card"] == "base:recruit"), "Ferryman + Both Shores: Round End revives")
-	# Lord of the Fen: enemy deaths summon Bone Wisps, twice each round.
-	var g2 = make_game(["base:star_corvin_6"])
+	var g2 = make_game()
 	put(g2, 0, "base:corvin")
 	g2.players[0]["counters"]["allies_died"] = 4
 	g2._settle()
 	check(Effects.condition(g2, {"type": "took_path", "path": "fen_lord"}, {"player": 0}), "took the Lord of the Fen path")
-	for i in range(3):
-		run_effect(g2, {"op": "kill", "target": "chosen"}, {"target": put(g2, 1, "base:recruit")["uid"]})
-	check(g2.players[0]["board"].filter(func(u): return u["card"] == "base:bone_wisp").size() == 2, "Lord of the Fen + Both Shores: 2 Bone Wisps a round")
 	completed = true
 
 func test_level_paths_ai_and_clone():

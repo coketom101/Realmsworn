@@ -478,7 +478,10 @@
             "season",
             "execute",
             "swap_stats",
-            "keyword_rule"
+            "keyword_rule",
+            "echo",
+            "share_keywords",
+            "mirror_strongest"
           ]
         },
         "target": {
@@ -553,7 +556,11 @@
               "$ref": "#/$defs/keyword"
             },
             {
-              "const": "spells"
+              "enum": [
+                "spells",
+                "frostbite",
+                "stun"
+              ]
             }
           ]
         },
@@ -828,6 +835,13 @@
             "allies",
             "enemies"
           ]
+        },
+        "max_power": {
+          "$ref": "#/$defs/value"
+        },
+        "trigger": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
         }
       },
       "allOf": [

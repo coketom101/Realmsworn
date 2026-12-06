@@ -122,9 +122,24 @@ def is_enemy_power(e):
     return tail.startswith(ENEMY_PREFIXES) or str(e.get("text", "")).startswith(ENEMY_TEXT)
 
 
+_REWRITTEN = None
+
+
+def rewritten_champions():
+    """Champions whose stars tools/star_rewrite.py has rewritten: their star powers follow these rules too."""
+    global _REWRITTEN
+    if _REWRITTEN is None:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import star_rewrite
+        _REWRITTEN = set(star_rewrite.designs())
+    return _REWRITTEN
+
+
 def in_scope(kind, e):
     if kind == "powers":
-        return e.get("kind") != "star_power" and not is_enemy_power(e)
+        if e.get("kind") == "star_power":
+            return e.get("champion") in rewritten_champions()
+        return not is_enemy_power(e)
     return True
 
 

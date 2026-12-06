@@ -3,9 +3,11 @@
   "powers": [
     {
       "id": "base:star_hollis_1",
-      "name": "First Stone I",
+      "name": "First Stone",
       "rarity": "legendary",
-      "text": "Game Start: Create a Waymarker Stone in hand and add 1 Cornerstone.",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "Game Start: Create a Waymarker Stone in hand and add 1 Cornerstone. When you play a landmark, grant all allies +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -20,16 +22,34 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hollis"
+      ]
     },
     {
       "id": "base:star_hollis_3",
       "name": "First Stone III",
       "rarity": "legendary",
-      "text": "Game Start: Create 2 Waymarker Stones in hand and add 1 Cornerstone. When you play a landmark, heal your Nexus 1 and draw 1 (once each round).",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "Game Start: Create 2 Waymarker Stones in hand and add 1 Cornerstone. When you play a landmark, heal your Nexus 1 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -53,7 +73,18 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
-            },
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
             {
               "op": "draw",
               "amount": 1
@@ -69,15 +100,15 @@
             "per_round": 1
           }
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hollis"
+      ]
     },
     {
       "id": "base:star_hollis_6",
       "name": "The City Rises",
       "rarity": "legendary",
-      "text": "Round Start: Refill 1 mana for each landmark you have (up to 3). When you play a landmark, grant all allies +0|+1. When you have played 5 landmarks in a battle, the city is built: you win.",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "Round Start: Refill 1 mana for each landmark you have. When you have played 5 landmarks in a battle, the city is built: you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -85,12 +116,7 @@
             {
               "op": "refill_mana",
               "amount": {
-                "min": [
-                  {
-                    "count": "landmarks"
-                  },
-                  3
-                ]
+                "count": "landmarks"
               }
             }
           ],
@@ -112,13 +138,6 @@
               "op": "add_counter",
               "counter": "city_stones",
               "amount": 1
-            },
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -148,15 +167,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hollis"
+      ]
     },
     {
       "id": "base:star_vesna_1",
-      "name": "Kindling I",
+      "name": "Kindling",
       "rarity": "legendary",
-      "text": "Game Start: Count 1 discard toward Vesna's level-up and create a Burn the Notes in hand.",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "Game Start: Count 1 discard toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -171,16 +190,26 @@
               "card": "base:burn_the_notes"
             }
           ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_vesna"
+      ]
     },
     {
       "id": "base:star_vesna_3",
       "name": "Kindling III",
       "rarity": "legendary",
-      "text": "Game Start: Count 2 discards toward Vesna's level-up and create a Burn the Notes in hand. When you discard a card, deal 1 to the enemy Nexus (twice each round).",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "Game Start: Count 2 discards toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -201,17 +230,17 @@
           "effects": [
             {
               "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_vesna"
+      ]
     },
     {
       "id": "base:star_vesna_6",
@@ -242,9 +271,11 @@
     },
     {
       "id": "base:star_caius_1",
-      "name": "Facets I",
+      "name": "Facets",
       "rarity": "legendary",
-      "text": "Game Start: Add 1 Refraction and create a Glint Dart in hand.",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "Game Start: Add 1 Refraction and create a Glint Dart in hand. When you cast a spell, deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -259,16 +290,26 @@
               "card": "base:glint_dart"
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_caius"
+      ]
     },
     {
       "id": "base:star_caius_3",
       "name": "Facets III",
       "rarity": "legendary",
-      "text": "Game Start: Add 2 Refractions and create 2 Glint Darts in hand.",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "Game Start: Add 2 Refractions and create 2 Glint Darts in hand. When you cast a spell, deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -284,16 +325,26 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_caius"
+      ]
     },
     {
       "id": "base:star_caius_6",
       "name": "Prism Storm",
       "rarity": "legendary",
-      "text": "When you cast a spell, deal damage to the enemy Nexus equal to the number of spells you've cast this round, counting it (up to 3).",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "When you cast a spell, deal damage to the enemy Nexus equal to the spells you have cast this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -307,12 +358,7 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": {
-                "min": [
-                  3,
-                  {
-                    "counter": "prism_round"
-                  }
-                ]
+                "counter": "prism_round"
               }
             }
           ]
@@ -324,25 +370,25 @@
               "op": "add_counter",
               "counter": "prism_round",
               "amount": {
-                "sub": [
-                  0,
+                "mul": [
                   {
                     "counter": "prism_round"
-                  }
+                  },
+                  -1
                 ]
               }
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_caius"
+      ]
     },
     {
       "id": "base:star_tibbet_1",
-      "name": "Burrow Call I",
+      "name": "Burrow Call",
       "rarity": "legendary",
-      "text": "Game Start: Summon a Thistling and count 1 Thistling called toward Tibbet's level-up.",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "Game Start: Summon a Thistling and count 1 toward my level-up.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -358,15 +404,15 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_tibbet"
+      ]
     },
     {
       "id": "base:star_tibbet_3",
       "name": "Burrow Call III",
       "rarity": "legendary",
-      "text": "Game Start: Summon 2 Thistlings and count 2 Thistlings called toward Tibbet's level-up. When you summon a Thistling, grant it +1|+0.",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "Game Start: Summon 2 Thistlings and count 2 toward my level-up. When you summon a Thistling, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -391,56 +437,38 @@
               "target": "event_unit",
               "power": 1,
               "health": 0,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is",
-              "card": "base:thistling"
+              "duration": "permanent",
+              "with_subtype": "thistling"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_tibbet"
+      ]
     },
     {
       "id": "base:star_tibbet_6",
       "name": "Hedge Tide",
       "rarity": "legendary",
-      "text": "Round Start: If you have fewer than 4 allies, summon Thistlings until you have 4.",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "When you summon a Thistling, it copies the Power, Health and keywords of your strongest Thistling.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "summon",
-              "card": "base:thistling",
-              "count": {
-                "sub": [
-                  4,
-                  {
-                    "count": "allies"
-                  }
-                ]
-              }
+              "op": "mirror_strongest",
+              "target": "event_unit",
+              "with_subtype": "thistling"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": "<",
-              "right": 4
+              "type": "event_card_subtype",
+              "subtype": "thistling"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_tibbet"
+      ]
     }
   ]
 }

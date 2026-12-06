@@ -121,6 +121,7 @@ func test_scene_backdrops_and_the_shop_stall():
 	check(SceneBackdrop.add(ui.screen_root, "", [0, 0, 0, 0]) == null, "no picture, no backdrop")
 	# the shop: a market stall around the wares, the deck in its drawer, Leave shop still pinned
 	ui.run.state["status"] = "shop"
+	ui.run.state["gold"] = 999   # (the full suite's shared profile can leave the run poor: removal costs gold)
 	ui.run.state["offer"] = ui.run._make_shop({"cards": 4, "powers": 2, "items": 1, "upgrades": 1})
 	ui.show_run()
 	var counter = _newest(ui, "ShopCounter")
@@ -135,8 +136,10 @@ func test_scene_backdrops_and_the_shop_stall():
 	for id in ui.run.state["deck"]:
 		kinds[id] = true
 	check(tray != null and cards.size() == kinds.size(), "one card per different card in the deck (%d)" % cards.size())
-	if cards.size() > 0:
-		var c = cards.filter(func(x): return not x.disabled)[0]
+	var free = cards.filter(func(x): return not x.disabled)
+	check(not free.is_empty(), "with gold to spend, cards can be removed")
+	if not free.is_empty():
+		var c = free[0]
 		check(c.find_child("RemoveMark", true, false) != null and c.has_meta("zoom_card"), "each shows REMOVE when pointed at and opens full size")
 		var size_before = ui.run.state["deck"].size()
 		c.pressed.emit()

@@ -1919,8 +1919,8 @@ Thomas: the Volley keyword's blades did not animate hitting the Nexus or units.
 ## In-game updates on PC and phone (2026-12-06, thread "Add an in-game updater for PC and phone")
 Thomas asked for the game to update itself instead of him downloading each version from the releases page.
 - src/update/updater.gd (rules and file work, no UI, no network; tested) + src/update/update_service.gd (main.updater:
-  the GitHub requests, download progress, unpacking thread, install). Menu: an UPDATE AVAILABLE panel in the main
-  menu's top right column (menu_screens._corner "CornerOffers"; Update now / Later / Skip this version, release
+  the GitHub requests, download progress, unpacking thread, install). Menu: an UPDATE AVAILABLE panel under the home
+  menu list (menu_screens._corner "CornerOffers", covers no tile; Update now / Later / Skip version, release
   notes preview); Settings > Updates (Check for updates on start, on by default; Check now; Releases page).
 - Check: the public GitHub API (releases/latest of coketom101/Realmsworn, no account or key; drafts and pre-releases
   never offered), at start at most every 6 hours, only in exported Windows-zip and Android builds. Offline = nothing

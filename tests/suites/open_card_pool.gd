@@ -24,7 +24,15 @@ func test_reward_pool_cards_join_every_adventure():
 	var pool = run._pool("card", "")
 	check(pool.has("base:test_wide_card"), "a reward_pool card joins the default card pool")
 	check(not pool.has("base:test_orla_card"), "another champion's own card stays out")
-	check(pool.size() == d.adventures[ADV]["pools"]["cards"].size() + 1, "the listed pool is kept as it is")
+	var listed = d.adventures[ADV]["pools"]["cards"]
+	var extra = 0
+	for id in d.cards:
+		var c = d.cards[id]
+		if (c.get("reward_pool", false) or c.get("support_of", "") == "base:champ_veyra") and not listed.has(id) \
+				and not c.get("token", false) and not c.get("loot", false):
+			extra += 1
+	check(listed.all(func(x): return pool.has(x)), "the listed pool is kept as it is")
+	check(pool.size() == listed.size() + extra, "plus every open card (%d + %d = %d)" % [listed.size(), extra, pool.size()])
 	check(not run._pool("card", "cards_custom").has("base:test_wide_card"), "named pools stay as listed")
 	run.adventure()["open_card_pool"] = false
 	check(not run._pool("card", "").has("base:test_wide_card"), "an adventure can opt out")

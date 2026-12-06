@@ -1,6 +1,6 @@
 # Art list
 
-3508 pictures: 1719 cards, 202 relics, 1503 powers, 68 items, 16 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+3576 pictures: 1787 cards, 202 relics, 1503 powers, 68 items, 16 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -365,8 +365,12 @@
   wide environment painting of a single carved waymarker stone on a misty moorland path, a faint amber rune pointing the way, radiant sunlight, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wildflower Meadow** (landmark) - `art/cards/base--wildflower_meadow.png`
   wide environment painting of a fantasy place: wildflower meadow, standing in a dramatic landscape, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Answer the Challenge** (spell) - `art/cards/base--answer_the_challenge.png`
+  a proud duelist in ash-grey armour pointing his sabre at a rival across a ruined courtyard, embers drifting, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Anvil Oath** (spell) - `art/cards/base--anvil_oath.png`
   spell illustration evoking 'Anvil Oath', a warrior surging with empowering light, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ash Ledger** (spell) - `art/cards/base--ash_ledger.png`
+  a scholar burning handwritten notes in a kiln, the ash erupting into a wave of embers toward the enemy, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ashen Lance** (spell) - `art/cards/base--ashen_lance.png`
   spell illustration evoking 'Ashen Lance', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Assimilate** (spell) - `art/cards/base--assimilate.png`
@@ -375,6 +379,8 @@
   spell illustration evoking 'Bank the Coals', a warrior surging with empowering light, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Banner of Oaths** (spell) - `art/cards/base--banner_of_oaths.png`
   an old oak-leaf banner being handed from a white-bearded knight to a kneeling young squire in a sunlit chapel, war banners, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bell Under the Sea** (spell) - `art/cards/base--bell_under_the_sea.png`
+  a drowned abbey tower under the sea with a great bell ringing, a deep sea creature rising from the dark water, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bitter Offering** (spell) - `art/cards/base--bitter_offering.png`
   spell illustration evoking 'Bitter Offering', a fatal strike in shadowy light, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Black Bile** (spell) - `art/cards/base--black_bile.png`
@@ -383,8 +389,12 @@
   spell illustration evoking 'Bleed Them Dry', crimson life energy pulled out of a foe, a gaping fanged maw, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blood Feud** (spell) - `art/cards/base--blood_feud.png`
   two old family banners burning side by side over a skirmish in a marsh village, red light on clashing swords, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Blood Frenzy** (spell) - `art/cards/base--blood_frenzy.png`
+  a scarred berserker roaring with arms spread, red mist and blood-red energy swirling around his warband, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blood Price** (spell) - `art/cards/base--blood_price.png`
   spell illustration evoking 'Blood Price', a searing bolt of magic striking a foe, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Blood Sport** (spell) - `art/cards/base--blood_sport.png`
+  two duelists clashing in a torch-lit sand fighting pit, one lunging with a red-glowing blade while the crowd roars above, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blot Out** (spell) - `art/cards/base--blot_out.png`
   spell illustration evoking 'Blot Out', a burning library, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bone Choir** (spell) - `art/cards/base--bone_choir.png`
@@ -397,8 +407,12 @@
   spell illustration evoking 'Broadside', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Burn the Notes** (spell) - `art/cards/base--burn_the_notes.png`
   spell illustration evoking 'Burn the Notes', torn pages scattering into flames, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Burrow Chorus** (spell) - `art/cards/base--burrow_chorus.png`
+  a reed-piper playing a pipe on a moor at dawn as small thistle creatures pop out of every burrow, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cairn Oath** (spell) - `art/cards/base--cairn_oath.png`
   spell illustration evoking 'Cairn Oath', a warrior surging with empowering light, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Call in Favours** (spell) - `art/cards/base--call_in_favours.png`
+  a pawnbroker behind a crowded counter of keepsakes, ghostly hands reaching out of the shelves to pay their debts, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call Out** (spell) - `art/cards/base--call_out.png`
   a soldier pointing his sword across a muddy field straight at an enemy knight, both glaring, everyone else stepping back, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call to Colours** (spell) - `art/cards/base--call_to_colours.png`
@@ -415,6 +429,8 @@
   spell illustration evoking 'Catch the Bolt', an arcane spell being cast, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chain Spark** (spell) - `art/cards/base--chain_spark.png`
   spell illustration evoking 'Chain Spark', a searing bolt of magic striking a foe, alchemical vats and glass tubes, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Champion's Echo** (token) - `art/cards/base--champion_echo.png`
+  spell illustration evoking 'Champion's Echo', glowing scrolls and pages swirling out of an open tome, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chant of Echoes** (spell) - `art/cards/base--chant_of_echoes.png`
   spell illustration evoking 'Chant of Echoes', glowing scrolls and pages swirling out of an open tome, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cinder Bolt** (spell) - `art/cards/base--bolt.png`
@@ -423,12 +439,16 @@
   spell illustration evoking 'Clear the Clutter', loose pages blown away by the wind, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crimson Frenzy** (spell) - `art/cards/base--crimson_frenzy.png`
   spell illustration evoking 'Crimson Frenzy', a searing bolt of magic striking a foe, embers and fire, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Decimate the Ranks** (spell) - `art/cards/base--decimate_the_ranks.png`
+  an empress in black and gold armour raising her sceptre as rows of legion soldiers march out of smoke behind her, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Deep Rains** (spell) - `art/cards/base--deep_rains.png`
   spell illustration evoking 'Deep Rains', glowing scrolls and pages swirling out of an open tome, crashing sea waves, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Demolish** (spell) - `art/cards/base--demolish.png`
   spell illustration evoking 'Demolish', a tower crumbling, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dream Weft** (spell) - `art/cards/base--dream_weft.png`
   spell illustration evoking 'Dream Weft', a sorcerer pulling a glowing token out of thin air, shimmering mirrors, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Echoing Word** (spell) - `art/cards/base--echoing_word.png`
+  a young mage speaking a word that ripples outward as two identical bolts of light split from the same spell, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Experimental Serum** (spell) - `art/cards/base--experimental_serum.png`
   spell illustration evoking 'Experimental Serum', a warrior blessed by a floating magical sigil, alchemical vats and glass tubes, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Facet Ward** (spell) - `art/cards/base--facet_ward.png`
@@ -441,12 +461,20 @@
   spell illustration evoking 'Feed the Flame', torn pages scattering into flames, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ferry Fare** (spell) - `art/cards/base--ferry_fare.png`
   spell illustration evoking 'Ferry Fare', a searing bolt of magic striking a foe, a crescent moon and stars, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ferryman's Due** (spell) - `art/cards/base--ferrymans_due.png`
+  a grey old ferryman paying a coin of his own life light into a dark river, a spectral hook rising from the water, bones and grave mist, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ferryman's Toll** (spell) - `art/cards/base--ferrymans_toll.png`
+  a hooded grave tender with a lantern on a black marsh, ghostly figures rising from the reeds behind him, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Flare Up** (spell) - `art/cards/base--flare_up.png`
   spell illustration evoking 'Flare Up', an arcane spell being cast, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Flood Tide** (spell) - `art/cards/base--flood_tide.png`
+  a harbourmaster on a stone pier signing a ledger as the tide rushes in carrying a returning ship, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fog Lullaby** (spell) - `art/cards/base--fog_lullaby.png`
   spell illustration evoking 'Fog Lullaby', a foe dazed by a thunderclap, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Forked Ember** (spell) - `art/cards/base--forked_ember.png`
   spell illustration evoking 'Forked Ember', a searing bolt of magic striking a foe, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Form the Line** (spell) - `art/cards/base--form_the_line.png`
+  a captain in a blue tabard shoving a soldier into a shield line, banners snapping in the wind, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Forward March** (spell) - `art/cards/base--forward_march.png`
   spell illustration evoking 'Forward March', a warrior surging with empowering light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Foundation Rite** (spell) - `art/cards/base--foundation_rite.png`
@@ -455,6 +483,8 @@
   spell illustration evoking 'Fray the Edges', a searing bolt of magic striking a foe, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Frozen Grasp** (spell) - `art/cards/base--frozen_grasp.png`
   spell illustration evoking 'Frozen Grasp', a foe encased in creeping frost, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gather the Storm** (spell) - `art/cards/base--gather_the_storm.png`
+  a lighthouse keeper on a stormy tower catching lightning on a copper rod, the great lamp blazing, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gauntlet Thrown** (spell) - `art/cards/base--gauntlet_thrown.png`
   spell illustration evoking 'Gauntlet Thrown', a warrior blessed by a floating magical sigil, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gene Splice** (spell) - `art/cards/base--gene_splice.png`
@@ -471,6 +501,8 @@
   spell illustration evoking 'Grand Calculation', glowing scrolls and pages swirling out of an open tome, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grand Heist** (spell) - `art/cards/base--grand_heist.png`
   spell illustration evoking 'Grand Heist', an arcane spell being cast, imperial regalia, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Grand Refrain** (spell) - `art/cards/base--grand_refrain.png`
+  a travelling fiddler playing on a stage half lit for a wedding and half shadowed for a wake, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grave Call** (spell) - `art/cards/base--grave_call.png`
   spell illustration evoking 'Grave Call', a fallen warrior rising from the grave in pale light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Guiding Star** (spell) - `art/cards/base--guiding_star.png`
@@ -503,6 +535,8 @@
   spell illustration evoking 'Hold the Line', a warrior surging with empowering light, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hold the Note** (spell) - `art/cards/base--hold_the_note.png`
   spell illustration evoking 'Hold the Note', glowing scrolls and pages swirling out of an open tome, shimmering mirrors, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hold the Wall** (spell) - `art/cards/base--hold_the_wall.png`
+  a lone armoured guard on a snowy rampart raising a great shield, ghostly fellow guards standing firm beside her, war banners, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Homecoming Feast** (spell) - `art/cards/base--homecoming_feast.png`
   spell illustration evoking 'Homecoming Feast', a warrior pulled back through a portal, radiant sunlight, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Homeward** (spell) - `art/cards/base--homeward.png`
@@ -511,6 +545,8 @@
   spell illustration evoking 'Hush', a sigil of silence binding a creature, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Index the Archive** (spell) - `art/cards/base--index_the_archive.png`
   spell illustration evoking 'Index the Archive', a burning library, a great watching eye, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Inner Summit** (spell) - `art/cards/base--inner_summit.png`
+  a barefoot martial monk meditating on a mountain peak above the clouds, golden light rising around him like flame, radiant sunlight, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Interest Due** (spell) - `art/cards/base--interest_due.png`
   spell illustration evoking 'Interest Due', a searing bolt of magic striking a foe, a great watching eye, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Iron Discipline** (spell) - `art/cards/base--iron_discipline.png`
@@ -523,10 +559,18 @@
   spell illustration evoking 'Kindled Script', a searing bolt of magic striking a foe, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Binding** (spell) - `art/cards/base--lantern_binding.png`
   spell illustration evoking 'Lantern Binding', an arcane spell being cast, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lantern Vigil** (spell) - `art/cards/base--lantern_vigil.png`
+  a keeper in a vault of hundreds of lanterns, two flames flaring bright as ghostly soldiers step back to life, a glowing lantern, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lark's Call** (spell) - `art/cards/base--larks_call.png`
+  a young bell-ringer striking a monastery bell at sunrise, golden light washing over the courtyard, radiant sunlight, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Last Coin** (spell) - `art/cards/base--last_coin.png`
   spell illustration evoking 'Last Coin', a warrior surging with empowering light, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Last on the Pass** (spell) - `art/cards/base--last_on_the_pass.png`
+  a lone grey-bearded warrior standing on a snowy mountain pass among stone cairns, his shield glowing, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lay Eggs** (spell) - `art/cards/base--lay_eggs.png`
   a cluster of glistening amber eggs laid in the hollow of a warrior's shield, faint shapes moving inside, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lay the Road** (spell) - `art/cards/base--lay_the_road.png`
+  a mason setting glowing waymarker stones along a moorland road at dusk, the road lighting up behind him, imperial regalia, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ledger of Years** (spell) - `art/cards/base--ledger_of_years.png`
   spell illustration evoking 'Ledger of Years', a searing bolt of magic striking a foe, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Legion Muster** (spell) - `art/cards/base--legion_muster.png`
@@ -539,6 +583,8 @@
   close-up of a gloved hand lifting a card from the top of a stack on a candlelit tavern table, the other player looking away, a great watching eye, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Long Shadow** (spell) - `art/cards/base--long_shadow.png`
   spell illustration evoking 'Long Shadow', a warrior surging with empowering light, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Long Thaw** (spell) - `art/cards/base--long_thaw.png`
+  a giant hill-sized tortoise waking under melting snow, a hermit village on its shell, frost cracking around it, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Loose Thread** (spell) - `art/cards/base--loose_thread.png`
   spell illustration evoking 'Loose Thread', new magic conjured from glowing motes, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lost Chapter** (spell) - `art/cards/base--lost_chapter.png`
@@ -547,6 +593,8 @@
   spell illustration evoking 'Low Tide Prayer', a warrior surging with empowering light, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Major Lift** (spell) - `art/cards/base--major_lift.png`
   spell illustration evoking 'Major Lift', a warrior surging with empowering light, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Marsh Banquet** (spell) - `art/cards/base--marsh_banquet.png`
+  a hulking swamp beast hunched over a bubbling bog, small round marsh creatures crawling toward its open jaws, a gaping fanged maw, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Masterwork** (spell) - `art/cards/base--masterwork.png`
   spell illustration evoking 'Masterwork', a hammer striking a glowing blade on an anvil, sparks flying, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Memory Thief** (spell) - `art/cards/base--memory_thief.png`
@@ -589,6 +637,8 @@
   spell illustration evoking 'Poultice', warm healing light washing over a wounded warrior, a glowing lantern, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Prideful Strike** (spell) - `art/cards/base--prideful_strike.png`
   spell illustration evoking 'Prideful Strike', a warrior surging with empowering light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Prism Volley** (spell) - `art/cards/base--prism_volley.png`
+  a glass-cutter holding up a perfect lens that splits a beam of light into darts flying out in every direction, shimmering mirrors, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pyre Offering** (spell) - `art/cards/base--pyre_offering.png`
   spell illustration evoking 'Pyre Offering', a fatal strike in shadowy light, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quake Stride** (spell) - `art/cards/base--quake_stride.png`
@@ -605,12 +655,18 @@
   spell illustration evoking 'Raise the Hall', an ornate clockwork dial spinning faster, a forge and anvil, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Read the Heavens** (spell) - `art/cards/base--read_the_heavens.png`
   spell illustration evoking 'Read the Heavens', an oracle gazing into a starlit scrying pool, a great watching eye, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Recycle the Vats** (spell) - `art/cards/base--recycle_the_vats.png`
+  glass laboratory vats full of green fluid, mechanical drones climbing out of them under flickering lab lights, alchemical vats and glass tubes, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Red Oath** (spell) - `art/cards/base--red_oath.png`
   spell illustration evoking 'Red Oath', a warrior surging with empowering light, war banners, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rift Bloom** (spell) - `art/cards/base--rift_bloom.png`
+  a violet rift tearing open in the sky above a marsh, purple corruption raining down onto distant figures, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rift Touch** (spell) - `art/cards/base--rift_touch.png`
   spell illustration evoking 'Rift Touch', a warrior blessed by a floating magical sigil, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rime Lance** (spell) - `art/cards/base--rime_lance.png`
   spell illustration evoking 'Rime Lance', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rime Vigil** (spell) - `art/cards/base--rime_vigil.png`
+  a pale oracle raising a staff of ice as frost races across a battlefield, a jagged ice obelisk glowing blue behind her, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rimefall** (spell) - `art/cards/base--rimefall.png`
   spell illustration evoking 'Rimefall', a searing bolt of magic striking a foe, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Riposte Cut** (spell) - `art/cards/base--riposte.png`
@@ -635,6 +691,8 @@
   spell illustration evoking 'Sanguine Rite', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scalding Draught** (spell) - `art/cards/base--scalding_draught.png`
   spell illustration evoking 'Scalding Draught', a searing bolt of magic striking a foe, crashing sea waves, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Scrap Haul** (spell) - `art/cards/base--scrap_haul.png`
+  a scrappy goblin-like tinkerer flinging old junk over his shoulder while digging treasures out of a scrap heap, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Second Dawn** (spell) - `art/cards/base--second_dawn.png`
   spell illustration evoking 'Second Dawn', a fallen warrior rising from the grave in pale light, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Seer's Glance** (spell) - `art/cards/base--seers_glance.png`
@@ -647,6 +705,8 @@
   spell illustration evoking 'Shared Supper', warm healing light washing over a wounded warrior, a glowing lantern, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shatterlight** (spell) - `art/cards/base--shatterlight.png`
   spell illustration evoking 'Shatterlight', a searing bolt of magic striking a foe, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Shepherd's Warning** (spell) - `art/cards/base--shepherds_warning.png`
+  a shepherd with a crook herding shadowy nightmare horses across a foggy moor under a full moon, horned beast mask motif, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shield of Rime** (spell) - `art/cards/base--shield_of_rime.png`
   spell illustration evoking 'Shield of Rime', a warrior blessed by a floating magical sigil, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Siphon** (spell) - `art/cards/base--siphon.png`
@@ -665,10 +725,14 @@
   spell illustration evoking 'Spirit Call', a warrior surging with empowering light, horned beast mask motif, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spring Cleansing** (spell) - `art/cards/base--spring_cleansing.png`
   a figure kneeling in a forest spring at dawn, clear water washing grey rot from their arms, new shoots sprouting, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Spring Flood** (spell) - `art/cards/base--spring_flood.png`
+  a healer at a steaming bathhouse spring, scalding healing water rising in a wave around wounded soldiers, crashing sea waves, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Stand Together** (spell) - `art/cards/base--stand_together.png`
   spell illustration evoking 'Stand Together', a warrior blessed by a floating magical sigil, radiant sunlight, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Starlance** (spell) - `art/cards/base--starlance.png`
   spell illustration evoking 'Starlance', a searing bolt of magic striking a foe, radiant sunlight, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Starlit Answer** (spell) - `art/cards/base--starlit_answer.png`
+  a robed star-seer pulling a lance of starlight out of a swirling night sky to strike a shadowy foe, a great watching eye, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Starlit Veil** (spell) - `art/cards/base--starlit_veil.png`
   spell illustration evoking 'Starlit Veil', a warrior blessed by a floating magical sigil, a crescent moon and stars, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Static Burst** (spell) - `art/cards/base--static_burst.png`
@@ -691,6 +755,8 @@
   spell illustration evoking 'Sunrise Charge', a searing bolt of magic striking a foe, radiant sunlight, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Swarming Bite** (spell) - `art/cards/base--swarming_bite.png`
   spell illustration evoking 'Swarming Bite', a searing bolt of magic striking a foe, a crescent moon and stars, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tear the Binding** (spell) - `art/cards/base--tear_the_binding.png`
+  an archivist tearing pages from a huge self-writing book, the torn pages crumbling to dust in the air, a great watching eye, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Temper** (spell) - `art/cards/base--temper.png`
   spell illustration evoking 'Temper', a hammer striking a glowing blade on an anvil, sparks flying, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tempering Call** (spell) - `art/cards/base--tempering_call.png`
@@ -719,10 +785,14 @@
   spell illustration evoking 'Unbroken Promise', a warrior surging with empowering light, radiant sunlight, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Unmaking** (spell) - `art/cards/base--unmaking.png`
   spell illustration evoking 'Unmaking', a searing bolt of magic striking a foe, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unravel and Reweave** (spell) - `art/cards/base--unravel_and_reweave.png`
+  a weaver at a great loom whose threads unravel into glowing shapes of new creatures and spells, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Verdant Rite** (spell) - `art/cards/base--verdant_rite.png`
   spell illustration evoking 'Verdant Rite', an arcane spell being cast, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Veteran's Honor** (spell) - `art/cards/base--veterans_honor.png`
   spell illustration evoking 'Veteran's Honor', a warrior surging with empowering light, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Village Shield** (spell) - `art/cards/base--village_shield.png`
+  a quiet village guardian stepping in front of a frightened farmer, a soft golden barrier blooming from her hands, a glowing lantern, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Volunteers** (spell) - `art/cards/base--volunteers.png`
   spell illustration evoking 'Volunteers', allies stepping out of a glowing summoning circle, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **War Cry** (spell) - `art/cards/base--warcry.png`
@@ -737,12 +807,18 @@
   spell illustration evoking 'Warm Meal', warm healing light washing over a wounded warrior, radiant sunlight, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wash Overboard** (spell) - `art/cards/base--wash_overboard.png`
   spell illustration evoking 'Wash Overboard', a warrior pulled back through a portal, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wear Every Face** (spell) - `art/cards/base--wear_every_face.png`
+  a wanderer holding up carved wooden beast masks of a stag, a serpent and a bear, each glowing with spirit light, horned beast mask motif, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Whistle Up** (spell) - `art/cards/base--whistle_up.png`
   spell illustration evoking 'Whistle Up', allies stepping out of a glowing summoning circle, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **White-Hot Temper** (spell) - `art/cards/base--white_hot_temper.png`
+  a smith hammering a glowing white-hot blade on an anvil, sparks showering over a row of armed soldiers, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wild Conjuring** (spell) - `art/cards/base--wild_conjuring.png`
   spell illustration evoking 'Wild Conjuring', a sorcerer pulling a glowing token out of thin air, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wild Stampede** (spell) - `art/cards/base--wild_stampede.png`
   spell illustration evoking 'Wild Stampede', a searing bolt of magic striking a foe, horned beast mask motif, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wind the Mainspring** (spell) - `art/cards/base--wind_the_mainspring.png`
+  brass gloved hands winding a huge clockwork key as small ticking crystal shards hover and spark around a workbench, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wound for Wound** (spell) - `art/cards/base--wound_for_wound.png`
   spell illustration evoking 'Wound for Wound', a searing bolt of magic striking a foe, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Abyss Lurker** (unit) - `art/cards/base--abyss_lurker.png`
@@ -1728,7 +1804,7 @@
 - **Cairn Silence** (power) - `art/powers/base--power_cairn_silence.png`
   fantasy object illustration of an emblem of a mystical power: a lone stone cairn on a windswept pass under a starry sky, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call to Arms** (power) - `art/powers/base--power_call_to_arms.png`
-  fantasy object illustration of an emblem of a mystical power called call to arms, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+  fantasy object illustration of an emblem of a mystical power called call to arms, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Callused Hands** (power) - `art/powers/base--power_callused_hands.png`
   fantasy object illustration of an emblem of a mystical power: two rough scarred hands gripping a rope, knuckles bandaged, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Carrion Feast** (power) - `art/powers/base--power_carrion_feast.png`
@@ -2396,7 +2472,7 @@
 - **Muster Call** (power) - `art/powers/base--boss_legion_prefect.png`
   fantasy object illustration of an emblem of a mystical power called muster call, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Muster Drums** (power) - `art/powers/base--power_muster_drums.png`
-  fantasy object illustration of an emblem of a mystical power called muster drums, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+  fantasy object illustration of an emblem of a mystical power called muster drums, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Muster Horn** (power) - `art/powers/base--power_muster_horn.png`
   fantasy object illustration of an emblem of a mystical power: a curved horn sounding, soldiers' silhouettes answering in the distance, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mustered Ranks** (power) - `art/powers/base--fx_mustered_ranks.png`
@@ -3260,6 +3336,8 @@
   a line of white and gold shields locked together, golden light linking them, holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sunburst** (spell) - `art/cards/astra_elight--sunburst.png`
   a blinding burst of golden sunlight exploding over a battlefield, enemies thrown back, holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Verdict of Light** (spell) - `art/cards/astra_elight--verdict_of_light.png`
+  a radiant judge in white and gold armour raising a glowing gavel of light over a kneeling knight, radiant sunlight, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Acolyte of Oils** (unit) - `art/cards/astra_elight--acolyte_of_oils.png`
   a young acolyte in white robes carrying a small golden oil lamp along a sunny cloister, holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Aegis Adept** (unit) - `art/cards/astra_elight--aegis_adept.png`
@@ -3495,6 +3573,8 @@
   a cosmic egg cracking open with blinding golden light pouring out, cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Heat Death** (spell) - `art/cards/astra_rev--heat_death.png`
   a grey universe where stars dim and fade into cold dust, a final faint glow, cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Herald of the End** (spell) - `art/cards/astra_rev--herald_of_the_end.png`
+  a cosmic herald unsealing a vast stone door in the sky, ancient seals breaking apart into starlight, a great watching eye, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Last Judgement** (spell) - `art/cards/astra_rev--last_judgement.png`
   a giant stone gavel of glowing coal coming down from the sky upon a towering foe, cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shatter the Seals** (spell) - `art/cards/astra_rev--rev_shatter.png`
@@ -3782,6 +3862,8 @@
   two glowing crimson chains crossing over a downward pointing blade of red light, a cruel choice between two burning paths, dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Retribution** (spell) - `art/cards/astra_torment--torment_retribution.png`
   dark silhouettes of soldiers recoiling as jagged crimson lightning splits the ground between them, a red storm overhead, dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sentence of Thorns** (spell) - `art/cards/astra_torment--sentence_of_thorns.png`
+  a dark king on a throne of thorns pronouncing a sentence, black thorny chains lashing out at a foe, imperial regalia, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sever the Strings** (spell) - `art/cards/astra_torment--sever.png`
   a close-up of a pair of ornate black iron scissors cutting through glowing violet puppet strings, sparks flying, dark background, no people, dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sorrow's Grasp** (spell) - `art/cards/astra_torment--sorrows_grasp.png`
@@ -6372,8 +6454,12 @@
   spell illustration evoking 'Ash Seal', allies stepping out of a glowing summoning circle, bones and grave mist, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Avalanche Horn** (spell) - `art/cards/expansion1--avalanche_horn.png`
   a soldier blowing a huge curled horn on a mountain ridge, a wall of snow breaking loose below, horned beast mask motif, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Banked Coals** (spell) - `art/cards/expansion1--banked_coals.png`
+  a broad-jawed smith blowing on glowing coals as embers settle onto the shoulders of waiting warriors, embers and fire, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bog Gift** (spell) - `art/cards/expansion1--bog_gift.png`
   a wicker basket of glowing marsh beetles left on the doorstep of an enemy camp at dusk, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Borrowed Face** (spell) - `art/cards/expansion1--borrowed_face.png`
+  a faceless unfinished clay figure in a kiln workshop, glowing shapes of borrowed powers swirling around it, shimmering mirrors, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bowline Drill** (spell) - `art/cards/expansion1--bowline_drill.png`
   two sailors racing to tie a bowline knot on a ship's deck while their captain times them, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call of the Twins** (spell) - `art/cards/expansion1--call_of_the_twins.png`
@@ -6384,16 +6470,26 @@
   an archer pointing at a distant target before loosing an arrow, the arrow already halfway there, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Change of Tempo** (spell) - `art/cards/expansion1--change_of_tempo.png`
   a drummer spinning a mallet between his fingers mid-beat, motion trails of light looping around the drum, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cleft and Bind** (spell) - `art/cards/expansion1--cleft_and_bind.png`
+  an orchard knight binding two living vines together with twine, the joined branch bursting into blossom, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Clockspring** (spell) - `art/cards/expansion1--clockspring.png`
   spell illustration evoking 'Clockspring', a fountain of blue mana, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Copy the Door** (spell) - `art/cards/expansion1--copy_the_door.png`
+  a scribe painting glowing sigils onto a tall doorframe that stands alone in a field of stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crowd's Roar** (spell) - `art/cards/expansion1--crowds_roar.png`
   a packed stone arena crowd on its feet roaring and stamping, fighters below raising their weapons, horned beast mask motif, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Curtain Call** (spell) - `art/cards/expansion1--curtain_call.png`
   a theatre curtain falling as porcelain masks shatter mid-air over a bowing troupe, imperial regalia, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dead or Alive** (spell) - `art/cards/expansion1--dead_or_alive.png`
   spell illustration evoking 'Dead or Alive', a searing bolt of magic striking a foe, gleaming blades, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Double Bluff** (spell) - `art/cards/expansion1--double_bluff.png`
+  a commander moving a carved piece on a war map while the enemy's hidden plan shows as a ghostly overlay, a great watching eye, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Double or Nothing** (spell) - `art/cards/expansion1--double_or_nothing.png`
   spell illustration evoking 'Double or Nothing', glowing scrolls and pages swirling out of an open tome, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Drum Circle** (spell) - `art/cards/expansion1--drum_circle.png`
+  warriors pounding war drums in a circle around a fighting pit, the sand jumping to the beat, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Final Fitting** (spell) - `art/cards/expansion1--final_fitting.png`
+  a quartermaster fitting a gleaming new pauldron onto a soldier at a busy market stall full of armour, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fisher's Gamble** (spell) - `art/cards/expansion1--fishers_gamble.png`
   a fisherman hauling up a net that glitters with fish and lost coins, a storm rolling in, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fold** (spell) - `art/cards/expansion1--fold.png`
@@ -6408,20 +6504,36 @@
   spell illustration evoking 'Grafting Knife', an arcane spell being cast, gleaming blades, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Half-Crown Vow** (spell) - `art/cards/expansion1--half_crown_vow.png`
   spell illustration evoking 'Half-Crown Vow', a warrior surging with empowering light, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hall of Glass** (spell) - `art/cards/expansion1--hall_of_glass.png`
+  a glassblower's hall of tall mirrors, each mirror showing a warrior's reflection that cracks and shatters, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hammer the Skins** (spell) - `art/cards/expansion1--hammer_the_skins.png`
   two heavy mallets slamming down on a war drum, a shockwave of dust bursting outward and knocking a soldier back, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Harvest Feast** (spell) - `art/cards/expansion1--harvest_feast.png`
   a long wooden harvest table piled with pumpkins, bread and apples under autumn trees, villagers gathering, radiant sunlight, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Kiln Lesson** (spell) - `art/cards/expansion1--kiln_lesson.png`
   spell illustration evoking 'Kiln Lesson', a fatal strike in shadowy light, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lantern Lure** (spell) - `art/cards/expansion1--lantern_lure.png`
+  lanterns hanging over a misty marsh path, enemy soldiers drifting toward the light as if in a trance, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Let It Ride** (spell) - `art/cards/expansion1--let_it_ride.png`
+  a gambler throwing knucklebones across a candle-lit table, glowing numbers spinning above the bones, a great watching eye, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Loaded Bone** (spell) - `art/cards/expansion1--loaded_bone.png`
   spell illustration evoking 'Loaded Bone', an arcane spell being cast, bones and grave mist, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lucky Hem** (spell) - `art/cards/expansion1--lucky_hem.png`
+  a seamstress sewing a glowing charm into the hem of a cloak, four-leaf clovers and beads scattered on the table, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lucky Streak** (spell) - `art/cards/expansion1--lucky_streak.png`
   spell illustration evoking 'Lucky Streak', an arcane spell being cast, a crescent moon and stars, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Masked Ball** (spell) - `art/cards/expansion1--masked_ball.png`
+  a grand star-lit masquerade hall full of dancers in identical silver masks, one figure in three masks, shimmering mirrors, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Master's Seal** (spell) - `art/cards/expansion1--masters_seal.png`
   spell illustration evoking 'Master's Seal', an arcane spell being cast, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mirror Glaze** (spell) - `art/cards/expansion1--mirror_glaze.png`
   spell illustration evoking 'Mirror Glaze', a warrior surging with empowering light, shimmering mirrors, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mirror Lake Form** (spell) - `art/cards/expansion1--mirror_lake_form.png`
+  a swordswoman on a frozen lake, every swing of her blade leaving glowing copies of the blade in the air, gleaming blades, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Muster the Order** (spell) - `art/cards/expansion1--muster_the_order.png`
+  an old knight in faded heraldry knighting young pages in a forest clearing, banners of an old order, war banners, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Nine Generations** (spell) - `art/cards/expansion1--nine_generations.png`
+  a lone feuding warrior before a wall of old family portraits, raising his sword in a sworn oath, gleaming blades, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Overclock** (spell) - `art/cards/expansion1--overclock.png`
   spell illustration evoking 'Overclock', glowing scrolls and pages swirling out of an open tome, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pact of Blades** (spell) - `art/cards/expansion1--pact_of_blades.png`
@@ -6430,16 +6542,28 @@
   spell illustration evoking 'Pact of Plenty', glowing scrolls and pages swirling out of an open tome, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pact of Stone** (spell) - `art/cards/expansion1--pact_of_stone.png`
   spell illustration evoking 'Pact of Stone', a warrior surging with empowering light, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Pick Every Lock** (spell) - `art/cards/expansion1--pick_every_lock.png`
+  a nimble thief in a hood picking a lock with one hand and lifting a purse with the other on a rooftop, rusted scrap and claws, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Pocketful of Cogs** (spell) - `art/cards/expansion1--pocketful_of_cogs.png`
+  a tinkerer girl with screws in her mouth tossing a handful of tiny clockwork cogs into the air, brass clockwork, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quartermaster's Crate** (spell) - `art/cards/expansion1--quartermasters_crate.png`
   spell illustration evoking 'Quartermaster's Crate', glowing scrolls and pages swirling out of an open tome, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quiet Theft** (spell) - `art/cards/expansion1--quiet_theft.png`
   a gloved hand lifting a gold goblet off a pile of frosted treasure without a sound, an icy claw nearby, a great watching eye, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Read the Field** (spell) - `art/cards/expansion1--read_the_field.png`
   a commander leaning over a war table map with carved pieces, studying the enemy's markers by lamplight, a great watching eye, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Read the Small Print** (spell) - `art/cards/expansion1--read_the_small_print.png`
+  a smiling broker unrolling a very long contract by candlelight, shadowy shapes signing at the bottom, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ring the Market Bell** (spell) - `art/cards/expansion1--ring_the_market_bell.png`
+  a commander ringing a bell in a crowded market square as townsfolk grab spears and fall into ranks, war banners, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sailor's Hitch** (spell) - `art/cards/expansion1--sailors_hitch.png`
+  weathered hands tying an intricate glowing sailor's knot from two different ropes on a ship deck, crashing sea waves, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Salve Seal** (spell) - `art/cards/expansion1--salve_seal.png`
   spell illustration evoking 'Salve Seal', warm healing light washing over a wounded warrior, a glowing lantern, teal colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sculptor's Patience** (spell) - `art/cards/expansion1--sculptors_patience.png`
   spell illustration evoking 'Sculptor's Patience', a warrior surging with empowering light, alchemical vats and glass tubes, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Second Charge** (spell) - `art/cards/expansion1--second_charge.png`
+  mounted riders wheeling around for a second charge across a grassy steppe, a war horn blowing, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Settle Accounts** (spell) - `art/cards/expansion1--settle_accounts.png`
   spell illustration evoking 'Settle Accounts', warm healing light washing over a wounded warrior, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shatterpoint** (spell) - `art/cards/expansion1--shatterpoint.png`
@@ -6452,12 +6576,24 @@
   spell illustration evoking 'Sound the Horn', a warrior surging with empowering light, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spare Cog** (spell) - `art/cards/expansion1--spare_cog.png`
   spell illustration evoking 'Spare Cog', a warrior surging with empowering light, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Swarm Season** (spell) - `art/cards/expansion1--swarm_season.png`
+  a beekeeper in a veil among swirling bees, moths and beetles rising from hives and egg sacs, alchemical vats and glass tubes, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Talisman** (token) - `art/cards/expansion1--talisman.png`
   spell illustration evoking 'Talisman', an arcane spell being cast, a crescent moon and stars, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Turn of the Garden** (spell) - `art/cards/expansion1--turn_of_the_garden.png`
+  a gardener in a moss cloak, half her garden blooming bright and the other half withering to grey, magenta colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Turn of the Year** (spell) - `art/cards/expansion1--turn_of_the_year.png`
   an old hand turning a page of a great illustrated almanac as the forest outside shifts from summer to autumn, olive gold colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Turn the Almanac** (spell) - `art/cards/expansion1--turn_the_almanac.png`
+  an old sage turning two pages of a great almanac at once, the sky behind changing from summer to winter, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Twin Arrows** (spell) - `art/cards/expansion1--twin_arrows.png`
   spell illustration evoking 'Twin Arrows', a searing bolt of magic striking a foe, gleaming blades, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Two Halves, One Crown** (spell) - `art/cards/expansion1--two_halves_one_crown.png`
+  twin warriors each wearing half of a broken golden crown, standing back to back at a castle gate, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wake the Wyrm** (spell) - `art/cards/expansion1--wake_the_wyrm.png`
+  a hooded thief tiptoeing over a sleeping ice wyrm's hoard, the wyrm's huge eye starting to open, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wanted in Every Port** (spell) - `art/cards/expansion1--wanted_in_every_port.png`
+  a harbour wall covered in wanted posters, a bounty hunter in a long coat nailing up another one, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wanted Poster** (spell) - `art/cards/expansion1--wanted_poster.png`
   spell illustration evoking 'Wanted Poster', a warrior blessed by a floating magical sigil, a great watching eye, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wet Ink** (spell) - `art/cards/expansion1--wet_ink.png`

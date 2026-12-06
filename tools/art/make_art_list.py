@@ -247,6 +247,11 @@ CARD_LOOKS = {
 }
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
+# Champion spells (tools/champion_spells_batch2.py): one hand-written scene each.
+_SPELL_LOOKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "champion_spell_looks.json")
+if os.path.exists(_SPELL_LOOKS):
+    CARD_LOOKS.update({k: v for k, v in json.load(open(_SPELL_LOOKS, encoding="utf-8")).items() if not k.startswith("_")})
+
 OBJECT_LOOKS = {
     "base:relic_duelists_tally": "a small leather-bound tally book with rows of knife-scratched marks on its cover, a red ribbon bookmark",
     "base:relic_brood_jar": "a stoppered glass jar holding amber eggs, a tiny hatchling pressing against the glass",

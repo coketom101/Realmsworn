@@ -1,0 +1,3770 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:item_scar_ribbon",
+      "name": "Scar Ribbon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "self_damage",
+      "text": "When summoned: Grant me +2|+1, then deal 1 to me.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_veyra"
+      ]
+    },
+    {
+      "id": "base:item_quartermasters_tag",
+      "name": "Quartermaster's Tag",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "When equipped: Draw 1 and grant the wearer +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_orla"
+      ]
+    },
+    {
+      "id": "base:item_pit_brand",
+      "name": "Pit Brand",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "Challenger. When I kill a unit, grant your champions +1|+1.",
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_kael"
+      ]
+    },
+    {
+      "id": "base:item_rime_keystone",
+      "name": "Rime Keystone",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Countdown -1. When played: Frostbite the strongest enemy.",
+      "countdown": -1,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_ysolde"
+      ]
+    },
+    {
+      "id": "base:item_clockwork_fuse",
+      "name": "Clockwork Fuse",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also deal 1 to the enemy Nexus and create a Spark in hand.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        },
+        {
+          "op": "create",
+          "card": "base:spark"
+        }
+      ],
+      "champions": [
+        "base:champ_tamsin"
+      ]
+    },
+    {
+      "id": "base:item_ferrymans_coin",
+      "name": "Ferryman's Coin",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Last Breath: Grant your champions +1|+0 and heal your Nexus 2.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_corvin"
+      ]
+    },
+    {
+      "id": "base:item_riptide_charm",
+      "name": "Riptide Charm",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Elusive. When I strike the enemy Nexus, grant your champions +1|+0.",
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_nerra"
+      ]
+    },
+    {
+      "id": "base:item_prayer_beads",
+      "name": "Prayer Beads",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Add 1 Ascension. When I strike: Grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_kaito"
+      ]
+    },
+    {
+      "id": "base:item_duel_sash",
+      "name": "Duel Sash",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: Add 1 Pride and grant me +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_varek"
+      ]
+    },
+    {
+      "id": "base:item_larder_hook",
+      "name": "Larder Hook",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Morsel.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_gorm"
+      ]
+    },
+    {
+      "id": "base:item_legion_standard",
+      "name": "Legion Standard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Last Breath: Summon a Legion Soldier.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_sorvane"
+      ]
+    },
+    {
+      "id": "base:item_spare_coil",
+      "name": "Spare Coil",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Last Breath: Add 1 Assimilated and grant your champions +1|+1.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "assimilated",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_specimen_v"
+      ]
+    },
+    {
+      "id": "base:item_rage_totem",
+      "name": "Rage Totem",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "self_damage",
+      "text": "When I survive damage, add 1 Rage and grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_grask"
+      ]
+    },
+    {
+      "id": "base:item_rift_splinter",
+      "name": "Rift Splinter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Corrupt the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_velzhar"
+      ]
+    },
+    {
+      "id": "base:item_anvil_stamp",
+      "name": "Anvil Stamp",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "When equipped: Forge the wearer 2.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_hessa"
+      ]
+    },
+    {
+      "id": "base:item_star_chart",
+      "name": "Star Chart",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Foresee 2 and grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_mirela"
+      ]
+    },
+    {
+      "id": "base:item_echoing_syllable",
+      "name": "Echoing Syllable",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also grant your champions +2|+1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champions": [
+        "base:champ_lio"
+      ]
+    },
+    {
+      "id": "base:item_watch_lantern",
+      "name": "Watch Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When I block: Grant me +0|+2 and Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_rhoswen"
+      ]
+    },
+    {
+      "id": "base:item_signal_flag",
+      "name": "Signal Flag",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When I attack: Add 1 Command and grant me +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "command",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_tova"
+      ]
+    },
+    {
+      "id": "base:item_scrap_sack",
+      "name": "Scrap Sack",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "When you discard a card, grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_skarn"
+      ]
+    },
+    {
+      "id": "base:item_carved_mask",
+      "name": "Carved Mask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Add 1 mask worn and grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_oren"
+      ]
+    },
+    {
+      "id": "base:item_hearth_blessing",
+      "name": "Hearth Blessing",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "healing",
+      "text": "Also heal your Nexus 2 and grant the target +0|+2.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "fits": [
+        "ally_target"
+      ],
+      "champions": [
+        "base:champ_brisa"
+      ]
+    },
+    {
+      "id": "base:item_inkblot_quill",
+      "name": "Inkblot Quill",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "deck_burn",
+      "text": "When summoned: The enemy discards the top 2 cards of their deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_idris"
+      ]
+    },
+    {
+      "id": "base:item_lantern_wick",
+      "name": "Lantern Wick",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "revive",
+      "text": "When summoned: If an ally has died this battle, grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "allies_died"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_sefa"
+      ]
+    },
+    {
+      "id": "base:item_waystone_chisel",
+      "name": "Waystone Chisel",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Countdown -1. When played: Create a Waymarker Stone in hand.",
+      "countdown": -1,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:waymarker_stone"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_hollis"
+      ]
+    },
+    {
+      "id": "base:item_charred_page",
+      "name": "Charred Page",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "When summoned: Discard your cheapest card to deal 3 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "discard",
+                  "amount": 1,
+                  "pick": "cheapest"
+                },
+                {
+                  "op": "damage",
+                  "target": "strongest_enemy",
+                  "amount": 3
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_vesna"
+      ]
+    },
+    {
+      "id": "base:item_prism_shard",
+      "name": "Prism Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also add 1 Refraction and draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champions": [
+        "base:champ_caius"
+      ]
+    },
+    {
+      "id": "base:item_thistle_whistle",
+      "name": "Thistle Whistle",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Thistling and add 1 Thistling called.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling"
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_tibbet"
+      ]
+    },
+    {
+      "id": "base:item_tuning_fork",
+      "name": "Tuning Fork",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Add 1 Harmony and grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_rosalind"
+      ]
+    },
+    {
+      "id": "base:item_storm_glass",
+      "name": "Storm Glass",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also add 2 Charge.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "charge",
+          "amount": 2
+        }
+      ],
+      "champions": [
+        "base:champ_hesper"
+      ]
+    },
+    {
+      "id": "base:item_lone_oath",
+      "name": "Lone Oath",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "bulwark",
+      "text": "Also add 1 Vigil and grant your champions +1|+0.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "vigil",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "champions": [
+        "base:champ_garrow"
+      ]
+    },
+    {
+      "id": "base:item_dawn_bell",
+      "name": "Dawn Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: If I'm the first card you played this round, draw 1 and add 1 Dawn.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_ilse"
+      ]
+    },
+    {
+      "id": "base:item_mountain_seed",
+      "name": "Mountain Seed",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "When summoned: Gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_kettu"
+      ]
+    },
+    {
+      "id": "base:item_toll_lantern",
+      "name": "Toll Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "self_damage",
+      "text": "When summoned: Pay 2 from your Nexus and grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": {
+                "min": [
+                  2,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  2,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_aldous"
+      ]
+    },
+    {
+      "id": "base:item_dread_mask",
+      "name": "Dread Mask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Fearsome. When I strike the enemy Nexus, add 1 Dread.",
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_mordaunt"
+      ]
+    },
+    {
+      "id": "base:item_hoarders_pouch",
+      "name": "Hoarder's Pouch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "Brimming. When summoned: Draw 1.",
+      "keywords": [
+        "brimming"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_corra"
+      ]
+    },
+    {
+      "id": "base:item_tinkers_spool",
+      "name": "Tinker's Spool",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "Augment. When summoned: Create a Spark in hand.",
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_liesl"
+      ]
+    },
+    {
+      "id": "base:item_clean_bandage",
+      "name": "Clean Bandage",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "When summoned: Heal your Nexus 2 and your allies 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_maren"
+      ]
+    },
+    {
+      "id": "base:item_turning_shell",
+      "name": "Turning Shell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Create a Fleeting Turning Tide in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_anselm"
+      ]
+    },
+    {
+      "id": "base:item_drowned_bell",
+      "name": "Drowned Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "Deep. When summoned: Toss 2.",
+      "keywords": [
+        "deep"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "base:champ_oswin"
+      ]
+    },
+    {
+      "id": "base:item_tidecutter_fins",
+      "name": "Tidecutter Fins",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "evasion",
+      "text": "Elusive. When I strike the enemy Nexus, draw 1. Once per round.",
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:item_bulwark_plate",
+      "name": "Bulwark Plate",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2, Tough. When I block: Grant me +2|+0 this round.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_gravebloom_seed",
+      "name": "Gravebloom Seed",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Deathless. When I refuse to die, grant me +2|+2.",
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_hunters_mark",
+      "name": "Hunter's Mark",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "Challenger. When I kill a unit, grant me +1|+1.",
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_stormstep_anklet",
+      "name": "Stormstep Anklet",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "Quick Attack. When I attack: Deal 1 to the weakest enemy.",
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_twinblade_harness",
+      "name": "Twinblade Harness",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "+0|+1, Double Attack.",
+      "health": 1,
+      "keywords": [
+        "double_attack"
+      ]
+    },
+    {
+      "id": "base:item_lifebinder_chain",
+      "name": "Lifebinder Chain",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "healing",
+      "text": "Lifesteal. When I strike the enemy Nexus, heal your allies 1.",
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_dread_horns",
+      "name": "Dread Horns",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Fearsome. When summoned: Stun the weakest enemy.",
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_hallowed_censer",
+      "name": "Hallowed Censer",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+1|+1, Hallowed.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hallowed"
+      ]
+    },
+    {
+      "id": "base:item_scouts_cloak",
+      "name": "Scout's Cloak",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0, Scout.",
+      "power": 1,
+      "keywords": [
+        "scout"
+      ]
+    },
+    {
+      "id": "base:item_spirit_lantern",
+      "name": "Spirit Lantern",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "+0|+2, Spirit. When summoned: Heal your Nexus 1.",
+      "health": 2,
+      "keywords": [
+        "spirit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_oakheart_core",
+      "name": "Oakheart Core",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+3, Formidable.",
+      "health": 3,
+      "keywords": [
+        "formidable"
+      ]
+    },
+    {
+      "id": "base:item_titans_girdle",
+      "name": "Titan's Girdle",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "giants",
+      "text": "+1|+2, Titanic.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "titanic"
+      ]
+    },
+    {
+      "id": "base:item_brash_knuckles",
+      "name": "Brash Knuckles",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+2|+0, Brash.",
+      "power": 2,
+      "keywords": [
+        "brash"
+      ]
+    },
+    {
+      "id": "base:item_impact_studs",
+      "name": "Impact Studs",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0, Impact.",
+      "power": 1,
+      "keywords": [
+        "impact"
+      ]
+    },
+    {
+      "id": "base:item_regrowth_moss",
+      "name": "Regrowth Moss",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "healing",
+      "text": "+0|+2, Regeneration.",
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:item_fury_brand",
+      "name": "Fury Brand",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0, Fury.",
+      "power": 1,
+      "keywords": [
+        "fury"
+      ]
+    },
+    {
+      "id": "base:item_gloomcloak",
+      "name": "Gloomcloak",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "self_damage",
+      "text": "Gloom. When summoned: If your Nexus has 10 or less, draw 1.",
+      "keywords": [
+        "gloom"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_omen_feather",
+      "name": "Omen Feather",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+0|+1, Omen.",
+      "health": 1,
+      "keywords": [
+        "omen"
+      ]
+    },
+    {
+      "id": "base:item_muster_horn",
+      "name": "Muster Horn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Muster.",
+      "keywords": [
+        "muster"
+      ]
+    },
+    {
+      "id": "base:item_heralds_trumpet",
+      "name": "Herald's Trumpet",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Herald.",
+      "keywords": [
+        "herald"
+      ]
+    },
+    {
+      "id": "base:item_echo_medal",
+      "name": "Echo Medal",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1, Echo of Legend.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "echo_of_legend"
+      ]
+    },
+    {
+      "id": "base:item_warcry_paint",
+      "name": "Warcry Paint",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+0, Warcry.",
+      "power": 1,
+      "keywords": [
+        "warcry"
+      ]
+    },
+    {
+      "id": "base:item_afterimage_silk",
+      "name": "Afterimage Silk",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Afterimage.",
+      "keywords": [
+        "afterimage"
+      ]
+    },
+    {
+      "id": "base:item_thornmail_links",
+      "name": "Thornmail Links",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+1. When summoned: Give me Thorns 2.",
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "thorns",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_bloomroot_tether",
+      "name": "Bloomroot Tether",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Give me Bloom 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_sunderers_maul",
+      "name": "Sunderer's Maul",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "When summoned: Give me Sunder 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "sunder",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_ember_coal",
+      "name": "Ember Coal",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When summoned: Give me Ember 3.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_brood_sac",
+      "name": "Brood Sac",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Give me Brood 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "brood",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_momentum_spurs",
+      "name": "Momentum Spurs",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "+1|+1, Momentum.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "momentum"
+      ]
+    },
+    {
+      "id": "base:item_rivalry_pennant",
+      "name": "Rivalry Pennant",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0, Rivalry.",
+      "power": 1,
+      "keywords": [
+        "rivalry"
+      ]
+    },
+    {
+      "id": "base:item_inspiring_sash",
+      "name": "Inspiring Sash",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Inspire.",
+      "keywords": [
+        "inspire"
+      ]
+    },
+    {
+      "id": "base:item_mantle_pin",
+      "name": "Mantle Pin",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1, Mantle.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "mantle"
+      ]
+    },
+    {
+      "id": "base:item_ascendant_halo",
+      "name": "Ascendant Halo",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Ascendant.",
+      "keywords": [
+        "ascendant"
+      ]
+    },
+    {
+      "id": "base:item_vanguard_banner",
+      "name": "Vanguard Banner",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: Grant your attacking allies Quick Attack this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_wardens_horn",
+      "name": "Warden's Horn",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Grant your other allies Tough.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_hammered_rivets",
+      "name": "Hammered Rivets",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "Impact. When summoned: Your Impact deals 1 more this battle.",
+      "keywords": [
+        "impact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "impact",
+              "rule": "damage",
+              "amount": 1,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "impact",
+        "at_least": 3,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_splinter_frost",
+      "name": "Splinter Frost",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Enemies you Frostbite also take 1 damage this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "frostbite",
+              "rule": "damage",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "frostbite",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_concussion_gong",
+      "name": "Concussion Gong",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Enemies you Stun also take 2 damage this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "stun",
+              "rule": "damage",
+              "amount": 2,
+              "on": "enemies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "stun",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_hunters_whetstone",
+      "name": "Hunter's Whetstone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Vulnerable enemies take 1 more damage this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "vulnerable",
+              "rule": "damage",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "vulnerable",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_rot_censer",
+      "name": "Rot Censer",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Corrupted enemies take 1 more damage this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "corrupted",
+              "rule": "damage",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "corrupted",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_withering_vial",
+      "name": "Withering Vial",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Enemies with Wither lose 1 more each round this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "wither",
+              "rule": "amount",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "wither",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_tempered_shell",
+      "name": "Tempered Shell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "Tough. When summoned: Your Tough units take 1 less damage this battle.",
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "tough",
+              "rule": "amount",
+              "amount": 1,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "tough",
+        "at_least": 3,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_blood_frenzy",
+      "name": "Blood Frenzy",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Fury. When summoned: Your Fury grows by +1|+1 more this battle.",
+      "keywords": [
+        "fury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "fury",
+              "rule": "power",
+              "amount": 1,
+              "on": "allies"
+            },
+            {
+              "op": "keyword_rule",
+              "keyword": "fury",
+              "rule": "health",
+              "amount": 1,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "fury",
+        "at_least": 3,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_sanguine_chalice",
+      "name": "Sanguine Chalice",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "Lifesteal. When summoned: Your Lifesteal heals 2 more this battle.",
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "lifesteal",
+              "rule": "extra",
+              "amount": 2,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "lifesteal",
+        "at_least": 3,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_verdant_heart",
+      "name": "Verdant Heart",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "Regeneration. When summoned: Your Regeneration also grants +1|+0 this battle.",
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "regeneration",
+              "rule": "grow",
+              "amount": 1,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "regeneration",
+        "at_least": 3,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_breaching_ram",
+      "name": "Breaching Ram",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "giants",
+      "text": "Overwhelm. When summoned: Your Overwhelm deals 2 more to the Nexus this battle.",
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "overwhelm",
+              "rule": "extra",
+              "amount": 2,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "overwhelm",
+        "at_least": 3,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_ghostfire_wick",
+      "name": "Ghostfire Wick",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "When summoned: Your Ephemeral units have +2|+0 this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "ephemeral",
+              "rule": "power",
+              "amount": 2,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "ephemeral",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_aegis_resonator",
+      "name": "Aegis Resonator",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Your units with Barrier have +2|+0 this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "barrier",
+              "rule": "power",
+              "amount": 2,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "barrier",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_mages_focus",
+      "name": "Mage's Focus",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Your spells deal 1 more damage this battle.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "spells",
+              "rule": "damage",
+              "amount": 1,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "spell",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "base:item_black_dirge",
+      "name": "Black Dirge",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "self_damage",
+      "text": "Gloom. When summoned: Your Gloom works up to 15 Nexus this battle.",
+      "keywords": [
+        "gloom"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "gloom",
+              "rule": "threshold",
+              "amount": 5,
+              "on": "allies"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "gloom",
+        "at_least": 2,
+        "times": 2
+      }
+    },
+    {
+      "id": "base:item_siege_sigil",
+      "name": "Siege Sigil",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege.",
+      "keywords": [
+        "siege"
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "base:item_battering_glyph",
+      "name": "Battering Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also deal 1 to the enemy Nexus.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "base:item_trebuchet_rune",
+      "name": "Trebuchet Rune",
+      "rarity": "legendary",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. The spell happens twice.",
+      "keywords": [
+        "siege"
+      ],
+      "cast_again": true,
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "base:item_kindling_rune",
+      "name": "Kindling Rune",
+      "rarity": "common",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also deal 1 to the strongest enemy.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 1
+        }
+      ],
+      "fits": [
+        "damage"
+      ]
+    },
+    {
+      "id": "base:item_mending_glyph",
+      "name": "Mending Glyph",
+      "rarity": "common",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "healing",
+      "text": "Also heal the target 3 and your Nexus 1.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 1
+        }
+      ],
+      "fits": [
+        "ally_target"
+      ]
+    },
+    {
+      "id": "base:item_warding_rune",
+      "name": "Warding Rune",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "bulwark",
+      "text": "Also give the target Barrier.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "fits": [
+        "ally_target"
+      ]
+    },
+    {
+      "id": "base:item_quickened_ink",
+      "name": "Quickened Ink",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Costs 1 less.",
+      "cost": -1
+    },
+    {
+      "id": "base:item_frost_script",
+      "name": "Frost Script",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "lockdown",
+      "text": "Also Frostbite the target.",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "fits": [
+        "enemy_target"
+      ]
+    },
+    {
+      "id": "base:item_shatter_script",
+      "name": "Shatter Script",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "lockdown",
+      "text": "Also Stun the target.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "fits": [
+        "enemy_target"
+      ]
+    },
+    {
+      "id": "base:item_rallying_script",
+      "name": "Rallying Script",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "empower",
+      "text": "Also grant your allies +1|+0 this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ]
+    },
+    {
+      "id": "base:item_summoners_ink",
+      "name": "Summoner's Ink",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "swarm",
+      "text": "Also summon a Wisp.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:wisp"
+        }
+      ]
+    },
+    {
+      "id": "base:item_gilded_edge",
+      "name": "Gilded Edge",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+1|+0, Quick Attack.",
+      "power": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:item_runed_scabbard",
+      "name": "Runed Scabbard",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "When equipped: Grant your other allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_heirloom_pommel",
+      "name": "Heirloom Pommel",
+      "rarity": "epic",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+1|+1. Costs 1 less.",
+      "power": 1,
+      "health": 1,
+      "cost": -1
+    },
+    {
+      "id": "base:item_spiked_pauldron",
+      "name": "Spiked Pauldron",
+      "rarity": "common",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "When equipped: Give the wearer Thorns 2.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "thorns",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_lifeforge_inlay",
+      "name": "Lifeforge Inlay",
+      "rarity": "epic",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+0|+2, Lifesteal.",
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "base:item_hunger_rune",
+      "name": "Hunger Rune",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "When equipped: Forge the wearer 1 and heal it 3.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_quickstone",
+      "name": "Quickstone",
+      "rarity": "common",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Countdown -1.",
+      "countdown": -1
+    },
+    {
+      "id": "base:item_beacon_oil",
+      "name": "Beacon Oil",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "When played: Grant your allies +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_hearthstone_base",
+      "name": "Hearthstone Base",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_watchfire",
+      "name": "Watchfire",
+      "rarity": "epic",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Round Start: Deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_ley_anchor",
+      "name": "Ley Anchor",
+      "rarity": "epic",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "When played: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_cairn_totem",
+      "name": "Cairn Totem",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "When played: Summon a Thistling.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_crown_of_dawn",
+      "name": "Crown of Dawn",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "When I level up: Draw 2.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:item_spur_of_glory",
+      "name": "Spur of Glory",
+      "rarity": "rare",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_ancestral_seal",
+      "name": "Ancestral Seal",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "When I level up: Grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_lionheart_gorget",
+      "name": "Lionheart Gorget",
+      "rarity": "rare",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "+1|+2. When I survive damage, grant me +1|+0.",
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_bannerlords_clasp",
+      "name": "Bannerlord's Clasp",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "Round Start: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_muster_roll",
+      "name": "Muster Roll",
+      "rarity": "rare",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon 2 Legion Soldiers.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_ration_pack",
+      "name": "Ration Pack",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: If you have 3 or more other allies, grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_physics_satchel",
+      "name": "Physic's Satchel",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "When summoned: Heal your allies 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_vital_spring",
+      "name": "Vital Spring",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "healing",
+      "text": "When you heal an ally or your Nexus, grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "heal",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "base:item_executioners_hood",
+      "name": "Executioner's Hood",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Kill each enemy with 1 Health or less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_barbed_javelin",
+      "name": "Barbed Javelin",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_ledger_stamp",
+      "name": "Ledger Stamp",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: If I'm at least your third card this round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_fuel_for_flame",
+      "name": "Fuel for the Flame",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "When summoned: Discard your cheapest card to grant me +3|+3.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "discard",
+                  "amount": 1,
+                  "pick": "cheapest"
+                },
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 3,
+                  "health": 3,
+                  "duration": "permanent"
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "discard",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_cutpurse_gloves",
+      "name": "Cutpurse Gloves",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "When summoned: Filch 1 from the top of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_fences_ledger",
+      "name": "Fence's Ledger",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "thievery",
+      "text": "When you steal a card or unit, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "steal_card",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_false_bottom",
+      "name": "False Bottom",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "When summoned: Filch 1 from the enemy hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "hand",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_gravediggers_spade",
+      "name": "Gravedigger's Spade",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "When summoned: Grant me +1|+1 for each ally that died this battle (up to 5).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  5,
+                  {
+                    "counter": "allies_died"
+                  }
+                ]
+              },
+              "health": {
+                "min": [
+                  5,
+                  {
+                    "counter": "allies_died"
+                  }
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_soul_lantern",
+      "name": "Soul Lantern",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Last Breath: Heal your Nexus 3.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_trainers_whistle",
+      "name": "Trainer's Whistle",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Grant your strongest other ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_shadowstep_wraps",
+      "name": "Shadowstep Wraps",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "When I strike the enemy Nexus, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_sentry_shield",
+      "name": "Sentry Shield",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2. When I block: Heal your Nexus 2.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_war_paint",
+      "name": "War Paint",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: Grant me +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_rally_horn",
+      "name": "Rally Horn",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "When I strike the enemy Nexus, Rally. Once per round.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:item_mountain_brace",
+      "name": "Mountain Brace",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "When summoned: If I cost 5 or more, grant me +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "self"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_earthshaker_boots",
+      "name": "Earthshaker Boots",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "giants",
+      "text": "When summoned: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_glacier_shard",
+      "name": "Glacier Shard",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Frostbite the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_polished_sheath",
+      "name": "Polished Sheath",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "When summoned: Create an Iron Edge in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "equipment",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_eclipse_diadem",
+      "name": "Eclipse Diadem",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "Round Start: Grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_worldsplitter_haft",
+      "name": "Worldsplitter Haft",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0, Overwhelm, Double Attack.",
+      "power": 1,
+      "keywords": [
+        "overwhelm",
+        "double_attack"
+      ]
+    },
+    {
+      "id": "base:item_phoenix_ember",
+      "name": "Phoenix Ember",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "revive",
+      "text": "Last Breath: Revive me. Once per battle.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:item_tyrants_gauntlet",
+      "name": "Tyrant's Gauntlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "When I kill a unit, deal 3 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_everburning_pyre",
+      "name": "Everburning Pyre",
+      "rarity": "legendary",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Countdown -2. When played: Gain 1 mana gem.",
+      "countdown": -2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_leviathan_pearl",
+      "name": "Leviathan's Pearl",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Give me Bloom 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "bloom",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_godslayer_edge",
+      "name": "Godslayer Edge",
+      "rarity": "legendary",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+3|+0, Quick Attack, Overwhelm.",
+      "power": 3,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:item_shroud_of_many_souls",
+      "name": "Shroud of Many Souls",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+1|+1, Afterimage, Deathless.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "afterimage",
+        "deathless"
+      ]
+    },
+    {
+      "id": "base:item_grand_orrery",
+      "name": "Grand Orrery",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "spells",
+      "text": "Round Start: Reduce the cost of the spells in your hand by 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

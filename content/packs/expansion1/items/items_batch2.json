@@ -1,0 +1,926 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "expansion1:item_lucky_chip",
+      "name": "Lucky Chip",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Add 1 Fortune and grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_wynn"
+      ]
+    },
+    {
+      "id": "expansion1:item_twin_lockets",
+      "name": "Twin Lockets",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When I block: Add 1 Guard. When I strike the enemy Nexus, add 1 Hunt.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_twins"
+      ]
+    },
+    {
+      "id": "expansion1:item_sigil_chalk",
+      "name": "Sigil Chalk",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also heal your Nexus 1 and grant your champions +1|+0.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "champions": [
+        "expansion1:champ_orrin"
+      ]
+    },
+    {
+      "id": "expansion1:item_repayment_seal",
+      "name": "Repayment Seal",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0, Challenger.",
+      "power": 1,
+      "keywords": [
+        "challenger"
+      ],
+      "champions": [
+        "expansion1:champ_severine"
+      ]
+    },
+    {
+      "id": "expansion1:item_teaching_slate",
+      "name": "Teaching Slate",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Barrier, Quick Attack.",
+      "keywords": [
+        "barrier",
+        "quick_attack"
+      ],
+      "champions": [
+        "expansion1:champ_nim"
+      ]
+    },
+    {
+      "id": "expansion1:item_graft_twine",
+      "name": "Graft Twine",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Graft your weakest other ally into me.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "weakest_other_ally",
+              "into": "self"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_sola"
+      ]
+    },
+    {
+      "id": "expansion1:item_gallop_bells",
+      "name": "Gallop Bells",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: Add 1 Gallop and grant me +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_dagny"
+      ]
+    },
+    {
+      "id": "expansion1:item_wanted_poster",
+      "name": "Wanted Poster",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When I kill a unit, gain 2 adventure gold.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_quenna"
+      ]
+    },
+    {
+      "id": "expansion1:item_pocket_watch",
+      "name": "Pocket Watch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: If I'm at least your third card this round, grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_juniper"
+      ]
+    },
+    {
+      "id": "expansion1:item_tailors_tape",
+      "name": "Tailor's Tape",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "When summoned: Outfit me with a random rare item.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "self",
+              "rarity": "rare"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_gilda"
+      ]
+    },
+    {
+      "id": "expansion1:item_lucky_thimble",
+      "name": "Lucky Thimble",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Shuffle a Talisman into your deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:talisman"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_peregrine"
+      ]
+    },
+    {
+      "id": "expansion1:item_turncoat_ribbon",
+      "name": "Turncoat's Ribbon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "When summoned: Summon a Bog Mite for the enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bog_mite",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_agathe"
+      ]
+    },
+    {
+      "id": "expansion1:item_looking_glass",
+      "name": "Looking Glass",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Reflect.",
+      "keywords": [
+        "reflect"
+      ],
+      "champions": [
+        "expansion1:champ_dorrit"
+      ]
+    },
+    {
+      "id": "expansion1:item_muffled_boots",
+      "name": "Muffled Boots",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+1|+1, Hushed.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hushed"
+      ],
+      "champions": [
+        "expansion1:champ_wenna"
+      ]
+    },
+    {
+      "id": "expansion1:item_marked_card",
+      "name": "Marked Card",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Make a Gambit. If it comes true, draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_corisande"
+      ]
+    },
+    {
+      "id": "expansion1:item_double_hitch",
+      "name": "Double Hitch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Knot your two cheapest cards in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "cheapest"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_tessaly"
+      ]
+    },
+    {
+      "id": "expansion1:item_spare_mask",
+      "name": "Spare Mask",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Masquerade.",
+      "keywords": [
+        "masquerade"
+      ],
+      "champions": [
+        "expansion1:champ_sabine"
+      ]
+    },
+    {
+      "id": "expansion1:item_metronome",
+      "name": "Metronome",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: If I'm On the Beat, draw 1 and grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "on_beat"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_kesh"
+      ]
+    },
+    {
+      "id": "expansion1:item_seed_almanac",
+      "name": "Seed Almanac",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Turn the Wheel of seasons 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "season",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_almer"
+      ]
+    },
+    {
+      "id": "expansion1:item_sticky_fingers",
+      "name": "Sticky Fingers",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "Pickpocket. +1|+0.",
+      "power": 1,
+      "keywords": [
+        "pickpocket"
+      ],
+      "champions": [
+        "expansion1:champ_tansy"
+      ]
+    },
+    {
+      "id": "expansion1:item_fletching_kit",
+      "name": "Fletching Kit",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: Volley 1.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_seren"
+      ]
+    },
+    {
+      "id": "expansion1:item_forge_bellows",
+      "name": "Forge Bellows",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When summoned: Give me and your strongest other ally Ember 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_other_ally",
+              "keyword": "ember",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_brannoc"
+      ]
+    },
+    {
+      "id": "expansion1:item_moss_poultice",
+      "name": "Moss Poultice",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Give your weakest ally Bloom 1 and the strongest enemy Wither 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_oriel"
+      ]
+    },
+    {
+      "id": "expansion1:item_grudge_ledger",
+      "name": "Grudge Ledger",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Rivalry. When I kill a unit, draw 1. Once per round.",
+      "keywords": [
+        "rivalry"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champions": [
+        "expansion1:champ_dain"
+      ]
+    },
+    {
+      "id": "expansion1:item_hive_jelly",
+      "name": "Hive Jelly",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Last Breath: Summon 2 Broodlings.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_vessa"
+      ]
+    },
+    {
+      "id": "expansion1:item_oath_ring",
+      "name": "Oath Ring",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+1, Oathbound.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "oathbound"
+      ],
+      "champions": [
+        "expansion1:champ_hallam"
+      ]
+    },
+    {
+      "id": "expansion1:item_recruiting_drum",
+      "name": "Recruiting Drum",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Recruit a unit that costs 2 or less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ebba"
+      ]
+    },
+    {
+      "id": "expansion1:item_tailors_bundle",
+      "name": "Tailor's Bundle",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "equipment",
+      "text": "When summoned: Outfit your other allies with a random common item.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "other_allies",
+              "rarity": "common"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_whetted_quiver",
+      "name": "Whetted Quiver",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "When I strike the enemy Nexus, Volley 2.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_muster_bugle",
+      "name": "Muster Bugle",
+      "rarity": "rare",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "swarm",
+      "text": "When I attack: Recruit a unit that costs 3 or less.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_gamblers_coin",
+      "name": "Gambler's Coin",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Make a Gambit. If it comes true, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "buff",
+                  "target": "all_allies",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_silvered_mirror",
+      "name": "Silvered Mirror",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "+1|+1, Reflect.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "reflect"
+      ]
+    },
+    {
+      "id": "expansion1:item_grafting_knife",
+      "name": "Grafting Knife",
+      "rarity": "rare",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Graft your weakest other ally into me.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "weakest_other_ally",
+              "into": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_wheelwrights_spoke",
+      "name": "Wheelwright's Spoke",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Turn the Wheel of seasons 1. In summer, grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "season",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "summer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_honing_oil",
+      "name": "Honing Oil",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "equipment",
+      "text": "When summoned: Hone 1 on me.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_lucky_horseshoe",
+      "name": "Lucky Horseshoe",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "equipment",
+      "text": "Round Start: Outfit a random ally with a random epic item.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "random_ally",
+              "rarity": "epic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:item_wyrmscale_charm",
+      "name": "Wyrmscale Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "evasion",
+      "text": "+2|+2, Hushed, Elusive.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hushed",
+        "elusive"
+      ]
+    }
+  ]
+}

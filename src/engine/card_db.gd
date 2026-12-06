@@ -334,12 +334,45 @@ func why_no_item(card_id, item_id):
 	var only = item.get("champion", "")
 	if only != "" and champions.get(only, {}).get("card", "") != base_of(card_id):
 		return "%s only goes on %s" % [item["name"], champions.get(only, {}).get("name", only)]
+	var why_fit = _item_fit(cards[base_of(card_id)], item)
+	if why_fit != "":
+		return why_fit
 	var have = items_on(card_id)
 	if have.has(item_id):
 		return "already has " + item["name"]
 	if have.size() >= MAX_ITEMS:
 		return "a card holds at most %d items" % MAX_ITEMS
 	return ""
+
+# Item fit rules beyond the slot (items batch 2): `subtypes` (the card must be one of them: "fits Knights") and
+# `fits` (spells: "enemy_target" = it picks an enemy or any unit, so Siege can aim it at the Nexus; "ally_target";
+# "damage" = one of its effects deals damage). "" when the card fits.
+static func _item_fit(c, item) -> String:
+	var subs = item.get("subtypes", [])
+	if not subs.is_empty() and not subs.any(func(s): return c.get("subtypes", []).has(s)):
+		return "%s only fits %s" % [item["name"], ", ".join(PackedStringArray(subs))]
+	for f in item.get("fits", []):
+		var specs = c.get("targets", [])
+		if typeof(specs) != TYPE_ARRAY or specs.is_empty():
+			specs = [c.get("target", "")]
+		if f == "enemy_target" and not specs.any(func(s): return s in ["enemy_unit", "any_unit"]):
+			return "%s needs a spell that targets an enemy" % item["name"]
+		if f == "ally_target" and not specs.any(func(s): return s in ["ally_unit", "any_unit"]):
+			return "%s needs a spell that targets an ally" % item["name"]
+		if f == "damage" and not _deals_damage(c.get("effects", []) + c.get("abilities", []).map(func(a): return {"effects": a.get("effects", [])})):
+			return "%s needs a card that deals damage" % item["name"]
+	return ""
+
+static func _deals_damage(effects) -> bool:
+	for e in effects:
+		if typeof(e) != TYPE_DICTIONARY:
+			continue
+		if e.get("op", "") in ["damage", "drain"] or _deals_damage(e.get("effects", [])):
+			return true
+		for o in e.get("options", []):
+			if _deals_damage(o if typeof(o) == TYPE_ARRAY else [o]):
+				return true
+	return false
 
 # The derived card id for card_id with one more item ("" if not allowed). Builds the card.
 func with_item(card_id, item_id):

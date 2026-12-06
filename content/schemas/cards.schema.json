@@ -562,7 +562,8 @@
                 "stun"
               ]
             }
-          ]
+          ],
+          "description": "A keyword; keyword_rule also takes spells, frostbite and stun (vocabulary.gd KEYWORD_RULES)."
         },
         "card": {
           "$ref": "#/$defs/id"
@@ -1968,6 +1969,80 @@
           "maxLength": 80,
           "pattern": "^images/[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$",
           "description": "Optional. A picture inside the pack's images folder (packs and the studio only)."
+        },
+        "subtypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": "Optional. The card must be one of these subtypes (unit and champion items)."
+        },
+        "fits": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "enemy_target",
+              "ally_target",
+              "damage"
+            ]
+          },
+          "description": "Optional. Spells/cards it fits: enemy_target (picks an enemy or any unit), ally_target, damage (deals damage)."
+        },
+        "champions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Optional. Only offered when one of these champions is in the run (yours, the second or a support)."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "deck": {
+                "type": "string"
+              },
+              "at_least": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "deck"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Optional. Only offered when the deck has at_least cards with this tag (card type, keyword, subtype or op)."
+        },
+        "synergy": {
+          "type": "object",
+          "properties": {
+            "deck": {
+              "type": "string"
+            },
+            "at_least": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "times": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "deck"
+          ],
+          "additionalProperties": false,
+          "description": "Optional. Offer weight x times when the deck has at_least cards with this tag."
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional. Offer weight multiplier (0 = never offered at random)."
         }
       }
     }

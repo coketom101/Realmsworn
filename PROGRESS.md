@@ -2324,3 +2324,29 @@ Thomas: on the PC in full screen, buttons and clicks were out of step; he wants 
 - Tests: tests/test_signature_relics.py (--check, one kit per champion, no repeated text), champion_marks tests
   (exactly one 6-star Mark per champion), tests/suites/champion_marks.gd (Veyra, Kessa, Teremun/Linnet updated).
 - Pictures: relic names were kept, so their pictures still fit; no repaint was needed.
+
+## Items batch 2: 326 new card items in every pack (2026-12-06, thread "Add 400 new card items", overhaul Phase 2)
+Thomas asked for many more card items (68 -> ~470) with playstyle variety, effects tied to champions and subtypes,
+keyword givers and twists, items that grant Siege, and game-breaking legendaries, split over every pack. This PR
+holds 326; ~70 subtype items follow once every unit carries a subtype (PR 144).
+- Designs: tools/items_batch2/<pack>.py (base, expansion1, astra, beyond; small builders in kit.py); run
+  `python tools/make_items_batch2.py` to write each pack's content/<pack>/items/items_batch2.json and the picture
+  looks in tools/art/item_looks.json (make_art_list.py reads them). `--check` reports drift.
+- Base 150: one item per base champion that feeds its own counter or plan (offered only in that champion's runs),
+  36 keyword givers (Elusive, Double Attack, Muster, Herald, Afterimage, Thorns/Bloom/Sunder/Ember/Brood stacks...),
+  15 keyword twists (keyword_rule for the rest of the battle: Impact, Frostbite, Stun, Vulnerable, Corrupted, Wither,
+  Tough, Fury, Lifesteal, Regeneration, Overwhelm, Ephemeral, Barrier, spells, Gloom), 11 spell items (Siege Sigil,
+  Battering Glyph, Trebuchet Rune legendary, ally and enemy spell riders), 12 equipment/landmark items, 5 champion
+  items, 22 playstyle items and 9 legendaries (Eclipse Diadem, Phoenix Ember once a battle, Grand Orrery...).
+- Expansion 1 37 (27 champion-tied on Fortune, Guard/Hunt, Gambits, Knots, Masks, Seasons, Volley, Recruit...),
+  Astralab 47 (game only; 18 champion-tied, each pack's own keywords, a Siege glyph and a legendary per pack),
+  Worlds Beyond 92 (60 champion-tied, the sets' keywords, a Siege glyph and a legendary per set).
+- Engine: item `subtypes` and `fits` (CardDB._item_fit), offer rules `champions`/`requires`/`synergy`/`weight` and
+  AdventureRun.ITEM_NOT_OFFERED (upgrade, burden, bonus_star, star_signature: the star rewrite's 5-star signature
+  items stay out of random offers); the item pool for support items no longer hands out burdens. The validator takes
+  pack keywords on items and lets targeted spell items name "chosen". keyword_rule may name frostbite and stun in
+  the schema (they were in vocabulary.gd already).
+- Draws on repeating triggers carry "Once per round"; nothing else is capped (Thomas, 11:44).
+- Tests: tests/suites/items_batch2.gd (every new item validates, fits some collectible card and plays; fit rules;
+  Siege at the Nexus; offer rules; a champion item feeds its counter; a keyword twist).
+

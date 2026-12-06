@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "astra_torment:item_poisoned_gift",
+      "name": "Poisoned Gift",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Your opponent draws 1, then deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_torment_king"
+      ]
+    },
+    {
+      "id": "astra_torment:item_weeping_letter",
+      "name": "Weeping Letter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "When summoned: Your opponent discards their cheapest card.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_sorrowyn"
+      ]
+    },
+    {
+      "id": "astra_torment:item_marionette_cross",
+      "name": "Marionette Cross",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "When summoned: Take the weakest enemy follower until Round End.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_casimir"
+      ]
+    },
+    {
+      "id": "astra_torment:item_spite_shard",
+      "name": "Spite Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2. When your Nexus takes damage, grant me +1|+0.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_ysgarde"
+      ]
+    },
+    {
+      "id": "astra_torment:item_hexbound_thimble",
+      "name": "Hexbound Thimble",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When a Hex you planted goes off, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_grizelda"
+      ]
+    },
+    {
+      "id": "astra_torment:item_headsmans_whetstone",
+      "name": "Headsman's Whetstone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Deal 1 to the weakest and the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_brask"
+      ]
+    },
+    {
+      "id": "astra_torment:item_torment_sigil",
+      "name": "Torment Sigil",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "Torment.",
+      "keywords": [
+        "astra_torment:torment_keyword"
+      ]
+    },
+    {
+      "id": "astra_torment:item_mourning_veil",
+      "name": "Mourning Veil",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "Despair.",
+      "keywords": [
+        "astra_torment:despair"
+      ]
+    },
+    {
+      "id": "astra_torment:item_puppeteers_strings",
+      "name": "Puppeteer's Strings",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "Strings.",
+      "keywords": [
+        "astra_torment:strings"
+      ]
+    },
+    {
+      "id": "astra_torment:item_spite_thorn",
+      "name": "Spite Thorn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "Spite, Tough.",
+      "keywords": [
+        "astra_torment:spite",
+        "tough"
+      ]
+    },
+    {
+      "id": "astra_torment:item_hex_satchel",
+      "name": "Hex Satchel",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Hexcraft.",
+      "keywords": [
+        "astra_torment:hexcraft"
+      ]
+    },
+    {
+      "id": "astra_torment:item_gallows_rope",
+      "name": "Gallows Rope",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0, Execute.",
+      "power": 1,
+      "keywords": [
+        "astra_torment:execute"
+      ]
+    },
+    {
+      "id": "astra_torment:item_pain_glyph",
+      "name": "Pain Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also your opponent discards a random card.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "discard",
+          "amount": 1,
+          "pick": "random",
+          "side": "enemy"
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "astra_torment:item_grim_harvest",
+      "name": "Grim Harvest",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "When an enemy dies, grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:item_shackle_brand",
+      "name": "Shackle Brand",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Stun the strongest enemy follower.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy_follower"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:item_black_diadem",
+      "name": "Black Diadem",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "discard",
+      "text": "When summoned: Your opponent discards 2 random cards.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 2,
+              "pick": "random",
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "astra_elight:item_illuminated_psalter",
+      "name": "Illuminated Psalter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "When summoned: Draw 1 and heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_elight_aurelian"
+      ]
+    },
+    {
+      "id": "astra_elight:item_chrism_vial",
+      "name": "Chrism Vial",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Grant the costliest unit in your hand +2|+2 and add 1 Anoint.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 2,
+              "health": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_celestine"
+      ]
+    },
+    {
+      "id": "astra_elight:item_shattering_ward",
+      "name": "Shattering Ward",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "Barrier. When my Barrier breaks, grant me +2|+0.",
+      "keywords": [
+        "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_aldwin"
+      ]
+    },
+    {
+      "id": "astra_elight:item_ascetics_cord",
+      "name": "Ascetic's Cord",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1, Vow.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "astra_elight:vow"
+      ],
+      "champions": [
+        "astra_elight:champ_mirabel"
+      ]
+    },
+    {
+      "id": "astra_elight:item_overflowing_chalice",
+      "name": "Overflowing Chalice",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "When summoned: Heal your Nexus 4.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_seraphine"
+      ]
+    },
+    {
+      "id": "astra_elight:item_last_stand_banner",
+      "name": "Last Stand Banner",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: If your Nexus has 10 or less, grant your attacking allies +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_halvard"
+      ]
+    },
+    {
+      "id": "astra_elight:item_judgement_seal",
+      "name": "Judgement Seal",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "Judgement.",
+      "keywords": [
+        "astra_elight:judgement_keyword"
+      ]
+    },
+    {
+      "id": "astra_elight:item_blessed_oil",
+      "name": "Blessed Oil",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "+0|+1, Blessed.",
+      "health": 1,
+      "keywords": [
+        "astra_elight:blessed_keyword"
+      ]
+    },
+    {
+      "id": "astra_elight:item_conviction_badge",
+      "name": "Conviction Badge",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+0|+1, Conviction.",
+      "health": 1,
+      "keywords": [
+        "astra_elight:conviction_keyword"
+      ]
+    },
+    {
+      "id": "astra_elight:item_aegis_crest",
+      "name": "Aegis Crest",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "Barrier, Aegis.",
+      "keywords": [
+        "barrier",
+        "astra_elight:aegis"
+      ]
+    },
+    {
+      "id": "astra_elight:item_radiant_lens",
+      "name": "Radiant Lens",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "Radiance.",
+      "keywords": [
+        "astra_elight:radiance"
+      ]
+    },
+    {
+      "id": "astra_elight:item_valor_pin",
+      "name": "Valor Pin",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "Valor.",
+      "keywords": [
+        "astra_elight:valor"
+      ]
+    },
+    {
+      "id": "astra_elight:item_sunlance_glyph",
+      "name": "Sunlance Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also heal your Nexus 2.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "astra_elight:item_sanctuary_bell",
+      "name": "Sanctuary Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "healing",
+      "text": "Round Start: Heal your allies 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:item_candle_of_mercy",
+      "name": "Candle of Mercy",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "healing",
+      "text": "Last Breath: Heal your Nexus 2 and your allies 1.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:item_halo_of_the_eternal",
+      "name": "Halo of the Eternal",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "bulwark",
+      "text": "Round Start: Give your allies Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

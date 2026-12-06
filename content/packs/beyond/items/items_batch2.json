@@ -1,0 +1,1916 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "beyond:item_signal_booster",
+      "name": "Signal Booster",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "landmarks",
+      "text": "When summoned: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ixa"
+      ]
+    },
+    {
+      "id": "beyond:item_tractor_lens",
+      "name": "Tractor Lens",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "Abduct.",
+      "keywords": [
+        "beyond:abduct"
+      ],
+      "champions": [
+        "beyond:champ_quorra"
+      ]
+    },
+    {
+      "id": "beyond:item_mutagen_vial",
+      "name": "Mutagen Vial",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1, Mutagen.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:mutagen"
+      ],
+      "champions": [
+        "beyond:champ_nnel"
+      ]
+    },
+    {
+      "id": "beyond:item_infest_canister",
+      "name": "Infest Canister",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Round Start: Give a random enemy Infest.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_seskra"
+      ]
+    },
+    {
+      "id": "beyond:item_gravity_stone",
+      "name": "Gravity Stone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: The strongest enemy loses 1 Power for good.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_velorrun"
+      ]
+    },
+    {
+      "id": "beyond:item_feeding_tube",
+      "name": "Feeding Tube",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "Round End: If you have unspent mana, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_oxx"
+      ]
+    },
+    {
+      "id": "beyond:item_template_chip",
+      "name": "Template Chip",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Grant your Ephemeral allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_kessa"
+      ]
+    },
+    {
+      "id": "beyond:item_specimen_tray",
+      "name": "Specimen Tray",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: If the enemy has more cards in hand than you, draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": ">",
+              "right": {
+                "count": "hand"
+              }
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ulshen"
+      ]
+    },
+    {
+      "id": "beyond:item_hive_node",
+      "name": "Hive Node",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+0|+1, Hive.",
+      "health": 1,
+      "keywords": [
+        "beyond:hive"
+      ],
+      "champions": [
+        "beyond:champ_vrell"
+      ]
+    },
+    {
+      "id": "beyond:item_starlit_ladder",
+      "name": "Starlit Ladder",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Grant your strongest ally +2|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_aunee"
+      ]
+    },
+    {
+      "id": "beyond:item_abduction_beam",
+      "name": "Abduction Beam",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "Abduct.",
+      "keywords": [
+        "beyond:abduct"
+      ]
+    },
+    {
+      "id": "beyond:item_mutation_serum",
+      "name": "Mutation Serum",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Mutagen.",
+      "keywords": [
+        "beyond:mutagen"
+      ]
+    },
+    {
+      "id": "beyond:item_gravity_well",
+      "name": "Gravity Well",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "lockdown",
+      "text": "When I attack: The strongest enemy loses 1 Power for good.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_study_lens",
+      "name": "Study Lens",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "Study.",
+      "keywords": [
+        "beyond:study"
+      ]
+    },
+    {
+      "id": "beyond:item_orbital_glyph",
+      "name": "Orbital Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also deal 1 to the weakest enemy.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "weakest_enemy",
+          "amount": 1
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "beyond:item_ark_core",
+      "name": "Ark Core",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "thievery",
+      "text": "When summoned: Capture the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "strongest_enemy",
+              "holder": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_iai_scabbard",
+      "name": "Iai Scabbard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+1, Iai.",
+      "health": 1,
+      "keywords": [
+        "beyond:iai"
+      ],
+      "champions": [
+        "beyond:champ_hayato"
+      ]
+    },
+    {
+      "id": "beyond:item_petal_charm",
+      "name": "Petal Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Blossom. When summoned: Summon a Petal Spirit.",
+      "keywords": [
+        "beyond:blossom"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_chiyo"
+      ]
+    },
+    {
+      "id": "beyond:item_lurkers_hood",
+      "name": "Lurker's Hood",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Lurk, Ambush.",
+      "keywords": [
+        "lurk",
+        "beyond:ambush"
+      ],
+      "champions": [
+        "beyond:champ_kuroha"
+      ]
+    },
+    {
+      "id": "beyond:item_duelists_fan",
+      "name": "Duelist's Fan",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0, Duel.",
+      "power": 1,
+      "keywords": [
+        "beyond:duel"
+      ],
+      "champions": [
+        "beyond:champ_tomoe"
+      ]
+    },
+    {
+      "id": "beyond:item_inkstone",
+      "name": "Inkstone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "+0|+2, Inked.",
+      "health": 2,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "champions": [
+        "beyond:champ_sumi"
+      ]
+    },
+    {
+      "id": "beyond:item_taiko_sticks",
+      "name": "Taiko Sticks",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When summoned: Give me Drumbeat 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_daigo"
+      ]
+    },
+    {
+      "id": "beyond:item_wind_fan",
+      "name": "Wind Fan",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Gust.",
+      "keywords": [
+        "beyond:gust"
+      ],
+      "champions": [
+        "beyond:champ_hisoka"
+      ]
+    },
+    {
+      "id": "beyond:item_foxfire_lantern",
+      "name": "Foxfire Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give the strongest enemy Foxfire 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "foxfire_lit",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_tsubaki"
+      ]
+    },
+    {
+      "id": "beyond:item_tea_bowl",
+      "name": "Tea Bowl",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2, Serenity.",
+      "health": 2,
+      "keywords": [
+        "beyond:serenity"
+      ],
+      "champions": [
+        "beyond:champ_hanae"
+      ]
+    },
+    {
+      "id": "beyond:item_bonsai_shears",
+      "name": "Bonsai Shears",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Prune.",
+      "keywords": [
+        "beyond:prune"
+      ],
+      "champions": [
+        "beyond:champ_kenzo"
+      ]
+    },
+    {
+      "id": "beyond:item_blossom_hairpin",
+      "name": "Blossom Hairpin",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+1|+0, Blossom.",
+      "power": 1,
+      "keywords": [
+        "beyond:blossom"
+      ]
+    },
+    {
+      "id": "beyond:item_iai_grip",
+      "name": "Iai Grip",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "Iai, Quick Attack.",
+      "keywords": [
+        "beyond:iai",
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:item_fox_mask",
+      "name": "Fox Mask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When I attack: Give the strongest enemy Foxfire 1.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_war_drum_sash",
+      "name": "War Drum Sash",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "When summoned and Round Start: Give me Drumbeat 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_brushstroke_glyph",
+      "name": "Brushstroke Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also summon an Ink Sketch.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:ink_sketch"
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "beyond:item_moonblade_sheath",
+      "name": "Moonblade Sheath",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "assault",
+      "text": "+2|+1, Iai, Quick Attack, Duel.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:iai",
+        "quick_attack",
+        "beyond:duel"
+      ]
+    },
+    {
+      "id": "beyond:item_sealing_talisman",
+      "name": "Sealing Talisman",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Seal, Challenger.",
+      "keywords": [
+        "beyond:seal",
+        "challenger"
+      ],
+      "champions": [
+        "beyond:champ_hoshi"
+      ]
+    },
+    {
+      "id": "beyond:item_friendship_bracelet",
+      "name": "Friendship Bracelet",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+1, Bonded.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:bonded"
+      ],
+      "champions": [
+        "beyond:champ_haru"
+      ]
+    },
+    {
+      "id": "beyond:item_kindling_charm",
+      "name": "Kindling Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Add 1 Light and grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_kaiden"
+      ]
+    },
+    {
+      "id": "beyond:item_sprint_shoes",
+      "name": "Sprint Shoes",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0, Momentum.",
+      "power": 1,
+      "keywords": [
+        "beyond:momentum"
+      ],
+      "champions": [
+        "beyond:champ_koharu"
+      ]
+    },
+    {
+      "id": "beyond:item_pilot_license",
+      "name": "Pilot License",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "Pilot.",
+      "keywords": [
+        "beyond:pilot"
+      ],
+      "champions": [
+        "beyond:champ_takumi"
+      ]
+    },
+    {
+      "id": "beyond:item_stopwatch",
+      "name": "Stopwatch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Rewind.",
+      "keywords": [
+        "beyond:rewind"
+      ],
+      "champions": [
+        "beyond:champ_tokiko"
+      ]
+    },
+    {
+      "id": "beyond:item_detention_slip",
+      "name": "Detention Slip",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Give the strongest enemy Detention.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ayame"
+      ]
+    },
+    {
+      "id": "beyond:item_psi_band",
+      "name": "Psi Band",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Psi.",
+      "keywords": [
+        "beyond:psi"
+      ],
+      "champions": [
+        "beyond:champ_kyo"
+      ]
+    },
+    {
+      "id": "beyond:item_council_badge",
+      "name": "Council Badge",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+0, Council.",
+      "power": 1,
+      "keywords": [
+        "beyond:council"
+      ],
+      "champions": [
+        "beyond:champ_reiko"
+      ]
+    },
+    {
+      "id": "beyond:item_promotion_ribbon",
+      "name": "Promotion Ribbon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Promote, Elusive.",
+      "keywords": [
+        "beyond:promote",
+        "elusive"
+      ],
+      "champions": [
+        "beyond:champ_rin"
+      ]
+    },
+    {
+      "id": "beyond:item_club_pin",
+      "name": "Club Pin",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Bonded.",
+      "keywords": [
+        "beyond:bonded"
+      ]
+    },
+    {
+      "id": "beyond:item_council_armband",
+      "name": "Council Armband",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Council.",
+      "keywords": [
+        "beyond:council"
+      ]
+    },
+    {
+      "id": "beyond:item_mecha_plating",
+      "name": "Mecha Plating",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+1|+2, Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:item_spell_card_glyph",
+      "name": "Spell Card Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also draw 1.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "beyond:item_graduation_crown",
+      "name": "Graduation Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "empower",
+      "text": "When I level up: Grant your allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_jail_keys",
+      "name": "Jail Keys",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "Lockup.",
+      "keywords": [
+        "beyond:lockup"
+      ],
+      "champions": [
+        "beyond:champ_ezra"
+      ]
+    },
+    {
+      "id": "beyond:item_powder_keg",
+      "name": "Powder Keg",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+2|+0. When summoned: Give me Fuse 2.",
+      "power": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:fuse",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_grady"
+      ]
+    },
+    {
+      "id": "beyond:item_prospectors_pan",
+      "name": "Prospector's Pan",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "When summoned: Create a Gold Nugget in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            },
+            {
+              "op": "add_counter",
+              "counter": "nuggets",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_jed"
+      ]
+    },
+    {
+      "id": "beyond:item_six_shooter",
+      "name": "Six-Shooter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Quickdraw, Quick Attack.",
+      "keywords": [
+        "beyond:quickdraw",
+        "quick_attack"
+      ],
+      "champions": [
+        "beyond:champ_mae"
+      ]
+    },
+    {
+      "id": "beyond:item_lasso",
+      "name": "Lasso",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "Stampede.",
+      "keywords": [
+        "beyond:stampede"
+      ],
+      "champions": [
+        "beyond:champ_wren"
+      ]
+    },
+    {
+      "id": "beyond:item_venom_vial",
+      "name": "Venom Vial",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give the strongest enemy Venom 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_odessa"
+      ]
+    },
+    {
+      "id": "beyond:item_railway_spike",
+      "name": "Railway Spike",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "Rails.",
+      "keywords": [
+        "beyond:rails"
+      ],
+      "champions": [
+        "beyond:champ_hosea"
+      ]
+    },
+    {
+      "id": "beyond:item_bandolier",
+      "name": "Bandolier",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give me Rounds 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_silas"
+      ]
+    },
+    {
+      "id": "beyond:item_bounty_notice",
+      "name": "Bounty Notice",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Post a Bounty on the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ada"
+      ]
+    },
+    {
+      "id": "beyond:item_tonic_satchel",
+      "name": "Tonic Satchel",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Create a random Tonic in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "tonics",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_hettie"
+      ]
+    },
+    {
+      "id": "beyond:item_dust_poncho",
+      "name": "Dust Poncho",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Quickdraw.",
+      "keywords": [
+        "beyond:quickdraw"
+      ]
+    },
+    {
+      "id": "beyond:item_pickaxe",
+      "name": "Prospector's Pickaxe",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "Prospect.",
+      "keywords": [
+        "beyond:prospect"
+      ]
+    },
+    {
+      "id": "beyond:item_rattler_spurs",
+      "name": "Rattler Spurs",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "When I attack: Give the strongest enemy Venom 1.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_dynamite_glyph",
+      "name": "Dynamite Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also deal 2 to the strongest enemy.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 2
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "beyond:item_golden_revolver",
+      "name": "Golden Revolver",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give me Rounds 6.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_porcelain_doll",
+      "name": "Porcelain Doll",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Gift.",
+      "keywords": [
+        "beyond:gift"
+      ],
+      "champions": [
+        "beyond:champ_linnet"
+      ]
+    },
+    {
+      "id": "beyond:item_magnifying_glass",
+      "name": "Magnifying Glass",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+0, Clue.",
+      "power": 1,
+      "keywords": [
+        "beyond:clue"
+      ],
+      "champions": [
+        "beyond:champ_thale"
+      ]
+    },
+    {
+      "id": "beyond:item_moonlit_collar",
+      "name": "Moonlit Collar",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+0|+2, Feral.",
+      "health": 2,
+      "keywords": [
+        "beyond:feral"
+      ],
+      "champions": [
+        "beyond:champ_edmund"
+      ]
+    },
+    {
+      "id": "beyond:item_banshee_comb",
+      "name": "Banshee Comb",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Wail.",
+      "keywords": [
+        "beyond:wail"
+      ],
+      "champions": [
+        "beyond:champ_aisling"
+      ]
+    },
+    {
+      "id": "beyond:item_holy_water",
+      "name": "Holy Water",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Sanctify.",
+      "keywords": [
+        "beyond:sanctify"
+      ],
+      "champions": [
+        "beyond:champ_lucan"
+      ]
+    },
+    {
+      "id": "beyond:item_crow_feather",
+      "name": "Crow Feather",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+1|+0, Carrion.",
+      "power": 1,
+      "keywords": [
+        "beyond:carrion"
+      ],
+      "champions": [
+        "beyond:champ_nell"
+      ]
+    },
+    {
+      "id": "beyond:item_watchmans_lamp",
+      "name": "Watchman's Lamp",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2, Vigil.",
+      "health": 2,
+      "keywords": [
+        "beyond:vigil"
+      ],
+      "champions": [
+        "beyond:champ_grimwald"
+      ]
+    },
+    {
+      "id": "beyond:item_bloodstone_locket",
+      "name": "Bloodstone Locket",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "Embrace.",
+      "keywords": [
+        "beyond:embrace"
+      ],
+      "champions": [
+        "beyond:champ_morwen"
+      ]
+    },
+    {
+      "id": "beyond:item_spirit_board",
+      "name": "Spirit Board",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "When summoned: Your most recent dead ally returns as an Ephemeral ghost.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ottilie"
+      ]
+    },
+    {
+      "id": "beyond:item_bone_saw",
+      "name": "Bone Saw",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "When summoned: Add 2 Spare Parts.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_pike"
+      ]
+    },
+    {
+      "id": "beyond:item_mourning_brooch",
+      "name": "Mourning Brooch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+0|+1, Wail.",
+      "health": 1,
+      "keywords": [
+        "beyond:wail"
+      ]
+    },
+    {
+      "id": "beyond:item_silver_bullet",
+      "name": "Silver Bullet",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0. When I kill a unit, heal your Nexus 2.",
+      "power": 1,
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_vigil_candle",
+      "name": "Vigil Candle",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "Vigil.",
+      "keywords": [
+        "beyond:vigil"
+      ]
+    },
+    {
+      "id": "beyond:item_gaslamp_glyph",
+      "name": "Gaslamp Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also Silence the target.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "beyond:item_midnight_clock",
+      "name": "Midnight Clock",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "death",
+      "text": "Round Start: Your most recent dead ally returns as an Ephemeral ghost.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true,
+              "keep": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_embalming_hook",
+      "name": "Embalming Hook",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Canopic.",
+      "keywords": [
+        "beyond:canopic"
+      ],
+      "champions": [
+        "beyond:champ_mereku"
+      ]
+    },
+    {
+      "id": "beyond:item_linen_wrappings",
+      "name": "Linen Wrappings",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "Shroud.",
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "champions": [
+        "beyond:champ_ashenti"
+      ]
+    },
+    {
+      "id": "beyond:item_obelisk_shard",
+      "name": "Obelisk Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Monument.",
+      "keywords": [
+        "beyond:monument"
+      ],
+      "champions": [
+        "beyond:champ_nebkhet"
+      ]
+    },
+    {
+      "id": "beyond:item_sun_disk",
+      "name": "Sun Disk",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "Solar.",
+      "keywords": [
+        "beyond:solar"
+      ],
+      "champions": [
+        "beyond:champ_saphiri"
+      ]
+    },
+    {
+      "id": "beyond:item_sphinx_riddle",
+      "name": "Sphinx Riddle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+1, Riddle.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:riddle"
+      ],
+      "champions": [
+        "beyond:champ_hekau"
+      ]
+    },
+    {
+      "id": "beyond:item_hourglass_amulet",
+      "name": "Hourglass Amulet",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give me Sandglass 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:sandglass",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ourin"
+      ]
+    },
+    {
+      "id": "beyond:item_cat_collar",
+      "name": "Cat Collar",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "Pounce.",
+      "keywords": [
+        "beyond:pounce"
+      ],
+      "champions": [
+        "beyond:champ_abaket"
+      ]
+    },
+    {
+      "id": "beyond:item_tax_ledger",
+      "name": "Tax Ledger",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: A random card in the enemy's hand costs 1 more.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_teremun"
+      ]
+    },
+    {
+      "id": "beyond:item_embalming_oil",
+      "name": "Embalming Oil",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+1|+0, Deathless.",
+      "power": 1,
+      "keywords": [
+        "deathless"
+      ],
+      "champions": [
+        "beyond:champ_nefrekka"
+      ]
+    },
+    {
+      "id": "beyond:item_scarab_brooch",
+      "name": "Scarab Brooch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Sacred Scarab.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_takharu"
+      ]
+    },
+    {
+      "id": "beyond:item_death_mask",
+      "name": "Golden Death Mask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+0|+1, Canopic.",
+      "health": 1,
+      "keywords": [
+        "beyond:canopic"
+      ]
+    },
+    {
+      "id": "beyond:item_desert_wraps",
+      "name": "Desert Wraps",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0, Pounce.",
+      "power": 1,
+      "keywords": [
+        "beyond:pounce"
+      ]
+    },
+    {
+      "id": "beyond:item_sunstone_scarab",
+      "name": "Sunstone Scarab",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "Solar.",
+      "keywords": [
+        "beyond:solar"
+      ]
+    },
+    {
+      "id": "beyond:item_sunburst_glyph",
+      "name": "Sunburst Glyph",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "siege",
+      "text": "Siege. Also gain 1 spell mana.",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "gain_spell_mana",
+          "amount": 1
+        }
+      ],
+      "fits": [
+        "enemy_target",
+        "damage"
+      ]
+    },
+    {
+      "id": "beyond:item_crook_and_flail",
+      "name": "Crook and Flail",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: The cards in the enemy's hand cost 1 more.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "hand",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

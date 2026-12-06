@@ -63,6 +63,6 @@ func test_results_screen_panels():
 	if not ui.run.state["result"].get("levels", []).is_empty():
 		var chips = ui.screen_root.find_child("LevelRewards", true, false)
 		check(chips != null and chips.get_child_count() == ui.run.state["result"]["levels"].size(), "one chip per level gained")
-	var btn = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.text == "Back to main menu")
+	var btn = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.text == "Main menu")
 	check(btn.size() == 1, "the way back to the menu")
 	completed = true

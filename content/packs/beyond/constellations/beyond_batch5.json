@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Assessment I",
+          "name": "1 Star: Royal Levy",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Interest",
+          "name": "2 Stars: Royal Decree",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Assessment III",
+          "name": "3 Stars: Royal Levy III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Confiscation",
+          "name": "4 Stars: Crushing Taxes",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Royal Audit",
+          "name": "5 Stars: Court Ledger",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_great_levy"
-            ],
             "powers": [
               "beyond:star_teremun_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:teremun",
+                "item": "beyond:sig_teremun"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Debts Come Due",
+          "name": "6 Stars: Toll of Ages",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Burial Goods I",
+          "name": "1 Star: Embalming Rite",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Sweet Myrrh",
+          "name": "2 Stars: Linen Wrappings",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Burial Goods III",
+          "name": "3 Stars: Embalming Rite III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Eternal Guard",
+          "name": "4 Stars: Rise Whole",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Spite of the Dead",
+          "name": "5 Stars: Tomb Kings",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:rite_of_the_open_mouth"
-            ],
             "powers": [
               "beyond:star_nefrekka_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:nefrekka",
+                "item": "beyond:sig_nefrekka"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Dynasty Without End",
+          "name": "6 Stars: Undying Court",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Light I",
+          "name": "1 Star: Beetle Rites",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -511,7 +517,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Warm Sand",
+          "name": "2 Stars: Dawn of Wings",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -531,7 +537,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Light III",
+          "name": "3 Stars: Beetle Rites III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,7 +558,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Burning Wings",
+          "name": "4 Stars: Endless Swarm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -578,7 +584,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Gilded Shells",
+          "name": "5 Stars: Scarab Priests",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -591,17 +597,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_great_swarm"
-            ],
             "powers": [
               "beyond:star_takharu_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:takharu",
+                "item": "beyond:sig_takharu"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Sun Always Rises",
+          "name": "6 Stars: Sunrise Swarm",
           "kind": "star",
           "star": 6,
           "x": 5,

@@ -5694,19 +5694,19 @@ func test_astralab_star_powers_run():
 		"enemy": {"cards": filler}, "sandbox": true})
 	gm.apply({"type": "mulligan", "player": 0, "indices": []})
 	gm.apply({"type": "mulligan", "player": 1, "indices": []})
-	var hand = gm.players[0]["hand"]
-	check(hand.has("astra_elight:elight_divine_blessing") and hand.has("astra_elight:elight_mark"), "Dawn Vow III creates its two cards: " + str(hand))
+	check(int(gm.players[0]["counters"].get("cards_drawn", 0)) >= 4, "Dawn Vow III counts 4 cards drawn toward the level-up")
 	gm.players[0]["hand"].append("astra_rev:rev_eternus")
 	Effects.run(gm, {"op": "reduce_cost", "card": "astra_rev:rev_eternus", "cards": "hand", "deck": true, "amount": 0}, {"player": 0, "source": -1})
 	check(gm.card(gm.players[0]["hand"].back())["cost"] == 100, "Eternus added after Game Start keeps its base cost")
-	# Malachar's Weight of Chains heals once per round when the opponent draws.
+	# Malachar's Rack and Ruin: every enemy draw deals 1 to their strongest unit.
 	var gm2 = pack_game(d)
-	gm2.players[0]["powers"].append("astra_torment:star_malachar_2")
-	gm2.players[0]["nexus"] = 10
+	gm2.players[0]["powers"].append("astra_torment:star_malachar_4")
+	var foe = put(gm2, 1, "base:troll")
+	var hp = gm2.health_of(foe)
 	gm2.draw_card(1)
 	gm2.draw_card(1)
 	gm2._resolve_events()
-	check(gm2.players[0]["nexus"] == 11, "Weight of Chains: heal 1, once per round")
+	check(gm2.health_of(foe) == hp - 2, "Rack and Ruin: 1 per enemy draw, no round cap")
 	completed = true
 
 # ---------- android and touch ----------

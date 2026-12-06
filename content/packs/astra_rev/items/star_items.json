@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "astra_rev:sig_azrakel",
+      "name": "Ashen Diadem",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_azrakel",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Fearsome.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fearsome"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_ilyth",
+      "name": "Void Cradle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_ilyth",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_morvath",
+      "name": "Still Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_morvath",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_rev_eternus",
+      "name": "Seal of Ending",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_thessilune",
+      "name": "Mirror Veil",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_thessilune",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_vaeth",
+      "name": "Sundial Pendant",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_vaeth",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Tough.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    }
+  ]
+}

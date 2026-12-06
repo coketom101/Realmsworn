@@ -3,148 +3,22 @@
   "powers": [
     {
       "id": "beyond:star_koharu_1",
-      "name": "Kick-Off I",
+      "name": "Warm-Up Lap",
       "rarity": "legendary",
-      "text": "Game Start: Create a Quick Pass in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:quick_pass"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_koharu"
-    },
-    {
-      "id": "beyond:star_koharu_2",
-      "name": "Team Spirit",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Tempo, grant it +0|+1.",
+      "champion": "beyond:champ_koharu",
+      "text": "Game Start: Count 1 toward my level-up. When you play your third card in a round, grant your allies +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "momentum",
               "amount": 1
             }
           ]
         },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:momentum"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu"
-    },
-    {
-      "id": "beyond:star_koharu_3",
-      "name": "Kick-Off III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Quick Pass and a Warm-Up in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:quick_pass"
-            },
-            {
-              "op": "create",
-              "card": "beyond:warm_up"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu"
-    },
-    {
-      "id": "beyond:star_koharu_4",
-      "name": "Give and Go",
-      "rarity": "legendary",
-      "text": "The first card you play each round counts as two cards for Tempo.",
-      "abilities": [
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "cards_played_round",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "cards_played_round"
-              },
-              "op": "==",
-              "right": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu"
-    },
-    {
-      "id": "beyond:star_koharu_5",
-      "name": "Fast Break",
-      "rarity": "legendary",
-      "text": "When you play your third card in a round, draw 1.",
-      "abilities": [
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "draw",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "cards_played_round"
-              },
-              "op": "==",
-              "right": 3
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu"
-    },
-    {
-      "id": "beyond:star_koharu_6",
-      "name": "Hat Trick",
-      "rarity": "legendary",
-      "text": "When you play your third card in a round, grant your allies Quick Attack and +1|+0 this round. On your fifth, Rally.",
-      "abilities": [
         {
           "trigger": "card_played",
           "effects": [
@@ -154,12 +28,6 @@
               "power": 1,
               "health": 0,
               "duration": "round"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "all_allies",
-              "keyword": "quick_attack",
-              "duration": "round"
             }
           ],
           "conditions": [
@@ -172,7 +40,131 @@
               "right": 3
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_2",
+      "name": "Quick Pass",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "Game Start: Gain 1 mana gem and create a Quick Pass in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:quick_pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_3",
+      "name": "Warm-Up Lap III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "Game Start: Count 2 toward my level-up. From your third card each round, every card you play grants your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "momentum",
+              "amount": 2
+            }
+          ]
         },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_4",
+      "name": "Fast Break",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "Every ally gets Tempo's boost: when summoned, it gets +1|+0 for each other card you played this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "sub": [
+                  {
+                    "counter": "cards_played_round"
+                  },
+                  1
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:momentum"
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_5",
+      "name": "Relay Team",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "Koharu carries Track Spikes (+1|+1, Quick Attack). When you play your fourth card in a round, Rally.",
+      "abilities": [
         {
           "trigger": "card_played",
           "effects": [
@@ -187,44 +179,60 @@
                 "counter": "cards_played_round"
               },
               "op": "==",
+              "right": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_6",
+      "name": "Personal Best",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "From your fifth card each round, every card you play deals 2 to the enemy Nexus and refills 1 mana.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
               "right": 5
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu"
+      ]
     },
     {
       "id": "beyond:star_takumi_1",
-      "name": "First Sortie I",
+      "name": "Hangar Access",
       "rarity": "legendary",
-      "text": "Game Start: Create a Training Frame in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:training_frame"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_takumi"
-    },
-    {
-      "id": "beyond:star_takumi_2",
-      "name": "Spare Parts Bin",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you equip an ally, heal your Nexus 1.",
+      "champion": "beyond:champ_takumi",
+      "text": "Game Start: Count 1 toward my level-up. When you equip an ally, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "sorties",
               "amount": 1
             }
           ]
@@ -233,213 +241,167 @@
           "trigger": "ally_equipped",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takumi"
+      ]
     },
     {
-      "id": "beyond:star_takumi_3",
-      "name": "First Sortie III",
+      "id": "beyond:star_takumi_2",
+      "name": "Cadet Pilot",
       "rarity": "legendary",
-      "text": "Game Start: Create a Cadet Pilot and a Training Frame in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_takumi",
+      "text": "Game Start: Gain 1 mana gem and create a Cadet Pilot in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:cadet_pilot"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
-              "card": "beyond:training_frame"
+              "card": "beyond:cadet_pilot"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takumi"
+      ]
     },
     {
-      "id": "beyond:star_takumi_4",
-      "name": "Pilot Licence",
+      "id": "beyond:star_takumi_3",
+      "name": "Hangar Access III",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it Pilot (when it's equipped, it gets +1|+1 and you draw 1).",
+      "kind": "star_power",
+      "champion": "beyond:champ_takumi",
+      "text": "Game Start: Count 2 toward my level-up. When you equip an ally, grant it +2|+2.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "beyond:pilot",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_unit_has_keyword",
-                "keyword": "beyond:pilot"
-              }
+              "op": "add_counter",
+              "counter": "sorties",
+              "amount": 2
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takumi"
-    },
-    {
-      "id": "beyond:star_takumi_5",
-      "name": "Reinforced Plating",
-      "rarity": "legendary",
-      "text": "When you equip an ally, grant it +0|+2.",
-      "abilities": [
+        },
         {
           "trigger": "ally_equipped",
           "effects": [
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 2,
               "health": 2,
               "duration": "permanent"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takumi"
+      ]
     },
     {
-      "id": "beyond:star_takumi_6",
-      "name": "Full Squadron",
+      "id": "beyond:star_takumi_4",
+      "name": "Spare Frames",
       "rarity": "legendary",
-      "text": "When you equip an ally, grant all your equipped allies +1|+1 and Overwhelm. The whole squadron grows with every frame.",
+      "kind": "star_power",
+      "champion": "beyond:champ_takumi",
+      "text": "When you equip an ally, create a Training Frame in hand.",
       "abilities": [
         {
           "trigger": "ally_equipped",
           "effects": [
             {
+              "op": "create",
+              "card": "beyond:training_frame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_takumi_5",
+      "name": "Sortie",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_takumi",
+      "text": "Takumi carries Cockpit Harness (+1|+2, Tough). Equipped allies get Overwhelm and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_takumi_6",
+      "name": "Final Form",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_takumi",
+      "text": "Round Start: Your equipped allies get +3|+3 and Overwhelm this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "power": 3,
+              "health": 3,
+              "duration": "round"
             },
             {
               "op": "grant_keyword",
               "target": "all_equipped_allies",
               "keyword": "overwhelm",
-              "duration": "permanent"
+              "duration": "round"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_takumi"
+      ]
     },
     {
       "id": "beyond:star_tokiko_1",
-      "name": "Again I",
+      "name": "Second Chance",
       "rarity": "legendary",
-      "text": "Game Start: Create a Déjà-Vu Girl in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:deja_vu_girl"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_tokiko"
-    },
-    {
-      "id": "beyond:star_tokiko_2",
-      "name": "Remembered Steps",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Rewind ally, grant it +0|+1.",
+      "champion": "beyond:champ_tokiko",
+      "text": "Game Start: Count 1 toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "rewinds",
               "amount": 1
             }
           ]
         },
         {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:rewind"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tokiko"
-    },
-    {
-      "id": "beyond:star_tokiko_3",
-      "name": "Again III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Déjà-Vu Girl and an Hourglass Flip in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:deja_vu_girl"
-            },
-            {
-              "op": "create",
-              "card": "beyond:hourglass_flip"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tokiko"
-    },
-    {
-      "id": "beyond:star_tokiko_4",
-      "name": "Déjà Vu",
-      "rarity": "legendary",
-      "text": "When a Rewind ally dies, the copy that returns to your hand gets +1|+1 and costs 1 less.",
-      "abilities": [
-        {
           "trigger": "ally_dies",
           "effects": [
-            {
-              "op": "buff_hand",
-              "cards": "newest_hand_card",
-              "power": 1,
-              "health": 1
-            },
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
@@ -453,23 +415,56 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tokiko"
+      ]
     },
     {
-      "id": "beyond:star_tokiko_5",
-      "name": "Hindsight",
+      "id": "beyond:star_tokiko_2",
+      "name": "Hourglass Flip",
       "rarity": "legendary",
-      "text": "When a Rewind ally dies, deal 1 to the weakest enemy.",
+      "kind": "star_power",
+      "champion": "beyond:champ_tokiko",
+      "text": "Game Start: Gain 1 mana gem and create an Hourglass Flip in hand.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:hourglass_flip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tokiko_3",
+      "name": "Second Chance III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tokiko",
+      "text": "Game Start: Count 2 toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 2 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 2
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -479,33 +474,92 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tokiko"
+      ]
     },
     {
-      "id": "beyond:star_tokiko_6",
-      "name": "Rewind the Day",
+      "id": "beyond:star_tokiko_4",
+      "name": "Time Loop",
       "rarity": "legendary",
-      "text": "When your Nexus first falls to half health, turn back time: heal it to full and revive your 3 most recently dead allies.",
+      "kind": "star_power",
+      "champion": "beyond:champ_tokiko",
+      "text": "When an ally with Rewind dies, create another copy of it in your hand.",
       "abilities": [
         {
-          "trigger": "nexus_half",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 40
-            },
+              "op": "copy_to_hand"
+            }
+          ],
+          "conditions": [
             {
-              "op": "revive",
-              "count": 3
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_tokiko_5",
+      "name": "Lost Time",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_tokiko"
+      "champion": "beyond:champ_tokiko",
+      "text": "Tokiko carries Pocket Watch (+1|+1, SpellShield). When a Student ally dies, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tokiko_6",
+      "name": "Endless Loop",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tokiko",
+      "text": "When an ally with Rewind dies, deal 2 to the enemy Nexus and grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Lesson I",
+          "name": "1 Star: Fan the Hammer",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steady Hand",
+          "name": "2 Stars: Rapid Fire",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Lesson III",
+          "name": "3 Stars: Fan the Hammer III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Trick Shot",
+          "name": "4 Stars: Fastest Gun",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Warning Shot",
+          "name": "5 Stars: Gunslingers",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:high_noon"
-            ],
             "powers": [
               "beyond:star_mae_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:mae",
+                "item": "beyond:sig_mae"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Itchy Trigger Finger",
+          "name": "6 Stars: High Noon",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Saddle Up I",
+          "name": "1 Star: Mustang",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Good Feed",
+          "name": "2 Stars: Spur On",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Saddle Up III",
+          "name": "3 Stars: Mustang III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Cattle Drive",
+          "name": "4 Stars: Thundering Herd",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:thundering_herd"
-            ],
             "powers": [
               "beyond:star_wren_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:wren",
+                "item": "beyond:sig_wren"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Thunder of the Plains",
+          "name": "6 Stars: Endless Plains",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Hatchling I",
+          "name": "1 Star: Snakebite",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Antivenom",
+          "name": "2 Stars: Rattler",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hatchling III",
+          "name": "3 Stars: Snakebite III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Milking the Fangs",
+          "name": "4 Stars: Slow Poison",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Fangs Bared",
+          "name": "5 Stars: Snake Pit",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:den_of_vipers"
-            ],
             "powers": [
               "beyond:star_odessa_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:odessa",
+                "item": "beyond:sig_odessa"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Paralysing Venom",
+          "name": "6 Stars: Paralysis",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -735,7 +744,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Groundbreaking I",
+          "name": "1 Star: Lay Track",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -752,7 +761,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Company Town",
+          "name": "2 Stars: Golden Spike",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -772,7 +781,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Groundbreaking III",
+          "name": "3 Stars: Lay Track III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -793,7 +802,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Express Line",
+          "name": "4 Stars: Heavy Freight",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -819,7 +828,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Full Steam",
+          "name": "5 Stars: Rail Crew",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -832,17 +841,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:transcontinental"
-            ],
             "powers": [
               "beyond:star_hosea_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hosea",
+                "item": "beyond:sig_hosea"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Runaway Train",
+          "name": "6 Stars: Full Steam",
           "kind": "star",
           "star": 6,
           "x": 5,

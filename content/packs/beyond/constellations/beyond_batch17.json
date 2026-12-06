@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Question I",
+          "name": "1 Star: Ask Again",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Patient Stone",
+          "name": "2 Stars: Answer Wrongly",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Question III",
+          "name": "3 Stars: Ask Again III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Riddle of the Sphinx",
+          "name": "4 Stars: Riddling Guard",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Knowing Gaze",
+          "name": "5 Stars: Wrong Answer",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_last_riddle"
-            ],
             "powers": [
               "beyond:star_hekau_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hekau",
+                "item": "beyond:sig_hekau"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Turned to Stone",
+          "name": "6 Stars: The Final Riddle",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Hour I",
+          "name": "1 Star: Turn the Glass",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Patient Watch",
+          "name": "2 Stars: Hour Watcher",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Hour III",
+          "name": "3 Stars: Turn the Glass III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Quickened Hours",
+          "name": "4 Stars: Sands of Time",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Falling Sand",
+          "name": "5 Stars: Timekeepers",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_twelfth_hour"
-            ],
             "powers": [
               "beyond:star_ourin_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ourin",
+                "item": "beyond:sig_ourin"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Midnight",
+          "name": "6 Stars: The Last Hour",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Hunt I",
+          "name": "1 Star: Temple Cats",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Soft Paws",
+          "name": "2 Stars: Nine Lives",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Hunt III",
+          "name": "3 Stars: Temple Cats III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Pack Hunters",
+          "name": "4 Stars: Sharpened Claws",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Big Cats",
+          "name": "5 Stars: Sacred Litter",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_night_hunt"
-            ],
             "powers": [
               "beyond:star_abaket_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:abaket",
+                "item": "beyond:sig_abaket"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Hunting Season",
+          "name": "6 Stars: Sacred Hunt",
           "kind": "star",
           "star": 6,
           "x": 5,

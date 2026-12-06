@@ -17,7 +17,7 @@
           },
           "id": "s1",
           "kind": "star",
-          "name": "1 Star: Cruel Tithe I",
+          "name": "1 Star: Cruel Tithe",
           "requires": [],
           "star": 1,
           "x": 0,
@@ -35,7 +35,7 @@
           },
           "id": "s2",
           "kind": "star",
-          "name": "2 Stars: Weight of Chains",
+          "name": "2 Stars: Blood Toll",
           "requires": [
             "s1"
           ],
@@ -91,16 +91,19 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_torment:torment_chains"
-            ],
             "powers": [
               "astra_torment:star_malachar_5"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:torment_king",
+                "item": "astra_torment:sig_torment_king"
+              }
             ]
           },
           "id": "s5",
           "kind": "star",
-          "name": "5 Stars: Spiteful Court",
+          "name": "5 Stars: Court of Chains",
           "requires": [
             "s4"
           ],
@@ -120,7 +123,7 @@
           },
           "id": "s6",
           "kind": "star",
-          "name": "6 Stars: Reckoning",
+          "name": "6 Stars: Reign of Torment",
           "requires": [
             "s5"
           ],

@@ -1,0 +1,960 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "beyond:sig_abaket",
+      "name": "Golden Collar",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_abaket",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_ada",
+      "name": "Sheriff's Star",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ada",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_aisling",
+      "name": "Mourning Veil",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_aisling",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_ashenti",
+      "name": "Burial Mask",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ashenti",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_aunee",
+      "name": "Star-Woven Halo",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_aunee",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_ayame",
+      "name": "Prefect's Armband",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ayame",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_chiyo",
+      "name": "Cherry Hairpin",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_chiyo",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_daigo",
+      "name": "War Drum Sash",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_daigo",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "beyond:sig_edmund",
+      "name": "Silver Collar",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_edmund",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_ezra",
+      "name": "Jailer's Keys",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ezra",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_grady",
+      "name": "Blasting Cap",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_grady",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Overwhelm.",
+      "power": 2,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "beyond:sig_grimwald",
+      "name": "Watchman's Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_grimwald",
+      "archetype": "star_signature",
+      "text": "+0|+3 and Tough.",
+      "health": 3,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_hanae",
+      "name": "Tea Ceremony Fan",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hanae",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Tough.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_haru",
+      "name": "Friendship Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_haru",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_hayato",
+      "name": "Rain-Steel Katana",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hayato",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_hekau",
+      "name": "Sphinx Circlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hekau",
+      "archetype": "star_signature",
+      "text": "+1|+2 and SpellShield.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_hettie",
+      "name": "Medicine Satchel",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hettie",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_hisoka",
+      "name": "Kite String",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hisoka",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_hosea",
+      "name": "Conductor's Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hosea",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_hoshi",
+      "name": "Sealing Brush",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hoshi",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_ixa",
+      "name": "Signal Antenna",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ixa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_jed",
+      "name": "Lucky Pan",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_jed",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_kaiden",
+      "name": "Defence Force Badge",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kaiden",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_kenzo",
+      "name": "Gardener's Gloves",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kenzo",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_kessa",
+      "name": "Vat Badge",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kessa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_koharu",
+      "name": "Track Spikes",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_koharu",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_kuroha",
+      "name": "Ninja Mask",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kuroha",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_kyo",
+      "name": "Focus Headband",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kyo",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_linnet",
+      "name": "Pincushion Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_linnet",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_lucan",
+      "name": "Silver Censer",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_lucan",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_mae",
+      "name": "Pearl-Handled Revolver",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_mae",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_mereku",
+      "name": "Jackal Jar",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_mereku",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_morwen",
+      "name": "Velvet Choker",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_morwen",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_nebkhet",
+      "name": "Architect's Rod",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_nebkhet",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Tough.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_nefrekka",
+      "name": "Golden Death Mask",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_nefrekka",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_nell",
+      "name": "Crow Feather Cloak",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_nell",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_nnel",
+      "name": "Spore Sac",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_nnel",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_odessa",
+      "name": "Fang Necklace",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_odessa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_ottilie",
+      "name": "Spirit Locket",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ottilie",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_ourin",
+      "name": "Gilded Hourglass",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ourin",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_oxx",
+      "name": "Void Maw",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_oxx",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Lifesteal.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_pike",
+      "name": "Surgeon's Needle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_pike",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_quorra",
+      "name": "Hull Plating",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_quorra",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Tough.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_reiko",
+      "name": "President's Gavel",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_reiko",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_rin",
+      "name": "Chess Club Pin",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_rin",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_saphiri",
+      "name": "Sun Disk",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_saphiri",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_seskra",
+      "name": "Spore Gland",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_seskra",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_silas",
+      "name": "Gunbelt",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_silas",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_sumi",
+      "name": "Inkstone",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_sumi",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_takharu",
+      "name": "Scarab Amulet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_takharu",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_takumi",
+      "name": "Cockpit Harness",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_takumi",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_teremun",
+      "name": "Crook of Office",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_teremun",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_thale",
+      "name": "Deerstalker",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_thale",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_tokiko",
+      "name": "Pocket Watch",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_tokiko",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_tomoe",
+      "name": "Crane-Feather Blade",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_tomoe",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_tsubaki",
+      "name": "Fox Mask",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_tsubaki",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_ulshen",
+      "name": "Probe Lens",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ulshen",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_velorrun",
+      "name": "Gravity Core",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_velorrun",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_vrell",
+      "name": "Hive Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_vrell",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_wren",
+      "name": "Lasso",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_wren",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    }
+  ]
+}

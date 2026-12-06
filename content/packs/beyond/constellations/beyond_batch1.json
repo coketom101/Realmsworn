@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Faint Signal I",
+          "name": "1 Star: Beacon",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Carrier Wave",
+          "name": "2 Stars: Tuning Shard",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Faint Signal III",
+          "name": "3 Stars: Beacon III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Relay Network",
+          "name": "4 Stars: Overclock",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Landing Lights",
+          "name": "5 Stars: Landing Party",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:descent_beacon"
-            ],
             "powers": [
               "beyond:star_ixa_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ixa",
+                "item": "beyond:sig_ixa"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Ark Answers",
+          "name": "6 Stars: First Contact",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Specimen I",
+          "name": "1 Star: Tractor Beam",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Field Notes",
+          "name": "2 Stars: Specimen Jar",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Specimen III",
+          "name": "3 Stars: Tractor Beam III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Tractor Beam",
+          "name": "4 Stars: Specimen Study",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Containment Field",
+          "name": "5 Stars: Abduction Crew",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:collectors_beam"
-            ],
             "powers": [
               "beyond:star_quorra_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:quorra",
+                "item": "beyond:sig_quorra"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Grand Collection",
+          "name": "6 Stars: Mothership",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Hatch I",
+          "name": "1 Star: Spore Bloom",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Hardy Strain",
+          "name": "2 Stars: Rapid Evolution",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Hatch III",
+          "name": "3 Stars: Spore Bloom III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Contagious Genes",
+          "name": "4 Stars: Adaptive Swarm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Spore Cloud",
+          "name": "5 Stars: Natural Selection",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:hive_sire"
-            ],
             "powers": [
               "beyond:star_nnel_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:nnel",
+                "item": "beyond:sig_nnel"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Perfect Organism",
+          "name": "6 Stars: Apex Organism",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -735,7 +744,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Wet Stone I",
+          "name": "1 Star: Sheathed Blade",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -752,7 +761,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Patient Guard",
+          "name": "2 Stars: Rain Ronin",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -772,7 +781,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Wet Stone III",
+          "name": "3 Stars: Sheathed Blade III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -793,7 +802,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Second Cut",
+          "name": "4 Stars: Way of the Blade",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -819,7 +828,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Still Water",
+          "name": "5 Stars: Ronin Code",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -832,17 +841,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:dojo_of_still_rain"
-            ],
             "powers": [
               "beyond:star_hayato_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hayato",
+                "item": "beyond:sig_hayato"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Iaijutsu",
+          "name": "6 Stars: Perfect Counter",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -977,7 +989,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Bloom I",
+          "name": "1 Star: Spring Breeze",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -994,7 +1006,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Petal Rain",
+          "name": "2 Stars: Garden Wind",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1014,7 +1026,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Bloom III",
+          "name": "3 Stars: Spring Breeze III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1035,7 +1047,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Hanami",
+          "name": "4 Stars: Petal Storm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1061,7 +1073,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Sakura Storm",
+          "name": "5 Stars: Spirit Garden",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1074,17 +1086,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:moon_viewing_pavilion"
-            ],
             "powers": [
               "beyond:star_chiyo_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:chiyo",
+                "item": "beyond:sig_chiyo"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Thousand Petals",
+          "name": "6 Stars: Endless Spring",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1220,7 +1235,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Silent Steps I",
+          "name": "1 Star: Shadow Step",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1237,7 +1252,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Patient Shadows",
+          "name": "2 Stars: Vanishing Smoke",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1257,7 +1272,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Silent Steps III",
+          "name": "3 Stars: Shadow Step III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1278,7 +1293,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Taste of Blood",
+          "name": "4 Stars: Night Raid",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1304,7 +1319,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Cloak of Night",
+          "name": "5 Stars: Hidden Clan",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1317,17 +1332,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:night_watch_ambusher"
-            ],
             "powers": [
               "beyond:star_kuroha_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:kuroha",
+                "item": "beyond:sig_kuroha"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Killing Moon",
+          "name": "6 Stars: Thousand Cuts",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1462,7 +1480,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Page I",
+          "name": "1 Star: Talisman Practice",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1479,7 +1497,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Bookmark",
+          "name": "2 Stars: Binding Circle",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1499,7 +1517,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Page III",
+          "name": "3 Stars: Talisman Practice III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1520,7 +1538,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Study Hall",
+          "name": "4 Stars: Grand Seal",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1546,7 +1564,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Open the Book",
+          "name": "5 Stars: Shrine Club",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1559,17 +1577,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:library_golem"
-            ],
             "powers": [
               "beyond:star_hoshi_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hoshi",
+                "item": "beyond:sig_hoshi"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Grand Seal",
+          "name": "6 Stars: Seal of Ages",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1704,7 +1725,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: New Friend I",
+          "name": "1 Star: Study Group",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1721,7 +1742,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Lunch Together",
+          "name": "2 Stars: Rooftop Promise",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1741,7 +1762,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: New Friend III",
+          "name": "3 Stars: Study Group III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1762,7 +1783,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Transfer Day",
+          "name": "4 Stars: Kindred Spirits",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1788,7 +1809,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Study Group",
+          "name": "5 Stars: Homeroom",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1801,17 +1822,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:rival_turned_friend"
-            ],
             "powers": [
               "beyond:star_haru_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:haru",
+                "item": "beyond:sig_haru"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Power of Friendship",
+          "name": "6 Stars: Graduation Day",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1947,7 +1971,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Morning Bell I",
+          "name": "1 Star: Signal Flare",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1964,7 +1988,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Inner Light",
+          "name": "2 Stars: Light Signal",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1984,7 +2008,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Morning Bell III",
+          "name": "3 Stars: Signal Flare III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2005,7 +2029,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Sunrise Patrol",
+          "name": "4 Stars: Giant Stride",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -2031,7 +2055,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Burning Heart",
+          "name": "5 Stars: Defence Force",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -2044,17 +2068,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:dawn_observatory"
-            ],
             "powers": [
               "beyond:star_kaiden_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:kaiden",
+                "item": "beyond:sig_kaiden"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Ultra Formation",
+          "name": "6 Stars: Titan Protocol",
           "kind": "star",
           "star": 6,
           "x": 5,

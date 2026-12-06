@@ -15,7 +15,7 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
-const TABS = [["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"], ["gameplan", "Gameplan"]]
+const TABS = [["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"], ["deck", "Deck"], ["gameplan", "Gameplan"]]
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
@@ -156,6 +156,8 @@ func show():
 			menus._marks_tab(body, id)
 		"gameplan":
 			menus._gameplan_tab(body, id)
+		"deck":
+			menus.starting_deck_view(body, id, Vector2(108, 150))
 		_:
 			menus._relic_tab(body, id)
 	_footer(col)

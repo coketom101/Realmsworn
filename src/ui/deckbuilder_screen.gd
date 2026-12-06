@@ -595,11 +595,13 @@ func add_card(id):
 	else:
 		rules.add(id)
 		note = ""
+		ui.sfx("card_add")
 	_changed(id)
 
 func remove_card(id):
 	rules.remove(id)
 	note = ""
+	ui.sfx("card_remove")
 	_changed(id)
 
 # Only the deck side and the card's badge are redrawn, so the pool keeps its scroll position.

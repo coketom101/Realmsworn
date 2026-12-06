@@ -21,7 +21,7 @@ const UI_NAMES = ["hover", "flip", "round", "vs_whoosh", "vs_impact", "dial", "r
 # resolve (a spell resolves), explode (a Nexus destroyed), sweat (a unit left on 1 health), flex (a big boost);
 # tab, back and confirm for menus.
 const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "resolve", "explode", "sweat", "flex",
-	"tab", "back", "confirm"]
+	"tab", "back", "confirm", "toggle", "open", "pick", "screen", "card_add", "card_remove"]
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
 	"heal": "level_up", "buy": "click", "map_move": "click"}
@@ -287,6 +287,18 @@ static func samples(name) -> PackedFloat32Array:
 			out = _tone(0.22, func(t): return rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.22)) * 0.14 + sin(TAU * (700.0 - 900.0 * t) * t) * exp(-t * 18.0) * 0.12)
 		"confirm":    # starting or saving: a warm, open two-note chord
 			out = _bell([523.25, 783.99], 0.04, 0.6, 5.0)
+		"toggle":     # a switch flipped: a small two-step click
+			out = _tone(0.09, func(t): return (sin(TAU * 1500.0 * t) * exp(-t * 140.0) + sin(TAU * 2100.0 * max(0.0, t - 0.035)) * exp(-max(0.0, t - 0.035) * 140.0) * float(t >= 0.035)) * 0.22)
+		"open":       # a list opening: a soft upward flick of air
+			out = _tone(0.16, func(t): return rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.16)) * 0.1 + sin(TAU * (900.0 + 1200.0 * t) * t) * exp(-t * 20.0) * 0.08)
+		"pick":       # picking from a list: a light glassy tap
+			out = _tone(0.18, func(t): return (sin(TAU * 1760.0 * t) * 0.14 + sin(TAU * 2640.0 * t) * 0.05) * exp(-t * 22.0) * min(1.0, t * 800.0))
+		"screen":     # a new screen: a low soft swell, barely there
+			out = _tone(0.5, func(t): return (sin(TAU * 220.0 * t) * 0.07 + sin(TAU * 330.0 * t) * 0.05) * sin(PI * min(1.0, t / 0.5)) + rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.5)) * 0.025)
+		"card_add":   # a card into a deck: a quick slide that lands on a bright tick
+			out = _tone(0.2, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.16 + sin(TAU * 1318.5 * t) * exp(-max(0.0, t - 0.06) * 18.0) * 0.12 * float(t >= 0.06))
+		"card_remove":# a card out of a deck: the same slide, falling away
+			out = _tone(0.2, func(t): return rng.randf_range(-1, 1) * exp(-t * 26.0) * 0.14 + sin(TAU * (700.0 - 600.0 * t) * t) * exp(-t * 14.0) * 0.1)
 		# keyword moments
 		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
 			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)

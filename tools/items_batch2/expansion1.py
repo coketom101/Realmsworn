@@ -9,6 +9,18 @@ def I(*a, **k):
     return item(P, *a, **k)
 
 
+SIGILS = ["blood", "ward", "ember", "tide", "crown", "star", "ash"]
+
+
+def mark_sigil():
+    """Orrin's Door: mark a random sigil that isn't set yet (as a Wet Ink does; nothing when it is full)."""
+    opts = []
+    for s in SIGILS:
+        free = [cmp({"counter": "sigil_" + s}, "<=", 1)]
+        opts.append([dict(counter("marks"), conditions=free), dict(counter("sigil_" + s), conditions=free)])
+    return op("choose_random", options=opts)
+
+
 def champ(cid):
     return ["expansion1:champ_" + cid]
 
@@ -21,9 +33,9 @@ def items():
         I("twin_lockets", "Twin Lockets", "rare", U, "When I block: Add 1 Guard. When I strike the enemy Nexus, add 1 Hunt.",
           "two silver lockets on one chain, one with a shield and one with an arrow", "bulwark", champions=champ("twins"),
           abilities=[ab("on_block", counter("guard")), ab("on_nexus_strike", counter("hunt"))]),
-        I("sigil_chalk", "Sigil Chalk", "rare", S, "Also heal your Nexus 1 and grant your champions +1|+0.",
+        I("sigil_chalk", "Sigil Chalk", "rare", S, "Also mark a random sigil on the Door.",
           "a stick of glowing chalk beside a door marked with seven sigils", "spells", champions=champ("orrin"),
-          effects=[heal("own_nexus", 1), buff("ally_champions", 1, 0)]),
+          effects=[mark_sigil()]),
         I("repayment_seal", "Repayment Seal", "rare", U, "+1|+0, Challenger.",
           "a wax seal stamped 'paid' over a blood-red contract", "assault", champions=champ("severine"),
           power=1, keywords=["challenger"]),

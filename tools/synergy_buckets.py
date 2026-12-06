@@ -102,7 +102,7 @@ TABLE = {
     "beyond:champ_hayato": ["bulwark", "assault"],
     "beyond:champ_chiyo": ["swarm", "death"],
     "beyond:champ_kuroha": ["evasion", "removal"],
-    "beyond:champ_hoshi": ["lockdown", "engine"],
+    "beyond:champ_hoshi": ["removal", "engine"],
     "beyond:champ_haru": ["swarm", "empower"],
     "beyond:champ_kaiden": ["spells", "death"],
     "beyond:champ_koharu": ["assault", "empower"],

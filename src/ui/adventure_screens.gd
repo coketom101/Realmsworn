@@ -795,7 +795,7 @@ func show_reward():
 	var parts = _layout("Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
-	var prompts = {"card": "Choose a card: %d copies join your deck." % AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
+	var prompts = {"card": "Choose a card: %d copies join your deck. Units come with an item." % AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
 		"item": "Choose an item. It stays on that card for the rest of this adventure.",
 		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
@@ -930,12 +930,13 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
 			continue
-		var info = ui._card_info(arrival(id)) if is_card else power_info(id)
+		var unit_item = run().offer_unit_item(id) if is_card and run() != null else ""
+		var info = ui._card_info(arrival(id, unit_item)) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
 		var fits = synergy_names(id) if is_card else ""
 		if fits != "":
 			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
-		var note = arrival_note(id) if is_card else ""
+		var note = arrival_note(id, unit_item) if is_card else ""
 		if note != "":
 			detail = "%s\n\n%s" % [note, detail]
 		var b = ui._card_widget(row, info, "playable", card, false, _on_reward.bind(i), detail)
@@ -947,15 +948,16 @@ func _build_reward_row(parent, offer, scale, wrap):
 	_settle_labels(row)
 	return row
 
-# An offered card as it will join the deck: bonus stars (Discovery Star) may put items on gained cards.
-func arrival(card_id) -> String:
+# An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
+# already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.
+func arrival(card_id, extra = "") -> String:
 	if run() == null:
 		return card_id
-	return StarEffects.on_acquire(db(), card_id, run().state.get("acquire_items", []))
+	return run().arriving_card(card_id, [extra])
 
-# "Arrives with X (text)" for each item a bonus star adds to an offered card ("" when none).
-func arrival_note(card_id) -> String:
-	var with = arrival(card_id)
+# "Arrives with X (text)" for each item an offered card arrives with ("" when none).
+func arrival_note(card_id, extra = "") -> String:
+	var with = arrival(card_id, extra)
 	if with == card_id:
 		return ""
 	var lines = []
@@ -1550,11 +1552,11 @@ func _build_wares(parent, offer, scale, wrap):
 			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			if scale >= 0.9:
 				ui._add_label(col, " ", 12)
-			var info = ui._card_info(arrival(item["id"])) if is_card else power_info(item["id"])
+			var info = ui._card_info(arrival(item["id"], str(item.get("unit_item", "")))) if is_card else power_info(item["id"])
 			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
 			if fits != "":
 				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
-			var note = arrival_note(item["id"]) if is_card else ""
+			var note = arrival_note(item["id"], str(item.get("unit_item", ""))) if is_card else ""
 			if note != "":
 				detail = "%s\n\n%s" % [note, detail]
 			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)

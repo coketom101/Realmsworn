@@ -376,7 +376,7 @@ func draft_pick(index):
 	if state["status"] != "draft" or index < 0 or index >= state["draft"]["options"].size():
 		return false
 	var id = state["draft"]["options"][index]
-	state["deck"].append(_star_item_card(id))
+	_join_deck(id)
 	state["draft"]["left"] = int(state["draft"]["left"]) - 1
 	state["draft"]["picked"] = int(state["draft"].get("picked", 0)) + 1
 	if state["draft"]["left"] <= 0 or _draft_pool().is_empty():
@@ -586,6 +586,8 @@ func _grant(reward):
 				state["offer"]["target"] = target
 			if choose == "upgrade":
 				state["offer"]["versions"] = _versions
+			if choose in ["card", "loot"]:
+				state["offer"]["unit_items"] = _roll_unit_items(options, "reward")
 			if choose == "champion":
 				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS)) + perk("support_item_bonus")
 				state["offer"]["support_items"] = _roll_support_items(options, state["offer"]["items_per_card"])
@@ -1254,6 +1256,8 @@ func reroll():
 	if fresh.is_empty():
 		return false
 	offer["options"] = fresh
+	if offer["kind"] in ["card", "loot"]:
+		offer["unit_items"] = _roll_unit_items(fresh, "reroll%d" % int(state["stats"].get("rerolls_used", 0)))
 	if offer["kind"] == "champion":
 		offer["support_items"] = _roll_support_items(fresh, int(offer.get("items_per_card", 0)))
 	state["rerolls"] = int(state["rerolls"]) - 1
@@ -1310,7 +1314,7 @@ func _add_support(champ_id, copies, items = []):
 					state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
 				todo.remove_at(i)
 				break
-		state["deck"].append(id)
+		_join_deck(id)
 	state["supports"] = state.get("supports", []) + [champ_id]
 	_log("Support champion joined: " + db.champions[champ_id]["name"])
 
@@ -1717,7 +1721,7 @@ func item_targets(item_id, target = ""):
 # Puts an item on the card at deck_index. `expected` guards against the deck having changed since the offer.
 func _apply_item(deck_index, item_id, expected = ""):
 	if expected != "" and (deck_index >= state["deck"].size() or state["deck"][deck_index] != expected):
-		deck_index = state["deck"].find(expected)
+		deck_index = deck_index_of(expected)
 	if deck_index < 0 or deck_index >= state["deck"].size():
 		return false
 	var old = state["deck"][deck_index]
@@ -1725,11 +1729,10 @@ func _apply_item(deck_index, item_id, expected = ""):
 	if id == "":
 		return false
 	state["deck"][deck_index] = id
-	# Reward profile "item_scope": "all_copies" puts the item on every copy of that card (main sets it per run).
-	if state.get("item_scope", "card") == "all_copies":
-		for i in range(state["deck"].size()):
-			if state["deck"][i] == old:
-				state["deck"][i] = id
+	# Items go on every copy of that card (reward profile "item_scope", "all_copies" by default since 2026-12-06,
+	# Thomas: "every copy of same card in your deck should get the items"); "card" keeps them on one copy.
+	if items_on_all_copies():
+		_spread_items(deck_index)
 	state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true
@@ -1976,11 +1979,11 @@ func choose_reward(index):
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
 			for _copy in range(card_copies(id)):
-				_add_card(id)
+				_add_card(id, [offer_unit_item(id)])
 			if db.cards[id].get("loot", false):
 				_claim_loot(id)
 		elif offer["kind"] == "loot":
-			_add_card(id)
+			_add_card(id, [offer_unit_item(id)])
 			_claim_loot(id)
 		elif offer["kind"] == "champion":
 			_add_support(id, int(offer.get("copies", 2)), offer.get("support_items", {}).get(id, []))
@@ -2005,20 +2008,147 @@ const CARD_COPIES = 2
 func card_copies(card_id) -> int:
 	return 1 if db.cards.get(card_id, {}).get("loot", false) else CARD_COPIES
 
-func _add_card(card_id):
-	state["deck"].append(_star_item_card(card_id))
+# `extra_items`: items the card arrives with (a unit's reward item, see roll_unit_item).
+func _add_card(card_id, extra_items = []):
+	_join_deck(card_id, extra_items)
 	state["stats"]["cards_added"] += 1
-	_log("Added card: " + db.cards[card_id]["name"])
+	_log("Added card: " + db.cards[db.base_of(card_id)]["name"])
+
+# Puts a card into the deck as it arrives (arriving_card) and, with items on every copy, gives the copies already
+# there the items it brought. Returns the deck id it joined as.
+func _join_deck(card_id, extra_items = []):
+	var inherited = deck_items(db.base_of(card_id)).size() if items_on_all_copies() else 0
+	var id = arriving_card(card_id, extra_items)
+	var gained = db.items_on(id).size() - db.items_on(card_id).size() - inherited
+	if gained > 0:
+		state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + gained
+	state["deck"].append(id)
+	if items_on_all_copies():
+		_spread_items(state["deck"].size() - 1)
+	return id
+
+# A card as it joins the deck: with items on every copy it first takes the items its copies already wear (the
+# starting deck's level and star items, items found earlier), then `extra_items` (the reward item of a unit) and the
+# items the run's bonus stars put on cards of their bucket (state "acquire_items"). Items that do not fit are skipped.
+func arriving_card(card_id, extra_items = []) -> String:
+	var id = card_id
+	if items_on_all_copies():
+		for it in deck_items(db.base_of(card_id)):
+			id = _with_item_or_same(id, it)
+	for it in extra_items:
+		if str(it) != "":
+			id = _with_item_or_same(id, str(it))
+	return _star_item_card(id)
+
+func _with_item_or_same(card_id, item_id):
+	if not db.items.has(item_id) or db.why_no_item(card_id, item_id) != "":
+		return card_id
+	var with = db.with_item(card_id, item_id)
+	return with if with != "" else card_id
 
 # A gained card with the items the run's bonus stars put on cards of their bucket (state "acquire_items").
 func _star_item_card(card_id):
 	var entries = state.get("acquire_items", [])
 	if entries.is_empty():
 		return card_id
-	var id = StarEffects.on_acquire(db, card_id, entries)
-	if id != card_id:
-		state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + db.items_on(id).size() - db.items_on(card_id).size()
-	return id
+	return StarEffects.on_acquire(db, card_id, entries)
+
+# Items on one card go on every copy (reward profile "item_scope"; the default is "all_copies").
+func items_on_all_copies() -> bool:
+	return str(state.get("item_scope", "all_copies")) == "all_copies"
+
+# The items the deck's copies of a card wear: those of the copy with the most items (first such copy). Trader
+# burdens stay on the copy that came with one.
+func deck_items(base_id) -> Array:
+	var best = []
+	for id in state.get("deck", []):
+		if db.base_of(id) != base_id:
+			continue
+		var list = db.items_on(id).filter(func(it): return _follows_copies(it))
+		if list.size() > best.size():
+			best = list
+	return best
+
+func _follows_copies(item_id) -> bool:
+	return str(db.items.get(item_id, {}).get("archetype", "")) != "burden"
+
+# Gives every other copy of the card at deck_index the items it wears that they lack (where they fit).
+func _spread_items(deck_index):
+	var deck = state["deck"]
+	var source = deck[deck_index]
+	var base = db.base_of(source)
+	for i in range(deck.size()):
+		if i == deck_index or db.base_of(deck[i]) != base or deck[i] == source:
+			continue
+		var id = deck[i]
+		for it in db.items_on(source):
+			if not db.items_on(id).has(it) and _follows_copies(it):
+				id = _with_item_or_same(id, it)
+		deck[i] = id
+
+# Where a card sits in the deck: the exact id, else (items on every copy) a copy of the same card, else -1.
+func deck_index_of(card_id) -> int:
+	var at = state["deck"].find(card_id)
+	if at >= 0 or not items_on_all_copies():
+		return at
+	var base = db.base_of(card_id)
+	for i in range(state["deck"].size()):
+		if db.base_of(state["deck"][i]) == base:
+			return i
+	return -1
+
+# ---------- reward units come armed (Thomas, 2026-12-06) ----------
+# A unit offered as a card reward, boss loot or a shop ware arrives with one random card item of its own rarity
+# (common card -> common item, rare -> rare, ...; the nearest rarity below, then above, when none of its own fits).
+# Items follow the item offer rules (never upgrade/burden/bonus-star/signature items, champion-only items only in
+# that champion's runs, synergy weights). Rolled from a hash of the run seed, the stop and the card, so offers keep
+# the run's own random stream untouched. "" when the card is not a unit or no item fits.
+func roll_unit_item(card_id, salt = "") -> String:
+	var c = db.cards.get(card_id, {})
+	if c.get("type", "") != "unit" or c.get("champion", false):
+		return ""
+	var fits = []
+	for i in _pool("item", ""):
+		if db.items.has(i) and item_offered(i) and why_no_item_offer(i) == "" and db.why_no_item(card_id, i) == "":
+			fits.append(i)
+	if fits.is_empty():
+		return ""
+	var want = int(RARITY_RANK.get(str(c.get("rarity", "common")), 0))
+	var order = [want]
+	for r in range(want - 1, -1, -1):
+		order.append(r)
+	for r in range(want + 1, RARITY_RANK.size()):
+		order.append(r)
+	var roll = Rng.new(hash("%d|%d|%s|%s|%s|unit_item" % [int(state.get("seed", 0)), int(state.get("floor", 1)),
+		str(state.get("node", "")), str(salt), str(card_id)]) & 0x7fffffff | 1)
+	var flat = {"common": 1, "rare": 1, "epic": 1, "legendary": 1}
+	for r in order:
+		var tier = fits.filter(func(i): return int(RARITY_RANK.get(str(db.items[i].get("rarity", "common")), 0)) == r)
+		if tier.is_empty():
+			continue
+		var total = 0
+		for i in tier:
+			total += item_weight(i, flat)
+		var pick = roll.next_int(max(1, total))
+		for i in tier:
+			pick -= item_weight(i, flat)
+			if pick < 0:
+				return i
+		return tier[0]
+	return ""
+
+# {card id: item id} for the units among offered cards.
+func _roll_unit_items(card_ids, salt = "") -> Dictionary:
+	var out = {}
+	for id in card_ids:
+		var it = roll_unit_item(id, salt)
+		if it != "":
+			out[id] = it
+	return out
+
+# The item an offered card of the open reward arrives with ("" when none).
+func offer_unit_item(card_id) -> String:
+	return str(state.get("offer", {}).get("unit_items", {}).get(card_id, ""))
 
 func perk(name) -> int:
 	return StarEffects.perk(state.get("perks", {}), name)
@@ -2042,7 +2172,11 @@ func _make_shop(cfg, mult = 1.0):
 		for k in prices:
 			prices[k] = max(1, int(round(float(prices[k]) * mult)))
 	for id in _roll_choices("card", int(cfg.get("cards", 3)), cfg.get("card_pool", "")):
-		items.append({"kind": "card", "id": id, "price": _card_price(id, prices), "sold": false})
+		var ware = {"kind": "card", "id": id, "price": _card_price(id, prices), "sold": false}
+		var unit_item = roll_unit_item(id, "shop")
+		if unit_item != "":
+			ware["unit_item"] = unit_item   # units come with an item of their rarity
+		items.append(ware)
 	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
 		var rarity = db.powers[id].get("rarity", "common")
 		items.append({"kind": "power", "id": id, "price": int(prices.get("power_" + rarity, 40)), "sold": false})
@@ -2068,7 +2202,7 @@ func why_cannot_buy(index):
 		return "No such item."
 	if items[index]["sold"]:
 		return "Already bought."
-	if items[index]["kind"] in ["item", "upgrade"] and not state["deck"].has(items[index]["card"]):
+	if items[index]["kind"] in ["item", "upgrade"] and deck_index_of(items[index]["card"]) < 0:
 		return "That card is no longer in your deck."
 	if state["gold"] < items[index]["price"]:
 		return "Not enough gold."
@@ -2085,7 +2219,7 @@ func buy(index, version = 0):
 	item["sold"] = true
 	if item["kind"] == "card":
 		for _copy in range(card_copies(item["id"])):
-			_add_card(item["id"])
+			_add_card(item["id"], [str(item.get("unit_item", ""))])
 	elif item["kind"] == "item":
 		_apply_item(int(item["index"]), item["id"], item["card"])
 	elif item["kind"] == "upgrade":

@@ -86,13 +86,13 @@ func test_item_scope_all_copies():
 			item = iid
 			break
 	var copies = deck.count(dup)
+	run.state["item_scope"] = "card"
 	run._apply_item(deck.find(dup), item, dup)
-	check(run.state["deck"].count(dup) == copies - 1, "by default an item goes on one copy")
+	check(run.state["deck"].count(dup) == copies - 1, "with item_scope card an item goes on one copy")
 	var run2 = AdventureRun.new(db)
 	run2.start("base:adv_frostmere", CHAMP, 3)
-	run2.state["item_scope"] = "all_copies"
 	run2._apply_item(run2.state["deck"].find(dup), item, dup)
-	check(run2.state["deck"].count(dup) == 0 and run2.state["deck"].count(db.with_item(dup, item)) == copies, "with all_copies every copy gets it")
+	check(run2.state["deck"].count(dup) == 0 and run2.state["deck"].count(db.with_item(dup, item)) == copies, "by default (all_copies) every copy gets it")
 	completed = true
 
 func test_revive_full_health():

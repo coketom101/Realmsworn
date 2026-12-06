@@ -7,7 +7,8 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 
 func test_boss_loot_has_pictures():
 	var n = 0
-	for id in db.cards:
+	# content cards only: the shared db also holds derived cards (hand changes, items) that earlier suites built
+	for id in db.content_card_ids():
 		if db.cards[id].get("loot", false):
 			n += 1
 			check(ArtFolder.find("cards", id) != "", id + " has a picture")

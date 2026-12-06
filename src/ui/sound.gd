@@ -8,6 +8,9 @@ extends Node
 
 const RATE = 22050
 const NAMES = ["click", "draw", "play", "summon", "spell", "attack", "hit", "nexus", "death", "level_up", "victory", "defeat"]
+# Keyword moments (keyword_moments.gd): always made in code, so they add nothing to the download.
+const KW_NAMES = ["kw_glass", "kw_rune", "kw_clang", "kw_boom", "kw_drain", "kw_whoosh", "kw_roar", "kw_heal",
+	"kw_soul", "kw_frost", "kw_stun", "kw_pop"]
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
 	"heal": "level_up", "buy": "click", "map_move": "click"}
@@ -104,7 +107,7 @@ func stream_for(name) -> Variant:
 			_streams[f] = load(path) if ResourceLoader.exists(path) else null
 		if _streams[f] != null:
 			return _streams[f]
-	var gen = name if NAMES.has(name) else FALLBACK.get(name, "")
+	var gen = name if NAMES.has(name) or KW_NAMES.has(name) else FALLBACK.get(name, "")
 	if gen == "":
 		return null
 	if not _cache.has(gen):
@@ -221,6 +224,31 @@ static func samples(name) -> PackedFloat32Array:
 			out = _bell([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.12, 1.3, 3.0)
 		"defeat":
 			out = _bell([392.0, 311.13, 261.63, 196.0], 0.18, 1.3, 2.5)
+		# keyword moments
+		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
+			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)
+		"kw_rune":    # SpellShield: a shimmering chord that swells and fades
+			out = _bell([987.77, 1244.5, 1479.98], 0.03, 0.6, 5.0)
+		"kw_clang":   # Tough, Formidable: struck metal (inharmonic partials)
+			out = _tone(0.4, func(t): return (sin(TAU * 420.0 * t) * 0.3 + sin(TAU * 1130.0 * t) * 0.2 + sin(TAU * 1870.0 * t) * 0.12) * exp(-t * 11.0) + rng.randf_range(-1, 1) * exp(-t * 90.0) * 0.3)
+		"kw_boom":    # Overwhelm, Impact: a deep thump that punches through
+			out = _tone(0.45, func(t): return sin(TAU * (60.0 - 30.0 * t) * t) * exp(-t * 8.0) * 0.95 + rng.randf_range(-1, 1) * exp(-t * 35.0) * 0.35)
+		"kw_drain":   # Lifesteal: a rising, breathy sweep
+			out = _tone(0.5, func(t): return sin(TAU * (220.0 + 700.0 * t) * t) * sin(PI * t / 0.5) * 0.3 + rng.randf_range(-1, 1) * sin(PI * t / 0.5) * 0.08)
+		"kw_whoosh":  # Quick Attack, Double Attack: a fast swish of air
+			out = _tone(0.25, func(t): return rng.randf_range(-1, 1) * sin(PI * t / 0.25) * (0.35 + 0.25 * sin(TAU * 18.0 * t)))
+		"kw_roar":    # Fury: a low growl
+			out = _tone(0.55, func(t): return (sin(TAU * 85.0 * t) + 0.5 * sin(TAU * 127.0 * t)) * (0.5 + 0.5 * sin(TAU * 23.0 * t)) * min(1.0, t * 20.0) * exp(-t * 4.0) * 0.45 + rng.randf_range(-1, 1) * exp(-t * 6.0) * 0.12)
+		"kw_heal":    # Regeneration: a soft rising chime
+			out = _bell([523.25, 783.99, 1046.5], 0.07, 0.6, 5.0)
+		"kw_soul":    # Last Breath, Deathless, Ephemeral: an airy falling bell
+			out = _bell([1174.66, 880.0, 659.25], 0.1, 0.8, 3.5)
+		"kw_frost":   # Frostbite: crackling ice
+			out = _tone(0.4, func(t): return rng.randf_range(-1, 1) * (0.5 if rng.randf() < 0.08 else 0.06) * exp(-t * 6.0) + sin(TAU * 3100.0 * t) * exp(-t * 12.0) * 0.08)
+		"kw_stun":    # Stun: little twinkling stars
+			out = _bell([1568.0, 2093.0, 1568.0, 2093.0], 0.06, 0.5, 7.0)
+		"kw_pop":     # any keyword ability going off: a short bright pop
+			out = _tone(0.16, func(t): return sin(TAU * (520.0 + 900.0 * t) * t) * exp(-t * 22.0) * 0.5 + rng.randf_range(-1, 1) * exp(-t * 120.0) * 0.15)
 	return out
 
 static func _tone(seconds, f) -> PackedFloat32Array:

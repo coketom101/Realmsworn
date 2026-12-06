@@ -98,6 +98,7 @@ func _draw():
 		"nexus":
 			_draw_planet(Vector2(44, size.y / 2), 34)
 			_draw_nexus_shape(Vector2(44, size.y / 2), 34)
+			_draw_cracks(Vector2(44, size.y / 2), 34)
 			var s = str(value)
 			var fs = int(40 * (1.0 + 0.4 * pop))
 			var pos = Vector2(92, size.y / 2 + font.get_ascent(fs) * 0.38)
@@ -169,6 +170,32 @@ func _draw():
 			var base_y = fs * 0.86
 			draw_string_outline(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6 + fs / 14, Color.BLACK)
 			draw_string(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)
+
+# How cracked a Nexus looks: none above three quarters of its health, then more cracks as it falls (0..1).
+static func crack_level(health, max_health) -> float:
+	var frac = clamp(float(health) / max(1, max_health), 0.0, 1.0)
+	return clamp((0.75 - frac) / 0.65, 0.0, 1.0)
+
+# Cracks across the Nexus that spread as it loses health, glowing hot when it is nearly gone.
+func _draw_cracks(c, r):
+	var k = crack_level(value, max_value)
+	if k <= 0.0:
+		return
+	var rng = RandomNumberGenerator.new()
+	rng.seed = 991 if enemy else 523
+	var hot = Color(1.0, 0.45, 0.25, 0.35 + 0.5 * k)
+	var lines = 2 + int(k * 5)
+	for i in range(lines):
+		var a = rng.randf() * TAU
+		var p = c + Vector2(cos(a), sin(a)) * r * rng.randf_range(0.85, 1.0)
+		var dir = (c - p).normalized().rotated(rng.randf_range(-0.5, 0.5))
+		var reach = r * rng.randf_range(0.35, 0.9) * (0.5 + 0.5 * k)
+		var pts = PackedVector2Array([p])
+		for j in range(4):
+			p += dir.rotated(rng.randf_range(-0.6, 0.6)) * reach / 4.0
+			pts.append(p)
+		draw_polyline(pts, Color(0, 0, 0, 0.55), 3.0, true)
+		draw_polyline(pts, hot if k > 0.6 else Color(1, 1, 1, 0.35 + 0.3 * k), 1.2, true)
 
 # The Nexus style drawn over the planet: a sun's corona, a crystal's facets or an orbiting ring.
 func _draw_nexus_shape(c, r):

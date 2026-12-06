@@ -2205,6 +2205,9 @@ func _resolve_events():
 		used["round"] += 1
 		used["game"] += 1
 		uses[ev["key"]] = used
+		if str(ev["key"]).begins_with("k%d:" % int(ev["ctx"].get("source", -1))):
+			# a keyword's own ability goes off: the battle screen pops the keyword on the unit (fx is UI-only)
+			fx.append({"t": "keyword", "uid": ev["ctx"]["source"], "kw": adv_key.substr(0, adv_key.rfind(":"))})
 		Effects.run_list(self, ability["effects"], ev["ctx"])
 	events.clear()
 	_resolving = false

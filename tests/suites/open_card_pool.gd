@@ -31,6 +31,10 @@ func test_reward_pool_cards_join_every_adventure():
 		if (c.get("reward_pool", false) or c.get("support_of", "") == "base:champ_veyra") and not listed.has(id) \
 				and not c.get("token", false) and not c.get("loot", false):
 			extra += 1
+	for id in d.champions["base:champ_veyra"].get("reward_cards", []):
+		var c = d.cards[id]
+		if not listed.has(id) and not c.get("reward_pool", false) and c.get("support_of", "") != "base:champ_veyra":
+			extra += 1
 	check(listed.all(func(x): return pool.has(x)), "the listed pool is kept as it is")
 	check(pool.size() == listed.size() + extra, "plus every open card (%d + %d = %d)" % [listed.size(), extra, pool.size()])
 	check(not run._pool("card", "cards_custom").has("base:test_wide_card"), "named pools stay as listed")
@@ -45,9 +49,9 @@ func test_champion_cards_follow_their_champion():
 	check(run._pool("card", "").has("base:test_orla_card"), "Orla's own card is in her run's pool")
 	var hits = 0
 	for i in range(60):
-		if run._roll_choices("card", 3, "").has("base:test_orla_card"):
+		if not run.champion_cards_in(run._roll_choices("card", 3, "")).is_empty():
 			hits += 1
-	check(hits >= 18 and hits <= 45, "about half the offers hold one of her own cards (%d of 60)" % hits)
+	check(hits >= 18 and hits <= 50, "about half the offers hold one of her own cards (%d of 60)" % hits)
 	run.adventure()["champion_card_chance"] = 0
 	var none = 0
 	for i in range(40):

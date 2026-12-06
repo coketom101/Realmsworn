@@ -35,7 +35,7 @@ func test_beyond13_roster():
 		check(ch.get("region", "") == "The Ashfall Frontier", key + " is from The Ashfall Frontier")
 		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
 		var deck = d.deck_list(ch["starter_deck"])
-		check(deck.size() >= 24 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(ch["signature_relic"]), key + " signature relic")
 		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power")
 		check(stars.size() == 6, key + " has six star powers")

@@ -116,7 +116,7 @@ func test_kettu_idris_ai_tuning():
 	check(g.find_unit(k["uid"])["card"] == "base:kettu_2", "Kettu levels at 9 gems")
 	check(g.power_of(g.find_unit(k["uid"])) == 8, "levelled Kettu is an 8|8")
 	var kd = db.decks["base:starter_kettu"]["cards"]
-	check(kd.get("base:shellback_hermit", 0) == 2 and kd.get("base:deep_rains", 0) == 2 and not kd.has("base:glacier_matriarch"), "Kettu's starter ramps less")
+	check(kd.get("base:shellback_hermit", 0) <= 2 and kd.get("base:deep_rains", 0) <= 2 and not kd.has("base:glacier_matriarch"), "Kettu's starter ramps less")
 	var idd = db.decks["base:starter_idris"]["cards"]
 	check(not idd.has("base:margin_scribbler") and not idd.has("base:blot_out") and idd.get("base:arc_lancer", 0) == 3, "Idris's starter burns fewer pages")
 	completed = true

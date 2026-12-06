@@ -30,7 +30,7 @@ func test_batch4_roster():
 		check(d.champions.has(cid), "champion " + cid)
 		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
 		var deck = d.deck_list(d.champions[cid]["starter_deck"])
-		check(deck.size() >= 28 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(deck.size() >= 18 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
 		var nodes = d.constellations["expansion1:const_" + key]["nodes"]
 		check(nodes.filter(func(n): return n.get("kind") == "star" and not n["effect"].get("powers", []).is_empty()).size() == 6,
@@ -103,16 +103,22 @@ func test_outfit_kept_for_the_adventure():
 	var run = AdventureRun.new(d)
 	run.start(ADV, "expansion1:starter_gilda", 5)
 	var deck_before = run.state["deck"].duplicate()
-	var persist = {"counters": {}, "uses": {}, "outfit": {"base:recruit": "expansion1:item_whetstone_3"}}
+	# a plain unit of Gilda's starting deck (the deck is cut to 20 cards, so it may not hold a Recruit)
+	var unit = ""
+	for id in deck_before:
+		if d.cards[d.base_of(id)]["type"] == "unit" and not d.cards[d.base_of(id)].get("champion", false):
+			unit = d.base_of(id)
+			break
+	var persist = {"counters": {}, "uses": {}, "outfit": {unit: "expansion1:item_whetstone_3"}}
 	runner.skip_stop(run, "boon0")
 	check(run.enter("a1") and run.state["status"] == "combat", "first battle entered")
 	run.finish_combat(0, run.state["nexus"], persist)
-	var with_item = run.state["deck"].filter(func(id): return d.base_of(id) == "base:recruit" and d.items_on(id).has("expansion1:item_whetstone_3"))
+	var with_item = run.state["deck"].filter(func(id): return d.base_of(id) == unit and d.items_on(id).has("expansion1:item_whetstone_3"))
 	check(with_item.size() == 1, "a won battle keeps the best item on one copy of its card")
 	check(run.state["persist"].get("outfit", {}).is_empty(), "kept items are used up")
 	# a lower version of the same ladder never replaces a higher one
 	run.state["status"] = "combat"
-	run.finish_combat(0, run.state["nexus"], {"counters": {}, "uses": {}, "outfit": {"base:recruit": "expansion1:item_whetstone_1"}})
+	run.finish_combat(0, run.state["nexus"], {"counters": {}, "uses": {}, "outfit": {unit: "expansion1:item_whetstone_1"}})
 	check(run.state["deck"].filter(func(id): return d.items_on(id).has("expansion1:item_whetstone_1")).is_empty(), "no downgrade")
 	check(run.state["deck"].size() == deck_before.size(), "deck size unchanged")
 	completed = true

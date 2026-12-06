@@ -2431,3 +2431,17 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
   logged in spend_log.csv; display copies in art/cards.
 - Tests: tests/suites/overhaul_general_cards.gd also plays every support card on a plain board (a Volley opens an
   attack, so the loop confirms blocks); describe.gd names subtype counts.
+
+## Smaller starting decks (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- tools/smaller_decks.py cut all 145 starting decks from 24-40 cards to 20 (122 at exactly 20; 23 keep 21-23 because
+  their champion copies, champion spells and the cards their champion or its level rewards name all stay). Copies of
+  the cards with the most copies go first, generic (shared by many decks) and weaker cards before the champion's own.
+- The 731 cut cards are listed on each champion as `reward_cards`: AdventureRun._pool adds them to the card pool of
+  that champion's runs (main, second or support) and champion_cards_in counts them as its own cards.
+- tools/card_power_pass.py rebuilt the foe copies of the starting decks from the smaller decks (two adventure stops now
+  use base:foe_starter_lio / base:foe_starter_hessa, since the cut starters average over the enemy deck line).
+- Tests that pinned old deck sizes or contents now take 18-23 cards (roster suites, skarn_lio_balance, six_star
+  Kettu); skarn_lio_balance games last past round 6 (was 7); ai_upgrade margin 5 (was 8: 20-card decks leave less
+  room to outplay); take-back test seed 2024 (the first Ashen Road battle ends by round 3-5 now). New suite
+  tests/suites/smaller_decks.gd.
+- Re-run tools/smaller_decks.py (then tools/card_power_pass.py) after anything that rewrites starting decks.

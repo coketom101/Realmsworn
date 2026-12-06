@@ -835,7 +835,7 @@ func apply_settings():
 	apply_edges()
 	apply_cosmetics()
 
-var _window_size_applied = ""
+var _window_size_applied = "-"   # the window size last applied ("-": none yet)
 var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
 var _edge_timer = null
 
@@ -901,23 +901,29 @@ func _apply_window(settings):
 			DisplayServer.window_set_mode(want)
 		# Only once the player picks a size, and then only when it changes (or the window leaves full screen),
 		# so a window resized by hand stays put and tools that size the window themselves are left alone.
-		var key = str(SettingsModel.value(settings, "window_size")) if settings.has("window_size") else ""
+		# The real game opens its window at 1920x1080 (Thomas, 2026-12-06) until a size is picked; tools keep theirs.
+		var key = str(SettingsModel.value(settings, "window_size")) if settings.has("window_size") or owns_window() else ""
 		var size = SettingsModel.parse_size(key)
 		var changed = key != _window_size_applied or now != DisplayServer.WINDOW_MODE_WINDOWED
 		_window_size_applied = key
-		if changed and size != Vector2i.ZERO and now != DisplayServer.WINDOW_MODE_MAXIMIZED and DisplayServer.window_get_size() != size:
+		if changed and size != Vector2i.ZERO and now != DisplayServer.WINDOW_MODE_MAXIMIZED:
 			var screen = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
-			size = Vector2i(min(size.x, screen.size.x), min(size.y, screen.size.y))
-			DisplayServer.window_set_size(size)
-			DisplayServer.window_set_position(screen.position + (screen.size - size) / 2)
+			size = SettingsModel.window_fit(size, screen.size)
+			if DisplayServer.window_get_size() != size:
+				DisplayServer.window_set_size(size)
+				DisplayServer.window_set_position(screen.position + (screen.size - size) / 2)
 	elif now != want:
 		DisplayServer.window_set_mode(want)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if SettingsModel.value(settings, "vsync") else DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = SettingsModel.value(settings, "max_fps")
 	if owns_window():
 		var win = get_window()
+		# Deferred, never inside the signal: size_changed fires in the middle of Godot's own window update
+		# (Window._update_viewport_size), and changing the content scale there let the rest of that update put the
+		# picture back where the old scale had it (squeezed between side bars), while clicks used the new scale. On a
+		# full-screen 1920x1080 PC everything was drawn 10% narrower and 96 px in, so clicks missed (0.40).
 		if not win.size_changed.is_connected(fit_window_shape):
-			win.size_changed.connect(fit_window_shape)
+			win.size_changed.connect(fit_window_shape, CONNECT_DEFERRED)
 		fit_window_shape()
 
 # Fills the PC window whatever its shape (SettingsModel.desktop_fit): wide screens get a wider layout instead of

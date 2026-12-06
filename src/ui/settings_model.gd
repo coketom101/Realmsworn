@@ -27,7 +27,7 @@ const DEFAULTS = {
 	"master_volume": 100, "sfx_volume": 70, "music_volume": 40, "muted": false,
 	"text_size": "normal", "ui_text_size": "normal", "colour_mode": "standard", "reduced_motion": false,
 	"screen_shake": true, "flashes": true, "anim_speed": "normal",
-	"window_mode": "borderless", "window_size": "1280x800", "vsync": true, "max_fps": 0,
+	"window_mode": "borderless", "window_size": "1920x1080", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special",
@@ -89,6 +89,14 @@ static func parse_size(text) -> Vector2i:
 		return Vector2i.ZERO
 	var s = Vector2i(int(parts[0]), int(parts[1]))
 	return s if s.x >= 640 and s.y >= 400 else Vector2i.ZERO
+
+# A window of `want` pixels made to fit a screen whose usable area is `usable` (the taskbar left out), keeping its
+# shape: the window's title bar needs TITLE_BAR more pixels of height. Smaller windows are kept as they are.
+const TITLE_BAR = 48
+static func window_fit(want: Vector2i, usable: Vector2i) -> Vector2i:
+	var room = Vector2(max(640, usable.x), max(400, usable.y - TITLE_BAR))
+	var scale = min(1.0, min(room.x / want.x, room.y / want.y))
+	return Vector2i(int(floor(want.x * scale)), int(floor(want.y * scale)))
 
 # Window sizes that fit on a screen of `screen` pixels (always at least the smallest one).
 static func sizes_for(screen) -> Array:

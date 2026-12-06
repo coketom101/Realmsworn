@@ -16,6 +16,8 @@ makes, its subtypes and keywords, its champion spell) plus its synergy buckets, 
 ERRORS (CI fails, tests/test_kit_audit.py):
     misfit        a star power, signature relic, Mark, signature item or champion item shares nothing with the plan
     deck_drift    fewer than DECK_MIN of the starting deck's non-champion cards fit the plan
+    deck_filler   the starting deck holds plain engine filler (FILLER: Recruit, Shieldbearer, Duelist, Troll...)
+    reward_filler the champion's own reward_cards hold that filler
     support_drift a support card shares nothing with the plan
     bucket_drift  a declared synergy bucket that none of the champion's own cards, spell, stars or deck feed
 WARNINGS (listed with --warnings):
@@ -40,6 +42,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import synergy_buckets as SB  # noqa: E402
 
 DECK_MIN = 0.6
+# Plain engine cards (no text, or the baseline test cards hundreds of tests use): no part of anyone's plan, so they
+# don't belong in a 20-card starting deck or a champion's own reward cards.
+FILLER = {"base:recruit", "base:shieldbearer", "base:duelist", "base:troll", "base:skirmisher"}
+# The baseline test spells and gear are filler too, unless the champion's plan uses them (Orla makes Iron Edges,
+# a spell champion is glad of a cheap Bolt): kept when tied to the plan or in the bucket named here.
+SOFT_FILLER = {"base:bolt": "base:syn_spells", "base:spark": "base:syn_spells", "base:pyre": "base:syn_spells",
+               "base:iron_edge": "base:syn_equipment"}
+
+
+def is_filler(db, plan, card_id):
+    if card_id in FILLER:
+        return True
+    if card_id not in SOFT_FILLER or card_id not in db.cards:
+        return False
+    verdict, _ = plan.fit(hooks_of(db, db.cards[card_id]))
+    return not (verdict == "tied" or SOFT_FILLER[card_id] in plan.declared and verdict == "bucket")
 
 # (champion id, piece key) -> reason. Piece keys: star1..star6, relic, mark3, mark6, sig_item, item:<id>,
 # support:<id>, deck, bucket:<id>.
@@ -83,7 +101,11 @@ GENERIC_COUNTS = {"enemies", "allies", "attackers", "attack_token"}
 # A trigger that answers one of the plan's ops: "when you Forge" fits a champion that Forges.
 TRIGGER_OPS = {"ally_forged": "forge", "enemy_frostbitten": "frostbite", "you_capture": "capture",
                "you_steal": "steal_card", "foreseen": "foresee", "ally_honed": "hone", "ally_grafted": "graft",
-               "card_discarded": "discard"}
+               "card_discarded": "discard", "gambit_pays": "gambit", "mask_shatters": "masquerade",
+               "reflection_shatters": "reflect", "knot_played": "knot", "talisman_rolled": "talisman",
+               "season_turns": "season", "ally_wins_duel": "duel"}
+# Keywords that work as a pair: Vulnerable enemies are what a Challenger champion hunts.
+KEYWORD_PAIRS = {"challenger": {"vulnerable"}, "vulnerable": {"challenger"}}
 # Ops that stand for a bucket the synergy rules don't catch on a power (no card type, odd targets).
 OP_BUCKETS = {"buff_hand": "base:syn_empower", "gain_spell_mana": "base:syn_spells", "refill_mana": "base:syn_giants",
               "reduce_cost": "base:syn_giants", "lose_power": "base:syn_lockdown", "tax": "base:syn_lockdown"}
@@ -331,6 +353,8 @@ class Plan:
             for kw_ in db.cards.get(cid, {}).get("keywords", []) or []:
                 deck_kw[kw_] = deck_kw.get(kw_, 0) + n
         h.keywords |= {kw_ for kw_, n in deck_kw.items() if n >= 3 and kw_ not in GENERIC_KEYWORDS}
+        for kw_ in list(h.keywords):
+            h.keywords |= KEYWORD_PAIRS.get(kw_, set())
         # Keywords whose own rules raise one of the plan's counters belong to the plan (Ilyth levels on Gestate).
         for kid, kd in db.keywords.items():
             if _counters(kd) & h.counters:
@@ -498,6 +522,14 @@ def audit(db, champ):
             fits += n
         else:
             misfits.append(card_id)
+    filler = sorted(c for c in deck if is_filler(db, plan, c))
+    if filler and not allowed("deck"):
+        errors.append(("deck", "deck_filler: the starting deck holds plain filler (%s)" %
+                       ", ".join("%dx %s" % (deck[c], c.split(":")[-1]) for c in filler)))
+    loose_rewards = sorted(c for c in champ.get("reward_cards", []) or [] if is_filler(db, plan, c))
+    if loose_rewards and not allowed("reward_cards"):
+        errors.append(("reward_cards", "reward_filler: reward_cards hold plain filler (%s)" %
+                       ", ".join(c.split(":")[-1] for c in loose_rewards)))
     share = fits / total if total else 1.0
     rows.append(("deck", champ.get("starter_deck"), "%.0f%%" % (share * 100), ",".join(misfits), ""))
     if share < DECK_MIN and not allowed("deck"):

@@ -257,7 +257,7 @@ add("field_surgeon", "Field Surgeon", "common", "economy", ["healing"],
 add("bounty_board", "Bounty Board", "rare", "economy", ["removal"],
     "Gold rewards give 25% more.", [], "a wooden board pinned with wanted posters and a purse of coins",
     run={"gold_percent": 25})
-add("elite_tally", "Elite Tally", "common", "economy", ["assault"],
+add("trophy_tally", "Elite Tally", "common", "economy", ["assault"],
     "After you win an elite fight, gain 30 gold and a reroll.", [],
     "a notched hunting stick with trophy teeth tied to it", after_elite={"gold": 30, "rerolls": 1}, stack=2)
 add("trophy_wall", "Trophy Hall", "rare", "economy", ["bulwark"],

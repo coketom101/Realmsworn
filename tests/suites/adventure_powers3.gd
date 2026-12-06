@@ -158,7 +158,7 @@ func test_run_shaping_powers():
 	run._grant({"gold": 40})
 	check(run.state["gold"] == gold + 50, "Bounty Board: 40 gold pays 50 (got %d)" % (run.state["gold"] - gold))
 	# Elite and boss pay.
-	run.state["powers"].append("base:power_elite_tally")
+	run.state["powers"].append("base:power_trophy_tally")
 	run.state["powers"].append("base:power_kings_ransom")
 	run.state["node"] = _node_of(run, "elite")
 	run.state["status"] = "combat"

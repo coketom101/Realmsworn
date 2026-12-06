@@ -19,6 +19,7 @@ const CHOICES = {
 	"edge_margin": [["auto", "Automatic"], ["off", "None"], ["small", "Small"], ["medium", "Medium"], ["large", "Large"]],
 	"enemy_strength": [["much_weaker", "Much weaker (70%)"], ["weaker", "Weaker (85%)"], ["printed", "As printed"]],
 	"battle_speed": [["1x", "1x"], ["2x", "2x"], ["3x", "3x"]],
+	"card_motion": [["all", "Every card"], ["special", "Champions and rare cards"], ["off", "Off"]],
 }
 
 const DEFAULTS = {
@@ -28,7 +29,7 @@ const DEFAULTS = {
 	"window_mode": "borderless", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
-	"auto_pass": true, "auto_continue": true, "lane_text": false,
+	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -48,7 +49,7 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted"],
-	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin"],
+	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
 	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text"],

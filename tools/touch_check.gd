@@ -85,13 +85,20 @@ func _process(_delta):
 			touch(card.get_global_rect().get_center(), true)
 			wait_until = frame + 45   # ~0.75 s at 60 fps: past LONG_PRESS
 		2:
+			check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "a long-press shows the enlarged card")
+			shot("touch_battle.png")
 			touch(card.get_global_rect().get_center(), false)
 			wait_until = frame + 3
 		3:
 			check(ui.touch_input.last_target != null, "the long-press reached a control: %s" % str(ui.touch_input.last_target))
 			check(ui.game.players[ui.ME]["hand"].size() == hand_before and ui.selected_hand == -1, "a long-press does not play or select the card")
-			check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "a long-press shows the enlarged card")
-			shot("touch_battle.png")
+			# letting go without moving opens the full card view (card_zoom.gd); its Close button shuts it
+			check(ui.card_zoom != null and ui.card_zoom.hero_card != null, "letting go opens the full card view")
+			shot("touch_card_view.png")
+			var close_b = ui.card_zoom.find_child("ZoomClose", true, false) if ui.card_zoom != null else null
+			if close_b != null:
+				close_b.pressed.emit()
+			check(ui.card_zoom == null, "Close shuts the card view")
 			# enough mana to play anything, so a tap on the first card must play or select it
 			ui.game.players[ui.ME]["mana"] = 10
 			ui._refresh()

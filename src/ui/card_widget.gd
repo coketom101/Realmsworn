@@ -28,6 +28,7 @@ const SPEED_COLORS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow
 const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
+const CardShine = preload("res://src/ui/card_shine.gd")
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
@@ -72,6 +73,10 @@ var lift_by = 16.0      # hand cards: how far hovering raises it
 var lift_rot = 0.0
 var held = false       # being dragged: hover does not move it
 var _lift_tween = null
+var shine = null       # the light layer of a champion or rarer card (card_shine.gd), made once the card is on screen
+var hero = false       # the big card of the full card view: shines whatever its rarity (card_zoom.gd)
+var art_pan = Vector2.ZERO   # -1..1: the picture slides inside its frame (the full card view's parallax)
+var art_zoom = 1.0           # the picture is drawn this much bigger than its frame (room for art_pan)
 
 func stop_lift():
 	if _lift_tween != null and _lift_tween.is_valid():
@@ -127,6 +132,25 @@ func _update_fx():
 # (backs, hand cards, still tiles) redraw 30 times a second for nothing: only moving keyword looks need it.
 func _ready():
 	set_process(KeywordFx.animated(fx_styles))
+	update_shine()
+
+# Adds, changes or removes the light layer to suit the card's info and the "card_motion" setting.
+func update_shine():
+	var style = CardShine.style_for(info, hero)
+	if style.is_empty():
+		if shine != null and is_instance_valid(shine):
+			shine.queue_free()
+		shine = null
+		return
+	if shine == null or not is_instance_valid(shine):
+		shine = CardShine.new()
+		add_child(shine)
+	shine.apply(style, CardShine.seed_of(info))
+	_fit_shine()
+
+func _fit_shine():
+	if shine != null and is_instance_valid(shine):
+		shine.fit(size, 10.0 * k(), (panel_top - _banner_h() * 0.5) / max(1.0, size.y))
 
 func _process(delta):
 	fx_time += delta
@@ -144,6 +168,8 @@ func show_face(face):
 		text_label.text = body_bbcode()
 		_layout()
 	_update_fx()
+	if shine != null or hero:
+		update_shine()
 	queue_redraw()
 
 # The keyword line, status lines, rules text and item names as BBCode (tests read it).
@@ -254,6 +280,7 @@ func _layout():
 	_name_size = _fit_name(w - 2 * (2.1 * _badge_r() + 2.5 * s) if info.has("power") else w - 30.0 * s)
 	pivot_offset = size / 2
 	_art_cache = null
+	_fit_shine()
 	queue_redraw()
 
 func _set_font(fs):
@@ -1424,9 +1451,14 @@ static func texture(path) -> Variant:
 # Draws an image so it covers `area` (cropped to keep its shape; `focus` 0-1 picks how high the crop sits).
 func _draw_cover(tex, area, focus = 0.3):
 	var ts = tex.get_size()
-	var scale_by = max(area.size.x / ts.x, area.size.y / ts.y)
+	var scale_by = max(area.size.x / ts.x, area.size.y / ts.y) * max(1.0, art_zoom)
 	var src_size = area.size / scale_by
 	var src = Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * focus), src_size)
+	if art_zoom > 1.0:
+		# The full card view's parallax: the picture slides a little inside its frame (never past its edges).
+		var room = Vector2(ts.x - src_size.x, ts.y - src_size.y)
+		src.position.x = clamp(src.position.x + art_pan.x * room.x * 0.5, 0.0, room.x)
+		src.position.y = clamp(src.position.y + art_pan.y * room.y * 0.5, 0.0, room.y)
 	draw_texture_rect_region(tex, area, src)
 
 # Card pictures (704 px wide files) are kept in three sizes: a thumbnail for roster-sized cards, a small copy for

@@ -19,6 +19,8 @@ const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const CardZoom = preload("res://src/ui/card_zoom.gd")
+const CardShine = preload("res://src/ui/card_shine.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -145,6 +147,7 @@ var battle_config = {}    # last battle started outside an adventure, for "Play 
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
+var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
 
 func _ready():
 	# Saves from before the rename to Realmsworn live in the old folder: copy them over once
@@ -154,6 +157,7 @@ func _ready():
 	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
 	touch_input = TouchInput.new()
+	touch_input.card_view_at = zoom_at
 	add_child(touch_input)
 	sound = Sound.new()
 	add_child(sound)
@@ -717,6 +721,8 @@ func apply_settings():
 	BattleFx.flashes = SettingsModel.value(settings, "flashes")
 	KeywordFx.level = effects_level()
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
+	CardShine.level = SettingsModel.value(settings, "card_motion")
+	CardShine.still = UITheme.reduced_motion
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
 	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch:
@@ -861,6 +867,45 @@ func _input(event):
 		toggle_fullscreen()
 		if is_inside_tree():
 			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT and card_zoom == null:
+		if zoom_at(event.position) and is_inside_tree():
+			get_viewport().set_input_as_handled()
+
+# ---------- full card view ----------
+# Opens the card under `pos` (screen coordinates) in the full card view. Returns true when there was one.
+func zoom_at(pos) -> bool:
+	if card_zoom != null and is_instance_valid(card_zoom):
+		return false
+	var w = CardZoom.card_at(self, pos, db)
+	if w == null:
+		return false
+	return open_card_zoom(CardZoom.info_of(self, w)) != null
+
+# The full card view of `info` (a CardWidget's info: any card id, with its live stats). null when it can't open.
+func open_card_zoom(info) -> Variant:
+	if not CardZoom.zoomable(db, info):
+		return null
+	close_card_zoom()
+	_hide_inspect()
+	var layer = CanvasLayer.new()
+	layer.name = "CardZoomLayer"
+	layer.layer = 100
+	add_child(layer)
+	card_zoom = CardZoom.new()
+	layer.add_child(card_zoom)
+	card_zoom.closed.connect(func(): card_zoom = null)
+	card_zoom.open(self, info)
+	sfx("click")
+	return card_zoom
+
+func close_card_zoom():
+	if card_zoom != null and is_instance_valid(card_zoom):
+		var layer = card_zoom.get_parent()
+		card_zoom = null
+		if layer != null:
+			remove_child(layer)
+			layer.queue_free()
+	card_zoom = null
 
 # Keyboard shortcuts (KeyBindings; rebound on the Settings screen). Returns the action handled, or "".
 func _unhandled_key_input(event):
@@ -2452,6 +2497,10 @@ func _show_inspect(text, w, info = {}):
 	inspect_label = _add_label(panel, text, 13)
 	inspect_label.custom_minimum_size.x = 256
 	inspect_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if CardZoom.zoomable(db, info):
+		var hint = _add_label(col, "LET GO TO SEE THE FULL CARD" if UITheme.touch else "RIGHT-CLICK FOR THE FULL CARD", 10, UITheme.FAINT)
+		hint.name = "ZoomHint"
+		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var width = preview_w + 290
 	var gp = w.global_position - screen_root.global_position
 	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < 640 else gp.x - width - 16
@@ -2844,6 +2893,8 @@ func _card_info(id):
 		out["art_file"] = db.art_file(id)
 	if data.has("items"):
 		out["items"] = _item_marks(data["items"])
+	if data.has("rarity"):
+		out["rarity"] = data["rarity"]
 	if data["type"] in ["unit", "equipment"]:
 		out["power"] = data["power"]
 		out["health"] = data["health"]

@@ -3844,7 +3844,7 @@ func make_astrapack(path, extra_files = {}):
 				"abilities": [{"kind": "triggered", "trigger": {"on": "roundStart"}, "effects": [{"op": "dealDamage", "amount": 1, "to": {"ref": "nexus", "side": "enemy"}}]}]},
 			{"kind": "set", "id": "Test Set", "name": "Test Set", "description": "A tiny test archetype."}],
 		"cards": [
-			{"id": "hero", "name": "Hero – The Tester", "type": "unit", "cost": 3, "attack": 3, "health": 4, "keywords": ["tough", "zap_kw", "fleeting"],
+			{"id": "hero", "name": "Hero – The Tester", "type": "unit", "cost": 3, "attack": 3, "health": 4, "keywords": ["tough", "zap_kw", "wobbly"],
 				"rarity": "champion", "set": "Test Set", "collectible": true, "abilities": [],
 				"champion": {"levelUp": {"conditions": [{"kind": "compare", "left": {"kind": "journalCount", "entry": "played", "side": "ally", "period": "game"}, "op": ">=", "right": 3}], "into": "hero_2", "text": "You've played 3+ cards."}},
 				"art": {"image": "lorpro-image:hero"}},
@@ -3883,7 +3883,7 @@ func test_astralab_importer():
 	check(cards.has("astra_tp:hero") and cards.has("astra_tp:hero_2") and cards.has("astra_tp:bolt") and cards.has("astra_tp:pal"), "cards converted")
 	check(not cards.has("astra_tp:weird"), "unknown card types left out")
 	var hero = cards["astra_tp:hero"]
-	check(hero["power"] == 3 and hero["health"] == 4 and hero["champion"] and hero["keywords"] == ["tough", "astra_tp:zap_kw"], "stats and keywords (Fleeting dropped)")
+	check(hero["power"] == 3 and hero["health"] == 4 and hero["champion"] and hero["keywords"] == ["tough", "astra_tp:zap_kw"], "stats and keywords (an unknown keyword dropped)")
 	check(hero["level_up"] == {"counter": "cards_played", "at_least": 3, "into": "astra_tp:hero_2"}, "level-up mapped to a counter")
 	check(hero["art"]["image"] == "images/hero.png" and result["images"].has("images/hero.png"), "art image kept with its real type")
 	check(cards["astra_tp:hero_2"].get("token", false), "non-collectible cards are tokens")
@@ -3893,7 +3893,7 @@ func test_astralab_importer():
 	check(result["content"]["decks"][0]["cards"] == {"astra_tp:hero": 3, "astra_tp:bolt": 3, "astra_tp:pal": 4}, "deck list read")
 	var champ = result["content"]["champions"][0]
 	check(champ["name"] == "Hero" and champ["starter_deck"] == "astra_tp:deck" and champ["description"] == "A tiny test archetype.", "champion entry")
-	for needle in ["fleeting", "castSpell", "passive", "trap", "nope"]:
+	for needle in ["wobbly", "castSpell", "passive", "trap", "nope"]:
 		check(result["report"].any(func(l): return l.to_lower().contains(needle.to_lower())), "report mentions " + needle)
 	# Install and load like any pack.
 	var root = "user://test_astra_packs"

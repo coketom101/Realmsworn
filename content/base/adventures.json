@@ -5484,7 +5484,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_corvin",
+            "deck": "base:foe_starter_corvin",
             "nexus": 20,
             "personality": "boss",
             "powers": [
@@ -8952,7 +8952,7 @@
           "name": "Scorched Mill",
           "description": "The miller kept his guards when the grain ran out.",
           "enemy": {
-            "deck": "base:starter_orla",
+            "deck": "base:foe_starter_orla",
             "personality": "midrange",
             "powers": [],
             "nexus": 13
@@ -10893,7 +10893,7 @@
           "name": "Chapel Zealots",
           "description": "They pray loudly and hit harder.",
           "enemy": {
-            "deck": "base:starter_orla",
+            "deck": "base:foe_starter_orla",
             "personality": "midrange",
             "powers": [],
             "nexus": 12

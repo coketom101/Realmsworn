@@ -121,8 +121,6 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:shieldbearer",
         "expansion1:avalanche_horn",
         "expansion1:snowfield_decoy",
         "expansion1:wyrm_bell"
@@ -248,9 +246,6 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "expansion1:bait_banner",
         "expansion1:called_shot"
       ]

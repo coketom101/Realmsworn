@@ -367,7 +367,6 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "base:bolt",
         "base:grudgeholder",
         "base:leech",
         "base:sandpit_veteran"
@@ -492,8 +491,7 @@
       "reward_cards": [
         "base:frost_obelisk",
         "base:glacier_cairn",
-        "base:rime_idol",
-        "base:troll"
+        "base:rime_idol"
       ]
     },
     {
@@ -740,9 +738,7 @@
       ],
       "reward_cards": [
         "base:fen_revenant",
-        "base:mire_lurker",
-        "base:recruit",
-        "base:troll"
+        "base:mire_lurker"
       ]
     },
     {
@@ -865,8 +861,7 @@
       ],
       "reward_cards": [
         "base:brine_swimmer",
-        "base:reef_runner",
-        "base:troll"
+        "base:reef_runner"
       ]
     },
     {
@@ -989,8 +984,7 @@
       "reward_cards": [
         "base:constellation_seer",
         "base:guiding_star",
-        "base:leech",
-        "base:recruit"
+        "base:leech"
       ]
     },
     {
@@ -1112,10 +1106,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "base:bolt",
         "base:duel_marshal",
-        "base:gauntlet_thrown",
-        "base:iron_edge"
+        "base:gauntlet_thrown"
       ]
     },
     {
@@ -1364,7 +1356,6 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "base:bolt",
         "base:mourner",
         "base:war_camp"
       ]
@@ -1490,9 +1481,7 @@
       ],
       "reward_cards": [
         "base:experimental_serum",
-        "base:scrapheap_construct",
-        "base:spark",
-        "base:troll"
+        "base:scrapheap_construct"
       ]
     },
     {
@@ -1742,8 +1731,7 @@
       ],
       "reward_cards": [
         "base:gibbet_lantern",
-        "base:static_burst",
-        "base:troll"
+        "base:static_burst"
       ]
     },
     {
@@ -2113,7 +2101,6 @@
       "reward_cards": [
         "base:bolt",
         "base:guiding_star",
-        "base:shieldbearer",
         "base:study"
       ]
     },
@@ -2733,7 +2720,6 @@
       "reward_cards": [
         "base:herbwife",
         "base:scarred_veteran",
-        "base:troll",
         "base:unbroken_promise"
       ]
     },

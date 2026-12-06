@@ -132,8 +132,6 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "base:recruit",
-        "base:troll",
         "expansion1:steppe_outrider"
       ]
     },
@@ -269,8 +267,6 @@
       ],
       "reward_cards": [
         "base:greyhollow_sentinel",
-        "base:shieldbearer",
-        "base:troll",
         "expansion1:bounty_collector",
         "expansion1:dead_or_alive"
       ]
@@ -406,9 +402,7 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "base:duelist",
         "base:scribe",
-        "base:troll",
         "expansion1:clockspring"
       ]
     }

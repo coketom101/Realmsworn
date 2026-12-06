@@ -133,9 +133,7 @@
       ],
       "reward_cards": [
         "base:bolt",
-        "base:duelist",
-        "base:scribe",
-        "base:troll"
+        "base:scribe"
       ]
     },
     {
@@ -275,7 +273,6 @@
       "reward_cards": [
         "base:greyhollow_sentinel",
         "base:reef_runner",
-        "base:shieldbearer",
         "expansion1:call_of_the_twins"
       ]
     },
@@ -412,7 +409,6 @@
       "reward_cards": [
         "base:bolt",
         "base:scribe",
-        "base:troll",
         "expansion1:ash_seal",
         "expansion1:doorframe_golem"
       ]

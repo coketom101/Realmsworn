@@ -14,11 +14,10 @@
         "beyond:host_carrier": 2,
         "beyond:hatching_ground": 1,
         "beyond:spore_tide": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:hatching_season": 2,
+        "beyond:skitter_matron": 1,
+        "beyond:spore_burst": 1,
+        "beyond:spore_drifter": 1
       }
     },
     {
@@ -34,11 +33,10 @@
         "beyond:whetstone_ritual": 2,
         "beyond:shirasagi_dojo": 1,
         "beyond:crane_wing_strike": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 2,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:crane_student": 2,
+        "beyond:crane_wing_guard": 2,
+        "beyond:duel_master": 1,
+        "beyond:formal_challenge": 1
       }
     },
     {
@@ -55,10 +53,10 @@
         "beyond:shogi_club_room": 1,
         "beyond:endgame_study": 1,
         "beyond:opening_move": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:checkmate_line": 1,
+        "beyond:knights_jump": 1,
+        "beyond:pawn_runner": 1,
+        "beyond:silver_lancer": 1
       }
     }
   ]

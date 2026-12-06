@@ -13,9 +13,12 @@
         "expansion1:quiet_theft": 3,
         "expansion1:rime_prowler": 2,
         "expansion1:hoard_sentinel": 2,
-        "base:duelist": 3,
-        "base:bolt": 2,
-        "expansion1:wake_the_wyrm": 2
+        "expansion1:wake_the_wyrm": 2,
+        "expansion1:hush_sentry": 1,
+        "expansion1:quiet_steps": 1,
+        "expansion1:rouse_the_wyrm": 1,
+        "expansion1:silent_scout": 1,
+        "expansion1:snowfield_decoy": 1
       }
     },
     {
@@ -30,9 +33,11 @@
         "expansion1:bait_banner": 1,
         "expansion1:called_shot": 1,
         "expansion1:pike_sergeant": 3,
-        "base:duelist": 3,
-        "base:bolt": 2,
-        "expansion1:double_bluff": 2
+        "expansion1:double_bluff": 2,
+        "expansion1:checkmate": 2,
+        "expansion1:decoy_captain": 1,
+        "expansion1:hunch": 1,
+        "expansion1:war_planner": 1
       }
     }
   ]

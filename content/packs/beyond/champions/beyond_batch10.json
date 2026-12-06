@@ -120,11 +120,6 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "beyond:quick_pass"
       ]
     },
@@ -247,11 +242,6 @@
         "base:syn_giants"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "beyond:assault_frame"
       ]
     },
@@ -375,11 +365,6 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll",
         "beyond:clock_tower_keeper"
       ]
     }

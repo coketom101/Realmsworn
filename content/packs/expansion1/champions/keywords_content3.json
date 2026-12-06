@@ -132,8 +132,6 @@
       ],
       "reward_cards": [
         "base:arena_champion",
-        "base:bolt",
-        "base:duelist",
         "base:riposte"
       ]
     },
@@ -269,8 +267,7 @@
       "reward_cards": [
         "base:gluttonous_grub",
         "base:hive_tyrant",
-        "base:marsh_imp",
-        "base:shieldbearer"
+        "base:marsh_imp"
       ]
     },
     {
@@ -403,9 +400,7 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "base:bolt",
         "base:knight_errant",
-        "base:shieldbearer",
         "base:veil_squire"
       ]
     },
@@ -539,10 +534,7 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "base:duelist",
-        "base:garrison_commander",
-        "base:shieldbearer",
-        "base:skirmisher"
+        "base:garrison_commander"
       ]
     }
   ]

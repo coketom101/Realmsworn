@@ -4062,7 +4062,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_corvin",
+            "deck": "base:foe_starter_corvin",
             "nexus": 16,
             "personality": "control",
             "powers": [
@@ -9024,7 +9024,7 @@
           "name": "Ore Haulers",
           "description": "Big arms, bigger hammers.",
           "enemy": {
-            "deck": "base:starter_orla",
+            "deck": "base:foe_starter_orla",
             "personality": "midrange",
             "powers": [],
             "nexus": 11
@@ -12499,7 +12499,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_corvin",
+            "deck": "base:foe_starter_corvin",
             "nexus": 16,
             "personality": "control",
             "powers": [

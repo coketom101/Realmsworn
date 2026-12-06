@@ -927,12 +927,12 @@
           "effect": {
             "acquire_items": [
               {
-                "bucket": "base:syn_giants",
-                "item": "base:bonus_item_giants_unit"
+                "bucket": "base:syn_empower",
+                "item": "base:bonus_item_empower_unit"
               },
               {
-                "bucket": "base:syn_giants",
-                "item": "base:bonus_item_giants_spell"
+                "bucket": "base:syn_empower",
+                "item": "base:bonus_item_empower_spell"
               }
             ]
           }

@@ -1172,12 +1172,12 @@
           "effect": {
             "acquire_items": [
               {
-                "bucket": "base:syn_lockdown",
-                "item": "base:bonus_item_lockdown_unit"
+                "bucket": "base:syn_spells",
+                "item": "base:bonus_item_spells_unit"
               },
               {
-                "bucket": "base:syn_lockdown",
-                "item": "base:bonus_item_lockdown_spell"
+                "bucket": "base:syn_spells",
+                "item": "base:bonus_item_spells_spell"
               }
             ]
           }

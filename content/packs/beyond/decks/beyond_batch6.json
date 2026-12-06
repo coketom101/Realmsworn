@@ -14,11 +14,10 @@
         "beyond:tidal_lurker": 2,
         "beyond:accretion_ring": 1,
         "beyond:singularity": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:collapse": 2,
+        "beyond:gravity_well": 1,
+        "beyond:orbit_keeper": 1,
+        "beyond:tidal_pull": 1
       }
     },
     {
@@ -34,11 +33,10 @@
         "beyond:starving_maw": 2,
         "beyond:dying_star": 1,
         "beyond:devour_a_star": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:fasting_rite": 2,
+        "beyond:feast_on_stars": 1,
+        "beyond:star_grazer": 1,
+        "beyond:void_gorger": 1
       }
     },
     {
@@ -54,11 +52,10 @@
         "beyond:prime_specimen": 2,
         "beyond:cloning_vats": 1,
         "beyond:the_hundredfold": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:hundred_hands": 2,
+        "beyond:mirror_serum": 1,
+        "beyond:stable_clone": 1,
+        "beyond:vat_attendant": 1
       }
     }
   ]

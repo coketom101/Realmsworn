@@ -15,10 +15,10 @@
         "beyond:star_forward": 2,
         "beyond:school_stadium": 1,
         "beyond:final_whistle": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:baton_runner": 1,
+        "beyond:final_sprint": 1,
+        "beyond:star_striker": 1,
+        "beyond:warm_up_lap": 1
       }
     },
     {
@@ -36,8 +36,8 @@
         "beyond:mecha_hangar": 1,
         "beyond:hikari_prime": 1,
         "beyond:launch_sequence": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1
+        "beyond:cadet_practice_frame": 1,
+        "beyond:deck_mechanic": 1
       }
     },
     {
@@ -54,10 +54,10 @@
         "beyond:loop_knight": 2,
         "beyond:old_clock_tower": 1,
         "beyond:one_more_time": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:groundhog_day": 1,
+        "beyond:loop_student": 1,
+        "beyond:second_chance": 1,
+        "beyond:tower_timekeeper": 1
       }
     }
   ]

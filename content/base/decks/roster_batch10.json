@@ -27,10 +27,14 @@
         "base:open_the_lamp": 3,
         "base:catch_the_bolt": 3,
         "base:storm_kite": 3,
-        "base:shieldbearer": 3,
-        "base:troll": 3,
         "base:chill": 2,
-        "base:gather_the_storm": 2
+        "base:gather_the_storm": 2,
+        "base:lightning_rod_keeper": 1,
+        "base:static_jar": 1,
+        "base:storm_eel": 1,
+        "base:thunderhead": 1,
+        "base:copper_rod": 1,
+        "base:lamp_warden": 1
       }
     }
   ]

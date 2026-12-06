@@ -15,11 +15,10 @@
         "beyond:falcon_warden": 2,
         "beyond:counting_house": 1,
         "beyond:the_great_levy": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:empty_treasury": 2,
+        "beyond:granary_keeper": 1,
+        "beyond:royal_tax": 1,
+        "beyond:tax_scribe": 1
       }
     },
     {
@@ -35,11 +34,10 @@
         "beyond:sarcophagus_bearer": 2,
         "beyond:canopic_shrine": 1,
         "beyond:rite_of_the_open_mouth": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:eternal_rest": 2,
+        "beyond:royal_guard_mummy": 1,
+        "beyond:shabti_guard": 1,
+        "beyond:wrap_in_linen": 1
       }
     },
     {
@@ -55,11 +53,10 @@
         "beyond:dune_matron": 2,
         "beyond:sunrise_burrow": 1,
         "beyond:the_great_swarm": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:beetle_queen": 2,
+        "beyond:dung_roller": 1,
+        "beyond:golden_shell": 1,
+        "beyond:swarm_rises": 1
       }
     }
   ]

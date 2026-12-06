@@ -119,13 +119,6 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_engine"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     },
     {
@@ -248,10 +241,6 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:shieldbearer",
-        "base:troll",
         "beyond:carapace_drone"
       ]
     },
@@ -373,13 +362,6 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_evasion"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     }
   ]

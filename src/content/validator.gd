@@ -5,6 +5,7 @@ const Vocab = preload("res://src/content/vocabulary.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const StarEffects = preload("res://src/progression/star_effects.gd")
 const MAX_DEPTH = 8
 
 var db
@@ -884,6 +885,28 @@ func _star_effect(e, w, extra):
 			_err("%s: unknown effect %s" % [w, k])
 		elif k == "items":
 			_card_items(e[k], w, extra)
+		elif k == "acquire_items":
+			if typeof(e[k]) != TYPE_ARRAY:
+				_err(w + ": acquire_items must be a list")
+				continue
+			for a in e[k]:
+				if typeof(a) != TYPE_DICTIONARY or not _has(null, str(a.get("item", "")), extra, "items"):
+					_err("%s: acquire_items needs a known item" % w)
+				elif str(a.get("bucket", "")) != "" and not _has(null, str(a["bucket"]), extra, "synergies"):
+					_err("%s: unknown synergy bucket %s" % [w, a["bucket"]])
+		elif k == "support_items":
+			for id in _ids_list(e[k], w + " support_items"):
+				if not _has(null, id, extra, "items"):
+					_err("%s: unknown item %s" % [w, id])
+		elif k == "perks":
+			if typeof(e[k]) != TYPE_DICTIONARY:
+				_err(w + ": perks must be an object")
+				continue
+			for pk in e[k]:
+				if not StarEffects.PERKS.has(pk):
+					_err("%s: unknown perk %s" % [w, pk])
+				elif not _int_range(e[k][pk], 0, int(StarEffects.PERKS[pk][1])):
+					_err("%s: perk %s must be 0 to %d" % [w, pk, int(StarEffects.PERKS[pk][1])])
 		elif k in ["powers", "cards", "relics"]:
 			for id in _ids_list(e[k], w + " " + k):
 				if k == "cards":

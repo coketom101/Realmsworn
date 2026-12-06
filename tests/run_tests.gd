@@ -1191,7 +1191,7 @@ func test_constellation_variants_and_sandbox():
 	prof["settings"]["all_stars"] = true
 	var b = pr.start_bonuses(c)
 	check(b["powers"].has("base:star_veyra_iron_3") and not b["powers"].has("base:star_veyra_iron_1"), "variant powers")
-	check(b["powers"].has("base:star_veyra_6") and b["powers"].has("base:power_quick_study"), "6-star and wonder star")
+	check(b["powers"].has("base:star_veyra_6") and b["powers"].has("base:bonus_wonder_bulwark"), "6-star and wonder star")
 	check(pr.stars(c) == 6, "all six stars for testing")
 	check(not pr.set_active_constellation(c, "base:const_orla"), "cannot use another champion's constellation")
 	var run = AdventureRun.new(db)

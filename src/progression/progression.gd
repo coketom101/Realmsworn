@@ -6,6 +6,7 @@ const World = preload("res://src/adventure/world.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const StarEffects = preload("res://src/progression/star_effects.gd")
 var db
 var profile
 
@@ -120,8 +121,9 @@ func start_bonuses(champ_id, fixed = {}):
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
 static func combine_bonuses(sources, base_relic_slots = 1):
 	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": base_relic_slots,
-		"powers": [], "cards": [], "items": []}
+		"powers": [], "cards": [], "items": [], "acquire_items": [], "support_items": [], "perks": {}}
 	for r in sources:
+		StarEffects.merge(b, r)
 		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls"]:
 			b[key] += int(r.get(key, 0))
 		for key in ["powers", "cards"]:

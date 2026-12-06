@@ -41,14 +41,15 @@ func test_new_champion_is_complete_and_playable():
 	var c = m.get_entry("champions", ch)
 	check(c["region"] == "Cinderholt" and c["champion_spell"] == p["cards"][2], "region and champion spell set")
 	check(kit.level_rows(ch).size() == 50 and kit.level_rows(ch)[8]["own"].size() == 1, "50 level rows; the relic unlocks at level 9")
-	# Star levels: 1 star gives the 1-star power; 3 stars replace it with the 3-star power; bonus stars add Nexus.
+	# Star levels: 1 star gives the 1-star power; 3 stars replace it with the 3-star power; bonus stars add run perks.
 	var p1 = m.get_entry("constellations", p["constellations"][0])["nodes"][0]["effect"]["powers"][0]
 	var b1 = kit.bonuses(ch, 1, 1)
 	var b3 = kit.bonuses(ch, 1, 3)
 	var b6 = kit.bonuses(ch, 1, 6, "", false)
 	check(b1["powers"] == [p1], "1 star: the 1-star power")
 	check(not b3["powers"].has(p1) and b3["powers"].size() == 1, "3 stars: the 3-star power replaces it")
-	check(b3["max_nexus"] == 4 and b6["max_nexus"] == 2, "bonus stars count only when on: %d / %d" % [b3["max_nexus"], b6["max_nexus"]])
+	check(b3["perks"].get("card_options", 0) == 1 and b3["perks"].get("shop_discount", 0) == 25 and b6["perks"].is_empty(),
+		"bonus stars count only when on: %s / %s" % [b3["perks"], b6["perks"]])
 	check(kit.bonuses(ch, 50, 0)["relic_slots"] == 3, "the level template still applies")
 	check(m.undo() and m.get_entry("champions", ch) == null and m.get_entry("cards", p["cards"][0]) == null, "undo removes every part")
 	check(m.redo() and kit.part_count(ch) == 10, "redo brings them back")

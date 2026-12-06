@@ -3,6 +3,7 @@ extends RefCounted
 # TRIGGER -> CONDITIONS -> EFFECTS -> RESTRICTIONS rule builder; preview, validate, undo/redo,
 # duplicate, save, playtest, import and export. All changes go through StudioModel.
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const StarEffects = preload("res://src/progression/star_effects.gd")
 const RelicRanksScript = preload("res://src/progression/relic_ranks.gd")
 const ProgressionScript = preload("res://src/progression/progression.gd")
 const VaultScript = preload("res://src/progression/vault.gd")
@@ -2070,9 +2071,44 @@ func _star_form(form, d, n):
 	_id_list(form, "Powers", eff, "powers", _ids_of("powers"))
 	_id_list(form, "Cards in deck", eff, "cards", _card_ids(), true)
 	_id_list(form, "Relics", eff, "relics", _ids_of("relics"))
+	star_run_effects(form, eff)
 	for key in ["powers", "cards", "relics"]:
 		if eff.get(key, null) is Array and eff[key].is_empty():
 			eff.erase(key)
+
+# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards of a synergy bucket, items on
+# support champions and run perks. The constellation form and the champion editor's bonus stars both use it.
+func star_run_effects(form, eff):
+	var acquire = eff.get("acquire_items", [])
+	for i in range(acquire.size()):
+		var e = acquire[i]
+		var row = _row(form, "Gained cards" if i == 0 else "")
+		_option(row, db().synergies.keys(), e.get("bucket", ""), func(v):
+			if v == "":
+				e.erase("bucket")
+			else:
+				e["bucket"] = v
+			commit(), "(any bucket)")
+		_option(row, _ids_of("items"), e.get("item", ""), func(v): e["item"] = v; commit())
+		_btn(row, "Remove", func(): acquire.remove_at(i); _drop_empty_list(eff, "acquire_items"); commit())
+	var add = _row(form, "" if not acquire.is_empty() else "Gained cards")
+	_btn(add, "+ Cards you gain get an item", func():
+		var items = _ids_of("items")
+		if items.is_empty():
+			return
+		acquire.append({"item": items[0]})
+		eff["acquire_items"] = acquire
+		commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_id_list(form, "Support items", eff, "support_items", _ids_of("items"), false, "items")
+	_drop_empty_list(eff, "support_items")
+	var perks = eff.get("perks", {})
+	eff["perks"] = perks   # an empty perks object is allowed (the spin boxes below fill it)
+	for k in StarEffects.PERKS:
+		_int_opt(form, k.capitalize(), perks, k, 0, int(StarEffects.PERKS[k][1]))
+
+func _drop_empty_list(d, key):
+	if d.get(key, null) is Array and d[key].is_empty():
+		d.erase(key)
 
 func _names(table_kind, ids):
 	var out = {}

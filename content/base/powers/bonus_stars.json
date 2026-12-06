@@ -1,0 +1,485 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:bonus_wonder_swarm",
+   "name": "Teeming Sky",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "When you summon an ally, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_empower",
+   "name": "Ever Rising",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Round End: Grant all allies +1|+1 and the units in your hand +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_giants",
+   "name": "Titan's Welcome",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Game Start: Gain 1 mana gem. When you summon an ally that costs 5 or more, grant it Overwhelm and +2|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_spells",
+   "name": "Spellstorm",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "When you cast a spell, deal 1 to the strongest enemy and grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_equipment",
+   "name": "Starforged Arms",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "When you equip an ally, grant it Overwhelm and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_healing",
+   "name": "Wellspring",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Allies you summon gain Lifesteal. When you heal your Nexus past full, deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "lifesteal",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_overheals",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_bulwark",
+   "name": "Unbroken Line",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Allies you summon gain Tough. When an ally blocks, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_assault",
+   "name": "Endless Charge",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Allies you summon gain Scout. When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "scout",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_evasion",
+   "name": "Veilwalk",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Round Start: Grant your strongest ally Elusive this round. When an ally strikes the enemy Nexus, draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_removal",
+   "name": "Falling Stars",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Round Start: Deal 2 to the strongest enemy. When an enemy dies, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_lockdown",
+   "name": "Frozen Court",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Round Start: Frostbite the strongest enemy. When you Frostbite an enemy, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_death",
+   "name": "Restless Dead",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "When an ally dies, grant your strongest ally +1|+1 and deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_engine",
+   "name": "Endless Library",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Round Start: Foresee 1. When you create a card, it costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "card_created",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_discard",
+   "name": "Ashen Pact",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "When you discard a card, deal 1 to the enemy Nexus and grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_landmarks",
+   "name": "Monument Ward",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_wonder_thievery",
+   "name": "Pilfered Stars",
+   "rarity": "legendary",
+   "kind": "bonus_star",
+   "weight": 0,
+   "text": "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

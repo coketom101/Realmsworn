@@ -899,6 +899,7 @@ func _reward_fields(f, eff):
 		s._int_opt(f, ChampionKit.REWARD_NUMBERS[key], eff, key, -50, 100)
 	s._id_list(f, "Cards in deck", eff, "cards", s._card_ids(), true)
 	s._id_list(f, "Relics", eff, "relics", s._ids_of("relics"), false, "relics")
+	s.star_run_effects(f, eff)
 	for key in ["cards", "relics"]:
 		if eff.get(key, null) is Array and eff[key].is_empty():
 			eff.erase(key)

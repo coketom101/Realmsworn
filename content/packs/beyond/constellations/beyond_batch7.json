@@ -147,7 +147,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "beyond:total_comprehension",
+                "item": "base:item_thrift_rune"
+              }
+            ]
           }
         },
         {
@@ -163,7 +168,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
           }
         },
         {
@@ -179,7 +187,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_engine",
+                "item": "base:bonus_item_engine_unit"
+              },
+              {
+                "bucket": "base:syn_engine",
+                "item": "base:bonus_item_engine_spell"
+              }
+            ]
           }
         },
         {
@@ -196,7 +213,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_war_banner"
+              "base:bonus_wonder_thievery"
             ]
           }
         },
@@ -213,7 +230,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "beyond:ulshen",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
           }
         }
       ]
@@ -364,7 +389,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "beyond:swarm_mind",
+                "item": "base:item_thrift_rune"
+              }
+            ]
           }
         },
         {
@@ -380,7 +410,11 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "support_options": 1,
+              "support_item_bonus": 1
+            }
           }
         },
         {
@@ -396,7 +430,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_death",
+                "item": "base:bonus_item_death_unit"
+              },
+              {
+                "bucket": "base:syn_death",
+                "item": "base:bonus_item_death_spell"
+              }
+            ]
           }
         },
         {
@@ -413,7 +456,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_war_banner"
+              "base:bonus_wonder_swarm"
             ]
           }
         },
@@ -430,7 +473,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "beyond:vrell",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
           }
         }
       ]
@@ -581,7 +632,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "beyond:apotheosis",
+                "item": "base:item_thrift_rune"
+              }
+            ]
           }
         },
         {
@@ -597,7 +653,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
           }
         },
         {
@@ -613,7 +672,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_evasion",
+                "item": "base:bonus_item_evasion_unit"
+              },
+              {
+                "bucket": "base:syn_evasion",
+                "item": "base:bonus_item_evasion_spell"
+              }
+            ]
           }
         },
         {
@@ -630,7 +698,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_war_banner"
+              "base:bonus_wonder_empower"
             ]
           }
         },
@@ -647,7 +715,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "beyond:aunee",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
           }
         }
       ]

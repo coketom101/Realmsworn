@@ -147,7 +147,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "base:alley_fence",
+                "item": "base:item_ink_stain"
+              }
+            ]
           }
         },
         {
@@ -163,7 +168,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
           }
         },
         {
@@ -179,7 +187,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_evasion",
+                "item": "base:bonus_item_evasion_unit"
+              },
+              {
+                "bucket": "base:syn_evasion",
+                "item": "base:bonus_item_evasion_spell"
+              }
+            ]
           }
         },
         {
@@ -196,7 +213,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_deep_roots"
+              "base:bonus_wonder_thievery"
             ]
           }
         },
@@ -213,7 +230,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "expansion1:tansy",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
           }
         }
       ]
@@ -364,7 +389,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "base:echo_duelist",
+                "item": "base:item_swift_greaves"
+              }
+            ]
           }
         },
         {
@@ -380,7 +410,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
           }
         },
         {
@@ -396,7 +429,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
           }
         },
         {
@@ -413,7 +455,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_deep_roots"
+              "base:bonus_wonder_assault"
             ]
           }
         },
@@ -430,7 +472,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_aggro"
+            ],
+            "items": [
+              {
+                "card": "expansion1:seren",
+                "item": "base:bonus_legend_aggro"
+              }
+            ]
           }
         }
       ]
@@ -581,7 +631,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "base:anvil_oath",
+                "item": "base:item_insight_rune"
+              }
+            ]
           }
         },
         {
@@ -597,7 +652,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
           }
         },
         {
@@ -613,7 +671,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_giants",
+                "item": "base:bonus_item_giants_unit"
+              },
+              {
+                "bucket": "base:syn_giants",
+                "item": "base:bonus_item_giants_spell"
+              }
+            ]
           }
         },
         {
@@ -630,7 +697,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_deep_roots"
+              "base:bonus_wonder_empower"
             ]
           }
         },
@@ -647,7 +714,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "expansion1:brannoc",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
           }
         }
       ]
@@ -798,7 +873,12 @@
             "gemstones": 40
           },
           "effect": {
-            "max_nexus": 2
+            "items": [
+              {
+                "card": "base:blight_tender",
+                "item": "base:item_blood_bandage"
+              }
+            ]
           }
         },
         {
@@ -814,7 +894,10 @@
             "gemstones": 60
           },
           "effect": {
-            "start_gold": 15
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
           }
         },
         {
@@ -830,7 +913,16 @@
             "gemstones": 80
           },
           "effect": {
-            "heal_bonus": 2
+            "acquire_items": [
+              {
+                "bucket": "base:syn_lockdown",
+                "item": "base:bonus_item_lockdown_unit"
+              },
+              {
+                "bucket": "base:syn_lockdown",
+                "item": "base:bonus_item_lockdown_spell"
+              }
+            ]
           }
         },
         {
@@ -847,7 +939,7 @@
           },
           "effect": {
             "powers": [
-              "base:power_deep_roots"
+              "base:bonus_wonder_empower"
             ]
           }
         },
@@ -864,7 +956,15 @@
             "gemstones": 150
           },
           "effect": {
-            "max_nexus": 3
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "expansion1:oriel",
+                "item": "base:bonus_legend_control"
+              }
+            ]
           }
         }
       ]

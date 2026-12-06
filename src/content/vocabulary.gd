@@ -194,7 +194,7 @@ const ITEM_SLOTS = ["unit", "champion", "spell", "equipment", "landmark"]
 const ART_MOTIFS = ["crown", "flame", "eye", "skull", "gear", "wave", "snowflake", "horns", "blade", "spiral", "sun", "helix", "maw", "banner", "anvil", "moon", "mirror", "lantern", "claw"]
 const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
-const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"]
+const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items", "acquire_items", "support_items", "perks"]
 const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
 	"upgrade", "removal", "treasure", "trader"]
 # A secret stop's "secret" conditions (adventure_run.secret_open); "flags" are set by event options, "hint" is text.

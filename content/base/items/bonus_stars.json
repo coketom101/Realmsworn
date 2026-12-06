@@ -1,0 +1,817 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "base:bonus_item_swarm_unit",
+   "name": "Starling Pin",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Grant your other allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_swarm_spell",
+   "name": "Swarm Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also summon a Wisp.",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:wisp"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_empower_unit",
+   "name": "Growing Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "Round End: Grant me +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_empower_spell",
+   "name": "Kindling Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also grant your weakest ally +2|+2.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "weakest_ally",
+     "power": 2,
+     "health": 2,
+     "duration": "permanent"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_giants_unit",
+   "name": "Titan Seed",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "+1|+1. Costs 1 less.",
+   "power": 1,
+   "health": 1,
+   "cost": -1
+  },
+  {
+   "id": "base:bonus_item_giants_spell",
+   "name": "Rootdeep Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also reduce the cost of the costliest unit in your hand by 1.",
+   "effects": [
+    {
+     "op": "reduce_cost",
+     "cards": "costliest_hand_unit",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_spells_unit",
+   "name": "Spellbound Charm",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When you cast a spell, grant me +1|+0.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_spells_spell",
+   "name": "Echoing Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Costs 1 less. Also deal 1 to the enemy Nexus.",
+   "cost": -1,
+   "effects": [
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_equipment_unit",
+   "name": "Quartermaster's Mark",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Grant me +1|+1 and Tough.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "self",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_equipment_spell",
+   "name": "Tinker's Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Costs 1 less. Also grant your strongest ally +1|+1.",
+   "cost": -1,
+   "effects": [
+    {
+     "op": "buff",
+     "target": "strongest_ally",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_equipment_equipment",
+   "name": "Starforged Edge",
+   "rarity": "epic",
+   "applies_to": [
+    "equipment"
+   ],
+   "archetype": "bonus_star",
+   "text": "+1|+1. Costs 1 less.",
+   "power": 1,
+   "health": 1,
+   "cost": -1
+  },
+  {
+   "id": "base:bonus_item_healing_unit",
+   "name": "Mending Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "Lifesteal. When summoned: Heal your Nexus 2.",
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_healing_spell",
+   "name": "Mercy Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also heal all allies and your Nexus 2.",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "all_allies",
+     "amount": 2
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 2
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_bulwark_unit",
+   "name": "Bulwark Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "+0|+2 and Tough.",
+   "health": 2,
+   "keywords": [
+    "tough"
+   ]
+  },
+  {
+   "id": "base:bonus_item_bulwark_spell",
+   "name": "Aegis Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also grant your weakest ally Barrier this round.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "weakest_ally",
+     "keyword": "barrier",
+     "duration": "round"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_assault_unit",
+   "name": "Charging Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "Quick Attack. When I attack: Grant me +1|+0.",
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_assault_spell",
+   "name": "War Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also grant all allies +1|+0 this round.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_evasion_unit",
+   "name": "Shadowstep Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When I strike the enemy Nexus: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_evasion_spell",
+   "name": "Veil Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also grant your strongest ally Elusive this round.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "strongest_ally",
+     "keyword": "elusive",
+     "duration": "round"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_removal_unit",
+   "name": "Hunter's Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_removal_spell",
+   "name": "Ruin Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also deal 2 to the strongest enemy.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "strongest_enemy",
+     "amount": 2
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_lockdown_unit",
+   "name": "Rime Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Frostbite the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_lockdown_spell",
+   "name": "Binding Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also Stun the weakest enemy.",
+   "effects": [
+    {
+     "op": "stun",
+     "target": "weakest_enemy"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_death_unit",
+   "name": "Grave Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "Last Breath: Summon a Wisp.",
+   "keywords": [
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_death_spell",
+   "name": "Soul Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also revive your most recently dead ally as Ephemeral.",
+   "effects": [
+    {
+     "op": "revive",
+     "count": 1,
+     "ephemeral": true
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_engine_unit",
+   "name": "Scholar's Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Foresee 1 and draw 1.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 1
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_engine_spell",
+   "name": "Insight Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also draw 1 and Foresee 1.",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 1
+    },
+    {
+     "op": "foresee",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_discard_unit",
+   "name": "Ember Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Discard your cheapest card, then deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "pick": "cheapest"
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_discard_spell",
+   "name": "Ash Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also the enemy discards the top 2 cards of their deck.",
+   "effects": [
+    {
+     "op": "mill",
+     "amount": 2,
+     "side": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_landmarks_unit",
+   "name": "Mason's Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Advance your landmarks 1.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_landmarks_spell",
+   "name": "Keystone Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also advance your landmarks 1.",
+   "effects": [
+    {
+     "op": "advance_countdown",
+     "target": "all_ally_landmarks",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_landmarks_landmark",
+   "name": "Cornerstar",
+   "rarity": "epic",
+   "applies_to": [
+    "landmark"
+   ],
+   "archetype": "bonus_star",
+   "text": "Countdown 1 less. When played: Grant all allies +0|+1.",
+   "countdown": -1,
+   "abilities": [
+    {
+     "trigger": "on_play",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_thievery_unit",
+   "name": "Cutpurse Star",
+   "rarity": "epic",
+   "applies_to": [
+    "unit"
+   ],
+   "archetype": "bonus_star",
+   "text": "When summoned: Filch 1 from the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "steal_card",
+       "from": "deck",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_item_thievery_spell",
+   "name": "Pilfer Sigil",
+   "rarity": "epic",
+   "applies_to": [
+    "spell"
+   ],
+   "archetype": "bonus_star",
+   "text": "Also Filch 1 from the enemy deck.",
+   "effects": [
+    {
+     "op": "steal_card",
+     "from": "deck",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_legend_aggro",
+   "name": "Vanguard Star",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion"
+   ],
+   "archetype": "bonus_star",
+   "text": "+2|+1, Quick Attack and Overwhelm.",
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "quick_attack",
+    "overwhelm"
+   ]
+  },
+  {
+   "id": "base:bonus_legend_midrange",
+   "name": "Captain's Star",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion"
+   ],
+   "archetype": "bonus_star",
+   "text": "+2|+2. When summoned: Grant your other allies +1|+1.",
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_legend_control",
+   "name": "Warden's Star",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion"
+   ],
+   "archetype": "bonus_star",
+   "text": "+1|+3 and Tough. When summoned: Frostbite the strongest enemy.",
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_legend_combo",
+   "name": "Schemer's Star",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion"
+   ],
+   "archetype": "bonus_star",
+   "text": "Costs 1 less. When summoned: Draw 1.",
+   "cost": -1,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bonus_legend_tempo",
+   "name": "Duelist's Star",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion"
+   ],
+   "archetype": "bonus_star",
+   "text": "+1|+1, Challenger and Quick Attack.",
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "challenger",
+    "quick_attack"
+   ]
+  },
+  {
+   "id": "base:bonus_legend_ramp",
+   "name": "Colossus Star",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion"
+   ],
+   "archetype": "bonus_star",
+   "text": "+3|+3 and Overwhelm.",
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "overwhelm"
+   ]
+  }
+ ]
+}

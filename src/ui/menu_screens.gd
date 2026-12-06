@@ -34,6 +34,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const ChampionGuide = preload("res://src/content/champion_guide.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
+const StarEffects = preload("res://src/progression/star_effects.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -2765,8 +2766,8 @@ func show_constellation(champ_id, back_to = null):
 
 # The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
 func star_picture(n) -> Variant:
-	for pw in n.get("effect", {}).get("powers", []):
-		var path = ArtFolder.find("powers", pw)
+	for src in StarEffects.picture_source(n.get("effect", {})):
+		var path = ArtFolder.find(src[0], src[1])
 		if path != "":
 			var tex = ui.CardWidget.texture(path)
 			if tex != null:
@@ -2781,17 +2782,9 @@ func _currency_line(champ_id):
 
 func _star_text(const_id, n):
 	var lines = [n["name"]]
-	var e = n.get("effect", {})
-	for pw in e.get("powers", []):
-		var src = db().ability_source(pw)
-		lines.append("Power: %s - %s" % [src["name"], src["text"]])
-	var labels = {"max_nexus": "+%d starting Nexus health", "start_gold": "+%d starting gold", "heal_bonus": "Healers restore %d more",
-		"relic_slots": "+%d relic slot"}
-	for key in labels:
-		if int(e.get(key, 0)) > 0:
-			lines.append(labels[key] % int(e[key]))
-	for cid in e.get("cards", []):
-		lines.append("Adds %s to the starting deck" % db().cards[cid]["name"])
+	if str(n.get("text", "")) != "":
+		lines.append(str(n["text"]))
+	lines.append_array(StarEffects.describe(db(), n.get("effect", {})))
 	if n.has("replaces"):
 		lines.append("Replaces the power of %s." % prog().const_node(const_id, n["replaces"])["name"])
 	var cost = []

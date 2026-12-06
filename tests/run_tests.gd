@@ -4204,7 +4204,9 @@ func test_hover_preview_with_keyword_boxes():
 	ui._show_inspect(ui.CardView.details(ui.game, 0, "base:troll"), found, found.info)
 	check(ui.inspect_panel.visible, "the hover panel shows")
 	var previews = ui._all_card_widgets(ui.inspect_panel)
-	check(previews.size() == 1 and previews[0].custom_minimum_size.x >= 200, "with an enlarged card")
+	# Realmsworn 2.0: a hand card lifts and grows itself, so the panel holds no second copy (board cards still get one)
+	check(previews.is_empty(), "a lifted hand card is not shown twice")
+	check(not ui.inspect_label.text.contains(ui.CardView.face(ui.db, "base:troll")), "the details leave out what the card face says")
 	var texts = []
 	for l in _labels(ui.inspect_panel):
 		texts.append(l.text)

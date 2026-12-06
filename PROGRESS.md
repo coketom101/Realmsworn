@@ -2718,3 +2718,11 @@ come with an item, items on every copy), which merged while the release was prep
   - Settings > Saves > Paste code says so on a screen without a clipboard instead of raising an engine error
     (headless runs; found by random play).
   - Tests: tests/suites/release_200_sweep.gd.
+## Realmsworn 2.0 polish, batch 2: battle motion and sounds closer to astralab (2026-12-06)
+- Table: decks float and glow (src/ui/deck_stack.gd; your deck sits in the left column under your Nexus), the turn dial's moons orbit (90 s / 60 s) and its core breathes (3.2 s), a light runs along the centre line (7 s), and your hand sinks 18 px while the enemy acts (HandRise layer, 0.3 s glide).
+- Hover: a lifted hand card is not shown a second time; its keyword boxes stand beside it (main.lifted_hand_rect) and the details list only what the face does not say (main.hand_inspect_text). Board cards keep the enlarged copy.
+- Hits: damage numbers follow astralab's 1 s curve (HudWidgets.FLOAT_STEPS); a struck Nexus swells and flares, nudges up 5 px and shows a "-3" tag beside its number (BattleFx._land_nexus).
+- Turn and token: the acting side's name plate lights (0.4 s), the attack token glows and pulses once when it arrives.
+- Enemy plays: a unit, landmark or equipment the enemy plays is shown big in the middle first, turning face up, then flies to its place; the rest of the move follows (BattleFx "reveal", REVEAL_LEAD 0.7; frames: tools/anim_frames.gd -- <dir> full enemy_play).
+- Sounds, all made in code: pass, token, clash, buff, debuff, keyword, resolve, explode, sweat (1 health left), flex (big boost) for battle moments picked by src/ui/battle_sounds.gd, plus back/confirm for buttons by their label (main.click_sound).
+- Tests: tests/suites/astral_hover.gd, astral_sounds.gd. Full suite 38,594 checks, 0 failures; scroll_check 0 problems at 1422x800 and 1778x800 touch; hud_check bad=0 on both; battle_fit_check 0 failures; monkey 2,500 steps 0 errors.

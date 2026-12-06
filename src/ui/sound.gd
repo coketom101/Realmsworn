@@ -16,6 +16,12 @@ const KW_NAMES = ["kw_glass", "kw_rune", "kw_clang", "kw_boom", "kw_drain", "kw_
 # swell, vs_whoosh / vs_impact = the VS intro's halves and diamond, dial = the turn dial pressed, rise = choice
 # cards rising in.
 const UI_NAMES = ["hover", "flip", "round", "vs_whoosh", "vs_impact", "dial", "rise"]
+# Realmsworn 2.0 battle moments and menu sounds (battle_sounds.gd picks the moments), made in code in our own airy
+# style: pass, token (the attack token used), clash (both sides struck), buff, debuff, keyword (one gained),
+# resolve (a spell resolves), explode (a Nexus destroyed), sweat (a unit left on 1 health), flex (a big boost);
+# tab, back and confirm for menus.
+const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "resolve", "explode", "sweat", "flex",
+	"tab", "back", "confirm"]
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
 	"heal": "level_up", "buy": "click", "map_move": "click"}
@@ -112,7 +118,7 @@ func stream_for(name) -> Variant:
 			_streams[f] = load(path) if ResourceLoader.exists(path) else null
 		if _streams[f] != null:
 			return _streams[f]
-	var gen = name if NAMES.has(name) or KW_NAMES.has(name) or UI_NAMES.has(name) else FALLBACK.get(name, "")
+	var gen = name if NAMES.has(name) or KW_NAMES.has(name) or UI_NAMES.has(name) or MOMENT_NAMES.has(name) else FALLBACK.get(name, "")
 	if gen == "":
 		return null
 	if not _cache.has(gen):
@@ -248,6 +254,39 @@ static func samples(name) -> PackedFloat32Array:
 			out = _tone(0.45, func(t): return sin(TAU * 880.0 * t) * exp(-t * 9.0) * 0.18 + sin(TAU * 1320.0 * t) * exp(-t * 12.0) * 0.08 + rng.randf_range(-1, 1) * exp(-t * 180.0) * 0.25)
 		"rise":       # choice cards rising in: a soft upward shimmer
 			out = _tone(0.5, func(t): return sin(TAU * (600.0 + 500.0 * t) * t) * sin(PI * min(1.0, t / 0.5)) * 0.14 + sin(TAU * 1760.0 * t) * exp(-t * 8.0) * 0.04 * min(1.0, t * 40.0))
+		# Realmsworn 2.0 battle moments and menu sounds (MOMENT_NAMES)
+		"pass":       # passing: two soft notes stepping down, rounded off
+			out = _bell([698.46, 523.25], 0.07, 0.45, 7.0)
+			out = _gain(out, 0.7)
+		"token":      # the attack token used: a bright blade-like ring with a short swish under it
+			out = _tone(0.5, func(t): return (sin(TAU * 1480.0 * t) * 0.14 + sin(TAU * 2210.0 * t) * 0.07) * exp(-t * 7.0) * min(1.0, t * 600.0) + rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.12)) * 0.12 * float(t < 0.12))
+		"clash":      # two fighters striking at once: two metal knocks a hair apart over a dull thud
+			out = _tone(0.35, func(t):
+				var k1 = (sin(TAU * 610.0 * t) * 0.22 + sin(TAU * 1490.0 * t) * 0.1) * exp(-t * 18.0)
+				var t2 = max(0.0, t - 0.035)
+				var k2 = (sin(TAU * 540.0 * t2) * 0.2 + sin(TAU * 1330.0 * t2) * 0.09) * exp(-t2 * 18.0) * float(t >= 0.035)
+				return k1 + k2 + sin(TAU * (110.0 - 60.0 * t) * t) * exp(-t * 14.0) * 0.4 + rng.randf_range(-1, 1) * exp(-t * 90.0) * 0.25)
+		"buff":       # stats going up: a quick rising pair of sparkles
+			out = _bell([880.0, 1318.5], 0.06, 0.45, 7.5)
+			out = _gain(out, 0.75)
+		"debuff":     # stats going down: a short tone sliding down and dulling
+			out = _tone(0.35, func(t): return sin(TAU * (520.0 - 380.0 * t) * t) * exp(-t * 9.0) * 0.28 * min(1.0, t * 300.0))
+		"keyword":    # a keyword gained: a glassy shimmer that rises
+			out = _tone(0.45, func(t): return (sin(TAU * (1200.0 + 600.0 * t) * t) * 0.09 + sin(TAU * (1800.0 + 900.0 * t) * t) * 0.05) * sin(PI * min(1.0, t / 0.45)) * (0.7 + 0.3 * sin(TAU * 24.0 * t)))
+		"resolve":    # a spell resolving: a breath of air opening into a high bell
+			out = _tone(0.7, func(t): return rng.randf_range(-1, 1) * exp(-t * 10.0) * 0.1 * min(1.0, t * 50.0) + (sin(TAU * 1567.98 * t) * 0.1 + sin(TAU * 2349.3 * t) * 0.04) * exp(-max(0.0, t - 0.05) * 5.0) * float(t >= 0.05))
+		"explode":    # a Nexus destroyed: a deep falling boom with a long rumbling tail
+			out = _tone(1.6, func(t): return sin(TAU * (55.0 - 25.0 * t) * t) * exp(-t * 2.6) * 0.85 + rng.randf_range(-1, 1) * exp(-t * 3.2) * 0.35 * (0.6 + 0.4 * sin(TAU * 7.0 * t)) + sin(TAU * 196.0 * t) * exp(-t * 4.0) * 0.08)
+		"sweat":      # a unit left on 1 health: a tiny nervous wobble
+			out = _tone(0.3, func(t): return sin(TAU * (900.0 + 90.0 * sin(TAU * 18.0 * t)) * t) * exp(-t * 9.0) * 0.14 * min(1.0, t * 200.0))
+		"flex":       # a big boost: a punchy upward sweep that lands on a bell
+			out = _tone(0.6, func(t): return sin(TAU * (200.0 + 900.0 * min(t, 0.18)) * t) * exp(-t * 6.0) * 0.3 * min(1.0, t * 200.0) + sin(TAU * 1046.5 * t) * exp(-max(0.0, t - 0.16) * 5.0) * 0.12 * float(t >= 0.16))
+		"tab":        # switching tabs: a soft wooden tick
+			out = _tone(0.05, func(t): return (sin(TAU * 1250.0 * t) * 0.3 + rng.randf_range(-1, 1) * 0.1) * exp(-t * 110.0))
+		"back":       # going back: a short breath of air falling away
+			out = _tone(0.22, func(t): return rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.22)) * 0.14 + sin(TAU * (700.0 - 900.0 * t) * t) * exp(-t * 18.0) * 0.12)
+		"confirm":    # starting or saving: a warm, open two-note chord
+			out = _bell([523.25, 783.99], 0.04, 0.6, 5.0)
 		# keyword moments
 		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
 			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)
@@ -274,6 +313,11 @@ static func samples(name) -> PackedFloat32Array:
 		"kw_pop":     # any keyword ability going off: a short bright pop
 			out = _tone(0.16, func(t): return sin(TAU * (520.0 + 900.0 * t) * t) * exp(-t * 22.0) * 0.5 + rng.randf_range(-1, 1) * exp(-t * 120.0) * 0.15)
 	return out
+
+static func _gain(data: PackedFloat32Array, k) -> PackedFloat32Array:
+	for i in range(data.size()):
+		data[i] *= k
+	return data
 
 static func _tone(seconds, f) -> PackedFloat32Array:
 	var n = int(seconds * RATE)

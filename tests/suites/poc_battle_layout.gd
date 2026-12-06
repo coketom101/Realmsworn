@@ -74,7 +74,9 @@ func test_each_side_owns_its_corner():
 	check(piles[0] != null and piles[1] != null, "both decks are shown")
 	if piles[0] != null and piles[1] != null:
 		var col_of = func(p): return p.get_parent().get_parent()
-		check(col_of.call(piles[0]) == col_of.call(piles[1]), "both decks sit in the right column")
+		var me_col = col_of.call(piles[ui.ME])
+		check(me_col == ui.nexus_widgets[ui.ME].get_parent(), "your deck sits in the left column with your Nexus (astralab)")
+		check(col_of.call(piles[1 - ui.ME]) != me_col, "the enemy's deck sits in the right column")
 	check(not _texts(ui.screen_root).has("YOUR BOARD") and not _texts(ui.screen_root).has("ENEMY BOARD"), "no placeholder words on the table")
 	ui.free()
 	completed = true

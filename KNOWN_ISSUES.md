@@ -417,3 +417,15 @@
 - Fresh champions (level 1, no stars) on 3-star Undercity won 11% of bot runs after the pass (19.7% before): the
   faster Nexus growth also counts powers gained during the run. Lower ENEMY_SCALING per_power in enemy rules version 4
   if players feel it.
+
+## 0.50 release (2026-12-06)
+- A battle saved half way in 0.40 starts again from round 1 in 0.50 (its cards changed, so its saved moves cannot
+  be replayed). The adventure itself, its map, deck, powers and relics carry over.
+- 0.39 and 0.40 only look for updates at start-up and at most every 6 hours: updating to 0.50 may need Settings >
+  Updates > Check now. From 0.50 the main menu asks on every visit.
+- The Windows download is about 800 MB (673 MB of pictures). If it keeps growing, the PC build needs smaller
+  pictures or an art download of its own, like the phone.
+- Out of date above: "The new star powers have no pictures yet" and "still have their old stars until their batches
+  land" (Star powers rebuilt). All 872 star powers of all 145 champions are rewritten and have their pictures.
+- Not seen on real hardware: the update offer and install on a phone, a save file written through Android's file
+  picker, full screen on a real Windows PC. Balance numbers come from bots, not from people.

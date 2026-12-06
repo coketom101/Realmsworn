@@ -2621,3 +2621,27 @@ weaker; the enemy side is tuned instead.
 - Tools: tools/balance_sweep.py splits tools/simulate_adventure.gd over several processes (shard=i/n) and adds the
   results up; simulate_adventure.gd takes enemy_ai=, threat=, nexus_mult=, scaling= (try enemy numbers without code
   edits) and prints battles lost by running out of cards.
+
+## 0.50 release sweep (2026-12-06, polish thread)
+The gameplay overhaul release (everything from PR 135 to PR 167 except new champions). Notes: docs/releases/0.50.md.
+- Version 0.50 (the updater compares the numbers, so 0.50 is newer than 0.40).
+- Release checks on main before and after the balance pass: start/fit/shop/drag/HUD/touch/window/click tools 0
+  failures, sweeps (heavy and rich, PC and phone) 0 problems, playtest PC and phone 0 errors, studio walkthrough 597
+  steps 0 failures, random play about 25,000 steps over ten seeds 0 errors.
+- Fixes from the checks:
+  - Reward medallions (RewardFeel.PowerMedallion): long power and relic texts were cut after three lines. fit_words
+    shrinks the words (down to WORDS_MIN 9) until they fit; tests/suites/medallion_words.gd holds every bundled
+    power and relic text to it.
+  - Studio preview column: a tall preview (a champion with long star texts) made the page taller than a phone
+    screen. The preview now scrolls inside itself (PreviewScroll). New sweep scenario "studio_champion".
+  - tools/touch_check.gd follows the phone hand of PR 143 (a tap opens the card with PLAY).
+  - tests/run_tests.gd removes a run left in user://test_profiles by an earlier, filtered run before it starts (a
+    left-over run made two music tests fail locally: start_adventure refuses while a run is saved).
+- Old saves: six 0.40 saves (two from random play, four built with stars, Marks, relics, a run on the map, a run in
+  a battle, a Nightmare run) open in 0.50 and play to the end. A battle saved half way in 0.40 cannot replay its
+  moves on today's cards, so main.start_run_battle restarts that battle from round 1 (the designed fallback).
+  How to make such saves again: `git worktree add <dir> <old tag or commit>`, run that version's tools/monkey.gd or a
+  small script there with its own save root, copy the profile folder, then `tools/playtest.gd -- only=oldsave
+  old=<dir>` on the new version.
+- Sizes: phone art pack 81 MB (5,501 pictures; 0.40 had 42 MB), APK about 60 MB, desktop art 673 MB (the Windows zip
+  grows to about 800 MB).

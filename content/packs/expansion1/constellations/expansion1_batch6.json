@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:shieldbearer",
-                "item": "base:item_ward_charm"
+                "card": "expansion1:wake_the_wyrm",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -391,7 +391,7 @@
           "effect": {
             "items": [
               {
-                "card": "expansion1:read_the_field",
+                "card": "expansion1:double_bluff",
                 "item": "base:item_insight_rune"
               }
             ]

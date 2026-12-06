@@ -135,7 +135,7 @@
           "effect": {
             "items": [
               {
-                "card": "astra_torment:torment_chains",
+                "card": "astra_torment:sentence_of_thorns",
                 "item": "base:item_spark_rune"
               }
             ]

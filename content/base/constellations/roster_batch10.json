@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:duet_busker",
-                "item": "base:item_lantern_wisp"
+                "card": "base:grand_refrain",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -392,7 +392,7 @@
           "effect": {
             "items": [
               {
-                "card": "base:open_the_lamp",
+                "card": "base:gather_the_storm",
                 "item": "base:item_echo_rune"
               }
             ]

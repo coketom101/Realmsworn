@@ -135,8 +135,8 @@
           "effect": {
             "items": [
               {
-                "card": "astra_rev:rev_keeper",
-                "item": "base:item_ram_plating"
+                "card": "astra_rev:herald_of_the_end",
+                "item": "base:item_thrift_rune"
               }
             ]
           },

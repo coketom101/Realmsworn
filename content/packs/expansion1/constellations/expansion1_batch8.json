@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:duelist",
-                "item": "base:item_swift_greaves"
+                "card": "expansion1:drum_circle",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "expansion1:spring_sower",
-                "item": "base:item_lantern_wisp"
+                "card": "expansion1:turn_the_almanac",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:cairn_keeper",
-                "item": "base:item_padded_vest"
+                "card": "base:last_on_the_pass",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:bellrope_acolyte",
-                "item": "base:item_last_gift"
+                "card": "base:larks_call",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -633,8 +633,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:moraine_druid",
-                "item": "base:item_ram_plating"
+                "card": "base:long_thaw",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

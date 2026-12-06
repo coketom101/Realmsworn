@@ -144,8 +144,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:scabmail_knight",
-                "item": "base:item_padded_vest"
+                "card": "base:rite_of_the_red_vow",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -380,8 +380,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:scabmail_knight",
-                "item": "base:item_padded_vest"
+                "card": "base:rite_of_the_red_vow",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -617,8 +617,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:hammerhand_courier",
-                "item": "base:item_duelists_ribbon"
+                "card": "base:tempering_call",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -854,8 +854,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:pit_cur",
-                "item": "base:item_ember_heart"
+                "card": "base:blood_sport",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -1091,7 +1091,7 @@
           "effect": {
             "items": [
               {
-                "card": "base:chill",
+                "card": "base:rime_vigil",
                 "item": "base:item_rime_rune"
               }
             ]
@@ -1332,8 +1332,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:gear_sprite",
-                "item": "base:item_spellward_charm"
+                "card": "base:wind_the_mainspring",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -1569,8 +1569,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:mourner",
-                "item": "base:item_last_gift"
+                "card": "base:ferrymans_toll",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -1807,8 +1807,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:deckhand_cutthroat",
-                "item": "base:item_gale_boots"
+                "card": "base:tidecallers_summons",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -2044,8 +2044,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:summit_dojo",
-                "item": "base:item_quick_gears"
+                "card": "base:inner_summit",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -2281,8 +2281,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:ash_guard",
-                "item": "base:item_swift_greaves"
+                "card": "base:answer_the_challenge",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -2518,8 +2518,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:gluttonous_grub",
-                "item": "base:item_lantern_wisp"
+                "card": "base:marsh_banquet",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -2756,8 +2756,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:dominion_recruiter",
-                "item": "base:item_lantern_wisp"
+                "card": "base:decimate_the_ranks",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -2994,8 +2994,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:vat_automaton",
-                "item": "base:item_last_gift"
+                "card": "base:recycle_the_vats",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -3232,8 +3232,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:scarred_veteran",
-                "item": "base:item_padded_vest"
+                "card": "base:blood_frenzy",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -3469,8 +3469,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:blight_leech",
-                "item": "base:item_spellward_charm"
+                "card": "base:rift_bloom",
+                "item": "base:item_rime_rune"
               }
             ]
           }
@@ -3706,8 +3706,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:kiln_guard",
-                "item": "base:item_duelists_ribbon"
+                "card": "base:white_hot_temper",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -3943,8 +3943,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:lantern_ghost",
-                "item": "base:item_last_gift"
+                "card": "base:starlit_answer",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -4180,7 +4180,7 @@
           "effect": {
             "items": [
               {
-                "card": "base:twin_bolt",
+                "card": "base:echoing_word",
                 "item": "base:item_echo_rune"
               }
             ]
@@ -4417,8 +4417,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:greyhollow_sentinel",
-                "item": "base:item_padded_vest"
+                "card": "base:hold_the_wall",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -4654,8 +4654,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:banner_squire",
-                "item": "base:item_blood_bandage"
+                "card": "base:form_the_line",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -4891,8 +4891,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:rubble_golem",
-                "item": "base:item_scrappers_glove"
+                "card": "base:scrap_haul",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -5128,8 +5128,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:herbwife",
-                "item": "base:item_blood_bandage"
+                "card": "base:wear_every_face",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -5365,8 +5365,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:hearth_guard",
-                "item": "base:item_blood_thorn"
+                "card": "base:village_shield",
+                "item": "base:item_mending_rune"
               }
             ]
           }
@@ -5603,8 +5603,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:ink_wraith",
-                "item": "base:item_scrappers_glove"
+                "card": "base:tear_the_binding",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -5840,8 +5840,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:flicker_moth",
-                "item": "base:item_last_gift"
+                "card": "base:lantern_vigil",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

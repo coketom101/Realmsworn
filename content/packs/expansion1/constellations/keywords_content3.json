@@ -149,7 +149,7 @@
           "effect": {
             "items": [
               {
-                "card": "base:bolt",
+                "card": "expansion1:nine_generations",
                 "item": "base:item_spark_rune"
               }
             ]
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:skittering_matron",
-                "item": "base:item_lantern_wisp"
+                "card": "expansion1:swarm_season",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -634,8 +634,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:blade_initiate",
-                "item": "base:item_lantern_wisp"
+                "card": "expansion1:muster_the_order",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -877,8 +877,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:levy_captain",
-                "item": "base:item_lantern_wisp"
+                "card": "expansion1:ring_the_market_bell",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

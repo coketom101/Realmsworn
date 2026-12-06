@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:alley_fence",
-                "item": "base:item_ink_stain"
+                "card": "expansion1:pick_every_lock",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:echo_duelist",
-                "item": "base:item_swift_greaves"
+                "card": "expansion1:mirror_lake_form",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -633,8 +633,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:anvil_oath",
-                "item": "base:item_insight_rune"
+                "card": "expansion1:banked_coals",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -875,8 +875,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:blight_tender",
-                "item": "base:item_blood_bandage"
+                "card": "expansion1:turn_of_the_garden",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

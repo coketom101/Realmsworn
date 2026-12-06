@@ -135,7 +135,7 @@
           "effect": {
             "items": [
               {
-                "card": "astra_elight:elight_retribution",
+                "card": "astra_elight:verdict_of_light",
                 "item": "base:item_mending_rune"
               }
             ]

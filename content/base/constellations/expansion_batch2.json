@@ -144,8 +144,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:waymarker_stone",
-                "item": "base:item_quick_gears"
+                "card": "base:lay_the_road",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -381,8 +381,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:ash_scrounger",
-                "item": "base:item_scrappers_glove"
+                "card": "base:ash_ledger",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -618,8 +618,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:mirror_sprite",
-                "item": "base:item_spellward_charm"
+                "card": "base:prism_volley",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -855,8 +855,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:whistle_up",
-                "item": "base:item_insight_rune"
+                "card": "base:burrow_chorus",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

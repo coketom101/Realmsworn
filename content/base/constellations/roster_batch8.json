@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:ferry_fare",
-                "item": "base:item_thrift_rune"
+                "card": "base:ferrymans_due",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:moor_hound",
-                "item": "base:item_gale_boots"
+                "card": "base:shepherds_warning",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -633,8 +633,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:magpie_fence",
-                "item": "base:item_last_gift"
+                "card": "base:call_in_favours",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -875,8 +875,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:tinker_apprentice",
-                "item": "base:item_last_gift"
+                "card": "base:unravel_and_reweave",
+                "item": "base:item_insight_rune"
               }
             ]
           }

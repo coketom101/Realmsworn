@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "expansion1:apprentice_fitter",
-                "item": "base:item_duelists_ribbon"
+                "card": "expansion1:final_fitting",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:troll",
-                "item": "base:item_duelists_ribbon"
+                "card": "expansion1:lucky_hem",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

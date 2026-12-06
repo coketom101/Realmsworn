@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:scribe",
-                "item": "base:item_last_gift"
+                "card": "expansion1:let_it_ride",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -395,8 +395,8 @@
           "effect": {
             "items": [
               {
-                "card": "expansion1:twinholt_shieldmaiden",
-                "item": "base:item_ward_charm"
+                "card": "expansion1:two_halves_one_crown",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -637,7 +637,7 @@
           "effect": {
             "items": [
               {
-                "card": "expansion1:salve_seal",
+                "card": "expansion1:copy_the_door",
                 "item": "base:item_echo_rune"
               }
             ]

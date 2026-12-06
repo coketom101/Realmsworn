@@ -149,7 +149,7 @@
           "effect": {
             "items": [
               {
-                "card": "base:bolt",
+                "card": "expansion1:sailors_hitch",
                 "item": "base:item_echo_rune"
               }
             ]
@@ -391,8 +391,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:troll",
-                "item": "base:item_gale_boots"
+                "card": "expansion1:masked_ball",
+                "item": "base:item_thrift_rune"
               }
             ]
           }

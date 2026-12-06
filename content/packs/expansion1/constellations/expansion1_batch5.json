@@ -149,8 +149,8 @@
           "effect": {
             "items": [
               {
-                "card": "base:bolt",
-                "item": "base:item_insight_rune"
+                "card": "expansion1:lantern_lure",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -391,7 +391,7 @@
           "effect": {
             "items": [
               {
-                "card": "base:bolt",
+                "card": "expansion1:hall_of_glass",
                 "item": "base:item_spark_rune"
               }
             ]

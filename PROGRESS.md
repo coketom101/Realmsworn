@@ -2485,3 +2485,21 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
   the newest backup back. A sandbox save only imports into the sandbox.
 - Tests: tests/suites/save_transfer.gd (round trips by file and code, wrapped codes, 20 kinds of damaged or newer
   saves, migration, sandbox rule, backups capped, undo, and the Settings tab end to end).
+
+
+
+## Gap check fixes: combat tricks, effect gaps, deck view (rules 3, 2026-12-06)
+Thomas asked what players of the genre would expect that is missing; this section builds gaps 3, 4 and 5 of that list
+(memory player-expectation-gaps.md; save transfer, AI, stop preview, champion stats and studio leftovers are other threads).
+- Combat tricks go back and forth (Combat.RULES 3): blocking is the defender's pass; after spells resolve in a fight
+  both sides may answer again and the fight starts on two passes in a row (Combat._pass, _fight_left). Rules 1-2
+  battles replay with the old window. The combat preview runs the fight out after a predicted spell.
+- Effects: op `unequip` (back to hand, destroy, steal) with target kinds `*_equipped_unit`; `summon` places landmarks
+  (param kind board_card); counter `spells_cast_round`; copied spells keep every target (rules 3); a Nexus at 0 ends
+  the game between triggers (rules 3). Vocabulary, schema, both validators, studio pickers and AI scoring updated.
+- Deck and graveyard view: tap either deck pile in battle (src/ui/deck_viewer.gd, panel "DeckView", main.toggle_deck_view):
+  your deck sorted by cost (never in draw order), what each side played, each side's fallen units; the enemy deck
+  shows only its size. Shares the right side with History.
+- Tests: tests/suites/gap_rules3.gd (17 tests: the trick window under rules 1 and 3, two bots finishing a rules 3
+  battle, copies, mid-chain win, unequip into hand/destroy/steal and death from lost Health, target kinds, AI score,
+  landmark summon, the round spell count, deck view data and panel), tests/test_content.py (summon/unequip validation).

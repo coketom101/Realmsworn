@@ -355,9 +355,9 @@ static func _item_fit(c, item) -> String:
 		var specs = c.get("targets", [])
 		if typeof(specs) != TYPE_ARRAY or specs.is_empty():
 			specs = [c.get("target", "")]
-		if f == "enemy_target" and not specs.any(func(s): return s in ["enemy_unit", "any_unit"]):
+		if f == "enemy_target" and not specs.any(func(s): return s in ["enemy_unit", "any_unit", "enemy_equipped_unit", "any_equipped_unit"]):
 			return "%s needs a spell that targets an enemy" % item["name"]
-		if f == "ally_target" and not specs.any(func(s): return s in ["ally_unit", "any_unit"]):
+		if f == "ally_target" and not specs.any(func(s): return s in ["ally_unit", "any_unit", "ally_equipped_unit", "any_equipped_unit"]):
 			return "%s needs a spell that targets an ally" % item["name"]
 		if f == "damage" and not _deals_damage(c.get("effects", []) + c.get("abilities", []).map(func(a): return {"effects": a.get("effects", [])})):
 			return "%s needs a card that deals damage" % item["name"]

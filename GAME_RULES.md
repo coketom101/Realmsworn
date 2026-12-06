@@ -51,3 +51,9 @@ Values are our own placeholders, not official Path of Champions numbers.
 - Shop: 3 cards (price 10 + 3 x cost) and 1 power (30/45/60 by rarity); remove one card for 25 gold per shop. The champion cannot be removed.
 - Healer: restores 8 Nexus health, up to the maximum.
 - Events: options can cost gold or Nexus health; an option that would drop Nexus to 0 cannot be picked.
+
+## Combat tricks go back and forth (rules 3, 2026-12-06)
+- Declaring blocks counts as the defender's pass. After blocks the attacker gets priority: passing starts the fight.
+- When spells were cast after blocks, the fight no longer starts as soon as they resolve: the player who did not start the stack gets priority, and both sides may keep casting Fast and Burst spells until both pass in a row. If no attacker is left, the fight ends at once.
+- Battles started under rules 1 or 2 (saved runs, replays) keep the old window: the fight started as soon as the stack resolved.
+- Equipment can now be taken off by effects (op unequip: back to hand, destroyed or stolen), and summon effects can place landmarks.

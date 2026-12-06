@@ -909,6 +909,15 @@ func _score_op(c, p, e, target, depth, source):
 			for kw in c.keywords_of(u):
 				lost += max(0.0, CMath.keyword_worth(c, kw))
 			return lost * 0.6
+		"unequip":
+			# Disarming: what the equipment gives its wearer (stats and keywords); a steal also puts it in our hand.
+			if u == null or u["equip"] == "":
+				return -1.0
+			var gear = c.card(u["equip"])
+			var worth = 1.0 + 0.9 * float(gear.get("power", 0)) + 0.7 * float(gear.get("health", 0)) + float(gear.get("keywords", []).size())
+			if mine:
+				return -worth
+			return worth * (0.8 if e.get("into", "hand") == "hand" else 1.0) + (0.5 * worth if e.get("into", "hand") == "steal" else 0.0)
 		"graft":
 			# Fusing loses a body but keeps its stats: worth it for keywords the receiver lacks or to free a full board.
 			if e.get("target", "chosen") != "chosen":

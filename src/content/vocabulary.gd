@@ -2,7 +2,8 @@ extends RefCounted
 # Single in-game source for the effect-engine vocabulary. The studio's rule builder, the in-game
 # validator and the text generator read these tables; a test checks them against the JSON schema.
 # Param kinds: value, int, card, unit_card, keyword, duration, target, counter, scope, side, effects,
-# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone, rarity, summon_side.
+# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone, rarity, summon_side,
+# board_card (a unit or a landmark), unequip_into.
 
 const TRIGGERS = {
 	"game_start": "At Game Start", "round_start": "Round Start", "round_end": "Round End",
@@ -53,13 +54,14 @@ const TARGETS = {
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
 }
 
-const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "ally_landmark", "enemy_landmark", "ally_countdown"]
+const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "ally_landmark", "enemy_landmark", "ally_countdown",
+	"any_equipped_unit", "ally_equipped_unit", "enemy_equipped_unit"]
 const CARD_TYPES = ["unit", "spell", "equipment", "landmark"]
 const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
 	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
@@ -81,6 +83,8 @@ const HAND_CARDS = {
 # Which card a discard takes (param kind "pick").
 # Where a summon goes (param kind "summon_side").
 const SUMMON_SIDES = {"own": "your side", "enemy": "the enemy's side", "fewer": "the side with fewer units"}
+# Where taken-off equipment goes (param kind "unequip_into").
+const UNEQUIP_INTO = {"hand": "back to its owner's hand", "destroy": "destroyed", "steal": "into your hand"}
 # Which hand cards a Knot ties (param kind "knot_pick").
 const SEASON_NAMES = ["spring", "summer", "autumn", "winter"]
 const KNOT_PICKS = {"cheapest": "your two cheapest cards", "unit_and_spell": "your cheapest unit and cheapest spell"}
@@ -101,6 +105,7 @@ const OPS = {
 	"stun": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Stun {target}"},
 	"kill": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Kill {target}"},
 	"silence": {"params": {"target": "target"}, "required": ["target"], "text": "Silence {target}"},
+	"unequip": {"params": {"target": "target", "into": "unequip_into"}, "required": ["target"], "text": "Take the equipment off {target} ({into})"},
 	"recall": {"params": {"target": "target"}, "required": ["target"], "text": "Recall {target}"},
 	"obliterate": {"params": {"target": "target"}, "required": ["target"], "text": "Obliterate {target}"},
 	"transform": {"params": {"target": "target", "card": "unit_card"}, "required": ["target", "card"], "text": "Transform {target} into {card}"},
@@ -108,7 +113,7 @@ const OPS = {
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},
-	"summon": {"params": {"card": "unit_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
+	"summon": {"params": {"card": "board_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
 	"create": {"params": {"card": "card", "count": "value", "fleeting": "bool"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
@@ -271,7 +276,7 @@ static func default_param(kind) -> Variant:
 			return "random_enemy"
 		"keyword":
 			return "tough"
-		"card", "unit_card":
+		"card", "unit_card", "board_card":
 			return "base:recruit"
 		"duration":
 			return "permanent"
@@ -297,6 +302,8 @@ static func default_param(kind) -> Variant:
 			return "common"
 		"summon_side":
 			return "own"
+		"unequip_into":
+			return "hand"
 		"knot_pick":
 			return "cheapest"
 		"season":

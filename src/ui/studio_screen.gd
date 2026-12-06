@@ -801,14 +801,15 @@ func _bool(form, label, d, key):
 		commit())
 	row.add_child(box)
 
-func _card_ids(unit_only = false):
+func _card_ids(unit_only = false, board_only = false):
+	var kinds = ["unit"] if unit_only else (["unit", "landmark"] if board_only else [])
 	var out = []
 	for id in db().content_card_ids():
 		# Only cards the studio model knows (the game's content can hold bundled pack cards the model does not see).
-		if (not unit_only or db().cards[id]["type"] == "unit") and model.get_entry("cards", id) != null:
+		if (kinds.is_empty() or kinds.has(db().cards[id]["type"])) and model.get_entry("cards", id) != null:
 			out.append(id)
 	for id in model.pack["cards"]:
-		if not out.has(id) and (not unit_only or model.pack["cards"][id].get("type", "") == "unit"):
+		if not out.has(id) and (kinds.is_empty() or kinds.has(model.pack["cards"][id].get("type", ""))):
 			out.append(id)
 	out.sort()
 	return out
@@ -841,7 +842,8 @@ func _section(form, title):
 	return l
 
 const CARD_TARGET_LABELS = {"any_unit": "Any unit", "ally_unit": "An ally", "enemy_unit": "An enemy unit", "any_landmark": "Any landmark",
-	"ally_landmark": "Your landmark", "enemy_landmark": "An enemy landmark", "ally_countdown": "Your landmark or unit with a countdown"}
+	"ally_landmark": "Your landmark", "enemy_landmark": "An enemy landmark", "ally_countdown": "Your landmark or unit with a countdown",
+	"any_equipped_unit": "Any unit with equipment", "ally_equipped_unit": "An ally with equipment", "enemy_equipped_unit": "An enemy with equipment"}
 # Up to three picks: the first is "target"; with a second or third the card also lists them all in "targets"
 # (effects then aim at chosen, chosen2, chosen3 or all_chosen).
 func _spell_targets(form, d):
@@ -1587,8 +1589,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 				else:
 					d[name] = k
 				commit(), "(none)")
-		"card", "unit_card":
-			var ids = _card_ids(kind_name == "unit_card")
+		"card", "unit_card", "board_card":
+			var ids = _card_ids(kind_name == "unit_card", kind_name == "board_card")
 			if not required:
 				ids = [""] + ids
 			_option(row, ids, d.get(name, ""), func(c):
@@ -1632,6 +1634,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			_option(row, Vocab.SEASON_NAMES, d.get(name, "spring"), func(x): d[name] = x; commit())
 		"knot_pick":
 			_labeled_option(row, Vocab.KNOT_PICKS.keys(), Vocab.KNOT_PICKS, d.get(name, "cheapest"), func(x): d[name] = x; commit())
+		"unequip_into":
+			_labeled_option(row, Vocab.UNEQUIP_INTO.keys(), Vocab.UNEQUIP_INTO, d.get(name, "hand"), func(x): d[name] = x; commit())
 		"summon_side":
 			_labeled_option(row, Vocab.SUMMON_SIDES.keys(), Vocab.SUMMON_SIDES, d.get(name, "own"), func(x): d[name] = x; commit())
 		"item":

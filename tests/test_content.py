@@ -53,6 +53,24 @@ def test_rejects_unit_effect_on_landmark_target():
     d = docs(); card(d, "base:hasten")["effects"] = [{"op": "damage", "target": "chosen", "amount": 1}]
     assert any("cannot use" in e for e in validate(*d))
 
+def new_errors(d):
+    """Errors this change adds (the base subset docs() loads can carry cross-file errors of its own)."""
+    return set(validate(*d)) - set(validate(*docs()))
+
+def test_summon_places_landmarks_but_not_spells():
+    d = docs(); card(d, "base:hasten")["effects"] = [{"op": "summon", "card": "base:pyre"}]
+    del card(d, "base:hasten")["target"]
+    assert new_errors(d) == set()
+    card(d, "base:hasten")["effects"] = [{"op": "summon", "card": "base:spark"}]
+    assert any("bad card reference" in e for e in new_errors(d))
+
+def test_unequip_needs_a_target_and_a_known_destination():
+    d = docs(); card(d, "base:spark")["effects"] = [{"op": "unequip", "target": "chosen", "into": "steal"}]
+    card(d, "base:spark")["target"] = "enemy_equipped_unit"
+    assert new_errors(d) == set()
+    card(d, "base:spark")["effects"] = [{"op": "unequip", "target": "chosen", "into": "sea"}]
+    assert new_errors(d)
+
 def test_rejects_countdown_trigger_without_countdown():
     d = docs(); del card(d, "base:pyre")["countdown"]
     assert any("needs a countdown" in e for e in validate(*d))

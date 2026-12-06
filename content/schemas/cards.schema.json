@@ -481,7 +481,8 @@
             "keyword_rule",
             "echo",
             "share_keywords",
-            "mirror_strongest"
+            "mirror_strongest",
+            "unequip"
           ]
         },
         "target": {
@@ -523,7 +524,7 @@
           ]
         },
         "into": {
-          "description": "graft: the receiver (default strongest_other_ally)",
+          "description": "graft: the receiver (default strongest_other_ally); unequip: where the equipment goes (hand, destroy, steal)",
           "enum": [
             "self",
             "chosen",
@@ -532,7 +533,10 @@
             "strongest_ally",
             "weakest_ally",
             "strongest_other_ally",
-            "weakest_other_ally"
+            "weakest_other_ally",
+            "hand",
+            "destroy",
+            "steal"
           ]
         },
         "amount": {
@@ -876,7 +880,8 @@
                   "capture",
                   "graft",
                   "duel",
-                  "swap_stats"
+                  "swap_stats",
+                  "unequip"
                 ]
               }
             }
@@ -1245,7 +1250,10 @@
             "any_landmark",
             "ally_landmark",
             "enemy_landmark",
-            "ally_countdown"
+            "ally_countdown",
+            "any_equipped_unit",
+            "ally_equipped_unit",
+            "enemy_equipped_unit"
           ]
         },
         "targets": {
@@ -1260,7 +1268,10 @@
               "any_landmark",
               "ally_landmark",
               "enemy_landmark",
-              "ally_countdown"
+              "ally_countdown",
+              "any_equipped_unit",
+              "ally_equipped_unit",
+              "enemy_equipped_unit"
             ]
           }
         },

@@ -272,3 +272,9 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   permanent, non-harmful keywords any of them has (not Ephemeral, not stacking ones).
 - `{"op": "mirror_strongest", "target": t, "with_subtype"/"with_keyword": ...}`: the target's Power and Health rise to
   those of the strongest other matching unit on its side, and it gains that unit's keywords.
+
+## Gap check fixes (rules 3, 2026-12-06)
+- Op `unequip {target, into}` takes a unit's equipment off. `into`: "hand" (default, back to its owner's hand), "destroy" (gone) or "steal" (into the hand of whoever ran the effect). The unit loses the equipment's stats, keywords and Forge, so it can die of lost Health. Card target kinds `any_equipped_unit`, `ally_equipped_unit`, `enemy_equipped_unit` pick only units that carry equipment. The AI scores it (ai_player._score_op).
+- Op `summon` also places landmarks (param kind `board_card`: a unit or a landmark card); `side` works the same.
+- Counter `spells_cast_round`: spells you cast this round (resets at Round Start, like `attacks_round`). Use it for "storm" cards (a copy per spell this round) and "cast two spells this round" rewards.
+- Rules 3 (Combat.RULES 3, gated with rules_at_least(3), older battles replay as before): a copied spell keeps every pick of a multi-target spell (spell_cast carries `event_targets`; picks that are gone drop out, the copy fizzles only when none is left), and a Nexus at 0 ends the game between two triggers of the same chain (Combat._resolve_events checks the winner after each ability). The combat trick rule is in GAME_RULES.md.

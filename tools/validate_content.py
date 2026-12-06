@@ -53,7 +53,8 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
             refs(e.get("effects", []), where, card_target)
             for option in e.get("options", []):
                 refs(option, where, card_target)
-            if "card" in e and (e["card"] not in cards or cards[e["card"]]["type"] != "unit" and e["op"] in ("summon", "transform")):
+            if "card" in e and (e["card"] not in cards or cards[e["card"]]["type"] != "unit" and e["op"] == "transform"
+                                or cards[e["card"]]["type"] not in ("unit", "landmark") and e["op"] == "summon"):
                 errors.append(f"{where}: bad card reference {e['card']}")
             target = e.get("target")
             on_landmark = e["op"] in LANDMARK_OPS

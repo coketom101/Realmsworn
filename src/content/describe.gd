@@ -79,7 +79,7 @@ static func effect(db, e) -> String:
 					shown += " with " + _kw_name(db, only)
 			"keyword":
 				shown = _kw_name(db, v)
-			"card", "unit_card":
+			"card", "unit_card", "board_card":
 				shown = _card_name(db, v)
 			"hand":
 				shown = Vocab.HAND_CARDS.get(v, "?")
@@ -93,6 +93,8 @@ static func effect(db, e) -> String:
 				shown = str(v if v != null else "spring").capitalize()
 			"knot_pick":
 				shown = Vocab.KNOT_PICKS.get(v if v != null else "cheapest", "?")
+			"unequip_into":
+				shown = Vocab.UNEQUIP_INTO.get(v if v != null else "hand", "?")
 			"summon_side":
 				shown = "" if v == null or v == "own" else "for " + Vocab.SUMMON_SIDES.get(v, "?")
 			"item":

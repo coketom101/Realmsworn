@@ -387,3 +387,11 @@
 - Settings > Saves > Save to file on Android uses the system "create document" picker and writes to the content://
   path it returns. Reading such paths works (Packs > Browse), writing has not been tried on a real phone yet. If it
   fails, the tab says so and Copy as code moves the same save through the clipboard.
+
+## Gap check fixes (rules 3, 2026-12-06)
+- From rules 3 these older notes no longer hold for new battles: equipment can be removed by effects (op unequip),
+  summon can place landmarks, spell copies keep every target, and the winner is checked between triggers. Battles
+  saved under rules 1-2 still play the old way.
+- No bundled card uses unequip, the equipped target kinds or spells_cast_round yet (new content can).
+- The AI answers in the longer trick window with its normal reaction logic; it does not plan a chain of tricks.
+- The deck view lists cards by name and cost only; it was checked by tests and not yet seen on a phone.

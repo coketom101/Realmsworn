@@ -171,13 +171,15 @@ func _is_keyword(kw, extra):
 func _has(table, id, extra, kind):
 	return db.get(kind).has(id) or extra.get(kind, {}).has(id)
 
-func _card_ref(id, extra, unit_only = false):
+func _card_ref(id, extra, unit_only = false, board_only = false):
 	if not _has(null, id, extra, "cards"):
 		_err("unknown card " + str(id))
 		return
 	var c = db.cards.get(id, extra.get("cards", {}).get(id, {}))
 	if unit_only and c.get("type", "") != "unit":
 		_err("%s must be a unit" % id)
+	if board_only and not c.get("type", "") in ["unit", "landmark"]:
+		_err("%s must be a unit or a landmark" % id)
 
 func _card(c, extra):
 	var t = c.get("type", "")
@@ -1530,6 +1532,8 @@ func _param(kind, v, extra, depth):
 			_card_ref(v, extra)
 		"unit_card":
 			_card_ref(v, extra, true)
+		"board_card":
+			_card_ref(v, extra, false, true)
 		"duration":
 			if not v in ["round", "permanent"]:
 				_err("duration must be round or permanent")
@@ -1598,6 +1602,9 @@ func _param(kind, v, extra, depth):
 		"until":
 			if v != "round_end":
 				_err("until must be round_end")
+		"unequip_into":
+			if not Vocab.UNEQUIP_INTO.has(v):
+				_err("into must be one of " + str(Vocab.UNEQUIP_INTO.keys()))
 		"summon_side":
 			if not Vocab.SUMMON_SIDES.has(v):
 				_err("side must be one of " + str(Vocab.SUMMON_SIDES.keys()))

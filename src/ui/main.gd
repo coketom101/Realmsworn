@@ -21,6 +21,7 @@ const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
+const DeckViewer = preload("res://src/ui/deck_viewer.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
@@ -113,6 +114,7 @@ var studio = null
 var background
 var show_log = false
 var board_history_open = false   # the History panel in battle (board_history.gd)
+var deck_view_open = false   # the deck and graveyard panel in battle (deck_viewer.gd; tap a deck pile)
 var board_log = []         # what happened on the board this battle, oldest first (BoardHistory.entries; UI only)
 var board_game = null      # the Combat board_log was recorded from
 var board_seen = 0         # game.fx entries already recorded
@@ -677,6 +679,7 @@ func start_game(id, seed_value = -1):
 func start_config(enc, seed_value = -1):
 	_reset_animation_memory()
 	battle_serial += 1
+	deck_view_open = false
 	ME = 0
 	FOE = 1
 	ai_enabled = not enc.get("hotseat", false)
@@ -2398,7 +2401,12 @@ func _deck_pile(box, side):
 	UITheme.heading(count, 28, Color.WHITE, 0, 800)
 	var facts = _add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, UITheme.DIM)
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
-	row.tooltip_text = "%s deck: %d card(s). Hand: %d." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see your deck and graveyard." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+	row.name = "DeckPile%d" % side
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+			toggle_deck_view())
 
 func _build_overlays():
 	result_banner = null
@@ -2427,6 +2435,12 @@ func _build_overlays():
 		hp.size = Vector2(BoardHistory.PANEL_W, max(300.0, screen_root.size.y - 150.0))
 		hp.custom_minimum_size = hp.size
 		overlay.add_child(hp)
+	if deck_view_open:
+		var dv = DeckViewer.panel(self, game, ME)
+		dv.position = Vector2(_content_w() - DeckViewer.PANEL_W - 4, 44)
+		dv.size = Vector2(DeckViewer.PANEL_W, max(300.0, screen_root.size.y - 150.0))
+		dv.custom_minimum_size = dv.size
+		overlay.add_child(dv)
 	if show_log:
 		var logs = PanelContainer.new()
 		logs.position = Vector2(_content_w() - 380, 44)
@@ -2663,6 +2677,14 @@ func _record_board():
 
 func toggle_board_history():
 	board_history_open = not board_history_open
+	deck_view_open = false   # the two panels share the right side
+	sfx("click")
+	_refresh()
+
+# The deck and graveyard panel (deck_viewer.gd): opened by tapping either deck pile.
+func toggle_deck_view():
+	deck_view_open = not deck_view_open
+	board_history_open = false
 	sfx("click")
 	_refresh()
 
@@ -3276,6 +3298,8 @@ func _prompt():
 	if not game.stack.is_empty():
 		return "A spell is waiting. Respond with a green card, or let it resolve."
 	if game.phase == "combat_response":
+		if game.attacking_player != ME:
+			return "The fight is about to start. Answer with a combat spell, or let it begin."
 		return "Blocks are set. Play a combat spell, or start the fight."
 	if game.can_attack(ME):
 		return "Your turn: drag units up to attack, play a green card, or pass."

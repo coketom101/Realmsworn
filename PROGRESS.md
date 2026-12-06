@@ -1772,3 +1772,9 @@ Gap list items 12 and 13 (docs/designs/poc_feel_gap_list.md).
   screens 12 px too tall at 1433x800).
 - tools/window_check.gd opens the map at zoom 1.6 (with the whole width the map almost fit at 1.0).
 - Screenshot scenarios map_preview and map_drawer. Tests: tests/suites/poc_adventure_feel.gd.
+
+## Gameplay overhaul, Phase 0: save safety (2026-12-06)
+Thomas approved a large gameplay overhaul (spec and costs: Claude Doc "Realmsworn gameplay overhaul: spec and costs"). Before any rule or map changes land:
+- A run keeps the map it started with: `AdventureRun.start` stores the adventure's nodes in `state["map_nodes"]`; saves from before keep the map they are loaded with. `AdventureRun.adventure()` uses the content's own entry while its map is the same and otherwise the content entry with the run's own nodes. Changing an adventure's stops in content can no longer break a run in progress (it finishes on its old map).
+- Battles carry a rules version: `Combat.RULES` (now 1), config `rules` (missing = 1), frozen per battle in `run.state.combat.rules` by `main.start_run_battle` and passed on by `encounter_config`. Gate any rule change that would make old saved moves replay differently with `rules_at_least(n)` after raising `RULES`.
+- Tests: tests/suites/save_safety.gd.

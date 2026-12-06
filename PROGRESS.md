@@ -2001,10 +2001,10 @@ Thomas: "no icons are showed for star powers". The star map (MenuScreens.show_co
 
 
 ## Release 0.39 (polish thread, 2026-12-06)
-Version 0.39 (main.VERSION, project.godot). Holds PRs 114-130 (see docs/releases/0.39.md): the PoC look and feel parts
+Version 0.39 (main.VERSION, project.godot). Holds PRs 114-132 (see docs/releases/0.39.md): the PoC look and feel parts
 1-6, keyword moments and Volley animations, full card view and living cards, region battle music, synergy buckets,
 save safety, the phone art pack (APK about 55 MB + realmsworn-0.39-phone-art.pck), the in-game updater, the Get ready
-page, the tidier home list, the Astralab repaint and star power pictures. It is the first release with the updater,
+page, the tidier home list, the Astralab repaint, star power pictures, pack keyword icons and the simpler card wording. It is the first release with the updater,
 so the last one installed by hand.
 - Release sweep found the adventure title bar about 30 px too wide late in a run at 1280x800 (map, rewards, events,
   healer: DECK & POWERS button plus three-figure gold), which pushed the page's right edge off the window. PR 129

@@ -816,6 +816,22 @@ func node_effect_pool(node_type):
 	out.sort()
 	return out
 
+# Every enemy power a battle stop's enemy will have, as encounter_config() builds them (the foe's own, the
+# adventure's and its mutators', then the stop's enemy effect), for the map's stop preview: [[id, "power"|"effect"]].
+func stop_enemy_powers(n) -> Array:
+	var out = []
+	if n == null or not COMBAT_TYPES.has(n.get("type", "")):
+		return out
+	var foe = foes().playable(n.get("enemy", {}))
+	var mut = run_mutators()
+	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []):
+		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
+			out.append([str(pw), "power"])
+	var effect = node_effect(n)
+	if effect != "" and not out.any(func(e): return e[0] == effect):
+		out.append([effect, "effect"])
+	return out
+
 func node_effect(n) -> String:
 	if n == null or not COMBAT_TYPES.has(n.get("type", "")):
 		return ""

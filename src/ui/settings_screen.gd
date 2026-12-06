@@ -215,7 +215,7 @@ func _gameplay(v):
 	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
 			["auto_continue", "Go on after a win", "After you win an adventure battle, carry on to the rewards and the map by itself once the victory has shown."],
 			["lane_text", "Rules text on fighting units", "Attacking and blocking units show their full art; with this on, a short rules text is laid over the picture too. Hovering (or a long press) always shows the whole card."],
-			["stop_preview", "Battle details before going in", "Tapping a battle stop on the adventure map first shows who waits there, with a button to go in. Off: the battle starts at once (hold a finger on a stop, or hover it, to read about it)."],
+			["stop_preview", "Battle details before going in", "Tapping a battle stop on the adventure map first shows who waits there, with a button to go in. Off: the battle starts at once (hold a finger on a stop, or right-click it, to see its details first)."],
 			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
 			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
 		var row = _row(v, opt[1])

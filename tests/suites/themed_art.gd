@@ -8,7 +8,8 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 func test_boss_loot_has_pictures():
 	var n = 0
 	for id in db.cards:
-		if db.cards[id].get("loot", false):
+		# derived ids (hand cost changes "~c,p,h", items "@") are made during battles and share their base's picture
+		if db.cards[id].get("loot", false) and db.base_of(id) == id:
 			n += 1
 			check(ArtFolder.find("cards", id) != "", id + " has a picture")
 	check(n >= 18, "every loot card checked: %d" % n)

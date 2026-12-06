@@ -78,7 +78,7 @@ func test_rules_1_keep_the_old_window():
 
 func test_ai_plays_a_rules_3_battle_to_the_end():
 	var g = Combat.new(db, 11)
-	g.setup({"rules": 3, "player": {"deck": db.decks.keys()[0]}, "enemy": {"deck": db.decks.keys()[0]}})
+	g.setup({"rules": 3, "player": {"deck": "base:deck_veyra"}, "enemy": {"deck": "base:deck_kael"}})
 	var bots = [AIPlayer.new("aggressive"), AIPlayer.new("control", "hard")]
 	var steps = 0
 	while g.phase != "over" and steps < 3000 and g.error == "":

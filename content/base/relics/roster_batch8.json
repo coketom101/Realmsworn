@@ -5,20 +5,8 @@
       "id": "base:relic_bridge_keepers_ledger",
       "name": "Bridge-Keeper's Ledger",
       "rarity": "epic",
-      "text": "Aldous only. Gloom works at 15 Nexus or less instead of 10. Round Start: Add 1 Toll.",
+      "text": "Aldous only. Round Start: Add 1 Toll. If your Nexus has 15 or less, refill 1 mana.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "keyword_rule",
-              "keyword": "gloom",
-              "rule": "threshold",
-              "amount": 5,
-              "on": "allies"
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
@@ -26,6 +14,25 @@
               "op": "add_counter",
               "counter": "toll",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 15
             }
           ]
         }

@@ -1,6 +1,6 @@
 """Worlds Beyond kits (60 champions): signature relic, 3-star Mark, 6-star Mark. See kits/__init__.py for the style."""
 from .fx import (ab, buff, kw, stacks, dmg, heal, create, summon, counter, rule, op, cmp, has, card_is, subtype,
-                 COUNT, CTR, EVENT_POWER, HAS_ALLY, HAS_ENEMY, kit, R, M3, M6)
+                 COUNT, CTR, EVENT_POWER, EVENT_COST, HAS_ALLY, HAS_ENEMY, kit, R, M3, M6)
 
 B = "beyond:"
 NOT_ATTACKED = {"type": "not", "condition": {"type": "counter_at_least", "counter": "attacks_round", "value": 1}}
@@ -217,9 +217,8 @@ KITS = [
         M3("When you summon an ally after playing another card this round, grant it +1|+1.",
            ab("ally_summoned", buff("event_unit", 1, 1), cond=cmp(CTR("cards_played_round"), ">=", 2))),
         M6("Mark of the Fast Break", "Pass, pass, shoot. Nobody can keep up.",
-           "When you play your 3rd card in a round, grant all allies +1|+0 and Quick Attack this round.",
-           ab("card_played", buff("all_allies", 1, 0, "round"), kw("all_allies", "quick_attack", "round"),
-              cond=cmp(CTR("cards_played_round"), "==", 3)))),
+           "When you play your 4th card in a round, grant all allies +2|+1 this round.",
+           ab("card_played", buff("all_allies", 2, 1, "round"), cond=cmp(CTR("cards_played_round"), "==", 4)))),
     kit(B + "champ_takumi",
         R("Round Start: Create a Fleeting Training Frame in hand.",
           ab("round_start", create(B + "training_frame", fleeting=True))),
@@ -439,8 +438,8 @@ KITS = [
         M3("When you summon an ally, grant it Canopic.",
            ab("ally_summoned", kw("event_unit", bk("canopic")))),
         M6("Mark of the Sealed Tomb", "Every jar holds a little of someone's strength.",
-           "When you play a Canopic Jar, grant all allies +1|+1.",
-           ab("card_played", buff("all_allies", 1, 1), cond=card_is(B + "canopic_jar")))),
+           "When you play a Canopic Jar, grant all allies +1|+1 and deal 1 to all enemies.",
+           ab("card_played", buff("all_allies", 1, 1), dmg("all_enemies", 1), cond=card_is(B + "canopic_jar")))),
     kit(B + "champ_ashenti",
         R("Round Start: The strongest enemy loses 1 Power for good.",
           ab("round_start", buff("strongest_enemy", -1, 0), cond=HAS_ENEMY)),
@@ -477,8 +476,8 @@ KITS = [
     kit(B + "champ_ourin",
         R("Round Start: Give your strongest ally 1 Sandglass.",
           ab("round_start", stacks("strongest_ally", bk("sandglass"), 1), cond=HAS_ALLY)),
-        M3("When you summon an ally, give it 1 Sandglass.",
-           ab("ally_summoned", stacks("event_unit", bk("sandglass"), 1))),
+        M3("When you summon an ally that costs 3 or more, give it 2 Sandglass.",
+           ab("ally_summoned", stacks("event_unit", bk("sandglass"), 2), cond=cmp(EVENT_COST, ">=", 3))),
         M6("Mark of the Stopped Hour", "The sand falls up when he says so.",
            "Round Start: Give all allies 1 Sandglass.",
            ab("round_start", stacks("all_allies", bk("sandglass"), 1), cond=HAS_ALLY))),

@@ -83,17 +83,17 @@
       "id": "astra_torment:relic_black_candle",
       "name": "Black Candle",
       "rarity": "epic",
-      "text": "Grizelda only. Round Start: Plant a Hex among the top 3 cards of your opponent's deck.",
+      "text": "Grizelda only. Round End: Plant a Hex among the top 5 cards of your opponent's deck.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "shuffle_into_deck",
               "side": "enemy",
               "card": "astra_torment:hex",
               "count": 1,
-              "within": 3
+              "within": 5
             }
           ]
         }

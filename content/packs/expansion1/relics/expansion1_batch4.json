@@ -39,24 +39,19 @@
       "id": "expansion1:relic_lucky_thimble",
       "name": "Lucky Thimble",
       "rarity": "epic",
-      "text": "Peregrine only. Game Start: Gain 1 Luck. Round Start: Use a Talisman on an ally.",
+      "text": "Peregrine only. Round Start: Use a Talisman on an ally and gain 1 Luck.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "luck",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "talisman",
               "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 1
             }
           ],
           "conditions": [

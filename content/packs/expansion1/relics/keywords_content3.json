@@ -121,10 +121,10 @@
       "id": "expansion1:relic_marshals_baton",
       "name": "Marshal's Baton",
       "rarity": "epic",
-      "text": "Ebba only. Round Start: If you have 2 or fewer allies, recruit a unit that costs 2 or less.",
+      "text": "Ebba only. Round End: If you have 3 or fewer allies, recruit a unit that costs 2 or less.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "recruit",
@@ -139,7 +139,7 @@
                 "count": "allies"
               },
               "op": "<=",
-              "right": 2
+              "right": 3
             }
           ]
         }

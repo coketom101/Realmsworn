@@ -77,32 +77,20 @@
       "id": "base:relic_moss_grown_bell",
       "name": "Moss-Grown Bell",
       "rarity": "epic",
-      "text": "Kettu only. Game Start: Gain 1 mana gem. When you summon an ally that costs 6 or more, grant it Tough and +2|+2.",
+      "text": "Kettu only. When you summon an ally that costs 6 or more, deal 1 to all enemies and heal your Nexus 2.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             },
             {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "tough",
-              "duration": "permanent"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ],
           "conditions": [

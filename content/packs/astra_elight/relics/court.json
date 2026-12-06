@@ -5,7 +5,7 @@
       "id": "astra_elight:relic_ampulla",
       "name": "Golden Ampulla",
       "rarity": "epic",
-      "text": "Celestine only. Round Start: Grant the costliest unit in your hand +1|+1 and add 1 Anoint.",
+      "text": "Celestine only. Round Start: Grant the costliest unit in your hand +2|+0 and add 1 Anoint.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -13,8 +13,8 @@
             {
               "op": "buff_hand",
               "cards": "costliest_hand_unit",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 0
             },
             {
               "op": "add_counter",

@@ -145,7 +145,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, Awakening 2.",
+   "text": "When an ally dies, Awakening 3 and grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -155,7 +155,14 @@
        "card": "astra_rev:rev_eternus",
        "cards": "hand",
        "deck": true,
-       "amount": 2
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }

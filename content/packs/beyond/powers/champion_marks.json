@@ -1572,7 +1572,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, give it 1 Sandglass.",
+   "text": "When you summon an ally that costs 3 or more, give it 2 Sandglass.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1581,7 +1581,18 @@
        "op": "add_stacks",
        "target": "event_unit",
        "keyword": "beyond:sandglass",
-       "amount": 1
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 3
       }
      ]
     }
@@ -2350,7 +2361,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play your 3rd card in a round, grant all allies +1|+0 and Quick Attack this round.",
+   "text": "When you play your 4th card in a round, grant all allies +2|+1 this round.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -2358,14 +2369,8 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "round"
-      },
-      {
-       "op": "grant_keyword",
-       "target": "all_allies",
-       "keyword": "quick_attack",
+       "power": 2,
+       "health": 1,
        "duration": "round"
       }
      ],
@@ -2376,7 +2381,7 @@
         "counter": "cards_played_round"
        },
        "op": "==",
-       "right": 3
+       "right": 4
       }
      ]
     }
@@ -3115,7 +3120,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a Canopic Jar, grant all allies +1|+1.",
+   "text": "When you play a Canopic Jar, grant all allies +1|+1 and deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -3126,6 +3131,11 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
       }
      ],
      "conditions": [

@@ -444,17 +444,25 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you discard a card, grant your champions +1|+1.",
+   "text": "When you discard a card, deal 1 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "card_discarded",
      "effects": [
       {
-       "op": "buff",
-       "target": "ally_champions",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1023,16 +1031,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Deep.",
+   "text": "When an ally with Deep attacks, grant it +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "grant_keyword",
+       "op": "buff",
        "target": "event_unit",
-       "keyword": "deep",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "deep"
       }
      ]
     }
@@ -2034,26 +2049,33 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Gloom. When your Nexus takes damage, deal 1 to the enemy Nexus.",
+   "text": "Round Start: If your Nexus has 15 or less, grant all allies Lifesteal and +1|+1 this round.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_start",
      "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      },
       {
        "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "gloom",
-       "duration": "permanent"
+       "target": "all_allies",
+       "keyword": "lifesteal",
+       "duration": "round"
       }
-     ]
-    },
-    {
-     "trigger": "nexus_damaged",
-     "effects": [
+     ],
+     "conditions": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 1
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": 15
       }
      ]
     }

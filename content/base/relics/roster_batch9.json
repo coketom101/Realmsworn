@@ -50,17 +50,8 @@
       "id": "base:relic_cracked_abbey_bell",
       "name": "Cracked Abbey Bell",
       "rarity": "epic",
-      "text": "Oswin only. Game Start: Toss 4. Round Start: Toss 1.",
+      "text": "Oswin only. Round Start: Toss 1 and grant your weakest ally +0|+2.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "toss",
-              "amount": 4
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
@@ -77,6 +68,28 @@
               },
               "op": ">",
               "right": 8
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

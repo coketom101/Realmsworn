@@ -720,20 +720,28 @@
       "id": "base:relic_torn_folio",
       "name": "Torn Folio",
       "rarity": "epic",
-      "text": "Idris only. Round Start: The enemy discards the top card of their deck.",
+      "text": "Idris only. Round End: If the enemy's deck has fewer cards than yours, create a Fleeting Blot Out in hand.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "mill",
-              "side": "enemy",
-              "amount": 1
-            },
+              "op": "create",
+              "card": "base:blot_out",
+              "count": 1,
+              "fleeting": true
+            }
+          ],
+          "conditions": [
             {
-              "op": "add_counter",
-              "counter": "pages_unwritten",
-              "amount": 1
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<",
+              "right": {
+                "count": "deck"
+              }
             }
           ]
         }

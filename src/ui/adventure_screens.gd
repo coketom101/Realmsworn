@@ -90,8 +90,7 @@ func _layout(title, drawer = false):
 	strip.add_theme_stylebox_override("panel", UITheme.title_bar())
 	page.add_child(strip)
 	var top = HBoxContainer.new()
-	# narrower gaps on a 1280-wide layout, where the DECK button and a late run's numbers fill the bar
-	top.add_theme_constant_override("separation", 12 if ui._content_w() >= 1360 or not drawer_mode else 6)
+	top.add_theme_constant_override("separation", BAR_STEPS[0][0])   # _fit_title_bar narrows it when the bar is full
 	strip.add_child(top)
 	if not run().is_over():
 		var back = ui._add_button(top, "Back", ui.show_menu)
@@ -111,12 +110,13 @@ func _layout(title, drawer = false):
 	titles.add_theme_constant_override("separation", -4)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(titles)
-	UITheme.caption(ui._add_label(titles, run().adventure()["name"].to_upper(), 12))
-	UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
+	var bar_name = UITheme.caption(ui._add_label(titles, run().adventure()["name"].to_upper(), 12))
+	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
+	var pills = []
 	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
 			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
-		_pill(top, pill[0], pill[1], pill[2])
+		pills.append(_pill(top, pill[0], pill[1], pill[2]))
 	if drawer_mode:
 		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
 		tog.name = "RunPanelToggle"
@@ -124,6 +124,7 @@ func _layout(title, drawer = false):
 		tog.custom_minimum_size.x = 150
 		tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
+	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
 	var columns = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 14)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -254,6 +255,54 @@ func _pill(parent, name, value, color):
 	UITheme.caption(ui._add_label(row, name, 10), UITheme.DIM)
 	var v = ui._add_label(row, value, 16)
 	UITheme.heading(v, 16, color, 1, 800)
+	return p
+
+# The title bar never asks for more width than the page has. Late in a run on a 1280-wide window its numbers (three
+# figures of gold, a two-figure deck) and the DECK & POWERS button added up to about 30 px more, and a bar that is too
+# wide pushes the right edge of the whole page off the screen (0.39 sweep). It gives way in steps: closer spacing,
+# slimmer chips, then the titles end in "..." (the full words show when you hold or hover them).
+# Each step: [gap between the bar's parts, slim chips, how many of the two title lines are cut short (widest first)].
+const BAR_STEPS = [[12, false, 0], [8, false, 0], [5, false, 0], [5, true, 0], [5, true, 1], [5, true, 2]]
+const BAR_SLIM = 12   # what a slim chip gives back: 4 px of padding on each side and 4 px between its name and number
+var bar_fit = 0       # the step the last title bar stopped at (0 = it fitted as designed); for tests
+
+# The first step at which the bar fits `room`. name_w and head_w are the two title lines, rest is the width of
+# everything else in the bar, chips and gaps are counts. Worked out with sums, not by measuring the bar again after
+# each change, so it gives the same answer outside the scene tree (containers there ignore their spacing overrides).
+static func title_bar_step(name_w, head_w, rest, chips, gaps, room) -> int:
+	for i in range(BAR_STEPS.size()):
+		var st = BAR_STEPS[i]
+		var titles = [max(name_w, head_w), min(name_w, head_w), 0.0][st[2]]
+		if rest + titles + st[0] * gaps - (BAR_SLIM * chips if st[1] else 0) <= room:
+			return i
+	return BAR_STEPS.size() - 1
+
+func _fit_title_bar(strip, top, titles, pills):
+	var rest = 0.0
+	for c in top.get_children():
+		if c != titles[0].get_parent():
+			rest += c.get_combined_minimum_size().x
+	for l in titles:
+		l.update_minimum_size()   # turning wrapping off (UITheme.heading) leaves the old one-pixel width cached
+	var widths = titles.map(func(l): return l.get_combined_minimum_size().x)
+	var room = ui._content_w() - strip.get_theme_stylebox("panel").get_minimum_size().x
+	bar_fit = title_bar_step(widths[0], widths[1], rest, pills.size(), top.get_child_count() - 1, room)
+	var st = BAR_STEPS[bar_fit]
+	top.add_theme_constant_override("separation", st[0])
+	if st[1]:
+		for p in pills:
+			var box = p.get_theme_stylebox("panel").duplicate()
+			box.content_margin_left = 6
+			box.content_margin_right = 6
+			p.add_theme_stylebox_override("panel", box)
+			p.get_child(0).add_theme_constant_override("separation", 4)
+	var by_width = titles.duplicate()
+	by_width.sort_custom(func(a, b): return a.get_combined_minimum_size().x > b.get_combined_minimum_size().x)
+	for label in by_width.slice(0, st[2]):
+		label.tooltip_text = label.text
+		label.mouse_filter = Control.MOUSE_FILTER_PASS
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		label.clip_text = true
 
 func _build_sidebar(side):
 	var s = run().state

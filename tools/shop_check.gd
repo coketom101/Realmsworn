@@ -152,6 +152,17 @@ func _press(layout_pt, pressed):
 		m.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
 		Input.parse_input_event(m)
 
+func _wheel(layout_pt):
+	var pt = root.get_final_transform() * layout_pt
+	for pressed in [true, false]:
+		var e = InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		e.position = pt
+		e.global_position = pt
+		e.pressed = pressed
+		e.factor = 1.0
+		Input.parse_input_event(e)
+
 func _slide(from_pt, to_pt):
 	var xf = root.get_final_transform()
 	if touch:
@@ -247,6 +258,16 @@ func _plan_real_use():
 		check(ui.run.state["status"] == "shop" and not ui.run.state["offer"]["removed"], "the drag pressed nothing")
 		check(_leave() != null and _leave().get_global_rect() == memo["leave"], "Leave shop did not move with the drag")
 		_look("after scrolling")])
+	if not touch:
+		# A mouse scrolls with its wheel. The removal tray holds whole cards (0.39), so on a 1280x800 window it starts
+		# partly under the fold: turn the wheel until one card is whole on the page, as a player would.
+		for i in range(8):
+			steps.append([2, func():
+				if _chip() == null:
+					_wheel(_scroll().get_global_rect().get_center())])
+		steps.append([2, func():
+			check(_chip() != null, "the mouse wheel brings a removal card onto the page (scrolled to %d)" % _scroll().scroll_vertical)
+			check(_leave() != null and _leave().get_global_rect() == memo["leave"], "Leave shop did not move with the wheel")])
 	_tap(_chip, "removing a card")
 	steps.append([1, func():
 		check(ui.run.state["offer"]["removed"], "a real tap removes a card")

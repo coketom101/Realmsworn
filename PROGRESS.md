@@ -2012,4 +2012,7 @@ so the last one installed by hand.
   (steps: gaps 12, 8, 5, slim chips, then titles cut short with "..." and a tooltip; title_bar_step is a pure sum),
   so four-figure gold or a long adventure name cannot do it again. Tests: tests/suites/title_bar_fits.gd.
 - Checks on the release code: see docs/releases/0.39.md.
+- tools/shop_check.gd turns the mouse wheel at PC sizes before it removes a card: the removal tray holds whole
+  cards since PR 129 and starts partly under the fold on a 1280x800 window, so the tool found nothing whole to tap
+  (the game was fine; a mouse user scrolls).
 

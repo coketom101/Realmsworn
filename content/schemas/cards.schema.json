@@ -1280,6 +1280,14 @@
         "token": {
           "type": "boolean"
         },
+        "reward_pool": {
+          "type": "boolean",
+          "description": "Joins every adventure's default card pool (rewards and shops) while its pack is on, like universal powers"
+        },
+        "support_of": {
+          "$ref": "#/$defs/id",
+          "description": "A champion's own card: offered in card rewards and shops only while that champion (main, second or support) is in the run"
+        },
         "loot": {
           "type": "boolean",
           "description": "Boss loot: only offered after a boss victory (or stolen from a boss deck); never in card pools, Conjure or drafts"

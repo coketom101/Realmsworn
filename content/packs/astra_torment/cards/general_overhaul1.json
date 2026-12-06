@@ -1,0 +1,571 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_torment:whisper_tormentor",
+   "name": "Whisper Tormentor",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "astra_torment:spite"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:rack_keeper",
+   "name": "Rack Keeper",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "astra_torment:despair"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:marionette_mistress",
+   "name": "Marionette Mistress",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "astra_torment:strings"
+   ],
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:hex_weaver",
+   "name": "Hex Weaver",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "astra_torment:hexcraft"
+   ],
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:headsman",
+   "name": "Crimson Headsman",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "astra_torment:execute"
+   ],
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:gloating_jester",
+   "name": "Gloating Jester",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "enemy",
+       "pick": "cheapest"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your opponent discards their cheapest card.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:shackle_master",
+   "name": "Shackle Master",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:sorrow_eater",
+   "name": "Sorrow Eater",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "enemy_discards",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When your opponent discards a card, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:thorned_inquisitor",
+   "name": "Thorned Inquisitor",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "astra_torment:spite"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "enemy",
+       "pick": "random"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your opponent discards 1 at random.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:dread_carousel",
+   "name": "Dread Carousel",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "astra_torment:execute"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 2,
+       "side": "enemy",
+       "pick": "random"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your opponent discards 2 at random.",
+   "rarity": "epic",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:pain_herald",
+   "name": "Pain Herald",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When your Nexus takes damage, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:cage_hound",
+   "name": "Cage Hound",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "side": "enemy",
+       "pick": "random"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Your opponent discards 1 at random.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:cruel_game",
+   "name": "Cruel Game",
+   "type": "spell",
+   "cost": 2,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "enemy",
+     "pick": "random"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Your opponent discards 1 at random. Draw 1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:lash_of_spite",
+   "name": "Lash of Spite",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "keywords": [
+    "siege"
+   ],
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "damage",
+     "target": "own_nexus",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 3 to an enemy or the enemy Nexus. Deal 1 to your Nexus.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:puppet_dance",
+   "name": "Puppet Dance",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "strongest_enemy_follower",
+     "power": 2,
+     "health": 0,
+     "duration": "permanent"
+    },
+    {
+     "op": "steal_unit",
+     "target": "strongest_enemy_follower",
+     "until": "round_end"
+    }
+   ],
+   "text": "Take the strongest enemy follower until Round End. Grant it +2|+0.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:public_humiliation",
+   "name": "Public Humiliation",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": -2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "enemy",
+     "pick": "cheapest"
+    }
+   ],
+   "text": "Give an enemy -2|-0 this round. Your opponent discards their cheapest card.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:final_verdict_torment",
+   "name": "Sentence of Agony",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "strongest_enemy_follower"
+    },
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "enemy",
+     "pick": "random"
+    }
+   ],
+   "text": "Kill the strongest enemy follower. Your opponent discards 1 at random.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:torture_garden",
+   "name": "The Torture Garden",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to the enemy Nexus and 1 to the weakest enemy.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:hall_of_mirrors",
+   "name": "Hall of Cruel Mirrors",
+   "type": "landmark",
+   "cost": 1,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_discards",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to the enemy Nexus. When your opponent discards a card, deal 1 to the enemy Nexus.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:barbed_collar",
+   "name": "Barbed Collar",
+   "type": "equipment",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "astra_torment:spite"
+   ],
+   "text": "",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  }
+ ]
+}

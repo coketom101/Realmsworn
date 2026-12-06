@@ -187,10 +187,13 @@ func show_menu():
 				sub_item.name = "Menu_" + kid["key"]
 				sub_item.add_theme_font_size_override("font_size", 17)
 				sub_item.custom_minimum_size.y = 28
-	if wants_art_offer():
-		_art_offer(left)
-	if wants_update_offer():
+	# One notice at a time under the list (more would run off a phone screen): a card art download in progress, else
+	# a new version (it brings its own art), else the card art offer.
+	var art_busy = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
+	if wants_update_offer() and not art_busy:
 		_update_offer(left)
+	elif wants_art_offer():
+		_art_offer(left)
 	if saved != null:
 		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
 		ab.name = "AbandonRun"

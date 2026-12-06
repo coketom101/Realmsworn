@@ -289,3 +289,34 @@ func test_update_check_setting_defaults_on():
 	check(SettingsModel.value({}, "update_check") == true, "on by default")
 	check(SettingsModel.TAB_KEYS["updates"].has("update_check"), "Restore defaults on Updates resets it")
 	completed = true
+
+func test_one_home_notice_at_a_time():
+	# The phone art offer (src/content/art_pack.gd) and the update offer share the space under the home list.
+	var ui = make_ui(6)
+	var ArtPack = ui.ArtPack
+	var mf = FileAccess.open("user://test_updater_art_manifest.json", FileAccess.WRITE)
+	mf.store_string(JSON.stringify({"art_id": "abc", "sha256": "00", "bytes": 40700000, "file": "x.pck", "url": "x", "version": "0.39"}))
+	mf.close()
+	var old_path = ArtPack.manifest_path
+	var old_folder = ArtPack.folder
+	ArtPack.manifest_path = "user://test_updater_art_manifest.json"
+	ArtPack.folder = "user://test_updater_art"
+	DirAccess.make_dir_recursive_absolute(ArtPack.folder)
+	ArtPack.reread()
+	ui.show_menu()
+	check(_has(ui, "ArtOffer") and not _has(ui, "UpdateOffer"), "art offer alone")
+	check(_live(ui, "ArtOffer").get_parent().name == "CornerOffers", "it sits in the notice column under the list")
+	ui.updater = _service("android")
+	ui.show_menu()
+	check(_has(ui, "UpdateOffer") and not _has(ui, "ArtOffer"), "a new version is offered first (it brings its own art)")
+	_live(ui, "UpdateLater").pressed.emit()
+	check(_has(ui, "ArtOffer") and not _has(ui, "UpdateOffer"), "after Later, the art offer is back")
+	ArtPack.manifest_path = old_path
+	ArtPack.folder = old_folder
+	ArtPack.reread()
+	DirAccess.remove_absolute("user://test_updater_art_manifest.json")
+	Updater.remove_tree("user://test_updater_art")
+	ui.updater.free()
+	ui.free()
+	_done()
+	completed = true

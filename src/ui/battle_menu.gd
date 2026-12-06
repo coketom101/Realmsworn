@@ -45,6 +45,11 @@ class IconButton extends Button:
 					draw_colored_polygon(PackedVector2Array([p0 - side, p1 - side * 0.8, p1 + side * 0.8, p0 + side]), ink)
 				draw_circle(c, s * 0.78, ink)
 				draw_circle(c, s * 0.36, Color("#070d26"))
+			"history":
+				draw_arc(c, s * 0.95, 0, TAU, 28, ink, 1.8, true)
+				draw_line(c, c + Vector2(0, -s * 0.62), ink, 2.0)
+				draw_line(c, c + Vector2(s * 0.48, s * 0.2), ink, 2.0)
+				draw_circle(c, s * 0.14, ink)
 			"undo":
 				draw_arc(c + Vector2(s * 0.1, s * 0.1), s * 0.72, PI * 1.05, PI * 2.35, 20, ink, 2.2, true)
 				var tip = c + Vector2(-s * 0.62, s * 0.06)
@@ -69,6 +74,11 @@ static func bar_left(host, bar):
 		ub.disabled = not host.undo_allowed()
 		ub.pressed.connect(host.undo)
 		bar.add_child(ub)
+	# History: what happened on the board this battle, newest first (board_history.gd).
+	var hb = IconButton.new().setup("history", "History: what happened on the board this battle")
+	hb.name = "HistoryButton"
+	hb.pressed.connect(host.toggle_board_history)
+	bar.add_child(hb)
 
 # The right end of the battle bar: Skip (only while there is something to skip) and the battle speed.
 static func bar_right(host, bar):

@@ -169,46 +169,30 @@ func show_menu():
 	var saved = ui.saves.load_run(ui.PROFILE)
 	if saved == null and wants_tutorial_offer():
 		_tutorial_offer(page)
+	# A short list beside the tiles (Thomas, 2026-12-06: "main menu does look cluttered"): play, champions and
+	# quests are the tiles; the rest sits in a few groups that open in place; EXIT closes the game.
+	var go = {"cards": ui.show_cards, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.show_studio,
+		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
+		"exit": open_exit_confirm, "adventures": show_adventures}
+	for entry in menu_plan():
+		var item = _menu_item(col, entry["title"] + ("  +" if entry.has("kids") and menu_group != entry["key"] else ("  -" if entry.has("kids") else "")),
+			entry.get("caption", ""), toggle_menu_group.bind(entry["key"]) if entry.has("kids") else go[entry["key"]], entry.get("tip", ""))
+		item.name = "Menu_" + entry["key"]
+		if entry["key"] == "exit":
+			item.set_meta("back", true)   # the Android back gesture on the home screen asks to leave the game
+		if entry.has("kids") and menu_group == entry["key"]:
+			for kid in entry["kids"]:
+				var sub_item = _menu_item(col, "      " + kid["title"], "", go[kid["key"]], kid.get("tip", ""))
+				sub_item.name = "Menu_" + kid["key"]
+				sub_item.add_theme_font_size_override("font_size", 17)
+				sub_item.custom_minimum_size.y = 28
 	if saved != null:
-		var missing = ui.missing_content(saved)
-		var name = saved["generated"].get("name", "?") if saved.has("generated") else (db().adventures[saved["adventure"]]["name"] if db().adventures.has(saved.get("adventure", "")) else "?")
-		var champ = db().cards[saved["champion"]]["name"] if db().cards.has(saved.get("champion", "")) else "?"
-		var caption = "%s as %s  -  Nexus %d/%d  -  %d gold" % [name, champ, saved["nexus"], saved["max_nexus"], saved["gold"]]
-		if not missing.is_empty():
-			caption = "Needs content that is not loaded: enable its pack to continue"
-		_menu_item(col, "CONTINUE", caption, ui.resume_adventure)
-		var ab = ui._add_button(col, "Abandon this run", ui.abandon_run)
+		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
+		ab.name = "AbandonRun"
 		ab.flat = true
-		ab.custom_minimum_size = Vector2(0, 26)
-		ab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		ab.position = Vector2(HOME_TILE_X, 590)
 		ab.add_theme_font_size_override("font_size", 12)
 		ab.add_theme_color_override("font_color", UITheme.FAINT)
-	else:
-		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure or a mode (random maps, daily, weekly, boss rush, endless) and a champion")
-	var lesson_ids = ui.Tutorial.lessons().map(func(l): return l["id"])
-	if not ui.Tutorial.guided().is_empty():
-		lesson_ids.append(ui.Tutorial.guided()["id"])
-	var lessons_done = lesson_ids.filter(func(id): return ui.profile.get("tutorials", {}).has(id)).size()
-	var lesson_count = lesson_ids.size()
-	_menu_item(col, "TUTORIAL", "" if lessons_done == 0 or lessons_done >= lesson_count else "%d of %d lessons done" % [lessons_done, lesson_count],
-		show_tutorials, "A guided first adventure, and short lessons: summoning, attacking, blocking, spells, champions and a first battle")
-	_menu_item(col, "CODEX", "", show_codex, "Every card, keyword, relic, power, boss and region, with lore and where to find each one")
-	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
-	_menu_item(col, "CARDS", "", ui.show_cards, "Every card with filters, and the deckbuilder for your own decks")
-	var ready = ui.goals.claimable_count() if ui.goals != null else 0
-	var looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
-	_menu_item(col, "QUESTS", "Legend %d%s%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else "",
-		("  -  %d new cosmetic%s" % [looks, "" if looks == 1 else "s"]) if looks > 0 else ""],
-		show_quests, "Legend level, daily, weekly and monthly quests, achievements and the cosmetics they unlock")
-	_menu_item(col, "CACHE", _cache_caption(), show_cache, "The Weekly Cache: it fills as you play this week and opens when the week turns over")
-	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Simulation: bots play many games for win rates. Tournament: a bot round robin, or a bracket you can enter. History: your past battles, to watch again. Set battles: fixed fights")
-	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
-	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
-		"Battle lab with every testing tool, and a separate profile with everything unlocked")
-	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
-	_menu_item(col, "PACKS", ("%d installed" % n) if n > 0 else "", ui.show_packs, "Install, enable, order and back up content packs")
-	var eco_name = ui.progression.economy().get("name", "") if ui.progression != null else ""
-	_menu_item(col, "SETTINGS", ("Rewards: " + eco_name) if eco_name != "" else "", show_settings, "Reward profile, display and battle options")
 	if ui.message != "":
 		ui._add_label(left, ui.message, 14, UITheme.GOLD)
 	if not ui.content_problems.is_empty():
@@ -229,6 +213,86 @@ func show_menu():
 	cr.add_theme_color_override("font_color", UITheme.FAINT)
 	_pin_bottom(cr, 860)
 	ui.render_count += 1
+
+# The home list (pure data, tested): [{key, title, caption, tip, kids}]. Entries with kids are groups that open in
+# place (menu_group); the rest go straight to their screen.
+var menu_group = ""
+
+func menu_plan() -> Array:
+	var lesson_ids = ui.Tutorial.lessons().map(func(l): return l["id"])
+	if not ui.Tutorial.guided().is_empty():
+		lesson_ids.append(ui.Tutorial.guided()["id"])
+	var lessons_done = lesson_ids.filter(func(id): return ui.profile.get("tutorials", {}).has(id)).size()
+	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
+	var cache = _cache_caption()
+	var plan = [
+		{"key": "collection", "title": "COLLECTION", "caption": "Cards, Codex, Weekly Cache" + (("  -  " + cache) if cache != "" else ""),
+			"tip": "Every card and the deckbuilder, the Codex of everything in the game, and the Weekly Cache",
+			"kids": [{"key": "cards", "title": "CARDS", "tip": "Every card with filters, and the deckbuilder for your own decks"},
+				{"key": "codex", "title": "CODEX", "tip": "Every card, keyword, relic, power, boss and region, with lore and where to find each one"},
+				{"key": "cache", "title": "WEEKLY CACHE", "tip": "The Weekly Cache: it fills as you play this week and opens when the week turns over"}]},
+		{"key": "battles", "title": "BATTLES", "tip": "Play local, simulation, tournaments, history of past battles, set battles"},
+		{"key": "create", "title": "CREATE", "caption": "Studio, Sandbox, Packs" + (("  -  %d installed" % n) if n > 0 else ""),
+			"tip": "Make your own content, test anything in the sandbox, and manage content packs",
+			"kids": [{"key": "studio", "title": "STUDIO", "tip": "Make your own cards, powers, relics, decks, battles and champions"},
+				{"key": "sandbox", "title": "SANDBOX", "tip": "Battle lab with every testing tool, and a separate profile with everything unlocked"},
+				{"key": "packs", "title": "PACKS", "tip": "Install, enable, order and back up content packs"}]},
+		{"key": "tutorial", "title": "TUTORIAL", "caption": "" if lessons_done == 0 or lessons_done >= lesson_ids.size() else "%d of %d lessons done" % [lessons_done, lesson_ids.size()],
+			"tip": "A guided first adventure, and short lessons: summoning, attacking, blocking, spells, champions and a first battle"},
+		{"key": "settings", "title": "SETTINGS", "tip": "Reward profile, display, sound and battle options"},
+		{"key": "exit", "title": "EXIT", "tip": "Close the game (your progress and your run are saved as you play)"}]
+	return plan
+
+func toggle_menu_group(key):
+	menu_group = "" if menu_group == key else key
+	show_menu()
+
+# Leaving the game: a small panel over the home screen, never an OS dialog. EXIT GAME saves and quits (on PC and
+# on phones alike); STAY is its back button, so the back gesture closes it again.
+func open_exit_confirm():
+	var old = ui.screen_root.find_child("ExitConfirm", true, false)
+	if old != null and old.visible:
+		return
+	var shade = ColorRect.new()
+	shade.name = "ExitConfirm"
+	shade.color = Color(0.0, 0.0, 0.02, 0.7)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in [SIDE_LEFT, SIDE_TOP]:
+		shade.set_offset(side, -60.0)   # over the screen's edge margins too
+	for side in [SIDE_RIGHT, SIDE_BOTTOM]:
+		shade.set_offset(side, 60.0)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.z_index = 50
+	ui.screen_root.add_child(shade)
+	var centre = CenterContainer.new()
+	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(centre)
+	var box = PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.04, 0.12, 0.98), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 12, 22))
+	centre.add_child(box)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	box.add_child(v)
+	var h = ui._add_label(v, "LEAVE %s?" % GameInfo.NAME.to_upper(), 20)
+	UITheme.heading(h, 20, UITheme.GOLD, 4, 700)
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var t = ui._add_label(v, "Your progress and your run are saved.", 14, UITheme.DIM)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	v.add_child(row)
+	var stay = ui._add_button(row, "STAY", func():
+		shade.queue_free()
+		shade.visible = false)
+	stay.name = "ExitStay"
+	stay.set_meta("back", true)
+	stay.custom_minimum_size = Vector2(140, 44)
+	var leave = ui._add_button(row, "EXIT GAME", ui.quit_game)
+	leave.name = "ExitGame"
+	UITheme.primary(leave)
+	leave.custom_minimum_size = Vector2(160, 44)
+	ui._click()
 
 # The home screen's picture tiles: one big tile for playing (Continue when a run is saved) and two beside each
 # other under it, Champions and Quests. They go where the list beside them goes; the list stays the full menu.
@@ -253,13 +317,25 @@ func home_tiles_plan() -> Array:
 				champ_card = db().champions[id]["card"]
 				break
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
+	var play_line = "Choose a road and a champion"
+	if saved != null:
+		var adv_name = saved["generated"].get("name", "") if saved.has("generated") else str(db().adventures.get(adv_id, {}).get("name", ""))
+		play_line = "%s  -  Nexus %d/%d  -  %d gold" % [adv_name, int(saved.get("nexus", 0)), int(saved.get("max_nexus", 0)), int(saved.get("gold", 0))]
+		if not ui.missing_content(saved).is_empty():
+			play_line = "Needs content that is not loaded: enable its pack to continue"
+	var quest_line = "Legend %d" % (ui.goals.legend_level() if ui.goals != null else 1)
+	if ready > 0:
+		quest_line += "  -  %d ready to claim" % ready
+	var looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
+	if looks > 0:
+		quest_line += "  -  %d new cosmetic%s" % [looks, "" if looks == 1 else "s"]
 	return [
 		{"name": "HomeTilePlay", "title": "CONTINUE" if saved != null else "ADVENTURE",
-			"lines": ["Pick up your run where you left it"] if saved != null else ["Choose a road and a champion"],
+			"lines": [play_line],
 			"art": ArtFolder.find("adventures", adv_id) if adv_id != "" else "", "go": "continue" if saved != null else "adventures"},
 		{"name": "HomeTileChampions", "title": "CHAMPIONS", "lines": ["Levels, stars and relics"],
 			"art": db().art_file(champ_card) if champ_card != "" else "", "go": "champions"},
-		{"name": "HomeTileQuests", "title": "QUESTS", "lines": [("%d ready to claim" % ready) if ready > 0 else "Daily, weekly and monthly"],
+		{"name": "HomeTileQuests", "title": "QUESTS", "lines": [quest_line],
 			"art": ArtFolder.find("backgrounds", "starweald"), "go": "quests"}]
 
 func _home_tiles(page):

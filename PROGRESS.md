@@ -1817,6 +1817,21 @@ map screen, and a history button to see what happened on the board.
 - Tests: tests/suites/run_viewer.gd, tests/suites/board_history.gd. Screenshot scenarios run_viewer,
   run_viewer_powers, run_viewer_champion, run_viewer_items, battle_history.
 
+## Tidier home screen and an Exit button (2026-12-06, thread "Match the Path of Champions look and feel")
+Thomas: "main menu does look cluttered now with so many options can this be streamlined and have an exit button
+for pc and phones".
+- The home list went from twelve entries to six (MenuScreens.menu_plan, pure data): COLLECTION (opens in place to
+  Cards, Codex, Weekly Cache), BATTLES, CREATE (Studio, Sandbox, Packs), TUTORIAL, SETTINGS, EXIT. Play, Champions and
+  Quests are the picture tiles; the tiles now carry what the old list's captions said (the run's adventure, Nexus
+  and gold, or the missing-pack warning; Legend level, quests to claim, new cosmetics). "Abandon this run" sits
+  under the tiles. Buttons are named Menu_<key>; a group opens with toggle_menu_group (menu_group).
+- EXIT opens a small in-game panel (ExitConfirm: STAY / EXIT GAME); EXIT GAME saves the profile and calls
+  get_tree().quit() through main.quit_game, which closes the app on Windows and Android alike. EXIT carries meta
+  "back", so the Android back gesture on the home screen asks to leave, and STAY is the panel's back button.
+  tools/monkey.gd already skips buttons with "exit" in them.
+- Tests in tests/suites/poc_menu_feel.gd; scroll_check (phone touch and PC, menu / menu_open / menu_exit) 0
+  problems; monkeys clean. Screenshot scenarios menu_open, menu_exit.
+
 ## Adventure setup page, Journeys tab, starting a new adventure (2026-12-06, thread "Smooth the adventure start and restart flow")
 Thomas asked to change a champion's star powers and relics while setting up an adventure without going to the
 Champions section, for "Start a new adventure" after a finished run to go to the adventure choice instead of the

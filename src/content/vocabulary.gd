@@ -66,6 +66,11 @@ const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
 const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand", "attack_token"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
+# Keyword rules (op keyword_rule, Combat.kw_bonus): keyword -> the rules it has. Any stacking keyword also takes
+# "stacks" (more stacks each time some are added); "spells" is no keyword: your spells' damage and drain.
+const KEYWORD_RULES = {"impact": ["damage"], "corrupted": ["damage"], "wither": ["amount"], "gloom": ["power", "threshold", "spell_damage"],
+	"tough": ["amount"], "fury": ["power", "health"], "lifesteal": ["extra"], "regeneration": ["grow"], "overwhelm": ["extra"],
+	"vulnerable": ["damage"], "frostbite": ["damage"], "stun": ["damage"], "ephemeral": ["power"], "barrier": ["power"], "spells": ["damage"]}
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
 	"hand": "the cards in your hand", "hand_units": "the units in your hand", "hand_spells": "the spells in your hand",
@@ -85,12 +90,12 @@ const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at 
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
-	"damage": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
-	"heal": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
+	"damage": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
+	"heal": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
-	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
+	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
-	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
+	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
 	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
 	"frostbite": {"params": {"target": "target"}, "required": ["target"], "text": "Frostbite {target}"},
 	"stun": {"params": {"target": "target"}, "required": ["target"], "text": "Stun {target}"},
@@ -102,12 +107,13 @@ const OPS = {
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
-	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
+	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "unit_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
-	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
+	"create": {"params": {"card": "card", "count": "value", "fleeting": "bool"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
 	"mill": {"params": {"amount": "value", "side": "side"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
+	"keyword_rule": {"params": {"keyword": "rule_keyword", "rule": "string", "amount": "value", "on": "rule_side"}, "required": ["keyword", "rule", "amount"], "text": "{on}: {keyword} {rule} +{amount} for the rest of the battle"},
 	"rally": {"params": {}, "required": [], "text": "Rally"},
 	"refill_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Refill {amount} mana"},
 	"gain_gem": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} mana gem(s)"},
@@ -143,7 +149,7 @@ const OPS = {
 	"capture": {"params": {"target": "target", "holder": "target"}, "required": ["target"], "text": "{holder} captures {target} (it comes back when {holder} leaves play)"},
 	"duel": {"params": {"target": "target", "fighter": "target", "on_win": "effects"}, "required": ["target"], "text": "{fighter} duels {target}: strikes first, and if {target} lives it strikes back"},
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
-	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
+	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "subtype"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
 	"reflect": {"params": {"target": "target"}, "required": [], "text": "{target} casts a Reflection onto the enemy's board"},
 	"din": {"params": {"amount": "value", "at_least": "value"}, "required": [], "text": "The Wyrm stirs: the Din rises by {amount} (at least {at_least}, never past 19)"},
@@ -154,7 +160,7 @@ const OPS = {
 	"outfit": {"params": {"target": "target", "rarity": "rarity"}, "required": ["target"], "text": "Outfit {target} with a random {rarity} item"},
 	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
 	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},
-	"conjure": {"params": {"card_type": "card_type", "subtype": "string", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
+	"conjure": {"params": {"card_type": "card_type", "subtype": "subtype", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
 
 const CONDITIONS = {
@@ -164,7 +170,7 @@ const CONDITIONS = {
 	"event_is_other": {"params": {}, "required": [], "text": "it is another unit"},
 	"event_card_is": {"params": {"card": "card"}, "required": ["card"], "text": "the card is {card}"},
 	"event_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the card is a {card_type}"},
-	"event_card_subtype": {"params": {"subtype": "string"}, "required": ["subtype"], "text": "the card is a {subtype}"},
+	"event_card_subtype": {"params": {"subtype": "subtype"}, "required": ["subtype"], "text": "the card is a {subtype}"},
 	"event_unit_survives": {"params": {}, "required": [], "text": "that unit survives"},
 	"event_unit_is_ally": {"params": {}, "required": [], "text": "that unit is your ally"},
 	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},

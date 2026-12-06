@@ -2055,3 +2055,51 @@ release that reaches Thomas through the in-game updater.
     tools/battle_fit_check.gd measures the real page in four states (0 failures at five sizes).
 - Still open (KNOWN_ISSUES.md): two phone pages that ask for about 12 px more than the screen has.
 
+## Overhaul Phase 1, part 1: subtypes, Siege, Fleeting (2026-12-06, branch claude/project-thread-6xohoh)
+Thomas's gameplay overhaul (spec: the "Realmsworn gameplay overhaul: spec and costs" doc). First engine part, so the
+content threads can write to it:
+- 27 unit subtypes in content/base/subtypes.json (two per region: Bloodsworn, Gladiator, Soldier, Knight, Rimeborn,
+  Giant, Construct, Inventor, Smith, Elemental, Wraith, Witch, Pirate, Deepkin, Monk, Celestial, Thistling, Treant;
+  across regions: Beast, Drake, Acolyte, Mage, Vermin, Hunter; the old token families Broodling, Morsel, Blade).
+  Tonic is listed by the Worlds Beyond pack. Engine words in EFFECT_ENGINE.md; cards are not tagged yet (a Phase 2 job).
+- Siege: spells that may aim at the enemy Nexus, printed or added by a card item. The enemy Nexus orb is a target on
+  the battle screen (click, drag, arrow), the AI scores it as Nexus damage and takes lethal shots.
+- Fleeting: created cards that leave the hand at Round End (create op `fleeting`), FADED pile animation.
+- Two keyword icons (Fleeting, Siege; OpenAI low, $0.05, logged).
+- Tests: tests/suites/overhaul_rules1.gd.
+
+## Overhaul Phase 1, part 2: one champion of each kind (2026-12-06, rules 2)
+- Combat.RULES is 2. Under rules 2, while a champion is on your board, copies of it in your hand (any form; the
+  champion family comes from CardDB.champion_root) turn into its champion spell (CardDB.champion_spell_for) or, until
+  the champion has one, base:champion_echo (1 mana Burst: draw 1, your champions +1|+1). Both sides. A champion of
+  a kind already on your board can't be played. Turned cards stay spells; casting a champion spell still puts the
+  champion back into the deck. Counter champion_copies_turned; fx cards/champion_spell (CHAMPION SPELL word, the
+  enemy's card face stays hidden).
+- New battles get the current rules: main.start_config fills config "rules", AdventureRun.encounter_config uses the
+  current rules for a battle not started yet (so sims play them too); saved battles and match replays without a
+  "rules" field keep rules 1. Tests: tests/suites/overhaul_rules2.gd.
+
+## Overhaul Phase 1, part 3: keyword rules (2026-12-06)
+- New op keyword_rule and Combat.kw_bonus (EFFECT_ENGINE.md "Keyword rules"): about 15 core keywords can be twisted per
+  side by relics, powers and items (Corrupted hurts more, Impact hits harder, Gloom from 15 Nexus, more stacks of any
+  stacking keyword, your spells deal more...). Validator, studio and schema know it. Tests: tests/suites/overhaul_rules3.gd.
+
+## Overhaul Phase 1, part 4: two Mark slots (2026-12-06)
+- Every champion has a 3-star and a 6-star Mark slot (src/progression/marks.gd SLOTS, slot_of, bound6, powers_for);
+  both bound powers join adventures. Old saves keep their mark in the 3-star slot. The Marks tab shows the 6-star slot
+  once a champion has a 6-star mark (content comes with the Marks rework). tools/champion_marks.py writes 6-star marks
+  from rows with "stars": 6. Tests: tests/suites/overhaul_rules4.gd, tests/test_champion_marks.py.
+- One legendary relic per champion (Progression.is_legendary_relic in why_cannot_equip; the signature slot counts;
+  an old save holding two takes only the first into adventures; sandbox may stack them).
+
+## Overhaul Phase 1, part 5: no round gates or per-round caps (2026-12-06)
+- tools/uncap_pass.py removes per-round caps from player cards, keywords, relics and powers (Astralab included) and
+  "from round N" gates from relics and powers; star powers (the star rewrite owns them) and enemy powers keep theirs.
+  A cap stays where the ability fires itself again (spell copies, copy-to-hand, rally, countdown advance) and on
+  every triggered draw (Thomas, 11:44: uncapped draws decked champions out in the sims, Aldous's Mark 72% -> 52%).
+  A once/twice-per-battle ability that lost its gate now waits for a dead ally or an enemy, so round 1 never wastes it.
+  Rules text is rewritten with it (hand fixes in TEXT_FIXES). tools/champion_marks.py runs it on the marks it writes;
+  re-run the pass after batch scripts (after balance_astralab.py and power_level_pass.py, before card_wording.py --fix).
+  tools/card_power_pass.py re-run: three enemy starter copies swapped a card. Tests: tests/test_uncap_pass.py; old
+  once-a-round tests now expect every trigger to pay. Sims (tools/power_sim.gd, mark_sim.gd, before/after): Call to
+  Arms common -> rare and Muster Drums rare -> epic (pushed over their rarity budget); the rest within noise.

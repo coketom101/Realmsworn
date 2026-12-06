@@ -826,13 +826,10 @@
        "target": "weakest_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
-   "text": "When an ally attacks, deal 1 to the weakest enemy. Once each round.",
+   "text": "When an ally attacks, deal 1 to the weakest enemy.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "art": {

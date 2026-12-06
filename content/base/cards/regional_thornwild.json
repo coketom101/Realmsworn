@@ -82,10 +82,7 @@
        "keyword": "bloom",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ],
    "text": "When I survive damage, give me Bloom 1.",

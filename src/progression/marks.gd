@@ -6,7 +6,11 @@ extends RefCounted
 # Since 2026-12-05 every champion has a mark of its own (a mark with "champion": id, tools/champion_marks.py), which
 # only that champion can carry. The twelve old shared marks (no "champion") are no longer sold; a profile that
 # bought one keeps it and can still bind it to any champion.
-# Profile: profile["marks"] = {"owned": [ids], "bound": {champion: id}} (JSON-safe).
+# Two slots (overhaul, Thomas 2026-12-06): every champion has a 3-star slot and a 6-star slot, each with a mark of its
+# own ("stars": 3 or 6; the 6-star one stronger and pricier). slot_of(mark) says which; the old shared marks always
+# go in the 3-star slot, and a save's old binding stays there.
+# Profile: profile["marks"] = {"owned": [ids], "bound": {champion: id}, "bound6": {champion: id}} (JSON-safe).
+const SLOTS = [3, 6]
 
 var db
 var prog   # Progression
@@ -23,17 +27,28 @@ func data() -> Dictionary:
 		m["owned"] = []
 	if typeof(m.get("bound")) != TYPE_DICTIONARY:
 		m["bound"] = {}
+	if typeof(m.get("bound6")) != TYPE_DICTIONARY:
+		m["bound6"] = {}
 	return m
+
+# Which slot a mark goes in: 6 for a champion's own 6-star mark, else 3 (shared marks included).
+func slot_of(id) -> int:
+	if not db.marks.has(id):
+		return 3
+	return 6 if str(db.marks[id].get("champion", "")) != "" and int(db.marks[id].get("stars", 3)) >= 6 else 3
+
+func _book(slot) -> Dictionary:
+	return data()["bound6"] if int(slot) == 6 else data()["bound"]
 
 func ids() -> Array:
 	var out = db.marks.keys().filter(func(id): return db.powers.has(db.marks[id].get("power", "")))
 	out.sort_custom(func(a, b): return [int(db.marks[a].get("stars", 3)), db.marks[a]["name"]] < [int(db.marks[b].get("stars", 3)), db.marks[b]["name"]])
 	return out
 
-# The champion's own mark ("" when it has none).
-func own_mark(champ_id) -> String:
+# The champion's own mark for a slot ("" when it has none).
+func own_mark(champ_id, slot = 3) -> String:
 	for id in ids():
-		if str(db.marks[id].get("champion", "")) == champ_id:
+		if str(db.marks[id].get("champion", "")) == champ_id and slot_of(id) == int(slot):
 			return id
 	return ""
 
@@ -41,29 +56,32 @@ func own_mark(champ_id) -> String:
 func is_shared(id) -> bool:
 	return db.marks.has(id) and str(db.marks[id].get("champion", "")) == ""
 
-# The marks a champion can choose from: its own first, then shared marks the profile bought before.
-func ids_for(champ_id) -> Array:
+# The marks a champion can choose from for a slot: its own first, then (3-star slot) shared marks bought before.
+func ids_for(champ_id, slot = 3) -> Array:
 	var out = []
-	var own = own_mark(champ_id)
+	var own = own_mark(champ_id, slot)
 	if own != "":
 		out.append(own)
-	for id in ids():
-		if is_shared(id) and data()["owned"].has(id):
-			out.append(id)
+	if int(slot) == 3:
+		for id in ids():
+			if is_shared(id) and data()["owned"].has(id):
+				out.append(id)
 	return out
 
 func owned(id) -> bool:
 	return prog.profile.get("sandbox", false) or data()["owned"].has(id)
 
-func bound(champ_id) -> String:
-	var id = str(data()["bound"].get(champ_id, ""))
+func bound(champ_id, slot = 3) -> String:
+	var id = str(_book(slot).get(champ_id, ""))
 	return id if db.marks.has(id) else ""
 
-# The lowest star count any of the champion's marks needs (any mark when no champion is named): below it the
-# champion has no mark slot yet.
-func slot_stars(champ_id = "") -> int:
+# The lowest star count any of the champion's marks for a slot needs (any mark when no champion is named): below it
+# the champion has no such slot yet. The 6-star slot opens at 6 stars.
+func slot_stars(champ_id = "", slot = 3) -> int:
+	if int(slot) == 6:
+		return 6
 	var lo = 99
-	for id in (ids_for(champ_id) if champ_id != "" else ids()):
+	for id in (ids_for(champ_id) if champ_id != "" else ids().filter(func(x): return slot_of(x) == 3)):
 		lo = min(lo, int(db.marks[id].get("stars", 3)))
 	return lo if lo < 99 else 3
 
@@ -105,7 +123,7 @@ func why_cannot_bind(champ_id, id) -> String:
 func bind(champ_id, id) -> bool:
 	if why_cannot_bind(champ_id, id) != "":
 		return false
-	data()["bound"][champ_id] = id
+	_book(slot_of(id))[champ_id] = id
 	return true
 
 # Like why_cannot_bind, for a mark already bound (stars dropped, or a champion mark on someone else's slot).
@@ -117,12 +135,23 @@ func why_cannot_bind_owned(champ_id, id) -> String:
 		return "needs stars"
 	return ""
 
-func unbind(champ_id):
-	data()["bound"].erase(champ_id)
+func unbind(champ_id, slot = 3):
+	_book(slot).erase(champ_id)
 
-# The power a champion's mark adds to its adventures ("" when none, or the champion lost the stars for it).
-func power_for(champ_id) -> String:
-	var id = bound(champ_id)
+# The power a champion's mark in a slot adds to its adventures ("" when none, or the champion lost the stars for it).
+func power_for(champ_id, slot = 3) -> String:
+	var id = bound(champ_id, slot)
 	if id == "" or why_cannot_bind_owned(champ_id, id) != "":
 		return ""
+	if int(slot) == 6 and slot_of(id) != 6:
+		return ""
 	return str(db.marks[id]["power"])
+
+# Every mark power a champion carries into an adventure (3-star slot, then 6-star slot).
+func powers_for(champ_id) -> Array:
+	var out = []
+	for slot in SLOTS:
+		var pw = power_for(champ_id, slot)
+		if pw != "" and not out.has(pw):
+			out.append(pw)
+	return out

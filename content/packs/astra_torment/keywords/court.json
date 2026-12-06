@@ -46,7 +46,7 @@
     {
       "id": "astra_torment:spite",
       "name": "Spite",
-      "text": "When your Nexus takes damage, deal 1 to the enemy Nexus (3 times a round).",
+      "text": "When your Nexus takes damage, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "nexus_damaged",
@@ -56,10 +56,7 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ]
     },

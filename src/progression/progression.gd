@@ -112,9 +112,9 @@ func start_bonuses(champ_id, fixed = {}):
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id) if not fixed.has("stars") else fixed_constellation_effects(champ_id, int(fixed["stars"]), fixed.get("bonus_nodes", false)))
 	# A bound Champion Mark (src/progression/marks.gd) adds its power; trials with fixed stars leave marks out.
-	var mark = Marks.new(db, self).power_for(champ_id) if not fixed.has("stars") else ""
-	if mark != "":
-		sources.append({"powers": [mark]})
+	var marks = Marks.new(db, self).powers_for(champ_id) if not fixed.has("stars") else []
+	if not marks.is_empty():
+		sources.append({"powers": marks})
 	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
@@ -588,7 +588,20 @@ func why_cannot_equip(champ_id, slot, relic_id):
 	for i in range(current.size()):
 		if i != slot and current[i] == relic_id and not db.relics[relic_id].get("stackable", false):
 			return "That relic is already equipped."
+	if is_legendary_relic(relic_id):
+		for i in range(current.size()):
+			if i != slot and is_legendary_relic(current[i]):
+				return "Only one legendary relic per champion."
+		if signature_on(champ_id) and is_legendary_relic(signature_relic(champ_id)):
+			return "Only one legendary relic per champion."
 	return ""
+
+# One legendary relic per champion (overhaul, Thomas 2026-12-06): legendaries are game-breaking, so a champion carries
+# at most one, the signature slot included. Sandbox profiles may stack them.
+func is_legendary_relic(relic_id) -> bool:
+	if profile.get("sandbox", false):
+		return false
+	return db.relics.has(relic_id) and str(db.relics[relic_id].get("rarity", "")) == "legendary"
 
 func equip_relic(champ_id, slot, relic_id):
 	if why_cannot_equip(champ_id, slot, relic_id) != "":
@@ -665,8 +678,14 @@ func delete_relic_build(champ_id, index):
 # The equipped relics at their ranks (upgraded relics are "<id>+<rank>").
 func equipped_relics(champ_id):
 	var out = []
+	# An old save may hold two legendaries: only the first one goes along (one legendary relic per champion).
+	var legendary = signature_on(champ_id) and is_legendary_relic(signature_relic(champ_id))
 	for id in loadout(champ_id):
 		if id != "" and why_cannot_equip(champ_id, 0, "") == "" and db.relics.has(id):
+			if is_legendary_relic(id):
+				if legendary:
+					continue
+				legendary = true
 			out.append(ranked_relic(id))
 	# The signature slot comes on top of the free slots (4 relics at most).
 	if signature_on(champ_id):

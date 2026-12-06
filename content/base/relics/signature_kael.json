@@ -5,10 +5,30 @@
       "id": "base:relic_pit_hunters_fang",
       "name": "Pit Hunter's Fang",
       "rarity": "epic",
-      "text": "Kael only. Game Start: Draw a Kael from your deck. When an ally kills a unit, grant it +1|+0. Twice per round.",
+      "text": "Kael only. Game Start: Draw a Kael from your deck. When an ally kills a unit, grant it +1|+0.",
       "abilities": [
-        {"trigger": "game_start", "effects": [{"op": "draw", "amount": 1, "card": "base:kael"}]},
-        {"trigger": "ally_kills", "effects": [{"op": "buff", "power": 1, "health": 0, "duration": "permanent", "target": "event_unit"}], "restriction": {"per_round": 2}}
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:kael"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ]
+        }
       ],
       "champion": "base:champ_kael"
     }

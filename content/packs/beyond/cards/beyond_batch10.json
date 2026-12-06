@@ -195,13 +195,10 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
-      "text": "When you play a card, grant me +1|+0 this round (three times a round). Level up: you've built 10 Tempo.",
+      "text": "When you play a card, grant me +1|+0 this round. Level up: you've built 10 Tempo.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -248,10 +245,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "text": "When you play a card, grant me +1|+0 this round and your other allies +1|+0 this round once.",

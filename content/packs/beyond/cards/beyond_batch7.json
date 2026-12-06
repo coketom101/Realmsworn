@@ -524,13 +524,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "beyond:hive"
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
-      "text": "When a Hive ally dies, every ally inherits its keywords (twice a round). Level up: allies have inherited 3 times.",
+      "text": "When a Hive ally dies, every ally inherits its keywords. Level up: allies have inherited 3 times.",
       "champion": true,
       "level_up": {
         "counter": "inherited",
@@ -578,13 +575,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "beyond:hive"
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
-      "text": "When a Hive ally dies, every ally inherits its keywords and gets +1|+0 (three times a round). Level up: allies have inherited 8 times.",
+      "text": "When a Hive ally dies, every ally inherits its keywords and gets +1|+0. Level up: allies have inherited 8 times.",
       "champion": true,
       "token": true,
       "level_up": {

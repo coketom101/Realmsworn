@@ -257,7 +257,7 @@
       "id": "base:duo_winters_wall",
       "name": "Duo: Winter's Wall",
       "rarity": "epic",
-      "text": "Duo. Round Start from round 3: Frostbite the strongest enemy.",
+      "text": "Duo. Round Start: Frostbite the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -265,12 +265,6 @@
             {
               "op": "frostbite",
               "target": "strongest_enemy"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 3
             }
           ]
         }
@@ -344,7 +338,7 @@
       "id": "base:duo_clockwork_echo",
       "name": "Duo: Clockwork Echo",
       "rarity": "epic",
-      "text": "Duo. The first two times you cast a spell each round, deal 1 to the enemy Nexus.",
+      "text": "Duo. When you cast a spell, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -354,10 +348,7 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "weight": 0
@@ -408,7 +399,7 @@
       "id": "base:duo_star_archive",
       "name": "Duo: Star Archive",
       "rarity": "epic",
-      "text": "Duo. Round Start from round 4: Draw 1.",
+      "text": "Duo. Round Start: Draw 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -416,12 +407,6 @@
             {
               "op": "draw",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 4
             }
           ]
         }
@@ -569,7 +554,7 @@
       "id": "base:duo_scrapfire",
       "name": "Duo: Scrapfire",
       "rarity": "epic",
-      "text": "Duo. The first three times you discard a card each round, deal 1 to the enemy Nexus.",
+      "text": "Duo. When you discard a card, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -579,10 +564,7 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
       "weight": 0

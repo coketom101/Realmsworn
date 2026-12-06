@@ -622,9 +622,6 @@
               "target": "event_unit"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          },
           "trigger": "enemy_plays"
         }
       ],
@@ -640,7 +637,7 @@
       "name": "Chain Warden",
       "power": 2,
       "rarity": "rare",
-      "text": "The first time each round your opponent plays a unit, deal 1 to it.",
+      "text": "When your opponent plays a unit, deal 1 to it.",
       "type": "unit"
     },
     {

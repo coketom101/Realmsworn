@@ -106,13 +106,10 @@
               "card": "beyond:ink_sketch",
               "count": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you cast a spell, summon an Ink Sketch (once a round).",
+      "text": "When you cast a spell, summon an Ink Sketch.",
       "art": {
         "motif": "spiral",
         "hue": 0
@@ -203,13 +200,10 @@
               "card": "beyond:ink_sketch",
               "count": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you cast a spell, summon an Ink Sketch (once a round). Level up: Inked allies have grown 8 times.",
+      "text": "When you cast a spell, summon an Ink Sketch. Level up: Inked allies have grown 8 times.",
       "champion": true,
       "level_up": {
         "counter": "ink_grown",
@@ -240,13 +234,10 @@
               "card": "beyond:ink_sketch",
               "count": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
-      "text": "When you cast a spell, summon an Ink Sketch (twice a round). Level up: Inked allies have grown 20 times.",
+      "text": "When you cast a spell, summon an Ink Sketch. Level up: Inked allies have grown 20 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -278,10 +269,7 @@
               "card": "beyond:ink_sketch",
               "count": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -293,7 +281,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, summon an Ink Sketch (three times a round). Round Start: Create a Flowing Stroke in hand.",
+      "text": "When you cast a spell, summon an Ink Sketch. Round Start: Create a Flowing Stroke in hand.",
       "champion": true,
       "token": true,
       "art": {
@@ -452,13 +440,10 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When an ally attacks, grant me +1|+0 for good (once a round).",
+      "text": "When an ally attacks, grant me +1|+0 for good.",
       "art": {
         "motif": "blade",
         "hue": 15

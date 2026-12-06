@@ -1281,17 +1281,30 @@ func open_leg(id, index):
 # Champion Marks (src/progression/marks.gd): every champion has a mark of its own (tools/champion_marks.py), bought
 # once and bound once the slot opens. Shared marks bought before 2026-12-05 are listed under it.
 func _marks_tab(body, id):
-	var Medallion = preload("res://src/ui/mark_medallion.gd")
 	var m = Marks.new(db(), prog())
-	var cur = m.bound(id)
-	var need = m.slot_stars(id)
-	var head = "Mark slot: %s" % (db().marks[cur]["name"] if cur != "" else "empty")
+	for slot in Marks.SLOTS:
+		# the 6-star slot shows once the champion has a 6-star mark of its own (overhaul content adds them)
+		if slot == 6 and m.own_mark(id, 6) == "":
+			continue
+		_mark_slot(body, id, m, slot)
+
+# One mark slot (3-star or 6-star): its heading, then each mark that fits it.
+func _mark_slot(body, id, m, slot):
+	var Medallion = preload("res://src/ui/mark_medallion.gd")
+	var cur = m.bound(id, slot)
+	var need = m.slot_stars(id, slot)
+	var head = "%d-star mark slot: %s" % [slot, db().marks[cur]["name"] if cur != "" else "empty"]
 	if prog().stars(id) < need:
-		head = "The mark slot opens at %d stars (%d now)." % [need, prog().stars(id)]
-	UITheme.heading(ui._add_label(body, head.to_upper(), 14), 14, UITheme.GOLD_BRIGHT, 1, 700)
-	ui._add_label(body, "Each champion has a mark of its own that bends its game plan. Buy it once; while it is bound, its power is with this champion from the start of every adventure.", 12, UITheme.DIM)
+		head = "The %d-star mark slot opens at %d stars (%d now)." % [slot, need, prog().stars(id)]
+	var hl = ui._add_label(body, head.to_upper(), 14)
+	hl.name = "MarkSlot%d" % slot
+	UITheme.heading(hl, 14, UITheme.GOLD_BRIGHT, 1, 700)
+	if slot == 3:
+		ui._add_label(body, "Each champion has marks of its own that bend its game plan. Buy one once; while it is bound, its power is with this champion from the start of every adventure.", 12, UITheme.DIM)
+	else:
+		ui._add_label(body, "A second, stronger mark for a champion with all six stars. It is carried together with the 3-star mark.", 12, UITheme.DIM)
 	var shared_shown = false
-	for mid in m.ids_for(id):
+	for mid in m.ids_for(id, slot):
 		var mk = db().marks[mid]
 		if m.is_shared(mid) and not shared_shown:
 			shared_shown = true
@@ -1325,7 +1338,7 @@ func _marks_tab(body, id):
 			b.tooltip_text = why
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		elif mid == cur:
-			ui._add_button(row, "Unbind", _on_unbind_mark.bind(id)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			ui._add_button(row, "Unbind", _on_unbind_mark.bind(id, slot)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		else:
 			var why = m.why_cannot_bind(id, mid)
 			var b = ui._add_button(row, "Bind", _on_bind_mark.bind(id, mid))
@@ -1349,8 +1362,8 @@ func _on_bind_mark(champ_id, mid):
 	ui.saves.save(ui.PROFILE, ui.profile)
 	refresh_champion(champ_id)
 
-func _on_unbind_mark(champ_id):
-	Marks.new(db(), prog()).unbind(champ_id)
+func _on_unbind_mark(champ_id, slot = 3):
+	Marks.new(db(), prog()).unbind(champ_id, slot)
 	ui.saves.save(ui.PROFILE, ui.profile)
 	refresh_champion(champ_id)
 

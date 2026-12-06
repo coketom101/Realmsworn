@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "tonic",
+      "name": "Tonic",
+      "plural": "Tonics",
+      "regions": [],
+      "text": "Little bottled spells from the Ashfall Frontier."
+    }
+  ]
+}

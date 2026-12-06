@@ -214,13 +214,10 @@
        "target": "enemy_nexus",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ],
-   "text": "When you discard a card, deal 1 to the enemy Nexus. Twice each round.",
+   "text": "When you discard a card, deal 1 to the enemy Nexus.",
    "rarity": "common",
    "region": "Cinderholt",
    "art": {

@@ -287,13 +287,10 @@
        "health": 0,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ],
-   "text": "When an ally survives damage, grant me +1|+0. Twice each round.",
+   "text": "When an ally survives damage, grant me +1|+0.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "art": {

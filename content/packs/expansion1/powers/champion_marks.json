@@ -35,7 +35,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally blocks, grant all allies +1|+0 this round. Once per round.",
+   "text": "When an ally blocks, grant all allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_blocks",
@@ -47,10 +47,7 @@
        "health": 0,
        "duration": "round"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -60,7 +57,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Once, from round 5, the door opens: grant all allies +2|+2 and draw 2.",
+   "text": "Round Start: Once, the door opens: grant all allies +2|+2 and draw 2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -75,12 +72,6 @@
       {
        "op": "draw",
        "amount": 2
-      }
-     ],
-     "conditions": [
-      {
-       "type": "round_at_least",
-       "value": 5
       }
      ],
      "restriction": {
@@ -119,7 +110,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an enemy dies, your weakest ally takes its keywords. Once per round.",
+   "text": "When an enemy dies, your weakest ally takes its keywords.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -128,10 +119,7 @@
        "op": "inherit",
        "target": "weakest_ally"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -163,7 +151,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally hits the enemy Nexus, allies get +1|+0 this round (once a round). From round 3, the first time, also Rally.",
+   "text": "When an ally hits the enemy Nexus, allies get +1|+0 this round. The first time each battle, also Rally.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -175,22 +163,13 @@
        "health": 0,
        "duration": "round"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     },
     {
      "trigger": "ally_strikes_nexus",
      "effects": [
       {
        "op": "rally"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "round_at_least",
-       "value": 3
       }
      ],
      "restriction": {
@@ -205,7 +184,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When a Vulnerable enemy dies, gain 1 adventure gold and grant your champions +1|+0. Once per round.",
+   "text": "When a Vulnerable enemy dies, gain 1 adventure gold and grant your champions +1|+0.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -227,10 +206,7 @@
        "type": "event_unit_has_keyword",
        "keyword": "vulnerable"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -439,7 +415,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When one of your Masks shatters, deal 1 to the strongest enemy. Twice per round.",
+   "text": "When one of your Masks shatters, deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "mask_shatters",
@@ -449,10 +425,7 @@
        "target": "strongest_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -462,7 +435,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a card On the Beat, grant a random ally +1|+1. Twice per round.",
+   "text": "When you play a card On the Beat, grant a random ally +1|+1.",
    "abilities": [
     {
      "trigger": "on_beat",
@@ -474,10 +447,7 @@
        "health": 1,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -557,7 +527,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally attacks, Volley 1. Once per round.",
+   "text": "When an ally attacks, Volley 1.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -566,10 +536,7 @@
        "op": "volley",
        "count": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -579,7 +546,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally gains stacks of a keyword, grant it +0|+1. Twice per round.",
+   "text": "When an ally gains stacks of a keyword, grant it +0|+1.",
    "abilities": [
     {
      "trigger": "ally_gains_stacks",
@@ -591,10 +558,7 @@
        "health": 1,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -604,7 +568,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an enemy dies, give your weakest ally 1 Bloom. Once per round.",
+   "text": "When an enemy dies, give your weakest ally 1 Bloom.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -625,10 +589,7 @@
        "op": ">=",
        "right": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -669,7 +630,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When a Broodling dies, give your weakest ally Brood 1. Twice per round.",
+   "text": "When a Broodling dies, give your weakest ally Brood 1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -694,10 +655,7 @@
        "op": ">=",
        "right": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -707,7 +665,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Oathbound. Twice per round.",
+   "text": "When you summon an ally, grant it Oathbound.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -718,10 +676,7 @@
        "keyword": "oathbound",
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },

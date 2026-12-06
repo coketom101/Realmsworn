@@ -35,10 +35,7 @@
               "keyword": "deathless",
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_nefrekka"
@@ -47,7 +44,7 @@
       "id": "beyond:relic_winged_scarab",
       "name": "Winged Scarab",
       "rarity": "epic",
-      "text": "Takharu only. When a Sacred Scarab dies, deal 1 to the enemy Nexus (once a round).",
+      "text": "Takharu only. When a Sacred Scarab dies, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -63,10 +60,7 @@
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_takharu"

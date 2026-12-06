@@ -5,7 +5,7 @@
       "id": "beyond:relic_fox_mask",
       "name": "White Fox Mask",
       "rarity": "epic",
-      "text": "Tsubaki only. When you summon an ally, Light 1 Foxfire on the weakest enemy (once a round).",
+      "text": "Tsubaki only. When you summon an ally, Light 1 Foxfire on the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -31,10 +31,7 @@
               "op": ">=",
               "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_tsubaki"
@@ -71,7 +68,7 @@
       "id": "beyond:relic_bonsai_shears",
       "name": "Bonsai Shears",
       "rarity": "epic",
-      "text": "Kenzo only. When an ally survives damage, grant it +1|+0 (once a round).",
+      "text": "Kenzo only. When an ally survives damage, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -83,10 +80,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_kenzo"

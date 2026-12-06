@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "bloodsworn",
+      "name": "Bloodsworn",
+      "plural": "Bloodsworn",
+      "regions": [
+        "Crimson Reach"
+      ],
+      "text": "Warriors who bleed for power."
+    },
+    {
+      "id": "gladiator",
+      "name": "Gladiator",
+      "plural": "Gladiators",
+      "regions": [
+        "Crimson Reach"
+      ],
+      "text": "Pit fighters who live for the duel."
+    },
+    {
+      "id": "soldier",
+      "name": "Soldier",
+      "plural": "Soldiers",
+      "regions": [
+        "Iron Dominion"
+      ],
+      "text": "Drilled troops of the line."
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "plural": "Knights",
+      "regions": [
+        "Iron Dominion"
+      ],
+      "text": "Sworn, armoured riders and oath-keepers."
+    },
+    {
+      "id": "rimeborn",
+      "name": "Rimeborn",
+      "plural": "Rimeborn",
+      "regions": [
+        "Frostmere"
+      ],
+      "text": "Creatures and folk shaped by the ice."
+    },
+    {
+      "id": "giant",
+      "name": "Giant",
+      "plural": "Giants",
+      "regions": [
+        "Frostmere"
+      ],
+      "text": "Huge, slow and hard to stop."
+    },
+    {
+      "id": "construct",
+      "name": "Construct",
+      "plural": "Constructs",
+      "regions": [
+        "Gearhaven"
+      ],
+      "text": "Built things: clockwork, brass and steam."
+    },
+    {
+      "id": "inventor",
+      "name": "Inventor",
+      "plural": "Inventors",
+      "regions": [
+        "Gearhaven"
+      ],
+      "text": "Tinkerers, students and alchemists."
+    },
+    {
+      "id": "smith",
+      "name": "Smith",
+      "plural": "Smiths",
+      "regions": [
+        "Cinderholt"
+      ],
+      "text": "Forge workers who temper and arm."
+    },
+    {
+      "id": "elemental",
+      "name": "Elemental",
+      "plural": "Elementals",
+      "regions": [
+        "Cinderholt"
+      ],
+      "text": "Living fire, ash and slag."
+    },
+    {
+      "id": "wraith",
+      "name": "Wraith",
+      "plural": "Wraiths",
+      "regions": [
+        "Hollowfen"
+      ],
+      "text": "The restless dead of the marsh."
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "plural": "Witches",
+      "regions": [
+        "Hollowfen"
+      ],
+      "text": "Hexers, callers and bog-wise women and men."
+    },
+    {
+      "id": "pirate",
+      "name": "Pirate",
+      "plural": "Pirates",
+      "regions": [
+        "Saltspire"
+      ],
+      "text": "Corsairs, smugglers and deckhands."
+    },
+    {
+      "id": "deepkin",
+      "name": "Deepkin",
+      "plural": "Deepkin",
+      "regions": [
+        "Saltspire"
+      ],
+      "text": "Things from under the waves."
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "plural": "Monks",
+      "regions": [
+        "Starweald"
+      ],
+      "text": "Disciplined pilgrims and mirror-fighters."
+    },
+    {
+      "id": "celestial",
+      "name": "Celestial",
+      "plural": "Celestials",
+      "regions": [
+        "Starweald"
+      ],
+      "text": "Star-touched beings and their heralds."
+    },
+    {
+      "id": "thistling",
+      "name": "Thistling",
+      "plural": "Thistlings",
+      "regions": [
+        "Thornwild"
+      ],
+      "text": "Tiny hedge folk who come in swarms."
+    },
+    {
+      "id": "treant",
+      "name": "Treant",
+      "plural": "Treants",
+      "regions": [
+        "Thornwild"
+      ],
+      "text": "Walking trees and old green guardians."
+    },
+    {
+      "id": "beast",
+      "name": "Beast",
+      "plural": "Beasts",
+      "regions": [],
+      "text": "Wild animals of every land."
+    },
+    {
+      "id": "drake",
+      "name": "Drake",
+      "plural": "Drakes",
+      "regions": [],
+      "text": "Young dragons and their kin."
+    },
+    {
+      "id": "acolyte",
+      "name": "Acolyte",
+      "plural": "Acolytes",
+      "regions": [],
+      "text": "Faithful servants of a shrine or a cause."
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "plural": "Mages",
+      "regions": [],
+      "text": "Scholars of spells and their casters."
+    },
+    {
+      "id": "vermin",
+      "name": "Vermin",
+      "plural": "Vermin",
+      "regions": [],
+      "text": "Rats, flies, leeches and other pests."
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "plural": "Hunters",
+      "regions": [],
+      "text": "Archers, rangers, slingers and trackers."
+    },
+    {
+      "id": "broodling",
+      "name": "Broodling",
+      "plural": "Broodlings",
+      "regions": [],
+      "text": "Small hatchlings a brood leaves behind."
+    },
+    {
+      "id": "morsel",
+      "name": "Morsel",
+      "plural": "Morsels",
+      "regions": [],
+      "text": "Something small to be eaten or spent."
+    },
+    {
+      "id": "blade",
+      "name": "Blade",
+      "plural": "Blades",
+      "regions": [],
+      "text": "Conjured blades and weapons that fight on their own."
+    }
+  ]
+}

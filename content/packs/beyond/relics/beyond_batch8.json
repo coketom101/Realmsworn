@@ -23,7 +23,7 @@
       "id": "beyond:relic_storm_drumstick",
       "name": "Storm Drumstick",
       "rarity": "epic",
-      "text": "Daigo only. When an ally attacks, Beat 1 on your weakest ally (once a round).",
+      "text": "Daigo only. When an ally attacks, Beat 1 on your weakest ally.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -34,10 +34,7 @@
               "keyword": "beyond:drumbeat",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_daigo"

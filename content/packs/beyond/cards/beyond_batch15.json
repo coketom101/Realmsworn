@@ -95,7 +95,7 @@
       "name": "Lonely Moor",
       "type": "landmark",
       "cost": 1,
-      "text": "When an ally dies, deal 1 to the enemy Nexus (twice a round). Round Start: Summon a Keening Spirit.",
+      "text": "When an ally dies, deal 1 to the enemy Nexus. Round Start: Summon a Keening Spirit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -105,10 +105,7 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -715,13 +712,10 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When an enemy dies, deal 1 to the enemy Nexus (once a round). Level up: Carrion allies have feasted 14 times.",
+      "text": "When an enemy dies, deal 1 to the enemy Nexus. Level up: Carrion allies have feasted 14 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -764,13 +758,10 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
-      "text": "Round Start: Summon a Carrion Crow. When an enemy dies, deal 1 to the enemy Nexus (twice a round).",
+      "text": "Round Start: Summon a Carrion Crow. When an enemy dies, deal 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {

@@ -2277,7 +2277,7 @@
       "name": "Moonless Hideout",
       "type": "landmark",
       "cost": 2,
-      "text": "When an ally attacks, grant the units in your hand +2|+0 (once a round).",
+      "text": "When an ally attacks, grant the units in your hand +2|+0.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2288,10 +2288,7 @@
               "power": 2,
               "health": 0
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "art": {
@@ -3241,10 +3238,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -3305,10 +3299,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -3370,10 +3361,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -3433,10 +3421,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "on_summon",
@@ -3527,10 +3512,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -3612,10 +3594,7 @@
               "counter": "light",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_start",

@@ -16,11 +16,14 @@ def test_champion_marks_check_passes():
 def test_every_champion_has_exactly_one_mark():
     champs = champion_marks.all_champions()
     owners = {}
+    six = {}
     for m in champion_marks.all_mark_entries():
         if m.get("champion"):
-            owners.setdefault(m["champion"], []).append(m["id"])
+            (six if int(m.get("stars", 3)) >= 6 else owners).setdefault(m["champion"], []).append(m["id"])
     assert set(owners) == set(champs)
     assert all(len(v) == 1 for v in owners.values())
+    # the 6-star slot (overhaul): at most one mark of its own per champion
+    assert set(six) <= set(champs) and all(len(v) == 1 for v in six.values())
 
 
 def test_duplicate_marks_are_caught(monkeypatch):

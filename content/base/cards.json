@@ -1457,13 +1457,10 @@
               "op": "create",
               "card": "base:ticking_shard"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Once per round for the Shard. Level up: cast 8 spells.",
+      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Level up: cast 8 spells.",
       "champion": true,
       "token": true,
       "art": {

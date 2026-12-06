@@ -188,7 +188,7 @@
       "universal": true,
       "champion": "base:champ_corvin",
       "weight": 3,
-      "text": "Game Start: Add 1 to allies died (for Corvin's level-up). When an ally dies, heal your Nexus 2. Once per round.",
+      "text": "Game Start: Add 1 to allies died (for Corvin's level-up). When an ally dies, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -208,10 +208,7 @@
               "target": "own_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -298,7 +295,7 @@
       "universal": true,
       "champion": "base:champ_varek",
       "weight": 3,
-      "text": "Game Start: Add 1 Pride. When an ally kills a unit, add 1 Pride. Once per round.",
+      "text": "Game Start: Add 1 Pride. When an ally kills a unit, add 1 Pride.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -318,10 +315,7 @@
               "counter": "pride",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -455,7 +449,7 @@
       "universal": true,
       "champion": "base:champ_grask",
       "weight": 3,
-      "text": "Game Start: Add 1 Rage. When an ally survives damage, grant it +2|+0 this round. Once per round.",
+      "text": "Game Start: Add 1 Rage. When an ally survives damage, grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -477,10 +471,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -492,7 +483,7 @@
       "universal": true,
       "champion": "base:champ_velzhar",
       "weight": 3,
-      "text": "Round Start from round 2: Corrupt a random enemy.",
+      "text": "Round Start: Corrupt a random enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -502,12 +493,6 @@
               "target": "random_enemy",
               "keyword": "corrupted",
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 2
             }
           ]
         }
@@ -521,7 +506,7 @@
       "universal": true,
       "champion": "base:champ_hessa",
       "weight": 3,
-      "text": "When you summon an ally, Forge it 2. Once per round.",
+      "text": "When you summon an ally, Forge it 2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -531,10 +516,7 @@
               "target": "event_unit",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -546,7 +528,7 @@
       "universal": true,
       "champion": "base:champ_mirela",
       "weight": 3,
-      "text": "When you Foresee, grant your weakest ally +2|+0. Once per round.",
+      "text": "When you Foresee, grant your weakest ally +2|+0.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -558,10 +540,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -659,7 +638,7 @@
       "universal": true,
       "champion": "base:champ_skarn",
       "weight": 3,
-      "text": "Game Start: Add 1 to cards discarded (for Skarn's level-up). When you discard a card, grant your weakest ally +2|+0. Once per round.",
+      "text": "Game Start: Add 1 to cards discarded (for Skarn's level-up). When you discard a card, grant your weakest ally +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -681,10 +660,7 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -819,7 +795,7 @@
       "universal": true,
       "champion": "base:champ_hollis",
       "weight": 3,
-      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 3. Once per round.",
+      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -844,10 +820,7 @@
               "type": "event_card_type",
               "card_type": "landmark"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -859,7 +832,7 @@
       "universal": true,
       "champion": "base:champ_vesna",
       "weight": 3,
-      "text": "Game Start: Create a Rummage in hand. When you discard a card, deal 2 to the enemy Nexus. Once per round.",
+      "text": "Game Start: Create a Rummage in hand. When you discard a card, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -878,10 +851,7 @@
               "target": "enemy_nexus",
               "amount": 2
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -1233,7 +1203,7 @@
       "universal": true,
       "champion": "base:champ_anselm",
       "weight": 3,
-      "text": "Game Start: Add 1 Return. When you summon an ally while Anselm is on the board, heal your Nexus 2. Once per round.",
+      "text": "Game Start: Add 1 Return. When you summon an ally while Anselm is on the board, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1259,10 +1229,7 @@
               "type": "champion_on_board",
               "card": "base:anselm"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },

@@ -209,7 +209,9 @@ static func plan(before, after, events, level):
 			if not piles.has(pk):
 				piles[pk] = {"anim": "pile", "at": max(after_cast, struck if n > 0 else 0.0) + 0.05 + piles.size() * 0.3, "how": str(e["how"]), "side": int(e["p"]), "cards": [], "n": 0}
 			piles[pk]["n"] += 1
-			if piles[pk]["cards"].size() < PILE_SHOWN:
+			# the enemy's hand stays hidden: its faded cards and turned champion copies show only the word
+			var hidden = int(e["p"]) == 1 and str(e["how"]) in ["fade", "champion_spell"]
+			if piles[pk]["cards"].size() < PILE_SHOWN and not hidden:
 				piles[pk]["cards"].append(str(e.get("card", "")))
 	out.append_array(piles.values())
 	# units: damage, healing, deaths and arrivals
@@ -852,10 +854,11 @@ static func _pile(layer, s, decks, center, make_card, at):
 	var side = int(s["side"])
 	var pile = decks[side] if side < decks.size() and decks[side] is Rect2 and decks[side].size != Vector2.ZERO else Rect2()
 	var home = pile.get_center() if pile.size != Vector2.ZERO else center + Vector2(300, 220 if side == 0 else -220)
-	if s["how"] == "discard":
+	if s["how"] in ["discard", "fade", "champion_spell"]:
 		home = center + Vector2(0, 260 if side == 0 else -260)
-	var words = {"discard": "DISCARDED", "mill": "BURNED", "shuffle": "SHUFFLED IN"}
-	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "shuffle": Color(0.8, 0.6, 1.0)}.get(s["how"], Color.WHITE)
+	var words = {"discard": "DISCARDED", "mill": "BURNED", "shuffle": "SHUFFLED IN", "fade": "FADED", "champion_spell": "CHAMPION SPELL"}
+	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "shuffle": Color(0.8, 0.6, 1.0), "fade": Color(0.7, 0.8, 0.95),
+		"champion_spell": Color(1.0, 0.85, 0.45)}.get(s["how"], Color.WHITE)
 	var text = words.get(s["how"], "") + ("" if int(s["n"]) <= 1 else " x%d" % int(s["n"]))
 	Juice.callout(layer, text, home + Vector2(0, -90 if side == 0 else 90), at, col, 26, true, "", 0.5)
 	if not make_card.is_valid():

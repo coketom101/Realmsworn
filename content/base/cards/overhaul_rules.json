@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:champion_echo",
+      "name": "Champion's Echo",
+      "type": "spell",
+      "speed": "burst",
+      "cost": 1,
+      "token": true,
+      "rarity": "common",
+      "text": "Draw 1. Grant your champions +1|+1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "flavor": "A second voice joins the first."
+    }
+  ]
+}

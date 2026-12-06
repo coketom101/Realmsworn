@@ -10,6 +10,7 @@ var extra = 0          # spell mana for the mana row
 var tint = Color(0.4, 0.7, 1.0)
 var label = ""
 var enemy = false
+var mark = "none"      # Nexus: "target" rings it while a Siege spell can aim at it (aim_layer.gd sets it too)
 var shape = "planet"   # Nexus style (Cosmetics): planet, sun, crystal or ring
 var vertical = false
 var mana_from = []     # mana row: [mana, gems, spell mana] before the change being animated
@@ -111,6 +112,8 @@ func _draw():
 		font = get_theme_default_font()
 	match kind:
 		"nexus":
+			if mark == "target":
+				draw_arc(Vector2(44, size.y / 2), 40, 0, TAU, 48, Color(0.45, 0.8, 1.0, 0.9), 3.0, true)
 			_draw_planet(Vector2(44, size.y / 2), 34)
 			_draw_nexus_shape(Vector2(44, size.y / 2), 34)
 			_draw_cracks(Vector2(44, size.y / 2), 34)

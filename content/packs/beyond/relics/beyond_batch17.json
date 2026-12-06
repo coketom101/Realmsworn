@@ -46,7 +46,7 @@
       "id": "beyond:relic_cat_collar",
       "name": "Jewelled Cat Collar",
       "rarity": "epic",
-      "text": "Abaket only. When an ally Pounces, heal your Nexus 1 (once a round).",
+      "text": "Abaket only. When an ally Pounces, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -62,10 +62,7 @@
               "type": "event_unit_has_keyword",
               "keyword": "beyond:pounce"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_abaket"

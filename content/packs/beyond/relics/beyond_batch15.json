@@ -49,7 +49,7 @@
       "id": "beyond:relic_shiny_button",
       "name": "Shiny Brass Button",
       "rarity": "epic",
-      "text": "Nell only. When an enemy dies, heal your Nexus 1 (twice a round).",
+      "text": "Nell only. When an enemy dies, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -59,10 +59,7 @@
               "target": "own_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_nell"

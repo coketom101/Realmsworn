@@ -685,6 +685,8 @@ func start_config(enc, seed_value = -1):
 	redo_stack = []
 	undo_mark = {}
 	encounter_id = ""
+	if not enc.has("rules"):
+		enc["rules"] = Combat.RULES   # a new battle plays the current rules (Combat.RULES); replays name theirs
 	battle_config = enc
 	battle_effect = ""
 	if seed_value < 0:
@@ -1466,6 +1468,8 @@ func watch_match(m):
 		return false
 	cfg["hotseat"] = true
 	cfg["name"] = "Replay: " + str(m.get("name", "Battle"))
+	if not cfg.has("rules"):
+		cfg["rules"] = 1   # recorded before rules versions: replay it under the rules it was played with
 	start_config(cfg, int(m.get("seed", 1)))
 	watching = true
 	recorded = true
@@ -2180,6 +2184,14 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
+	var nid = game.nexus_id(side)
+	target_widgets[nid] = orb
+	if _is_target(nid):
+		orb.mark = "target"
+	orb.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and selected_hand != -1 and _is_target(nid):
+			_pick_target(nid))
 	return orb
 
 # The table has four bands, like a card table seen from above: the enemy's back row, the enemy's attack lane,

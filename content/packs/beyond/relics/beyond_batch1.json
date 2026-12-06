@@ -5,7 +5,7 @@
       "id": "beyond:relic_crater_glass",
       "name": "Crater Glass",
       "rarity": "epic",
-      "text": "Ixa only. When an allied countdown ends, create a Tuning Shard in hand (once a round).",
+      "text": "Ixa only. When an allied countdown ends, create a Tuning Shard in hand.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -14,10 +14,7 @@
               "op": "create",
               "card": "beyond:tuning_shard"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_ixa"
@@ -125,7 +122,7 @@
       "id": "beyond:relic_rain_worn_tsuba",
       "name": "Rain-Worn Tsuba",
       "rarity": "epic",
-      "text": "Hayato only. When an ally blocks, grant it +1|+1 (once a round).",
+      "text": "Hayato only. When an ally blocks, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -137,10 +134,7 @@
               "health": 1,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "beyond:champ_hayato"

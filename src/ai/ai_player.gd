@@ -813,6 +813,10 @@ func _affected(c, p, e, target, source = -1):
 			continue
 		if e.has("without_keyword") and c.has_kw(u, e["without_keyword"]):
 			continue
+		if e.has("with_subtype") and not c.has_subtype(u, e["with_subtype"]):
+			continue
+		if e.has("without_subtype") and c.has_subtype(u, e["without_subtype"]):
+			continue
 		out.append({"u": u, "share": share})
 	return out
 
@@ -854,6 +858,9 @@ func _score_op(c, p, e, target, depth, source):
 		"damage", "drain":
 			var amt = _amount(c, p, e, target)
 			var spec = e.get("target", "chosen")
+			# Siege: a spell aimed at a Nexus scores as a hit on that Nexus
+			if c.is_nexus_pick(target) and spec in ["chosen", "all_chosen"]:
+				spec = "enemy_nexus" if target == c.nexus_id(1 - p) else "own_nexus"
 			if spec == "enemy_nexus":
 				var foe_n = c.players[1 - p]["nexus"]
 				var hit = (_nexus_value(foe_n) - _nexus_value(foe_n - amt)) * float(w["aggression"])

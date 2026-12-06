@@ -46,8 +46,10 @@ const VOLLEY_CARD = "base:volley_blade"
 # Rules version. Battles are rebuilt from their seed and moves (resume, undo, match replays), so a battle keeps
 # the rules it started with: config "rules" (missing = 1, the rules before versioning). Raise RULES when a rule
 # change would make old saved moves replay differently, and gate the new behaviour with rules_at_least(n).
-const RULES = 1
+# Rules 2 (overhaul, 2026-12-06): one champion of each kind on a board; extra copies in hand become its champion spell.
+const RULES = 2
 var rules = RULES
+const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
 const DIN_WAKE = 20      # Din: the sleeping Wyrm wakes when the Din reaches this
 const WYRM_BITE = 6      # ...and deals this much to the Nexus of the player whose card woke it
@@ -98,6 +100,7 @@ func setup(config):
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
+			"kw_rules": {"allies": {}, "enemies": {}},
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -242,6 +245,8 @@ func add_stacks(u, kw, n):
 		return
 	if not u.has("stacks"):
 		u["stacks"] = {}
+	if n > 0:
+		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
 	var v = max(0, int(u["stacks"].get(kw, 0)) + n)
 	if v == 0:
 		u["stacks"].erase(kw)
@@ -334,7 +339,56 @@ func equip_bonus(u, stat):
 func power_of(u):
 	if u["frozen"]:
 		return 0
-	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u) + _gloom_bonus(u) + _stack_stat(u, "power"))
+	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u) + _gloom_bonus(u) + _stack_stat(u, "power") + _rule_power(u))
+
+# Keyword rules that raise Power while a keyword is on the unit (ephemeral.power, barrier.power).
+func _rule_power(u):
+	var n = 0
+	if has_kw(u, "ephemeral"):
+		n += kw_bonus(u, "ephemeral.power")
+	if has_kw(u, "barrier"):
+		n += kw_bonus(u, "barrier.power")
+	return n
+
+# ---------- keyword rules (overhaul Phase 1, 2026-12-06) ----------
+# Relics, powers and items twist how keywords work for one side with the op keyword_rule, which adds to a number
+# "<keyword>.<rule>" in players[p]["kw_rules"]["allies"] (your units) or ["enemies"] (the other side's units).
+# The engine-run keywords read kw_bonus. Rules (Vocabulary.KEYWORD_RULES): impact.damage, corrupted.damage,
+# wither.amount, gloom.power, gloom.threshold, gloom.spell_damage, tough.amount, fury.power, fury.health,
+# lifesteal.extra, regeneration.grow, overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage,
+# ephemeral.power, barrier.power, <any stacking keyword>.stacks (more stacks each time some are added),
+# spells.damage (your spells' damage and drain, no keyword needed).
+# (the rule list itself lives in src/content/vocabulary.gd KEYWORD_RULES)
+
+# The rule number for a unit: its owner's rule for allies plus the other side's rule for enemies.
+func kw_bonus(u, key) -> int:
+	if u == null:
+		return 0
+	var o = int(u["owner"])
+	var mine = players[o].get("kw_rules", NO_RULES)
+	var theirs = players[1 - o].get("kw_rules", NO_RULES)
+	if mine["allies"].is_empty() and theirs["enemies"].is_empty():
+		return 0
+	return int(mine["allies"].get(key, 0)) + int(theirs["enemies"].get(key, 0))
+const NO_RULES = {"allies": {}, "enemies": {}}
+
+func add_keyword_rule(p, key, amount, on = "allies"):
+	if not players[p].has("kw_rules"):
+		players[p]["kw_rules"] = {"allies": {}, "enemies": {}}
+	var book = players[p]["kw_rules"]["enemies" if on == "enemies" else "allies"]
+	book[key] = int(book.get(key, 0)) + int(amount)
+	if int(book[key]) == 0:
+		book.erase(key)
+
+# Extra damage for one of your spells (spells.damage, and gloom.spell_damage while your Nexus is low enough).
+func spell_bonus(p) -> int:
+	var own = players[p].get("kw_rules", NO_RULES)["allies"]
+	if own.is_empty():
+		return 0
+	var n = int(own.get("spells.damage", 0))
+	if players[p]["nexus"] <= GLOOM_NEXUS + int(own.get("gloom.threshold", 0)):
+		n += int(own.get("gloom.spell_damage", 0))
+	return n
 
 # Formidable units strike with their Health instead of their Power.
 func strike_power(u):
@@ -344,7 +398,9 @@ func strike_power(u):
 
 # Gloom: +2|+0 while its owner's Nexus has 10 or less health.
 func _gloom_bonus(u):
-	return 2 if has_kw(u, "gloom") and players[u["owner"]]["nexus"] <= GLOOM_NEXUS else 0
+	if not has_kw(u, "gloom") or players[u["owner"]]["nexus"] > GLOOM_NEXUS + kw_bonus(u, "gloom.threshold"):
+		return 0
+	return 2 + kw_bonus(u, "gloom.power")
 
 # Challenger and Vulnerable cannot pull a Titanic unit.
 func can_be_pulled(u):
@@ -440,7 +496,32 @@ func target_options(p, c, slot = 0):
 	var specs = target_specs(c)
 	if slot < 0 or slot >= specs.size():
 		return []
-	return _options_for(p, specs[slot])
+	var out = _options_for(p, specs[slot])
+	# target_subtype: a unit pick only takes units of that subtype ("an allied Drake").
+	var sub = str(c.get("target_subtype", ""))
+	if sub != "" and specs[slot].ends_with("_unit"):
+		out = out.filter(func(uid): return has_subtype(find_unit(uid), sub))
+	# Siege (a printed keyword, or one an item adds): a spell that picks an enemy unit may pick the enemy Nexus.
+	if c.get("type", "") == "spell" and c.get("keywords", []).has("siege") and specs[slot] in ["enemy_unit", "any_unit"]:
+		out = out + [nexus_id(1 - p)]
+	return out
+
+# A Siege pick of a side's Nexus is the number -10 - side (play actions, the stack and the UI keep whole-number
+# targets, where -1 means none); effects then see it as "nexus0" / "nexus1" (see nexus_target).
+const NEXUS_PICK = -10
+static func nexus_id(side):
+	return NEXUS_PICK - side
+
+static func is_nexus_pick(t):
+	return typeof(t) == TYPE_INT and (t == NEXUS_PICK or t == NEXUS_PICK - 1)
+
+# What effects receive for a target: the Nexus string for a Siege pick, else the pick itself.
+static func nexus_target(t):
+	return "nexus%d" % (NEXUS_PICK - t) if is_nexus_pick(t) else t
+
+# Whether a unit is of a subtype (content/base/subtypes.json; the card's "subtypes" list).
+func has_subtype(u, sub) -> bool:
+	return u != null and card(u["card"]).get("subtypes", []).has(sub)
 
 # Whether every pick of a multi-target card can get its own different target.
 func _targets_fillable(p, c):
@@ -497,6 +578,8 @@ func why_not_playable(p, hand_index, replace = -1):
 		return "Only spells can be played during combat or while a spell is waiting."
 	if c["type"] == "spell" and c["speed"] in ["slow", "focus"] and not quiet:
 		return "Slow and Focus spells can't be played now."
+	if _champion_already_out(p, id):
+		return "%s is already on your board." % c["name"]
 	if c["type"] in ["unit", "landmark"] and not has_room(p) and not replace_options(p).has(replace):
 		return "Your board is full: choose an ally to replace."
 	if c["type"] == "equipment" and _hand_count(p, db.strip_mods(id)) <= players[p]["equip_locked"].get(db.strip_mods(id), 0):
@@ -691,9 +774,11 @@ func _play(p, index, target, targets = [], replace = -1):
 	_pay(p, c)
 	players[p]["hand"].remove_at(index)
 	_cadence(p, c)
-	# Hand changes end here: a unit keeps its stat changes (see summon); other cards go back to plain.
+	# Hand changes end here: a unit keeps its stat changes (see summon) but not Fleeting; other cards go back to plain.
 	if c["type"] != "unit":
 		id = db.strip_mods(id)
+	elif db.is_fleeting(id):
+		id = db.with_fleeting(id, false)
 	passes = 0
 	_log("P%d: played %s" % [p, c["name"]])
 	fx.append({"t": "play", "p": p, "card": id, "type": c["type"]})
@@ -772,13 +857,13 @@ func _cast(item):
 		t = _check_target(item, c, target_spec(c), t)
 		if t == -1:
 			return
-	var ctx = {"player": item["player"], "source": -1, "target": t}
+	var ctx = {"player": item["player"], "source": -1, "target": nexus_target(t), "spell": true}
 	if many.size() > 1:
-		ctx["targets"] = many
+		ctx["targets"] = many.map(func(x): return nexus_target(x))
 	fx.append({"t": "cast", "p": item["player"], "card": item["card"], "target": t})
 	Effects.run_list(self, c["effects"], ctx)
 	_count(item["player"], "spells_cast", 1)
-	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT else -1, "event_target": t})
+	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT and not is_nexus_pick(t) else -1, "event_target": nexus_target(t)})
 	_resolve_events()
 	_check_winner()
 
@@ -814,6 +899,8 @@ func _champion_spell(p, c):
 
 # One target of a spell as it resolves: the target, or -1 when it is gone or SpellShield stops the spell.
 func _check_target(item, c, spec, t):
+	if is_nexus_pick(t):
+		return t   # Siege: a Nexus can't leave the board, so the spell always lands
 	if spec.ends_with("_unit"):
 		var u = find_unit(t)
 		if u == null:
@@ -1024,15 +1111,15 @@ func _strike_attacker(a, defender):
 		var power = strike_power(att)
 		var excess = 0
 		if has_kw(att, "overwhelm"):
-			var needed = lethal + (1 if has_kw(blk, "tough") else 0)
+			var needed = lethal + ((1 + kw_bonus(blk, "tough.amount")) if has_kw(blk, "tough") else 0)
 			if has_kw(blk, "barrier"):
 				needed = power
 			excess = max(0, power - needed)
 		_strike(att, blk, power - excess)
 		if excess > 0:
-			_lifesteal(att, damage_nexus(defender, excess))
+			_lifesteal(att, damage_nexus(defender, excess + kw_bonus(att, "overwhelm.extra")))
 		if has_kw(att, "impact") and power > 0:
-			damage_nexus(defender, 1)
+			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 	elif not a["was_blocked"] or has_kw(att, "overwhelm"):
 		if strike_power(att) <= 0:
 			return
@@ -1041,7 +1128,7 @@ func _strike_attacker(a, defender):
 			"card": att["card"], "blade": att.get("volley", false)})
 		_lifesteal(att, dealt)
 		if has_kw(att, "impact"):
-			damage_nexus(defender, 1)
+			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 		_queue_unit(att, "on_nexus_strike", {})
 		_count(att["owner"], "nexus_strikes", 1)
 		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
@@ -1068,8 +1155,8 @@ func _strike(source, target, amount = -1):
 		_count(source["owner"], "ally_kills", 1)
 		source["kills"] += 1
 		if has_kw(source, "fury"):
-			source["power"] += 1
-			source["health"] += 1
+			source["power"] += 1 + kw_bonus(source, "fury.power")
+			source["health"] += 1 + kw_bonus(source, "fury.health")
 		_queue_unit(source, "on_kill", {"event_card": target["card"]})   # the card it killed (Seal copies it)
 		_broadcast(source["owner"], "ally_kills", {"event_unit": source["uid"], "event_card": target["card"]})
 	_after_strike(source)
@@ -1081,7 +1168,7 @@ func _after_strike(u):
 
 func _lifesteal(u, dealt):
 	if has_kw(u, "lifesteal") and dealt > 0:
-		heal_nexus(u["owner"], dealt)
+		heal_nexus(u["owner"], dealt + kw_bonus(u, "lifesteal.extra"))
 
 # ---------- state changes ----------
 func summon(p, card_id) -> Variant:
@@ -1279,7 +1366,12 @@ func draw_card(p, quiet = false, wanted = ""):
 			_broadcast(1 - p, "enemy_overdraws", {})
 
 # Cards made by effects (Create, copies, Conjure). Augment allies grow each time.
-func create_in_hand(p, card_id):
+# fleeting: the card arrives Fleeting (it leaves the hand at Round End if it was not played).
+func create_in_hand(p, card_id, fleeting = false):
+	if fleeting:
+		var fid = db.with_fleeting(card_id)
+		if fid != "":
+			card_id = fid
 	if not db.materialize(card_id) or players[p]["hand"].size() >= MAX_HAND:
 		return
 	players[p]["hand"].append(card_id)
@@ -1374,7 +1466,7 @@ func copy_spell(p, ctx):
 		_log(c["name"] + " copy fizzles")
 		return
 	_log("P%d: casts a copy of %s" % [p, c["name"]])
-	Effects.run_list(self, c["effects"], {"player": p, "source": -1, "target": t, "copy": true}, 1)
+	Effects.run_list(self, c["effects"], {"player": p, "source": -1, "target": t, "copy": true, "spell": true}, 1)
 
 # Foresee N: look at the top N cards of your deck and choose one to put on top.
 func foresee(p, amount):
@@ -2033,7 +2125,9 @@ func damage_unit(u, amount, noncombat):
 		_broadcast(u["owner"], "ally_barrier_breaks", {"event_unit": u["uid"]})
 		return 0
 	if has_kw(u, "tough"):
-		amount -= 1
+		amount -= 1 + kw_bonus(u, "tough.amount")
+	if has_kw(u, "vulnerable"):
+		amount += kw_bonus(u, "vulnerable.damage")
 	if amount <= 0:
 		return 0
 	var dealt = min(amount, max(0, health_of(u)))
@@ -2278,6 +2372,8 @@ func _settle():
 	_resolve_events()
 	_check_deaths()
 	_check_winner()
+	if rules_at_least(2):
+		_one_of_each()
 	# A pending choice takes priority; the player who had it gets it back after choosing.
 	if not choices.is_empty() and phase != "over":
 		close_choices()
@@ -2286,6 +2382,45 @@ func _settle():
 		priority = choices[0]["player"]
 	elif phase == "over":
 		choices.clear()
+
+# One champion of each kind (rules 2): while a champion is on your board, copies of it in your hand (any of its forms)
+# turn into its champion spell (CardDB.champion_spell_for; Champion's Echo if it has none yet). The spell, once cast,
+# puts the champion card back into your deck (_champion_spell). Both sides. A turned card stays a spell.
+func _one_of_each():
+	for p in range(2):
+		var on_board = {}
+		for u in players[p]["board"]:
+			if is_champion(u) and not u.has("mask_of") and not u.has("reflector"):
+				on_board[db.champion_root(u["card"])] = true
+		if on_board.is_empty():
+			continue
+		var hand = players[p]["hand"]
+		for i in range(hand.size()):
+			var c = card(hand[i])
+			if c.get("type", "") != "unit" or not c.get("champion", false):
+				continue
+			var root = db.champion_root(hand[i])
+			if not on_board.has(root):
+				continue
+			var spell = db.champion_spell_for(root)
+			if spell == "" or not db.materialize(spell):
+				spell = CHAMPION_ECHO
+				if not db.cards.has(spell):
+					continue
+			_log("P%d: a second %s turns into %s" % [p, c["name"], card(spell)["name"]])
+			fx.append({"t": "cards", "how": "champion_spell", "p": p, "card": spell, "from": db.strip_mods(hand[i])})   # UI only
+			_count(p, "champion_copies_turned", 1)
+			hand[i] = spell
+
+# Whether a champion card may be played now: under rules 2 not while one of its kind is on your board.
+func _champion_already_out(p, id) -> bool:
+	if not rules_at_least(2) or not card(id).get("champion", false) or card(id).get("type", "") != "unit":
+		return false
+	var root = db.champion_root(id)
+	for u in players[p]["board"]:
+		if is_champion(u) and not u.has("mask_of") and not u.has("reflector") and db.champion_root(u["card"]) == root:
+			return true
+	return false
 
 # Evolve: +2|+2 once, when your other allies together have 6 or more different keywords.
 func _check_evolve():
@@ -2483,6 +2618,7 @@ func _start_round():
 		for u in pl["board"]:
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0
+				u["power"] += kw_bonus(u, "regeneration.grow")
 		draw_card(p)
 		_grow_hand(p)
 	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).
@@ -2490,10 +2626,11 @@ func _start_round():
 		for u in players[p]["board"].duplicate():
 			if has_kw(u, "corrupted"):
 				fx.append({"t": "keyword", "uid": u["uid"], "kw": "corrupted"})
-				damage_unit(u, 1, true)
+				damage_unit(u, 1 + kw_bonus(u, "corrupted.damage"), true)
 			# Wither N: loses N Power and N Health for good (Cleanse removes Wither).
 			var w = stacks_of(u, "wither")
 			if w > 0:
+				w += kw_bonus(u, "wither.amount")
 				u["power"] = max(0, u["power"] - w)
 				u["health"] -= w
 				fx.append({"t": "keyword", "uid": u["uid"], "kw": "wither"})
@@ -2530,6 +2667,7 @@ func _end_round():
 		_fire_powers(p, "round_end", {})
 	_resolve_events()
 	return_borrowed()
+	_fade_fleeting()
 	for p in range(2):
 		var pl = players[p]
 		pl["spell_mana"] = min(MAX_SPELL_MANA, pl["spell_mana"] + pl["mana"])
@@ -2553,6 +2691,18 @@ func _end_round():
 	_check_winner()
 	if phase != "over":
 		_start_round()
+
+# Fleeting cards still in hand at Round End leave it (not a discard: no discard triggers). Counter "fleeting_faded".
+func _fade_fleeting():
+	for p in range(2):
+		var hand = players[p]["hand"]
+		for i in range(hand.size() - 1, -1, -1):
+			if db.is_fleeting(hand[i]) or card(hand[i]).get("keywords", []).has("fleeting"):
+				var gone = hand[i]
+				hand.remove_at(i)
+				_count(p, "fleeting_faded", 1)
+				fx.append({"t": "cards", "how": "fade", "p": p, "card": db.strip_mods(gone)})   # UI only
+				_log("%s fades from hand" % card(gone)["name"])
 
 func _log(line):
 	log_lines.append(line)

@@ -7,7 +7,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your opponent plays a card, deal 1 to the enemy Nexus. Twice per round.",
+   "text": "When your opponent plays a card, deal 1 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "enemy_plays",
@@ -17,10 +17,7 @@
        "target": "enemy_nexus",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -63,7 +60,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: From round 4, take the weakest enemy follower until Round End.",
+   "text": "Round Start: Take the weakest enemy follower until Round End.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -72,12 +69,6 @@
        "op": "steal_unit",
        "target": "weakest_enemy_follower",
        "until": "round_end"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "round_at_least",
-       "value": 4
       }
      ]
     }
@@ -89,7 +80,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your Nexus takes damage, deal 1 to the strongest enemy. Twice per round.",
+   "text": "When your Nexus takes damage, deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "nexus_damaged",
@@ -99,10 +90,7 @@
        "target": "strongest_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },

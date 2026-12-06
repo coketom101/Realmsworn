@@ -716,13 +716,10 @@
               "health": 0,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0 (once a round).",
+      "text": "When an ally dies, grant me +1|+0.",
       "art": {
         "motif": "moon",
         "hue": 115

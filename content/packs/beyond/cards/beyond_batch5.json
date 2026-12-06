@@ -133,13 +133,10 @@
               "op": "shatter_gem",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When I strike the enemy Nexus, shatter an enemy mana gem (once a round).",
+      "text": "When I strike the enemy Nexus, shatter an enemy mana gem.",
       "art": {
         "motif": "moon",
         "hue": 30
@@ -279,13 +276,10 @@
               "op": "shatter_gem",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Tithe twice. When I strike the enemy Nexus, shatter an enemy mana gem (once a round). Level up: you've tithed 14 cards.",
+      "text": "Round Start: Tithe twice. When I strike the enemy Nexus, shatter an enemy mana gem. Level up: you've tithed 14 cards.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -326,13 +320,10 @@
               "op": "shatter_gem",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "Round Start: Every card in the enemy's hand costs 1 more. When I strike the enemy Nexus, shatter an enemy mana gem (once a round).",
+      "text": "Round Start: Every card in the enemy's hand costs 1 more. When I strike the enemy Nexus, shatter an enemy mana gem.",
       "champion": true,
       "token": true,
       "art": {
@@ -779,13 +770,10 @@
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When a Sacred Scarab dies, grant me +1|+1 (once a round).",
+      "text": "When a Sacred Scarab dies, grant me +1|+1.",
       "art": {
         "motif": "moon",
         "hue": 35

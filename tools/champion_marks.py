@@ -14,15 +14,23 @@ reports problems (tests/test_champion_marks.py runs the same audit in CI): every
 marks share a name, rules text or the same abilities, and every power exists.
 """
 import json
+import os
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COST = {"stardust": 200, "gemstones": 50}
 STARS = 3
+# 6-star slot marks (overhaul, Thomas 2026-12-06): a MARKS row with "stars": 6 goes in the champion's 6-star slot;
+# it is stronger and costs more. Its ids get a "_6" suffix so both marks of a champion live side by side.
+COST6 = {"stardust": 500, "gemstones": 150}
 
 
 # ---------- tiny effect helpers ----------
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uncap_pass  # noqa: E402
+
+
 def ab(trigger, *effects, cond=None, per_round=None, per_game=None):
     a = {"trigger": trigger, "effects": list(effects)}
     if cond:
@@ -606,11 +614,15 @@ def build():
     for m in MARKS:
         d, c = champs[m["champion"]]
         prefix = m["champion"].split(":")[0]
-        key = key_of(m["champion"])
-        power = {"id": f"{prefix}:power_mark_{key}", "name": m["name"], "rarity": "epic", "archetype": "mark",
+        stars = int(m.get("stars", STARS))
+        key = key_of(m["champion"]) + ("_6" if stars >= 6 else "")
+        power = {"id": f"{prefix}:power_mark_{key}", "name": m["name"], "rarity": "legendary" if stars >= 6 else "epic", "archetype": "mark",
                  "kind": "mark", "text": m["text"], "abilities": m["abilities"]}
         entry = {"id": f"{prefix}:mark_{key}", "name": m["name"], "champion": m["champion"], "power": power["id"],
-                 "stars": STARS, "cost": dict(COST), "text": m["flavour"]}
+                 "stars": stars, "cost": dict(COST6 if stars >= 6 else COST), "text": m["flavour"]}
+        # no round gates or per-round caps (overhaul Phase 1, tools/uncap_pass.py)
+        power["abilities"] = json.loads(json.dumps(power["abilities"]))
+        uncap_pass.process(power, "powers")
         by_pack.setdefault(d, ([], []))
         by_pack[d][0].append(entry)
         by_pack[d][1].append(power)
@@ -625,10 +637,13 @@ def audit():
     for m in MARKS:
         if m["champion"] not in champs:
             errs.append(f"{m['name']}: unknown champion {m['champion']}")
-        seen.setdefault(m["champion"], []).append(m["name"])
+        slot = 6 if int(m.get("stars", STARS)) >= 6 else 3
+        seen.setdefault((m["champion"], slot), []).append(m["name"])
     for cid in champs:
-        if len(seen.get(cid, [])) != 1:
-            errs.append(f"{cid}: needs exactly one mark, has {seen.get(cid, [])}")
+        if len(seen.get((cid, 3), [])) != 1:
+            errs.append(f"{cid}: needs exactly one mark, has {seen.get((cid, 3), [])}")
+        if len(seen.get((cid, 6), [])) > 1:
+            errs.append(f"{cid}: at most one 6-star mark, has {seen.get((cid, 6), [])}")
     for field in ("name", "text", "flavour"):
         vals = {}
         for m in MARKS:

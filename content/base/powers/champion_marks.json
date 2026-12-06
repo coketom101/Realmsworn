@@ -84,7 +84,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Frostbite an enemy, deal 1 to it. Once per round, also advance your landmarks 1.",
+   "text": "When you Frostbite an enemy, deal 1 to it and advance your landmarks 1.",
    "abilities": [
     {
      "trigger": "enemy_frostbitten",
@@ -104,10 +104,7 @@
        "target": "all_ally_landmarks",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -117,7 +114,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell, deal 1 to the weakest enemy. Twice per round.",
+   "text": "When you cast a spell, deal 1 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -127,10 +124,7 @@
        "target": "weakest_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -140,7 +134,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, grant your champions +1|+1. Twice per round.",
+   "text": "When an ally dies, grant your champions +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -152,10 +146,7 @@
        "health": 1,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -297,7 +288,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, summon a Legion Soldier. Twice per round.",
+   "text": "When an ally dies, summon a Legion Soldier.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -307,10 +298,7 @@
        "card": "base:legion_soldier",
        "count": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -355,7 +343,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your Nexus takes damage, grant your champions +1|+0. Twice per round.",
+   "text": "When your Nexus takes damage, grant your champions +1|+0.",
    "abilities": [
     {
      "trigger": "nexus_damaged",
@@ -367,10 +355,7 @@
        "health": 0,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -441,7 +426,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Foresee, deal 1 to the strongest enemy. Twice per round.",
+   "text": "When you Foresee, deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "foreseen",
@@ -451,10 +436,7 @@
        "target": "strongest_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -464,19 +446,13 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "From round 3, the first spell you cast each round is cast again.",
+   "text": "The first spell you cast each round is cast again.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
        "op": "copy_spell"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "round_at_least",
-       "value": 3
       }
      ],
      "restriction": {
@@ -549,7 +525,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you discard a card, grant your strongest ally +1|+1. Twice per round.",
+   "text": "When you discard a card, grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "card_discarded",
@@ -561,10 +537,7 @@
        "health": 1,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },
@@ -683,7 +656,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a landmark, grant all allies +0|+1 and advance your landmarks 1. Once per round.",
+   "text": "When you play a landmark, grant all allies +0|+1 and advance your landmarks 1.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -706,10 +679,7 @@
        "type": "event_card_type",
        "card_type": "landmark"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -719,7 +689,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you discard a card, deal 1 to the enemy Nexus. Three times per round.",
+   "text": "When you discard a card, deal 1 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "card_discarded",
@@ -729,10 +699,7 @@
        "target": "enemy_nexus",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 3
-     }
+     ]
     }
    ]
   },
@@ -742,7 +709,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you create a card, reduce the cost of the newest card in your hand by 1. Once per round.",
+   "text": "When you create a card, reduce the cost of the newest card in your hand by 1.",
    "abilities": [
     {
      "trigger": "card_created",
@@ -752,10 +719,7 @@
        "cards": "newest_hand_card",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -983,7 +947,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally with Fearsome strikes the enemy Nexus, Stun the strongest enemy. Once per round.",
+   "text": "When an ally with Fearsome strikes the enemy Nexus, Stun the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -998,10 +962,7 @@
        "type": "event_unit_has_keyword",
        "keyword": "fearsome"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -1043,7 +1004,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you create a card, grant a random ally +1|+0. Three times per round.",
+   "text": "When you create a card, grant a random ally +1|+0.",
    "abilities": [
     {
      "trigger": "card_created",
@@ -1055,10 +1016,7 @@
        "health": 0,
        "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 3
-     }
+     ]
     }
    ]
   },
@@ -1068,7 +1026,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you heal a unit or your Nexus, deal 1 to the weakest enemy. Twice per round.",
+   "text": "When you heal a unit or your Nexus, deal 1 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "you_heal",
@@ -1078,10 +1036,7 @@
        "target": "weakest_enemy",
        "amount": 1
       }
-     ],
-     "restriction": {
-      "per_round": 2
-     }
+     ]
     }
    ]
   },

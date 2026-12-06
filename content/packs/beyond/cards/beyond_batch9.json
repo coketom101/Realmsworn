@@ -743,10 +743,7 @@
               "health": 0,
               "duration": "round"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "text": "Round End: If you didn't attack this round, grant your allies +1|+1 and Serenity. When you attack, your allies get +1|+0 this round.",
@@ -854,13 +851,10 @@
               "health": 1,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When I survive damage, grant your allies +0|+1 (once a round).",
+      "text": "When I survive damage, grant your allies +0|+1.",
       "art": {
         "motif": "spiral",
         "hue": 90

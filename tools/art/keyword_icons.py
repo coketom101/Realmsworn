@@ -85,6 +85,8 @@ GLYPHS = {
     "spellbound": "an open spellbook with a swirl rising",
     "ascendant": "an arrow rising through three steps",
     "inspire": "a raised torch with a bright flame",
+    "fleeting": "a playing card dissolving into drifting sparks at one corner",
+    "siege": "a flaming catapult stone arcing toward a castle tower",
 }
 
 

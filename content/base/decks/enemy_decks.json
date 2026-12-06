@@ -10,7 +10,7 @@
         "base:aldous": 2,
         "base:greyward_pilgrim": 3,
         "base:duskmarrow_collector": 1,
-        "base:bathhouse_orderly": 2,
+        "base:rift_fiend": 2,
         "base:ledger_of_years": 3,
         "base:last_coin": 3,
         "base:mourning_knight": 3,
@@ -81,7 +81,7 @@
       "cards": {
         "base:gorm": 2,
         "base:gluttonous_grub": 1,
-        "base:bathhouse_orderly": 1,
+        "base:rift_fiend": 1,
         "base:feast": 3,
         "base:leech": 3,
         "base:bolt": 3,
@@ -337,9 +337,9 @@
         "base:rift_fiend": 3,
         "base:rift_touch": 3,
         "base:rift_gate": 3,
-        "base:static_burst": 2,
+        "base:static_burst": 3,
         "base:troll": 3,
-        "base:blight_leech": 3,
+        "base:blight_leech": 2,
         "base:gibbet_lantern": 3,
         "base:night_terrors": 3
       }

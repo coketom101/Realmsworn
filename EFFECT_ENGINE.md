@@ -227,3 +227,34 @@ Words added for the fifteen court champions of the Torment, Eternal Light and Re
 - Targeted ops accept `without_keyword` (skip targets with it) and `count_as` (a counter that rises once per target reached).
 - Values `{"nexus_max": "own"|"enemy"}`, `{"event_amount": true}`, `{"mod": [a, b]}`; count `enemy_hand`; hand selector `costliest_hand_unit`.
 - A keyword with `"hand_growth": {power, health, cost, counter}` makes cards in hand that print it grow at Round Start after the draw (counter default `gestated`).
+
+## Siege, Fleeting and unit subtypes (overhaul Phase 1, 2026-12-06)
+- **Siege** (keyword, spells): a spell whose pick is `enemy_unit` or `any_unit` may also pick the enemy Nexus.
+  A card item with `"keywords": ["siege"]` and `applies_to` spell adds it (items now give spells keywords too).
+  Play actions and the stack name the Nexus pick by the number `Combat.nexus_id(side)` (-10 for side 0, -11 for
+  side 1; -1 still means "no target"); `Combat.nexus_target` turns it into "nexus0"/"nexus1" for the effects, so
+  `{"op": "damage", "target": "chosen"}` hits the Nexus. Effects that only work on units do nothing to a Nexus.
+  Thomas's rule: Nexus aim is a card ability or a card item, never a star power, relic or adventure power.
+- **Fleeting** (keyword, hand): `{"op": "create", "card": ..., "fleeting": true}` (or `Combat.create_in_hand(p, id, true)`)
+  makes the copy Fleeting: a hand mark `,f1` in the derived id (`CardDB.with_fleeting`, `is_fleeting`) that hand
+  changes keep. At Round End (before spell mana is banked) every Fleeting card still in hand fades: removed, not a
+  discard (no discard triggers), counter `fleeting_faded`, fx `{"t": "cards", "how": "fade"}`. A Fleeting unit that
+  is played drops the mark and keeps its other hand changes. Use it for cards made again and again (Round Start makers).
+- **Unit subtypes**: the list is content kind `subtypes` (content/base/subtypes.json: id, name, plural, regions, text;
+  plain lowercase ids shared by every pack, a pack may add its own `subtypes.json`). Engine words:
+  `with_subtype` / `without_subtype` on targeted ops (damage, heal, buff, grant_keyword... any op in TARGETED_OPS),
+  value `{"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"}` (default your board),
+  hand selector `"cards": "hand_subtype:<id>"`, `draw` with `"subtype"` (first card of it in the deck), card field
+  `target_subtype` (a unit pick only takes units of that subtype), and the existing `event_card_subtype` condition,
+  Recruit and Conjure. `Combat.has_subtype(u, id)`. The studio picks subtypes from a list (param kind "subtype").
+  `python tools/validate_content.py` refuses any subtype a bundled card or effect uses that is not listed.
+
+## Keyword rules (overhaul Phase 1 part 3, 2026-12-06)
+`{"op": "keyword_rule", "keyword": k, "rule": r, "amount": n, "on": "allies"|"enemies"}` twists how a keyword works
+for one side for the rest of the battle (relics, powers and items fire it at Game Start or on summon). It adds n to
+`players[p]["kw_rules"][on]["k.r"]`; the engine reads `Combat.kw_bonus(u, "k.r")` = the owner's "allies" rule plus
+the other side's "enemies" rule. Rules (vocabulary.gd KEYWORD_RULES): impact.damage, corrupted.damage, wither.amount,
+gloom.power / threshold / spell_damage, tough.amount, fury.power / health, lifesteal.extra, regeneration.grow,
+overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage, ephemeral.power, barrier.power,
+`<any stacking keyword>.stacks` (each time stacks are added, n more), and spells.damage (your spells' damage and
+drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.

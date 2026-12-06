@@ -1270,13 +1270,10 @@
                 "type": "event_card_is_champion"
               }
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
-      "text": "When you play your first follower each round, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
+      "text": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
       "champion": true,
       "level_up": {
         "counter": "clones",
@@ -1323,13 +1320,10 @@
                 "type": "event_card_is_champion"
               }
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
-      "text": "When you play a follower, summon an Ephemeral clone of it (twice a round). Level up: you've made 12 clones.",
+      "text": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 12 clones.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1377,10 +1371,7 @@
                 "type": "event_card_is_champion"
               }
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         },
         {
           "trigger": "round_end",
@@ -1393,7 +1384,7 @@
           ]
         }
       ],
-      "text": "When you play a follower, summon an Ephemeral clone of it (twice a round). Round End: Your strongest ally loses Ephemeral.",
+      "text": "When you play a follower, summon an Ephemeral clone of it. Round End: Your strongest ally loses Ephemeral.",
       "champion": true,
       "token": true,
       "art": {

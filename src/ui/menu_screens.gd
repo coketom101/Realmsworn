@@ -117,7 +117,12 @@ class MenuItem extends Button:
 		alignment = HORIZONTAL_ALIGNMENT_LEFT
 		focus_mode = Control.FOCUS_NONE
 		mouse_entered.connect(queue_redraw)
+		mouse_entered.connect(_hover_sound)
 		mouse_exited.connect(queue_redraw)
+	func _hover_sound():
+		if hover_sound.is_valid() and not disabled:
+			hover_sound.call()
+	var hover_sound = Callable()
 	func _draw():
 		var c = Vector2(10, size.y / 2)
 		var hot = is_hovered() and not disabled
@@ -131,6 +136,7 @@ class MenuItem extends Button:
 
 func _menu_item(parent, text, caption, callback, tip = ""):
 	var b = MenuItem.new()
+	b.hover_sound = ui.sfx.bind("hover")
 	b.caption = caption
 	b.text = "    " + text
 	b.tooltip_text = tip

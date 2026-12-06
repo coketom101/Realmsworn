@@ -27,6 +27,7 @@ var first_pill = null
 var seam = null
 var diamond = null
 var _leaving = false
+var _ui = null            # the game (main.gd), for its sounds
 
 # What each side shows. info = {"names": [a, b], "decks": [id, id]} as Play local sets main.intro, or
 # {"sides": [{name, label, cards | deck, picture}, ...]} for adventure battles (main._run_intro): champions and
@@ -77,6 +78,7 @@ static func plan(db, info: Dictionary, first_side: int) -> Array:
 
 func setup(ui, info: Dictionary, first_side: int) -> Control:
 	name = "VsIntro"
+	_ui = ui
 	first = first_side
 	sides = plan(ui.db, info, first_side)
 	z_index = 50
@@ -208,8 +210,15 @@ func play():
 		first_pill.modulate.a = 0.0
 		t.tween_property(first_pill, "modulate:a", 1.0, 0.2).set_delay(1.5)
 		Motion.prop(t, first_pill, "scale", Vector2(0.6, 0.6), Vector2.ONE, 0.45, Motion.OVERSHOOT, 1.5)
-	t.chain().tween_interval(HOLD - 0.6)
-	t.chain().tween_callback(leave.bind(false))
+	# sounds: the halves sweep in, the diamond lands, the cards rise, GOES FIRST pops
+	for cue in [[0.0, "vs_whoosh"], [0.45, "vs_impact"], [0.8, "rise"], [1.5, "kw_pop"]]:
+		t.tween_callback(_sfx.bind(cue[1])).set_delay(cue[0])
+	# its own timer: the 7 s picture zoom in the tween above must not hold the exit back
+	create_tween().tween_callback(leave.bind(false)).set_delay(HOLD)
+
+func _sfx(sound_name):
+	if _ui != null and is_instance_valid(_ui) and _ui.has_method("sfx"):
+		_ui.sfx(sound_name)
 
 # The halves slide back out the way they came (a click hurries it).
 func leave(hurry: bool):
@@ -218,6 +227,7 @@ func leave(hurry: bool):
 			queue_free()
 		return
 	_leaving = true
+	_sfx("vs_whoosh")
 	var w = size.x
 	var d = 0.3 if hurry else LEAVE
 	var t = create_tween().set_parallel(true)

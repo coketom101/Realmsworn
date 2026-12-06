@@ -2352,6 +2352,7 @@ func _build_right(box):
 	var ring = PassRing.new()
 	ring.setup(p[0], p[1] != null and game.error == "", p[2], game.round_num)
 	if p[1] != null:
+		ring.pressed.connect(func(): sfx("dial"))
 		ring.pressed.connect(p[1])
 	holder.add_child(ring)
 	_spacer(box, 4)
@@ -3874,6 +3875,7 @@ func _fill_hand(box):
 		w.lift_rot = w.rotation_degrees
 		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) if game.phase != "mulligan" else 16.0
 		w.gui_input.connect(_on_hand_input.bind(i, w))
+		w.mouse_entered.connect(sfx.bind("hover"))
 		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
@@ -3887,6 +3889,7 @@ func _fill_hand(box):
 		# astralab's choice cards rise in: 0.34 s each, 28 px up, 0.9 -> 1 with a little overshoot, one after another
 		mulligan_shown = battle_serial
 		if is_inside_tree() and effects_level() == "full":
+			sfx("rise")
 			for i in range(hand_widgets.size()):
 				var w = hand_widgets[i]
 				var home = w.position

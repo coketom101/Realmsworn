@@ -639,11 +639,12 @@ class Danger extends Control:
 # later ones play when they land. Returns [[at, name], ...] (at most 8, the same sound never twice within 0.08 s).
 static func sound_times(steps) -> Array:
 	var out = []
-	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward"}
+	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward",
+		"round": "round", "draw": "flip"}
 	for st in steps:
 		var name = names.get(st["anim"], "")
 		var at = float(st.get("at", 0.0))
-		if name == "" or (at < 0.2 and st["anim"] != "finisher" and st["anim"] != "flawless"):
+		if name == "" or (at < 0.2 and not st["anim"] in ["finisher", "flawless", "round", "draw"]):
 			continue
 		var dup = false
 		for o in out:

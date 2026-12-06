@@ -79,3 +79,20 @@ func test_deckbuilder_numbers():
 	d.close_editor()
 	ui.free()
 	completed = true
+
+func test_interface_sounds_made_in_code():
+	var Sound = load("res://src/ui/sound.gd")
+	for name in Sound.UI_NAMES:
+		var data = Sound.samples(name)
+		var peak = 0.0
+		for v in data:
+			peak = max(peak, abs(v))
+		check(data.size() > 100 and peak > 0.03 and peak <= 1.2, "%s is a real sound within range (peak %.2f)" % [name, peak])
+		check(not Sound.all_names().has(name), "%s needs no sound files" % name)
+	var snd = Sound.new()
+	check(snd.stream_for("hover") != null and snd.stream_for("vs_impact") != null, "interface sounds have streams")
+	snd.free()
+	var Juice = load("res://src/ui/battle_juice.gd")
+	var times = Juice.sound_times([{"anim": "round", "at": 0.0}, {"anim": "draw", "at": 0.1}])
+	check(times == [[0.0, "round"], [0.1, "flip"]], "the round title swells and drawn cards flip: %s" % [times])
+	completed = true

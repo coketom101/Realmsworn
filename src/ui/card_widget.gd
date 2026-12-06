@@ -30,6 +30,9 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
+const Motion = preload("res://src/ui/astral_motion.gd")
+const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
+const HAND_HOVER_TIME = 0.24
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
@@ -320,6 +323,10 @@ func _name_font():
 	var font = UITheme.display(700, -1)
 	return font if font != null else get_theme_default_font()
 
+# How big a lifted hand card grows: astralab's 1.45 for the hand, a small lift for the opening hand (lift_by 16).
+func hover_scale() -> float:
+	return HAND_HOVER_SCALE if lift_by > 40.0 else 1.08
+
 func _hover(on):
 	if held:
 		return
@@ -335,13 +342,14 @@ func _hover(on):
 		if not motion:
 			position = lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO)
 			rotation_degrees = 0.0 if on else lift_rot
-			scale = Vector2(1.16, 1.16) if on else Vector2.ONE
+			scale = Vector2.ONE * (hover_scale() if on else 1.0)
 			return
+		# astralab's hand hover: 0.24 s on a quick-out curve, the card lifting and growing as one
 		var lt = create_tween().set_parallel(true)
 		_lift_tween = lt
-		lt.tween_property(self, "scale", Vector2(1.16, 1.16) if on else Vector2.ONE, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		lt.tween_property(self, "position", lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		lt.tween_property(self, "rotation_degrees", 0.0 if on else lift_rot, 0.11)
+		Motion.prop(lt, self, "scale", scale, Vector2.ONE * (hover_scale() if on else 1.0), HAND_HOVER_TIME, Motion.HOVER)
+		Motion.prop(lt, self, "position", position, lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), HAND_HOVER_TIME, Motion.HOVER)
+		Motion.prop(lt, self, "rotation_degrees", rotation_degrees, 0.0 if on else lift_rot, HAND_HOVER_TIME, Motion.HOVER)
 		return
 	z_index = 5 if on else 0
 	if not motion:

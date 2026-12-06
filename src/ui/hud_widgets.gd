@@ -69,7 +69,20 @@ func play_mana(from, _to, at, ripple = false):
 	mana_ripple = ripple
 	var t = create_tween()
 	t.tween_interval(at)
-	t.tween_property(self, "mana_t", 1.0, 0.9 if ripple else 0.4).set_trans(Tween.TRANS_LINEAR if ripple else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# astralab: a gem lights up over 0.55 s and a spent one fades over 0.45 s
+	var dur = 0.9 if ripple else (MANA_FILL if _mana_sum(_to) > _mana_sum(from) else MANA_DRAIN)
+	t.tween_property(self, "mana_t", 1.0, dur).set_trans(Tween.TRANS_LINEAR if ripple else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+const MANA_FILL = 0.55
+const MANA_DRAIN = 0.45
+static func _mana_sum(v) -> float:
+	if typeof(v) == TYPE_ARRAY:
+		var n = 0.0
+		for x in v:
+			if typeof(x) in [TYPE_INT, TYPE_FLOAT]:
+				n += float(x)
+		return n
+	return float(v) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else 0.0
 
 # The share of a change gem i has made at overall progress t: all at once, or (ripple) one gem after another.
 static func gem_t(t, i, ripple) -> float:

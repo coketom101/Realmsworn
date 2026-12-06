@@ -5120,13 +5120,14 @@ func test_relic_item_batch1_content():
 	completed = true
 
 func test_relic_batch1_in_battle():
-	# Rime Pin: Frostbiting an enemy also deals 1 to it, once per round.
+	# Rime Pin (rewritten in the overhaul, tools/relics_batch2.py): enemies you Frostbite also take 1 damage.
 	var g = make_game(["base:relic_rime_pin"])
 	var t = put(g, 1, "base:troll")
-	g.frostbit_enemy(0, t["uid"])
-	g.frostbit_enemy(0, t["uid"])
+	var hp = g.health_of(t)
+	Effects.run_list(g, [{"op": "frostbite", "target": "event_unit"}], {"player": 0, "source": -1, "event_unit": t["uid"]})
+	Effects.run_list(g, [{"op": "frostbite", "target": "event_unit"}], {"player": 0, "source": -1, "event_unit": t["uid"]})
 	g._settle()
-	check(g.health_of(t) == 1, "Rime Pin dealt 2 each time (no per-round cap): %d" % g.health_of(t))
+	check(g.health_of(t) == hp - 2, "Rime Pin deals 1 on every Frostbite: %d" % g.health_of(t))
 	# Bramble Clasp: allies surviving damage hit the enemy Nexus, twice per round.
 	g = make_game(["base:relic_bramble_clasp"])
 	var a = put(g, 0, "base:troll")
@@ -7651,14 +7652,14 @@ func test_kwc2_cards_use_their_keywords():
 	completed = true
 
 func test_kwc2_relics():
-	# Briar Bracer: only the first ally each round gets Thorns 1
+	# Briar Bracer (rewritten in the overhaul): allies with 3+ Health get Thorns 1
 	var gm = make_game([])
 	gm.players[0]["powers"].append("base:relic_briar_bracer")
-	var a = gm.summon(0, "base:recruit")
+	var a = gm.summon(0, "base:troll")
 	gm._resolve_events()
 	var b = gm.summon(0, "base:recruit")
 	gm._resolve_events()
-	check(gm.stacks_of(a, "thorns") == 1 and gm.stacks_of(b, "thorns") == 1, "Briar Bracer: every ally (no per-round cap)")
+	check(gm.stacks_of(a, "thorns") == 1 and (gm.health_of(b) >= 3) == (gm.stacks_of(b, "thorns") == 1), "Briar Bracer: sturdy allies get Thorns")
 	completed = true
 
 # ---------- keywords content 3 (Dain, Vessa, Hallam, Ebba; with_keyword targets) ----------

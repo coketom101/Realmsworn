@@ -220,6 +220,7 @@ Words added for the fifteen court champions of the Torment, Eternal Light and Re
 - Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower` (never champions).
 - `nexus_damaged` fires for the side whose Nexus took damage, with `{"event_amount": true}` = the damage. Counters `nexus_hits` and `nexus_hits_round`.
 - Healing a Nexus past full counts `nexus_overhealed` and fires `nexus_overheals` with the extra as `event_amount`.
+- `you_heal` carries the healing done as `event_amount` (event unit -1 when it was your Nexus).
 - Hex cards (card field `"hex": true`) planted in the enemy deck go off when drawn: their effects run for the planter (the drawer's opponent; `enemy_nexus` is the drawer's Nexus), counter `hexes_burst`, trigger `hex_bursts` for the planter, and the drawer draws again. Opening hands put them at the bottom.
 - `execute` {amount, per_kill}: kills each enemy with `amount` Health or less (counter `executions`), then runs `per_kill` once per executed unit (event_unit).
 - A Barrier that breaks fires `on_barrier_break` on the unit and `ally_barrier_breaks` for its side (counter `barriers_broken`).

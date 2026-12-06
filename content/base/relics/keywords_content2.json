@@ -5,7 +5,7 @@
       "id": "base:relic_heralds_horn",
       "name": "Herald's Horn",
       "rarity": "common",
-      "text": "Game Start: Create a Road Crier in hand.",
+      "text": "Game Start: Create a Road Crier in hand. When you summon a champion, grant your other allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,6 +13,23 @@
             {
               "op": "create",
               "card": "base:road_crier"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -44,7 +61,7 @@
       "id": "base:relic_briar_bracer",
       "name": "Briar Bracer",
       "rarity": "common",
-      "text": "The first ally you summon each round gets Thorns 1.",
+      "text": "When you summon an ally with 3 or more Health, grant it Thorns 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -54,6 +71,17 @@
               "target": "event_unit",
               "keyword": "thorns",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -85,7 +113,7 @@
       "id": "base:relic_omen_candle",
       "name": "Omen Candle",
       "rarity": "common",
-      "text": "Round Start: Foresee 1.",
+      "text": "Round Start: Foresee 1 and grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -93,6 +121,13 @@
             {
               "op": "foresee",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }

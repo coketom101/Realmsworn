@@ -2319,6 +2319,8 @@ Thomas: on the PC in full screen, buttons and clicks were out of step; he wants 
 - Schema: keyword_rule keyword may be "frostbite" or "stun" (damage twists, on "enemies").
 - tools/mark_sim.gd takes piece=mark|mark6|relic. Sims (8 battles a side, base + Expansion 1, with vs without):
   relic 57.6% -> 67.5%, 3-star Mark -> 67.0%, 6-star Mark -> 73.3% (the old Marks gave about +5.5 points).
+  Worlds Beyond + Astralab (78 champions): relic 59.5% -> 67.8%, 3-star Mark -> 67.5%, 6-star Mark -> 75.2%. Every piece
+  fires; no piece loses more than 2 of 8 battles (noise at this size).
 - Tests: tests/test_signature_relics.py (--check, one kit per champion, no repeated text), champion_marks tests
   (exactly one 6-star Mark per champion), tests/suites/champion_marks.gd (Veyra, Kessa, Teremun/Linnet updated).
 - Pictures: relic names were kept, so their pictures still fit; no repaint was needed.

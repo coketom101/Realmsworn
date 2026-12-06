@@ -17,12 +17,35 @@ func _game(rules = 2):
 		pl["mana"] = 10
 	return g
 
+# Every bundled champion has a champion spell now (tools/champion_spells_batch2.py), so the Echo tests use a
+# spell-less copy of Kael made for the test; _drop_spellless() takes it out again.
+const SPELLLESS = "base:test_spellless_champ"
+
+func _spellless() -> String:
+	if not db.cards.has(SPELLLESS):
+		var c = db.cards["base:kael"].duplicate(true)
+		c["id"] = SPELLLESS
+		c["name"] = "Spell-less Champion"
+		c.erase("level_up")
+		c.erase("level_paths")
+		db.cards[SPELLLESS] = c
+		db._roots = {}
+		db._champion_spells = {}
+	return SPELLLESS
+
+func _drop_spellless():
+	db.cards.erase(SPELLLESS)
+	db._roots = {}
+	db._champion_spells = {}
+
 func test_champion_index():
 	check(db.champion_root("base:veyra_2") == "base:veyra", "a levelled form leads back to its champion")
 	check(db.champion_root("base:veyra_3") == "base:veyra", "the final form too")
 	check(db.champion_root("base:recruit") == "", "a follower is no champion")
 	check(db.champion_spell_for("base:veyra_2") == "base:rite_of_the_red_vow", "Veyra's champion spell, from any form")
-	check(db.champion_spell_for("base:kael") == "", "Kael has none yet")
+	check(db.champion_spell_for("base:kael") == "base:blood_sport", "Kael's own spell")
+	check(db.champion_spell_for(_spellless()) == "", "a champion without one has none")
+	_drop_spellless()
 	completed = true
 
 func test_a_second_copy_becomes_the_champion_spell():
@@ -44,14 +67,16 @@ func test_levelled_champion_on_board_counts():
 
 func test_no_spell_yet_gives_champions_echo():
 	var g = _game()
-	runner.put(g, 0, "base:kael")
-	g.players[0]["hand"] = ["base:kael"]
+	var champ = _spellless()
+	runner.put(g, 0, champ)
+	g.players[0]["hand"] = [champ]
 	g._settle()
 	check(g.players[0]["hand"] == [Combat.CHAMPION_ECHO], "Champion's Echo: " + str(g.players[0]["hand"]))
 	var before = g.players[0]["deck"].size()
 	var kael = g.players[0]["board"][0]
 	check(g.apply({"type": "play", "player": 0, "index": 0}), "the Echo is played")
-	check(g.players[0]["deck"].size() == before - 1 and g.power_of(kael) == db.cards["base:kael"]["power"] + 1, "draws 1, champions +1|+1")
+	check(g.players[0]["deck"].size() == before - 1 and g.power_of(kael) == db.cards[champ]["power"] + 1, "draws 1, champions +1|+1")
+	_drop_spellless()
 	completed = true
 
 func test_both_sides_and_other_champions_untouched():

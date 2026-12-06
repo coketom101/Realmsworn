@@ -8,6 +8,10 @@ var active = true      # player's move
 var urgent = false     # highlighted action (attack, confirm, continue)
 var round_num = 1
 var pulse = 0.0
+var clock = 0.0   # seconds since start-up: astralab's dial turns slowly and its core breathes whether or not it is your move
+const ORBIT_OUTER = 90.0   # one turn of the outer orbit, seconds
+const ORBIT_INNER = 60.0   # the inner orbit turns the other way
+const BREATHE = 3.2        # the core grows 0.96 -> 1.05 and back, this long each way
 
 func setup(text_value, is_active, is_urgent, round_value):
 	caption = text_value
@@ -41,9 +45,15 @@ static func tone(text_value, is_urgent) -> Color:
 	return Color("#5a8cff")
 
 func _process(delta):
+	clock = Time.get_ticks_msec() / 1000.0   # the page is rebuilt after every move: the dial keeps turning from where it was
 	if active:
 		pulse = fmod(pulse + delta, 2.0)
-		queue_redraw()
+	queue_redraw()
+
+# The core's size now (0.96 to 1.05, eased at both ends).
+static func breathe_at(t: float) -> float:
+	var k = 0.5 - 0.5 * cos(PI * fmod(t, BREATHE * 2.0) / BREATHE)
+	return lerp(0.96, 1.05, k)
 
 func _draw():
 	var c = size / 2
@@ -60,7 +70,13 @@ func _draw():
 		var a0 = pulse * PI
 		draw_arc(c, r - 3, a0, a0 + PI * 0.6, 24, Color(glow, 0.8), 2.0, true)
 		draw_arc(c, r - 3, a0 + PI, a0 + PI * 1.6, 24, Color(glow, 0.8), 2.0, true)
-	var inner = r * 0.62
+	# two slow orbits with small moons (outer clockwise, inner the other way)
+	for orbit in [[r + 1, ORBIT_OUTER, 1.0, 3], [r - 7, ORBIT_INNER, -1.0, 2]]:
+		var turn = TAU * clock / orbit[1] * orbit[2]
+		for m in range(orbit[3]):
+			var a = turn + TAU * m / orbit[3]
+			draw_circle(c + Vector2.from_angle(a) * orbit[0], 2.2 if orbit[3] == 3 else 1.6, Color(glow.lightened(0.35), 0.75 if active else 0.4))
+	var inner = r * 0.62 * breathe_at(clock)
 	var core = Color("#0d1a4a") if not hot else Color("#16286a")
 	if active and glow != Color("#5a8cff"):
 		core = glow.darkened(0.82) if not hot else glow.darkened(0.72)

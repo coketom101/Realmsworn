@@ -24,6 +24,24 @@ var pop = 0.0:         # Nexus: 0..1 swell of the number as a hit lands
 		pop = v
 		queue_redraw()
 
+var flash = 0.0:       # Nexus: 0..1 swell and flare of the planet as a hit lands
+	set(v):
+		flash = v
+		queue_redraw()
+var bump = 0.0:        # Nexus: the planet's upward nudge in px (negative is up)
+	set(v):
+		bump = v
+		queue_redraw()
+var delta = 0          # Nexus: the last change, shown as a tag beside the number
+var delta_a = 0.0:     # the tag's opacity
+	set(v):
+		delta_a = v
+		queue_redraw()
+var delta_s = 1.0:     # and its size
+	set(v):
+		delta_s = v
+		queue_redraw()
+
 static func nexus(health, max_health, is_enemy):
 	var w = new()
 	w.kind = "nexus"
@@ -97,6 +115,9 @@ func pop_token(at):
 	tw.tween_property(self, "pop", 1.0, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(self, "pop", 0.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
+# [from s, to s, scale, rise (in number heights), opacity] for a floating number (astralab's fx-number)
+const FLOAT_STEPS = [[0.0, 0.2, 1.25, 0.3, 1.0], [0.2, 0.7, 1.0, 0.8, 1.0], [0.7, 1.0, 1.0, 1.15, 0.0]]
+
 static func floating(text, color, font_size = 28):
 	var w = new()
 	w.kind = "float"
@@ -109,14 +130,20 @@ static func floating(text, color, font_size = 28):
 
 func _ready():
 	if kind == "float":
-		# punches in big, settles, then drifts up and fades
+		# astralab's number: 1 s in all; grows from half size to 1.25x as it appears (first 20%), settles to 1x
+		# while rising (to 70%), then keeps rising as it fades
 		pivot_offset = Vector2(size.y * 0.5, size.y * 0.5)
-		scale = Vector2(1.8, 1.8)
+		scale = Vector2.ONE * 0.5
+		modulate.a = 0.0
+		var y0 = position.y
+		var h = size.y * 1.3
 		var t = create_tween()
 		t.set_parallel(true)
-		t.tween_property(self, "position:y", position.y - 46, 1.0).set_delay(0.12)
-		t.tween_property(self, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		t.tween_property(self, "modulate:a", 0.0, 0.9).set_delay(0.45)
+		for step in FLOAT_STEPS:
+			var span = step[1] - step[0]
+			t.tween_property(self, "scale", Vector2.ONE * step[2], span).set_delay(step[0]).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+			t.tween_property(self, "position:y", y0 - h * step[3], span).set_delay(step[0]).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+			t.tween_property(self, "modulate:a", step[4], span).set_delay(step[0])
 		t.chain().tween_callback(queue_free)
 
 func _draw():
@@ -127,15 +154,30 @@ func _draw():
 		"nexus":
 			if mark == "target":
 				draw_arc(Vector2(44, size.y / 2), 40, 0, TAU, 48, Color(0.45, 0.8, 1.0, 0.9), 3.0, true)
-			_draw_planet(Vector2(44, size.y / 2), 34)
-			_draw_nexus_shape(Vector2(44, size.y / 2), 34)
-			_draw_cracks(Vector2(44, size.y / 2), 34)
+			# a hit makes the planet swell and flare (flash) and nudges it up (bump), as astralab's do
+			var pc = Vector2(44, size.y / 2 + bump)
+			var swell = 1.0 + 0.25 * flash
+			draw_set_transform(pc * (1.0 - swell), 0.0, Vector2.ONE * swell)
+			_draw_planet(pc, 34)
+			_draw_nexus_shape(pc, 34)
+			_draw_cracks(pc, 34)
+			if flash > 0.0:
+				draw_circle(pc, 34, Color(1, 1, 1, 0.45 * flash))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			var s = str(value)
 			var fs = int(40 * (1.0 + 0.4 * pop))
 			var pos = Vector2(92, size.y / 2 + font.get_ascent(fs) * 0.38)
 			var col = Color.WHITE if value > max_value / 4 else Color(1, 0.55, 0.5)
 			draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
 			draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lerp(Color(1, 0.35, 0.3), pop))
+			if delta != 0 and delta_a > 0.0:
+				# the change tag beside the number ("20-1"): pops in, stays a moment, fades
+				var dt = ("+%d" if delta > 0 else "%d") % delta
+				var dfs = int(22 * delta_s)
+				var dpos = pos + Vector2(font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 3, 0)
+				var dcol = Color(0.55, 1.0, 0.6) if delta > 0 else Color(1.0, 0.32, 0.3)
+				draw_string_outline(font, dpos, dt, HORIZONTAL_ALIGNMENT_LEFT, -1, dfs, 4, Color(0, 0, 0, 0.8 * delta_a))
+				draw_string(font, dpos, dt, HORIZONTAL_ALIGNMENT_LEFT, -1, dfs, Color(dcol, delta_a))
 		"mana":
 			# the mana count, a pip for each gem (lit while unspent) and three spell-mana orbs;
 			# while a change is animated (mana_t < 1), each pip blends from how it was to how it is now

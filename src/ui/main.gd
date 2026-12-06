@@ -51,6 +51,8 @@ const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 const HandPeek = preload("res://src/ui/hand_peek.gd")
+const DeckStack = preload("res://src/ui/deck_stack.gd")
+const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -541,6 +543,8 @@ func show_run():
 func start_run_battle():
 	_reset_animation_memory()
 	battle_serial += 1
+	plates_lit = [false, false]
+	tokens_seen = [false, false]
 	watching = false
 	skip_pending = false
 	redo_stack = []
@@ -697,6 +701,8 @@ func start_game(id, seed_value = -1):
 func start_config(enc, seed_value = -1):
 	_reset_animation_memory()
 	battle_serial += 1
+	plates_lit = [false, false]
+	tokens_seen = [false, false]
 	deck_view_open = false
 	ME = 0
 	FOE = 1
@@ -1623,6 +1629,8 @@ func _action_sound(action):
 			return "attack"
 		"block":
 			return "block" if not action.get("blocks", {}).is_empty() else ""
+		"pass":
+			return "pass"
 		"mulligan":
 			return "draw"
 		"choose":
@@ -1665,6 +1673,9 @@ func _sounds_from_changes():
 			sound.play("level_up")
 			break
 	log_seen = game.log_lines.size()
+	if is_same(fx_game, game):
+		for name in BattleSounds.moments(fx_before, BattleFx.snapshot(game), last_stack, game.stack.size()):
+			sound.play(name)
 	if game.phase == "over" and not over_sounded:
 		over_sounded = true
 		# with music loaded, the victory and defeat stingers are the sound of the result
@@ -1872,13 +1883,27 @@ func _add_button(parent, text, callback):
 		b.add_theme_font_override("font", ThemeDB.fallback_font)
 		b.add_theme_font_size_override("font_size", UITheme.fs(14))
 	b.pressed.connect(callback)
-	b.pressed.connect(_click)
+	b.pressed.connect(_click.bind(text))
 	parent.add_child(b)
 	return b
 
-func _click():
+const BACK_WORDS = ["BACK", "LEAVE", "CLOSE", "CANCEL", "STAY"]
+const CONFIRM_WORDS = ["START", "EMBARK", "SAVE", "CONFIRM", "PLAY", "CONTINUE", "BEGIN"]
+
+# The sound a button makes: going back sighs away, starting or saving sounds a warm chord, the rest click.
+static func click_sound(text = "") -> String:
+	var words = str(text).to_upper().strip_edges().replace("\u25c0", "").strip_edges().split(" ", false)
+	if words.is_empty():
+		return "click"
+	if BACK_WORDS.has(words[0]):
+		return "back"
+	if CONFIRM_WORDS.has(words[0]) and words.size() <= 3:
+		return "confirm"
+	return "click"
+
+func _click(text = ""):
 	if sound != null:
-		sound.play("click")
+		sound.play(click_sound(text))
 
 func _add_strip(parent, height):
 	var scroll = ScrollContainer.new()
@@ -1906,6 +1931,7 @@ func _add_card(parent, text, kind, mark, height, callback, detail):
 # ---------- combat screen ----------
 var last_health = {}    # uid -> health at the previous render, for damage numbers
 var last_nexus = [-1, -1]
+var last_stack = 0     # spells on the stack at the previous render (a resolve sound when it shrinks)
 var seen_units = {}
 var unit_widgets = {}   # uid -> CardWidget on the board now
 var nexus_widgets = [null, null]
@@ -2189,7 +2215,7 @@ func _effect_chip(bar) -> Variant:
 func _build_left(box):
 	# the enemy's Nexus sits just above the centre line and yours just below it; your deck at the bottom
 	# each name plate sits against its own Nexus (enemy above, yours below), so whose is whose reads at a glance;
-	# the decks are on the right, beside each side's mana
+	# your deck sits low on the left (astralab), the enemy's top right
 	box.add_theme_constant_override("separation", 0)
 	_spacer(box, CENTRE_Y - 4 - 92 - 30)
 	_side_plate(box, FOE)
@@ -2200,6 +2226,8 @@ func _build_left(box):
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap)
+	_deck_pile(box, ME)   # astralab: your deck on the left beside your back row (the enemy's is top right)
+	_spacer(box, 6)
 	box.add_child(ChampionTracker.new().setup(game, ME))   # your champions' level-up progress
 	_spacer(box, 6)
 
@@ -2210,6 +2238,61 @@ func _spacer(box, h):
 	box.add_child(c)
 	return c
 
+const PLATE_LIT = Color(0.45, 0.88, 0.95)   # the acting side's plate rim
+const PLATE_FADE = 0.4
+const TOKEN_GLOW = Color(1.0, 0.59, 0.2, 0.55)
+var plates_lit = [false, false]     # which plates were lit when the table was last drawn (to fade on a change)
+var tokens_seen = [false, false]    # which sides held the attack token then (a new token pulses once)
+
+# The side whose move it is: its plate is lit (not while choosing a mulligan or once the battle is over).
+func plate_acting(side) -> bool:
+	return game != null and game.phase != "over" and game.phase != "mulligan" and game.priority == side
+
+func _light_plate(plate, pill, on, changed):
+	var rim_off = Color(0.80, 0.82, 0.92, 0.35)
+	var rim_on = Color(PLATE_LIT, 1.0)
+	pill.shadow_color = Color(PLATE_LIT, 0.45)
+	var animate = changed and is_inside_tree() and effects_level() != "off"
+	var from = 0.0 if on else 1.0
+	var to = 1.0 if on else 0.0
+	var paint = func(v):
+		pill.border_color = rim_off.lerp(rim_on, v)
+		pill.shadow_size = int(round(10.0 * v))
+	if not animate:
+		paint.call(to)
+		return
+	paint.call(from)
+	plate.create_tween().tween_method(paint, from, to, PLATE_FADE)
+
+# The attack token glows warm; when it has just come to this side, a ghost of it swells and fades (0.21 s).
+func _token_glow(tok, fresh):
+	tok.add_theme_constant_override("shadow_outline_size", 6)
+	tok.add_theme_constant_override("shadow_offset_x", 0)
+	tok.add_theme_constant_override("shadow_offset_y", 0)
+	if not fresh or not is_inside_tree() or effects_level() == "off":
+		tok.add_theme_color_override("font_shadow_color", TOKEN_GLOW)
+		return
+	var glow = func(v): tok.add_theme_color_override("font_shadow_color", Color(TOKEN_GLOW, TOKEN_GLOW.a * v))
+	glow.call(0.0)
+	var t = tok.create_tween()
+	t.tween_method(glow, 0.0, 1.0, 0.6)
+	var ghost = Label.new()
+	ghost.text = tok.text
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ghost.add_theme_font_size_override("font_size", tok.get_theme_font_size("font_size"))
+	if tok.has_theme_font_override("font"):
+		ghost.add_theme_font_override("font", tok.get_theme_font("font"))
+	ghost.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
+	tok.add_child(ghost)
+	var pulse = ghost.create_tween()
+	pulse.tween_interval(0.0)
+	pulse.tween_callback(func():
+		ghost.size = tok.size
+		ghost.pivot_offset = tok.size / 2.0)
+	pulse.tween_property(ghost, "scale", Vector2.ONE * 1.35, 0.21).set_ease(Tween.EASE_OUT)
+	pulse.parallel().tween_property(ghost, "modulate:a", 0.0, 0.21).set_ease(Tween.EASE_OUT)
+	pulse.tween_callback(ghost.queue_free)
+
 func _side_plate(box, side):
 	var pl = game.players[side]
 	# astralab's name plate: a small pill with the side's name, its attack token and Passed
@@ -2217,6 +2300,11 @@ func _side_plate(box, side):
 	plate.name = "SidePlate%d" % side
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var pill = UITheme.box(Color(0.03, 0.05, 0.14, 0.85), Color(0.80, 0.82, 0.92, 0.35), 1, 14)
+	# astralab lights the plate of the side that is acting: its rim turns bright and glows (0.4 s each way)
+	var acting = plate_acting(side)
+	var was = plates_lit[side]
+	plates_lit[side] = acting
+	_light_plate(plate, pill, acting, was != acting)
 	pill.content_margin_left = 12
 	pill.content_margin_right = 10
 	pill.content_margin_top = 2
@@ -2239,6 +2327,8 @@ func _side_plate(box, side):
 		tok.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tok.tooltip_text = "%s the attack token this round" % ("The enemy holds" if side == FOE else "You hold")
 		tok.mouse_filter = Control.MOUSE_FILTER_PASS
+		_token_glow(tok, not tokens_seen[side])
+	tokens_seen[side] = pl["attack_token"] and game.phase != "over"
 	if pl.get("passed", false) or (game.passes >= 1 and game.priority != side and game.phase == "main" and game.stack.is_empty()):
 		var passed = _add_label(row, "Passed", 10)
 		passed.add_theme_color_override("font_color", Color("#c9cfe2"))
@@ -2285,6 +2375,8 @@ func _build_table(box):
 	_spacer(box, BAND_GAP)
 	var foe_lane = _board_zone(box, FOE, LANE_H, false)
 	var line = CentreLine.new().setup(game.round_num, not combat_pairs().is_empty())
+	line.beam_on = effects_level() == "full"
+	line.set_process(line.beam_on)
 	if board_look().has("line"):
 		line.tint = Color(str(board_look()["line"]))
 	box.add_child(line)
@@ -2396,7 +2488,6 @@ func _build_right(box):
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(gap)
-	_deck_pile(box, ME)   # your deck in the bottom-right corner, under your mana (the enemy's is top right)
 	_spacer(box, 6)
 
 # The right column has room for four lines of prompt above its buttons. A longer prompt (or bigger text from the
@@ -2440,20 +2531,12 @@ func _deck_pile(box, side):
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
-	var pile = Control.new()
-	pile.custom_minimum_size = Vector2(50, 66)
+	# astralab's deck: a tilted stack floating over a soft glow (src/ui/deck_stack.gd)
+	var pile = DeckStack.new().setup(pl["deck"].size(), Vector2(48, 66), -8.0 if side == ME else 8.0)
 	row.add_child(pile)
 	deck_piles[side] = pile
 	if game.phase == "mulligan":
 		row.modulate = MULLIGAN_DIM
-	for i in range(min(3, pl["deck"].size())):
-		var w = CardWidget.new()
-		w.custom_minimum_size = Vector2(44, 60)
-		w.size = w.custom_minimum_size
-		w.setup({"back": true})
-		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		w.position = Vector2(i * 2, 4 - i * 2)
-		pile.add_child(w)
 	var col = VBoxContainer.new()
 	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	col.add_theme_constant_override("separation", -4)
@@ -2772,7 +2855,12 @@ func _show_inspect(text, w, info = {}):
 	var preview_w = 0
 	# on a phone the card blows up bigger (Thomas, 0.40: hand cards could not be read at a glance)
 	var preview = INSPECT_CARD_TOUCH if UITheme.touch else INSPECT_CARD
-	if not info.is_empty() and not info.get("back", false) and info.has("name"):
+	# Realmsworn 2.0 (astralab): a hand card lifts and grows itself, so its keyword boxes stand right beside it
+	# and no second copy of the card is shown; the details keep only what the card face does not say
+	var lifted = _lifts_in_hand(w)
+	if lifted:
+		text = hand_inspect_text(text, str(info.get("id", "")))
+	if not lifted and not info.is_empty() and not info.get("back", false) and info.has("name"):
 		var big = CardWidget.new()
 		big.name = "InspectCard"
 		big.custom_minimum_size = preview
@@ -2807,6 +2895,7 @@ func _show_inspect(text, w, info = {}):
 	var panel = PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.GOLD_DIM, Color(0, 0, 0, 0.6), 1, 10, 12))
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.visible = text.strip_edges() != ""
 	col.add_child(panel)
 	inspect_label = _add_label(panel, text, 13)
 	inspect_label.custom_minimum_size.x = 256
@@ -2816,12 +2905,50 @@ func _show_inspect(text, w, info = {}):
 		hint.name = "ZoomHint"
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var width = preview_w + 290
+	if lifted:
+		var r = lifted_hand_rect(w)
+		var x = r.end.x + 10 if r.end.x + 10 + width <= _content_w() else r.position.x - width - 10
+		inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), max(40.0, r.position.y))
+		inspect_panel.visible = true
+		if is_inside_tree() and effects_level() != "off":
+			# astralab's boxes fade in over 0.14 s once the card has lifted
+			inspect_panel.modulate.a = 0.0
+			var ft = inspect_panel.create_tween()
+			ft.tween_property(inspect_panel, "modulate:a", 1.0, 0.14).set_delay(0.1)
+		else:
+			inspect_panel.modulate.a = 1.0
+		_fit_inspect.call_deferred(row)
+		return
+	inspect_panel.modulate.a = 1.0
 	var gp = w.global_position - screen_root.global_position
 	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < _content_w() / 2.0 else gp.x - width - 16
 	var y = clamp(gp.y - 60, 40, 772 - max(330.0, preview.y + 22))
 	inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
 	inspect_panel.visible = true
 	_fit_inspect.call_deferred(row)
+
+# A hand card that lifts and grows when hovered (not the opening hand's small lift).
+func _lifts_in_hand(w) -> bool:
+	return is_instance_valid(w) and hand_widgets.has(w) and "lift_by" in w and w.lift_by > 40.0
+
+# Where a hovered hand card ends up once lifted and grown (page coordinates): it grows about its bottom middle.
+func lifted_hand_rect(w) -> Rect2:
+	var home = w.lift_home if "lift_home" in w and w.lift_home != null else w.position
+	var origin = w.get_parent().global_position - screen_root.global_position + home - Vector2(0, w.lift_by)
+	var k = w.hover_scale() if w.has_method("hover_scale") else CardWidget.HAND_HOVER_SCALE
+	var size = w.size * k
+	return Rect2(origin + Vector2(w.size.x / 2.0 - size.x / 2.0, w.size.y - size.y), size)
+
+# The hover details of a lifted hand card: the card itself shows its face, so only the rest is listed
+# (items, level-up progress, counters, speed and rules notes).
+func hand_inspect_text(text, id) -> String:
+	if not db.cards.has(id):
+		return text
+	var face = CardView.face(db, id)
+	if not text.begins_with(face):
+		return text
+	var items = CardView.join_lines(CardView.item_lines(db, db.cards[id]))
+	return (items + text.substr(face.length())).strip_edges()
 
 # Once laid out, the hover panel is moved up if it would run off the bottom of the window.
 func _fit_inspect(row):
@@ -3139,6 +3266,7 @@ var _fx_sides = {}   # card id -> side of the units that die in the step being p
 
 func _remember_state():
 	fx_before = BattleFx.snapshot(game)
+	last_stack = game.stack.size()
 	last_health = {}
 	for p in range(2):
 		last_nexus[p] = game.players[p]["nexus"]
@@ -3838,6 +3966,18 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 const HAND_REST_Y = 10.0   # top of a resting hand card inside the hand strip
 const HAND_LIFT = 108.0    # how far a hovered hand card rises (far enough to show it whole)
 const HAND_LIFT_TOUCH = 118.0   # the phone hand sits lower: its lifted card rises further, to show whole
+const HAND_TURN_UP = 0.0   # astralab: on your move the hand sits up ready (any higher shows the names twice)...
+const HAND_TURN_DOWN = 18.0   # ...and while the enemy acts it sinks down out of the way
+const HAND_TURN_TIME = 0.3
+var hand_turn_shift = 0.0   # where the hand rested last time it was drawn (for the rise/sink glide)
+
+# How far the hand sits from its resting place now: up on your move, down while you wait.
+func hand_turn_offset() -> float:
+	if game == null or game.phase == "mulligan":
+		return 0.0
+	if game.phase == "over" or watching:
+		return HAND_TURN_DOWN
+	return -HAND_TURN_UP if game.priority == ME else HAND_TURN_DOWN
 
 # The hand is fanned: cards overlap and tilt away from the centre.
 func _fill_hand(box):
@@ -3850,6 +3990,15 @@ func _fill_hand(box):
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
 	hand_holder = holder
+	# the cards sit on one layer, so the whole hand can glide up as your move comes and down as it passes (astralab)
+	var rise = Control.new()
+	rise.name = "HandRise"
+	rise.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(rise)
+	var now_shift = hand_turn_offset()
+	if game.phase != "mulligan" and now_shift != hand_turn_shift and is_inside_tree() and effects_level() != "off":
+		var gt = rise.create_tween()
+		Motion.prop(gt, rise, "position", Vector2(0, hand_turn_shift - now_shift), Vector2.ZERO, HAND_TURN_TIME, Motion.HOVER)
 	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
 	var avail = _table_w()
 	var n = hand.size()
@@ -3871,10 +4020,11 @@ func _fill_hand(box):
 			mark = "selected"
 		elif game.can_play(ME, i) or game.needs_replace(ME, i):
 			mark = "playable"
-		var w = _card_widget(holder, info, mark, card_size, false, _on_hand.bind(i), CardView.details(game, ME, id))
+		var w = _card_widget(rise, info, mark, card_size, false, _on_hand.bind(i), CardView.details(game, ME, id))
 		var offset = i - mid
 		# while choosing a mulligan the hand is lifted to the middle of the empty table
-		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y
+		var turn_shift = hand_turn_offset()
+		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y + turn_shift
 		var t = offset / max(1.0, mid)   # -1 at the left end of the fan, 1 at the right
 		# Realmsworn 2.0: astralab holds the hand as a flat, overlapping row (no fan)
 		var arc_drop = 0.0
@@ -3884,7 +4034,8 @@ func _fill_hand(box):
 		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
-		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) if game.phase != "mulligan" else 16.0
+		# (a lifted card ends in the same place wherever the hand rests, so it always shows whole)
+		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) + turn_shift if game.phase != "mulligan" else 16.0
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		w.mouse_entered.connect(sfx.bind("hover"))
 		hand_widgets.append(w)
@@ -3896,6 +4047,7 @@ func _fill_hand(box):
 			# the part above the screen's edge names the card (hidden while it is lifted and shows whole)
 			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
 			w.add_child(peek)
+	hand_turn_shift = hand_turn_offset()
 	if game.phase == "mulligan" and n > 0 and mulligan_shown != battle_serial:
 		# astralab's choice cards rise in: 0.34 s each, 28 px up, 0.9 -> 1 with a little overshoot, one after another
 		mulligan_shown = battle_serial
@@ -4423,6 +4575,13 @@ func fx_demo_step(n):
 			if game.phase == "block" and game.priority == FOE:
 				game.apply({"type": "block", "player": FOE, "blocks": {}})
 			_do({"type": "pass", "player": ME})
+		18:
+			# the enemy plays a unit: it is shown big in the middle, then lands (Realmsworn 2.0 reveal)
+			game.players[FOE]["hand"] = ["base:troll"]
+			game.players[FOE]["mana"] = 10
+			game.priority = FOE
+			game.apply({"type": "play", "player": FOE, "index": 0})
+			_refresh()
 	profile["settings"]["enemy_pace"] = pace
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.

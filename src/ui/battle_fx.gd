@@ -313,7 +313,23 @@ static func plan(before, after, events, level):
 			grown[st["uid"]] = int(st["health"])
 	if not grown.is_empty():
 		out = out.filter(func(st): return not (st["anim"] == "heal" and grown.has(st.get("uid", -1)) and int(st["amount"]) <= grown[st["uid"]]))
+	# Realmsworn 2.0 (astralab): a card the enemy plays is first shown big in the middle of the table, turning face
+	# up, before it goes to its place; everything the play causes follows once it has been seen
+	if full:
+		var reveals = []
+		for e in events:
+			if e.get("t") == "play" and int(e.get("p", 0)) == 1 and REVEAL_TYPES.has(str(e.get("type", ""))):
+				reveals.append({"anim": "reveal", "at": REVEAL_LEAD * reveals.size(), "card": e["card"], "side": 1})
+		if not reveals.is_empty():
+			var lead = REVEAL_LEAD * reveals.size()
+			for st in out:
+				st["at"] = float(st["at"]) + lead
+			out = reveals + out
 	return out
+
+const REVEAL_LEAD = 0.7      # an enemy play shown in the middle before it lands (turn 0.18 s, then it is read)
+const REVEAL_FLY = 0.25      # and its flight from there to its place on the table
+const REVEAL_TYPES = ["unit", "landmark", "equipment"]   # spells already show in the middle as they resolve
 
 # Damage a unit carries: its maximum Health less its Health now.
 static func _wound(u) -> int:
@@ -357,7 +373,7 @@ const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else Juice.duration_of(s["anim"])))))
+		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (REVEAL_LEAD + REVEAL_FLY if s["anim"] == "reveal" else Juice.duration_of(s["anim"]))))))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
@@ -660,6 +676,16 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				else:
 					Juice.callout(layer, "FLAWLESS", center + Vector2(0, 110), at, Color(0.75, 1.0, 0.95), 40, s.get("punch", false),
 						str(more.get("flawless_reward", "Your Nexus took no damage")), 1.6)
+			"reveal":
+				if make_card.is_valid():
+					var c = make_card.call(s["card"], Vector2(168, 236))
+					if c != null:
+						var goal = null
+						for st in steps:
+							if st["anim"] == "summon" and st.get("card", "") == s["card"] and int(st.get("side", 0)) == 1 and is_instance_valid(widgets.get(st["uid"])):
+								goal = widgets[st["uid"]]
+								break
+						_show_reveal(layer, c, at, center, goal)
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -692,16 +718,39 @@ static func _land_stat(w, value, at):
 		t.tween_property(w, "stat_pop", 1.0, 0.05)
 		t.tween_property(w, "stat_pop", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
+const NEXUS_FLARE = 0.6     # the planet's swell and flare as a hit lands (astralab 0.6 s)
+const NEXUS_BUMP = 0.75     # its nudge up and back
+const NEXUS_TAG_HOLD = 1.1  # how long the "-3" tag stays beside the number
 static func _land_nexus(orb, value, at):
 	if value < 0:
 		return
 	var t = _tween(orb)
 	t.tween_interval(at)
 	t.tween_callback(func():
+		if "delta" in orb and value != orb.value:
+			orb.delta = value - orb.value
 		orb.value = value
 		orb.queue_redraw())
-	t.tween_property(orb, "pop", 1.0, 0.05)
-	t.tween_property(orb, "pop", 0.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# astralab's Nexus hit: the number jumps to 1.35x and settles (0.3 s), the planet swells to 1.25x and flares
+	# (0.6 s, peak at 30%), it nudges up 5 px and back (0.75 s), and a change tag pops in beside the number
+	t.tween_property(orb, "pop", 0.875, 0.03)
+	t.tween_property(orb, "pop", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if not ("flash" in orb):
+		return
+	var f = _tween(orb)
+	f.tween_interval(at)
+	f.tween_property(orb, "flash", 1.0, NEXUS_FLARE * 0.3).set_ease(Tween.EASE_OUT)
+	f.tween_property(orb, "flash", 0.0, NEXUS_FLARE * 0.7).set_ease(Tween.EASE_OUT)
+	var b = _tween(orb)
+	b.tween_interval(at + 0.07)
+	b.tween_property(orb, "bump", -5.0, NEXUS_BUMP / 2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	b.tween_property(orb, "bump", 0.0, NEXUS_BUMP / 2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var d = _tween(orb)
+	d.tween_interval(at)
+	d.chain().tween_property(orb, "delta_a", 1.0, 0.18).from(0.0)
+	d.parallel().tween_property(orb, "delta_s", 1.0, 0.34).from(0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	d.chain().tween_interval(NEXUS_TAG_HOLD)
+	d.chain().tween_property(orb, "delta_a", 0.0, 0.14).set_ease(Tween.EASE_IN)
 
 # ---------- level-up card flip ----------
 const FLIP_LIFT = 0.16      # the card rises before it turns
@@ -1025,6 +1074,37 @@ static func _show_cast(layer, card, side, at, center, start = Rect2()):
 	t.chain().tween_interval(0.5)
 	t.chain().tween_property(card, "modulate:a", 0.0, 0.25)
 	t.chain().tween_callback(card.queue_free)
+
+# An enemy's played card shown big in the middle: it turns face up (the width opening from its edge), is held a
+# moment to be read, then shrinks away into its place on the table (goal: the unit's widget, when there is one).
+static func _show_reveal(layer, card, at, center, goal = null):
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(card)
+	if center == Vector2.ZERO:
+		center = layer.get_viewport_rect().size / 2
+	var home = center - card.size / 2 - Vector2(0, 40)
+	card.position = home
+	card.pivot_offset = card.size / 2
+	card.scale = Vector2(0.0, 0.92)
+	card.modulate.a = 0.0
+	card.z_index = 8
+	var t = _tween(card)
+	t.tween_interval(at)
+	t.tween_property(card, "modulate:a", 1.0, 0.06)
+	t.parallel().tween_property(card, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_interval(max(0.0, REVEAL_LEAD - 0.18))
+	t.tween_callback(func():
+		var to = home + Vector2(0, -120)
+		var k = 0.5
+		if goal != null and is_instance_valid(goal):
+			var r = goal.get_global_rect()
+			to = r.get_center() - layer.global_position - card.size / 2
+			k = clamp(r.size.x / card.size.x, 0.3, 1.0)
+		var f = _tween(card)
+		f.tween_property(card, "position", to, REVEAL_FLY).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		f.parallel().tween_property(card, "scale", Vector2.ONE * k, REVEAL_FLY).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		f.parallel().tween_property(card, "modulate:a", 0.0, REVEAL_FLY).set_delay(REVEAL_FLY * 0.5)
+		f.tween_callback(card.queue_free))
 
 static func _burst(layer, at_pos, color, delay, size_mul = 1.0, dur = 0.35):
 	if not flashes:

@@ -2445,3 +2445,24 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
   room to outplay); take-back test seed 2024 (the first Ashen Road battle ends by round 3-5 now). New suite
   tests/suites/smaller_decks.gd.
 - Re-run tools/smaller_decks.py (then tools/card_power_pass.py) after anything that rewrites starting decks.
+
+## Champion kit audit (2026-12-06, thread "Audit champion kits for fit", overhaul Phase 3)
+Thomas asked whether any champion has a kit that doesn't fit it. New checker `tools/kit_audit.py` (in CI via
+tests/test_kit_audit.py) reads each champion's plan from its own cards (every form, level-up counters, tokens,
+subtypes, keywords and what their definitions do, champion spell, keywords its deck is built on, synergy buckets) and
+scores every kit piece against it: star powers 1-6, signature relic, 3- and 6-star Marks, 5-star signature item,
+champion-tied items, support cards, starting deck and declared buckets. `--dump [champion]` prints the whole kit with
+each verdict; `--warnings` also lists loose fits and signature keywords. Deliberate exceptions live in its ALLOW list.
+- Almost every kit already fit. Reworked: generic 2-stars ("champions +1|+0 this round") of Grask (now on ally
+  deaths, his Rage), Oren, Ilse, Seren and Orrin (now a Game Start card of their own plan); Ilse's 5-star (Quick
+  Attack on her first card each round); signature item keywords Nerra Lifesteal->Elusive, Mordaunt
+  Overwhelm->Fearsome, Aldous Overwhelm->Lifesteal, Hessa Quick Attack->Tough; Orrin's Sigil Chalk marks a sigil;
+  Lucan's 3-star Mark pays off Sanctify; Ilse's support card Matins Warden grows on her first card each round;
+  synergy rows Hoshi lockdown->removal, Thessilune giants->empower, Brask lockdown->spells, Sabine bulwark->swarm.
+- Starting decks: 108 of the 20-card decks still held plain engine filler (Recruit, Shieldbearer, Duelist, Troll,
+  Skirmisher, and Bolt/Spark/Pyre/Iron Edge where the plan doesn't use them), often 4-6 slots.
+  `tools/deck_filler_pass.py` swaps every filler copy for an on-plan card of that champion (its own support cards
+  first, then fitting reward/deck cards; max 3 copies) and drops the filler from its reward_cards. Run order after
+  anything that rewrites starting decks: smaller_decks.py, deck_filler_pass.py, card_power_pass.py (foe copies),
+  bonus_stars_pass.py (Blessing targets).
+- Not simulated yet: player decks are stronger without filler; the Phase 3 balance pass measures it.

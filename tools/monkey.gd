@@ -4,7 +4,8 @@ extends SceneTree
 #   godot --headless --path . --audio-driver Dummy -s tools/monkey.gd -- [steps=3000] [seed=1] [phone] [-v]
 # "phone" lays the game out at 1778x800 with touch input, as on a 20:9 phone. Saves and packs go to user://monkey_profiles/s<seed>
 # (wiped first, so different seeds can run side by side). Prints "MONKEY ERROR ..." blocks and ends with "monkey: N errors (M distinct) in S steps";
-# the exit code is the number of distinct errors. Also reports a screen that stays without buttons ("stuck").
+# the exit code is the number of distinct errors. Also reports a screen that stays without buttons ("stuck") and a
+# page that is taller than the window ("MONKEY LAYOUT": its bottom buttons are off the screen).
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -77,8 +78,32 @@ func _process(_delta):
 		_finish()
 		return true
 	step += 1
+	_check_page()
 	_act()
 	return false
+
+# A page taller than the window has lost its bottom buttons: nothing can reach them. In 0.39 every screen opened
+# after one tall screen kept that height (the slide-in wrote the old size into the page's offsets), and EMBARK sat
+# below the screen on Thomas's phone, while each screen opened on its own was fine. Only a walk through many screens
+# in one session shows that, so the page is measured on every step, and reported once per screen.
+func _check_page():
+	var page = ui.screen_root
+	if page == null or not is_instance_valid(page) or not page.is_inside_tree():
+		return
+	var r = page.get_global_rect()
+	var window = ui.get_global_rect()
+	if r.position.y >= window.position.y - 1 and r.end.y <= window.end.y + 1:
+		return
+	var key = "page taller than the window on '%s'" % ui.screen
+	total += 1
+	if distinct.has(key):
+		distinct[key] += 1
+		return
+	distinct[key] = 1
+	print("MONKEY LAYOUT at step %d: the page of screen '%s' is %s in a window of %s (its bottom is off the screen)" % [step, ui.screen, r, window.size])
+	print("  last steps:")
+	for h in history.slice(max(0, history.size() - 8)):
+		print("    " + h)
 
 func _collect():
 	for e in catcher.errors:

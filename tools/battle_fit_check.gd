@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [shots=<dir>]
 # Ends with "battle fit check: N failures".
 const TouchInput = preload("res://src/ui/touch_input.gd")
 var ui
@@ -48,6 +48,10 @@ func _measure(i):
 	for b in page.find_children("*", "Button", true, false):
 		if b.text in ["Select all", "Pass instead", "Clear"] and b.is_visible_in_tree():
 			buttons.append(b.text)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("shots="):
+			DirAccess.make_dir_recursive_absolute(arg.substr(6))
+			root.get_texture().get_image().save_png(arg.substr(6).path_join("battle_fit_%d.png" % i))
 	print("%s  %s: the page is %d tall in a window of %d (asks for %d); attackers %d, buttons %s" % ["ok  " if ok else "FAIL", STATES[i], page.size.y, window.size.y, page.get_combined_minimum_size().y, ui.attack_group.size(), buttons])
 
 func _process(_d):

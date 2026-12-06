@@ -2892,7 +2892,7 @@ func test_encounter_setup_and_mutators_reach_the_battle():
 	nm.state["node"] = "a1"
 	var ncfg = nm.encounter_config()
 	var plain = db.adventures["base:adv_crown_of_ash"]["nodes"][1]["enemy"]["nexus"]
-	check(ncfg["enemy"]["nexus"] == plain + 6, "Nightmare adds enemy Nexus")
+	check(ncfg["enemy"]["nexus"] == nm.enemy_base_nexus(nm.node("a1")) and ncfg["enemy"]["nexus"] > plain + 6, "Nightmare adds enemy Nexus (on top of the stop-type multiplier)")
 	check(ncfg["enemy"]["powers"].has("base:nightmare_vigor") and ncfg["enemy"]["powers"].has("base:nightmare_dread"), "Nightmare powers")
 	check(ncfg["enemy"]["items"].has({"card": "base:recruit", "item": "base:item_whetstone"}), "Nightmare enemy items")
 	completed = true

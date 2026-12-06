@@ -20,6 +20,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
+const BoardHistory = preload("res://src/ui/board_history.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
@@ -106,6 +107,11 @@ var menus
 var studio = null
 var background
 var show_log = false
+var board_history_open = false   # the History panel in battle (board_history.gd)
+var board_log = []         # what happened on the board this battle, oldest first (BoardHistory.entries; UI only)
+var board_game = null      # the Combat board_log was recorded from
+var board_seen = 0         # game.fx entries already recorded
+var board_before = {}      # BattleFx.snapshot at the last record
 var ai_enabled = true      # false: you play both sides (sandbox hotseat)
 var sandbox_ui = null
 var packs = null
@@ -150,6 +156,7 @@ var battle_effect = ""    # the enemy effect of the adventure stop being fought 
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
+var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
 
 func _ready():
 	# Saves from before the rename to Realmsworn live in the old folder: copy them over once
@@ -904,6 +911,29 @@ func open_card_zoom(info) -> Variant:
 	sfx("click")
 	return card_zoom
 
+# Everything in the run with pictures (run_viewer.gd), above the screen and below the full card view.
+func open_run_viewer(tab = "deck") -> Variant:
+	if run == null:
+		return null
+	close_run_viewer()
+	var layer = CanvasLayer.new()
+	layer.name = "RunViewerLayer"
+	layer.layer = 90
+	add_child(layer)
+	run_viewer = load("res://src/ui/run_viewer.gd").new()
+	layer.add_child(run_viewer)
+	run_viewer.closed.connect(func(): run_viewer = null)
+	run_viewer.open(self, tab)
+	sfx("draw")
+	return run_viewer
+
+func close_run_viewer():
+	if run_viewer != null and is_instance_valid(run_viewer):
+		var layer = run_viewer.get_parent()
+		run_viewer = null
+		if layer != null:
+			layer.queue_free()
+
 func close_card_zoom():
 	if card_zoom != null and is_instance_valid(card_zoom):
 		var layer = card_zoom.get_parent()
@@ -1643,6 +1673,7 @@ func _music_moment() -> Dictionary:
 
 # ---------- widgets ----------
 func _clear_screen():
+	close_run_viewer()
 	set_mood("screen")
 	_queue_music()
 	_queue_backdrop()
@@ -1783,6 +1814,7 @@ func _refresh():
 	if is_inside_tree() and effects_level() != "off" and not fx_before.is_empty() and is_same(fx_game, game):
 		stale = _swap_screen_root()
 	preview = {} if watching else CombatPreview.predict(game, ME, attack_group, blocks)
+	_record_board()
 	_keep_fight_lane()
 	_clear_screen()
 	if stale != null:
@@ -2258,6 +2290,12 @@ func _build_overlays():
 	inspect_panel.z_index = 20
 	overlay.add_child(inspect_panel)
 	inspect_label = null
+	if board_history_open:
+		var hp = BoardHistory.panel(self, board_log)
+		hp.position = Vector2(_content_w() - BoardHistory.PANEL_W - 4, 44)
+		hp.size = Vector2(BoardHistory.PANEL_W, max(300.0, screen_root.size.y - 150.0))
+		hp.custom_minimum_size = hp.size
+		overlay.add_child(hp)
 	if show_log:
 		var logs = PanelContainer.new()
 		logs.position = Vector2(_content_w() - 380, 44)
@@ -2460,6 +2498,32 @@ func _tools_drawer(cols):
 	_bar_button(r5, "Replay", sandbox_replay).tooltip_text = "Start again and play back every action so far"
 	if show_tools and sandbox_ui != null:
 		_bar_button(r5, "Setup", show_sandbox).tooltip_text = "Back to the sandbox battle setup"
+
+# Adds what the last move did to board_log. A new battle starts it afresh; a rebuilt one (undo, Take back) keeps
+# the entries of the moves it still has.
+func _record_board():
+	if not is_same(board_game, game):
+		board_game = game
+		board_seen = game.fx.size()
+		var moves = game.history.size()
+		board_log = [] if moves == 0 else board_log.filter(func(e): return int(e.get("move", 0)) <= moves)
+		board_before = BattleFx.snapshot(game)
+		return
+	var after = BattleFx.snapshot(game)
+	var events = game.fx.slice(board_seen)
+	board_seen = game.fx.size()
+	var mv = game.history.size()
+	for e in BoardHistory.entries(db, board_before, after, events):
+		e["move"] = mv
+		board_log.append(e)
+	board_before = after
+	if board_log.size() > BoardHistory.MAX_ENTRIES:
+		board_log = board_log.slice(board_log.size() - BoardHistory.MAX_ENTRIES)
+
+func toggle_board_history():
+	board_history_open = not board_history_open
+	sfx("click")
+	_refresh()
 
 func _on_toggle_log():
 	show_log = not show_log
@@ -4277,6 +4341,23 @@ func screenshot_setup(scenario):
 				_on_confirm_mulligan()
 				show_state = false
 				_refresh()
+		"battle_history":
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			var hb1 = AIPlayer.new("aggressive")
+			var hb2 = AIPlayer.new("aggressive")
+			var k = 0
+			while k < 600 and game.phase != "over" and game.round_num < 5:
+				k += 1
+				var who = game.priority
+				if game.phase == "mulligan":
+					who = ME if not game.players[ME]["mulligan_done"] else FOE
+				game.apply(hb1.choose(game, ME) if who == ME else hb2.choose(game, FOE))
+				_record_board()   # each move, as the table would have recorded it
+			_reset_animation_memory()
+			fx_before = {}
+			board_history_open = true
+			_refresh()
 		"victory":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
@@ -4380,6 +4461,24 @@ func screenshot_setup(scenario):
 			menus.show_adventures()
 		"adventure_pick":
 			menus.show_adventure_champions("base:adv_frostmere")
+		"run_viewer", "run_viewer_powers", "run_viewer_champion", "run_viewer_items":
+			screenshot_setup("map")
+			# a run some way in: a few powers and relics, and an item on a card
+			var pw = db.powers.keys().filter(func(id): return db.powers[id].get("universal", false))
+			pw.sort()
+			run.state["powers"] += pw.slice(0, 6)
+			var rl = db.relics.keys()
+			rl.sort()
+			run.state["relics"] += rl.slice(0, 2)
+			var it = db.items.keys()
+			it.sort()
+			for iid in it:
+				var with = db.with_item(run.state["deck"][1], iid)
+				if with != "":
+					run.state["deck"][1] = with
+					break
+			show_run()
+			open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
 		"cards3":
 			_clear_screen()
 			var flow4 = HFlowContainer.new()

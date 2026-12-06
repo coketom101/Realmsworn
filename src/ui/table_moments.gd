@@ -48,10 +48,7 @@ class SwapMark extends Control:
 
 	func _ready():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		set_anchors_preset(Control.PRESET_FULL_RECT)
-		var p = get_parent()
-		if p is Control:
-			size = p.size
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # fills its card; never set size with these anchors
 
 	func _process(delta):
 		spin = fmod(spin + delta * 0.6, TAU)

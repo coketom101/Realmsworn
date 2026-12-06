@@ -254,6 +254,11 @@ func _pill(parent, name, value, color):
 func _build_sidebar(side):
 	var s = run().state
 	side.add_theme_constant_override("separation", 8)
+	# Everything in the run with pictures: champion, deck cards, powers and relics, items (run_viewer.gd).
+	var all = ui._add_button(side, "VIEW ALL: CARDS, POWERS, ITEMS", ui.open_run_viewer.bind("deck"))
+	all.name = "RunViewerOpen"
+	UITheme.primary(all)
+	all.tooltip_text = "See every card in your deck, your champion, powers, relics and items, with pictures."
 	side.add_child(UITheme.SectionTitle.new("Details"))
 	# Nothing in this panel may ask for more height than the page has: a panel taller than the screen pushes the
 	# bottom of every adventure screen off it (0.37, Thomas's phone: a run with many powers and relics lost the

@@ -1797,3 +1797,22 @@ Thomas approved a large gameplay overhaul (spec and costs: Claude Doc "Realmswor
   40, which drew white boxes) and load the "small" copy on a worker thread.
 - Screens slide in 44 px from the right while they fade in (main._fade_in, SLIDE_IN; follows battle speed).
 - Tests: tests/suites/poc_menu_feel.gd. scroll_check (phone, menu + adventure_pick) 0 problems; phone monkey clean.
+
+## Run viewer and battle History (2026-12-06, thread "Match the Path of Champions look and feel")
+Thomas asked for detail on every card and power in the deck, pictures of all cards, items and the champion on the
+map screen, and a history button to see what happened on the board.
+- Run viewer: src/ui/run_viewer.gd, opened by "VIEW ALL: CARDS, POWERS, ITEMS" (RunViewerOpen) at the top of the run
+  panel, so it is in the DECK & POWERS drawer on the map and beside the shop. Tabs: CHAMPION (big card, level and
+  stars, Nexus, gold, its level-up forms with what each takes, supports and duo partner), DECK (every card as a real
+  card, copies and items under it, LazyList slots), POWERS & RELICS (picture, rarity colour, full text, stacked
+  copies, relic set bonuses), ITEMS (picture, text, the card it rides on). Any card opens the full card view, which
+  sits above it (layers: viewer 90, card view 100). main.open_run_viewer / close_run_viewer; a new screen closes it.
+  RunViewer.sections() is pure data.
+- Battle History: a clock icon (HistoryButton) on the battle bar opens BattleHistory (src/ui/board_history.gd):
+  rows newest first by round with the card's picture: plays and casts, Nexus hits, strikes, deaths, level-ups,
+  champion calls and Nexus damage or healing that no strike explains. main.board_log is UI-only, built by
+  main._record_board from BattleFx snapshots and Combat.fx (no engine changes); a new battle starts it afresh, a
+  rebuilt one (undo) keeps the lines of the moves it still has. The old text Battle log stays in the gear menu.
+- Fixed a monkey-found warning in part 3's SwapMark (size set with full-rect anchors).
+- Tests: tests/suites/run_viewer.gd, tests/suites/board_history.gd. Screenshot scenarios run_viewer,
+  run_viewer_powers, run_viewer_champion, run_viewer_items, battle_history.

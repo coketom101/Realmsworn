@@ -1994,7 +1994,7 @@ Thomas: "no icons are showed for star powers". The star map (MenuScreens.show_co
   icon, that no two share a symbol or a picture, and that no icon file is left over.
 - Thomas: "make the wording on cards simple as possible". tools/card_wording.py (rules R1-R4, see CLAUDE.md) fixed 163
   texts by itself: 90 cards no longer repeat their keywords in the text (the keyword line and icons show them;
-  keyword-only units now have no rules text, like equipment), 76 triggers use one wording ("When summoned:", "When I
-  attack, ..."), 5 "Whenever"s. 81 long texts were shortened by hand (tools/card_wording_rewrites.json; champions and
+  keyword-only units now have no rules text, like equipment), every trigger uses one wording ("When summoned:",
+  "When I attack:", set in bold on the card), 5 "Whenever"s. 81 long texts were shortened by hand (tools/card_wording_rewrites.json; champions and
   their level-ups, boss powers, a few relics and powers), meaning kept. 5 stay over the limit on purpose (LONG_OK).
   Star powers were left alone for the gameplay overhaul. tests/test_card_wording.py runs the check in CI.

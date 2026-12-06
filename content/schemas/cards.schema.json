@@ -89,7 +89,9 @@
         "hushed",
         "clamour",
         "masquerade",
-        "mask"
+        "mask",
+        "fleeting",
+        "siege"
       ]
     },
     "condition": {
@@ -600,15 +602,23 @@
           ]
         },
         "cards": {
-          "enum": [
-            "hand",
-            "hand_units",
-            "hand_spells",
-            "hand_champions",
-            "random_hand_card",
-            "newest_hand_card",
-            "costliest_hand_card",
-            "costliest_hand_unit"
+          "anyOf": [
+            {
+              "enum": [
+                "hand",
+                "hand_units",
+                "hand_spells",
+                "hand_champions",
+                "random_hand_card",
+                "newest_hand_card",
+                "costliest_hand_card",
+                "costliest_hand_unit"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^hand_subtype:[a-z][a-z0-9_]*$"
+            }
           ]
         },
         "item": {
@@ -789,6 +799,17 @@
         },
         "within": {
           "$ref": "#/$defs/value"
+        },
+        "with_subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "without_subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "fleeting": {
+          "type": "boolean"
         }
       },
       "allOf": [
@@ -1421,6 +1442,10 @@
         },
         "hex": {
           "type": "boolean"
+        },
+        "target_subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
         }
       },
       "allOf": [
@@ -1785,6 +1810,19 @@
               },
               "minItems": 2,
               "maxItems": 2
+            },
+            "subtype_count": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "in": {
+              "enum": [
+                "board",
+                "enemies",
+                "hand",
+                "deck",
+                "dead"
+              ]
             }
           },
           "additionalProperties": false

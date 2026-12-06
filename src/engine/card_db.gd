@@ -25,6 +25,7 @@ var relic_sets = {}   # relic sets and their bonus powers (src/content/relic_set
 var curses = {}   # optional run curses (src/adventure/run_extras.gd)
 var duos = {}   # champion duo bonuses (src/adventure/run_extras.gd)
 var synergies = {}   # synergy buckets that favour fitting card and champion offers (src/content/synergies.gd)
+var subtypes = {}   # unit subtypes (content/base/subtypes.json): plain lowercase ids shared by every pack (cards' "subtypes")
 var relic_rank_rules = {}   # relic upgrade rules of the active economy ({} = RelicRanks.DEFAULT_RULES); main sets it
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
@@ -47,7 +48,7 @@ static func content_files(dir_path, kind) -> Array:
 	return out
 
 func load_pack(dir_path):
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies"]:
+	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes"]:
 		for path in content_files(dir_path, kind):
 			_load_file(path, kind)
 	return errors.is_empty()
@@ -61,6 +62,8 @@ func _load_file(path, kind):
 	for entry in data[kind]:
 		var e = _ints(entry)
 		if table.has(e["id"]):
+			if kind == "subtypes":
+				continue   # subtype ids are shared: a pack may list one base already has
 			errors.append("Duplicate id: " + e["id"])
 			continue
 		table[e["id"]] = e
@@ -103,7 +106,7 @@ func ability_source(id) -> Variant:
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
 # the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
 # Order matters: an entry is checked only after the kinds it can refer to.
-const USER_KINDS = ["music", "keywords", "synergies", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests", "stops", "relic_sets", "journeys", "curses", "duos", "marks"]
+const USER_KINDS = ["music", "keywords", "synergies", "subtypes", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests", "stops", "relic_sets", "journeys", "curses", "duos", "marks"]
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:
@@ -119,6 +122,11 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 				continue
 			for e in data[kind]:
 				if typeof(e) != TYPE_DICTIONARY or typeof(e.get("id")) != TYPE_STRING:
+					continue
+				if kind == "subtypes":
+					# shared plain ids (no pack prefix); one already known is simply kept
+					if not get(kind).has(e["id"]) and not incoming[kind].has(e["id"]):
+						incoming[kind][e["id"]] = _ints(e)
 					continue
 				if prefix != "" and not e["id"].begins_with(prefix):
 					problems.append("%s: ids in this pack must start with %s" % [e["id"], prefix])
@@ -266,7 +274,7 @@ static func strip_mods(id):
 	return str(id).get_slice(MOD_SEP, 0)
 
 static func mods_of(id):
-	var out = {"c": 0, "p": 0, "h": 0}
+	var out = {"c": 0, "p": 0, "h": 0, "f": 0}
 	var s = str(id)
 	if not s.contains(MOD_SEP):
 		return out
@@ -276,14 +284,29 @@ static func mods_of(id):
 	return out
 
 # The id of `id` with extra hand changes added to the ones it already has ("" if it cannot be built).
+# A Fleeting mark (",f1", Combat.create_in_hand with fleeting) stays on the card with its other hand changes.
 func with_mods(id, cost = 0, power = 0, health = 0):
 	var m = mods_of(id)
 	m["c"] += cost
 	m["p"] += power
 	m["h"] += health
-	var clean = strip_mods(id)
-	var out = clean if m["c"] == 0 and m["p"] == 0 and m["h"] == 0 else "%s%sc%d,p%d,h%d" % [clean, MOD_SEP, m["c"], m["p"], m["h"]]
+	return _mods_id(strip_mods(id), m)
+
+func _mods_id(clean, m):
+	var out = clean
+	if m["c"] != 0 or m["p"] != 0 or m["h"] != 0 or m["f"] != 0:
+		out = "%s%sc%d,p%d,h%d" % [clean, MOD_SEP, m["c"], m["p"], m["h"]] + (",f1" if m["f"] != 0 else "")
 	return out if materialize(out) else ""
+
+# Fleeting (overhaul 2026-12-06): the card leaves your hand at Round End if it was not played. `on` false drops the
+# mark (a Fleeting unit that is played keeps its other hand changes but not the keyword).
+func with_fleeting(id, on = true):
+	var m = mods_of(id)
+	m["f"] = 1 if on else 0
+	return _mods_id(strip_mods(id), m)
+
+static func is_fleeting(id):
+	return int(mods_of(id)["f"]) != 0
 
 # What an item can go on: "unit" (followers), "champion", "spell", "equipment", "landmark".
 func item_slot(card_id):
@@ -341,6 +364,8 @@ func materialize(id):
 			mc["health"] = max(1, int(mc.get("health", 1)) + m["h"])
 		mc["hand_mods"] = m
 		mc["base_cost"] = int(cards[clean]["cost"])
+		if m["f"] != 0 and not mc.get("keywords", []).has("fleeting"):
+			mc["keywords"] = mc.get("keywords", []) + ["fleeting"]
 		cards[id] = mc
 		return true
 	var base_id = base_of(id)
@@ -402,7 +427,8 @@ func _apply_item(c, item):
 		c["countdown"] = max(1, before + int(item.get("countdown", 0)))
 		if c.has("text") and before != c["countdown"]:
 			c["text"] = str(c["text"]).replace("Countdown %d" % before, "Countdown %d" % c["countdown"])
-	if c["type"] in ["unit", "equipment"]:
+	# Spells take keywords from items too (Siege lets a damage spell aim at the enemy Nexus).
+	if c["type"] in ["unit", "equipment", "spell"]:
 		var kws = c.get("keywords", []).duplicate()
 		for kw in item.get("keywords", []):
 			if not kws.has(kw):

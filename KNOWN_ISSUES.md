@@ -339,3 +339,6 @@
   Each needs its tall part moved into the page's scroll list. Re-run `godot --headless --path . -s tools/monkey.gd --
   steps=2500 seed=801 phone` a few times (the walk differs from run to run) and read "tallest parts".
 
+## Overhaul Phase 1 part 1 (2026-12-06)
+- No bundled card uses Siege, Fleeting or the new subtype words yet; the Phase 2 content threads add them.
+- The studio value editor has no form for `subtype_count` and its hand picker no `hand_subtype:` entry (both validate and run).

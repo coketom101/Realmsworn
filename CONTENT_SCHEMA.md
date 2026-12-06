@@ -214,3 +214,12 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 
 ## Flawless victories (battle juice thread, 2026-12-05)
 - economy.json `flawless` {gold}: adventure gold paid for each battle won without your Nexus taking any damage (0 to 1000; base profiles: Normal 10, Fast 15). Studio > Rewards edits it. The battle shows FLAWLESS with the amount; the run log says "Flawless victory".
+
+## Subtypes, Siege and Fleeting (overhaul Phase 1, 2026-12-06)
+- `content/<pack>/subtypes.json`: `{"schema_version": 1, "subtypes": [{"id": "drake", "name": "Drake", "plural": "Drakes",
+  "regions": [], "text": "..."}]}`. Ids are plain lowercase words (no pack prefix), shared by every pack; a pack lists
+  the extra ones its cards use. Cards print them in `subtypes` (up to 4).
+- Card field `target_subtype` (string): a unit pick only accepts units of that subtype.
+- Effect fields `with_subtype`, `without_subtype` (targeted ops), `fleeting` (create), `subtype` (draw, Recruit,
+  Conjure); value `{"subtype_count": id, "in": ...}`; hand selector `hand_subtype:<id>`.
+- Keywords `siege` (spells may aim at the enemy Nexus) and `fleeting` (leaves the hand at Round End).

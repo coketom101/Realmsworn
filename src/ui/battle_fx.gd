@@ -852,10 +852,10 @@ static func _pile(layer, s, decks, center, make_card, at):
 	var side = int(s["side"])
 	var pile = decks[side] if side < decks.size() and decks[side] is Rect2 and decks[side].size != Vector2.ZERO else Rect2()
 	var home = pile.get_center() if pile.size != Vector2.ZERO else center + Vector2(300, 220 if side == 0 else -220)
-	if s["how"] == "discard":
+	if s["how"] in ["discard", "fade"]:
 		home = center + Vector2(0, 260 if side == 0 else -260)
-	var words = {"discard": "DISCARDED", "mill": "BURNED", "shuffle": "SHUFFLED IN"}
-	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "shuffle": Color(0.8, 0.6, 1.0)}.get(s["how"], Color.WHITE)
+	var words = {"discard": "DISCARDED", "mill": "BURNED", "shuffle": "SHUFFLED IN", "fade": "FADED"}
+	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "shuffle": Color(0.8, 0.6, 1.0), "fade": Color(0.7, 0.8, 0.95)}.get(s["how"], Color.WHITE)
 	var text = words.get(s["how"], "") + ("" if int(s["n"]) <= 1 else " x%d" % int(s["n"]))
 	Juice.callout(layer, text, home + Vector2(0, -90 if side == 0 else 90), at, col, 26, true, "", 0.5)
 	if not make_card.is_valid():

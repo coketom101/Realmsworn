@@ -2055,3 +2055,15 @@ release that reaches Thomas through the in-game updater.
     tools/battle_fit_check.gd measures the real page in four states (0 failures at five sizes).
 - Still open (KNOWN_ISSUES.md): two phone pages that ask for about 12 px more than the screen has.
 
+## Overhaul Phase 1, part 1: subtypes, Siege, Fleeting (2026-12-06, branch claude/project-thread-6xohoh)
+Thomas's gameplay overhaul (spec: the "Realmsworn gameplay overhaul: spec and costs" doc). First engine part, so the
+content threads can write to it:
+- 27 unit subtypes in content/base/subtypes.json (two per region: Bloodsworn, Gladiator, Soldier, Knight, Rimeborn,
+  Giant, Construct, Inventor, Smith, Elemental, Wraith, Witch, Pirate, Deepkin, Monk, Celestial, Thistling, Treant;
+  across regions: Beast, Drake, Acolyte, Mage, Vermin, Hunter; the old token families Broodling, Morsel, Blade).
+  Tonic is listed by the Worlds Beyond pack. Engine words in EFFECT_ENGINE.md; cards are not tagged yet (a Phase 2 job).
+- Siege: spells that may aim at the enemy Nexus, printed or added by a card item. The enemy Nexus orb is a target on
+  the battle screen (click, drag, arrow), the AI scores it as Nexus damage and takes lethal shots.
+- Fleeting: created cards that leave the hand at Round End (create op `fleeting`), FADED pile animation.
+- Two keyword icons (Fleeting, Siege; OpenAI low, $0.05, logged).
+- Tests: tests/suites/overhaul_rules1.gd.

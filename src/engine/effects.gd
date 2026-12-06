@@ -13,6 +13,7 @@ const MAX_DEPTH = 8
 #   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
 #   {"stat": "cost", "of": target} (a unit's card cost) | {"event_cost": true} (cost of the event card)
 #   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
+#   {"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) == TYPE_INT:
@@ -28,6 +29,8 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return int(c.players[p]["counters"].get(v["counter"], 0))
 	if v.has("count"):
 		return count(c, v["count"], p)
+	if v.has("subtype_count"):
+		return subtype_count(c, str(v["subtype_count"]), str(v.get("in", "board")), p)
 	if v.has("stacks"):
 		var spec = v.get("of", "self")
 		var st = targets(c, spec, ctx) if spec != "self" else [ctx.get("source", -1)]
@@ -110,6 +113,22 @@ static func count(c, what, p):
 		"attackers": return c.attacks.size() if c.attacking_player == p else 0
 	c.fail("Unknown count: " + str(what))
 	return 0
+
+# How many of your units (board), the enemy's units (enemies) or your cards in hand, deck or grave are of a subtype.
+static func subtype_count(c, sub, where, p):
+	var n = 0
+	match where:
+		"board", "enemies":
+			for u in c.players[p if where == "board" else 1 - p]["board"]:
+				if c.has_subtype(u, sub):
+					n += 1
+		"hand", "deck", "dead":
+			for id in c.players[p][where]:
+				if c.db.materialize(id) and c.card(id).get("subtypes", []).has(sub):
+					n += 1
+		_:
+			c.fail("Unknown subtype_count place: " + where)
+	return n
 
 # ---------- conditions ----------
 static func conditions_met(c, conditions, ctx):
@@ -338,6 +357,11 @@ static func hand_indices(c, which, p):
 			return all.filter(func(i): return c.card(hand[i]).get("champion", false))
 		"random_hand_card":
 			return [] if hand.is_empty() else [c.rng.next_int(hand.size())]
+	# "hand_subtype:<id>": the cards in your hand of that subtype (content/base/subtypes.json).
+	if str(which).begins_with("hand_subtype:"):
+		var sub = str(which).get_slice(":", 1)
+		return all.filter(func(i): return c.card(hand[i]).get("subtypes", []).has(sub))
+	match which:
 		"newest_hand_card":
 			return [] if hand.is_empty() else [hand.size() - 1]
 		"costliest_hand_card", "costliest_hand_unit":
@@ -383,6 +407,15 @@ static func run(c, effect, ctx, depth = 0):
 				amount = 0
 			for i in range(amount):
 				var wanted = effect.get("card", "")
+				# subtype: draw the first card of that subtype in the deck (nothing more once there is none).
+				if effect.get("subtype", "") != "":
+					wanted = ""
+					for id in c.players[who]["deck"]:
+						if c.db.materialize(id) and c.card(id).get("subtypes", []).has(effect["subtype"]):
+							wanted = c.db.base_of(id)
+							break
+					if wanted == "":
+						break
 				# champion: true draws the first champion card in the deck (nothing if there is none).
 				if effect.get("champion", false):
 					wanted = ""
@@ -406,8 +439,9 @@ static func run(c, effect, ctx, depth = 0):
 				if su != null:
 					ctx["summoned"] = su["uid"]   # target "summoned": the unit this list just summoned (Knotted bonuses)
 		"create":
+			# fleeting: the copies arrive Fleeting (they leave the hand at Round End if not played).
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-				c.create_in_hand(p, effect["card"])
+				c.create_in_hand(p, effect["card"], effect.get("fleeting", false))
 		"shuffle_into_deck":
 			# side "enemy": into the opponent's deck (Hexes and other curse cards). within N: among the top N cards.
 			var into_side = 1 - p if effect.get("side", "own") == "enemy" else p
@@ -640,6 +674,12 @@ static func run(c, effect, ctx, depth = 0):
 					if effect.has("with_keyword") and typeof(t) == TYPE_INT:
 						var tu = c.find_unit(t)
 						if tu == null or not c.has_kw(tu, effect["with_keyword"]):
+							continue
+					# with_subtype / without_subtype: only (or never) the units of that subtype ("your Drakes").
+					if (effect.has("with_subtype") or effect.has("without_subtype")) and typeof(t) == TYPE_INT:
+						var su2 = c.find_unit(t)
+						if su2 == null or (effect.has("with_subtype") and not c.has_subtype(su2, effect["with_subtype"])) \
+								or (effect.has("without_subtype") and c.has_subtype(su2, effect["without_subtype"])):
 							continue
 					# without_keyword: skips the targets that have that keyword (Endure shrugs off Entropy).
 					if effect.has("without_keyword") and typeof(t) == TYPE_INT:

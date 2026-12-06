@@ -82,7 +82,7 @@ func validate(kind, entry, extra = {}) -> Array:
 	where = "%s %s" % [kind, str(entry.get("id", "?"))]
 	if typeof(entry) != TYPE_DICTIONARY:
 		return ["%s is not an object" % kind]
-	if not valid_id(entry.get("id")):
+	if kind != "subtypes" and not valid_id(entry.get("id")):
 		_err("id must look like pack:name using a-z, 0-9 and _")
 	if typeof(entry.get("name", null)) != TYPE_STRING or entry.get("name", "") == "":
 		_err("needs a name")
@@ -126,6 +126,13 @@ func validate(kind, entry, extra = {}) -> Array:
 		"synergies":
 			for problem in Synergies.problems(entry):
 				_err(problem)
+		"subtypes":
+			# unit subtypes: a plain lowercase id (shared by every pack), a name and a plural
+			if typeof(entry.get("id")) != TYPE_STRING or not _subtype_name(entry["id"]):
+				_err("a subtype id is a lowercase word (a-z, 0-9, _)")
+			for key in ["name", "plural"]:
+				if typeof(entry.get(key)) != TYPE_STRING or str(entry[key]).length() < 1 or str(entry[key]).length() > 30:
+					_err("a subtype needs a %s of 1 to 30 characters" % key)
 		"keywords":
 			_image_field(entry)
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
@@ -237,6 +244,8 @@ func _card(c, extra):
 			for st in subs:
 				if typeof(st) != TYPE_STRING or not _subtype_name(st):
 					_err("subtype %s must be a lowercase word (a-z, 0-9, _)" % str(st))
+	if c.has("target_subtype") and (typeof(c["target_subtype"]) != TYPE_STRING or not _subtype_name(c["target_subtype"])):
+		_err("target_subtype must be a subtype (a lowercase word)")
 	_abilities(c.get("abilities", []), extra)
 	if c.has("level_up"):
 		var lu = c["level_up"]
@@ -1436,8 +1445,13 @@ func _param(kind, v, extra, depth):
 		"string":
 			if typeof(v) != TYPE_STRING:
 				_err("expected text")
+		"subtype":
+			if typeof(v) != TYPE_STRING or not _subtype_name(v):
+				_err("subtype %s must be a lowercase word (a-z, 0-9, _)" % str(v))
 		"hand":
-			if not Vocab.HAND_CARDS.has(v):
+			if typeof(v) == TYPE_STRING and v.begins_with("hand_subtype:") and _subtype_name(v.get_slice(":", 1)):
+				pass
+			elif not Vocab.HAND_CARDS.has(v):
 				_err("unknown hand cards " + str(v))
 		"pick":
 			if not Vocab.PICKS.has(v):
@@ -1470,7 +1484,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -1495,6 +1509,11 @@ func _value(v, depth):
 		"stacks":
 			if not _is_keyword(v["stacks"], _extra):
 				_err("unknown keyword " + str(v["stacks"]))
+		"subtype_count":
+			if typeof(v["subtype_count"]) != TYPE_STRING or not _subtype_name(v["subtype_count"]):
+				_err("subtype_count needs a subtype (a lowercase word)")
+			if v.has("in") and not v["in"] in ["board", "enemies", "hand", "deck", "dead"]:
+				_err("subtype_count in must be board, enemies, hand, deck or dead")
 		"nexus", "nexus_max":
 			if not v[key] in ["own", "enemy"]:
 				_err("%s must be own or enemy" % key)

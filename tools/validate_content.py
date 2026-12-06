@@ -1,5 +1,5 @@
 """Validate a content pack: schema plus cross references. Usage: python tools/validate_content.py [pack_dir]"""
-import json, pathlib, sys
+import json, pathlib, re, sys
 from jsonschema import Draft202012Validator
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -1014,10 +1014,46 @@ def validate_pack(pack):
     errors += validate_relic_sets(opt("relic_sets"), {r["id"] for r in opt("relics")}, load(pack, "powers")["powers"])
     errors += validate_curses(opt("curses"), {p["id"] for p in load(pack, "powers")["powers"]})
     errors += validate_duos(opt("duos"), {p["id"] for p in load(pack, "powers")["powers"]}, {c["id"] for c in opt("champions")})
+    errors += validate_subtypes(pack)
     errors += validate_stops(opt("stops"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
                              {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")}, items)
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
+
+def validate_subtypes(pack):
+    """Unit subtypes (content/base/subtypes.json plus a pack's own subtypes.json): every subtype a card prints, a
+    card's target_subtype and every effect's subtype / with_subtype / without_subtype / subtype_count / hand_subtype: is listed."""
+    known = set()
+    for root in {ROOT / "content/base", pack}:
+        if content_files(root, "subtypes"):
+            for e in load(root, "subtypes")["subtypes"]:
+                if not re.fullmatch(r"[a-z][a-z0-9_]*", str(e.get("id", ""))):
+                    return [f"subtypes: bad id {e.get('id')!r} (a lowercase word)"]
+                known.add(e["id"])
+    errs = []
+    def walk(x, where):
+        if isinstance(x, dict):
+            for k in ("subtype", "with_subtype", "without_subtype", "subtype_count", "target_subtype"):
+                v = x.get(k)
+                if isinstance(v, str) and v and v not in known:
+                    errs.append(f"{where}: unknown subtype {v!r} (add it to subtypes.json)")
+            c = x.get("cards")
+            if isinstance(c, str) and c.startswith("hand_subtype:") and c.split(":", 1)[1] not in known:
+                errs.append(f"{where}: unknown subtype in {c!r}")
+            for v in x.values():
+                walk(v, where)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, where)
+    for kind in ("cards", "powers", "relics", "items"):
+        if not content_files(pack, kind):
+            continue
+        for e in load(pack, kind)[kind]:
+            for st in e.get("subtypes", []) if kind == "cards" else []:
+                if st not in known:
+                    errs.append(f"{e['id']}: unknown subtype {st!r} (add it to subtypes.json)")
+            walk(e, e.get("id", kind))
+    return errs
 
 def check_synergies():
     """Synergy buckets (tools/synergy_buckets.py): every bundled champion names 1-3 known buckets."""
@@ -1037,5 +1073,8 @@ if __name__ == "__main__":
     if len(sys.argv) <= 1:
         found += check_card_curve()
         found += check_synergies()
+        for pack in sorted((ROOT / "content/packs").iterdir()):
+            if pack.is_dir():
+                found += validate_subtypes(pack)
     print("\n".join(found) or "Content OK")
     sys.exit(1 if found else 0)

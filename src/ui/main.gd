@@ -2180,6 +2180,14 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
+	var nid = game.nexus_id(side)
+	target_widgets[nid] = orb
+	if _is_target(nid):
+		orb.mark = "target"
+	orb.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and selected_hand != -1 and _is_target(nid):
+			_pick_target(nid))
 	return orb
 
 # The table has four bands, like a card table seen from above: the enemy's back row, the enemy's attack lane,

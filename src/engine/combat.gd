@@ -440,7 +440,32 @@ func target_options(p, c, slot = 0):
 	var specs = target_specs(c)
 	if slot < 0 or slot >= specs.size():
 		return []
-	return _options_for(p, specs[slot])
+	var out = _options_for(p, specs[slot])
+	# target_subtype: a unit pick only takes units of that subtype ("an allied Drake").
+	var sub = str(c.get("target_subtype", ""))
+	if sub != "" and specs[slot].ends_with("_unit"):
+		out = out.filter(func(uid): return has_subtype(find_unit(uid), sub))
+	# Siege (a printed keyword, or one an item adds): a spell that picks an enemy unit may pick the enemy Nexus.
+	if c.get("type", "") == "spell" and c.get("keywords", []).has("siege") and specs[slot] in ["enemy_unit", "any_unit"]:
+		out = out + [nexus_id(1 - p)]
+	return out
+
+# A Siege pick of a side's Nexus is the number -10 - side (play actions, the stack and the UI keep whole-number
+# targets, where -1 means none); effects then see it as "nexus0" / "nexus1" (see nexus_target).
+const NEXUS_PICK = -10
+static func nexus_id(side):
+	return NEXUS_PICK - side
+
+static func is_nexus_pick(t):
+	return typeof(t) == TYPE_INT and (t == NEXUS_PICK or t == NEXUS_PICK - 1)
+
+# What effects receive for a target: the Nexus string for a Siege pick, else the pick itself.
+static func nexus_target(t):
+	return "nexus%d" % (NEXUS_PICK - t) if is_nexus_pick(t) else t
+
+# Whether a unit is of a subtype (content/base/subtypes.json; the card's "subtypes" list).
+func has_subtype(u, sub) -> bool:
+	return u != null and card(u["card"]).get("subtypes", []).has(sub)
 
 # Whether every pick of a multi-target card can get its own different target.
 func _targets_fillable(p, c):
@@ -691,9 +716,11 @@ func _play(p, index, target, targets = [], replace = -1):
 	_pay(p, c)
 	players[p]["hand"].remove_at(index)
 	_cadence(p, c)
-	# Hand changes end here: a unit keeps its stat changes (see summon); other cards go back to plain.
+	# Hand changes end here: a unit keeps its stat changes (see summon) but not Fleeting; other cards go back to plain.
 	if c["type"] != "unit":
 		id = db.strip_mods(id)
+	elif db.is_fleeting(id):
+		id = db.with_fleeting(id, false)
 	passes = 0
 	_log("P%d: played %s" % [p, c["name"]])
 	fx.append({"t": "play", "p": p, "card": id, "type": c["type"]})
@@ -772,13 +799,13 @@ func _cast(item):
 		t = _check_target(item, c, target_spec(c), t)
 		if t == -1:
 			return
-	var ctx = {"player": item["player"], "source": -1, "target": t}
+	var ctx = {"player": item["player"], "source": -1, "target": nexus_target(t)}
 	if many.size() > 1:
-		ctx["targets"] = many
+		ctx["targets"] = many.map(func(x): return nexus_target(x))
 	fx.append({"t": "cast", "p": item["player"], "card": item["card"], "target": t})
 	Effects.run_list(self, c["effects"], ctx)
 	_count(item["player"], "spells_cast", 1)
-	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT else -1, "event_target": t})
+	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT and not is_nexus_pick(t) else -1, "event_target": nexus_target(t)})
 	_resolve_events()
 	_check_winner()
 
@@ -814,6 +841,8 @@ func _champion_spell(p, c):
 
 # One target of a spell as it resolves: the target, or -1 when it is gone or SpellShield stops the spell.
 func _check_target(item, c, spec, t):
+	if is_nexus_pick(t):
+		return t   # Siege: a Nexus can't leave the board, so the spell always lands
 	if spec.ends_with("_unit"):
 		var u = find_unit(t)
 		if u == null:
@@ -1279,7 +1308,12 @@ func draw_card(p, quiet = false, wanted = ""):
 			_broadcast(1 - p, "enemy_overdraws", {})
 
 # Cards made by effects (Create, copies, Conjure). Augment allies grow each time.
-func create_in_hand(p, card_id):
+# fleeting: the card arrives Fleeting (it leaves the hand at Round End if it was not played).
+func create_in_hand(p, card_id, fleeting = false):
+	if fleeting:
+		var fid = db.with_fleeting(card_id)
+		if fid != "":
+			card_id = fid
 	if not db.materialize(card_id) or players[p]["hand"].size() >= MAX_HAND:
 		return
 	players[p]["hand"].append(card_id)
@@ -2530,6 +2564,7 @@ func _end_round():
 		_fire_powers(p, "round_end", {})
 	_resolve_events()
 	return_borrowed()
+	_fade_fleeting()
 	for p in range(2):
 		var pl = players[p]
 		pl["spell_mana"] = min(MAX_SPELL_MANA, pl["spell_mana"] + pl["mana"])
@@ -2553,6 +2588,18 @@ func _end_round():
 	_check_winner()
 	if phase != "over":
 		_start_round()
+
+# Fleeting cards still in hand at Round End leave it (not a discard: no discard triggers). Counter "fleeting_faded".
+func _fade_fleeting():
+	for p in range(2):
+		var hand = players[p]["hand"]
+		for i in range(hand.size() - 1, -1, -1):
+			if db.is_fleeting(hand[i]) or card(hand[i]).get("keywords", []).has("fleeting"):
+				var gone = hand[i]
+				hand.remove_at(i)
+				_count(p, "fleeting_faded", 1)
+				fx.append({"t": "cards", "how": "fade", "p": p, "card": db.strip_mods(gone)})   # UI only
+				_log("%s fades from hand" % card(gone)["name"])
 
 func _log(line):
 	log_lines.append(line)

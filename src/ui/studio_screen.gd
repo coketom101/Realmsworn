@@ -1649,6 +1649,16 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			row.add_child(box)
 		"power":
 			_option(row, _ids_of("powers") + _ids_of("relics"), d.get(name, ""), func(x): d[name] = x; commit())
+		"subtype":
+			# unit subtypes (content/base/subtypes.json); "" = no filter
+			var subs = db().subtypes.keys()
+			subs.sort()
+			_option(row, [""] + subs, d.get(name, ""), func(x):
+				if x == "":
+					d.erase(name)
+				else:
+					d[name] = x
+				commit(), "(any)")
 		"counter", "string":
 			var edit = LineEdit.new()
 			edit.text = str(d.get(name, ""))

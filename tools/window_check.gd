@@ -147,7 +147,7 @@ func _find_map():
 func _map_start():
 	root.size = Vector2i(1280, 800)   # layout pixels = window pixels, so the input positions below need no scaling
 	ui.screenshot_setup("map")
-	ui.map_zoom = 1.0
+	ui.map_zoom = 1.6   # zoomed in, so the map is wider than its panel (it has the whole width since the run panel became a drawer)
 	ui.show_run()
 
 func _map_drag():
@@ -185,7 +185,7 @@ func _map_wheel():
 	press(at_point, true, MOUSE_BUTTON_WHEEL_DOWN)
 	await process_frame
 	await process_frame
-	check(pan.zoom < 0.9 and is_equal_approx(ui.map_zoom, pan.zoom), "the wheel zooms out (zoom %.2f)" % pan.zoom)
+	check(pan.zoom < 1.45 and is_equal_approx(ui.map_zoom, pan.zoom), "the wheel zooms out from 1.6 (zoom %.2f)" % pan.zoom)
 	if out != "":
 		root.get_texture().get_image().save_png("%s/map_zoomed_out.png" % out)
 

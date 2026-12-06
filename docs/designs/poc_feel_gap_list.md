@@ -25,8 +25,9 @@ Ordered by impact on feel. Status in brackets.
 
 ## Adventure
 12. Map: full-screen painted map with the champion's portrait as a token walking between stops; deck and powers
-    behind buttons instead of an always-open side panel.
-13. Stop preview: tapping a battle shows the enemy, its power and a Fight button in a popup.
+    behind buttons instead of an always-open side panel. [part 4: the run panel is a drawer behind DECK & POWERS on
+    the map, rewards, events and healers; the champion token stands at your stop (no walking animation yet)]
+13. Stop preview: tapping a battle shows the enemy, its power and a Fight button in a popup. [done, part 4]
 14. Rewards: full screen, three big cards or power medallions flip over, Reroll and Skip under them.
 15. Shop and events: scene picture as the backdrop, deck behind a button.
 

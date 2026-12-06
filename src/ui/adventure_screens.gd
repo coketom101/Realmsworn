@@ -13,6 +13,7 @@ const ArtBanner = preload("res://src/ui/art_banner.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
+const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -41,10 +42,19 @@ const RUN_PANEL_W = 270
 # The width the run panel takes beside the page (itself and the gap): its contents may make it wider than
 # RUN_PANEL_W (a deck row with a long name, a wide scroll bar on phones).
 func run_panel_room() -> float:
+	if drawer_mode:
+		return 0.0   # the run panel waits behind the DECK button and takes no room beside the page
 	var w = float(RUN_PANEL_W)
 	if is_instance_valid(run_panel):
 		w = max(w, run_panel.get_combined_minimum_size().x)
 	return w + 14.0
+# PoC feel part 4 (2026-12-06): on the map, rewards, events and healers the run panel is a drawer over the right
+# edge, opened with the DECK button in the title bar, so the page has the whole width (never in guided runs: the
+# coach lives in that panel).
+var drawer_mode = false     # the page being shown keeps its run panel in the drawer
+var drawer_open = false     # the drawer is open (kept from page to page)
+const DRAWER_TOP = 68       # the drawer starts under the title bar
+var stop_preview = null     # the map's open stop preview (AdventureFeel.stop_preview)
 var detail_scroll
 const DETAIL_MIN_H = 96    # the Details box: this tall, growing with its text up to DETAIL_MAX_H, then it scrolls
 const DETAIL_MAX_H = 230
@@ -62,8 +72,10 @@ func db():
 
 # ---------- shared layout ----------
 # Returns [main column, sidebar] with the run summary and the deck in the sidebar.
-func _layout(title):
+func _layout(title, drawer = false):
 	ui._clear_screen()
+	drawer_mode = drawer and not run().state.has("guided")
+	stop_preview = null
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 10)
 	ui.screen_root.add_child(page)
@@ -100,6 +112,13 @@ func _layout(title):
 			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
 		_pill(top, pill[0], pill[1], pill[2])
+	if drawer_mode:
+		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
+		tog.name = "RunPanelToggle"
+		tog.text = "HIDE DECK" if drawer_open else "DECK & POWERS"
+		tog.custom_minimum_size.x = 150
+		tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
 	var columns = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 14)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -135,7 +154,28 @@ func _layout(title):
 	side_panel.custom_minimum_size.x = RUN_PANEL_W
 	run_panel = side_panel
 	side_panel.add_theme_stylebox_override("panel", UITheme.glass())
-	columns.add_child(side_panel)
+	if drawer_mode:
+		# over the right edge of the page, under the title bar; the page underneath keeps the whole width
+		var holder = Control.new()
+		holder.name = "RunDrawer"
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.z_index = 15
+		ui.screen_root.add_child(holder)
+		side_panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+		side_panel.offset_left = -RUN_PANEL_W
+		side_panel.offset_right = 0
+		side_panel.offset_top = DRAWER_TOP
+		side_panel.offset_bottom = 0
+		side_panel.visible = drawer_open
+		var solid = UITheme.glass()
+		solid.bg_color = Color(0.02, 0.03, 0.09, 0.97)
+		solid.border_color = Color(UITheme.GOLD, 0.5)
+		solid.shadow_size = 18
+		solid.shadow_color = Color(0, 0, 0, 0.6)
+		side_panel.add_theme_stylebox_override("panel", solid)
+		holder.add_child(side_panel)
+	else:
+		columns.add_child(side_panel)
 	var side = VBoxContainer.new()
 	side.add_theme_constant_override("separation", 6)
 	side_panel.add_child(side)
@@ -154,6 +194,17 @@ func _layout(title):
 	ui.inspect_panel = hover
 	ui.inspect_label = null
 	return [main, side]
+
+# The DECK button: opens or closes the run panel's drawer without redrawing the page.
+func toggle_drawer():
+	drawer_open = not drawer_open
+	if is_instance_valid(run_panel) and drawer_mode:
+		run_panel.visible = drawer_open
+	var tog = ui.screen_root.find_children("RunPanelToggle", "", true, false)
+	for t in tog:
+		if t.is_visible_in_tree() or not ui.is_inside_tree():
+			t.text = "HIDE DECK" if drawer_open else "DECK & POWERS"
+	ui.sfx("draw")
 
 # The guided adventure's coach: a tip for this screen at the top of the run panel, and a way out.
 func _guide_box(side):
@@ -364,7 +415,7 @@ func _hover(control, text):
 
 # ---------- map ----------
 func show_map():
-	var parts = _layout("Map")
+	var parts = _layout("Map", true)
 	var main = parts[0]
 	var open = run().available_nodes()
 	ui._add_label(main, "Choose your next stop: glowing nodes are open." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
@@ -461,9 +512,17 @@ func show_map():
 			b.mark = db().ability_source(fx)["name"]
 		b.tier = run().stop_tier(n)
 		b.position = centers[n["id"]] - b.center()
-		b.pressed.connect(_on_node.bind(n["id"]))
+		b.pressed.connect(_on_stop.bind(n["id"]))
 		_hover(b, node_details(n))
 		view.add_child(b)
+	# your champion stands on the road where you are (PoC feel part 4)
+	var at = AdventureFeel.token_stop(run().state, nodes)
+	if centers.has(at):
+		var champ = str(run().state.get("champion", ""))
+		var token = AdventureFeel.ChampionToken.new().setup(str(db().art_file(champ)) if db().cards.has(champ) else "")
+		token.moving = not UITheme.reduced_motion and ui.effects_level() != "off"
+		token.position = centers[at] - Vector2(token.size.x / 2, token.size.y + NODE_SIZE.y * 0.12)
+		view.add_child(token)
 	view.queue_redraw()
 	ui.render_count += 1
 
@@ -555,6 +614,34 @@ func _on_comeback():
 	ui.save_run()
 	ui.show_run()
 
+# A stop on the map was pressed: a battle shows who waits there first (StopPreview, with its go button when the
+# stop is open); any other stop is entered at once, as before.
+func _on_stop(id):
+	var n = run().node(id)
+	if n != null and AdventureFeel.previews(n):
+		open_stop_preview(id)
+	else:
+		_on_node(id)
+
+func open_stop_preview(id):
+	close_stop_preview()
+	var n = run().node(id)
+	if n == null:
+		return
+	stop_preview = AdventureFeel.stop_preview(self, n, run().available_nodes().has(id))
+	ui.screen_root.add_child(stop_preview)
+
+func close_stop_preview():
+	if stop_preview != null and is_instance_valid(stop_preview):
+		if stop_preview.get_parent() != null:
+			stop_preview.get_parent().remove_child(stop_preview)
+		stop_preview.queue_free()
+	stop_preview = null
+
+func go_from_preview(id):
+	close_stop_preview()
+	_on_node(id)
+
 func _on_node(id):
 	if not run().available_nodes().has(id):
 		ui.message = "You can't go there now. Pick a stop with a green border."
@@ -569,7 +656,7 @@ func _on_node(id):
 # ---------- reward choice ----------
 func show_reward():
 	var offer = run().state["offer"]
-	var parts = _layout("Reward")
+	var parts = _layout("Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
 	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
@@ -1307,7 +1394,7 @@ func _on_leave():
 
 # ---------- healer ----------
 func show_healer():
-	var parts = _layout("Healer")
+	var parts = _layout("Healer", true)
 	var main = parts[0]
 	var amount = run().heal_amount()
 	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(run().current_node()))
@@ -1425,7 +1512,7 @@ func _on_heal():
 
 # ---------- event ----------
 func show_event():
-	var parts = _layout("Event")
+	var parts = _layout("Event", true)
 	var main = parts[0]
 	var n = run().current_node()
 	var box = _scene(main, n.get("name", "Event"), n["event"].get("text", ""), "landmark", scene_id(n))

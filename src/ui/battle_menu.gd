@@ -17,8 +17,10 @@ class IconButton extends Button:
 		flat = true
 		focus_mode = Control.FOCUS_NONE
 		tooltip_text = tip
-		var d = 44 if UITheme.touch else 34
-		custom_minimum_size = Vector2(d, d)
+		# on phones a wider target, but no taller than the old bar: the battle table needs every pixel of height
+		custom_minimum_size = Vector2(48, 34) if UITheme.touch else Vector2(34, 34)
+		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+			add_theme_stylebox_override(st, StyleBoxEmpty.new())   # drawn in code; no padding from the theme
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		mouse_entered.connect(queue_redraw)
 		mouse_exited.connect(queue_redraw)
@@ -80,7 +82,14 @@ static func bar_right(host, bar):
 	bs.text = str(host.battle_speed_label())
 	bs.focus_mode = Control.FOCUS_NONE
 	UITheme.chip(bs, host.battle_speed_label() != "1x")
-	bs.custom_minimum_size = Vector2(52 if UITheme.touch else 44, 44 if UITheme.touch else 34)
+	bs.custom_minimum_size = Vector2(56 if UITheme.touch else 44, 34)
+	for st in ["normal", "hover", "pressed"]:
+		var box = bs.get_theme_stylebox(st)
+		if box != null:
+			box = box.duplicate()
+			box.content_margin_top = min(box.content_margin_top, 4)
+			box.content_margin_bottom = min(box.content_margin_bottom, 4)
+			bs.add_theme_stylebox_override(st, box)
 	bs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bs.tooltip_text = "Battle speed: 1x, 2x or 3x (animations and enemy moves)"
 	bs.pressed.connect(host.cycle_battle_speed)

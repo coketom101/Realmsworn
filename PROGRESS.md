@@ -1752,3 +1752,23 @@ Gap list items 6-10 (docs/designs/poc_feel_gap_list.md).
   takes clicks; the finishing blow still holds it back (main.result_banner). The "victory" screenshot scenario now
   plays the battle on the engine and draws once (redrawing after every move ran out of memory).
 - Tests: tests/suites/poc_battle_feel.gd.
+
+## PoC look and feel, part 4: the adventure map (2026-12-06, thread "Match the Path of Champions look and feel")
+Gap list items 12 and 13 (docs/designs/poc_feel_gap_list.md).
+- The run panel (details, powers and relics, deck) is a drawer on the map, reward, event and healer pages:
+  AdventureScreens._layout(title, drawer = true) puts it over the right edge under the title bar (RunDrawer,
+  solid glass) instead of beside the page, so the page has the whole width; the title bar's DECK & POWERS button
+  (RunPanelToggle) opens and closes it without redrawing (toggle_drawer; drawer_open is kept from page to page).
+  run_panel_room() is 0 there. Guided runs keep the panel beside the page (the coach lives in it); the shop,
+  trader, removal and end pages are unchanged (the shop already hides its panel when the wares need the room).
+- Your champion's portrait stands on the map at the stop you are at (AdventureFeel.ChampionToken, bobbing; still
+  with reduced motion or effects off).
+- Pressing a battle stop (battle, elite, boss) opens StopPreview: the enemy's champion card, the stop's name and
+  its details (enemy, effects, powers, reward) in a scroll box, Close (the back gesture) and FIGHT / FIGHT THE
+  ELITE / FACE THE BOSS when the stop is open. Stops further on can be looked at but not entered. Other stops are
+  entered at once as before. AdventureScreens._on_stop -> open_stop_preview / go_from_preview -> _on_node.
+- Phone battle screen fits again: the bar's icon buttons draw without theme padding (still 40 tall from
+  TouchInput.MIN_BUTTON_H) and the hand strip asks for 84 px instead of 96 on touch (scroll_check had the combat
+  screens 12 px too tall at 1433x800).
+- tools/window_check.gd opens the map at zoom 1.6 (with the whole width the map almost fit at 1.0).
+- Screenshot scenarios map_preview and map_drawer. Tests: tests/suites/poc_adventure_feel.gd.

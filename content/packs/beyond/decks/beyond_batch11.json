@@ -11,15 +11,14 @@
         "beyond:hall_monitor": 3,
         "beyond:late_slip": 3,
         "beyond:strict_prefect": 3,
-        "beyond:stern_lecture": 3,
+        "beyond:stern_lecture": 1,
         "beyond:committee_enforcer": 2,
         "beyond:disciplinary_office": 1,
         "beyond:school_lockdown": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -36,11 +35,8 @@
         "beyond:telekinetic_senior": 2,
         "beyond:psychic_research_club": 1,
         "beyond:psychic_storm": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -57,11 +53,8 @@
         "beyond:council_auditor": 2,
         "beyond:council_room": 1,
         "beyond:unanimous_vote": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     }
   ]

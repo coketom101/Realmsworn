@@ -13,10 +13,8 @@
         "base:rooftop_lookout": 3,
         "base:alley_fence": 3,
         "base:sleight_of_hand": 2,
-        "base:grand_heist": 1,
         "base:moth": 3,
         "base:bolt": 2,
-        "base:ranger": 1,
         "expansion1:pick_every_lock": 2
       }
     },
@@ -28,14 +26,11 @@
       "cards": {
         "expansion1:seren": 2,
         "base:glinting_cut": 3,
-        "base:storm_of_edges": 1,
         "base:blade_initiate": 3,
         "base:edge_warden": 3,
         "base:echo_duelist": 2,
         "base:veil_squire": 3,
-        "base:skirmisher": 1,
         "base:duelist": 2,
-        "base:shieldbearer": 1,
         "base:riposte": 2,
         "expansion1:mirror_lake_form": 2
       }
@@ -52,9 +47,7 @@
         "base:slagbreaker": 3,
         "base:let_it_roar": 2,
         "base:anvil_oath": 3,
-        "base:cinder_ram": 1,
         "base:brute": 3,
-        "base:smith": 1,
         "base:shieldbearer": 2,
         "expansion1:banked_coals": 2
       }
@@ -68,13 +61,10 @@
         "expansion1:oriel": 2,
         "base:seedling_sprite": 3,
         "base:rot_whisper": 3,
-        "base:verdant_rite": 1,
         "base:blight_tender": 3,
         "base:spring_cleansing": 2,
-        "base:heartwood_giant": 1,
         "base:shieldbearer": 3,
         "base:troll": 3,
-        "base:ranger": 2,
         "expansion1:turn_of_the_garden": 2
       }
     }

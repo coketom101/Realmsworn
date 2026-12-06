@@ -31,6 +31,10 @@ func test_reward_pool_cards_join_every_adventure():
 		if (c.get("reward_pool", false) or c.get("support_of", "") == "base:champ_veyra") and not listed.has(id) \
 				and not c.get("token", false) and not c.get("loot", false):
 			extra += 1
+	for id in d.champions["base:champ_veyra"].get("reward_cards", []):
+		var c = d.cards[id]
+		if not listed.has(id) and not c.get("reward_pool", false) and c.get("support_of", "") != "base:champ_veyra":
+			extra += 1
 	check(listed.all(func(x): return pool.has(x)), "the listed pool is kept as it is")
 	check(pool.size() == listed.size() + extra, "plus every open card (%d + %d = %d)" % [listed.size(), extra, pool.size()])
 	check(not run._pool("card", "cards_custom").has("base:test_wide_card"), "named pools stay as listed")
@@ -45,9 +49,9 @@ func test_champion_cards_follow_their_champion():
 	check(run._pool("card", "").has("base:test_orla_card"), "Orla's own card is in her run's pool")
 	var hits = 0
 	for i in range(60):
-		if run._roll_choices("card", 3, "").has("base:test_orla_card"):
+		if not run.champion_cards_in(run._roll_choices("card", 3, "")).is_empty():
 			hits += 1
-	check(hits >= 18 and hits <= 45, "about half the offers hold one of her own cards (%d of 60)" % hits)
+	check(hits >= 18 and hits <= 50, "about half the offers hold one of her own cards (%d of 60)" % hits)
 	run.adventure()["champion_card_chance"] = 0
 	var none = 0
 	for i in range(40):
@@ -60,4 +64,21 @@ func test_champion_cards_follow_their_champion():
 	check(not run2._pool("card", "").has("base:test_orla_card"), "not in another champion's run")
 	run2.state["supports"] = ["base:champ_orla"]
 	check(run2._pool("card", "").has("base:test_orla_card"), "in the pool once Orla joins as support")
+	completed = true
+
+# A card given an item (or a cost change) in one run becomes a derived card in the shared db; it keeps the base
+# card's reward_pool/support_of, but must never join a later run's pool (found 2026-12-06: same-seed runs differed).
+func test_derived_cards_stay_out_of_later_runs():
+	var d = _db()
+	var first = AdventureRun.new(d)
+	first.start(ADV, "base:champ_orla", 3)
+	var derived = d.with_item("base:test_wide_card", "base:item_whetstone")
+	check(derived != "" and d.materialize(derived), "an item makes a derived copy: " + str(derived))
+	var cheap = d.with_mods("base:test_orla_card", -1, 0, 0)
+	check(d.cards.has(cheap), "a cost change makes a derived copy: " + str(cheap))
+	var later = AdventureRun.new(d)
+	later.start(ADV, "base:champ_orla", 3)
+	var pool = later._pool("card", "")
+	check(pool.has("base:test_wide_card") and pool.has("base:test_orla_card"), "the base cards still join")
+	check(not pool.has(derived) and not pool.has(cheap), "their derived copies do not")
 	completed = true

@@ -14,11 +14,11 @@
         "beyond:ammunition_wagon": 1,
         "beyond:fan_the_hammer": 2,
         "beyond:dead_mans_volley": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:recruit": 1,
+        "base:shieldbearer": 1,
+        "base:duelist": 2,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -34,11 +34,11 @@
         "beyond:dead_or_alive": 2,
         "beyond:marshals_office": 1,
         "beyond:posse_ride": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:recruit": 1,
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     },
     {
@@ -54,11 +54,11 @@
         "beyond:patent_remedy": 2,
         "beyond:medicine_wagon": 1,
         "beyond:miracle_cure": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:recruit": 1,
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1,
+        "base:bolt": 1
       }
     }
   ]

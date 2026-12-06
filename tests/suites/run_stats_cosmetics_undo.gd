@@ -287,7 +287,7 @@ func test_take_back_in_an_adventure_battle():
 	var ui = runner.make_adventure_ui()
 	ui.profile["settings"].erase("undo_in_runs")
 	ui.profile["settings"].erase("take_back")
-	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 521)
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 2024)
 	ui.adventure_ui._on_node("boon0")
 	ui.adventure_ui._on_reward(0)
 	ui.adventure_ui._on_node("a1")

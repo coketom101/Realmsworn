@@ -312,7 +312,8 @@ func test_normal_and_boss_use_only_public_information():
 func test_new_ai_beats_the_old_ai():
 	var r = Versus.duel(db, func(): return AIPlayer.new("midrange", "normal"), func(): return LegacyAI.new("midrange", "normal"), 80, 500)
 	check(r["illegal"] == 0, "no illegal moves")
-	check(r["a"] > r["b"] + 8, "new Normal beats old Normal: %d - %d" % [r["a"], r["b"]])
+	# 20-card starting decks (overhaul) leave less room to outplay: the margin was 8+ with the old 25-40 card decks
+	check(r["a"] > r["b"] + 5, "new Normal beats old Normal: %d - %d" % [r["a"], r["b"]])
 	var e = Versus.duel(db, func(): return AIPlayer.new("midrange", "easy"), func(): return AIPlayer.new("midrange", "normal"), 30, 700)
 	check(e["a"] < e["b"], "Easy still loses to Normal: %d - %d" % [e["a"], e["b"]])
 	completed = true

@@ -15,11 +15,8 @@
         "beyond:mummified_bull": 2,
         "beyond:embalming_house": 1,
         "beyond:the_long_preparation": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -36,11 +33,8 @@
         "beyond:desert_colossus": 2,
         "beyond:whispering_dunes": 1,
         "beyond:the_great_sandstorm": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -57,11 +51,8 @@
         "beyond:great_colossus": 2,
         "beyond:avenue_of_sphinxes": 1,
         "beyond:raise_the_obelisk": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -75,14 +66,12 @@
         "beyond:sunbeam": 3,
         "beyond:dawn_hymn": 3,
         "beyond:disc_bearer": 3,
-        "beyond:noon_blaze": 2,
+        "beyond:noon_blaze": 1,
         "beyond:sun_temple": 1,
         "beyond:blazing_zenith": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1,
+        "base:troll": 1
       }
     }
   ]

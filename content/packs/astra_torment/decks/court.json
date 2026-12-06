@@ -14,15 +14,7 @@
         "astra_torment:grief_hound": 2,
         "astra_torment:sorrows_grasp": 3,
         "astra_torment:empty_hands": 2,
-        "astra_torment:hall_of_lament": 2,
-        "astra_torment:weep": 1,
-        "astra_torment:torment_acolyte": 3,
-        "astra_torment:torment_warden": 3,
-        "astra_torment:torment_collector": 3,
-        "astra_torment:torment_toll": 3,
-        "astra_torment:torment_chains": 3,
-        "astra_torment:torment_throne": 1,
-        "astra_torment:torment_punisher": 2
+        "astra_torment:weep": 1
       }
     },
     {
@@ -36,17 +28,10 @@
         "astra_torment:hollow_jester": 3,
         "astra_torment:crowd_pleaser": 3,
         "astra_torment:sever": 3,
-        "astra_torment:velvet_curtain": 2,
+        "astra_torment:velvet_curtain": 1,
         "astra_torment:ringmaster_of_chains": 2,
         "astra_torment:curtain_call": 1,
-        "astra_torment:dance_puppet": 1,
-        "astra_torment:torment_acolyte": 3,
-        "astra_torment:torment_warden": 3,
-        "astra_torment:torment_inquisitor": 3,
-        "astra_torment:torment_chains": 3,
-        "astra_torment:torment_harvester": 2,
-        "astra_torment:torment_punisher": 2,
-        "astra_torment:torment_toll": 3
+        "astra_torment:dance_puppet": 1
       }
     },
     {
@@ -62,14 +47,7 @@
         "astra_torment:vengeful_knight": 2,
         "astra_torment:open_the_gates": 3,
         "astra_torment:blood_price": 3,
-        "astra_torment:hall_of_grievances": 2,
-        "astra_torment:grudge": 1,
-        "astra_torment:torment_acolyte": 3,
-        "astra_torment:torment_warden": 3,
-        "astra_torment:torment_harvester": 3,
-        "astra_torment:torment_chains": 3,
-        "astra_torment:torment_colossus": 2,
-        "astra_torment:torment_toll": 3
+        "astra_torment:grudge": 1
       }
     },
     {
@@ -84,15 +62,8 @@
         "astra_torment:witch_light": 3,
         "astra_torment:crow_of_omens": 3,
         "astra_torment:evil_eye": 3,
-        "astra_torment:crones_hut": 2,
         "astra_torment:coven_matron": 2,
-        "astra_torment:brew_of_ill_luck": 1,
-        "astra_torment:torment_acolyte": 3,
-        "astra_torment:torment_collector": 3,
-        "astra_torment:torment_toll": 3,
-        "astra_torment:torment_decision": 3,
-        "astra_torment:torment_temple": 2,
-        "astra_torment:torment_warden": 3
+        "astra_torment:brew_of_ill_luck": 1
       }
     },
     {
@@ -108,15 +79,7 @@
         "astra_torment:death_sentence": 3,
         "astra_torment:headsmans_guard": 3,
         "astra_torment:hooded_brute": 2,
-        "astra_torment:the_scaffold": 2,
-        "astra_torment:the_block": 1,
-        "astra_torment:torment_warden": 3,
-        "astra_torment:torment_inquisitor": 3,
-        "astra_torment:torment_chains": 3,
-        "astra_torment:torment_punisher": 2,
-        "astra_torment:torment_retribution": 2,
-        "astra_torment:torment_acolyte": 3,
-        "astra_torment:torment_toll": 1
+        "astra_torment:the_block": 1
       }
     }
   ]

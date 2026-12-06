@@ -20,8 +20,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:fox_kit",
-        "beyond:will_o_wisp"
+        "beyond:nine_tail_elder",
+        "beyond:lantern_festival"
       ],
       "level_rewards": [
         {
@@ -118,6 +118,14 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:fox_wedding_rain"
       ]
     },
     {
@@ -140,8 +148,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:tea_server",
-        "beyond:whisked_matcha"
+        "beyond:garden_guardian",
+        "beyond:still_pond"
       ],
       "level_rewards": [
         {
@@ -238,6 +246,14 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:still_water"
       ]
     },
     {
@@ -259,8 +275,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:seedling",
-        "beyond:careful_cut"
+        "beyond:grove_elder",
+        "beyond:spring_growth"
       ],
       "level_rewards": [
         {
@@ -357,6 +373,13 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

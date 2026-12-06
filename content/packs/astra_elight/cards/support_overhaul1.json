@@ -1,0 +1,715 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_elight:dawn_cleric",
+   "name": "Dawn Cleric",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal your Nexus 2. Draw 1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "support_of": "astra_elight:champ_elight_aurelian",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:light_of_judgement",
+   "name": "Light of Judgement",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 2
+    }
+   ],
+   "text": "Deal 3 to an enemy. Heal your Nexus 2.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_elight_aurelian",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:high_arbiter",
+   "name": "High Arbiter",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "astra_elight:judgement_keyword"
+   ],
+   "abilities": [
+    {
+     "trigger": "card_drawn",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you draw a card, heal your Nexus 1.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "support_of": "astra_elight:champ_elight_aurelian",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:eternal_verdict",
+   "name": "Eternal Verdict",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 2
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 3
+    }
+   ],
+   "text": "Draw 2. Heal your Nexus 3.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_elight_aurelian",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:oil_bearer",
+   "name": "Oil Bearer",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "astra_elight:anoint"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "support_of": "astra_elight:champ_celestine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:anointing",
+   "name": "Anointing",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff_hand",
+     "cards": "hand_units",
+     "power": 1,
+     "health": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Your units in hand get +1|+1. Draw 1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_celestine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:reliquary_keeper",
+   "name": "Reliquary Keeper",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "astra_elight:anoint"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 0
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Your units in hand get +1|+0.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "support_of": "astra_elight:champ_celestine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:sacred_chrism",
+   "name": "Sacred Chrism",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "buff_hand",
+     "cards": "hand_units",
+     "power": 2,
+     "health": 2
+    }
+   ],
+   "text": "Your units in hand get +2|+2.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_celestine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:shield_novice",
+   "name": "Shield Novice",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "barrier"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar",
+    "knight"
+   ],
+   "support_of": "astra_elight:champ_aldwin",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:blessed_ward",
+   "name": "Blessed Ward",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "barrier",
+     "duration": "round"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally Barrier. Draw 1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_aldwin",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:aegis_captain",
+   "name": "Aegis Captain",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "astra_elight:aegis",
+    "barrier"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies Barrier.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar",
+    "knight"
+   ],
+   "support_of": "astra_elight:champ_aldwin",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:wall_of_light",
+   "name": "Wall of Light",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "barrier",
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "astra_elight:aegis",
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant your allies Barrier and Aegis.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_aldwin",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:wandering_novice",
+   "name": "Wandering Novice",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "astra_elight:vow"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "support_of": "astra_elight:champ_mirabel",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:give_alms",
+   "name": "Give Alms",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "side": "own",
+     "pick": "cheapest"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Discard your cheapest card. Grant your allies +1|+1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_mirabel",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:hermit_saint",
+   "name": "Hermit Saint",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 6,
+   "keywords": [
+    "astra_elight:vow"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: If your hand has 2 or fewer cards, draw 1.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "support_of": "astra_elight:champ_mirabel",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:pilgrimage",
+   "name": "Pilgrimage",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "astra_elight:vow",
+     "duration": "permanent"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant your allies Vow and +1|+1.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_mirabel",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:holy_font_keeper",
+   "name": "Keeper of the Spring",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal your Nexus 3.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "celestial"
+   ],
+   "support_of": "astra_elight:champ_seraphine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:overflowing_grace",
+   "name": "Overflowing Grace",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 4
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Heal your Nexus 4. Draw 1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_seraphine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:seraph_singer",
+   "name": "Seraph Singer",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "you_heal",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you heal your Nexus, deal 1 to the weakest enemy.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "celestial"
+   ],
+   "support_of": "astra_elight:champ_seraphine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:radiant_burst",
+   "name": "Radiant Burst",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    },
+    {
+     "op": "heal",
+     "target": "own_nexus",
+     "amount": 3
+    }
+   ],
+   "text": "Deal 2 to all enemies. Heal your Nexus 3.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_seraphine",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:standard_page",
+   "name": "Standard Page",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "astra_elight:valor"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "support_of": "astra_elight:champ_halvard",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:stand_your_ground",
+   "name": "Stand Your Ground",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "round"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Grant an ally +2|+2 this round. Draw 1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_halvard",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:old_siege_veteran",
+   "name": "Grey Veteran",
+   "type": "unit",
+   "cost": 4,
+   "power": 5,
+   "health": 4,
+   "keywords": [
+    "astra_elight:valor"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Grant attacking allies +1|+0 this round.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "support_of": "astra_elight:champ_halvard",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:unbroken",
+   "name": "Unbroken",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "astra_elight:valor",
+     "duration": "permanent"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant your allies Valor and +1|+1.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "support_of": "astra_elight:champ_halvard",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  }
+ ]
+}

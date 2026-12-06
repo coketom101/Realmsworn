@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:keening_spirit",
-        "beyond:final_lament"
+        "beyond:banshee_queen",
+        "beyond:lament"
       ],
       "level_rewards": [
         {
@@ -119,6 +119,13 @@
       "synergies": [
         "base:syn_death",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -141,8 +148,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:candle_bearer",
-        "beyond:holy_water"
+        "beyond:relic_hunter",
+        "beyond:consecrate"
       ],
       "level_rewards": [
         {
@@ -239,6 +246,13 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_healing"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -261,8 +275,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:carrion_crow",
-        "beyond:peck_the_eyes"
+        "beyond:raven_elder",
+        "beyond:pick_clean"
       ],
       "level_rewards": [
         {
@@ -359,6 +373,13 @@
       "synergies": [
         "base:syn_death",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -381,8 +402,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "beyond:stone_imp",
-        "beyond:turn_to_stone"
+        "beyond:cathedral_warden",
+        "beyond:night_watch"
       ],
       "level_rewards": [
         {
@@ -479,6 +500,13 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

@@ -14,8 +14,8 @@
         "adventures_won": 1
       },
       "support_cards": [
-        "base:cutpurse",
-        "base:light_fingers"
+        "expansion1:fence_queen",
+        "expansion1:clean_sweep"
       ],
       "level_rewards": [
         {
@@ -130,6 +130,10 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "base:grand_heist",
+        "base:ranger"
       ]
     },
     {
@@ -145,8 +149,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:blade_initiate",
-        "base:glinting_cut"
+        "expansion1:lake_blademaster",
+        "expansion1:mirror_blade"
       ],
       "level_rewards": [
         {
@@ -260,6 +264,11 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:shieldbearer",
+        "base:skirmisher",
+        "base:storm_of_edges"
       ]
     },
     {
@@ -275,8 +284,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "base:bellows_hand",
-        "base:stoke"
+        "expansion1:emberforged_giant",
+        "expansion1:white_hot_forge"
       ],
       "level_rewards": [
         {
@@ -390,6 +399,10 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "base:cinder_ram",
+        "base:smith"
       ]
     },
     {
@@ -405,8 +418,8 @@
         "adventures_won": 3
       },
       "support_cards": [
-        "base:seedling_sprite",
-        "base:rot_whisper"
+        "expansion1:thornbloom_guard",
+        "expansion1:blight_wind"
       ],
       "level_rewards": [
         {
@@ -521,6 +534,11 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:heartwood_giant",
+        "base:ranger",
+        "base:verdant_rite"
       ]
     }
   ]

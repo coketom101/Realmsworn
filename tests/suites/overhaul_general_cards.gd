@@ -1,6 +1,7 @@
 extends "res://tests/suite.gd"
 # The overhaul's general reward cards (Phase 2: tools/general_cards_base.py, _exp1, _beyond, _astralab; card field
-# reward_pool) are spread over every bundled pack, each prints a rarity (a few base ones are neutral, no region), and every one of them can be
+# reward_pool) and the champion support cards (tools/support_cards_*.py; card field support_of) are spread over every
+# bundled pack, each prints a rarity (a few base general cards are neutral, no region), and every one of them can be
 # played on a plain board and then survives a round of play (Round End and the next Round Start) without breaking
 # the game.
 
@@ -18,10 +19,10 @@ func _game(d):
 		pl["mana"] = 10
 	return gm
 
-func _pool_cards(d):
+func _pool_cards(d, field = "reward_pool"):
 	var out = []
 	for id in d.cards:
-		if d.cards[id].get("reward_pool", false):
+		if d.cards[id].get(field, false):
 			out.append(id)
 	out.sort()
 	return out
@@ -54,10 +55,20 @@ func test_general_cards_cover_every_pack():
 	completed = true
 
 func test_every_general_card_plays_and_lasts_a_round():
+	_plays_all(runner.bundled_db(), "reward_pool", "general")
+	completed = true
+
+func test_every_champion_support_card_plays_and_lasts_a_round():
 	var d = runner.bundled_db()
+	var cards = _pool_cards(d, "support_of")
+	check(cards.size() >= 4 * 40, "the champions have their support cards (%d)" % cards.size())
+	_plays_all(d, "support_of", "support")
+	completed = true
+
+func _plays_all(d, field, what):
 	var unplayable = []
 	var broken = []
-	for id in _pool_cards(d):
+	for id in _pool_cards(d, field):
 		var gm = _game(d)
 		for i in range(2):
 			gm.summon(0, "base:recruit")
@@ -80,11 +91,13 @@ func test_every_general_card_plays_and_lasts_a_round():
 			var choices = gm.legal_actions(p).filter(func(a): return a["type"] == "choose")
 			if not choices.is_empty():
 				gm.apply(choices[0])
-			else:
-				gm.apply({"type": "pass", "player": p})
+			elif not gm.apply({"type": "pass", "player": p}):
+				# a Volley opens an attack: the blocker confirms no blocks, the attacker goes on
+				var other = gm.legal_actions(p).filter(func(a): return a["type"] != "play")
+				if not other.is_empty():
+					gm.apply(other[0])
 			guard += 1
 		if guard >= 40 or gm.players[0]["nexus"] <= -100:
 			broken.append(id)
-	check(unplayable.is_empty(), "every general card has a legal play on a board of two units a side: " + str(unplayable))
-	check(broken.is_empty(), "every general card lets the round turn over: " + str(broken))
-	completed = true
+	check(unplayable.is_empty(), "every %s card has a legal play on a board of two units a side: %s" % [what, unplayable])
+	check(broken.is_empty(), "every %s card lets the round turn over: %s" % [what, broken])

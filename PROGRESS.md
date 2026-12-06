@@ -2415,6 +2415,37 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
 - Holding a finger on a battle stop (or right-clicking it) opens its preview even when a tap goes straight in (stop buttons carry meta preview_stop; main.zoom_at falls back to AdventureScreens.preview_at). Settings text updated.
 - Champion page Record tab (src/progression/champion_stats.gd, pure): wins, losses, win rate, adventures cleared, Nightmare clears from Progression.record(id)["adventures"] (kept for good), the best adventure (Nightmares first, then difficulty), recent-run numbers from the run history (battles won, damage, biggest hit, fastest win in rounds, last results) and every adventure with its won/lost. A "N wins, M losses" chip sits by the stars. The champion tabs now wrap (HFlowContainer "ChampionTabs") so seven fit on 1024-wide pages.
 - Checks: tests/suites/stop_preview_record.gd; screenshot/scroll_check scenario champion_record; scroll_check 0 problems at 1280x800, 1024x768 and 1733x800 touch.
+## Champion support cards (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- 580 new cards, four for every one of the 145 champions, built on that champion's own engine words, keywords,
+  subtypes and tokens (Fortune, Graft, Reflect, Knot, Foxfire, Venom, Detention, Despair, Awakening...): base 160
+  (tools/support_cards_base.py), Expansion 1 108 (tools/support_cards_exp1.py), Worlds Beyond 240
+  (tools/support_cards_beyond.py), Astralab 72 (tools/support_cards_astralab.py, game only). Each prints
+  `support_of: <champion id>`, so it only shows up in that champion's runs (open card pool above). Every card is on
+  the curve (0.8 floor); triggered draws on repeating triggers keep a once-a-round limit, nothing else is capped.
+- Each champion's `support_cards` (what it brings as a support or duo champion) are now its two best own support
+  cards: tools/support_cards_pick.py (one unit and one other card, rare first, then curve ratio; `--check`). Re-run it
+  after the support card scripts or anything that rewrites champion files (balance_astralab.py, astralab_court.py
+  and the roster batches write their own old picks). Note tools/foes_packs.py reads support_cards for pack foe pools:
+  re-check the enemy deck line (validate_content.py) if it is re-run.
+- Art: low quality OpenAI pictures (base 160 $3.00, Expansion 1 108 $2.09, Worlds Beyond 240 $4.58, Astralab 72),
+  logged in spend_log.csv; display copies in art/cards.
+- Tests: tests/suites/overhaul_general_cards.gd also plays every support card on a plain board (a Volley opens an
+  attack, so the loop confirms blocks); describe.gd names subtype counts.
+
+## Smaller starting decks (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- tools/smaller_decks.py cut all 145 starting decks from 24-40 cards to 20 (122 at exactly 20; 23 keep 21-23 because
+  their champion copies, champion spells and the cards their champion or its level rewards name all stay). Copies of
+  the cards with the most copies go first, generic (shared by many decks) and weaker cards before the champion's own.
+- The 731 cut cards are listed on each champion as `reward_cards`: AdventureRun._pool adds them to the card pool of
+  that champion's runs (main, second or support) and champion_cards_in counts them as its own cards.
+- tools/card_power_pass.py rebuilt the foe copies of the starting decks from the smaller decks (two adventure stops now
+  use base:foe_starter_lio / base:foe_starter_hessa, since the cut starters average over the enemy deck line).
+- Tests that pinned old deck sizes or contents now take 18-23 cards (roster suites, skarn_lio_balance, six_star
+  Kettu); skarn_lio_balance games last past round 6 (was 7); ai_upgrade margin 5 (was 8: 20-card decks leave less
+  room to outplay); take-back test seed 2024 (the first Ashen Road battle ends by round 3-5 now). New suite
+  tests/suites/smaller_decks.gd.
+- Re-run tools/smaller_decks.py (then tools/card_power_pass.py) after anything that rewrites starting decks.
+
 
 ## Gap check fixes: combat tricks, effect gaps, deck view (rules 3, 2026-12-06)
 Thomas asked what players of the genre would expect that is missing; this section builds gaps 3, 4 and 5 of that list

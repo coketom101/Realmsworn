@@ -3939,9 +3939,12 @@ func test_bundled_packs_and_pack_champions():
 		var deck = full.deck_list(full.champions[champ]["starter_deck"])
 		check(deck.size() == 40, "%s deck has the pack's 40 cards" % champ)
 		check(full.constellations.has(champ.replace(":champ_", ":const_")), champ + " has a six-star path")
-	check(full.art_file("astra_elight:elight_aurelian").ends_with(".webp") and FileAccess.file_exists(full.art_file("astra_elight:elight_aurelian")), "art file")
+	# The pack keeps its imported WebP picture; the repainted drop-in picture in art/cards wins (2026-12-06).
+	var pack_pic = full.art_files.get("astra_elight:elight_aurelian", "")
+	check(pack_pic.ends_with(".webp") and FileAccess.file_exists(pack_pic), "art file")
+	check(full.art_file("astra_elight:elight_aurelian").ends_with("astra_elight--elight_aurelian.jpg"), "repainted art wins: " + full.art_file("astra_elight:elight_aurelian"))
 	var CardWidget = load("res://src/ui/card_widget.gd")
-	check(CardWidget.texture(full.art_file("astra_elight:elight_aurelian")) != null, "bundled WebP art loads")
+	check(CardWidget.texture(pack_pic) != null, "bundled WebP art loads")
 	# Malachar levels up after the opponent plays 10 cards.
 	var gm = pack_game(full)
 	var mal = gm.summon(0, "astra_torment:torment_king")

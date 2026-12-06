@@ -1,11 +1,17 @@
 {
- "_about": "The Final Revelation court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (cosmic apocalypse, gold and magenta starlight).",
+ "_about": "The Final Revelation court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (cosmic apocalypse, gold and magenta starlight). The pack's original champion and cards (repainted 2026-12-06 in the game's style, keeping Thomas's characters) come first.",
  "region": "The Final Revelation",
  "prefix": "astra_rev:",
  "style": "paint",
  "theme": "cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars",
  "object_theme": "cosmic apocalypse theme, gold ornament, magenta and violet starlight",
  "champions": {
+  "eternus": {
+   "look": "Eternus the Absolute, an ageless serene cosmic being with pale luminous skin, long flowing platinum hair, glowing golden eyes, ornate gold celestial armour with a glowing magenta gem in the chest and flowing white robes",
+   "forms": {
+    "rev_eternus": "floating with arms spread wide among planets and spiral galaxies, golden rune tablets orbiting him, the sky behind him cracking open with light"
+   }
+  },
   "ilyth": {
    "look": "a serene otherworldly star-mother with deep indigo skin speckled with tiny stars, long flowing hair like a violet nebula and glowing golden eyes, wearing a flowing gown of dark cosmic silk with gold ornaments, cradling a glowing egg",
    "forms": {
@@ -48,6 +54,26 @@
   }
  },
  "cards": {
+  "rev_architect": "a hooded cosmic architect woman in white and gold robes, ribbons of golden light swirling from her hands like blueprints of stars, a violet starry sky",
+  "rev_cataclysm": "a vast golden eye opening in a swirling galaxy above a cracked burning world, beams of light raining down",
+  "rev_champion_spell": "a ritual circle of golden runes on a floating stone stair, and above it the vast serene face of a platinum-haired cosmic being formed from stars and galaxies",
+  "rev_crusader": "a crusader knight in ornate gold and dark steel armour with a white cape, holding a golden sword under a starry violet sky",
+  "rev_disciple": "a robed disciple meditating on a floating stone platform before a glowing golden spiral portal among the stars",
+  "rev_gateway": "a colossal golden ring gateway floating in a cosmic sky of nebulae, light pouring through it onto floating ruins",
+  "rev_guardian": "a knight in dark steel and gold armour holding a huge round golden shield bearing a radiant star seal",
+  "rev_herald": "a colossal winged herald of gold and white light rising from green and gold nebula clouds over a floating city",
+  "rev_hourglass": "a giant golden hourglass with glowing sand between tall stone pillars under a starry sky",
+  "rev_intervention": "a pillar of golden light breaking through magenta storm clouds onto a cracked crimson wasteland",
+  "rev_keeper": "an old white-bearded keeper of time in white and gold robes holding a golden staff topped with a small hourglass",
+  "rev_prayer": "a lone robed figure praying on a cliff before a vast circle of golden light and swirling violet galaxies",
+  "rev_prophet": "a dark-haired prophetess in white robes cupping a small glowing golden seed of light, rings of golden light behind her",
+  "rev_protection": "a radiant golden shield-shaped sigil with a star at its centre floating in violet space",
+  "rev_ritual": "a cloaked figure on a stone stair raising his arms as a vast golden ring of runes and galaxies opens in the sky",
+  "rev_sacrificial": "a golden-armoured guardian kneeling over a war hammer, his armour cracking open with light",
+  "rev_scriptures": "a huge ancient open book with golden pages on violet cloth, light and stars rising out of it",
+  "rev_shatter": "seven golden seals shattering into shards across a violet cosmic sky, a lone figure on a cliff watching",
+  "rev_temple": "a floating golden temple on islands of rock among clouds and nebulae, a beam of light rising from its centre",
+  "rev_time": "a swirling vortex of golden clockwork rings and galaxies bending around a blazing star at its centre",
   "star_seed": "a small glowing cosmic seed pod with tiny stars swirling inside it, floating in darkness",
   "nebula_larva": "a small translucent larva creature made of violet nebula gas with tiny stars inside it",
   "comet_hatchling": "a baby creature with a comet's blazing tail hatching from a glowing golden egg",

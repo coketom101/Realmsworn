@@ -1,8 +1,9 @@
 extends SceneTree
 # Dev tool: screenshots of the real Cards library, one per Worlds Beyond set (and the boss loot), to check by eye that
 # every themed picture lands on its own card in game.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/art/themed_cards_shot.gd -- <out dir> [card width]
-const SETS = ["The Starfall", "The Moonward Isles", "Hikari Academy", "The Ashfall Frontier", "The Gaslit Veil",
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/art/themed_cards_shot.gd -- <out dir> [card width] [region...]
+# Regions after the card width replace the default list (e.g. "Reign of Torment" for the Astralab packs).
+var SETS = ["The Starfall", "The Moonward Isles", "Hikari Academy", "The Ashfall Frontier", "The Gaslit Veil",
 	"The Gilded Necropolis", "loot"]
 
 var ui
@@ -17,6 +18,8 @@ func _initialize():
 		out_dir = args[0]
 	if args.size() > 1:
 		card_w = int(args[1])
+	if args.size() > 2:
+		SETS = args.slice(2)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0
 	DisplayServer.window_set_size(Vector2i(1600, 1000))

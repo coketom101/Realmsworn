@@ -1949,3 +1949,14 @@ Thomas asked for the game to update itself instead of him downloading each versi
   downloaded, matched SHA256SUMS and unpacked in the cloud.
 - Keep the `--apply-update <folder> <pid>` arguments the same in every version (the version being installed runs
   them), and keep the release asset names and SHA256SUMS.txt (tests/test_updater_release.py).
+
+## Astralab champions repainted (2026-12-06)
+Thomas: Malachar, Aurelian and Eternus (his three Astralab packs) still used the pictures from the import. All 58 of their
+cards (champion forms, champion spells, followers, spells, landmarks) now have repainted pictures in the game's style in
+art/cards, from themed looks in tools/art/themed_looks/astra_*.json that keep each character's look from his originals
+(Malachar: ashen skin, silver hair, red eyes, spiked crown; Aurelian: bearded paladin king in white and gold; Eternus:
+platinum-haired cosmic being in gold). The final forms (_l3) were redone to match. The drop-in picture wins over the
+pack's images/*.webp, which stay (re-imports and the phone/import tests use them). make_art_list.py now lists a card that
+has a pack image when a themed look repaints it. tests/test_themed_art.py checks every original Astralab card has a look
+and a picture. tools/art/themed_cards_shot.gd takes region names after the card width. Cost $2.19 (61 pictures).
+The 15 court champions (PR 109) were already in style. The .astrapack exports still carry Thomas's original pictures.

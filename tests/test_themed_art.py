@@ -51,7 +51,8 @@ def test_every_beyond_and_loot_picture_has_a_themed_look():
 
 
 def test_themed_looks_name_only_real_content():
-    ids = {c["id"] for c in _entries("content/*/cards/*.json", "cards") + _entries("content/packs/*/cards/*.json", "cards")}
+    ids = {c["id"] for c in _entries("content/*/cards/*.json", "cards") + _entries("content/packs/*/cards/*.json", "cards")
+           + _entries("content/packs/*/cards.json", "cards")}
     ids |= {r["id"] for r in _entries("content/*/relics/*.json", "relics") + _entries("content/packs/*/relics/*.json", "relics")}
     ids |= {p["id"] for p in _entries("content/*/powers/*.json", "powers") + _entries("content/packs/*/powers/*.json", "powers")}
     for path in ["content/base/cards.json", "content/base/relics.json"]:
@@ -96,3 +97,16 @@ def test_openai_batch_dry_run_skips_pictures_already_in_the_ledger(tmp_path):
                           str(tmp_path / "out"), "--ledger", str(ledger), "--cap", "1", "--dry-run"],
                          capture_output=True, text=True, check=True).stdout
     assert "1 to make (1 already in the ledger)" in out and "beyond:ixa_2" in out and "$0.04" in out
+
+
+def test_astralab_imported_art_is_repainted():
+    """Thomas's three Astralab champions and their cards came in with the pictures of the import; since 2026-12-06 each
+    has a themed look and a repainted picture in art/cards (it wins over the pack's own images/*.webp)."""
+    m = _themed()
+    rows = _art_list()
+    cards = [c["id"] for c in _entries("content/packs/astra_*/cards.json", "cards") if _real(c["id"])]
+    assert len(cards) >= 58
+    for cid in cards:
+        assert cid in m.THEMED, cid
+        assert cid in rows, cid
+        assert os.path.exists(os.path.join(ROOT, "art", "cards", cid.replace(":", "--") + ".jpg")), cid

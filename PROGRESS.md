@@ -2445,6 +2445,23 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
   room to outplay); take-back test seed 2024 (the first Ashen Road battle ends by round 3-5 now). New suite
   tests/suites/smaller_decks.gd.
 - Re-run tools/smaller_decks.py (then tools/card_power_pass.py) after anything that rewrites starting decks.
+## Move saves between PC and phone (2026-12-06, thread "Move saves between PC and phone")
+- Settings > Saves (src/ui/saves_tab.gd) exports the whole profile in use: the profile, the adventure in progress
+  (mid-battle too), match history and run history. "Save to file" writes realmsworn-save-<date>.json (system file
+  picker on Android, as Packs > Browse); "Copy as code" puts the same save on the clipboard as `RWSAVE1.` + base64 of
+  the gzipped JSON (a fresh profile is about 2 KB). "Open a save file" / "Paste code" read one back.
+- src/save/save_transfer.gd (no UI, tested): bundle/to_text/to_code; read() treats imports as untrusted (size cap
+  32 MB, format and versions, newer saves refused with "update this copy first", every profile part the game reads
+  as a dictionary or list, champions/currencies/adventure records, the run's status/deck/powers/relics, history
+  entries), then SaveSystem.migrate brings old profile versions up. Nothing is written until the player confirms on
+  a summary (champions levelled, adventures won, battles, adventure in progress, packs this device lacks).
+- apply() backs up this device's files to <save root>/import_backups/<profile>_<time>/ first (newest 5 kept), keeps
+  the device's display/sound/accessibility/controls/updates settings unless the box is unticked (gameplay settings
+  come with the save), notes profile["imported"], and main.use_profile reloads everything. "Undo last import" puts
+  the newest backup back. A sandbox save only imports into the sandbox.
+- Tests: tests/suites/save_transfer.gd (round trips by file and code, wrapped codes, 20 kinds of damaged or newer
+  saves, migration, sandbox rule, backups capped, undo, and the Settings tab end to end).
+
 
 
 ## Gap check fixes: combat tricks, effect gaps, deck view (rules 3, 2026-12-06)

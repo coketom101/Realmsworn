@@ -376,6 +376,11 @@
 - The star power rewrite (tools/star_rewrite.py, another thread) lands separately; re-check each champion's kit
   for repeats once it merges.
 
+## Save export on Android (2026-12-06)
+- Settings > Saves > Save to file on Android uses the system "create document" picker and writes to the content://
+  path it returns. Reading such paths works (Packs > Browse), writing has not been tried on a real phone yet. If it
+  fails, the tab says so and Copy as code moves the same save through the clipboard.
+
 ## Gap check fixes (rules 3, 2026-12-06)
 - From rules 3 these older notes no longer hold for new battles: equipment can be removed by effects (op unequip),
   summon can place landmarks, spell copies keep every target, and the winner is checked between triggers. Battles

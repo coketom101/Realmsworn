@@ -119,6 +119,13 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "expansion1:change_of_tempo",
+        "expansion1:crowds_roar"
       ]
     },
     {
@@ -239,6 +246,13 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "expansion1:harvest_feast",
+        "expansion1:hoarfrost_shepherd"
       ]
     }
   ]

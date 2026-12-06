@@ -129,6 +129,12 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:arena_champion",
+        "base:bolt",
+        "base:duelist",
+        "base:riposte"
       ]
     },
     {
@@ -259,6 +265,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:gluttonous_grub",
+        "base:hive_tyrant",
+        "base:marsh_imp",
+        "base:shieldbearer"
       ]
     },
     {
@@ -389,6 +401,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:knight_errant",
+        "base:shieldbearer",
+        "base:veil_squire"
       ]
     },
     {
@@ -519,6 +537,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "base:duelist",
+        "base:garrison_commander",
+        "base:shieldbearer",
+        "base:skirmisher"
       ]
     }
   ]

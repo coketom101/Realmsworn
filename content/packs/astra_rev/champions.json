@@ -114,6 +114,21 @@
       "synergies": [
         "base:syn_giants",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "astra_rev:rev_architect",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_crusader",
+        "astra_rev:rev_gateway",
+        "astra_rev:rev_herald",
+        "astra_rev:rev_hourglass",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_ritual",
+        "astra_rev:rev_sacrificial",
+        "astra_rev:rev_scriptures",
+        "astra_rev:rev_shatter",
+        "astra_rev:rev_temple",
+        "astra_rev:rev_time"
       ]
     }
   ],

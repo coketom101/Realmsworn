@@ -118,6 +118,14 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:fox_wedding_rain"
       ]
     },
     {
@@ -238,6 +246,14 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:still_water"
       ]
     },
     {
@@ -357,6 +373,13 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

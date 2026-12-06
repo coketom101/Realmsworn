@@ -128,6 +128,13 @@
       "synergies": [
         "base:syn_healing",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:hearth_guard",
+        "base:herbwife",
+        "base:scalding_draught",
+        "base:tidewell_rite",
+        "base:village_lookout"
       ]
     },
     {
@@ -258,6 +265,11 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:homecoming_feast",
+        "base:lantern_ghost",
+        "base:pearl_diver"
       ]
     },
     {
@@ -390,6 +402,12 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:barnacle_brute",
+        "base:barnacled_abbot",
+        "base:low_tide_prayer",
+        "base:salvage_the_wreck"
       ]
     }
   ]

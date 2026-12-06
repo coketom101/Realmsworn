@@ -119,6 +119,13 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:recruit",
+        "base:shieldbearer",
+        "expansion1:deckhand_twins",
+        "expansion1:fishers_gamble",
+        "expansion1:sheepshank_snare"
       ]
     },
     {
@@ -239,6 +246,13 @@
       "synergies": [
         "base:syn_evasion",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "expansion1:curtain_call",
+        "expansion1:mask_maker"
       ]
     }
   ]

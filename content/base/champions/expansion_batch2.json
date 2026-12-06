@@ -116,6 +116,11 @@
       "synergies": [
         "base:syn_landmarks",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:archive",
+        "base:stonewright",
+        "base:war_drum"
       ]
     },
     {
@@ -233,6 +238,11 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:cinder_scholar",
+        "base:feed_the_flame",
+        "base:rubble_golem"
       ]
     },
     {
@@ -351,6 +361,11 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:read_the_heavens",
+        "base:spark"
       ]
     },
     {
@@ -468,6 +483,12 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:burrow_warren",
+        "base:shared_supper",
+        "base:swarming_bite",
+        "base:warren_matriarch"
       ]
     }
   ]

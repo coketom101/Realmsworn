@@ -119,6 +119,14 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll",
+        "beyond:seize_the_granary"
       ]
     },
     {
@@ -239,6 +247,13 @@
       "synergies": [
         "base:syn_death",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -359,6 +374,13 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:recruit",
+        "base:shieldbearer",
+        "base:troll"
       ]
     }
   ]

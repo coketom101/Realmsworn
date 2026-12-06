@@ -118,6 +118,14 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:hibernate",
+        "base:oath_of_the_pass",
+        "base:pass_collapse",
+        "base:stand_together",
+        "base:watchfire_cairn"
       ]
     },
     {
@@ -248,6 +256,12 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_spells"
+      ],
+      "reward_cards": [
+        "base:constellation_seer",
+        "base:dawnbell_disciple",
+        "base:duelist",
+        "base:long_shadow"
       ]
     },
     {
@@ -379,6 +393,13 @@
       "synergies": [
         "base:syn_giants",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:glacier_ox",
+        "base:quake_stride",
+        "base:reedback_colossus",
+        "base:shellback_hermit",
+        "base:stonebloom"
       ]
     }
   ]

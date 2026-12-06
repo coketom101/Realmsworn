@@ -114,6 +114,18 @@
       "synergies": [
         "base:syn_healing",
         "base:syn_spells"
+      ],
+      "reward_cards": [
+        "astra_elight:elight_arbiter",
+        "astra_elight:elight_blade",
+        "astra_elight:elight_cathedral",
+        "astra_elight:elight_final",
+        "astra_elight:elight_herald",
+        "astra_elight:elight_light",
+        "astra_elight:elight_mark",
+        "astra_elight:elight_protection",
+        "astra_elight:elight_sacrifice",
+        "astra_elight:elight_throne"
       ]
     }
   ],

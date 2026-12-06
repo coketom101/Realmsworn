@@ -119,6 +119,17 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_healing"
+      ],
+      "reward_cards": [
+        "astra_elight:elight_arbiter",
+        "astra_elight:elight_divine_blessing",
+        "astra_elight:elight_herald",
+        "astra_elight:elight_initiate",
+        "astra_elight:elight_light",
+        "astra_elight:elight_oracle",
+        "astra_elight:elight_shield",
+        "astra_elight:grand_reliquary",
+        "astra_elight:templar_of_the_vigil"
       ]
     },
     {
@@ -239,6 +250,16 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "astra_elight:aegis_rampart",
+        "astra_elight:elight_blade",
+        "astra_elight:elight_divine_blessing",
+        "astra_elight:elight_initiate",
+        "astra_elight:elight_inquisitor",
+        "astra_elight:elight_mark",
+        "astra_elight:elight_protection",
+        "astra_elight:elight_shield"
       ]
     },
     {
@@ -359,6 +380,16 @@
       "synergies": [
         "base:syn_healing",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "astra_elight:elight_blade",
+        "astra_elight:elight_divine_blessing",
+        "astra_elight:elight_initiate",
+        "astra_elight:elight_inquisitor",
+        "astra_elight:elight_mark",
+        "astra_elight:elight_shield",
+        "astra_elight:hospice_of_mercy",
+        "astra_elight:last_coin"
       ]
     },
     {
@@ -479,6 +510,16 @@
       "synergies": [
         "base:syn_healing",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_elight:elight_final",
+        "astra_elight:elight_herald",
+        "astra_elight:elight_initiate",
+        "astra_elight:elight_light",
+        "astra_elight:elight_oracle",
+        "astra_elight:elight_retribution",
+        "astra_elight:elight_shield",
+        "astra_elight:overflowing_chalice"
       ]
     },
     {
@@ -599,6 +640,16 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "astra_elight:elight_blade",
+        "astra_elight:elight_herald",
+        "astra_elight:elight_initiate",
+        "astra_elight:elight_inquisitor",
+        "astra_elight:elight_mark",
+        "astra_elight:elight_shield",
+        "astra_elight:grim_standard",
+        "astra_elight:unbroken_line"
       ]
     }
   ]

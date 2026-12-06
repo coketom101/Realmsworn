@@ -131,6 +131,12 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:greyhollow_sentinel",
+        "base:shieldbearer",
+        "base:skirmisher"
       ]
     },
     {
@@ -262,6 +268,12 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:greyhollow_sentinel",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -393,6 +405,12 @@
       "synergies": [
         "base:syn_equipment",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "base:leech",
+        "base:moth",
+        "base:steppe_hound",
+        "expansion1:hundred_branch_tree"
       ]
     }
   ]

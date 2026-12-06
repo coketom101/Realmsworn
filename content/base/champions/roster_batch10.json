@@ -131,6 +131,12 @@
         "base:syn_swarm",
         "base:syn_empower",
         "base:syn_death"
+      ],
+      "reward_cards": [
+        "base:duelist",
+        "base:key_change",
+        "base:shieldbearer",
+        "base:troll"
       ]
     },
     {
@@ -262,6 +268,12 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:copper_rod",
+        "base:lamp_warden",
+        "base:oathstone_golem",
+        "base:ward"
       ]
     }
   ]

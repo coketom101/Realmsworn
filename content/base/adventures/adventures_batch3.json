@@ -8772,7 +8772,7 @@
               "base:boss_forge_sovereign"
             ],
             "personality": "equipment",
-            "deck": "base:starter_hessa",
+            "deck": "base:foe_starter_hessa",
             "gems": 2
           },
           "reward": {
@@ -8880,7 +8880,7 @@
           "name": "Slag Crawlers",
           "description": "They live in the cooling slag.",
           "enemy": {
-            "deck": "base:starter_hessa",
+            "deck": "base:foe_starter_hessa",
             "personality": "midrange",
             "powers": [],
             "nexus": 11
@@ -9132,7 +9132,7 @@
           "name": "The Iron Bride",
           "description": "Mid-boss: a forged guardian, wed to the forge. Beat it for a champion item and a power.",
           "enemy": {
-            "deck": "base:starter_hessa",
+            "deck": "base:foe_starter_hessa",
             "nexus": 13,
             "powers": [
               "base:boss_pass_warden"

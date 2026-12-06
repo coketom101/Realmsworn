@@ -130,6 +130,12 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_spells"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:duelist",
+        "base:scribe",
+        "base:troll"
       ]
     },
     {
@@ -265,6 +271,12 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "base:greyhollow_sentinel",
+        "base:reef_runner",
+        "base:shieldbearer",
+        "expansion1:call_of_the_twins"
       ]
     },
     {
@@ -396,6 +408,13 @@
       "synergies": [
         "base:syn_spells",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "base:bolt",
+        "base:scribe",
+        "base:troll",
+        "expansion1:ash_seal",
+        "expansion1:doorframe_golem"
       ]
     }
   ]

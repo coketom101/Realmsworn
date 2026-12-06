@@ -130,6 +130,10 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "base:grand_heist",
+        "base:ranger"
       ]
     },
     {
@@ -260,6 +264,11 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "base:shieldbearer",
+        "base:skirmisher",
+        "base:storm_of_edges"
       ]
     },
     {
@@ -390,6 +399,10 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "base:cinder_ram",
+        "base:smith"
       ]
     },
     {
@@ -521,6 +534,11 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:heartwood_giant",
+        "base:ranger",
+        "base:verdant_rite"
       ]
     }
   ]

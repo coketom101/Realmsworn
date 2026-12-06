@@ -118,6 +118,16 @@
       "synergies": [
         "base:syn_giants",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "astra_rev:cradle_of_stars",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_disciple",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_scriptures"
       ]
     },
     {
@@ -237,6 +247,16 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:grey_rain",
+        "astra_rev:hall_of_ash",
+        "astra_rev:rev_crusader",
+        "astra_rev:rev_disciple",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_sacrificial"
       ]
     },
     {
@@ -357,6 +377,17 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:dusk_bell",
+        "astra_rev:endtimes_titan",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_prayer",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_sacrificial"
       ]
     },
     {
@@ -477,6 +508,16 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:mirror_pool",
+        "astra_rev:rev_disciple",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_keeper",
+        "astra_rev:rev_prayer",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_sacrificial",
+        "astra_rev:rev_scriptures"
       ]
     },
     {
@@ -597,6 +638,17 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "astra_rev:monolith_of_nothing",
+        "astra_rev:rev_cataclysm",
+        "astra_rev:rev_guardian",
+        "astra_rev:rev_intervention",
+        "astra_rev:rev_prayer",
+        "astra_rev:rev_protection",
+        "astra_rev:rev_scriptures",
+        "astra_rev:rev_time",
+        "astra_rev:the_last_star"
       ]
     }
   ]

@@ -119,6 +119,16 @@
       "synergies": [
         "base:syn_discard",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "astra_torment:hall_of_lament",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_collector",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_throne",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     },
     {
@@ -239,6 +249,16 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_harvester",
+        "astra_torment:torment_inquisitor",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden",
+        "astra_torment:velvet_curtain"
       ]
     },
     {
@@ -359,6 +379,15 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:hall_of_grievances",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_colossus",
+        "astra_torment:torment_harvester",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     },
     {
@@ -479,6 +508,15 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:crones_hut",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_collector",
+        "astra_torment:torment_decision",
+        "astra_torment:torment_temple",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     },
     {
@@ -598,6 +636,16 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "astra_torment:the_scaffold",
+        "astra_torment:torment_acolyte",
+        "astra_torment:torment_chains",
+        "astra_torment:torment_inquisitor",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_retribution",
+        "astra_torment:torment_toll",
+        "astra_torment:torment_warden"
       ]
     }
   ]

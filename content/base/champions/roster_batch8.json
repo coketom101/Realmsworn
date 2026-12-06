@@ -131,6 +131,12 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_healing"
+      ],
+      "reward_cards": [
+        "base:bleed_them_dry",
+        "base:last_stand_berserker",
+        "base:ledger_of_years",
+        "base:leech"
       ]
     },
     {
@@ -262,6 +268,13 @@
       "synergies": [
         "base:syn_evasion",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:barrow_wight",
+        "base:herd_the_nightmares",
+        "base:mire_lurker",
+        "base:nightmare_foal",
+        "base:troll"
       ]
     },
     {
@@ -393,6 +406,14 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "base:barnacle_brute",
+        "base:heap_of_heirlooms",
+        "base:interest_due",
+        "base:oathstone_golem",
+        "base:raid_the_hold",
+        "base:troll"
       ]
     },
     {
@@ -522,6 +543,12 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_spells"
+      ],
+      "reward_cards": [
+        "base:brass_mite",
+        "base:fray_the_edges",
+        "base:tapestry_golem",
+        "base:wild_conjuring"
       ]
     }
   ]

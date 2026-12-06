@@ -114,6 +114,18 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "astra_torment:torment_colossus",
+        "astra_torment:torment_eternal",
+        "astra_torment:torment_harvester",
+        "astra_torment:torment_inquisitor",
+        "astra_torment:torment_punisher",
+        "astra_torment:torment_retribution",
+        "astra_torment:torment_silence",
+        "astra_torment:torment_temple",
+        "astra_torment:torment_throne",
+        "astra_torment:torment_toll"
       ]
     }
   ],

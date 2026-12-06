@@ -130,6 +130,11 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:recruit",
+        "base:troll",
+        "expansion1:steppe_outrider"
       ]
     },
     {
@@ -261,6 +266,13 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "base:greyhollow_sentinel",
+        "base:shieldbearer",
+        "base:troll",
+        "expansion1:bounty_collector",
+        "expansion1:dead_or_alive"
       ]
     },
     {
@@ -392,6 +404,12 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "base:duelist",
+        "base:scribe",
+        "base:troll",
+        "expansion1:clockspring"
       ]
     }
   ]

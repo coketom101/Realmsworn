@@ -15,11 +15,8 @@
         "beyond:wailing_wraith": 2,
         "beyond:lonely_moor": 1,
         "beyond:keening_night": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -36,11 +33,8 @@
         "beyond:witch_finder": 2,
         "beyond:moorside_chapel": 1,
         "beyond:rite_of_exorcism": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -57,11 +51,8 @@
         "beyond:crow_swarm": 2,
         "beyond:rookery": 1,
         "beyond:unkindness_of_ravens": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     },
     {
@@ -78,11 +69,8 @@
         "beyond:bell_tower_guardian": 2,
         "beyond:cathedral_roof": 1,
         "beyond:dawn_of_stone": 1,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
-        "base:duelist": 3,
-        "base:troll": 2,
-        "base:bolt": 3
+        "base:shieldbearer": 1,
+        "base:duelist": 1
       }
     }
   ]

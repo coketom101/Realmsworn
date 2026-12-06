@@ -1388,6 +1388,12 @@ func _pool(kind, pool_name):
 			var of = str(db.cards[id].get("support_of", ""))
 			if not seen.has(id) and (of == "" or mine.has(of)):
 				out.append(id)
+				seen[id] = true
+		# cards cut from a champion's starting deck ("reward_cards", tools/smaller_decks.py) come back as its rewards
+		for id in _champion_reward_cards():
+			if not seen.has(id):
+				out.append(id)
+				seen[id] = true
 		return out
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
 		# Powers marked "universal" join every adventure's power pool (packs' powers too).
@@ -1415,10 +1421,22 @@ func _open_cards() -> Array:
 		_open_card_ids = ids
 	return _open_card_ids
 
-# The run champions' own cards ("support_of") among offer candidates.
+# The run champions' own cards ("support_of", and the "reward_cards" cut from their starting decks) among offer
+# candidates.
 func champion_cards_in(ids) -> Array:
 	var mine = run_champions()
-	return ids.filter(func(id): return db.cards.has(id) and mine.has(str(db.cards[id].get("support_of", ""))))
+	var cut = _champion_reward_cards()
+	return ids.filter(func(id): return db.cards.has(id) and (mine.has(str(db.cards[id].get("support_of", ""))) or cut.has(id)))
+
+# Cards cut from the run champions' starting decks (champion field "reward_cards").
+func _champion_reward_cards() -> Array:
+	var out = []
+	for champ in run_champions():
+		if db.champions.has(champ):
+			for id in db.champions[champ].get("reward_cards", []):
+				if db.cards.has(id) and not out.has(id):
+					out.append(id)
+	return out
 
 # ---------- power rules: champion powers, prerequisites, exclusions, weights, stacking ----------
 # Power fields (all optional): champion / champions (only offered when one of them is your champion or a support),

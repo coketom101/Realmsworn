@@ -16,7 +16,12 @@ Music (2026-12-05, region music batch): phones also get smaller music. Every .og
 as mono Ogg Vorbis at PHONE_MUSIC_KBPS (needs ffmpeg with libvorbis; the build stops without it, because the full
 music would push the APK past 100 MB). PHONE_MUSIC=keep in the environment skips it.
 
-Usage: python tools/android/stage_project.py <stage dir> [project dir]
+Phone art as a separate download (2026-12-06): with --split-art the staged export_presets.cfg leaves every art
+folder except the keyword icons (KEEP_IN_APK) out of the Android preset, and art_id() names the phone pictures
+(written to <stage>/build_art_id.txt). build_apk.sh then packs them into realmsworn-<version>-phone-art.pck with
+tools/android/make_art_pack.gd and writes res://art_pack.json for src/content/art_pack.gd.
+
+Usage: python tools/android/stage_project.py <stage dir> [project dir] [--full-art] [--split-art]
 """
 import os
 import shutil
@@ -36,6 +41,8 @@ LOSSLESS_KINDS = {"keywords"}
 MOBILE_WIDTH = {"cards": 240, "relics": 256, "powers": 176, "items": 288, "adventures": 960, "backgrounds": 1280}
 WEBP_QUALITY = 65          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
+# Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).
+KEEP_IN_APK = {"keywords"}
 
 
 def import_text(kind):
@@ -113,6 +120,56 @@ def shrink_music(stage_dir):
     return count, before, after
 
 
+def art_id(project_dir):
+    """A name for the phone pictures: changes when an art file, the phone sizes or the import settings change
+    (the same art built twice gets the same id, so phones don't download it again after an update)."""
+    import hashlib
+    h = hashlib.sha256()
+    h.update(repr((sorted(MOBILE_WIDTH.items()), WEBP_QUALITY, TEXTURE_IMPORT, sorted(LOSSLESS_KINDS),
+                   sorted(KEEP_IN_APK))).encode())
+    art = os.path.join(os.path.abspath(project_dir), "art")
+    for folder, dirs, files in os.walk(art):
+        dirs.sort()
+        kind = os.path.basename(folder)
+        if kind in KEEP_IN_APK:
+            continue
+        for f in sorted(files):
+            if os.path.splitext(f)[1].lower() not in PICTURE_EXTS:
+                continue
+            path = os.path.join(folder, f)
+            h.update(os.path.relpath(path, art).replace(os.sep, "/").encode() + b"\0")
+            with open(path, "rb") as fh:
+                h.update(hashlib.sha256(fh.read()).digest())
+    return h.hexdigest()
+
+
+def split_art(stage_dir):
+    """Leaves the art folders (except KEEP_IN_APK) out of the staged Android preset. Returns the kinds left out."""
+    import re
+    art = os.path.join(stage_dir, "art")
+    kinds = sorted(d for d in os.listdir(art) if os.path.isdir(os.path.join(art, d)) and d not in KEEP_IN_APK) \
+        if os.path.isdir(art) else []
+    path = os.path.join(stage_dir, "export_presets.cfg")
+    with open(path) as fh:
+        text = fh.read()
+    blocks = re.split(r"(?m)^(?=\[preset\.\d+\]\s*$)", text)
+    done = False
+    for i, block in enumerate(blocks):
+        if not re.search(r'(?m)^name="Android"\s*$', block):
+            continue
+        extra = ", ".join("art/%s/*" % k for k in kinds)
+        def add(m):
+            old = m.group(1)
+            return 'exclude_filter="%s"' % (old + (", " if old else "") + extra)
+        blocks[i], n = re.subn(r'(?m)^exclude_filter="(.*)"$', add, block, count=1)
+        done = n == 1
+    if not done:
+        sys.exit("stage_project.py: no Android preset with an exclude_filter in export_presets.cfg")
+    with open(path, "w", newline="\n") as fh:
+        fh.write("".join(blocks))
+    return kinds
+
+
 def stage(stage_dir, project_dir, shrink=False):
     project_dir = os.path.abspath(project_dir)
     stage_dir = os.path.abspath(stage_dir)
@@ -158,3 +215,8 @@ if __name__ == "__main__":
     project = args[1] if len(args) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     n = stage(args[0], project, shrink="--full-art" not in sys.argv)
     print("Staged the project in %s (%d pictures imported as textures)" % (sys.argv[1], n))
+    if "--split-art" in sys.argv:
+        kinds = split_art(args[0])
+        with open(os.path.join(args[0], "build_art_id.txt"), "w") as fh:
+            fh.write(art_id(project))
+        print("Art left out of the APK for the art pack: %s" % ", ".join(kinds))

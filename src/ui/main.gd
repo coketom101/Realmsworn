@@ -60,6 +60,8 @@ const SMOKE_TEST_ARG = "--smoke-test"   # SmokeTest.ARG (a test keeps them equal
 const Backgrounds = preload("res://src/content/backgrounds.gd")
 const Backdrop = preload("res://src/ui/backdrop.gd")
 const CentreLine = preload("res://src/ui/centre_line.gd")
+const ArtPack = preload("res://src/content/art_pack.gd")
+const ArtDownload = preload("res://src/ui/art_download.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -155,6 +157,8 @@ var battle_config = {}    # last battle started outside an adventure, for "Play 
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
+var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
+var art_offer_hidden = false   # "Later" on the main menu's card art panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
 
@@ -163,6 +167,7 @@ func _ready():
 	# (only for the real save folders; tests point save_root/packs_root elsewhere).
 	if save_root == "user://profiles" and packs_root == "user://packs":
 		UserDirMigration.migrate(UserDirMigration.old_dir(), OS.get_user_data_dir())
+		ArtPack.mount_installed()   # phones: the card art pack downloaded beside the APK
 	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
 	touch_input = TouchInput.new()
@@ -212,6 +217,27 @@ func _ready():
 	show_menu()
 	if _smoke_test_wanted():
 		_smoke_test.call_deferred()
+
+# ---------- phone card art (src/content/art_pack.gd) ----------
+func start_art_download() -> bool:
+	if art_download == null:
+		art_download = ArtDownload.new()
+		add_child(art_download)
+		art_download.finished.connect(_on_art_installed)
+	return art_download.start()
+
+func install_art_file(path) -> Dictionary:
+	var done = ArtPack.install(path)
+	_on_art_installed(done["ok"], "Card art installed." if done["ok"] else str(done["error"]))
+	return done
+
+func _on_art_installed(ok, text):
+	if ok:
+		CardWidget.clear_art_cache()
+		CardWidget._stamps.clear()
+	message = text
+	if screen == "menu":
+		show_menu()
 
 # Exported-build check: `Realmsworn.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
 func _smoke_test():

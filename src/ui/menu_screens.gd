@@ -186,6 +186,8 @@ func show_menu():
 				sub_item.name = "Menu_" + kid["key"]
 				sub_item.add_theme_font_size_override("font_size", 17)
 				sub_item.custom_minimum_size.y = 28
+	if wants_art_offer():
+		_art_offer(page)
 	if saved != null:
 		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
 		ab.name = "AbandonRun"
@@ -2354,6 +2356,81 @@ func _tutorial_offer(page):
 	v.add_child(row)
 	UITheme.primary(ui._add_button(row, "Start tutorial", ui.start_guided_tutorial)).name = "StartTutorial"
 	ui._add_button(row, "Skip", ui.skip_guided_tutorial).name = "SkipTutorialOffer"
+
+# ---------- phone card art (src/content/art_pack.gd) ----------
+# Phones download the card pictures separately; until they are in, the main menu offers them (top right).
+func wants_art_offer() -> bool:
+	var downloading = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
+	return downloading or (ui.ArtPack.status() in ["missing", "outdated"] and not ui.art_offer_hidden)
+
+func _art_offer(page):
+	var panel = PanelContainer.new()
+	panel.name = "ArtOffer"
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
+	panel.position = Vector2(680, 18)
+	panel.custom_minimum_size.x = 540
+	panel.z_index = 5
+	page.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	var outdated = ui.ArtPack.status() == "outdated"
+	UITheme.heading(ui._add_label(v, "NEW CARD ART" if outdated else "CARD ART", 14), 14, UITheme.GOLD, 3, 700)
+	var dl = ui.art_download
+	if dl != null and (dl.busy or dl.installing):
+		var text = ui._add_label(v, dl.status_text(), 14)
+		text.name = "ArtStatus"
+		var bar = ProgressBar.new()
+		bar.name = "ArtProgress"
+		bar.custom_minimum_size = Vector2(0, 14)
+		bar.show_percentage = false
+		bar.max_value = 1.0
+		bar.value = dl.progress()
+		v.add_child(bar)
+		var cancel = ui._add_button(v, "Cancel", func():
+			dl.cancel()
+			show_menu())
+		cancel.name = "ArtCancel"
+		cancel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		var timer = Timer.new()
+		timer.wait_time = 0.25
+		timer.autostart = true
+		timer.timeout.connect(func():
+			text.text = dl.status_text()
+			bar.value = dl.progress())
+		panel.add_child(timer)
+		return
+	ui._add_label(v, ("This version has new card pictures (%s). Your current ones stay until you update." if outdated else
+		"Card pictures are a separate download (%s) so the app stays small. Until then cards show drawn art.") % ui.ArtPack.size_text(), 14)
+	if dl != null and dl.last_error != "":
+		ui._add_label(v, dl.last_error, 13, Color(1.0, 0.6, 0.55)).name = "ArtError"
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	UITheme.primary(ui._add_button(row, "Download (%s)" % ui.ArtPack.size_text(), func():
+		ui.start_art_download()
+		show_menu())).name = "ArtDownload"
+	ui._add_button(row, "Install from file", _pick_art_file).name = "ArtFromFile"
+	ui._add_button(row, "Later", func():
+		ui.art_offer_hidden = true
+		show_menu()).name = "ArtLater"
+
+# Offline install: the .pck from the release page, picked with the system file picker.
+func _pick_art_file():
+	var dialog = FileDialog.new()
+	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	dialog.access = FileDialog.ACCESS_FILESYSTEM
+	dialog.filters = PackedStringArray(["*.pck ; Card art"])
+	dialog.title = "Choose %s" % ui.ArtPack.file_name()
+	if OS.has_feature("android"):
+		dialog.use_native_dialog = true   # the system file picker; it hands back a content:// path FileAccess can read
+	dialog.size = Vector2i(900, 600)
+	dialog.file_selected.connect(func(path):
+		dialog.queue_free()
+		ui.install_art_file(path))
+	dialog.canceled.connect(func(): dialog.queue_free())
+	ui.add_child(dialog)
+	dialog.popup_centered()
 
 func show_tutorials():
 	ui.screen = "tutorials"

@@ -308,3 +308,11 @@
 - The studio champion editor does not edit "synergies" yet (the field is kept and validated; custom champions without it get a guess from their starting deck).
 - Thievery (14 cards) and Landmarks (22) have few cards in the base offer pool; the overhaul's 300 new general cards should add some. Spellcraft (every spell) and Empower are broad, so champions led by them see a wider mix.
 
+
+## Phone card art pack (2026-12-06)
+- Not yet tried on a real phone: the download (HTTPRequest on Android), the system file picker handing back a
+  content:// path for "Install from file", and mounting from user://. The same code ran on desktop against the APK's
+  exported files.
+- A CI-artifact APK (not a release) points at the release page of its version, whose pack is a different build, so
+  its Download says the file does not match: install the .pck from the same CI artifact with "Install from file".
+- Each new release with changed art means a full new download (about 40 MB); there are no partial updates.

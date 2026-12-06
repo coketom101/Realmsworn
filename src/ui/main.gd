@@ -685,6 +685,8 @@ func start_config(enc, seed_value = -1):
 	redo_stack = []
 	undo_mark = {}
 	encounter_id = ""
+	if not enc.has("rules"):
+		enc["rules"] = Combat.RULES   # a new battle plays the current rules (Combat.RULES); replays name theirs
 	battle_config = enc
 	battle_effect = ""
 	if seed_value < 0:
@@ -1466,6 +1468,8 @@ func watch_match(m):
 		return false
 	cfg["hotseat"] = true
 	cfg["name"] = "Replay: " + str(m.get("name", "Battle"))
+	if not cfg.has("rules"):
+		cfg["rules"] = 1   # recorded before rules versions: replay it under the rules it was played with
 	start_config(cfg, int(m.get("seed", 1)))
 	watching = true
 	recorded = true

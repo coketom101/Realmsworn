@@ -2067,3 +2067,14 @@ content threads can write to it:
 - Fleeting: created cards that leave the hand at Round End (create op `fleeting`), FADED pile animation.
 - Two keyword icons (Fleeting, Siege; OpenAI low, $0.05, logged).
 - Tests: tests/suites/overhaul_rules1.gd.
+
+## Overhaul Phase 1, part 2: one champion of each kind (2026-12-06, rules 2)
+- Combat.RULES is 2. Under rules 2, while a champion is on your board, copies of it in your hand (any form; the
+  champion family comes from CardDB.champion_root) turn into its champion spell (CardDB.champion_spell_for) or, until
+  the champion has one, base:champion_echo (1 mana Burst: draw 1, your champions +1|+1). Both sides. A champion of
+  a kind already on your board can't be played. Turned cards stay spells; casting a champion spell still puts the
+  champion back into the deck. Counter champion_copies_turned; fx cards/champion_spell (CHAMPION SPELL word, the
+  enemy's card face stays hidden).
+- New battles get the current rules: main.start_config fills config "rules", AdventureRun.encounter_config uses the
+  current rules for a battle not started yet (so sims play them too); saved battles and match replays without a
+  "rules" field keep rules 1. Tests: tests/suites/overhaul_rules2.gd.

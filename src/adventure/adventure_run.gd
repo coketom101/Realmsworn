@@ -11,6 +11,7 @@ const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Synergies = preload("res://src/content/synergies.gd")
+const CombatRules = preload("res://src/engine/combat.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -731,8 +732,11 @@ func encounter_config():
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
 	# Enemy strength: frozen per battle the same way (main.start_run_battle); 1.0 = as printed.
 	var strength = float(state.get("combat", {}).get("enemy_strength", state.get("enemy_strength", 1.0)))
-	# Rules version: frozen per battle the same way (main.start_run_battle); missing = 1 (Combat.rules).
-	return {"rules": int(state.get("combat", {}).get("rules", 1)), "enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+	# Rules version: frozen per battle the same way (main.start_run_battle); missing = 1 for a battle saved part-way
+	# before versioning, the current rules for one not started yet (sims drive runs without main).
+	var cmb = state.get("combat", {})
+	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
+	return {"rules": rules_now, "enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,

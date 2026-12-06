@@ -47,7 +47,12 @@ static func content_files(dir_path, kind) -> Array:
 				out.append("%s/%s" % [sub, n])
 	return out
 
+func invalidate_champion_index():
+	_roots = {}
+	_champion_spells = {}
+
 func load_pack(dir_path):
+	invalidate_champion_index()
 	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes"]:
 		for path in content_files(dir_path, kind):
 			_load_file(path, kind)
@@ -110,6 +115,7 @@ const USER_KINDS = ["music", "keywords", "synergies", "subtypes", "cards", "item
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:
+	invalidate_champion_index()
 	var problems = []
 	var incoming = {}
 	for kind in USER_KINDS:
@@ -405,6 +411,56 @@ func materialize(id):
 		return true
 	cards[id] = c
 	return true
+
+# ---------- champion kinds (overhaul rules 2) ----------
+# The first form of a champion (its card before any level-up) for any of its forms; "" for a card that is not a
+# champion. Built once per content load from level_up / level_paths chains.
+var _roots = {}
+var _champion_spells = {}
+func champion_root(id) -> String:
+	var b = base_of(id)
+	if _roots.is_empty():
+		_build_champion_index()
+	if _roots.has(b):
+		return _roots[b]
+	return b if cards.get(b, {}).get("champion", false) else ""
+
+# The champion spell of a champion (any form): the card whose champion_spell_of names it (first by id), or "".
+func champion_spell_for(id) -> String:
+	if _roots.is_empty():
+		_build_champion_index()
+	return _champion_spells.get(champion_root(id), "")
+
+func _build_champion_index():
+	var forms_of = {}
+	var is_form = {}
+	for cid in cards:
+		var c = cards[cid]
+		if c.get("champion", false) and str(cid).find(ITEM_SEP) == -1 and str(cid).find(MOD_SEP) == -1:
+			forms_of[cid] = level_forms(c)
+			for f in forms_of[cid]:
+				is_form[f] = true
+	for cid in forms_of:
+		if is_form.has(cid):
+			continue
+		_roots[cid] = cid
+		var todo = forms_of[cid].duplicate()
+		var guard = 0
+		while not todo.is_empty() and guard < 64:
+			guard += 1
+			var f = todo.pop_back()
+			if f == "" or _roots.has(f):
+				continue
+			_roots[f] = cid
+			todo.append_array(forms_of.get(f, []))
+	var spells = cards.keys()
+	spells.sort()
+	for sid in spells:
+		var of = str(cards[sid].get("champion_spell_of", ""))
+		if of != "" and not _champion_spells.has(champion_root(of)):
+			_champion_spells[champion_root(of)] = sid
+	if _roots.is_empty():
+		_roots["~"] = "~"   # built, even with no champions
 
 # Every card a card can level up into (its level_up form and each level path's form).
 static func level_forms(c) -> Array:

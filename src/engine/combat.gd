@@ -46,8 +46,10 @@ const VOLLEY_CARD = "base:volley_blade"
 # Rules version. Battles are rebuilt from their seed and moves (resume, undo, match replays), so a battle keeps
 # the rules it started with: config "rules" (missing = 1, the rules before versioning). Raise RULES when a rule
 # change would make old saved moves replay differently, and gate the new behaviour with rules_at_least(n).
-const RULES = 1
+# Rules 2 (overhaul, 2026-12-06): one champion of each kind on a board; extra copies in hand become its champion spell.
+const RULES = 2
 var rules = RULES
+const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
 const DIN_WAKE = 20      # Din: the sleeping Wyrm wakes when the Din reaches this
 const WYRM_BITE = 6      # ...and deals this much to the Nexus of the player whose card woke it
@@ -522,6 +524,8 @@ func why_not_playable(p, hand_index, replace = -1):
 		return "Only spells can be played during combat or while a spell is waiting."
 	if c["type"] == "spell" and c["speed"] in ["slow", "focus"] and not quiet:
 		return "Slow and Focus spells can't be played now."
+	if _champion_already_out(p, id):
+		return "%s is already on your board." % c["name"]
 	if c["type"] in ["unit", "landmark"] and not has_room(p) and not replace_options(p).has(replace):
 		return "Your board is full: choose an ally to replace."
 	if c["type"] == "equipment" and _hand_count(p, db.strip_mods(id)) <= players[p]["equip_locked"].get(db.strip_mods(id), 0):
@@ -2312,6 +2316,8 @@ func _settle():
 	_resolve_events()
 	_check_deaths()
 	_check_winner()
+	if rules_at_least(2):
+		_one_of_each()
 	# A pending choice takes priority; the player who had it gets it back after choosing.
 	if not choices.is_empty() and phase != "over":
 		close_choices()
@@ -2320,6 +2326,45 @@ func _settle():
 		priority = choices[0]["player"]
 	elif phase == "over":
 		choices.clear()
+
+# One champion of each kind (rules 2): while a champion is on your board, copies of it in your hand (any of its forms)
+# turn into its champion spell (CardDB.champion_spell_for; Champion's Echo if it has none yet). The spell, once cast,
+# puts the champion card back into your deck (_champion_spell). Both sides. A turned card stays a spell.
+func _one_of_each():
+	for p in range(2):
+		var on_board = {}
+		for u in players[p]["board"]:
+			if is_champion(u) and not u.has("mask_of") and not u.has("reflector"):
+				on_board[db.champion_root(u["card"])] = true
+		if on_board.is_empty():
+			continue
+		var hand = players[p]["hand"]
+		for i in range(hand.size()):
+			var c = card(hand[i])
+			if c.get("type", "") != "unit" or not c.get("champion", false):
+				continue
+			var root = db.champion_root(hand[i])
+			if not on_board.has(root):
+				continue
+			var spell = db.champion_spell_for(root)
+			if spell == "" or not db.materialize(spell):
+				spell = CHAMPION_ECHO
+				if not db.cards.has(spell):
+					continue
+			_log("P%d: a second %s turns into %s" % [p, c["name"], card(spell)["name"]])
+			fx.append({"t": "cards", "how": "champion_spell", "p": p, "card": spell, "from": db.strip_mods(hand[i])})   # UI only
+			_count(p, "champion_copies_turned", 1)
+			hand[i] = spell
+
+# Whether a champion card may be played now: under rules 2 not while one of its kind is on your board.
+func _champion_already_out(p, id) -> bool:
+	if not rules_at_least(2) or not card(id).get("champion", false) or card(id).get("type", "") != "unit":
+		return false
+	var root = db.champion_root(id)
+	for u in players[p]["board"]:
+		if is_champion(u) and not u.has("mask_of") and not u.has("reflector") and db.champion_root(u["card"]) == root:
+			return true
+	return false
 
 # Evolve: +2|+2 once, when your other allies together have 6 or more different keywords.
 func _check_evolve():

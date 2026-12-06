@@ -1851,3 +1851,23 @@ main menu, and to pick a Journey from the adventure flow once the champion is ch
   mode, champion, partner and curses; main.play_again_plan), "Main menu"; the title-bar Back is "< ADVENTURES".
 - Tests: tests/suites/adventure_setup.gd (own profile "setup_test"). Screenshot scenarios adventure_setup,
   setup_stars, setup_journey, journey_pick (also in tools/scroll_check.gd): 0 problems at 1433x800 touch and 1280x800.
+## Phone card art as a separate download (2026-12-06, thread "Move phone art into a separate download")
+Phase 0 of the gameplay overhaul: the APK was about 96 MB with the art inside and phones must stay under 100 MB.
+- tools/android/build_apk.sh now builds the APK without the art folders (keyword icons stay) plus
+  realmsworn-<version>-phone-art.pck beside it (tools/android/make_art_pack.gd packs each picture's .import file and
+  imported texture with PCKPacker). Measured on 0.38 content: APK 55.5 MB (was about 95), art pack 40.7 MB with
+  2757 pictures. ART=inside keeps the old single APK; release.yml's copied scripts fall back to it for older refs.
+- The APK carries res://art_pack.json (file name, size, SHA-256, GitHub release download URL, art_id from
+  stage_project.art_id: a hash of the art files and phone sizes, so an update without new art asks for nothing).
+- In game: src/content/art_pack.gd (status inside / missing / outdated / ready; install copies a file into
+  user://realmsworn-art-<id>.pck only when its SHA-256 matches this build, then mounts it with
+  ProjectSettings.load_resource_pack; main._ready mounts the installed pack at every start and clears leftovers),
+  src/ui/art_download.gd (HTTPRequest with progress and Cancel; follows GitHub's redirects), and a CARD ART panel on
+  the main menu (Download, Install from file through the system picker, Later). An outdated pack keeps working until
+  the new one is in. Thumbnail names carry the pack's id (CardWidget._thumb_path).
+- The Android preset now asks for the INTERNET permission (only this download uses it).
+- release.yml and the CI Android build publish/upload the .pck with the APK (SHA256SUMS covers it).
+- Checked: a real split build (mini SDK), the APK's exported files run headless with the pack installed through
+  ArtPack.install and mounted again at start-up (smoke test: 2823 pictures found, card art loads), and Godot's
+  HTTPRequest downloads a release asset through GitHub's redirect. Not checked on a real phone.
+- Tests: tests/suites/art_pack.gd, tests/test_android.py (split preset, art_id, release workflow).

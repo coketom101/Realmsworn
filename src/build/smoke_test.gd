@@ -10,6 +10,7 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
+const ArtPack = preload("res://src/content/art_pack.gd")
 
 const ARG = "--smoke-test"
 const TEMP = "user://smoke_test"
@@ -55,6 +56,10 @@ func run(main):
 
 func _check_art(db):
 	ArtFolder.reset()
+	# A phone build without its art pack (src/content/art_pack.gd) only has the keyword icons: drawn art is right there.
+	if ArtPack.status() == "missing":
+		check("art pictures", ArtFolder.keyword_icon("barrier") != "", "phone art pack not installed; keyword icons only")
+		return
 	var counts = ArtFolder.count()
 	var total = 0
 	for k in counts:

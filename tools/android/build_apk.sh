@@ -3,6 +3,11 @@
 # it and exports the "Android" preset as a RELEASE build (not debuggable, so Play Protect does not treat it as a
 # developer test build). Set APK_MODE=debug for a debuggable build.
 #   tools/android/build_apk.sh [out.apk]
+# Phone art (2026-12-06): the card pictures do not fit in a sub-100 MB APK any more, so by default (ART=split) they go
+# in realmsworn-<version>-phone-art.pck beside the APK (ART_PCK to name it elsewhere), and the APK carries
+# res://art_pack.json naming that file, its SHA-256 and its download address (ART_URL_BASE/v<version>/<file>). The
+# game downloads it from the release page or installs it from a file (src/content/art_pack.gd). ART=inside builds
+# one APK with all the art, as before (also used for older refs, which can't load a pack).
 # Needs: Godot 4.7.2 (GODOT, default "godot") with its export templates installed, a JDK 17 and an Android SDK with
 # build-tools (apksigner) and platform-tools, set in Godot's editor settings or through JAVA_HOME / ANDROID_HOME.
 # Signing: tools/android/debug.keystore (password "android", committed on purpose so every build, from CI or a
@@ -23,17 +28,52 @@ export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=${GODOT_ANDROID_KEYSTORE_RELEASE_PATH
 export GODOT_ANDROID_KEYSTORE_RELEASE_USER=${GODOT_ANDROID_KEYSTORE_RELEASE_USER:-$GODOT_ANDROID_KEYSTORE_DEBUG_USER}
 export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:-$GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD}
 APK_MODE=${APK_MODE:-release}
+ART=${ART:-split}
+[ -f "$ROOT/src/content/art_pack.gd" ] || ART=inside
+case "$ART" in split|inside) ;; *) echo "ART must be split or inside" >&2; exit 1 ;; esac
+VERSION=$(sed -n 's/^const VERSION = "\(.*\)"/\1/p' "$ROOT/src/ui/main.gd")
+PCK=${ART_PCK:-$(dirname "$OUT")/realmsworn-$VERSION-phone-art.pck}
+case "$PCK" in /*) ;; *) PCK="$PWD/$PCK" ;; esac
+ART_URL_BASE=${ART_URL_BASE:-https://github.com/coketom101/Realmsworn/releases/download}
 case "$APK_MODE" in release|debug) ;; *) echo "APK_MODE must be release or debug" >&2; exit 1 ;; esac
 mkdir -p "$(dirname "$OUT")"
-"$PYTHON" "$ROOT/tools/android/stage_project.py" "$STAGE" "$ROOT"
+SPLIT_FLAG=""
+[ "$ART" = split ] && SPLIT_FLAG="--split-art"
+"$PYTHON" "$ROOT/tools/android/stage_project.py" "$STAGE" "$ROOT" $SPLIT_FLAG
 # The first import can report errors for scripts it has not cached yet; the export below is what must succeed.
 "$GODOT" --headless --path "$STAGE" --import > "$STAGE/import.log" 2>&1 || true
+ART_PICS=0
+if [ "$ART" = split ]; then
+	mkdir -p "$(dirname "$PCK")"
+	rm -f "$PCK"
+	"$GODOT" --headless --path "$STAGE" -s "$ROOT/tools/android/make_art_pack.gd" -- "$PCK" 2>&1 | tee "$STAGE/art_pack.log" | grep -E "ART_PACK|ERROR|not imported" || true
+	ART_PICS=$(sed -n 's/^ART_PACK_PICTURES=//p' "$STAGE/art_pack.log")
+	if [ ! -s "$PCK" ] || [ "${ART_PICS:-0}" -lt 1 ] || grep -q "were not imported" "$STAGE/art_pack.log"; then
+		echo "The art pack failed; see $STAGE/art_pack.log" >&2
+		exit 1
+	fi
+	"$PYTHON" - "$STAGE" "$PCK" "$VERSION" "$ART_URL_BASE" <<'PY'
+import hashlib, json, os, sys
+stage, pck, version, base = sys.argv[1:5]
+with open(pck, "rb") as fh:
+    sha = hashlib.sha256(fh.read()).hexdigest()
+with open(os.path.join(stage, "build_art_id.txt")) as fh:
+    art_id = fh.read().strip()
+name = os.path.basename(pck)
+manifest = {"art_id": art_id, "sha256": sha, "bytes": os.path.getsize(pck), "file": name, "version": version,
+            "url": "%s/v%s/%s" % (base.rstrip("/"), version, name)}
+with open(os.path.join(stage, "art_pack.json"), "w") as fh:
+    json.dump(manifest, fh, indent="\t")
+print("Art pack: %s (%.1f MB, sha256 %s)" % (name, manifest["bytes"] / 1e6, sha[:16]))
+PY
+fi
 "$GODOT" --headless --path "$STAGE" --export-$APK_MODE "Android" "$OUT" 2>&1 | tee "$STAGE/export.log" | grep -vE "^ADDING:|^\s*$" || true
 if [ ! -s "$OUT" ]; then
 	echo "APK export failed; see $STAGE/export.log" >&2
 	exit 1
 fi
-# The pictures must be inside (a missing art folder would silently fall back to drawn art).
+# The pictures must be inside (a missing art folder would silently fall back to drawn art); with ART=split only the
+# keyword icons are.
 PICS=$(unzip -l "$OUT" | grep -cE "assets/art/.*\.(jpg|png|webp)\.import$" || true)
 if command -v apksigner > /dev/null; then
 	apksigner verify --print-certs "$OUT" | grep -m1 "certificate SHA-256" || true
@@ -48,4 +88,16 @@ echo "Built $OUT ($(du -h "$OUT" | cut -f1), $PICS pictures)"
 if [ "$PICS" -lt 1 ]; then
 	echo "The APK has no art pictures" >&2
 	exit 1
+fi
+if [ "$ART" = split ]; then
+	unzip -l "$OUT" > "$STAGE/apk_files.txt"   # (not grep -q on a pipe: with pipefail, unzip's SIGPIPE fails the check)
+	if ! grep -q "assets/art_pack.json" "$STAGE/apk_files.txt"; then
+		echo "The APK has no art_pack.json" >&2
+		exit 1
+	fi
+	if grep -qE "assets/art/cards/" "$STAGE/apk_files.txt"; then
+		echo "Card pictures ended up in the APK although they are in the art pack" >&2
+		exit 1
+	fi
+	echo "Built $PCK ($(du -h "$PCK" | cut -f1), $ART_PICS pictures): publish it beside the APK"
 fi

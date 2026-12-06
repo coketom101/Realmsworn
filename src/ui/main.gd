@@ -3146,6 +3146,14 @@ func _remember_state():
 			last_health[u["uid"]] = game.health_of(u)
 			seen_units[u["uid"]] = true
 
+# The region a card shows on its badge ("" for Neutral cards): the card library's rule, built once per database.
+var _region_lib = null
+func card_region(id) -> String:
+	if _region_lib == null or _region_lib.db != db:
+		_region_lib = load("res://src/content/card_library.gd").new(db)
+	var r = str(_region_lib.region_of(CardDB.base_of(str(id)) if db.cards.has(CardDB.base_of(str(id))) else id))
+	return "" if r == "Neutral" else _region_lib.clean_region(r)
+
 func _card_info(id):
 	var data = db.cards[id]
 	var out = {"id": id, "name": data["name"], "cost": data["cost"], "kind": CardView.kind_of(data), "type": data["type"],
@@ -3158,6 +3166,9 @@ func _card_info(id):
 		out["items"] = _item_marks(data["items"])
 	if data.has("rarity"):
 		out["rarity"] = data["rarity"]
+	var region = card_region(id)
+	if region != "":
+		out["region"] = region
 	if data["type"] in ["unit", "equipment"]:
 		out["power"] = data["power"]
 		out["health"] = data["health"]
@@ -4812,6 +4823,11 @@ func screenshot_setup(scenario):
 					"base:hessa_2", "base:mirela_2", "base:lio_2", "base:rhoswen_2", "base:tova_2", "base:skarn_2"]:
 				_card_widget(flow4, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
 		"library":
+			show_cards()
+		"library_units", "library_spells", "library_equipment", "library_landmarks":   # one kind, as astralab's Cards page
+			if cards_ui == null:
+				cards_ui = load(CARDS_SCREEN).new(self)
+			cards_ui.filters["kinds"] = [{"library_units": "unit", "library_spells": "spell", "library_equipment": "equipment", "library_landmarks": "landmark"}[scenario]]
 			show_cards()
 		"tutorials":
 			profile["tutorials"] = {"summoning": true}

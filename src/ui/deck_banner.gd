@@ -93,34 +93,9 @@ func _draw_part(i, poly, box: Rect2):
 		uvs.append(q / ts)
 	draw_colored_polygon(PackedVector2Array(poly), Color.WHITE, uvs, tex)
 
-# A region's badge: a dark hexagon with a coloured rim and the region's first letter.
+# A region's badge (CardWidget draws it, and puts the same badge on cards).
 static func region_badge(canvas: CanvasItem, c: Vector2, r: float, region: String):
-	var col = region_colour(region)
-	var pts = PackedVector2Array()
-	for k in range(7):
-		var a = PI / 6.0 + k * PI / 3.0
-		pts.append(c + Vector2(cos(a), sin(a)) * r)
-	canvas.draw_colored_polygon(pts.slice(0, 6), Color("#0b1030"))
-	canvas.draw_polyline(pts, Color(col, 0.95), 1.6, true)
-	var inner = PackedVector2Array()
-	for p in pts:
-		inner.append(c + (p - c) * 0.62)
-	canvas.draw_colored_polygon(inner.slice(0, 6), Color(col, 0.35))
-	var f = UITheme.display(700, 0)
-	if f == null:
-		f = ThemeDB.fallback_font
-	var letter = region.strip_edges().trim_prefix("The ").substr(0, 1).to_upper()
-	var fs = int(r * 1.05)
-	var sz = f.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-	canvas.draw_string(f, c + Vector2(-sz.x / 2.0, fs * 0.36), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f6ecd0"))
+	CardWidget.region_badge(canvas, c, r, region)
 
-# A steady colour per region (named ones by hand, others from their name).
-const REGION_HUES = {"crimson reach": Color("#e0504a"), "iron dominion": Color("#a8b4c8"), "frostmere": Color("#7fd0ff"),
-	"gearhaven": Color("#f0a040"), "cinderholt": Color("#ff7a3a"), "hollowfen": Color("#4fd18b"), "saltspire": Color("#3fb8c8"),
-	"starweald": Color("#c7a6ff"), "thornwild": Color("#8bc34a")}
 static func region_colour(region: String) -> Color:
-	var key = region.strip_edges().to_lower()
-	if REGION_HUES.has(key):
-		return REGION_HUES[key]
-	var h = float(abs(hash(key)) % 360) / 360.0
-	return Color.from_hsv(h, 0.55, 0.95)
+	return CardWidget.region_colour(region)

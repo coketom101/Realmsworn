@@ -71,7 +71,7 @@ func test_backdrop_follows_screens_and_setting():
 	var ui = make_ui(77)
 	check(ui.backdrop != null and ui.backgrounds != null, "main has a backdrop")
 	ui.update_backdrop()
-	check(ui.backdrop.current_path != "", "battle shows a painted background: " + ui.backdrop.current_path)
+	check(ui.backdrop.current_path == "", "battles sit on astralab's nebula sky, no painting (Realmsworn 2.0)")
 	var ctx = ui.backdrop_context()
 	check(ctx.get("screen", "") == "battle", "battle context")
 	ui.show_menu()

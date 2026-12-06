@@ -309,9 +309,16 @@ func _preview_panel(cols):
 	var panel = PanelContainer.new()
 	panel.custom_minimum_size.x = 260
 	cols.add_child(panel)
+	# The preview scrolls inside itself: a champion's card, forms, description and problem list together can be
+	# taller than a phone screen, and a column that asks for more pushes the whole page off the bottom (0.50 sweep).
+	var scroll = ScrollContainer.new()
+	scroll.name = "PreviewScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(scroll)
 	var v = VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 8)
-	panel.add_child(v)
+	scroll.add_child(v)
 	UITheme.caption(ui._add_label(v, "PREVIEW", 12))
 	if selected == "":
 		return

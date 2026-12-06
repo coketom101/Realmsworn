@@ -70,7 +70,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.40"
+const VERSION = "0.50"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -4908,6 +4908,13 @@ func screenshot_setup(scenario):
 			studio.show()
 		"settings":
 			menus.show_settings()
+		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
+			packs_root = "user://shot_packs"
+			reload_content()
+			show_studio()
+			studio.select_kind("champions")
+			studio.selected = "astra_rev:champ_vaeth"
+			studio.show()
 		"studio_rewards":
 			packs_root = "user://shot_packs"
 			reload_content()

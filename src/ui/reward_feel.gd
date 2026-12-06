@@ -83,7 +83,32 @@ class PowerMedallion extends Button:
 		w.add_theme_color_override("font_color", UITheme.TEXT)
 		w.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		w.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		fit_words(col, [n, sub], w)
 		_words = col
+
+	# The words get smaller letters until all of them show (the longer power texts of the overhaul ended in "..."),
+	# down to WORDS_MIN. Worked out from the font, so it also holds before the medallion is on screen.
+	const WORDS_MIN = 9
+	static func fit_words(col, above: Array, words) -> int:
+		var width = col.size.x
+		var room = col.size.y
+		for l in above:
+			room -= text_height(l, width) + col.get_theme_constant("separation")
+		var font_size = words.get_theme_font_size("font_size")
+		while font_size > WORDS_MIN and text_height(words, width, font_size) > room:
+			font_size -= 1
+		words.add_theme_font_size_override("font_size", font_size)
+		return font_size
+
+	static func text_height(label, width, font_size = 0) -> float:
+		var font = label.get_theme_font("font")
+		if font_size <= 0:
+			font_size = label.get_theme_font_size("font_size")
+		var line = font.get_height(font_size)
+		var lines = 1.0
+		if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
+			lines = max(1.0, round(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, font_size).y / line))
+		return lines * line + (lines - 1.0) * label.get_theme_constant("line_spacing")
 
 	func _label(parent, t, font_size) -> Label:
 		var l = Label.new()

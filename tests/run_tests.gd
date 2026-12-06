@@ -12,6 +12,10 @@ var current = ""
 var completed = false
 
 func _initialize():
+	# A run left in the shared test profile by an earlier run of the tests (a filtered run ends wherever its last
+	# test stopped) would make "start an adventure" refuse in this one. GitHub starts on an empty disk; so do we.
+	for f in ["default_run.json", "default_run.json.bak"]:
+		DirAccess.remove_absolute("user://test_profiles/" + f)
 	db = CardDB.new()
 	check(db.load_pack("res://content/base"), "content loads: " + str(db.errors))
 	var names = []

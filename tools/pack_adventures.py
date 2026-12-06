@@ -594,6 +594,8 @@ def make(spec, lists, template, events, trader):
     adv["champions"] = list(template["champions"])
     adv["start"] = {"nexus": 20, "gold": 0, "nodes": ["boon0"]}
     adv["healer_amount"] = spec.get("healer_amount", 8)
+    # Run-time foes (PR 139, enemies thread) roll only from the adventure's own region, then its pack.
+    adv["foes"] = "region"
     adv["prices"] = dict(template["prices"])
     adv["power_weights"] = dict(template["power_weights"])
     pools = copy.deepcopy(template["pools"])

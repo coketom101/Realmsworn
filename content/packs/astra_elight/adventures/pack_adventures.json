@@ -58,6 +58,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,

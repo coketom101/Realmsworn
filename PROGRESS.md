@@ -2190,6 +2190,7 @@ adventure per Worlds Beyond set, Expansion 1 and each Astralab pack (Studio Cham
   Crash (4, 18), The Last Train Through Ashfall (5, 20), The Gaslit Masquerade (6, 21), Descent into the Necropolis
   (7, 23), The Uncharted Marches (Expansion 1, 5, 20), The Dawn Crusade (Eternal Light, 6, 21), Nightmare: The Thorned
   Throne (Torment, 8, 26) and Nightmare: The End of Days (Revelation, 10, 28). Maps hold 28-56 stops.
+- Every pack adventure has "foes": "region" (PR 139 rolls run-time foes of its own region, then its pack).
 - Standard structure (power, forced battle, armed support, mid-bosses with item + power, item stops), a trader and
   library event, a hidden trail with a secret boss, the pack's champions as mid-bosses and final boss, and one new
   final-boss power per adventure (round-start effect plus a half-health phase; <pack>/powers/pack_adventures.json).

@@ -58,6 +58,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,
@@ -1741,6 +1742,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,
@@ -2800,15 +2802,13 @@
               "beyond:brush_apprentice",
               "beyond:brush_apprentice",
               "beyond:brush_apprentice",
-              "beyond:flowing_stroke",
-              "beyond:flowing_stroke",
-              "beyond:flowing_stroke",
               "beyond:ink_tiger",
               "beyond:ink_tiger",
               "beyond:inkstone_hermitage",
               "beyond:scroll_painter",
               "beyond:scroll_painter",
               "beyond:scroll_painter",
+              "beyond:splash_of_ink",
               "beyond:splash_of_ink"
             ],
             "nexus": 9,
@@ -3283,15 +3283,13 @@
               "beyond:brush_apprentice",
               "beyond:brush_apprentice",
               "beyond:brush_apprentice",
-              "beyond:flowing_stroke",
-              "beyond:flowing_stroke",
-              "beyond:flowing_stroke",
               "beyond:ink_tiger",
               "beyond:ink_tiger",
               "beyond:inkstone_hermitage",
               "beyond:scroll_painter",
               "beyond:scroll_painter",
               "beyond:scroll_painter",
+              "beyond:splash_of_ink",
               "beyond:splash_of_ink"
             ],
             "nexus": 9,
@@ -3579,6 +3577,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,
@@ -5476,6 +5475,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,
@@ -7598,6 +7598,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,
@@ -9735,6 +9736,7 @@
         ]
       },
       "healer_amount": 8,
+      "foes": "region",
       "prices": {
         "card_base": 10,
         "card_per_mana": 3,

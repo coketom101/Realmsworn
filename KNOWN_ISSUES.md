@@ -357,5 +357,4 @@
 ## Pack adventures (2026-12-06)
 - Sims at level 30 with all stars: The Thorned Throne (8) is harder than The End of Days (10): 68 vs 84 wins of 145.
   The Phase 3 balance pass should even them out.
-- The enemies thread's run-time foes (PR 139) roll on encounter and elite stops: check that pack adventures keep
-  their pack's own enemies (or mark their stops "fixed").
+- Pack adventures carry "foes": "region", which does nothing until PR 139 (pack-themed run-time foes) is merged.

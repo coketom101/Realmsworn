@@ -189,10 +189,10 @@
       "format": "enemy",
       "cards": {
         "base:kael": 2,
-        "base:warcry": 3,
+        "base:unbroken_promise": 3,
         "base:pit_cur": 3,
         "base:bloodsworn_duelist": 3,
-        "base:close_the_ledger": 3,
+        "base:blood_sport": 3,
         "base:mark_the_prey": 3,
         "base:leech": 3
       }
@@ -268,10 +268,10 @@
         "base:nerra": 2,
         "base:powder_imp": 3,
         "base:broadside": 3,
-        "base:unbroken_promise": 2,
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 3,
-        "base:high_tide_raid": 1,
+        "base:tidecallers_summons": 1,
+        "base:sink_the_past": 2,
         "base:reef_cutthroat": 3
       }
     },
@@ -348,14 +348,13 @@
       "cards": {
         "base:skarn": 2,
         "base:ash_scrounger": 3,
-        "base:sky_monk": 2,
-        "base:rubble_golem": 1,
+        "base:junk_rat": 1,
+        "base:rubble_golem": 3,
         "base:junkyard_tinkerer": 3,
         "base:strip_for_parts": 3,
         "base:brass_mite": 3,
         "base:junk_golem": 1,
-        "base:scrap_cannon": 1,
-        "base:scrap_diver": 1
+        "base:scrap_cannon": 1
       }
     },
     {

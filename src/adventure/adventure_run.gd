@@ -172,6 +172,11 @@ func _relic_start_bonuses():
 			state["nexus"] += int(b["max_nexus"])
 		if int(b.get("gold", 0)) > 0:
 			state["gold"] += int(b["gold"])
+		# Run-shaping relics (relics_batch2): extra rerolls or revives for the whole run.
+		if int(b.get("rerolls", 0)) > 0:
+			state["rerolls"] = int(state.get("rerolls", 0)) + int(b["rerolls"])
+		if int(b.get("revives", 0)) > 0:
+			state["revives"] = int(state.get("revives", 0)) + int(b["revives"])
 
 # ---------- double champion ----------
 # The first champion's starter deck makes room for the second champion: 3 copies of its card and two copies of
@@ -1016,6 +1021,10 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	for pw in state["powers"]:
 		if db.powers.has(pw):
 			_power_bonus(db.powers[pw].get("after_win", {}))
+	# Relics may pay after a win too (run-shaping relics: gold, healing, rerolls).
+	for rid in state.get("relics", []):
+		if db.relics.has(rid):
+			_power_bonus(db.relics[rid].get("after_win", {}))
 	# Outfit (Gilda): the best ladder item each card wore stays on one copy of it for the rest of the adventure.
 	var kept = state["persist"].get("outfit", {})
 	for base_id in kept:
@@ -1036,8 +1045,45 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["persist"].erase("loot_stolen")
 	if not event_fight and current_node().get("type", "") == "boss" and boss_loot_on():
 		reward = _with_loot_choice(reward)
+	if not event_fight and legendary_relic_stop(current_node()):
+		reward = _with_tail(reward, {"choose": "relic", "min_rarity": "legendary", "count": LEGENDARY_OFFER})
 	_grant(reward)
 	return true
+
+# ---------- legendary relics (overhaul Phase 2, Thomas 2026-12-06) ----------
+# Universal legendary relics are never offered by ordinary relic stops or rewards. They drop only from a Nightmare
+# adventure's final boss, from secret bosses (both add a legendary relic choice at the end of their reward) and from
+# the Weekly Cache's legendary tier (src/progression/vault.gd). A champion equips one legendary at a time.
+const LEGENDARY_OFFER = 3
+
+func legendary_relic_stop(n) -> bool:
+	if n == null or n.get("type", "") != "boss" or state.get("guided", false):
+		return false
+	if n.get("secret_boss", false):
+		return true
+	return adventure().get("nightmare", false) and n.get("next", []).is_empty()
+
+func is_legendary_relic(id) -> bool:
+	return str(db.relics.get(id, {}).get("rarity", "")) == "legendary" and str(db.relics.get(id, {}).get("champion", "")) == ""
+
+# Every universal legendary relic (sorted ids; upgraded copies left out).
+func legendary_relics() -> Array:
+	var out = db.relics.keys().filter(func(id): return not str(id).contains("+") and is_legendary_relic(id))
+	out.sort()
+	return out
+
+# Adds a choice at the end of a reward's chain.
+func _with_tail(reward, choice) -> Dictionary:
+	var out = reward.duplicate(true)
+	var tail = out
+	while typeof(tail.get("then")) == TYPE_DICTIONARY:
+		tail = tail["then"]
+	if tail.get("choose", "") == "":
+		for k in choice:
+			tail[k] = choice[k]
+	else:
+		tail["then"] = choice.duplicate(true)
+	return out
 
 # ---------- boss loot ----------
 # Legendary cards marked "loot": true are never in card pools: a boss fights with one shuffled into its deck (the
@@ -1304,6 +1350,16 @@ func _pool(kind, pool_name):
 			all = all.filter(func(id): return item_offered(id))
 		all.sort()
 		return all
+	if kind == "relic" and pool_name == "":
+		# Relics marked "universal" join every adventure's relic pool (packs' relics too).
+		var rout = pools.get(key, []).duplicate()
+		var rextra = []
+		for id in db.relics:
+			if db.relics[id].get("universal", false) and not rout.has(id) and not str(id).contains("+"):
+				rextra.append(id)
+		rextra.sort()
+		rout.append_array(rextra)
+		return rout
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
 		# Powers marked "universal" join every adventure's power pool (packs' powers too).
 		var out = pools.get(key, []).duplicate()
@@ -1573,12 +1629,18 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		return kept.slice(0, count)
 	var candidates = []
 	var source = _support_candidates(pool_name) if kind == "champion" else _pool(kind, pool_name)
+	# A legendary relic offer draws from every universal legendary; other relic offers never hold one.
+	var legendary_offer = kind == "relic" and min_rarity == "legendary"
+	if legendary_offer:
+		source = legendary_relics()
 	for id in source:
 		if exclude.has(id):
 			continue
 		if kind == "power" and (not db.powers.has(id) or why_no_power(id) != ""):
 			continue
-		if kind == "relic" and state["relics_found"].has(id):
+		if kind == "relic" and (not db.relics.has(id) or state["relics_found"].has(id) or why_no_relic(id) != ""):
+			continue
+		if kind == "relic" and not legendary_offer and is_legendary_relic(id):
 			continue
 		if min_rarity != "" and kind in ["power", "relic"] and RARITY_RANK.get(db.ability_source(id).get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
 			continue
@@ -1589,8 +1651,7 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 	if kind in ["power", "relic"]:
 		# Rarity weights let rarer powers and relics appear less often.
 		var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
-		if kind == "power":
-			candidates = candidates.filter(func(id): return power_weight(id, weights) > 0)
+		candidates = candidates.filter(func(id): return power_weight(id, weights) > 0)
 		while out.size() < count and not candidates.is_empty():
 			var total = 0
 			for id in candidates:
@@ -1753,9 +1814,28 @@ func _favour_support_synergy(shuffled, count):
 
 # Relics keep plain rarity weights; powers add their own weight and synergy (scaled the same way).
 func _offer_weight(kind, id, weights):
-	if kind == "power":
+	if kind in ["power", "relic"]:
 		return power_weight(id, weights)
 	return int(weights.get(db.ability_source(id).get("rarity", "common"), 1)) * 100
+
+# Relic offer rules (the same fields as powers): "champions"/"champion" (only for those champions), "requires"
+# [{deck: tag, at_least}] (the deck must hold enough cards with the tag, e.g. a pack keyword), "weight" and "synergy"
+# {deck: tag, at_least, times} (offered more often when the deck fits). Returns "" when the relic may be offered.
+func why_no_relic(id):
+	var r = db.relics.get(id)
+	if r == null:
+		return "unknown relic"
+	var champs = r.get("champions", [])
+	if r.has("champion") and str(r["champion"]) != "":
+		champs = champs + [r["champion"]]
+	if not champs.is_empty():
+		var mine = run_champions()
+		if not champs.any(func(c): return mine.has(c)):
+			return "for another champion"
+	for q in r.get("requires", []):
+		if q.has("deck") and deck_tag_count(q["deck"]) < int(q.get("at_least", 1)):
+			return "needs %d %s cards in your deck" % [int(q.get("at_least", 1)), q["deck"]]
+	return ""
 
 # index -1 skips the reward.
 func choose_reward(index):

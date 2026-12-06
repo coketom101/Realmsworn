@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_elight:relic_votive_candle",
+      "name": "Votive Candle",
+      "rarity": "common",
+      "archetype": "blessed",
+      "universal": true,
+      "text": "When you summon a champion, grant it Blessed.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:blessed_keyword",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_judges_gavel",
+      "name": "Judge's Gavel",
+      "rarity": "common",
+      "archetype": "judgement",
+      "universal": true,
+      "text": "When you summon a champion, grant it Judgement.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:judgement_keyword",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_squires_prayer",
+      "name": "Squire's Prayer",
+      "rarity": "common",
+      "archetype": "barrier",
+      "universal": true,
+      "text": "Game Start: Create a Holy Ward in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:holy_ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_dawn_chalice",
+      "name": "Dawn Chalice",
+      "rarity": "common",
+      "archetype": "healing",
+      "universal": true,
+      "text": "Round End: Heal your Nexus 2 and your champions 2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_valor_pennant",
+      "name": "Valor Pennant",
+      "rarity": "common",
+      "archetype": "valor",
+      "universal": true,
+      "text": "When you summon a champion, grant it Valor.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:valor",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_aegis_buckler",
+      "name": "Aegis Buckler",
+      "rarity": "common",
+      "archetype": "aegis",
+      "universal": true,
+      "text": "When you summon a champion, grant it Barrier this round and Aegis.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:aegis",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_anointing_oil",
+      "name": "Anointing Oil",
+      "rarity": "rare",
+      "archetype": "anoint",
+      "universal": true,
+      "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_elight:anoint",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_shield_of_dawn",
+      "name": "Shield of Dawn",
+      "rarity": "rare",
+      "archetype": "aegis",
+      "universal": true,
+      "text": "When an ally's Barrier breaks, deal 1 to the enemy Nexus and grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_radiant_censer",
+      "name": "Radiant Censer",
+      "rarity": "rare",
+      "archetype": "radiance",
+      "universal": true,
+      "text": "When you heal your Nexus past full, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_elight:radiance",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_vow_ring",
+      "name": "Ring of Vows",
+      "rarity": "rare",
+      "archetype": "vow",
+      "universal": true,
+      "text": "Round Start: If your hand has 2 or fewer cards, draw 1 and grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_elight:vow",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_healing_font",
+      "name": "Healing Font",
+      "rarity": "rare",
+      "archetype": "healing",
+      "universal": true,
+      "text": "When you heal a unit or your Nexus, grant your weakest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_crusaders_oath",
+      "name": "Crusader's Oath",
+      "rarity": "rare",
+      "archetype": "valor",
+      "universal": true,
+      "text": "When an ally attacks, grant it +1|+0. If your Nexus is at half health or less, +2|+1 instead.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": ">",
+              "right": {
+                "div": [
+                  {
+                    "nexus_max": "own"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": {
+                "div": [
+                  {
+                    "nexus_max": "own"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_cathedral_bell",
+      "name": "Cathedral Bell",
+      "rarity": "epic",
+      "archetype": "barrier",
+      "universal": true,
+      "text": "Round Start: Grant all allies Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "barrier",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_halo_of_the_saint",
+      "name": "Halo of the Saint",
+      "rarity": "epic",
+      "archetype": "healing",
+      "universal": true,
+      "text": "Game Start: Your Lifesteal heals 1 more. When you summon an ally, grant it Lifesteal if it costs 3 or more.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "lifesteal",
+              "rule": "extra",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_banner_of_judgement",
+      "name": "Banner of Judgement",
+      "rarity": "epic",
+      "archetype": "judgement",
+      "universal": true,
+      "text": "When an ally attacks, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_elight:judgement_keyword",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_overflowing_grace",
+      "name": "Overflowing Grace",
+      "rarity": "epic",
+      "archetype": "radiance",
+      "universal": true,
+      "text": "When you heal your Nexus past full, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_elight:radiance",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_pilgrims_staff",
+      "name": "Pilgrim's Staff",
+      "rarity": "epic",
+      "archetype": "healing",
+      "universal": true,
+      "text": "Round Start: Heal all allies 1 and your Nexus 1. Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_sunforged_vambrace",
+      "name": "Sunforged Vambrace",
+      "rarity": "epic",
+      "archetype": "barrier",
+      "universal": true,
+      "text": "When an ally blocks, grant it Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_lance_of_the_dawn",
+      "name": "Lance of the Eternal Dawn",
+      "rarity": "legendary",
+      "archetype": "barrier",
+      "universal": true,
+      "text": "Game Start: Your Barrier allies have +3|+0. Round Start: Grant all allies Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "barrier",
+              "rule": "power",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:relic_heart_of_the_light",
+      "name": "Heart of the Eternal Light",
+      "rarity": "legendary",
+      "archetype": "healing",
+      "universal": true,
+      "text": "When you heal a unit or your Nexus, deal that much to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

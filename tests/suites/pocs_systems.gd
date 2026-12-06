@@ -33,7 +33,7 @@ func test_relic_ranks_scale_numbers_and_rewrite_text():
 	check(d.ability_source("base:relic_ember_coal+4") == null and d.ability_source("base:relic_ember_coal+1") == null, "ranks outside 2..max are refused")
 	check(RelicRanks.scaled_number(1, 1.5) == 2 and RelicRanks.scaled_number(0, 2.0) == 0, "always at least +1, zero stays zero")
 	# a relic with no numbers to grow gets the fallback start bonus instead
-	var w2 = d.ability_source("base:relic_whetstone+2")
+	var w2 = d.ability_source("base:relic_glacier_shard+2")
 	check(int(w2.get("start_bonus", {}).get("max_nexus", 0)) == 3 and w2["text"].contains("max Nexus"), "fallback bonus for number-less relics")
 	completed = true
 
@@ -59,14 +59,14 @@ func test_relic_upgrades_cost_currencies_and_reach_runs():
 	run.start("base:adv_ashen_road", champ, 5, prog.start_bonuses(champ), prog.equipped_relics(champ))
 	check(run.state["relics"] == [rid + "+3"], "the run keeps the ranked id")
 	# number-less relics give their fallback bonus at the start of a run
-	var whet = "base:relic_whetstone"
+	var whet = "base:relic_glacier_shard"
 	prog.grant_relic(whet)
 	prog.upgrade_relic(whet)
 	var plain = AdventureRun.new(d)
 	plain.start("base:adv_ashen_road", champ, 5, {}, [])
 	var boosted = AdventureRun.new(d)
 	boosted.start("base:adv_ashen_road", champ, 5, {}, [prog.ranked_relic(whet)])
-	check(boosted.state["max_nexus"] == plain.state["max_nexus"] + 3, "Whetstone II adds 3 max Nexus")
+	check(boosted.state["max_nexus"] == plain.state["max_nexus"] + 3, "Glacier Shard II adds 3 max Nexus")
 	# a saved run builds its ranked relics again on load
 	var d2 = _fresh_db()
 	var again = AdventureRun.new(d2, JSON.parse_string(JSON.stringify(boosted.state)))
@@ -229,7 +229,7 @@ func test_weekly_cache_rules_come_from_the_economy():
 	var p = _profile()
 	var prog = Progression.new(d, p)
 	var v = Vault.new(d, p, prog, null)
-	check(v.rules()["tiers"].size() == 5 and int(v.rules()["points"]["battles_won"]) == 3, "economy.json vault block")
+	check(v.rules()["tiers"].size() == 6 and int(v.rules()["points"]["battles_won"]) == 3, "economy.json vault block")
 	d.economy["base:economy_normal"]["vault"]["points"]["battles_won"] = 10
 	check(v.points_for({"battles_won": 2}) == 20, "editing the economy changes the embers")
 	completed = true

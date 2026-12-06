@@ -5,7 +5,7 @@
       "id": "base:relic_whetstone",
       "name": "Whetstone",
       "rarity": "common",
-      "text": "Game Start: Create an Iron Edge in hand.",
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,6 +13,18 @@
             {
               "op": "create",
               "card": "base:iron_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -40,15 +52,31 @@
       "id": "base:relic_sturdy_boots",
       "name": "Sturdy Boots",
       "rarity": "common",
-      "text": "Round End: Heal your Nexus 2.",
+      "text": "When you summon a champion, grant it Regeneration. Round End: Heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "heal",
-              "amount": 2,
-              "target": "own_nexus"
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
@@ -58,13 +86,22 @@
       "id": "base:relic_old_tome",
       "name": "Old Tome",
       "rarity": "rare",
-      "text": "Game Start: Draw 1.",
+      "text": "Game Start: Draw 1. Round Start: Foresee 1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
               "amount": 1
             }
           ]
@@ -95,15 +132,21 @@
       "id": "base:relic_anvil_heart",
       "name": "Anvil Heart",
       "rarity": "rare",
-      "text": "When you equip an ally, grant it Tough.",
+      "text": "When you equip an ally, grant it Tough and Forge it 1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
           "effects": [
             {
               "op": "grant_keyword",
+              "target": "event_unit",
               "keyword": "tough",
-              "target": "event_unit"
+              "duration": "permanent"
+            },
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": 1
             }
           ]
         }
@@ -113,7 +156,7 @@
       "id": "base:relic_hourglass",
       "name": "Cracked Hourglass",
       "rarity": "rare",
-      "text": "When an allied countdown completes, draw 1.",
+      "text": "When an allied countdown ends, draw 1 and advance your other landmarks 1. Once a round.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -121,8 +164,16 @@
             {
               "op": "draw",
               "amount": 1
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -782,15 +833,31 @@
       "name": "Rime Pin",
       "rarity": "common",
       "archetype": "frostbite",
-      "text": "When you Frostbite an enemy, deal 2 to it.",
+      "text": "Game Start: Enemies you Frostbite also take 1 damage. When you summon a champion, Frostbite the strongest enemy.",
       "abilities": [
         {
-          "trigger": "enemy_frostbitten",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "damage",
-              "target": "event_unit",
-              "amount": 2
+              "op": "keyword_rule",
+              "keyword": "frostbite",
+              "rule": "damage",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -849,15 +916,22 @@
       "name": "Scar Salve",
       "rarity": "common",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, heal your Nexus 2.",
+      "text": "When an ally survives damage, grant it +1|+0 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
           "effects": [
             {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 1
             }
           ]
         }
@@ -908,7 +982,7 @@
       "name": "Chalk Circle",
       "rarity": "common",
       "archetype": "spells",
-      "text": "Round Start: Gain 1 spell mana.",
+      "text": "Round Start: Gain 1 spell mana. When you cast a spell, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -916,6 +990,18 @@
             {
               "op": "gain_spell_mana",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -965,7 +1051,7 @@
       "name": "Leather Strap",
       "rarity": "common",
       "archetype": "equipment",
-      "text": "When you equip an ally, grant it +0|+2.",
+      "text": "When you equip an ally, grant it +1|+2 and Barrier this round.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -973,9 +1059,15 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
             }
           ]
         }
@@ -1026,7 +1118,7 @@
       "name": "Mason's Level",
       "rarity": "common",
       "archetype": "landmarks",
-      "text": "When you play a landmark, heal your Nexus 3.",
+      "text": "When you play a landmark, heal your Nexus 2 and grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1034,7 +1126,14 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 3
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -1169,7 +1268,7 @@
       "name": "Grave Lily",
       "rarity": "common",
       "archetype": "revive",
-      "text": "When an ally dies, heal your Nexus 2.",
+      "text": "When an ally dies, heal your Nexus 1 and grant your weakest ally +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1177,7 +1276,14 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -1240,7 +1346,7 @@
       "name": "Moth-eaten Page",
       "rarity": "common",
       "archetype": "deck_burn",
-      "text": "Game Start: The enemy discards the top 2 cards of their deck.",
+      "text": "Game Start: The enemy discards the top 2 cards of their deck. Round End: They discard 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1248,6 +1354,16 @@
             {
               "op": "mill",
               "amount": 2,
+              "side": "enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
               "side": "enemy"
             }
           ]
@@ -1307,15 +1423,17 @@
       "name": "Tinker's Pouch",
       "rarity": "common",
       "archetype": "discard",
-      "text": "When you discard a card, heal your Nexus 2.",
+      "text": "When you discard a card, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "card_discarded",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -1366,7 +1484,7 @@
       "name": "Feather Charm",
       "rarity": "common",
       "archetype": "elusive",
-      "text": "When an Elusive ally strikes the enemy Nexus, grant it +2|+0.",
+      "text": "When an Elusive ally strikes the enemy Nexus, grant it +1|+1 and deal 1 more to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -1374,9 +1492,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 0,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ],
           "conditions": [

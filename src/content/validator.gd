@@ -538,7 +538,7 @@ func _power(p, extra):
 	if not Vocab.RARITIES.has(p.get("rarity", "common")):
 		_err("unknown rarity")
 	# A power with only adventure bonuses (on_gain / after_win) may have no abilities.
-	var bonus_only = p.has("on_gain") or p.has("after_win")
+	var bonus_only = p.has("on_gain") or p.has("after_win") or p.has("start_bonus")
 	if typeof(p.get("abilities", [])) != TYPE_ARRAY or (p.get("abilities", []).is_empty() and not bonus_only):
 		_err("needs at least one ability")
 		return
@@ -591,7 +591,7 @@ func _power_rules(p, extra):
 			_err(key + " must be a number of 0 or more")
 	if p.has("synergy") and (typeof(p["synergy"]) != TYPE_DICTIONARY or typeof(p["synergy"].get("deck")) != TYPE_STRING):
 		_err("synergy needs {deck, at_least, times}")
-	for key in ["on_gain", "after_win"]:
+	for key in ["on_gain", "after_win", "start_bonus"]:
 		if p.has(key):
 			if typeof(p[key]) != TYPE_DICTIONARY:
 				_err(key + " must be an object")

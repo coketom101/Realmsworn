@@ -1382,8 +1382,9 @@ func create_in_hand(p, card_id, fleeting = false):
 	_broadcast(p, "card_created", {"event_card": card_id})
 
 # Event hooks used by Effects for heals and Frostbite.
-func healed(p, uid):
-	_broadcast(p, "you_heal", {"event_unit": uid})
+# amount is how much was healed (value event_amount); uid -1 is the Nexus.
+func healed(p, uid, amount = 0):
+	_broadcast(p, "you_heal", {"event_unit": uid, "amount": amount})
 
 func frostbit_enemy(p, uid):
 	_broadcast(p, "enemy_frostbitten", {"event_unit": uid})

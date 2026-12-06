@@ -361,6 +361,17 @@
               "count": 3,
               "min_rarity": "epic"
             }
+          },
+          {
+            "points": 450,
+            "rewards": {
+              "gemstones": 200,
+              "stardust": 200
+            },
+            "relic_choice": {
+              "count": 3,
+              "min_rarity": "legendary"
+            }
           }
         ]
       },
@@ -749,6 +760,17 @@
             "relic_choice": {
               "count": 3,
               "min_rarity": "epic"
+            }
+          },
+          {
+            "points": 450,
+            "rewards": {
+              "gemstones": 200,
+              "stardust": 200
+            },
+            "relic_choice": {
+              "count": 3,
+              "min_rarity": "legendary"
             }
           }
         ]

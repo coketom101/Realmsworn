@@ -32,7 +32,7 @@
       "id": "base:relic_borrowed_purse",
       "name": "Borrowed Purse",
       "rarity": "common",
-      "text": "Game Start: Filch 1 from the top of the enemy deck.",
+      "text": "Game Start: Filch 1 from the top of the enemy deck. When you steal a card, grant your strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -43,6 +43,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ],
       "archetype": "steal"
@@ -51,14 +63,14 @@
       "id": "base:relic_phantom_quiver",
       "name": "Phantom Quiver",
       "rarity": "rare",
-      "text": "Game Start: Create a Glinting Cut in hand.",
+      "text": "Round Start: Volley 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:glinting_cut"
+              "op": "volley",
+              "count": 1
             }
           ]
         }
@@ -95,8 +107,19 @@
       "id": "base:relic_banked_coals",
       "name": "Banked Coals",
       "rarity": "common",
-      "text": "Round Start: Grant your strongest ally 1 Ember.",
+      "text": "Round Start: Grant your strongest ally Ember 1. Each time an ally gains Ember, it gains 1 more.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "ember",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -115,7 +138,7 @@
       "id": "base:relic_splitting_maul",
       "name": "Splitting Maul",
       "rarity": "rare",
-      "text": "The first ally you summon each battle gets 1 Sunder.",
+      "text": "When you summon an ally that costs 4 or more, grant it Sunder 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -127,9 +150,17 @@
               "amount": 1
             }
           ],
-          "restriction": {
-            "per_game": 1
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
         }
       ],
       "archetype": "sunder"
@@ -138,7 +169,7 @@
       "id": "base:relic_gardeners_shears",
       "name": "Gardener's Shears",
       "rarity": "common",
-      "text": "Round Start: Grant your weakest ally 1 Bloom.",
+      "text": "Round Start: Grant your weakest ally Bloom 1 and your champions +0|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -148,6 +179,13 @@
               "target": "weakest_ally",
               "keyword": "bloom",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

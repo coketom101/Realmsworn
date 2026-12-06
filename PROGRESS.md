@@ -2232,6 +2232,20 @@ started 0.39 about two hours earlier, when 0.39 was the newest, so the next star
 - Settings text and PRIVACY.md say when the game asks GitHub. tools/update_check.gd has `auto=<minutes>` to try the
   automatic check against the live release (as=0.39 auto=120: asks, offers 0.40; auto=5: asks nothing).
 - 0.39 and 0.40 keep the old rule, so the first update away from them may still need Check now (KNOWN_ISSUES.md).
+## Adventure picture choice and regional Journey pictures (2026-12-06)
+Thomas's phone playtest of 0.40: he missed the paged picture view of adventures on the champion-first setup page and
+wanted Journeys shown the same way, with background art, after setting up his champion.
+- The setup page opens on the champion (Relics, Stars, Mark, Gameplan); the Adventure tab is gone. CHOOSE ADVENTURE
+  (CHANGE ADVENTURE once chosen) in the footer opens the paged picture choice (src/ui/adventure_picker.gd).
+- Page 1: the champion's Journey, its four legs as tall picture tiles (story, adventure, first-clear reward, DONE /
+  CHOSEN / locked). Then every adventure the champion can take as picture tiles, as many per page as fit (4 x 2 on a
+  phone, 3 x 2 on the 1280 layout), Nightmares on their own pages. Arrows, page dots, Journey/Adventures/Nightmares
+  chips, finger or mouse swipes and the wheel turn pages. The chosen tile's picture becomes the screen backdrop.
+- 72 regional pictures (OpenAI medium, $2.51): four per region for the 9 base regions, the 6 Worlds Beyond sets and
+  the 3 Astralab realms, one per Journey leg (setting out, a trial, the enemy stronghold, the legendary place). Shared
+  by every champion of the region and free for future adventures (RegionArt.find). Phones get them in the art pack.
+- Tests: tests/suites/adventure_picker.gd, adventure_setup.gd (updated), tests/test_region_art.py; real taps and a
+  swipe in tools/adventure_start_check.gd (PC and phone layouts: 0 failures).
 
 ## Star powers rebuilt, batch 1: base champions (2026-12-06, thread "Rewrite star powers for all champions", overhaul Phase 2)
 - tools/star_rewrite.py (framework, apply/--check/--list) + one design module per pack (tools/star_rewrite_base.py now;

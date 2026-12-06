@@ -38,7 +38,8 @@ LOSSLESS_KINDS = {"keywords"}
 # (big previews are a little softer). 0.34: 1494 card pictures at 352 px made a 108 MiB APK; 256 px and quality 0.65
 # keep it well under 100 MB. 0.35: the themed AI art (more detail than the museum pictures, plus 360 star power icons)
 # brought it back to 98 MB, so cards went to 240 px (the width of a full-art lane card), powers to 176, relics to 256.
-MOBILE_WIDTH = {"cards": 240, "relics": 256, "powers": 176, "items": 288, "adventures": 960, "backgrounds": 1280}
+MOBILE_WIDTH = {"cards": 240, "relics": 256, "powers": 176, "items": 288, "adventures": 960, "backgrounds": 1280,
+                "regions": 960}
 WEBP_QUALITY = 65          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).

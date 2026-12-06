@@ -14,6 +14,7 @@ var wait_until = 0
 var step = 0
 var failures = 0
 var chosen = ""
+var swipe_from = -1
 
 func _initialize():
 	var nums = []
@@ -88,6 +89,47 @@ func tap(name) -> bool:
 			Input.parse_input_event(e)
 	return true
 
+# Drags a finger (or the mouse) right to left across the middle of a control: the next page.
+func swipe(name):
+	var c = find(name)
+	if c == null:
+		check(false, "%s is on screen" % name)
+		return
+	var r = c.get_global_rect()
+	var to_window = root.get_final_transform() * ui.get_viewport().get_canvas_transform()
+	var a = to_window * (r.get_center() + Vector2(r.size.x * 0.25, 0))
+	var b = to_window * (r.get_center() - Vector2(r.size.x * 0.25, 0))
+	if touch:
+		var e = InputEventScreenTouch.new()
+		e.position = a
+		e.pressed = true
+		Input.parse_input_event(e)
+		for i in range(1, 6):
+			var d = InputEventScreenDrag.new()
+			d.position = a.lerp(b, i / 5.0)
+			d.relative = (b - a) / 5.0
+			Input.parse_input_event(d)
+		var up = InputEventScreenTouch.new()
+		up.position = b
+		up.pressed = false
+		Input.parse_input_event(up)
+	else:
+		var down = InputEventMouseButton.new()
+		down.button_index = MOUSE_BUTTON_LEFT
+		down.position = a
+		down.pressed = true
+		Input.parse_input_event(down)
+		for i in range(1, 6):
+			var m = InputEventMouseMotion.new()
+			m.position = a.lerp(b, i / 5.0)
+			m.button_mask = MOUSE_BUTTON_MASK_LEFT
+			Input.parse_input_event(m)
+		var up = InputEventMouseButton.new()
+		up.button_index = MOUSE_BUTTON_LEFT
+		up.position = b
+		up.pressed = false
+		Input.parse_input_event(up)
+
 func shot(name):
 	if shots != "":
 		root.get_texture().get_image().save_png(shots.path_join(name + ".png"))
@@ -142,29 +184,35 @@ func _process(_delta):
 			check(pick != "", "an unlocked champion is on screen")
 			tap(pick)
 		8:
-			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "adventure", "the champion opens on its Adventure tab (%s)" % ui.screen)
-			shot("6_adventure_tab")
-			var row = null
-			for n in _all(ui):
-				if n is Button and str(n.name).begins_with("ChooseAdv_") and n.is_visible_in_tree():
-					row = n
-					break
-			check(row != null, "the Adventure tab lists adventures to choose")
-			if row != null:
-				ui.menus.setup.body_scroll.ensure_control_visible(row)
-				wait_until = frame + 6
-				chosen = str(row.name)
+			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "relics", "the champion opens its setup page first (%s)" % ui.screen)
+			shot("6_setup_champion_first")
+			tap("ChooseAdventure")
 		9:
+			check(ui.screen == "choose_adventure", "CHOOSE ADVENTURE opens the paged picture choice (%s)" % ui.screen)
+			shot("6b_journey_page")
+			swipe_from = ui.menus.setup.picker.page if ui.menus.setup != null and ui.menus.setup.picker != null else -1
+			swipe("PickerPage")
+		10:
+			check(swipe_from >= 0 and ui.menus.setup.picker.page == swipe_from + 1, "a sideways swipe turns the page (%d -> %d)" % [swipe_from, ui.menus.setup.picker.page])
+			shot("6c_adventure_page")
+			var screen = ui.get_viewport().get_visible_rect()
+			chosen = ""
+			for n in _all(ui):
+				if n is Button and str(n.name).begins_with("ChooseAdv_") and n.is_visible_in_tree() and not n.disabled and not n.is_queued_for_deletion() and screen.encloses(n.get_global_rect()):
+					chosen = str(n.name)
+					break
+			check(chosen != "", "an open adventure tile is on screen")
 			if chosen != "":
 				tap(chosen)
-		10:
+		11:
 			var want = ""
 			for aid in ui.db.adventures:
 				if "ChooseAdv_" + aid.replace(":", "_") == chosen:
 					want = aid
-			check(chosen == "" or ui.menus.setup != null and ui.menus.setup.plan["adventure"] == want, "the tap chooses that adventure (%s)" % want)
+			check(chosen == "" or ui.menus.setup != null and ui.menus.setup.plan["adventure"] == want and ui.screen == "choose_adventure", "the tap chooses that adventure (%s)" % want)
+			shot("6d_chosen")
 			tap("Embark")
-		11:
+		12:
 			shot("7_after_embark")
 			check(ui.run != null and ui.screen == "adventure", "EMBARK starts the run champion first (screen %s, message '%s')" % [ui.screen, ui.message])
 			# the end of a run: its buttons are on screen
@@ -172,10 +220,10 @@ func _process(_delta):
 				ui.run.state["status"] = "won"
 				ui.run.state["combat"] = {}
 				ui.show_run()
-		12:
+		13:
 			shot("8_run_end")
 			tap("EndRunAdventures")
-		13:
+		14:
 			check(ui.run == null and ui.screen == "journey_champions", "Start a new adventure goes to the champion-first list (%s)" % ui.screen)
 			print("adventure start check: %d failures" % failures)
 			quit(1 if failures > 0 else 0)

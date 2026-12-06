@@ -15,7 +15,7 @@ const HIT_STOP_MIN = 4      # a hit this big on a unit freezes the action for a 
 const NEXUS_STOP_MIN = 3    # the same for Nexus damage
 const HIT_STOP = 0.07       # seconds the action freezes
 const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
-const ROUND_BANNER = 1.3    # seconds the round banner stays up
+const ROUND_BANNER = 1.7    # seconds the round banner stays up (astralab's 1.7 s)
 const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target
 const PILE_SHOWN = 3        # card faces shown when cards are discarded, burned or shuffled in (the count says the rest)
 # What a unit that changes sides or stats says over itself: engine fx "turn" how -> [words, colour]
@@ -1189,12 +1189,18 @@ static func _round_banner(layer, round_num, side, at, slide, center):
 	var home = b.position
 	if slide:
 		b.position = home + Vector2(-60, 0)
+	b.pivot_offset = b.size / 2
 	var t = _tween(b)
 	t.tween_interval(at)
 	t.set_parallel(true)
+	# astralab's round title: the letters close up (wide spacing to tight) while the banner grows from 0.85
 	t.tween_property(b, "modulate:a", 1.0, 0.18)
 	t.tween_property(b, "position", home, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(b, "sweep", 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "spread", 1.0, ROUND_BANNER * 0.7).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	b.scale = Vector2(0.85, 0.85)
+	b.spread = 0.0
+	t.tween_property(b, "scale", Vector2.ONE, ROUND_BANNER * 0.5).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	t.chain().tween_interval(ROUND_BANNER - 0.6)
 	t.chain().tween_property(b, "modulate:a", 0.0, 0.3)
 	t.chain().tween_callback(b.queue_free)
@@ -1207,6 +1213,10 @@ class Banner extends Control:
 	var sweep = 0.0:
 		set(v):
 			sweep = v
+			queue_redraw()
+	var spread = 1.0:   # 0: letters 0.5 em apart, 1: 0.12 em (the round title closing up)
+		set(v):
+			spread = v
 			queue_redraw()
 
 	func _draw():
@@ -1226,10 +1236,17 @@ class Banner extends Control:
 		if font == null:
 			font = get_theme_default_font()
 		var fs = 40
-		var tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var gap = lerp(fs * 0.5, fs * 0.12, spread)
+		var tw = 0.0
+		for ch in title:
+			tw += font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + gap
+		tw -= gap
 		var y = h / 2 + (2 if subtitle == "" else -4) + font.get_ascent(fs) * 0.35
-		draw_string_outline(font, Vector2(mid - tw / 2, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
-		draw_string(font, Vector2(mid - tw / 2, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f3ead2"))
+		var x = mid - tw / 2
+		for ch in title:
+			draw_string_outline(font, Vector2(x, y), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
+			draw_string(font, Vector2(x, y), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f3ead2"))
+			x += font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + gap
 		if subtitle != "":
 			var sf = UITheme.display(700, 4)
 			if sf == null:

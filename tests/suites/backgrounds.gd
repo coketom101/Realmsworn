@@ -77,8 +77,11 @@ func test_backdrop_follows_screens_and_setting():
 	ui.show_menu()
 	ui.update_backdrop()
 	check(ui.backdrop_context().get("screen", "") == "menu", "menu context")
+	check(ui.backdrop.current_path == "", "the home screen is astralab's galaxy, no painting (Realmsworn 2.0)")
+	ui.menus.show_champions()
+	ui.update_backdrop()
 	var menu_path = ui.backdrop.current_path
-	check(menu_path.get_file().get_basename() in ui.backgrounds._matching("screens", "menu").map(func(e): return e["id"]), "menu picture: " + menu_path)
+	check(menu_path != "", "other screens keep their paintings: " + menu_path)
 	ui.profile["settings"]["backgrounds"] = false
 	ui.update_backdrop()
 	check(ui.backdrop.current_path == "", "setting off: starfield only")

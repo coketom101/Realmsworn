@@ -12,7 +12,8 @@ Astralab twin; those cards get an Astralab-only rewrite (ASTRA_OVERRIDES) and th
 powers, relics and constellations have no Astralab equivalent and are not exported. Anything that can't be translated
 stops the export (no silently dropped rules); the notes are written to <out>/export_report.txt.
 
-Run:  python tools/export_astralab.py <folder with Thomas's original .astrapack files> <out folder>
+Run:  python tools/export_astralab.py <folder with Thomas's original .astrapack files> <out folder> [--original-art]
+      (his own cards get the repainted pictures from art/cards unless --original-art is given)
       (the originals: reign_of_torment_v4, order_of_the_eternal_light_v2, the_final_revelation_v3_artwork)
 """
 import copy
@@ -29,11 +30,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Our pack -> Thomas's pack file, his card id prefix, the regions his cards use, the new version.
 PACKS = {
     "astra_torment": {"file": "reign_of_torment_v4.astrapack", "prefix": "torment_", "regions": ["Noxus", "Shadow Isles"],
-                      "version": "5", "out": "reign_of_torment_v5.astrapack"},
+                      "version": "6", "out": "reign_of_torment_v6.astrapack"},
     "astra_elight": {"file": "order_of_the_eternal_light_v2.astrapack", "prefix": "elight_", "regions": ["Demacia", "Targon"],
-                     "version": "3", "out": "order_of_the_eternal_light_v3.astrapack"},
+                     "version": "4", "out": "order_of_the_eternal_light_v4.astrapack"},
     "astra_rev": {"file": "the_final_revelation_v3_artwork.astrapack", "prefix": "rev_", "regions": ["Targon", "Shurima"],
-                  "version": "4", "out": "the_final_revelation_v4.astrapack"},
+                  "version": "5", "out": "the_final_revelation_v5.astrapack"},
 }
 # Base keywords that exist in Astralab under the same id (Astralab shows its own names for them).
 BUILTIN_KEYWORDS = {"tough", "lifesteal", "spellshield", "overwhelm", "fearsome", "challenger", "elusive", "barrier",
@@ -552,6 +553,34 @@ def export_card(ex, ov, cid, c, cards, champs, forms, spell_of, regions, set_nam
     return card
 
 
+# Thomas's own cards get the repainted pictures from art/cards (2026-12-06, he asked for the game's art in the
+# .astrapacks too); `--original-art` keeps the pictures of his packs instead.
+REPAINT = True
+
+
+def repaint_originals(pid, content, files, images, report):
+    """Gives each of Thomas's cards its repainted picture (art/cards/<pack>--<id>.jpg; an Astralab-only `<id>_e`
+    copy of a spell uses its spell's picture) under an image key of its own, and drops pictures nothing uses any more."""
+    done = 0
+    for card in content["cards"]:
+        local = card["id"]
+        our = next((pid + ":" + i for i in (local, local[:-2] if local.endswith("_e") else "")
+                    if i and os.path.exists(os.path.join(ROOT, "art", "cards", "%s--%s.jpg" % (pid, i)))), "")
+        if not our:
+            continue
+        key = "repaint_" + local
+        art = {"image": "lorpro-image:" + key, "x": 0, "y": 0, "zoom": 1}
+        if card.get("type") == "unit":
+            art["board"] = {"x": 0, "y": 0, "zoom": 1}
+        card["art"] = art
+        images["images/" + key] = picture(pid, our)
+        done += 1
+    used = {c.get("art", {}).get("image", "").replace("lorpro-image:", "images/") for c in content["cards"]}
+    for name in [n for n in files if n.startswith("images/") and n not in used]:
+        del files[name]
+    report.append("%s: %d of Thomas's cards use the repainted pictures" % (pid, done))
+
+
 def export_pack(pid, src_dir, out_dir, report):
     info = PACKS[pid]
     with zipfile.ZipFile(os.path.join(src_dir, info["file"])) as z:
@@ -592,6 +621,9 @@ def export_pack(pid, src_dir, out_dir, report):
         raise Untranslatable("\n".join(problems))
 
 
+    if REPAINT:
+        repaint_originals(pid, content, files, images, report)
+
     taken = {c["id"] for c in content["cards"]}
     clash = [c["id"] for c in new_cards if c["id"] in taken]
     assert not clash, clash
@@ -605,9 +637,11 @@ def export_pack(pid, src_dir, out_dir, report):
         content["decks"].append({"id": info["prefix"] + "court_" + key, "name": cards[ch["card"]]["name"],
                                  "cards": {ex.cid(cid): int(n) for cid, n in deck["cards"].items()}, "format": "standard"})
     meta["version"] = info["version"]
-    meta["description"] = (meta.get("description", "") + " V%s adds five new champions with their own decks: %s." % (
-        info["version"], ", ".join(cards[ch["card"]]["name"] for ch in champs))).strip()
-    meta["credits"] = (meta.get("credits", "") + " New champions (V%s): original designs and AI-generated artwork." % info["version"]).strip()
+    meta["description"] = (meta.get("description", "") + " V%s adds five new champions with their own decks: %s.%s" % (
+        info["version"], ", ".join(cards[ch["card"]]["name"] for ch in champs),
+        " The original cards have new painted artwork." if REPAINT else "")).strip()
+    meta["credits"] = (meta.get("credits", "") + (" New champions (V%s): original designs and AI-generated artwork." % info["version"]) + (
+        " Artwork of the original cards repainted in V%s (AI-generated)." % info["version"] if REPAINT else "")).strip()
 
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, info["out"])
@@ -640,6 +674,10 @@ def main():
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)
+    global REPAINT
+    if "--original-art" in sys.argv:
+        REPAINT = False
+        sys.argv.remove("--original-art")
     src, out = sys.argv[1], sys.argv[2]
     report = []
     failed = []

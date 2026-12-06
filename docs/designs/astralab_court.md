@@ -36,7 +36,7 @@ Design doc (Claude Doc): https://claude.ai/artifact/Y9kZBUJRpdzChp4thCyPb8
 
 ## Astralab export
 `python tools/export_astralab.py <dir with Thomas's original .astrapacks> <out dir>` translates the court cards into
-Astralab's own vocabulary and merges them into his packs (Torment v5, Eternal Light v3, Revelation v4), with webp
+Astralab's own vocabulary and merges them into his packs (Torment v5, Eternal Light v3, Revelation v4; since 2026-12-06 v6/v4/v5, whose original cards use the repainted pictures from art/cards unless --original-art), with webp
 pictures and one ready-made deck per champion. Words Astralab lacks are rewritten per card in `overrides()`:
 Casimir's "when you take a unit" rides on the take itself, Thessilune's "when you swap an enemy" fires on playing a
 swap card, Radiance is a counter on the unit, Hex is an Astralab trap card, our level-up counters become journal

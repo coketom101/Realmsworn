@@ -24,12 +24,9 @@ const UPGRADED = ["whetstone", "sturdy_boots", "old_tome", "anvil_heart", "hourg
 	"borrowed_purse", "banked_coals", "gardeners_shears", "heralds_horn", "briar_bracer", "omen_candle", "brood_jar",
 	"order_charter", "splitting_maul", "phantom_quiver"]
 
-static var _bundled = null
-
+# A fresh bundled db per test (never kept in a static: the full suite runs close to the CI runner's memory limit).
 func _db():
-	if _bundled == null:
-		_bundled = runner.bundled_db()
-	return _bundled
+	return runner.bundled_db()
 
 func _batch(pack):
 	var f = FileAccess.open(FILES[pack], FileAccess.READ)
@@ -100,8 +97,7 @@ func test_legendaries_only_in_legendary_offers():
 	check(run.legendary_relics().size() >= 30, "every universal legendary is in the legendary source")
 	completed = true
 
-func _offers_after_win(adv, node, champ = "base:champ_kael"):
-	var d = _db()
+func _offers_after_win(d, adv, node, champ = "base:champ_kael"):
 	var run = AdventureRun.new(d)
 	run.start(adv, champ, 5)
 	run.state["node"] = node
@@ -123,15 +119,16 @@ func _legendary_offer(got):
 			return o
 	return {}
 
-func _final_boss(adv):
-	for n in _db().adventures[adv]["nodes"]:
+func _final_boss(d, adv):
+	for n in d.adventures[adv]["nodes"]:
 		if n["type"] == "boss" and n.get("next", []).is_empty() and not n.get("secret_boss", false):
 			return n["id"]
 	return ""
 
 func test_nightmare_final_boss_drops_a_legendary_choice():
+	var d = _db()
 	var adv = "base:adv_nightmare_ashen_road"
-	var got = _offers_after_win(adv, _final_boss(adv))
+	var got = _offers_after_win(d, adv, _final_boss(d, adv))
 	var o = _legendary_offer(got)
 	check(not o.is_empty() and o["options"].size() == 3, "a Nightmare final boss offers 3 legendaries: " + str(got["offers"].map(func(x): return x["kind"])))
 	completed = true
@@ -146,13 +143,14 @@ func test_secret_boss_drops_a_legendary_choice():
 				adv = id
 				node = n["id"]
 	check(node != "", "a normal adventure has a secret boss")
-	var got = _offers_after_win(adv, node)
+	var got = _offers_after_win(d, adv, node)
 	check(not _legendary_offer(got).is_empty(), "a secret boss offers legendaries")
 	completed = true
 
 func test_normal_final_boss_does_not():
+	var d = _db()
 	var adv = "base:adv_frostmere"
-	var got = _offers_after_win(adv, _final_boss(adv))
+	var got = _offers_after_win(d, adv, _final_boss(d, adv))
 	check(_legendary_offer(got).is_empty(), "an ordinary final boss offers no legendary")
 	check(got["run"].state["status"] == "won", "and the adventure still ends")
 	completed = true

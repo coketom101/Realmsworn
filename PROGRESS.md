@@ -1653,3 +1653,24 @@ can not see details such as rewards".
 Holds the screens-that-fit work above, the Champions page (PR 111) and the unique Champion Marks (PR 112). Notes in
 docs/releases/0.38.md. Thomas asked for it to go out as soon as the shop fix and the sweep were done.
 
+
+## PoC look and feel, part 1: the battle table (2026-12-06, thread "Match the Path of Champions look and feel")
+Thomas asked for the UI and game feel to match Legends of Runeterra: Path of Champions as closely as possible
+(layout, flow, pacing and feedback; our own art, frames, icons and text). The gap list (17 items, ordered by
+impact) is in docs/designs/poc_feel_gap_list.md. This first part is the battle table:
+- The row of ten buttons across the top is gone. A drawn gear in the top-left corner (src/ui/battle_menu.gd,
+  "BattleMenuButton") opens a panel ("BattleMenu") with Resume, Save & quit / Main menu, Restart, Redo, Battle log,
+  Enemy pace, Animations and Sound. The gear carries the "back" meta, so the Android back gesture opens the menu, and
+  Resume carries it while the menu is open. Take back / Undo is a round icon beside the gear; Skip (only while there
+  is something to skip) and the battle speed chip ("BattleSpeed") sit at the top right. The seed shows only in the
+  sandbox. main.toggle_battle_menu / battle_menu_open; a new battle starts with the menu closed.
+- Each name plate (SidePlate0/1) sits against its own Nexus: ENEMY right above the enemy's, YOU right below yours,
+  with a gold "ATTACK" mark by the side that holds the attack token. Your deck moved to the bottom right, under your
+  mana (the enemy's stays top right); the secondary buttons under the ring sit side by side to make room.
+- The board rows are table surface (src/ui/table_surface.gd): they fade out at their ends and carry a soft glowing
+  edge, in the owner's colour, on the side facing the centre line. No more framed boxes or "YOUR BOARD" words.
+- The hand fans from the bottom edge (deeper with more cards, cards overlap a little, the hovered one comes to the
+  front); the enemy's card backs fan the other way.
+- The turn button has a colour per kind of move (PassRing.tone): blue Pass, violet End round, orange Attack/Fight,
+  teal Block, gold Keep/Continue, dull red ENEMY TURN (was WAIT).
+- Screenshot scenario "battle_menu". Tests: tests/suites/poc_battle_layout.gd.

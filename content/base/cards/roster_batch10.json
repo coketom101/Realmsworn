@@ -98,7 +98,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the weakest enemy and add 1 Harmony. Round End: switch to Anthem unless Held. Level up: 5 Harmony.",
+      "text": "When you cast a spell, deal 1 to the weakest enemy and add 1 Harmony. Round End: Switch to Anthem unless Held. Level up: 5 Harmony.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -329,7 +329,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to all enemies (twice each round) and add 1 Harmony. Chord (a unit and a spell in one round): draw 1. Round End: switch to Crescendo unless Held. Level up: 12 Harmony.",
+      "text": "Spells deal 1 to all enemies (twice a round) and add 1 Harmony. Chord (unit + spell in a round): draw 1. Round End: Switch to Crescendo unless Held. Level up: 12 Harmony.",
       "champion": true,
       "token": true,
       "art": {
@@ -624,7 +624,7 @@
           ]
         }
       ],
-      "text": "When you play a unit, grant it +1|+0 this round and add 1 Harmony. Round End: switch to Dirge unless Held. Level up: 5 Harmony.",
+      "text": "When you play a unit, grant it +1|+0 this round and add 1 Harmony. Round End: Switch to Dirge unless Held. Level up: 5 Harmony.",
       "champion": true,
       "level_up": {
         "counter": "harmony",
@@ -864,7 +864,7 @@
           ]
         }
       ],
-      "text": "When you play a unit, grant it +1|+1 and add 1 Harmony. Chord (a unit and a spell in one round): Rally. Round End: switch to Requiem unless Held. Level up: 12 Harmony.",
+      "text": "When you play a unit, grant it +1|+1 and add 1 Harmony. Chord (a unit and a spell in one round): Rally. Round End: Switch to Requiem unless Held. Level up: 12 Harmony.",
       "champion": true,
       "token": true,
       "art": {
@@ -1241,7 +1241,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 2 Charge. When you cast a spell, add 1 Charge. Round End: With 10 or more Charge, spend it all (a release): deal that much to the strongest enemy and half (up to 5) to the enemy Nexus. With 15 or more, hit all enemies instead. Level up: release the Lamp once.",
+      "text": "Round Start: 2 Charge. Spells add 1 Charge. Round End: At 10+, deal it all to the strongest enemy (all at 15+), half (max 5) to the enemy Nexus. Level up: do this once.",
       "champion": true,
       "token": true,
       "art": {

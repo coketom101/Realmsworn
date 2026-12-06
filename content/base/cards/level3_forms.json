@@ -242,7 +242,7 @@
           }
         }
       ],
-      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1. When an allied countdown ends, deal 2 to each Frostbitten enemy; once each round, also create a Frost Obelisk in hand.",
+      "text": "Round Start: Frostbite the strongest enemy, advance your landmarks 1. When your countdown ends, deal 2 to each Frostbitten enemy (once a round, create a Frost Obelisk).",
       "champion": true,
       "token": true,
       "art": {
@@ -503,7 +503,7 @@
           }
         }
       ],
-      "text": "When I attack, grant me +1|+0 and add 1 Pride. When I kill a unit, deal 3 to the enemy Nexus and add 2 Pride; the first time each round, also Rally.",
+      "text": "When I attack: Grant me +1|+0 and add 1 Pride. When I kill a unit, deal 3 to the enemy Nexus and add 2 Pride; the first time each round, also Rally.",
       "champion": true,
       "token": true,
       "art": {
@@ -790,7 +790,7 @@
           ]
         }
       ],
-      "text": "Support: Grant it +3|+1 and Overwhelm this round. When I attack, grant other allies +1|+1 this round.",
+      "text": "Support: Grant it +3|+1 and Overwhelm this round. When I attack: Grant other allies +1|+1 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -908,7 +908,7 @@
           ]
         }
       ],
-      "text": "Wears every great mask at once. When I attack, deal 2 to all enemies. When I strike the enemy Nexus, draw 1 and heal your Nexus 3. When I block, grant me +3|+0 this round. Round Start: Grant my other allies +1|+1 this round.",
+      "text": "When I attack: Deal 2 to all enemies. When I hit the enemy Nexus, draw 1 and heal yours 3. When I block: +3|+0 this round. Round Start: Other allies +1|+1 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -1314,7 +1314,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 3 Thistlings. When I attack, grant all other allies +2|+1 this round.",
+      "text": "Round Start: Summon 3 Thistlings. When I attack: Grant all other allies +2|+1 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -1479,7 +1479,7 @@
           ]
         }
       ],
-      "text": "Sings both parts and no longer switches. When you play a unit, grant it +1|+1. When you cast a spell, deal 1 to all enemies (twice each round). Chord (a unit and a spell in one round): Rally and draw 1.",
+      "text": "Sings both parts. When you play a unit, grant it +1|+1. When you cast a spell, deal 1 to all enemies (twice a round). Chord (unit + spell in a round): Rally and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1586,7 +1586,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 3 Charge. When you cast a spell, add 1 Charge; twice each round, also deal 1 to the strongest enemy. Round End: With 8 or more Charge, spend it all: deal that much to all enemies and half (up to 6) to the enemy Nexus.",
+      "text": "Round Start: 3 Charge. Spells add 1 Charge (twice a round, also 1 to the strongest enemy). Round End: At 8+, deal it all to all enemies, half (max 6) to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -1691,7 +1691,7 @@
           ]
         }
       ],
-      "text": "Round Start: If I'm your only ally, grant me +2|+2 and Barrier this round. When I attack while I'm your only ally, draw 1 and deal 2 to the enemy Nexus. When I block while I'm your only ally, grant me +3|+0 this round.",
+      "text": "While I'm your only ally: Round Start: I get +2|+2 and Barrier this round. When I attack: Draw 1 and deal 2 to the enemy Nexus. When I block: I get +3|+0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -2023,7 +2023,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +8) and your other allies +1|+0 for every 3. When I strike the enemy Nexus, draw 1. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1.",
+      "text": "Round Start: +1|+0 this round per card in hand (max +8), other allies +1|+0 per 3. When I hit the enemy Nexus, draw 1. Round End: 5+ cards in hand: 1 Hoard; else draw 1.",
       "champion": true,
       "token": true,
       "art": {

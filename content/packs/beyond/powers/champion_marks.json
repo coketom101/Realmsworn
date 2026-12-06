@@ -941,7 +941,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your strongest ally Quick Attack this round. When an ally with Quick Attack attacks, deal 1 to the strongest enemy.",
+   "text": "Round Start: Strongest ally gets Quick Attack this round. Quick Attack allies deal 1 to the strongest enemy on attack.",
    "abilities": [
     {
      "trigger": "round_start",

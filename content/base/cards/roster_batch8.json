@@ -439,7 +439,7 @@
           ]
         }
       ],
-      "text": "Fearsome. When equipped: Stun the weakest enemy.",
+      "text": "When equipped: Stun the weakest enemy.",
       "art": {
         "motif": "moon",
         "hue": 275
@@ -949,7 +949,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +6). When I strike the enemy Nexus, draw 1. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1. Level up: 8 Hoard.",
+      "text": "Round Start: I get +1|+0 this round per card in hand (max +6). When I hit the enemy Nexus, draw 1. Round End: 5+ cards in hand: 1 Hoard; else draw 1. Level up: 8 Hoard.",
       "champion": true,
       "token": true,
       "art": {
@@ -1001,7 +1001,7 @@
           ]
         }
       ],
-      "text": "Augment. Round End: Create a Loose Thread in hand.",
+      "text": "Round End: Create a Loose Thread in hand.",
       "art": {
         "motif": "spiral",
         "hue": 310
@@ -1052,7 +1052,7 @@
           ]
         }
       ],
-      "text": "Augment. When summoned: Create a Loose Thread in hand.",
+      "text": "When summoned: Create a Loose Thread in hand.",
       "art": {
         "motif": "spiral",
         "hue": 295
@@ -1107,7 +1107,7 @@
           ]
         }
       ],
-      "text": "Augment. When summoned: Conjure a spell that costs 2 or less. Level up: you have created 7 cards.",
+      "text": "When summoned: Conjure a spell that costs 2 or less. Level up: you have created 7 cards.",
       "champion": true,
       "level_up": {
         "counter": "cards_created",
@@ -1154,7 +1154,7 @@
           ]
         }
       ],
-      "text": "Augment. When you create a card, reduce its cost by 1 (twice each round). Round Start: Conjure a unit that costs 3 or less. Level up: you have created 16 cards.",
+      "text": "When you create a card, reduce its cost by 1 (twice each round). Round Start: Conjure a unit that costs 3 or less. Level up: you have created 16 cards.",
       "champion": true,
       "token": true,
       "art": {

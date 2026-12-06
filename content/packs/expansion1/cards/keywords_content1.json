@@ -32,7 +32,7 @@
           ]
         }
       ],
-      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1. Level up: you've stolen 5 cards.",
+      "text": "When you steal a card, reduce its cost by 1. Level up: you've stolen 5 cards.",
       "champion": true,
       "level_up": {
         "counter": "cards_stolen",
@@ -92,7 +92,7 @@
           ]
         }
       ],
-      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand. Level up: you've stolen 9 cards.",
+      "text": "When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand. Level up: you've stolen 9 cards.",
       "champion": true,
       "token": true,
       "art": {
@@ -124,7 +124,7 @@
           ]
         }
       ],
-      "text": "When I attack, Volley 2. Level up: 6 Spectral Blades have been called.",
+      "text": "When I attack: Volley 2. Level up: 6 Spectral Blades have been called.",
       "champion": true,
       "level_up": {
         "counter": "volley_units",
@@ -158,7 +158,7 @@
           ]
         }
       ],
-      "text": "Quick Attack. When I attack, Volley 3. The blades have +1|+0. Level up: 12 Spectral Blades have been called.",
+      "text": "When I attack: Volley 3. The blades have +1|+0. Level up: 12 Spectral Blades have been called.",
       "champion": true,
       "token": true,
       "art": {
@@ -236,7 +236,7 @@
           ]
         }
       ],
-      "text": "Overwhelm. Sunder 2. Round Start: Grant me 2 Ember and your other allies 1 Ember. Level up: your allies have gained 20 stacks of keywords.",
+      "text": "Sunder 2. Round Start: Grant me 2 Ember and your other allies 1 Ember. Level up: your allies have gained 20 stacks of keywords.",
       "stacks": {
         "sunder": 2
       },
@@ -325,7 +325,7 @@
           ]
         }
       ],
-      "text": "Regeneration. Round Start: Grant your weakest ally 2 Bloom and give the strongest enemy 2 Wither. Level up: your allies have gained 20 stacks of keywords.",
+      "text": "Round Start: Grant your weakest ally 2 Bloom and give the strongest enemy 2 Wither. Level up: your allies have gained 20 stacks of keywords.",
       "champion": true,
       "token": true,
       "art": {

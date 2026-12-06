@@ -481,7 +481,7 @@
           ]
         }
       ],
-      "text": "When I attack, the strongest enemy gets -1|-0. Level up: you've Shrouded 9 enemies.",
+      "text": "When I attack: The strongest enemy gets -1|-0. Level up: you've Shrouded 9 enemies.",
       "champion": true,
       "token": true,
       "level_up": {

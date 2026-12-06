@@ -36,7 +36,7 @@
       ],
       "name": "Celestial Arbiter",
       "power": 4,
-      "text": "When I'm summoned, deal 1 to all enemy units. Attack: Give other allies +1|+1 this round.",
+      "text": "When summoned: Deal 1 to all enemy units. When I attack: Give other allies +1|+1 this round.",
       "type": "unit"
     },
     {
@@ -74,7 +74,7 @@
       },
       "name": "Aurelian – The Eternal Judge",
       "power": 4,
-      "text": "When I'm summoned, heal your Nexus 2 and create a Divine Blessing in hand. Level up: You've drawn 10+ cards.",
+      "text": "When summoned: Heal your Nexus 2 and create a Divine Blessing in hand. Level up: You've drawn 10+ cards.",
       "type": "unit"
     },
     {
@@ -128,7 +128,7 @@
       },
       "name": "Aurelian – Divine Retribution",
       "power": 5,
-      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. Attack: Deal 1 to all enemy units. Level up: You've drawn 17+ cards.",
+      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. When I attack: Deal 1 to all enemy units. Level up: You've drawn 17+ cards.",
       "token": true,
       "type": "unit"
     },
@@ -157,7 +157,7 @@
       ],
       "name": "Blade of Retribution",
       "power": 3,
-      "text": "Attack: Deal 1 to all enemy units.",
+      "text": "When I attack: Deal 1 to all enemy units.",
       "type": "unit"
     },
     {
@@ -269,7 +269,7 @@
       ],
       "name": "Herald of Salvation",
       "power": 3,
-      "text": "When I'm summoned, heal your Nexus 2. Round Start: Heal all allies 1.",
+      "text": "When summoned: Heal your Nexus 2. Round Start: Heal all allies 1.",
       "type": "unit"
     },
     {
@@ -325,7 +325,7 @@
       ],
       "name": "Initiate of Light",
       "power": 1,
-      "text": "When I'm summoned, heal your Nexus 1.",
+      "text": "When summoned: Heal your Nexus 1.",
       "type": "unit"
     },
     {
@@ -342,7 +342,7 @@
       ],
       "name": "Inquisitor of Dawn",
       "power": 2,
-      "text": "Conviction.",
+      "text": "",
       "type": "unit"
     },
     {
@@ -417,7 +417,7 @@
       ],
       "name": "Divine Oracle",
       "power": 3,
-      "text": "When I'm summoned, draw 1.",
+      "text": "When summoned: Draw 1.",
       "type": "unit"
     },
     {
@@ -520,7 +520,7 @@
       ],
       "name": "Shield of the Faithful",
       "power": 3,
-      "text": "When I'm summoned, heal your Nexus 1.",
+      "text": "When summoned: Heal your Nexus 1.",
       "type": "unit"
     },
     {
@@ -556,7 +556,7 @@
       "cost": 4,
       "id": "astra_elight:elight_throne",
       "name": "Throne of Judgement",
-      "text": "When I'm summoned, create a Holy Retribution in hand. Round Start: Heal all allies and your Nexus 1.",
+      "text": "When summoned: Create a Holy Retribution in hand. Round Start: Heal all allies and your Nexus 1.",
       "type": "landmark"
     },
     {
@@ -602,7 +602,7 @@
       ],
       "name": "Aurelian – Eternal Verdict",
       "power": 6,
-      "text": "Round Start: Heal all allies and your Nexus 2 and create a Divine Blessing in hand. Attack: Deal 2 to all enemy units.",
+      "text": "Round Start: Heal all allies and your Nexus 2 and create a Divine Blessing in hand. When I attack: Deal 2 to all enemy units.",
       "token": true,
       "type": "unit"
     }

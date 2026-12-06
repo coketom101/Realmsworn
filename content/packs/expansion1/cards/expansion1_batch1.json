@@ -254,7 +254,7 @@
           ]
         }
       ],
-      "text": "When summoned: Open the Table. When you play a card, add 1 to 3 Fortune at random. Round End: at 17 to 20 Fortune, flip a coin; on heads it becomes 21. Level up: a Jackpot.",
+      "text": "When summoned: Open the Table. When you play a card, add 1-3 Fortune at random. Round End: At 17-20 Fortune, flip a coin; heads makes it 21. Level up: a Jackpot.",
       "champion": true,
       "level_up": {
         "counter": "jackpots",
@@ -340,7 +340,7 @@
           ]
         }
       ],
-      "text": "When you play a card, add 1 to 3 Fortune at random. Round End: at 17 to 20 Fortune, flip a coin; on heads it becomes 21. Jackpots grant your allies +3|+3 instead of +1|+1. With 4 Jackpots, you win at Round End. Level up: 2 Jackpots.",
+      "text": "Each card you play adds 1-3 Fortune. Round End: At 17-20 Fortune, flip a coin; heads makes it 21. Jackpots give allies +3|+3. 4 Jackpots: you win. Level up: 2 Jackpots.",
       "champion": true,
       "token": true,
       "art": {
@@ -467,7 +467,7 @@
           ]
         }
       ],
-      "text": "When an ally strikes the enemy Nexus, add 1 Hunt and deal 1 more to it. When I strike the enemy Nexus, grant your champions +1|+1. Round Start: if both twins are levelled, they get +2|+2 this round. Level up: 9 Guard.",
+      "text": "When an ally hits the enemy Nexus, add 1 Hunt and deal 1 more. When I do, champions get +1|+1. Round Start: Both twins levelled: +2|+2 this round. Level up: 9 Guard.",
       "champion": true,
       "token": true,
       "art": {
@@ -654,7 +654,7 @@
           ]
         }
       ],
-      "text": "When I block, add 1 Guard.",
+      "text": "When I block: Add 1 Guard.",
       "art": {
         "motif": "banner",
         "hue": 205
@@ -816,7 +816,7 @@
           ]
         }
       ],
-      "text": "When an ally blocks, grant it +1|+2 this round and add 1 Guard. When Ilka is summoned, give her Barrier this round. Round Start: if both twins are levelled, they get +2|+2 this round. Level up: 9 Hunt.",
+      "text": "When an ally blocks, it gets +1|+2 this round; add 1 Guard. Summoned Ilka gets Barrier this round. Round Start: Both twins levelled: +2|+2 this round. Level up: 9 Hunt.",
       "champion": true,
       "token": true,
       "art": {

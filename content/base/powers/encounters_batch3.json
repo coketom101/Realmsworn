@@ -5,7 +5,7 @@
       "id": "base:boss_bramble_warden",
       "name": "Warden of Briars",
       "rarity": "epic",
-      "text": "Boss power. Round Start: Grant your weakest ally +0|+2. At half Nexus health: Summon two Bramble Shrews and heal your Nexus 3.",
+      "text": "Boss power. Round Start: Grant your weakest ally +0|+2. At half health: Summon two Bramble Shrews and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -40,7 +40,7 @@
       "id": "base:boss_drowned_bell",
       "name": "Toll of the Deep",
       "rarity": "epic",
-      "text": "Boss power. Round Start from round 3: Grant your weakest ally +1|+1. At half Nexus health: Summon a Barnacle Brute and draw 1.",
+      "text": "Boss power. Round Start from round 3: Grant your weakest ally +1|+1. At half health: Summon a Barnacle Brute and draw 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -79,7 +79,7 @@
       "id": "base:boss_storm_lantern",
       "name": "Caught Lightning",
       "rarity": "epic",
-      "text": "Boss power. Round Start: Deal 1 to the weakest enemy. At half Nexus health: Stun the strongest enemy and gain 2 spell mana.",
+      "text": "Boss power. Round Start: Deal 1 to the weakest enemy. At half health: Stun the strongest enemy and gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -110,7 +110,7 @@
       "id": "base:boss_moor_shepherd",
       "name": "Herd of Nightmares",
       "rarity": "epic",
-      "text": "Boss power. Round Start from round 2: Summon a Spectral Hound. At half Nexus health: Grant all allies Fearsome and +1|+0.",
+      "text": "Boss power. Round Start from round 2: Summon a Spectral Hound. At half health: Grant all allies Fearsome and +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -151,7 +151,7 @@
       "id": "base:boss_star_reader",
       "name": "Read in the Stars",
       "rarity": "epic",
-      "text": "Boss power. Round Start from round 3: Grant your strongest ally Barrier this round. At half Nexus health: Summon a Celestial Cartographer and grant all allies SpellShield this round.",
+      "text": "Boss power. Round Start from round 3: Strongest ally gets Barrier. At half health: Summon a Celestial Cartographer.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -213,7 +213,7 @@
       "id": "base:boss_iron_chancellor",
       "name": "Chancellor's Levy",
       "rarity": "epic",
-      "text": "Boss power. Round Start from round 3: Summon a Shieldwall Recruit. At half Nexus health: Rally and grant all allies +1|+1.",
+      "text": "Boss power. Round Start from round 3: Summon a Shieldwall Recruit. At half health: Rally and grant all allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -277,7 +277,7 @@
       "id": "base:boss_forge_sovereign",
       "name": "Sovereign's Anvil",
       "rarity": "legendary",
-      "text": "Boss power. Round Start from round 3: Grant your equipped allies +1|+1. At half Nexus health: Summon a Slag Colossus and heal your Nexus 4.",
+      "text": "Boss power. Round Start from round 3: Equipped allies +1|+1. At half health: Summon a Slag Colossus, heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -317,7 +317,7 @@
       "id": "base:boss_unquenched",
       "name": "The Flame That Stays",
       "rarity": "legendary",
-      "text": "Boss power. Round Start from round 3: Revive your most recently dead ally. At half Nexus health: Grant all allies Hallowed and heal your Nexus 5.",
+      "text": "Boss power. Round Start from round 3: Revive your last dead ally. At half health: All allies Hallowed, heal Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -385,7 +385,7 @@
       "id": "base:boss_crimson_champion",
       "name": "Roar of the Pit",
       "rarity": "legendary",
-      "text": "Boss power. When an ally strikes the enemy Nexus, grant it +1|+0. At half Nexus health: Grant all allies +1|+1 and Lifesteal this round.",
+      "text": "Boss power. When an ally hits the enemy Nexus, it gets +1|+0. At half health: Allies +1|+1 and Lifesteal this round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -423,7 +423,7 @@
       "id": "base:boss_ninefold_herald",
       "name": "Nine Masks",
       "rarity": "legendary",
-      "text": "Boss power. Round 3: gain Thick Hide. Round 6: gain Muster Call. Round 9: gain Roar of the Pit. At half Nexus health: Summon a Glacier Matriarch.",
+      "text": "Boss power. Gains Thick Hide (round 3), Muster Call (6), Roar of the Pit (9). Half health: summons a Glacier Matriarch.",
       "abilities": [
         {
           "trigger": "round_start",

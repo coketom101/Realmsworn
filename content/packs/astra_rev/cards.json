@@ -429,7 +429,7 @@
       "name": "Keeper of Time",
       "power": 2,
       "rarity": "rare",
-      "text": "When summoned, draw 1. Round Start: Gain 1 spell mana.",
+      "text": "When summoned: Draw 1. Round Start: Gain 1 spell mana.",
       "type": "unit"
     },
     {
@@ -593,7 +593,7 @@
       "name": "Sacrificial Guardian",
       "power": 3,
       "rarity": "rare",
-      "text": "When summoned, heal your Nexus 2. When I am destroyed, draw 1.",
+      "text": "When summoned: Heal your Nexus 2. When I am destroyed, draw 1.",
       "type": "unit"
     },
     {

@@ -31,7 +31,7 @@
         "pickpocket"
       ],
       "abilities": [],
-      "text": "Pickpocket.",
+      "text": "",
       "art": {
         "motif": "eye",
         "hue": 285
@@ -100,7 +100,7 @@
         "pickpocket"
       ],
       "abilities": [],
-      "text": "Elusive. Pickpocket.",
+      "text": "",
       "art": {
         "motif": "eye",
         "hue": 270
@@ -185,7 +185,7 @@
         "oathbound"
       ],
       "abilities": [],
-      "text": "Oathbound.",
+      "text": "",
       "art": {
         "motif": "blade",
         "hue": 210
@@ -203,7 +203,7 @@
         "tough"
       ],
       "abilities": [],
-      "text": "Oathbound. Tough.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 205
@@ -230,7 +230,7 @@
           ]
         }
       ],
-      "text": "Oathbound. When I attack, Volley 1.",
+      "text": "When I attack: Volley 1.",
       "art": {
         "motif": "blade",
         "hue": 195
@@ -262,7 +262,7 @@
           ]
         }
       ],
-      "text": "Oathbound. When summoned: Create a Glinting Cut in hand if you have a champion.",
+      "text": "When summoned: Create a Glinting Cut in hand if you have a champion.",
       "art": {
         "motif": "banner",
         "hue": 215
@@ -407,7 +407,7 @@
         "sunder"
       ],
       "abilities": [],
-      "text": "Overwhelm. Sunder 2.",
+      "text": "Sunder 2.",
       "stacks": {
         "sunder": 2
       },
@@ -538,7 +538,7 @@
         "bloom"
       ],
       "abilities": [],
-      "text": "Tough. Bloom 1.",
+      "text": "Bloom 1.",
       "art": {
         "motif": "horns",
         "hue": 100

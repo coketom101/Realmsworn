@@ -443,7 +443,7 @@
           ]
         }
       ],
-      "text": "Round Start: Take the strongest enemy follower until Round End. When you take an enemy unit, grant it +2|+0 this round. When a Puppet dies on your side, draw 1 and deal 1 to the enemy Nexus.",
+      "text": "Round Start: Take the strongest enemy follower until Round End. Units you take get +2|+0 this round. When your Puppet dies, draw 1 and deal 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -565,7 +565,7 @@
       "name": "Velvet Curtain",
       "type": "landmark",
       "cost": 4,
-      "text": "Round Start: Take the weakest enemy follower until Round End. Round End: Before your Puppets go home, deal 2 to each of them.",
+      "text": "Round Start: Take the weakest enemy follower until Round End. Round End: Deal 2 to each Puppet before it goes home.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -975,7 +975,7 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Planted in your opponent's deck. When they draw it, it deals 2 to their Nexus and 1 to a random unit of theirs, and they draw another card.",
+      "text": "Planted in the enemy deck. When drawn: 2 to their Nexus, 1 to a random unit of theirs, and they draw another card.",
       "effects": [
         {
           "op": "damage",

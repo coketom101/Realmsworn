@@ -481,7 +481,7 @@
           ]
         }
       ],
-      "text": "When I attack, attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times.",
+      "text": "When I attack: Attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -525,7 +525,7 @@
           ]
         }
       ],
-      "text": "When I attack, attacking allies also get +1|+1 and Overwhelm this round.",
+      "text": "When I attack: Attacking allies also get +1|+1 and Overwhelm this round.",
       "champion": true,
       "token": true,
       "art": {

@@ -671,7 +671,7 @@
       "name": "Winter's Hold",
       "rarity": "epic",
       "archetype": "frostbite",
-      "text": "When you Frostbite an enemy, grant your strongest ally +2|+0 this round. Once per round. Round Start from round 3: Frostbite a random enemy.",
+      "text": "Round Start from round 3: Frostbite a random enemy. Frostbites give your strongest ally +2|+0 this round (once a round).",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -946,7 +946,7 @@
       "name": "Ashen Hourglass",
       "rarity": "epic",
       "archetype": "landmarks",
-      "text": "When an allied countdown completes, advance your other landmarks 1 and grant all allies +2|+0 this round. Once per round.",
+      "text": "When your countdown completes, advance your other landmarks 1 and grant all allies +2|+0 this round. Once a round.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",

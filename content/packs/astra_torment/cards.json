@@ -13,7 +13,7 @@
       "name": "Torment Acolyte",
       "power": 2,
       "rarity": "rare",
-      "text": "Torment.",
+      "text": "",
       "type": "unit"
     },
     {
@@ -123,7 +123,7 @@
       "name": "Agony Colossus",
       "power": 6,
       "rarity": "rare",
-      "text": "Torment. Whenever your opponent plays a card, deal 1 to a random enemy unit. Round Start: Your opponent draws 1.",
+      "text": "When your opponent plays a card, deal 1 to a random enemy unit. Round Start: Your opponent draws 1.",
       "type": "unit"
     },
     {
@@ -180,7 +180,7 @@
       "name": "Eternal Suffering",
       "rarity": "rare",
       "speed": "slow",
-      "text": "Deal 3 to the enemy Nexus. Your opponent draws 2. For the rest of the game, the first enemy card each round deals 1 to their Nexus.",
+      "text": "Deal 3 to the enemy Nexus. Your opponent draws 2. Rest of the game: their first card each round hits their Nexus 1.",
       "type": "spell"
     },
     {
@@ -215,7 +215,7 @@
       "name": "Soul Harvester",
       "power": 3,
       "rarity": "rare",
-      "text": "Whenever your opponent plays a card, heal your Nexus 2 and grant me +0|+1.",
+      "text": "When your opponent plays a card, heal your Nexus 2 and grant me +0|+1.",
       "type": "unit"
     },
     {
@@ -245,7 +245,7 @@
       "name": "Crimson Inquisitor",
       "power": 2,
       "rarity": "rare",
-      "text": "Whenever your opponent plays a card, give me +1|+0 this round.",
+      "text": "When your opponent plays a card, give me +1|+0 this round.",
       "type": "unit"
     },
     {
@@ -267,7 +267,7 @@
       },
       "name": "Malachar – The Torment King",
       "power": 4,
-      "text": "Torment. Level up: Your opponent has played 10+ cards.",
+      "text": "Level up: Your opponent has played 10+ cards.",
       "type": "unit"
     },
     {
@@ -329,7 +329,7 @@
       },
       "name": "Malachar – Lord of Agony",
       "power": 6,
-      "text": "Torment. Whenever your opponent plays a card, deal 1 to their Nexus. On their third card each round, drain 2 and grant me +1|+1. Level up: Your opponent has played 15+ cards.",
+      "text": "When your opponent plays a card, deal 1 to their Nexus. On their third card each round, drain 2 and grant me +1|+1. Level up: Your opponent has played 15+ cards.",
       "token": true,
       "type": "unit"
     },
@@ -416,7 +416,7 @@
       "name": "The Punisher",
       "power": 4,
       "rarity": "rare",
-      "text": "Torment. Round Start: Your opponent draws 1. On their third card each round, deal 2 to all enemy units and 1 to their Nexus.",
+      "text": "Round Start: Your opponent draws 1. On their third card each round, deal 2 to all enemy units and 1 to their Nexus.",
       "type": "unit"
     },
     {
@@ -452,7 +452,7 @@
       "name": "Retribution",
       "rarity": "rare",
       "speed": "fast",
-      "text": "Deal 1 to all enemy units, then 1 more to them for each enemy card played this round. Deal 1 to the enemy Nexus. Your opponent draws 1.",
+      "text": "Deal 1 to all enemy units, +1 for each card they played this round, and 1 to the enemy Nexus. Your opponent draws 1.",
       "type": "spell"
     },
     {
@@ -707,7 +707,7 @@
       ],
       "name": "Malachar – Sovereign of Agony",
       "power": 7,
-      "text": "Torment. Whenever your opponent plays a card, deal 1 to their Nexus. On their second and third card each round, drain 2 and grant me +1|+1.",
+      "text": "When your opponent plays a card, deal 1 to their Nexus. On their second and third card each round, drain 2 and grant me +1|+1.",
       "token": true,
       "type": "unit"
     }

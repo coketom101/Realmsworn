@@ -124,7 +124,7 @@
           ]
         }
       ],
-      "text": "When I die, infest every enemy.",
+      "text": "When I die: Infest every enemy.",
       "art": {
         "motif": "maw",
         "hue": 80
@@ -638,7 +638,7 @@
           ]
         }
       ],
-      "text": "When I attack, I also duel the strongest enemy. When an ally wins a duel, grant it +2|+2 and deal 1 to the enemy Nexus.",
+      "text": "When I attack: I also duel the strongest enemy. When an ally wins a duel, grant it +2|+2 and deal 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {

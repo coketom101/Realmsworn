@@ -906,7 +906,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your strongest ally +1|+0. Round End: if your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 2 Ascensions.",
+      "text": "Round Start: Grant your strongest ally +1|+0. Round End: If your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 2 Ascensions.",
       "champion": true,
       "level_up": {
         "counter": "ascended",
@@ -985,7 +985,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies +1|+0. Round End: if your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 5 Ascensions.",
+      "text": "Round Start: Grant your allies +1|+0. Round End: If your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 5 Ascensions.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1085,7 +1085,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies +1|+0. Round End: if your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). When an ally Ascends, draw 1.",
+      "text": "Round Start: Grant your allies +1|+0. Round End: If your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). When an ally Ascends, draw 1.",
       "champion": true,
       "token": true,
       "art": {

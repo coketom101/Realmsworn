@@ -61,7 +61,7 @@
           ]
         }
       ],
-      "text": "When you play a card, add 1 to 3 Fortune at random. Round End: at 15 to 20 Fortune, it becomes 21. Jackpots grant your allies +3|+3. With 4 Jackpots, you win at Round End.",
+      "text": "When you play a card, add 1-3 Fortune at random. Round End: At 15-20 Fortune, it becomes 21. Jackpots give allies +3|+3. 4 Jackpots: you win at Round End.",
       "champion": true,
       "token": true,
       "art": {
@@ -238,7 +238,7 @@
           ]
         }
       ],
-      "text": "When an ally strikes the enemy Nexus, add 1 Hunt and deal 1 more to it. When I strike the enemy Nexus, grant your champions +2|+2. Round Start: If both twins are levelled, they get +2|+2 this round.",
+      "text": "When an ally hits the enemy Nexus, add 1 Hunt and deal 1 more. When I do, champions get +2|+2. Round Start: Both twins levelled: +2|+2 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -436,7 +436,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +3|+1 this round for each Debt you owe. If you owe none, draw 1 and create a random Pact in hand; it costs 3 less. When you repay a Debt, heal your Nexus 3.",
+      "text": "Round Start: +3|+1 this round per Debt you owe; with none, draw 1 and create a random Pact that costs 3 less. When you repay a Debt, heal your Nexus 3.",
       "champion": true,
       "token": true,
       "art": {
@@ -539,7 +539,7 @@
           }
         }
       ],
-      "text": "When I attack, grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1.",
+      "text": "When I attack: Grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -608,7 +608,7 @@
           ]
         }
       ],
-      "text": "Challenger, Tough. Round Start: Mark the strongest enemy, then deal 3 to each marked enemy. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant your champions +1|+1.",
+      "text": "Round Start: Mark the strongest enemy, then deal 3 to each marked enemy. When a marked enemy dies: a Bounty (2 gold), draw 1, champions get +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -687,7 +687,7 @@
           ]
         }
       ],
-      "text": "When you play your 3rd card in a round: draw 1, refill 1 mana and deal 2 to the enemy Nexus (once a round). Each card you play after that this round deals 1 to a random enemy and 1 to the enemy Nexus.",
+      "text": "Your 3rd card each round: draw 1, refill 1 mana and deal 2 to the enemy Nexus. Each card after that this round deals 1 to a random enemy and 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -748,7 +748,7 @@
           ]
         }
       ],
-      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 2 and grant me +1|+1. Round Start: Filch 1 from the enemy hand and 1 from the top of their deck.",
+      "text": "When you steal a card, reduce its cost by 2 and grant me +1|+1. Round Start: Filch 1 from the enemy hand and 1 from the top of their deck.",
       "champion": true,
       "token": true,
       "art": {
@@ -778,7 +778,7 @@
           ]
         }
       ],
-      "text": "Quick Attack. When I attack, Volley 4. The blades have +2|+0.",
+      "text": "When I attack: Volley 4. The blades have +2|+0.",
       "champion": true,
       "token": true,
       "art": {
@@ -816,7 +816,7 @@
           ]
         }
       ],
-      "text": "Overwhelm. Sunder 3. Round Start: Grant me 3 Ember and your other allies 2 Ember.",
+      "text": "Sunder 3. Round Start: Grant me 3 Ember and your other allies 2 Ember.",
       "champion": true,
       "token": true,
       "stacks": {
@@ -862,7 +862,7 @@
           ]
         }
       ],
-      "text": "Regeneration. Round Start: Grant your allies 1 Bloom and your weakest ally 1 more, and give all enemies 1 Wither.",
+      "text": "Round Start: Grant your allies 1 Bloom and your weakest ally 1 more, and give all enemies 1 Wither.",
       "champion": true,
       "token": true,
       "art": {
@@ -900,7 +900,7 @@
           ]
         }
       ],
-      "text": "Challenger. Quick Attack. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+1.",
+      "text": "When my Rival dies, draw 1 and grant your other allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1015,7 +1015,7 @@
           ]
         }
       ],
-      "text": "Tough. Legacy. Round Start: Grant your other allies Oathbound. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +1|+1.",
+      "text": "Round Start: Grant your other allies Oathbound. When I attack: Grant your allies with Oathbound +2|+1 and your allies with Legacy +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1055,7 +1055,7 @@
           ]
         }
       ],
-      "text": "Round Start: Recruit 2 units that cost 2 or less. When I attack, grant your other allies +1|+1 this round.",
+      "text": "Round Start: Recruit 2 units that cost 2 or less. When I attack: Grant your other allies +1|+1 this round.",
       "champion": true,
       "token": true,
       "art": {

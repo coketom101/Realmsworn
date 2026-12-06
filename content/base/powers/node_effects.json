@@ -290,7 +290,7 @@
    "id": "base:fx_reckless_fervor",
    "name": "Reckless Fervor",
    "rarity": "common",
-   "text": "Enemy effect. The first ally summoned each round gets +1|+0. Round Start: the enemy takes 1 Nexus damage.",
+   "text": "Enemy effect. The first ally summoned each round gets +1|+0. Round Start: The enemy takes 1 Nexus damage.",
    "abilities": [
     {
      "trigger": "ally_summoned",

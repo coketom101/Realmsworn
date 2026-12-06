@@ -187,7 +187,7 @@
           ]
         }
       ],
-      "text": "When I block, Crush the unit I block.",
+      "text": "When I block: Crush the unit I block.",
       "art": {
         "motif": "moon",
         "hue": 250
@@ -1152,7 +1152,7 @@
           ]
         }
       ],
-      "text": "When I die, summon an Ephemeral copy of me (it doesn't come back again).",
+      "text": "When I die: Summon an Ephemeral copy of me (it doesn't come back again).",
       "art": {
         "motif": "gear",
         "hue": 185
@@ -1393,7 +1393,7 @@
           ]
         }
       ],
-      "text": "When you play a follower, summon an Ephemeral clone of it (twice a round). Round End: your strongest ally loses Ephemeral.",
+      "text": "When you play a follower, summon an Ephemeral clone of it (twice a round). Round End: Your strongest ally loses Ephemeral.",
       "champion": true,
       "token": true,
       "art": {

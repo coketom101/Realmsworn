@@ -249,7 +249,7 @@
           ]
         }
       ],
-      "text": "When summoned: The Wyrm stirs (the Din is at least 8). Round Start: If the Din is 12 or more, grant your Hushed allies +2|+0 this round. Level up: the Wyrm wakes on the enemy.",
+      "text": "When summoned: The Wyrm stirs (the Din is at least 8). Round Start: At 12+ Din, your Hushed allies get +2|+0 this round. Level up: the Wyrm wakes on the enemy.",
       "champion": true,
       "level_up": {
         "counter": "wyrm_feasts",
@@ -327,7 +327,7 @@
           ]
         }
       ],
-      "text": "When I level up: after the Wyrm wakes, the Din starts again at 10. Round Start: If the Din is 12 or more, grant your Hushed allies +2|+0 this round. When the Wyrm wakes on the enemy, draw 2. Level up: the Wyrm wakes on the enemy 3 times.",
+      "text": "When I level up: Din restarts at 10 after a wake. Round Start: At 12+ Din, Hushed allies +2|+0 this round. The Wyrm wakes on the enemy: draw 2. Level up: 3 enemy wakes.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -635,7 +635,7 @@
           ]
         }
       ],
-      "text": "When I level up: the Wyrm bites 4 harder, and after it wakes the Din starts again at 12. Round Start: If the Din is 12 or more, grant your Hushed allies +2|+0 this round. When the Wyrm wakes on the enemy, draw 2.",
+      "text": "When I level up: The Wyrm bites 4 harder; the Din restarts at 12 after it wakes. Round Start: At 12+ Din, Hushed allies +2|+0 this round. Wyrm wakes on the enemy: draw 2.",
       "champion": true,
       "token": true,
       "art": {

@@ -209,7 +209,7 @@
      }
     }
    ],
-   "text": "When I attack: Grant the strongest enemy Vulnerable this round. When I kill a unit while attacking, Rally (once each round).",
+   "text": "When I attack: The strongest enemy gets Vulnerable this round. When I kill a unit while attacking, Rally (once a round).",
    "rarity": "rare",
    "region": "Iron Dominion",
    "art": {

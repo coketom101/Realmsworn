@@ -151,7 +151,7 @@
         "ephemeral"
       ],
       "abilities": [],
-      "text": "Ephemeral. One of the old watch, back for one more night.",
+      "text": "One of the old watch, back for one more night.",
       "art": {
         "motif": "horns",
         "hue": 210
@@ -414,7 +414,7 @@
           ]
         }
       ],
-      "text": "Round Start: If I'm your only ally, grant me +2|+0 and Barrier this round and add 1 Vigil. When I attack while I'm your only ally, draw 1. When I block while I'm your only ally, grant me +2|+0 this round and add 1 Vigil. Level up: 6 Vigil.",
+      "text": "While I'm your only ally: Round Start: +2|+0 and Barrier this round, 1 Vigil. When I attack: Draw 1. When I block: +2|+0 this round, 1 Vigil. Level up: 6 Vigil.",
       "champion": true,
       "token": true,
       "art": {

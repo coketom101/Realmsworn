@@ -518,6 +518,29 @@ class Builder:
         return out
 
 
+def link_columns(layout):
+    """Links columns of stops: each stop leads to the stop in the same row of the next column and to one neighbour
+    (alternating up and down), so routes cross without every stop leading everywhere. Every stop gets a way in."""
+    for ci in range(len(layout) - 1):
+        a, c = layout[ci], layout[ci + 1]
+        for li, n in enumerate(a):
+            if len(c) == 1:
+                n["next"] = [c[0]["id"]]
+                continue
+            j = round(li * (len(c) - 1) / max(1, len(a) - 1)) if len(a) > 1 else len(c) // 2
+            n["next"].append(c[j]["id"])
+            k = j + (1 if (ci + li) % 2 == 0 else -1)
+            if 0 <= k < len(c) and len(a) > 1:
+                n["next"].append(c[k]["id"])
+            elif len(a) == 1:
+                n["next"] = [m["id"] for m in c]
+        reached = {x for n in a for x in n["next"]}
+        for lj, m in enumerate(c):
+            if m["id"] not in reached:
+                nearest = min(range(len(a)), key=lambda li: abs(li * (len(c) - 1) / max(1, len(a) - 1) - lj))
+                a[nearest]["next"].append(m["id"])
+
+
 def extend(adv, events):
     add_total, bosses, theme = TARGETS[adv["id"]]
     strip(adv)
@@ -557,26 +580,7 @@ def extend(adv, events):
             n["y"] = 1 if len(col) == 1 else (li * 2 if len(col) == 2 else li)
             n["next"] = []
         layout.append(col)
-    # Links: each stop leads to the stop in the same row of the next column and to one neighbour (alternating up and
-    # down), so routes cross without every stop leading everywhere. Every stop gets at least one way in.
-    for ci in range(len(layout) - 1):
-        a, c = layout[ci], layout[ci + 1]
-        for li, n in enumerate(a):
-            if len(c) == 1:
-                n["next"] = [c[0]["id"]]
-                continue
-            j = round(li * (len(c) - 1) / max(1, len(a) - 1)) if len(a) > 1 else len(c) // 2
-            n["next"].append(c[j]["id"])
-            k = j + (1 if (ci + li) % 2 == 0 else -1)
-            if 0 <= k < len(c) and len(a) > 1:
-                n["next"].append(c[k]["id"])
-            elif len(a) == 1:
-                n["next"] = [m["id"] for m in c]
-        reached = {x for n in a for x in n["next"]}
-        for lj, m in enumerate(c):
-            if m["id"] not in reached:
-                nearest = min(range(len(a)), key=lambda li: abs(li * (len(c) - 1) / max(1, len(a) - 1) - lj))
-                a[nearest]["next"].append(m["id"])
+    link_columns(layout)
     for n in layout[-1]:
         n["next"] = [final["id"]]
     entry = [n["id"] for n in layout[0]]

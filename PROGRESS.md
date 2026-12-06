@@ -2657,3 +2657,23 @@ The gameplay overhaul release (everything from PR 135 to PR 167 except new champ
   code), search, two-column deck tiles, START bar. Region badges are letters until we have region icons.
 - Cards library (src/ui/cards_screen.gd): group headings with counts, sizes 160-300, a Board frames toggle that
   shows each unit's board tile under it, and a details panel on the right (card, other forms, keyword chips, facts).
+
+## Realmsworn 2.0, astralab look parts 2-8 (2026-12-06, same thread, branch claude/project-thread-xpaz25)
+- Deckbuilder tiles and strip rows with cost gems and a stats box; Simulation, History, Runs and Tournament in a
+  centred column (MenuScreens.centred_column). Home: the six-entry list on the left and a CardFan of the run's or
+  a daily champion's cards on a galaxy sky (Starfield mood "home"); battles on a nebula sky (mood "nebula").
+- VS intro (src/ui/vs_intro.gd, timings in src/ui/astral_motion.gd, which solves CSS-style cubic-bezier curves for
+  tweens): Play local and every fresh adventure battle (main._run_intro: your champion and region picture against
+  the stop's name, the adventure painting and its two biggest units when it has no champion). Leaves after 5 s.
+- Adventure setup (adventure_setup.gd) in the Play local layout: CHAMPION and ADVENTURE banners left (tap the
+  adventure banner for the picture choice), Relics/Stars/Mark/Gameplan right, START bar with EMBARK.
+- Motion: hand cards lift and grow to 1.45x in 0.24 s (CardWidget.HAND_HOVER_SCALE), draws fly 0.52 s and turn
+  over (BattleFx.DRAW_FLIGHT), units land 0.4 s with a 0.52 s ring, deaths shrink toward their owner over 0.55 s,
+  mana fills 0.55 s / drains 0.45 s. Opening hand rises in card by card with the table dimmed (main.MULLIGAN_DIM).
+  Back rows: sky-blue rim for the enemy, gold for you (TableSurface.FOE_RIM/OWN_RIM).
+- Sounds: Sound.UI_NAMES (hover, flip, round, vs_whoosh, vs_impact, dial, rise) are made in code, no files.
+  astralab also makes its interface sounds with Web Audio oscillators.
+- Checks run: full suite, scroll_check heavy (PC + phone 0 problems), battle_fit_check, fullscreen_click_check,
+  adventure_start_check, drag_check, monkey seeds. Fixed on the way: defeat page width, results chips, power
+  medallion text size (shrinks once laid out), Play local list height, one file window in Settings > Saves.
+- Still open: a Studio page and a phone battle were 4-10 px too tall once each in random play (not reproduced).

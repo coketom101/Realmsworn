@@ -4908,6 +4908,13 @@ func screenshot_setup(scenario):
 			studio.show()
 		"settings":
 			menus.show_settings()
+		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
+			packs_root = "user://shot_packs"
+			reload_content()
+			show_studio()
+			studio.select_kind("champions")
+			studio.selected = "astra_rev:champ_vaeth"
+			studio.show()
 		"studio_rewards":
 			packs_root = "user://shot_packs"
 			reload_content()

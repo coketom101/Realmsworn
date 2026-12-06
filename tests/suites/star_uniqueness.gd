@@ -307,33 +307,6 @@ func test_stars_rin_checkmate():
 	check(gm.winner == 0, "6-star: 12 promotions is checkmate")
 	completed = true
 
-func test_stars_base_repeat_fixes():
-	var d = runner.bundled_db()
-	# Orla: an equipped ally proves the blade on the weakest enemy.
-	var gm = game(d, ["base:star_orla_6"])
-	var knight = put(gm, 0, "base:duelist")
-	var foe = put(gm, 1, "base:recruit")
-	check(play(gm, "base:iron_edge", knight["uid"]), "Iron Edge equipped")
-	gm._settle()
-	check(gm.find_unit(foe["uid"]) == null, "6-star: the equipped ally struck the weakest enemy")
-	check(gm.has_kw(knight, "overwhelm") and gm.has_kw(knight, "tough"), "6-star: Overwhelm and Tough")
-	check(count_in_hand(gm, "base:iron_edge") == 0, "6-star: no Iron Edge made")
-	# Hollis: landmarks refill mana at Round Start; no Waymarker Stone.
-	gm = game(d, ["base:star_hollis_6"])
-	check(play(gm, "base:waymarker_stone"), "landmark played")
-	gm._settle()
-	gm.players[0]["hand"] = []
-	runner.end_round(gm)
-	gm._settle()
-	check(count_in_hand(gm, "base:waymarker_stone") == 0, "6-star: no Waymarker Stone made")
-	# Skarn: a discarded unit crawls out of the heap.
-	gm = game(d, ["base:star_skarn_6"])
-	gm.players[0]["hand"] = ["base:duelist"]
-	gm.discard(0, 1)
-	gm._settle()
-	check(gm.players[0]["board"].any(func(u): return gm.db.base_of(u["card"]) == "base:duelist"), "6-star: the discarded unit was summoned")
-	completed = true
-
 func test_stars_expansion1_capstones():
 	var d = runner.bundled_db()
 	# Agathe: a bigger enemy board loses its weakest unit to you.

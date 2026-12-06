@@ -1,0 +1,640 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:sig_aldous",
+      "name": "Grey Ledger",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_aldous",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_anselm",
+      "name": "Harbour Bell",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_anselm",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "base:sig_brisa",
+      "name": "Hearth Ribbon",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_brisa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "base:sig_caius",
+      "name": "Prism Lens",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_caius",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:sig_corra",
+      "name": "Hoard Key",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_corra",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "base:sig_corvin",
+      "name": "Ferry Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_corvin",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_garrow",
+      "name": "Cairn Mantle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_garrow",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Regeneration.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_gorm",
+      "name": "Gullet Chain",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_gorm",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_grask",
+      "name": "War Totem",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_grask",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_hesper",
+      "name": "Lamp Glass",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_hesper",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:sig_hessa",
+      "name": "Bellows Brand",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_hessa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:sig_hollis",
+      "name": "Cairn Ring",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_hollis",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_idris",
+      "name": "Vellum Quill",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_idris",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "base:sig_ilse",
+      "name": "Lark Feather",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_ilse",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:sig_kael",
+      "name": "Pit Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_kael",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:sig_kaito",
+      "name": "Pilgrim Beads",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_kaito",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Barrier.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "barrier"
+      ]
+    },
+    {
+      "id": "base:sig_kettu",
+      "name": "Old Hide",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_kettu",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_liesl",
+      "name": "Weaver's Thimble",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_liesl",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:sig_lio",
+      "name": "Echo Charm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_lio",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:sig_maren",
+      "name": "Rain Bowl",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_maren",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_mirela",
+      "name": "Starglass Veil",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_mirela",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:sig_mordaunt",
+      "name": "Shepherd's Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_mordaunt",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_nerra",
+      "name": "Tide Compass",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_nerra",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "base:sig_oren",
+      "name": "Spirit Mask",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_oren",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_orla",
+      "name": "Anvil Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_orla",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_oswin",
+      "name": "Drowned Bell",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_oswin",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_rhoswen",
+      "name": "Watch Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_rhoswen",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Regeneration.",
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_rosalind",
+      "name": "Tuning Fork",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_rosalind",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "base:sig_sefa",
+      "name": "Lantern Wick",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_sefa",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Deathless.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "deathless"
+      ]
+    },
+    {
+      "id": "base:sig_skarn",
+      "name": "Scrap Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_skarn",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:sig_sorvane",
+      "name": "Iron Diadem",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_sorvane",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_specimen_v",
+      "name": "Vat Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_specimen_v",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "base:sig_tamsin",
+      "name": "Mainspring Coil",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_tamsin",
+      "archetype": "star_signature",
+      "text": "+1|+0 and Quick Attack.",
+      "power": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:sig_tibbet",
+      "name": "Warren Horn",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_tibbet",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "base:sig_tova",
+      "name": "Harrow Standard",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_tova",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Overwhelm.",
+      "power": 2,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:sig_varek",
+      "name": "Ashen Gauntlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_varek",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "base:sig_velzhar",
+      "name": "Rift Shard",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_velzhar",
+      "archetype": "star_signature",
+      "text": "+0|+2 and SpellShield.",
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:sig_vesna",
+      "name": "Ember Quill",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_vesna",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:sig_veyra",
+      "name": "Bloodsworn Pendant",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_veyra",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:sig_ysolde",
+      "name": "Rime Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_ysolde",
+      "archetype": "star_signature",
+      "text": "+0|+2 and SpellShield.",
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    }
+  ]
+}

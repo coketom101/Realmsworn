@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Old Debts I",
+          "name": "1 Star: Old Debts",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:ledger_of_years"
-            ],
             "powers": [
               "base:star_aldous_5"
+            ],
+            "items": [
+              {
+                "card": "base:aldous",
+                "item": "base:sig_aldous"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Fog Shepherd I",
+          "name": "1 Star: Fog Shepherd",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -348,11 +351,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:herd_the_nightmares"
-            ],
             "powers": [
               "base:star_mordaunt_5"
+            ],
+            "items": [
+              {
+                "card": "base:mordaunt",
+                "item": "base:sig_mordaunt"
+              }
             ]
           }
         },
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Treasure Sense I",
+          "name": "1 Star: Treasure Sense",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -590,11 +596,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:heap_of_heirlooms"
-            ],
             "powers": [
               "base:star_corra_5"
+            ],
+            "items": [
+              {
+                "card": "base:corra",
+                "item": "base:sig_corra"
+              }
             ]
           }
         },
@@ -735,7 +744,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Thread I",
+          "name": "1 Star: First Thread",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -832,11 +841,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:dream_weft"
-            ],
             "powers": [
               "base:star_liesl_5"
+            ],
+            "items": [
+              {
+                "card": "base:liesl",
+                "item": "base:sig_liesl"
+              }
             ]
           }
         },

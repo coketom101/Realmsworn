@@ -258,3 +258,16 @@ gloom.power / threshold / spell_damage, tough.amount, fury.power / health, lifes
 overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage, ephemeral.power, barrier.power,
 `<any stacking keyword>.stacks` (each time stacks are added, n more), and spells.damage (your spells' damage and
 drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.
+
+## Star power words (overhaul Phase 2, 2026-12-06, tools/star_rewrite.py)
+- Keyword rules `frostbite.shatter` (a Frostbitten unit that is dealt any damage dies; Combat.damage_unit) and
+  `deep.threshold` (Deep works with n more cards left in the deck; Combat._deep_bonus).
+- `{"op": "echo", "trigger": t, "amount": n}`: from now on this side's `t` events go off n more times (each reaches
+  units, landmarks, powers and relics again; Combat._broadcast, at most Combat.MAX_ECHO = 2 repeats). Stored in
+  `players[p]["echo"]`. Param kind "trigger" (any trigger name, validator and studio).
+- `max_power` (a value) on targeted ops: only units with at most that much Power (Mordaunt's 6-star stuns every enemy
+  under your Dread).
+- `{"op": "share_keywords", "target": ..., "with_subtype"/"with_keyword": ...}`: every matching unit gains the
+  permanent, non-harmful keywords any of them has (not Ephemeral, not stacking ones).
+- `{"op": "mirror_strongest", "target": t, "with_subtype"/"with_keyword": ...}`: the target's Power and Health rise to
+  those of the strongest other matching unit on its side, and it gains that unit's keywords.

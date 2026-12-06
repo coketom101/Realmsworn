@@ -16,6 +16,7 @@ Conventions kept from the base rework (tools/star_powers_rework.py):
 
 The JSON stays the source of truth: re-run this script after re-running any batch script that rewrites star powers
 (tools/beyond_batchN.py, tools/expansion1_batchN.py, tools/star_powers_rework.py), then tools/beyond_keywords_retrofit.py.
+Champions rewritten by tools/star_rewrite.py (overhaul Phase 2) are skipped: that script owns their stars now.
 
     python tools/star_uniqueness_pass.py          # apply
     python tools/star_uniqueness_pass.py --check  # exit 1 if any listed power differs from this script
@@ -781,13 +782,24 @@ def node_name(star_n, name):
     return "%d Star%s: %s" % (star_n, "" if star_n == 1 else "s", name)
 
 
+def rewritten_champions():
+    """Champions whose six stars tools/star_rewrite.py owns now (overhaul Phase 2): this pass leaves them alone."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import star_rewrite
+    return set(star_rewrite.designs())
+
+
 def apply(check=False):
     found, differ = set(), []
+    rewritten = rewritten_champions()
     for path in _files("powers"):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         changed = False
         for p in data.get("powers", []):
+            if p.get("champion") in rewritten:
+                found.add(p["id"])
+                continue
             if p["id"] in ADD_GEM:
                 found.add(p["id"])
                 if "gain_gem" not in json.dumps(p.get("abilities", [])):
@@ -811,6 +823,8 @@ def apply(check=False):
         for const in data.get("constellations", []):
             for n in const.get("nodes", []):
                 pw = n.get("effect", {}).get("powers", [])
+                if const.get("champion") in rewritten:
+                    continue
                 if n.get("kind") == "star" and len(pw) == 1 and pw[0] in CHANGES:
                     want = node_name(n.get("star", 0), CHANGES[pw[0]][0])
                     if n.get("name") != want:

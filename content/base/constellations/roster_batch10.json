@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Opening Bar I",
+          "name": "1 Star: Opening Bar",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:hold_the_note"
-            ],
             "powers": [
               "base:star_rosalind_5"
+            ],
+            "items": [
+              {
+                "card": "base:rosalind",
+                "item": "base:sig_rosalind"
+              }
             ]
           }
         },
@@ -252,7 +255,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Stored Spark I",
+          "name": "1 Star: Stored Spark",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -349,11 +352,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:catch_the_bolt"
-            ],
             "powers": [
               "base:star_hesper_5"
+            ],
+            "items": [
+              {
+                "card": "base:hesper",
+                "item": "base:sig_hesper"
+              }
             ]
           }
         },

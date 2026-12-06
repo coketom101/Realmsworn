@@ -3,9 +3,11 @@
   "powers": [
     {
       "id": "base:star_rosalind_1",
-      "name": "Opening Bar I",
+      "name": "Opening Bar",
       "rarity": "legendary",
-      "text": "Game Start: Add 2 Harmony.",
+      "kind": "star_power",
+      "champion": "base:champ_rosalind",
+      "text": "Game Start: Add 2 Harmony. Round Start: Grant your weakest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -16,16 +18,28 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_rosalind"
+      ]
     },
     {
       "id": "base:star_rosalind_3",
       "name": "Opening Bar III",
       "rarity": "legendary",
-      "text": "Game Start: Add 3 Harmony. Round Start: If Rosalind is in Dirge or Requiem, gain 1 spell mana; in Anthem or Crescendo, grant your weakest ally +1|+1.",
+      "kind": "star_power",
+      "champion": "base:champ_rosalind",
+      "text": "Game Start: Add 3 Harmony. Round Start: Grant your weakest ally +1|+1 and gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -41,70 +55,27 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "gain_spell_mana",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind_dirge"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind_dirge_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind_3"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
               "op": "buff",
               "target": "weakest_ally",
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
+            },
             {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind_3"
-                }
-              ]
+              "op": "gain_spell_mana",
+              "amount": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_rosalind"
+      ]
     },
     {
       "id": "base:star_rosalind_6",
       "name": "Duet",
       "rarity": "legendary",
-      "text": "Rosalind sings both parts. In Anthem or Crescendo, when you cast a spell, deal 1 to the weakest enemy. In Dirge or Requiem, when you play a unit, grant it +1|+1.",
+      "kind": "star_power",
+      "champion": "base:champ_rosalind",
+      "text": "Rosalind sings both parts: in every stance, spells deal 1 to the weakest enemy and units you play get +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -130,6 +101,14 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:rosalind_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_dirge"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_dirge_2"
                 }
               ]
             }
@@ -156,29 +135,37 @@
               "conditions": [
                 {
                   "type": "champion_on_board",
+                  "card": "base:rosalind"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_3"
+                },
+                {
+                  "type": "champion_on_board",
                   "card": "base:rosalind_dirge"
                 },
                 {
                   "type": "champion_on_board",
                   "card": "base:rosalind_dirge_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:rosalind_3"
                 }
               ]
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_rosalind"
+      ]
     },
     {
       "id": "base:star_hesper_1",
-      "name": "Stored Spark I",
+      "name": "Stored Spark",
       "rarity": "legendary",
-      "text": "Game Start: Add 3 Charge.",
+      "kind": "star_power",
+      "champion": "base:champ_hesper",
+      "text": "Game Start: Add 3 Charge. When you cast a spell, deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -189,16 +176,26 @@
               "amount": 3
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hesper"
+      ]
     },
     {
       "id": "base:star_hesper_3",
       "name": "Stored Spark III",
       "rarity": "legendary",
-      "text": "Game Start: Add 4 Charge and create an Open the Lamp in hand.",
+      "kind": "star_power",
+      "champion": "base:champ_hesper",
+      "text": "Game Start: Add 4 Charge and create an Open the Lamp in hand. When you cast a spell, deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -213,60 +210,50 @@
               "card": "base:open_the_lamp"
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hesper"
-    },
-    {
-      "id": "base:star_hesper_6",
-      "name": "Storm Front",
-      "rarity": "legendary",
-      "text": "Round Start and when you cast a spell: Add 1 more Charge. Round Start: With 6 or more Charge, deal 1 to all enemies.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "charge",
-              "amount": 1
-            }
-          ]
         },
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "charge",
+              "op": "damage",
+              "target": "weakest_enemy",
               "amount": 1
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "base:star_hesper_6",
+      "name": "Storm Front",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hesper",
+      "text": "Round End: With 12 or more Charge, deal 3 to all enemies and the enemy Nexus.",
+      "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 3
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "counter": "charge"
-              },
-              "op": ">=",
-              "right": 6
+              "type": "counter_at_least",
+              "counter": "charge",
+              "value": 12
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hesper"
+      ]
     }
   ]
 }

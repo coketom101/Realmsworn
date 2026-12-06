@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Red Oath I",
+          "name": "1 Star: Red Oath",
           "kind": "star",
           "x": 0,
           "y": 1,
@@ -100,11 +100,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:leech"
-            ],
             "powers": [
               "base:star_veyra_5"
+            ],
+            "items": [
+              {
+                "card": "base:veyra",
+                "item": "base:sig_veyra"
+              }
             ]
           },
           "star": 5
@@ -336,11 +339,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:shieldbearer"
-            ],
             "powers": [
               "base:star_veyra_5"
+            ],
+            "items": [
+              {
+                "card": "base:veyra",
+                "item": "base:sig_veyra"
+              }
             ]
           },
           "star": 5
@@ -482,7 +488,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Anvil Song I",
+          "name": "1 Star: Anvil Song",
           "kind": "star",
           "x": 0,
           "y": 1,
@@ -540,7 +546,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Tempered Line",
+          "name": "4 Stars: Twice-Tempered",
           "kind": "star",
           "x": 3,
           "y": 1,
@@ -573,11 +579,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:fang"
-            ],
             "powers": [
               "base:star_orla_5"
+            ],
+            "items": [
+              {
+                "card": "base:orla",
+                "item": "base:sig_orla"
+              }
             ]
           },
           "star": 5
@@ -719,7 +728,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Blood Sport I",
+          "name": "1 Star: Blood Sport",
           "kind": "star",
           "x": 0,
           "y": 1,
@@ -810,11 +819,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:duelist"
-            ],
             "powers": [
               "base:star_kael_5"
+            ],
+            "items": [
+              {
+                "card": "base:kael",
+                "item": "base:sig_kael"
+              }
             ]
           },
           "star": 5
@@ -956,7 +968,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Hoarfrost I",
+          "name": "1 Star: Hoarfrost",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1048,11 +1060,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:frost_obelisk"
-            ],
             "powers": [
               "base:star_ysolde_5"
+            ],
+            "items": [
+              {
+                "card": "base:ysolde",
+                "item": "base:sig_ysolde"
+              }
             ]
           }
         },
@@ -1197,7 +1212,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Wind-Up I",
+          "name": "1 Star: Wind-Up",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1289,11 +1304,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:static_burst"
-            ],
             "powers": [
               "base:star_tamsin_5"
+            ],
+            "items": [
+              {
+                "card": "base:tamsin",
+                "item": "base:sig_tamsin"
+              }
             ]
           }
         },
@@ -1434,7 +1452,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Restless Dead I",
+          "name": "1 Star: Restless Dead",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1492,7 +1510,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Grave Tide",
+          "name": "4 Stars: Both Shores",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1526,17 +1544,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:fen_revenant"
-            ],
             "powers": [
               "base:star_corvin_5"
+            ],
+            "items": [
+              {
+                "card": "base:corvin",
+                "item": "base:sig_corvin"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Both Shores",
+          "name": "6 Stars: The Ferry Returns",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1672,7 +1693,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Undertow I",
+          "name": "1 Star: Undertow",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1730,7 +1751,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Riptide Raiders",
+          "name": "4 Stars: Undercurrent",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1764,17 +1785,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:riptide"
-            ],
             "powers": [
               "base:star_nerra_5"
+            ],
+            "items": [
+              {
+                "card": "base:nerra",
+                "item": "base:sig_nerra"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Undercurrent",
+          "name": "6 Stars: High Tide",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1909,7 +1933,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Inner Peace I",
+          "name": "1 Star: Inner Peace",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2001,11 +2025,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:mountain_herb"
-            ],
             "powers": [
               "base:star_kaito_5"
+            ],
+            "items": [
+              {
+                "card": "base:kaito",
+                "item": "base:sig_kaito"
+              }
             ]
           }
         },
@@ -2146,7 +2173,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Proud Blade I",
+          "name": "1 Star: Proud Blade",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2238,11 +2265,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:ashen_lance"
-            ],
             "powers": [
               "base:star_varek_5"
+            ],
+            "items": [
+              {
+                "card": "base:varek",
+                "item": "base:sig_varek"
+              }
             ]
           }
         },
@@ -2383,7 +2413,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Full Larder I",
+          "name": "1 Star: Full Larder",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2475,11 +2505,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:feast"
-            ],
             "powers": [
               "base:star_gorm_5"
+            ],
+            "items": [
+              {
+                "card": "base:gorm",
+                "item": "base:sig_gorm"
+              }
             ]
           }
         },
@@ -2621,7 +2654,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Iron Ranks I",
+          "name": "1 Star: Iron Ranks",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2713,11 +2746,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:legion_muster"
-            ],
             "powers": [
               "base:star_sorvane_5"
+            ],
+            "items": [
+              {
+                "card": "base:sorvane",
+                "item": "base:sig_sorvane"
+              }
             ]
           }
         },
@@ -2859,7 +2895,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Recycler I",
+          "name": "1 Star: Recycler",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2951,11 +2987,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:growth_vat"
-            ],
             "powers": [
               "base:star_specimen_v_5"
+            ],
+            "items": [
+              {
+                "card": "base:specimen_v",
+                "item": "base:sig_specimen_v"
+              }
             ]
           }
         },
@@ -3097,7 +3136,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Battle Scars I",
+          "name": "1 Star: Battle Scars",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3189,11 +3228,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:trial_pit"
-            ],
             "powers": [
               "base:star_grask_5"
+            ],
+            "items": [
+              {
+                "card": "base:grask",
+                "item": "base:sig_grask"
+              }
             ]
           }
         },
@@ -3334,7 +3376,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Rift Whisper I",
+          "name": "1 Star: Rift Whisper",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3426,11 +3468,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:rift_gate"
-            ],
             "powers": [
               "base:star_velzhar_5"
+            ],
+            "items": [
+              {
+                "card": "base:velzhar",
+                "item": "base:sig_velzhar"
+              }
             ]
           }
         },
@@ -3571,7 +3616,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Bright Anvil I",
+          "name": "1 Star: Bright Anvil",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3663,11 +3708,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:quench"
-            ],
             "powers": [
               "base:star_hessa_5"
+            ],
+            "items": [
+              {
+                "card": "base:hessa",
+                "item": "base:sig_hessa"
+              }
             ]
           }
         },
@@ -3808,7 +3856,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Starlit Sight I",
+          "name": "1 Star: Starlit Sight",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3900,11 +3948,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:wild_conjuring"
-            ],
             "powers": [
               "base:star_mirela_5"
+            ],
+            "items": [
+              {
+                "card": "base:mirela",
+                "item": "base:sig_mirela"
+              }
             ]
           }
         },
@@ -4045,7 +4096,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Echo I",
+          "name": "1 Star: Echo",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4137,11 +4188,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:chant_of_echoes"
-            ],
             "powers": [
               "base:star_lio_5"
+            ],
+            "items": [
+              {
+                "card": "base:lio",
+                "item": "base:sig_lio"
+              }
             ]
           }
         },
@@ -4282,7 +4336,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Night Vigil I",
+          "name": "1 Star: Night Vigil",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4374,11 +4428,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:night_watch"
-            ],
             "powers": [
               "base:star_rhoswen_5"
+            ],
+            "items": [
+              {
+                "card": "base:rhoswen",
+                "item": "base:sig_rhoswen"
+              }
             ]
           }
         },
@@ -4519,7 +4576,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Rally Cry I",
+          "name": "1 Star: Rally Cry",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4598,7 +4655,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Harrow Standard",
+          "name": "5 Stars: Harrow Banner",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -4611,11 +4668,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:forward_march"
-            ],
             "powers": [
               "base:star_tova_5"
+            ],
+            "items": [
+              {
+                "card": "base:tova",
+                "item": "base:sig_tova"
+              }
             ]
           }
         },
@@ -4756,7 +4816,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Pick Through I",
+          "name": "1 Star: Pick Through",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4848,11 +4908,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:rummage"
-            ],
             "powers": [
               "base:star_skarn_5"
+            ],
+            "items": [
+              {
+                "card": "base:skarn",
+                "item": "base:sig_skarn"
+              }
             ]
           }
         },
@@ -4993,7 +5056,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Many Faces I",
+          "name": "1 Star: Many Faces",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -5085,11 +5148,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:wild_stampede"
-            ],
             "powers": [
               "base:star_oren_5"
+            ],
+            "items": [
+              {
+                "card": "base:oren",
+                "item": "base:sig_oren"
+              }
             ]
           }
         },
@@ -5230,7 +5296,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Hearthlight I",
+          "name": "1 Star: Hearthlight",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -5322,11 +5388,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:unbroken_promise"
-            ],
             "powers": [
               "base:star_brisa_5"
+            ],
+            "items": [
+              {
+                "card": "base:brisa",
+                "item": "base:sig_brisa"
+              }
             ]
           }
         },
@@ -5468,7 +5537,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Torn Pages I",
+          "name": "1 Star: Torn Pages",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -5560,11 +5629,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:lost_chapter"
-            ],
             "powers": [
               "base:star_idris_5"
+            ],
+            "items": [
+              {
+                "card": "base:idris",
+                "item": "base:sig_idris"
+              }
             ]
           }
         },
@@ -5705,7 +5777,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Kindled Wick I",
+          "name": "1 Star: Kindled Wick",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -5797,11 +5869,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "base:second_dawn"
-            ],
             "powers": [
               "base:star_sefa_5"
+            ],
+            "items": [
+              {
+                "card": "base:sefa",
+                "item": "base:sig_sefa"
+              }
             ]
           }
         },

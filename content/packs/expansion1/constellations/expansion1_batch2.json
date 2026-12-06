@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Signed in Red I",
+          "name": "1 Star: Signed in Red",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Collateral",
+          "name": "4 Stars: Both Ways",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Holder of Every Note",
+          "name": "5 Stars: Witch's Bargain",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:settle_accounts"
-            ],
             "powers": [
               "expansion1:star_severine_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:severine",
+                "item": "expansion1:sig_severine"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Compound Interest",
+          "name": "6 Stars: All Debts Due",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Lesson I",
+          "name": "1 Star: First Lesson",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Quick Study",
+          "name": "4 Stars: Classmates",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Half-Formed No More",
+          "name": "5 Stars: Study Group",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:unfired_golem"
-            ],
             "powers": [
               "expansion1:star_nim_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:nim",
+                "item": "expansion1:sig_nim"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Graduate",
+          "name": "6 Stars: Graduation",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Grafter's Kit I",
+          "name": "1 Star: Grafter's Kit",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Six-Fruit Warden",
+          "name": "5 Stars: Green Kin",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:hundred_branch_tree"
-            ],
             "powers": [
               "expansion1:star_sola_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:sola",
+                "item": "expansion1:sig_sola"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Six Fruits",
+          "name": "6 Stars: Hundred Branches",
           "kind": "star",
           "star": 6,
           "x": 5,

@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Lucky Start I",
+          "name": "1 Star: Lucky Start",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: House Edge",
+          "name": "4 Stars: Card Sharp",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: The House Always Wins",
+          "name": "5 Stars: Hot Streak",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:double_or_nothing"
-            ],
             "powers": [
               "expansion1:star_wynn_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:wynn",
+                "item": "expansion1:sig_wynn"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Close Enough",
+          "name": "6 Stars: Double Down",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Twin Bond I",
+          "name": "1 Star: Twin Bond",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Shared Shield",
+          "name": "2 Stars: Shieldmaiden",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bound by Blood",
+          "name": "4 Stars: Crossed Oaths",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -339,7 +342,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Two Crowns",
+          "name": "5 Stars: Shield Wall",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -352,11 +355,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:half_crown_vow"
-            ],
             "powers": [
               "expansion1:star_twins_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:corwen",
+                "item": "expansion1:sig_twins"
+              }
             ]
           }
         },
@@ -497,7 +503,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Open Door I",
+          "name": "1 Star: Open Door",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -555,7 +561,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Half-Open",
+          "name": "4 Stars: Ink Spill",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -581,7 +587,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: The Door Ajar",
+          "name": "5 Stars: Spellwright's Circle",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -594,17 +600,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:wet_ink"
-            ],
             "powers": [
               "expansion1:star_orrin_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:orrin",
+                "item": "expansion1:sig_orrin"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Door Opens",
+          "name": "6 Stars: The Door Opens Wide",
           "kind": "star",
           "star": 6,
           "x": 5,

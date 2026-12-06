@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Spare Rope I",
+          "name": "1 Star: Spare Rope",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Sailor's Luck",
+          "name": "4 Stars: Running Line",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:fishers_gamble"
-            ],
             "powers": [
               "expansion1:star_tessaly_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:tessaly",
+                "item": "expansion1:sig_tessaly"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Guest List I",
+          "name": "1 Star: Guest List",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Whispers",
+          "name": "4 Stars: Slippery Guests",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Unmasked",
+          "name": "5 Stars: Applause",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,11 +351,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "expansion1:curtain_call"
-            ],
             "powers": [
               "expansion1:star_sabine_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:sabine",
+                "item": "expansion1:sig_sabine"
+              }
             ]
           }
         },

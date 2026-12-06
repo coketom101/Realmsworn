@@ -58,7 +58,7 @@ func test_head_starts_count_toward_level_ups():
 	var c = g.players[0]["counters"]
 	check(int(c.get("allies_survived_damage", 0)) == 2, "Veyra: 2 survivals counted")
 	check(int(c.get("pride", 0)) == 2, "Varek: 2 Pride")
-	check(int(c.get("rivals_defeated", 0)) == 1, "Dain: 1 Rival counted")
+	check(int(c.get("rivals_defeated", 0)) == 2, "Dain: 2 Rivals counted")
 	completed = true
 
 func test_four_star_rules():

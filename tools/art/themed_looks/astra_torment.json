@@ -1,11 +1,19 @@
 {
- "_about": "Reign of Torment court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (violet and crimson tyrant's court).",
+ "_about": "Reign of Torment court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (violet and crimson tyrant's court). The pack's original champion and cards (repainted 2026-12-06 in the game's style, keeping Thomas's characters) come first.",
  "region": "Reign of Torment",
  "prefix": "astra_torment:",
  "style": "paint",
  "theme": "dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm",
  "object_theme": "dark fantasy tyrant's court theme, black iron, violet and crimson glow",
  "champions": {
+  "malachar": {
+   "look": "Malachar the Torment King, a gaunt ageless king with ashen lavender-grey skin, long flowing silver-white hair, hard glowing red eyes and a stern sunken face, wearing a tall spiked crown of dark gold and crimson, black spiked armour with gold trim and a high collar",
+   "forms": {
+    "torment_king": "standing in a dark violet throne hall, crackling violet energy around his shoulders, one gauntlet resting on a chained sceptre, cold and cruel",
+    "torment_king_l2": "standing tall on a storm-lashed castle balcony, now crowned in jagged blood-red iron, wreathed in crackling crimson lightning that arcs from his raised open hand, his armour veined with glowing red cracks",
+    "torment_king_l3": "seated on a colossal throne of black iron chains in a cathedral of crimson storms, chains pouring from the throne across the floor, his eyes blazing red"
+   }
+  },
   "sorrowyn": {
    "look": "a tall pale noblewoman in her forties with long silver-white hair under a black lace mourning veil, sorrowful violet eyes with a single glowing tear, wearing a high-collared black and deep violet mourning gown embroidered with silver thorns",
    "forms": {
@@ -48,6 +56,22 @@
   }
  },
  "cards": {
+  "torment_acolyte": "a hooded acolyte in dark crimson robes, face hidden in shadow except glowing red eyes, a thorned crimson sigil burning on his chest, violet candlelight",
+  "torment_chains": "glowing crimson chains snaking out of red fog to bind a struggling armoured soldier, crackling red energy along every link",
+  "torment_collector": "a pale noblewoman tax collector with a small spiked gold circlet and red eyes, in black and gold armour, holding up a glowing crimson orb of gathered blood, violet hall behind her",
+  "torment_colossus": "a hulking grey-skinned colossus bound in heavy black iron chains, cracks of glowing crimson light across its chest, glowing red eyes, a violet storm behind it",
+  "torment_decision": "two glowing crimson chains crossing over a downward pointing blade of red light, a cruel choice between two burning paths",
+  "torment_eternal": "a black gothic citadel of needle spires beneath a blood-red eclipse, crimson light pouring down from the dark sun onto a ruined plain",
+  "torment_harvester": "a tall pale sorceress in violet and black armour with long silver hair, glowing violet soul wisps spiralling into her outstretched hand",
+  "torment_inquisitor": "a fierce red-haired inquisitor woman in crimson and black plate armour, glowing red eyes, a thin blood-red streak beneath one eye, red velvet banners behind",
+  "torment_king_spell": "the shadow of a pale crowned king with long white hair looming in red smoke above a black goblet overflowing with glowing blood, crimson chains coiled around it",
+  "torment_punisher": "a towering knight in spiked black plate armour veined with glowing crimson cracks, a horned helm with red eyes, a chained flail hanging from his gauntlet",
+  "torment_retribution": "dark silhouettes of soldiers recoiling as jagged crimson lightning splits the ground between them, a red storm overhead",
+  "torment_silence": "a pale man screaming silently, his mouth bound by glowing crimson chains, red light cracking across his face",
+  "torment_temple": "a black gothic temple with tall spires and long crimson banners, blood-red light glowing from its open doors, violet storm sky",
+  "torment_throne": "an empty throne of black iron and crimson velvet wrapped in heavy chains glowing red, at the top of dark steps in a stormy hall",
+  "torment_toll": "a black iron goblet overflowing with glowing blood on a jagged stone altar, red light radiating from it into a violet dusk",
+  "torment_warden": "a hooded gaoler in spiked black and crimson armour holding a long glowing red chain, red eyes in the shadow of the hood, a dungeon corridor",
   "mourning_maid": "a young maid in a black mourning dress and veil holding a wilting violet lily, standing in a dim corridor",
   "tear_collector": "a gaunt hooded figure gathering glowing tears into a belt of tiny crystal vials, violet candlelight",
   "veiled_weeper": "a translucent weeping woman in a long black veil drifting through a misty cloister, half fading into shadow",

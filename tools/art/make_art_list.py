@@ -807,7 +807,9 @@ def rows_for(pack_dir, prefix_note):
         c = cards[cid]
         if "@" in cid or "~" in cid:
             continue
-        if isinstance(c.get("art"), dict) and c["art"].get("image"):
+        # A pack picture (art.image) stays unless a themed look repaints it (the Astralab packs' imported art, 2026-12-06:
+        # the drop-in picture in art/cards wins over the pack's own image).
+        if isinstance(c.get("art"), dict) and c["art"].get("image") and cid not in THEMED:
             continue
         prompt, what = card_prompt(c, forms)
         rows.append({"category": "cards", "what": what, "id": cid, "name": c["name"], "file": file_for("cards", cid),

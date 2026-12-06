@@ -1,11 +1,19 @@
 {
- "_about": "Order of the Eternal Light court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (white and gold cathedral light).",
+ "_about": "Order of the Eternal Light court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (white and gold cathedral light). The pack's original champion and cards (repainted 2026-12-06 in the game's style, keeping Thomas's characters) come first.",
  "region": "Order of the Eternal Light",
  "prefix": "astra_elight:",
  "style": "paint",
  "theme": "holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order",
  "object_theme": "holy high fantasy theme, white marble and gold, radiant sunlight",
  "champions": {
+  "aurelian": {
+   "look": "Aurelian the Eternal Judge, a noble paladin king in his fifties with shoulder-length sandy blond hair, a short beard, a golden spiked crown, ornate white and gold plate armour with a radiant star on the breastplate, a white fur-trimmed cloak, gripping a great golden longsword point-down",
+   "forms": {
+    "elight_aurelian": "standing before the spires of a white marble cathedral hung with sun banners, calm and resolute, looking to the horizon",
+    "elight_aurelian_l2": "huge wings of golden light spreading from his back and a blazing halo behind his crown, one hand raised as light pours from his sword",
+    "elight_aurelian_l3": "towering over a battlefield holding golden scales of judgement in one hand and his blazing sword in the other, his wings of light filling the sky"
+   }
+  },
   "celestine": {
    "look": "a serene elderly abbess in her seventies with kind lined brown skin and grey eyes, wearing white and gold layered vestments, a tall golden mitre and a golden chain with a small oil flask",
    "forms": {
@@ -48,6 +56,23 @@
   }
  },
  "cards": {
+  "elight_arbiter": "a towering faceless celestial arbiter in flowing white and gold robes and a golden helm, holding a great golden mace and raising an open hand above the clouds",
+  "elight_blade": "a young dark-haired knight in white and gold armour lunging forward with a blazing golden sword, his white cloak flying",
+  "elight_cathedral": "a vast white marble cathedral with golden spires on a cliff above waterfalls, sunbeams breaking through the clouds",
+  "elight_divine_blessing": "a serene priestess in white and gold vestments laying a glowing hand on the head of a kneeling armoured knight",
+  "elight_final": "a giant spectral figure of light holding golden scales of justice above a battlefield, dark warriors thrown down in a blaze of golden light",
+  "elight_herald": "a winged herald woman with golden curls and white feathered wings healing a fallen knight with a touch of light",
+  "elight_holy_retribution": "a crowned bearded paladin king in white and gold armour raising his face to a column of blazing light that smites the ground beside him into rubble",
+  "elight_initiate": "a young brown-haired squire in a white tabard holding a round shield with a golden star, standing in a sunlit cathedral nave",
+  "elight_inquisitor": "a fierce dark-haired woman inquisitor in silver and gold armour with a crimson cape, holding a glowing golden sword under a red dawn sky with banners",
+  "elight_light": "an army of white-armoured knights charging under a flood of golden light, banners raised high",
+  "elight_mark": "a battle-scarred warrior's chest marked with a glowing golden star sigil, golden light spreading through his veins",
+  "elight_oracle": "a veiled blonde oracle in white and gold robes reading glowing floating scrolls, a golden ring of light symbols turning beside her",
+  "elight_protection": "a golden dome of light shielding a line of kneeling white-armoured knights and their banners",
+  "elight_retribution": "a beam of golden light striking down a dark-armoured enemy, flagstones shattering around him",
+  "elight_sacrifice": "a wounded young man in torn white cloth looking upward as a golden star of light glows on his chest, pillars of light around him",
+  "elight_shield": "a heavily armoured knight behind a huge tower shield bearing a golden star, a dome of light around him",
+  "elight_throne": "a radiant golden throne at the top of white marble steps in a cathedral, angel statues on either side and a sunburst behind it",
   "acolyte_of_oils": "a young acolyte in white robes carrying a small golden oil lamp along a sunny cloister",
   "chrism_bearer": "a robed monk carrying a large ornate golden flask of holy oil with both hands, light glowing from its spout",
   "templar_of_the_vigil": "a white-armoured templar knight kneeling in prayer before a candlelit altar at night",

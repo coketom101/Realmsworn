@@ -5,9 +5,12 @@ extends RefCounted
 #
 # How an update goes:
 #   1. Check: GET the public GitHub API's latest release of coketom101/Realmsworn (no account, no key; drafts and
-#      pre-releases are never offered). Its tag "v0.39" is compared with main.VERSION. At start-up this
-#      happens at most every CHECK_HOURS, only in exported Windows-zip and Android builds, and only when the
-#      "update_check" setting is on. No connection = no offer, nothing else changes: the game is fully offline.
+#      pre-releases are never offered). Its tag "v0.39" is compared with main.VERSION. This happens when the game
+#      starts and whenever the main menu opens, at most every CHECK_MINUTES, only in exported Windows-zip and
+#      Android builds, and only when the "update_check" setting is on. (0.39 checked at start-up at most every 6
+#      hours: Thomas started 0.39 two hours after its first check, 0.40 was out, and the menu offered nothing.
+#      A phone also keeps the game open for days without a new start, so the menu asks too.) No connection = no
+#      offer, nothing else changes: the game is fully offline.
 #   2. Download the asset for this build (realmsworn-<v>-windows.zip or realmsworn-<v>-android.apk) and the release's
 #      SHA256SUMS.txt (written by .github/workflows/release.yml). The file is only used when its size and SHA-256
 #      match those listed for it.
@@ -30,7 +33,7 @@ const OWNER_REPO = "coketom101/Realmsworn"
 const API_LATEST = "https://api.github.com/repos/" + OWNER_REPO + "/releases/latest"
 const RELEASES_PAGE = "https://github.com/" + OWNER_REPO + "/releases"
 const SUMS_FILE = "SHA256SUMS.txt"
-const CHECK_HOURS = 6
+const CHECK_MINUTES = 10   # GitHub allows 60 calls an hour per address without an account: this is 6 at most
 const APPLY_ARG = "--apply-update"
 const DONE_ARG = "--update-done"
 const NO_RESTART_ARG = "--no-restart"   # CI (build-windows.yml): apply, but don't start the game afterwards
@@ -180,7 +183,7 @@ static func save_state(state) -> void:
 static func should_auto_check(state, now_unix, enabled, kind) -> bool:
 	if not enabled or not can_install(kind):
 		return false
-	return float(now_unix) - float(state.get("last_check", 0)) >= CHECK_HOURS * 3600.0
+	return float(now_unix) - float(state.get("last_check", 0)) >= CHECK_MINUTES * 60.0
 
 # The release to offer from the state, or {} (none known, not newer, or skipped by the player).
 static func offer(state, current_version, include_skipped = false) -> Dictionary:

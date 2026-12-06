@@ -14,8 +14,8 @@ when you ask it to, and all of that comes from GitHub, where the game is publish
 ## What goes over the internet, and when
 
 - **Update check.** The Windows download and the Android version ask GitHub (api.github.com) whether a newer
-  version of Realmsworn is out: when the game starts, at most every few hours, and when you press Check now. You can
-  turn the start-up check off in Settings > Updates. The request only names the game and its version; it carries no
+  version of Realmsworn is out: when the game starts and when you open its main menu, at most every ten minutes,
+  and when you press Check now. You can turn these automatic checks off in Settings > Updates. The request only names the game and its version; it carries no
   account, no identifier and nothing about you or your saves. The Microsoft Store version never does this (the
   Store updates it).
 - **Downloading an update.** Only when you press Update now, the game downloads the new version and its checksum

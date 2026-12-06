@@ -2219,3 +2219,17 @@ Thomas: bonus stars should have real impact instead of +Nexus, gold and healing 
 - Legend Star (6 stars): a playstyle champion item (6 new, legendary) on your champion's cards and on every support champion that joins.
 Engine: src/progression/star_effects.gd (acquire_items, support_items, perks; describe() for the star map, Stars tab and studio), AdventureRun (_star_item_card, perk(), support items in _add_support, shop discount, extra options in _grant). Studio constellation and champion editors edit the new keys (StudioScreen.star_run_effects). The six main star powers are unchanged (the overhaul thread rewrites them). Pictures: 56 medium OpenAI icons ($2.47, art/items/base--bonus_*, art/powers/base--bonus_wonder_*). Re-run `python tools/bonus_stars_pass.py` after batch scripts that rewrite constellations or add champion spells; `--check` reports drift. Every bundled pack is covered (base, Expansion 1, Worlds Beyond, the three Astralab packs; the .astrapack export has no constellations); `--pack-file` updated the Studio Champions pack export (/mnt/project-files/studio/studio_champions_pack.json; champions without synergies get the two buckets their starting deck fits most). Tests: tests/suites/bonus_stars.gd.
 Sims (Nightmare: The Ashen Road, level 30, enemy weaker, 10 base champions x 5 runs): all stars with the new bonus stars 50/50, average Nexus left 24.8-32.8; main stars only 48/50 (Ysolde 3/5), 26-32; the old bonus stars 50/50, 29-37 (they gave +5 max Nexus). Max-star Nightmares are still too easy for every champion; that is the enemy thread's job (overhaul Phase 3).
+
+## Update offer missing on the main menu (polish thread, 2026-12-06)
+Thomas's first in-game update (0.39 to 0.40): the main menu showed no UPDATE AVAILABLE; Settings > Updates > Check now
+found it. Cause: the automatic check ran only at start-up and at most every 6 hours (Updater.CHECK_HOURS). He had
+started 0.39 about two hours earlier, when 0.39 was the newest, so the next start asked nothing.
+- The check now runs at start-up and every time the main menu opens (MenuScreens.show_menu -> UpdateService.auto_check),
+  at most every Updater.CHECK_MINUTES (10), and not within a minute of a try that failed. A phone keeps the game open
+  for days without a new start, so asking only at start-up would miss releases there anyway.
+- Automatic checks are quiet (UpdateService.quiet): no CHECKING panel on the menu, and the menu is redrawn only when
+  what it shows about updates changes (MenuScreens.update_signature), so nothing moves under a finger.
+- Settings text and PRIVACY.md say when the game asks GitHub. tools/update_check.gd has `auto=<minutes>` to try the
+  automatic check against the live release (as=0.39 auto=120: asks, offers 0.40; auto=5: asks nothing).
+- 0.39 and 0.40 keep the old rule, so the first update away from them may still need Check now (KNOWN_ISSUES.md).
+

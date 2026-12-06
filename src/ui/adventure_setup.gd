@@ -17,6 +17,8 @@ const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
 const TABS = [["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"], ["gameplan", "Gameplan"]]
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
+const LocalScreen = preload("res://src/ui/local_screen.gd")
+const DeckBanner = preload("res://src/ui/deck_banner.gd")
 
 var menus
 var ui
@@ -109,16 +111,25 @@ func show():
 	menus.selected_champion = id
 	var page = menus._header(title() + "  -  Get ready", true, back)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	# astralab's Play local layout (Realmsworn 2.0): a centred column with two panels side by side (the champion
+	# and the adventure on the left, its relics/stars/Mark on the right) and the START bar under them.
+	var col = menus.centred_column(page, 1240.0)
+	col.custom_minimum_size.x = clamp(ui._content_w() - 20.0, 600.0, 1240.0)   # as wide as Play local's column
+	col.add_theme_constant_override("separation", 12)
 	var cols = HBoxContainer.new()
 	cols.name = "SetupColumns"
 	cols.add_theme_constant_override("separation", 14)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(cols)
+	col.add_child(cols)
 	_champion_column(cols, id)
+	var right_panel = PanelContainer.new()
+	right_panel.name = "SetupLoadout"
+	right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(right_panel)
 	var right = VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 6)
-	cols.add_child(right)
+	right.add_theme_constant_override("separation", 8)
+	right_panel.add_child(right)
 	var tabs = HFlowContainer.new()
 	tabs.name = "SetupTabs"
 	tabs.add_theme_constant_override("h_separation", 4)
@@ -132,13 +143,10 @@ func show():
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(scroll)
-	var panel = PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	scroll.add_child(panel)
 	var body = VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
-	panel.add_child(body)
+	scroll.add_child(body)
 	body_scroll = scroll
 	menus.detail_scroll = scroll   # the relic picker scrolls itself into view in this list
 	match tab:
@@ -150,7 +158,7 @@ func show():
 			menus._gameplan_tab(body, id)
 		_:
 			menus._relic_tab(body, id)
-	_footer(page)
+	_footer(col)
 	menus._restore_scroll(scroll, keep)
 	ui.render_count += 1
 
@@ -181,35 +189,32 @@ func back():
 	else:
 		menus.show_adventure_champions(plan.get("adventure", ""), plan.get("mode", ""))
 
-# The champion on the left: card, level, stars and what it brings to every adventure (its own scroll list, so a
-# short phone screen never pushes the EMBARK button off).
+# The left panel (astralab's PLAYER panel): CHAMPION with its banner, level, stars and what it brings to every
+# adventure, then ADVENTURE with the chosen Journey leg's or adventure's picture (tap it to choose another). Its own
+# scroll list, so a short phone screen never pushes the EMBARK button off.
+const LEFT_W = 400.0
+const BANNER_H = 132.0
 func _champion_column(cols, id):
 	var c = db().champions[id]
 	var scroll = ScrollContainer.new()
 	scroll.name = "SetupChampion"
-	scroll.custom_minimum_size.x = 280
+	scroll.custom_minimum_size.x = min(LEFT_W, max(300.0, ui._content_w() * 0.32))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cols.add_child(scroll)
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(panel)
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	var hold = CenterContainer.new()
-	v.add_child(hold)
-	var card_box = Control.new()
-	card_box.custom_minimum_size = Vector2(150, 210)
-	hold.add_child(card_box)
-	var w = ui._card_widget(card_box, ui._card_info(c["card"]), "none", Vector2(150, 210), false, func(): pass, "")
-	w.set_meta("zoom_card", c["card"])
-	var name = ui._add_label(v, str(c["name"]).to_upper(), 18)
-	UITheme.heading(name, 18, UITheme.GOLD, 2, 800)
-	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_panel_head(v, "CHAMPION", "Ready", true)
+	var banner = _banner(v, [db().art_file(c["card"])], [str(c.get("region", ""))], str(c["name"]).to_upper(), "")
+	banner.name = "SetupChampionBanner"
+	banner.set_meta("zoom_card", c["card"])
+	banner.tooltip_text = str(c["name"])
+	banner.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])))
 	var lrow = HBoxContainer.new()
-	lrow.alignment = BoxContainer.ALIGNMENT_CENTER
 	lrow.add_theme_constant_override("separation", 10)
 	v.add_child(lrow)
 	UITheme.heading(ui._add_label(lrow, "LEVEL %d" % prog().level(id), 14), 14, Color.WHITE, 2, 800)
@@ -218,13 +223,113 @@ func _champion_column(cols, id):
 		var duo = ui._add_label(v, "WITH " + str(db().champions[plan["second"]]["name"]).to_upper(), 12)
 		UITheme.heading(duo, 12, UITheme.GOLD_BRIGHT, 1, 700)
 		duo.name = "SetupPartner"
-		duo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	menus._bonus_chips(v, id, prog().start_bonuses(id))
 	var relics = prog().equipped_relics(id)
 	var rl = ui._add_label(v, "Relics: %d equipped" % relics.size(), 12, UITheme.DIM)
 	rl.name = "SetupRelicCount"
 	var change = ui._add_button(v, "Change champion", back)
 	change.name = "SetupChangeChampion"
+	# the adventure half
+	var where = _adventure_line()
+	_panel_head(v, "ADVENTURE", "Ready" if where["ready"] else "Choose one", where["ready"])
+	var adv_banner = _banner(v, [where["picture"]] if where["picture"] != "" else [], [], where["title"], where["sub"])
+	adv_banner.name = "SetupAdventureBanner"
+	if plan.get("mode", "") == "":
+		adv_banner.pressed.connect(open_picker)
+		adv_banner.tooltip_text = "Every Journey leg and adventure in pictures"
+	else:
+		adv_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+# What the ADVENTURE half shows: the Journey leg, the adventure or the mode, with its picture.
+func _adventure_line() -> Dictionary:
+	var champ = champion()
+	if plan.get("mode", "") != "":
+		var m = db().modes.get(plan["mode"], {})
+		return {"title": str(m.get("name", plan["mode"])).to_upper(), "sub": "Its own map", "picture": "", "ready": true}
+	var pic = AdventurePicker.new(self).backdrop_picture()
+	var leg = int(plan.get("journey", -1))
+	if leg >= 0:
+		var l = Journeys.new(db(), prog()).leg(champ, leg)
+		if not l.is_empty():
+			return {"title": str(l["name"]).to_upper(), "picture": pic, "ready": true,
+				"sub": "Journey leg %d  -  %s" % [leg + 1, db().adventures.get(l["adventure"], {}).get("name", "?")]}
+	var aid = str(plan.get("adventure", ""))
+	if db().adventures.has(aid):
+		var adv = db().adventures[aid]
+		var diff = int(adv.get("difficulty", 1))
+		return {"title": str(adv["name"]).to_upper(), "picture": pic, "ready": true,
+			"sub": ("Nightmare %d" % diff) if adv.get("nightmare", false) else "%s  -  %d %s" % [str(adv.get("region", "Adventure")), diff, "star" if diff == 1 else "stars"]}
+	return {"title": "CHOOSE AN ADVENTURE", "sub": "Tap to see every adventure", "picture": "", "ready": false}
+
+# A panel's title row: gold caps on the left, a status dot and word on the right (astralab's "PLAYER 1 ... Ready").
+func _panel_head(parent, text, state, ready):
+	var head = HBoxContainer.new()
+	parent.add_child(head)
+	var t = ui._add_label(head, text, 19)
+	UITheme.heading(t, 19, UITheme.GOLD, 4, 700)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var dot = LocalScreen.ReadyDot.new()
+	dot.custom_minimum_size = Vector2(12, 12)
+	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	dot.modulate = Color.WHITE if ready else Color(1.0, 0.75, 0.3)
+	head.add_child(dot)
+	ui._add_label(head, state, 13, UITheme.READY if ready else UITheme.GOLD).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# A wide picture banner with a gold rim (astralab's chosen-deck banner): the picture, its name in serif caps along
+# the bottom and a smaller line under it.
+func _banner(parent, pictures: Array, regions: Array, title_text: String, sub: String) -> Button:
+	var b = Button.new()
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_contents = true
+	b.custom_minimum_size = Vector2(240, BANNER_H)
+	var style = UITheme.glow_box(Color(0.03, 0.05, 0.14, 0.95), Color("#f0d58a"), Color(UITheme.GOLD, 0.30), 1, 6, 10)
+	style.content_margin_left = 0
+	style.content_margin_right = 0
+	for st in ["normal", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, style)
+	var hot = style.duplicate()
+	hot.border_color = UITheme.GOLD_BRIGHT
+	b.add_theme_stylebox_override("hover", hot)
+	b.add_theme_stylebox_override("hover_pressed", hot)
+	parent.add_child(b)
+	if not pictures.is_empty():
+		var strip = DeckBanner.new().setup(pictures, regions.filter(func(r): return r != ""))
+		strip.set_anchors_preset(Control.PRESET_FULL_RECT)
+		strip.offset_left = 1
+		strip.offset_top = 1
+		strip.offset_right = -1
+		strip.offset_bottom = -1
+		b.add_child(strip)
+	var name = ui._add_label(b, title_text, 16, Color("#f4ecd8"))
+	UITheme.heading(name, 16, Color("#f4ecd8"), 1, 700)
+	name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	name.add_theme_constant_override("outline_size", 4)
+	name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name.anchor_right = 1
+	name.anchor_top = 1
+	name.anchor_bottom = 1
+	name.offset_left = 14
+	name.offset_right = -10
+	name.offset_top = -50 if sub != "" else -36
+	name.offset_bottom = -28 if sub != "" else -12
+	if sub != "":
+		var line = ui._add_label(b, sub, 12, Color("#d8dcea"))
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.clip_text = true
+		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		line.anchor_right = 1
+		line.anchor_top = 1
+		line.anchor_bottom = 1
+		line.offset_left = 14
+		line.offset_right = -10
+		line.offset_top = -26
+		line.offset_bottom = -8
+	if pictures.is_empty():
+		name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return b
 
 # The paged picture choice of a Journey leg or an adventure; its Back comes here.
 func open_picker():
@@ -239,7 +344,6 @@ func open_picker():
 func _footer(page):
 	var bar = PanelContainer.new()
 	bar.name = "SetupFooter"
-	bar.add_theme_stylebox_override("panel", UITheme.title_bar())
 	page.add_child(bar)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)

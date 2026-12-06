@@ -31,6 +31,26 @@ func test_vs_intro_plan():
 	ui.free()
 	completed = true
 
+func test_adventure_battle_intro():
+	var ui = make_ui(93)
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+	ui.run.enter("boon0")
+	ui.run.choose_reward(0)
+	ui.run.enter("a1")
+	ui.intro = {}
+	ui.start_run_battle()
+	# tests run outside the tree, so the intro is planned but never shown; start_run_battle sets it before _refresh
+	var cfg = ui.run.encounter_config()
+	var info = ui._run_intro(cfg)
+	check(info.has("sides") and info["sides"].size() == 2, "an adventure battle plans a VS intro with two sides")
+	var p = VsIntro.plan(ui.db, info, 0)
+	check(p[0]["champions"].has(ui.db.base_of(str(ui.run.state["champion"]))), "your side shows your champion")
+	check(p[1]["name"] == ui.battle_name and p[1]["champions"].size() >= 1, "the enemy side shows the stop and its biggest cards")
+	check(p[0]["picture"] != "" and p[1]["picture"] != "", "both halves have a picture")
+	ui.free()
+	completed = true
+
 func test_home_list_and_fan():
 	var ui = make_ui(92)
 	ui.saves.delete_run(ui.PROFILE)

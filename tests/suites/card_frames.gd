@@ -83,7 +83,7 @@ func test_card_text_fits_and_art_keeps_the_top():
 	for size in [Vector2(140, 196), Vector2(220, 308)]:
 		var cw = _widget(_info(longest), size.x, size.y)
 		var label = cw.text_label
-		check(cw.panel_top >= size.y * 0.44, "art keeps the top 44% at %s: panel at %.0f" % [size, cw.panel_top])
+		check(cw.panel_top >= size.y * 0.44, "art keeps the top 44%% at %s: panel at %.0f" % [size, cw.panel_top])
 		check(label.position.y + label.size.y <= size.y, "text stays on the card at %s" % size)
 		if size.x >= 200:
 			check(label.get_content_height() <= label.size.y + 2, "the longest text fits a preview card: %s" % longest)

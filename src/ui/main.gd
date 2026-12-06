@@ -571,12 +571,27 @@ func start_run_battle():
 	battle_effect = str(cfg.get("node_effect", ""))
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
+	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
+	if run.state["combat"]["history"].is_empty() and not run.state.has("guided"):
+		intro = _run_intro(cfg)
 	screen = "combat"
 	recorded = false
 	message = ""
 	inspect_text = "Hover over any card to see its details."
 	_reset_selection()
 	_advance()
+
+# The two sides of an adventure battle's VS intro: your champion with its region's picture, the enemy by the
+# stop's name with the adventure's own painting (taken while the map is still the screen).
+func _run_intro(cfg: Dictionary) -> Dictionary:
+	var champ = db.base_of(str(run.state.get("champion", "")))
+	var mine = {"name": str(db.cards.get(champ, {}).get("name", "You")), "cards": cfg["player"].get("cards", []),
+		"champions": [champ] if db.cards.has(champ) else [], "label": str(run.adventure().get("name", ""))}
+	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
+	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
+	if backgrounds != null:
+		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
+	return {"sides": [mine, theirs]}
 
 func _on_battle_done():
 	if run == null or run.state.get("status", "") != "combat":
@@ -5083,17 +5098,18 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
 			run.enter("boon0")   # the opening power
 			run.choose_reward(0)
-			if scenario == "adventure_combat":
+			if scenario == "adventure_combat" or scenario == "run_intro":
 				run.enter("a1")
 				show_run()
-				_on_confirm_mulligan()
+				if scenario == "adventure_combat":
+					_on_confirm_mulligan()
 				return
 			run.state["gold"] = 80
 			run.enter("a1")

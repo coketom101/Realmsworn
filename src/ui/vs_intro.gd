@@ -28,30 +28,50 @@ var seam = null
 var diamond = null
 var _leaving = false
 
-# What each side shows. info = {"names": [a, b], "decks": [id, id]} as Play local sets main.intro.
+# What each side shows. info = {"names": [a, b], "decks": [id, id]} as Play local sets main.intro, or
+# {"sides": [{name, label, cards | deck, picture}, ...]} for adventure battles (main._run_intro): champions and
+# regions come from the side's cards, the picture from its first region unless the side names one.
 static func plan(db, info: Dictionary, first_side: int) -> Array:
 	var out = []
 	var regions_of = {}
 	for cid in db.champions:
 		regions_of[str(db.champions[cid].get("card", ""))] = str(db.champions[cid].get("region", ""))
 	for side in range(2):
-		var deck_id = str(info.get("decks", ["", ""])[side])
+		var given = info["sides"][side] if info.has("sides") and info["sides"].size() > side else {}
+		var deck_id = str(given.get("deck", info.get("decks", ["", ""])[side])) if not given.has("cards") else ""
 		var deck = db.decks.get(deck_id, {})
+		var cards_in = []
+		if given.has("cards"):
+			for c in given["cards"]:
+				var b = db.base_of(str(c))
+				if not cards_in.has(b):
+					cards_in.append(b)
+		else:
+			cards_in = deck.get("cards", {}).keys()
+			cards_in.sort()
 		var champs = []
-		var cards_in = deck.get("cards", {}).keys()
-		cards_in.sort()
-		for c in cards_in:
-			if db.cards.has(c) and db.cards[c].get("champion", false) and champs.size() < 2:
+		for c in given.get("champions", []):
+			if db.cards.has(c) and not champs.has(c):
 				champs.append(c)
+		for c in cards_in:
+			if db.cards.has(c) and db.cards[c].get("champion", false) and champs.size() < 2 and not champs.has(c):
+				champs.append(c)
+		if champs.is_empty():   # a deck with no champion (most adventure foes) shows its two biggest units
+			var units = cards_in.filter(func(c): return db.cards.has(c) and str(db.cards[c].get("type", "")) == "unit")
+			units.sort_custom(func(a, b): return [int(db.cards[a].get("cost", 0)), a] > [int(db.cards[b].get("cost", 0)), b])
+			champs = units.slice(0, 2)
 		var regions = []
 		for c in champs:
 			var r = regions_of.get(c, str(db.cards[c].get("region", "")))
 			if r != "" and not regions.has(r):
 				regions.append(r)
-		var picture = RegionArt.find(regions[0], 1 + side) if not regions.is_empty() else ""
+		var picture = str(given.get("picture", ""))
+		if picture == "" and not regions.is_empty():
+			picture = RegionArt.find(regions[0], 1 + side)
 		if picture == "" and not champs.is_empty():
 			picture = db.art_file(champs[0])
-		out.append({"name": str(info.get("names", ["Player 1", "Player 2"])[side]), "deck": str(deck.get("name", deck_id)),
+		var nm = str(given.get("name", info.get("names", ["Player 1", "Player 2"])[side]))
+		out.append({"name": nm, "deck": str(given.get("label", deck.get("name", deck_id))),
 			"champions": champs, "regions": regions, "picture": picture, "first": side == first_side})
 	return out
 

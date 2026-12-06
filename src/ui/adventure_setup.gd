@@ -306,7 +306,19 @@ func _star_row(body, id, const_id, n):
 	row.name = "Star_" + str(n["id"])
 	row.add_theme_constant_override("separation", 12)
 	body.add_child(row)
-	var icon = StatIcon.make("star", 26, UITheme.GOLD if open else (UITheme.TEXT if why == "" else UITheme.FAINT))
+	var pic = menus.star_picture(n)
+	var icon
+	if pic != null:
+		# the star power's own picture (a drawn star when it has none), dimmed until the star is unlocked
+		icon = TextureRect.new()
+		icon.name = "StarPicture"
+		icon.texture = pic
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(56, 56)
+		icon.modulate = Color.WHITE if open else (Color(0.85, 0.85, 0.9) if why == "" else Color(0.45, 0.45, 0.5))
+	else:
+		icon = StatIcon.make("star", 26, UITheme.GOLD if open else (UITheme.TEXT if why == "" else UITheme.FAINT))
 	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(icon)
 	var col = VBoxContainer.new()

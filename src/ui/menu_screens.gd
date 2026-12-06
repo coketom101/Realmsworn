@@ -2724,12 +2724,23 @@ func show_constellation(champ_id, back_to = null):
 		var parts = n["name"].split(": ", true, 1)
 		b.setup("star" if star else "bonus", "done" if open else ("open" if why == "" else "locked"), parts[0],
 			parts[1] if parts.size() > 1 else "", 28.0 if star else 22.0)
+		b.picture = star_picture(n)
 		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_star.bind(champ_id, const_id, n["id"]))
 		b.mouse_entered.connect(func(): detail.text = _star_text(const_id, n))
 		view.add_child(b)
 	view.queue_redraw()
 	ui.render_count += 1
+
+# The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
+func star_picture(n) -> Variant:
+	for pw in n.get("effect", {}).get("powers", []):
+		var path = ArtFolder.find("powers", pw)
+		if path != "":
+			var tex = ui.CardWidget.texture(path)
+			if tex != null:
+				return tex
+	return null
 
 func _currency_line(champ_id):
 	var parts = []

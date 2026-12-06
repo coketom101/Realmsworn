@@ -1984,3 +1984,5 @@ The 15 court champions (PR 109) were already in style. The .astrapack exports st
   healer_stop, trader_stop. Tests: tests/suites/poc_adventure_feel2.gd (6 tests); page_fits, fullscreen_map_pan and
   poc_adventure_feel updated for the shop's drawer. Checked: scroll_check heavy (phone touch, 1280x720), shop_check
   (15 wares, 20 powers, phone), monkeys PC and phone. Not seen on a real phone yet.
+## Star pictures on the star map and Stars tab (2026-12-06)
+Thomas: "no icons are showed for star powers". The star map (MenuScreens.show_constellation) and the adventure setup Stars tab drew a plain star for every node. Now `MenuScreens.star_picture(node)` finds the picture of the node's first power with one (ArtFolder "powers"), NodeButton.picture draws it inside the orb as a disc (dimmed while locked), and the Stars tab rows show it at 56 px (StarPicture). Nodes without a picture keep the drawn star. Today 408 of 876 star powers have a picture (none in the Astralab packs); the overhaul repaints all of them as their powers are rewritten. Tests: tests/suites/star_pictures.gd.

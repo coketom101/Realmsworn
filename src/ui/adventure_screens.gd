@@ -1190,7 +1190,7 @@ func show_defeated():
 	if run().state.has("world"):
 		text = "Your Nexus fell. Spend a revive to fight this battle again, go back to the checkpoint at the start of this chapter (with the deck, Nexus and gold you had then), or end the world adventure. Chapter rewards you banked are kept either way."
 	var box = _scene(main, n.get("name", "Battle"), text, "champion", "defeat")
-	var rb = ui._add_button(box, "Revive and retry (%d left)" % left, _on_revive)
+	var rb = ui._add_button(box, "Revive (%d left)" % left, _on_revive)   # short: the gold caps are wide
 	rb.custom_minimum_size = Vector2(300, 46)
 	rb.disabled = left <= 0
 	if left > 0:
@@ -1776,7 +1776,7 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.name = "SceneArt"
-	art.custom_minimum_size = Vector2(360, 240) if backdrop else Vector2(450, 300)
+	art.custom_minimum_size = Vector2(360, 240) if backdrop else Vector2(400, 266)
 	art.size = art.custom_minimum_size
 	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2229,7 +2229,7 @@ func _result_chip(parent, tag, text, colour):
 	var l = ui._add_label(h, text, 13)
 	if text.length() > 70:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = 460
+		l.custom_minimum_size.x = 380   # fits the results hero at the 1280 layout
 	else:
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	return chip

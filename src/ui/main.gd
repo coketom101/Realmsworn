@@ -2907,67 +2907,16 @@ func _tutorial_panel():
 		sk.name = "SkipTutorial"
 		sk.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
 
-# The "vs" splash: both sides' names, decks and champions, then it fades away (or on a click).
+# The VS intro (Realmsworn 2.0, src/ui/vs_intro.gd): two halves, a gold seam and the VS diamond, about five
+# seconds (a click hurries it).
+const VsIntro = preload("res://src/ui/vs_intro.gd")
 func _show_intro(info):
-	var root = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.z_index = 50
-	add_child(root)
-	var shade = ColorRect.new()
-	shade.color = Color(0.01, 0.02, 0.07, 0.92)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(shade)
-	var line = ColorRect.new()
-	line.color = Color(UITheme.GOLD, 0.7)
-	line.position = Vector2(639, 0)
-	line.size = Vector2(2, 800)
-	root.add_child(line)
-	for side in range(2):
-		var cx = 320 + side * 640
-		var name = _add_label(root, str(info["names"][side]).to_upper(), 44)
-		UITheme.heading(name, 44, UITheme.GOLD_BRIGHT, 4, 800)
-		name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name.position = Vector2(cx - 300, 170)
-		name.size = Vector2(600, 60)
-		var deck_id = info["decks"][side]
-		var deck_name = _add_label(root, str(db.decks.get(deck_id, {}).get("name", deck_id)), 18, UITheme.DIM)
-		deck_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		deck_name.position = Vector2(cx - 300, 232)
-		deck_name.size = Vector2(600, 30)
-		var champs = []
-		for c in db.decks.get(deck_id, {}).get("cards", {}):
-			if db.cards.has(c) and db.cards[c].get("champion", false) and champs.size() < 2:
-				champs.append(c)
-		for i in range(champs.size()):
-			var w = CardWidget.new()
-			var cinfo = _card_info(champs[i])
-			cinfo["art_only"] = true
-			w.setup(cinfo)
-			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			w.size = Vector2(130, 200)
-			w.position = Vector2(cx - (champs.size() * 140) / 2.0 + i * 140 + 5, 290)
-			root.add_child(w)
-			var cn = _add_label(root, db.cards[champs[i]]["name"], 13, UITheme.TEXT)
-			cn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			cn.position = Vector2(w.position.x - 10, 496)
-			cn.size = Vector2(150, 40)
-	var vs = Label.new()
-	vs.text = "VS"
-	UITheme.heading(vs, 54, UITheme.GOLD, 4, 900)
-	vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vs.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	vs.position = Vector2(560, 340)
-	vs.size = Vector2(160, 100)
-	vs.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	vs.add_theme_constant_override("outline_size", 10)
-	root.add_child(vs)
-	root.modulate.a = 0.0
-	var t = root.create_tween()
-	t.tween_property(root, "modulate:a", 1.0, 0.25)
-	t.tween_interval(1.4)
-	t.tween_property(root, "modulate:a", 0.0, 0.35)
-	t.tween_callback(root.queue_free)
-	shade.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and is_instance_valid(root): root.queue_free())
+	var v = VsIntro.new()
+	add_child(v)
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.size = size
+	v.setup(self, info, game.first_attacker if game != null else 0)
+	v.play()
 
 func _hover_shot():
 	ai_token += 1

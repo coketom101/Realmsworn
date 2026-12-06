@@ -2,9 +2,9 @@
   "decks": [
     {
       "cards": {
-        "astra_rev:rev_architect": 2,
+        "astra_rev:rev_architect": 1,
         "astra_rev:rev_cataclysm": 1,
-        "astra_rev:rev_crusader": 2,
+        "astra_rev:rev_crusader": 1,
         "astra_rev:rev_disciple": 3,
         "astra_rev:rev_eternus": 3,
         "astra_rev:rev_gateway": 1,
@@ -21,7 +21,8 @@
         "astra_rev:rev_scriptures": 2,
         "astra_rev:rev_shatter": 2,
         "astra_rev:rev_temple": 1,
-        "astra_rev:rev_time": 2
+        "astra_rev:rev_time": 2,
+        "astra_rev:herald_of_the_end": 2
       },
       "champion": "astra_rev:rev_eternus",
       "id": "astra_rev:deck",

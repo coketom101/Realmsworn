@@ -55,11 +55,23 @@
       "keywords": [
         "beyond:canopic"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "text": "When summoned: Heal your Nexus 2."
     },
     {
       "id": "beyond:natron_salts",
@@ -99,11 +111,22 @@
         "beyond:canopic",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "text": "When summoned: Create a Canopic Jar in hand."
     },
     {
       "id": "beyond:mummified_bull",
@@ -116,11 +139,23 @@
         "beyond:canopic",
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "horns",
         "hue": 40
-      }
+      },
+      "text": "When summoned: Heal all allies 2."
     },
     {
       "id": "beyond:embalming_house",

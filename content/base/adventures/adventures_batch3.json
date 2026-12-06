@@ -928,7 +928,7 @@
             "nexus": 7,
             "powers": [],
             "personality": "defensive",
-            "deck": "base:starter_maren"
+            "deck": "base:foe_starter_maren"
           },
           "reward": {
             "gold": 25,
@@ -974,8 +974,8 @@
             "personality": "midrange",
             "cards": [
               "base:gnarlwood_sentinel",
-              "base:gnarlwood_sentinel",
-              "base:gnarlwood_sentinel",
+              "base:thornback_boar",
+              "base:thornback_boar",
               "base:oakheart_ancient",
               "base:oakheart_ancient",
               "base:oakheart_ancient",
@@ -1028,7 +1028,7 @@
               "base:boss_bramble_warden"
             ],
             "personality": "boss",
-            "deck": "base:starter_brisa"
+            "deck": "base:foe_starter_brisa"
           },
           "reward": {
             "gold": 40,
@@ -1069,8 +1069,8 @@
             "personality": "midrange",
             "cards": [
               "base:gnarlwood_sentinel",
-              "base:gnarlwood_sentinel",
-              "base:gnarlwood_sentinel",
+              "base:thornback_boar",
+              "base:thornback_boar",
               "base:oakheart_ancient",
               "base:oakheart_ancient",
               "base:oakheart_ancient",
@@ -7515,7 +7515,7 @@
               "base:boss_unquenched"
             ],
             "personality": "boss",
-            "deck": "base:starter_sefa",
+            "deck": "base:foe_starter_sefa",
             "gems": 3
           },
           "reward": {
@@ -10922,8 +10922,8 @@
             "personality": "midrange",
             "cards": [
               "base:gnarlwood_sentinel",
-              "base:gnarlwood_sentinel",
-              "base:gnarlwood_sentinel",
+              "base:thornback_boar",
+              "base:thornback_boar",
               "base:oakheart_ancient",
               "base:oakheart_ancient",
               "base:oakheart_ancient",

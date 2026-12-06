@@ -672,12 +672,24 @@
    "type": "unit",
    "cost": 4,
    "power": 1,
-   "health": 6,
+   "health": 5,
    "keywords": [
     "formidable",
     "bloom"
    ],
-   "abilities": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ]
+    }
+   ],
    "stacks": {
     "bloom": 1
    },
@@ -686,7 +698,8 @@
    "art": {
     "motif": "spiral",
     "hue": 105
-   }
+   },
+   "text": "When summoned: Give your allies Bloom 1."
   },
   {
    "id": "base:old_scarecrow",

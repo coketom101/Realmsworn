@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "astra_torment:sentence_of_thorns",
+      "name": "Sentence of Thorns",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "astra_torment:torment_king",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "side": "enemy"
+        }
+      ],
+      "text": "Deal 2 to an enemy and 2 to the enemy Nexus. Your opponent draws 1.",
+      "region": "Reign of Torment",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    }
+  ]
+}

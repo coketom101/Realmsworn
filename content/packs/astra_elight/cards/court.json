@@ -193,11 +193,24 @@
       "keywords": [
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 50
-      }
+      },
+      "text": "When summoned: Grant the units in your hand +1|+1."
     },
     {
       "id": "astra_elight:pour_the_oil",
@@ -487,17 +500,31 @@
       "type": "unit",
       "cost": 3,
       "power": 2,
-      "health": 5,
+      "health": 4,
       "keywords": [
         "astra_elight:aegis",
         "barrier",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 205
-      }
+      },
+      "text": "When summoned: Grant your other allies +0|+1."
     },
     {
       "id": "astra_elight:holy_ward",
@@ -764,16 +791,40 @@
       "name": "Barefoot Novice",
       "type": "unit",
       "cost": 1,
-      "power": 2,
+      "power": 1,
       "health": 2,
       "keywords": [
         "astra_elight:vow"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": "<=",
+                  "right": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "lantern",
         "hue": 35
-      }
+      },
+      "text": "When summoned: If your hand has 2 or fewer cards, grant me +1|+1."
     },
     {
       "id": "astra_elight:beggar_pilgrim",
@@ -816,16 +867,29 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 3,
       "keywords": [
         "astra_elight:vow",
         "lifesteal"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 0,
+              "health": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "lantern",
         "hue": 30
-      }
+      },
+      "text": "When summoned: Grant the units in your hand +0|+1."
     },
     {
       "id": "astra_elight:last_coin",
@@ -919,11 +983,23 @@
         "astra_elight:vow",
         "challenger"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "lantern",
         "hue": 30
-      }
+      },
+      "text": "When summoned: Deal 2 to the strongest enemy."
     },
     {
       "id": "astra_elight:saints_march",
@@ -1190,11 +1266,23 @@
         "astra_elight:radiance",
         "lifesteal"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 60
-      }
+      },
+      "text": "When summoned: Heal your Nexus 2."
     },
     {
       "id": "astra_elight:dawn_chorister",
@@ -1316,11 +1404,23 @@
         "lifesteal",
         "spellshield"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 55
-      }
+      },
+      "text": "When summoned: Heal your Nexus 3."
     },
     {
       "id": "astra_elight:overflow",
@@ -1498,16 +1598,30 @@
       "name": "Banner Page",
       "type": "unit",
       "cost": 1,
-      "power": 2,
+      "power": 1,
       "health": 2,
       "keywords": [
         "astra_elight:valor"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 20
-      }
+      },
+      "text": "When summoned: Grant your other allies +1|+0 this round."
     },
     {
       "id": "astra_elight:oathsworn_militia",
@@ -1515,15 +1629,46 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 3,
+      "health": 2,
       "keywords": [
         "astra_elight:valor"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "mul": [
+                      {
+                        "nexus": "own"
+                      },
+                      2
+                    ]
+                  },
+                  "op": "<=",
+                  "right": {
+                    "nexus_max": "own"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 25
-      }
+      },
+      "text": "When summoned: If your Nexus is at half health or less, grant me +1|+1."
     },
     {
       "id": "astra_elight:blood_oath",
@@ -1646,11 +1791,25 @@
         "astra_elight:valor",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 15
-      }
+      },
+      "text": "When summoned: Grant your other allies +1|+0."
     },
     {
       "id": "astra_elight:unbroken_line",
@@ -1658,16 +1817,30 @@
       "type": "unit",
       "cost": 5,
       "power": 4,
-      "health": 6,
+      "health": 5,
       "keywords": [
         "astra_elight:valor",
         "challenger"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 20
-      }
+      },
+      "text": "When summoned: Grant your other allies +1|+1."
     },
     {
       "id": "astra_elight:rally_to_the_banner",

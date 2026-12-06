@@ -341,11 +341,25 @@
       "keywords": [
         "deathless"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "moon",
         "hue": 40
-      }
+      },
+      "text": "When summoned: Grant your weakest other ally +1|+1."
     },
     {
       "id": "beyond:shabti_servant",

@@ -2137,3 +2137,26 @@ styles, and fights should last 2-5 minutes instead of ending on turn one.
   level 1 match the base foes (encounters 89-96% bot wins, elites 71-78%). Tests: tests/suites/foes_packs.gd.
 - Enemy power icons: 164 painted (OpenAI low, $4.17 in the spend log): looks from tools/art/foe_power_looks.py
   (tools/art/foe_power_looks.json for base/Expansion 1, the themed_looks set files for Worlds Beyond and Astralab).
+## Champion spells for every champion, summon effects for keyword-only units (2026-12-06, thread "Write champion spells and summon effects")
+Gameplay overhaul, Phase 2 content. Thomas: one copy of each champion on the board, each with its own champion spell.
+- `tools/champion_spells_batch2.py` writes a champion spell for the 67 champions that had none
+  (`content/<pack>/cards/champion_spells2.json`: base 37, Expansion 1 27, one per Astralab pack) and puts two copies in
+  each starting deck in place of two filler copies, so deck sizes stay the same. Veyra's, Orla's and Nerra's older
+  spells now sit in their decks too (Tempering Call costs 0 and follows Orla to Cinderholt). Thomas's Astralab
+  champions get Verdict of Light, Herald of the End and Sentence of Thorns (he chose these over the token spells of
+  his own packs, 11:29); his old tokens stay as they were. Each spell feeds its
+  champion's plan (Kael duels, Ysolde advances landmarks, Idris mills, Nim grants learned keywords, Sola grafts...).
+  Casting one calls the champion as before (Combat._champion_spell). `--check` reports a champion without a spell in
+  its deck. Re-run the script after a batch script or an Astralab re-import rewrites a starting deck.
+- `tools/summon_effects_batch1.py` gives 94 units that had keywords and nothing else a small "When summoned:" effect
+  (base 46, Expansion 1 4, Worlds Beyond 44), trimming a stat point or two where a card would pass 1.35 x the power
+  curve. Cards named by tests, tools or other cards were left alone. Safe to re-run (it only touches units that still
+  have no abilities). Astralab court: 25 more (Eternal Light 11, Revelation 9, Torment 5), written only with words
+  tools/export_astralab.py translates (Thomas, 11:28: these changes live in the game only, no new .astrapack files); units whose own keyword already acts
+  when summoned (Anoint, Petrify, Doom, Despair, Strings, Hexcraft) were left alone, and court cards are trimmed less
+  (ASTRA_SLACK). Re-run it after tools/astralab_court.py.
+- Foe copies of starting decks and three enemy deck lists were re-trimmed by `tools/card_power_pass.py`.
+- Art: 67 painted spell pictures ($2.33, medium; scenes in `tools/art/champion_spell_looks.json`, read by
+  make_art_list.py), shrunk into art/cards. They ship in the phone art pack like all card art.
+- Tests: tests/suites/champion_spells_all.gd (every champion has a spell in its deck; every spell plays on a plain
+  board and calls its champion).

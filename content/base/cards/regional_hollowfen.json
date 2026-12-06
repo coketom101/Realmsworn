@@ -136,13 +136,26 @@
     "fearsome",
     "pickpocket"
    ],
-   "abilities": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ]
+    }
+   ],
    "rarity": "common",
    "region": "Hollowfen",
    "art": {
     "motif": "horns",
     "hue": 275
-   }
+   },
+   "text": "When summoned: Give the weakest enemy Wither 1."
   },
   {
    "id": "base:gibbet_lantern",

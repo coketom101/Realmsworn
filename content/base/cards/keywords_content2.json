@@ -69,8 +69,31 @@
       "keywords": [
         "echo_of_legend"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "champion_on_board"
+                }
+              ],
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "ally_champions",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions +1|+1.",
       "art": {
         "motif": "moon",
         "hue": 48
@@ -87,8 +110,18 @@
         "tough",
         "echo_of_legend"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
       "art": {
         "motif": "eye",
         "hue": 52
@@ -104,8 +137,26 @@
       "keywords": [
         "mantle"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your champions 2 and grant them +0|+2.",
       "art": {
         "motif": "banner",
         "hue": 210
@@ -122,8 +173,27 @@
         "challenger",
         "mantle"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "challenger",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions Challenger and +1|+1.",
       "art": {
         "motif": "banner",
         "hue": 215
@@ -139,8 +209,21 @@
       "keywords": [
         "warcry"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions +1|+1 this round.",
       "art": {
         "motif": "banner",
         "hue": 15
@@ -157,8 +240,21 @@
         "quick_attack",
         "warcry"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
       "art": {
         "motif": "claw",
         "hue": 20
@@ -174,8 +270,19 @@
       "keywords": [
         "martyr"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 2.",
       "art": {
         "motif": "lantern",
         "hue": 35
@@ -192,8 +299,20 @@
         "challenger",
         "martyr"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally Challenger.",
       "art": {
         "motif": "lantern",
         "hue": 30
@@ -256,8 +375,18 @@
       "keywords": [
         "ascendant"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 3.",
       "art": {
         "motif": "sun",
         "hue": 230
@@ -274,8 +403,24 @@
         "spellshield",
         "ascendant"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal all allies 3 and your Nexus 3.",
       "art": {
         "motif": "sun",
         "hue": 50
@@ -291,8 +436,20 @@
       "keywords": [
         "afterimage"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Quick Attack.",
       "art": {
         "motif": "mirror",
         "hue": 260
@@ -309,8 +466,18 @@
         "quick_attack",
         "afterimage"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Wisp.",
       "art": {
         "motif": "blade",
         "hue": 250
@@ -354,8 +521,18 @@
       "keywords": [
         "brimming"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
       "art": {
         "motif": "eye",
         "hue": 60
@@ -399,8 +576,18 @@
       "keywords": [
         "undertow"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the weakest enemy.",
       "art": {
         "motif": "wave",
         "hue": 195
@@ -417,8 +604,18 @@
         "undertow",
         "tough"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "strongest_enemy_follower"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Recall the strongest enemy follower.",
       "art": {
         "motif": "wave",
         "hue": 200
@@ -434,8 +631,33 @@
       "keywords": [
         "grudge"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "allies_died",
+                  "value": 1
+                }
+              ],
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If an ally has died this battle, grant me +1|+1.",
       "art": {
         "motif": "blade",
         "hue": 0
@@ -452,8 +674,28 @@
         "tough",
         "grudge"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  3,
+                  {
+                    "counter": "allies_died"
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+0 for each ally that has died this battle, at most +3.",
       "art": {
         "motif": "crown",
         "hue": 5
@@ -469,8 +711,21 @@
       "keywords": [
         "momentum"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally +1|+0.",
       "art": {
         "motif": "horns",
         "hue": 28
@@ -487,8 +742,18 @@
         "overwhelm",
         "momentum"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the strongest enemy.",
       "art": {
         "motif": "horns",
         "hue": 190
@@ -563,8 +828,19 @@
         "elusive",
         "scavenger"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
       "art": {
         "motif": "claw",
         "hue": 280
@@ -580,8 +856,18 @@
       "keywords": [
         "scavenger"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Kill each enemy with 1 Health or less.",
       "art": {
         "motif": "skull",
         "hue": 285
@@ -632,8 +918,18 @@
       "keywords": [
         "spellbound"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Spark in hand.",
       "art": {
         "motif": "spiral",
         "hue": 220

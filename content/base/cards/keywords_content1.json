@@ -25,13 +25,38 @@
       "name": "Gallowmere Cutpurse",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 3,
+      "power": 1,
+      "health": 2,
       "keywords": [
         "pickpocket"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "cards_stolen",
+                  "value": 1
+                }
+              ],
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have stolen a card this battle, grant me +1|+1.",
       "art": {
         "motif": "eye",
         "hue": 285
@@ -99,8 +124,18 @@
         "elusive",
         "pickpocket"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 2.",
       "art": {
         "motif": "eye",
         "hue": 270
@@ -180,12 +215,25 @@
       "type": "unit",
       "cost": 1,
       "power": 2,
-      "health": 3,
+      "health": 2,
       "keywords": [
         "oathbound"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions +1|+0.",
       "art": {
         "motif": "blade",
         "hue": 210
@@ -202,8 +250,22 @@
         "oathbound",
         "tough"
       ],
-      "abilities": [],
-      "text": "",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "oathbound"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your allies with Oathbound +0|+1.",
       "art": {
         "motif": "banner",
         "hue": 205
@@ -332,8 +394,20 @@
         "sunder",
         "ember"
       ],
-      "abilities": [],
-      "text": "Sunder 1. Ember 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_other_ally",
+              "keyword": "ember",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Sunder 1. Ember 1. When summoned: Give your strongest other ally 2 Ember.",
       "art": {
         "motif": "anvil",
         "hue": 15
@@ -406,8 +480,19 @@
         "overwhelm",
         "sunder"
       ],
-      "abilities": [],
-      "text": "Sunder 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Sunder 2. When summoned: Deal 2 to the strongest enemy.",
       "stacks": {
         "sunder": 2
       },
@@ -426,8 +511,20 @@
       "keywords": [
         "bloom"
       ],
-      "abilities": [],
-      "text": "Bloom 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_other_ally",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Bloom 1. When summoned: Give your weakest other ally Bloom 1.",
       "art": {
         "motif": "spiral",
         "hue": 100
@@ -537,8 +634,20 @@
         "tough",
         "bloom"
       ],
-      "abilities": [],
-      "text": "Bloom 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Bloom 1. When summoned: Give your other allies Bloom 1.",
       "art": {
         "motif": "horns",
         "hue": 100

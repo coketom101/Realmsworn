@@ -29,11 +29,23 @@
       "keywords": [
         "beyond:inked"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 0
-      }
+      },
+      "text": "When summoned: The spells in your hand cost 1 less."
     },
     {
       "id": "beyond:flowing_stroke",
@@ -126,11 +138,22 @@
         "beyond:inked",
         "quick_attack"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "maw",
         "hue": 0
-      }
+      },
+      "text": "When summoned: Create a Spark in hand."
     },
     {
       "id": "beyond:inkstone_hermitage",
@@ -598,11 +621,22 @@
       "keywords": [
         "elusive"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 190
-      }
+      },
+      "text": "When summoned: Foresee 2."
     },
     {
       "id": "beyond:kite_runner",

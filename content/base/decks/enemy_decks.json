@@ -37,6 +37,26 @@
       }
     },
     {
+      "id": "base:foe_starter_brisa",
+      "name": "Hearthwarden (enemy)",
+      "champion": "base:brisa",
+      "format": "enemy",
+      "cards": {
+        "base:brisa": 2,
+        "base:hearth_guard": 3,
+        "base:warm_meal": 3,
+        "base:stand_together": 3,
+        "base:village_lookout": 3,
+        "base:unbroken_promise": 2,
+        "base:troll": 1,
+        "base:scarred_veteran": 1,
+        "base:briar_guardian": 3,
+        "base:herbwife": 2,
+        "base:glenwood_guardian": 1,
+        "base:village_shield": 1
+      }
+    },
+    {
       "id": "base:foe_starter_caius",
       "name": "Prismhand (enemy)",
       "champion": "base:caius",
@@ -46,12 +66,13 @@
         "base:lens_adept": 3,
         "base:glassblower": 2,
         "base:shatterlight": 2,
-        "base:facet_ward": 3,
+        "base:facet_ward": 2,
         "base:chant_of_echoes": 2,
         "base:bolt": 2,
         "base:spark": 3,
         "base:mirror_sprite": 3,
-        "base:read_the_heavens": 3
+        "base:read_the_heavens": 2,
+        "base:prism_volley": 2
       }
     },
     {
@@ -62,15 +83,14 @@
       "cards": {
         "base:garrow": 3,
         "base:summit_horn": 3,
-        "base:cairn_oath": 2,
-        "base:chill": 1,
+        "base:chill": 3,
         "base:sentinels_ward": 3,
-        "base:unbroken_promise": 3,
         "base:watchfire_cairn": 3,
         "base:cairn_echo": 3,
         "base:bolt": 3,
         "base:stand_together": 3,
-        "base:oath_of_the_pass": 3
+        "base:oath_of_the_pass": 3,
+        "base:last_on_the_pass": 3
       }
     },
     {
@@ -102,11 +122,12 @@
         "base:scarred_veteran": 3,
         "base:war_howl": 3,
         "base:trial_pit": 1,
-        "base:brute": 3,
+        "base:brute": 1,
         "base:blood_tithe": 3,
         "base:veincut_initiate": 2,
-        "base:bloodmad_thrall": 3,
-        "base:scabmail_knight": 2
+        "base:bloodmad_thrall": 2,
+        "base:scabmail_knight": 2,
+        "base:blood_frenzy": 3
       }
     },
     {
@@ -119,13 +140,14 @@
         "base:open_the_lamp": 1,
         "base:catch_the_bolt": 3,
         "base:storm_kite": 3,
-        "base:copper_rod": 2,
+        "base:copper_rod": 1,
         "base:lamp_warden": 2,
         "base:shieldbearer": 3,
         "base:troll": 3,
-        "base:oathstone_golem": 2,
+        "base:oathstone_golem": 1,
         "base:chill": 3,
-        "base:ward": 3
+        "base:ward": 3,
+        "base:gather_the_storm": 2
       }
     },
     {
@@ -138,12 +160,13 @@
         "base:sunrise_charge": 3,
         "base:bellrope_acolyte": 3,
         "base:long_shadow": 3,
-        "base:sunrise_vigil": 2,
+        "base:sunrise_vigil": 1,
         "base:duelist": 3,
         "base:forward_march": 3,
         "base:guiding_star": 3,
         "base:constellation_seer": 2,
-        "base:star_touched_acolyte": 3
+        "base:star_touched_acolyte": 2,
+        "base:larks_call": 2
       }
     },
     {
@@ -154,15 +177,37 @@
       "cards": {
         "base:kael": 2,
         "base:duelist": 3,
-        "base:leech": 2,
-        "base:warcry": 2,
+        "base:leech": 1,
+        "base:warcry": 1,
         "base:bolt": 2,
         "base:spark": 3,
         "base:pit_cur": 3,
         "base:bloodsworn_duelist": 3,
         "base:sandpit_veteran": 2,
         "base:red_oath": 1,
-        "base:grudgeholder": 2
+        "base:grudgeholder": 2,
+        "base:blood_sport": 2
+      }
+    },
+    {
+      "id": "base:foe_starter_maren",
+      "name": "Tidewell Physician (enemy)",
+      "champion": "base:maren",
+      "format": "enemy",
+      "cards": {
+        "base:maren": 2,
+        "base:poultice": 3,
+        "base:spring_warden": 2,
+        "base:bathhouse_orderly": 3,
+        "base:scalding_draught": 2,
+        "base:tidewell_rite": 1,
+        "base:warm_meal": 2,
+        "base:hearth_guard": 2,
+        "base:village_lookout": 2,
+        "base:dew_sprite": 3,
+        "base:herbwife": 2,
+        "base:shared_supper": 2,
+        "base:spring_flood": 2
       }
     },
     {
@@ -173,13 +218,14 @@
       "cards": {
         "base:mirela": 2,
         "base:omen_reader": 3,
-        "base:star_chart": 2,
+        "base:star_chart": 1,
+        "base:tinker_bench": 1,
         "base:wild_conjuring": 3,
         "base:star_touched_acolyte": 3,
         "base:read_the_heavens": 3,
         "base:celestial_cartographer": 3,
         "base:constellation_seer": 3,
-        "base:guiding_star": 3
+        "base:starlit_answer": 3
       }
     },
     {
@@ -190,14 +236,14 @@
       "cards": {
         "base:mordaunt": 2,
         "base:fog_lamb": 3,
-        "base:fog_lullaby": 1,
-        "base:unbroken_promise": 3,
+        "base:blot_out": 3,
         "base:troll": 3,
         "base:chill": 3,
         "base:nightmare_foal": 3,
-        "base:barrow_wight": 3,
+        "base:barrow_wight": 1,
         "base:spectral_hound": 3,
-        "base:mire_lurker": 3
+        "base:mire_lurker": 3,
+        "base:black_bile": 3
       }
     },
     {
@@ -207,15 +253,16 @@
       "format": "enemy",
       "cards": {
         "base:nerra": 2,
+        "base:reef_runner": 1,
         "base:powder_imp": 3,
-        "base:broadside": 2,
+        "base:broadside": 1,
         "base:riptide": 3,
         "base:bolt": 3,
         "base:troll": 1,
-        "base:gull_thief": 3,
-        "base:brine_swimmer": 2,
+        "base:brine_swimmer": 3,
         "base:deckhand_cutthroat": 3,
-        "base:smugglers_cove": 3
+        "base:smugglers_cove": 3,
+        "base:tidecallers_summons": 2
       }
     },
     {
@@ -228,8 +275,7 @@
         "base:mask_carver": 3,
         "base:spirit_call": 3,
         "base:thornwild_elk": 3,
-        "base:hedgerow_archer": 1,
-        "base:stonewright": 1,
+        "base:stonewright": 2,
         "base:thornback_boar": 3,
         "base:overgrowth": 3,
         "base:herbwife": 3,
@@ -245,13 +291,52 @@
         "base:oswin": 2,
         "base:tidecell_novice": 3,
         "base:drowned_choir": 3,
-        "base:sunken_toll": 3,
+        "base:sunken_toll": 2,
         "base:barnacled_abbot": 2,
         "base:abyss_lurker": 3,
         "base:clear_the_clutter": 3,
         "base:abyssal_diver": 3,
         "base:barnacle_brute": 3,
-        "base:salvage_the_wreck": 2
+        "base:salvage_the_wreck": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_sefa",
+      "name": "Lanternwake (enemy)",
+      "champion": "base:sefa",
+      "format": "enemy",
+      "cards": {
+        "base:sefa": 2,
+        "base:kindling_acolyte": 3,
+        "base:second_dawn": 3,
+        "base:pyre_offering": 3,
+        "base:ember_pilgrim": 1,
+        "base:flicker_moth": 2,
+        "base:bone_wisp": 3,
+        "base:fen_revenant": 1,
+        "base:lantern_warden": 2,
+        "base:kindle_the_vault": 2,
+        "base:spark_whelp": 1,
+        "base:lantern_vigil": 2
+      }
+    },
+    {
+      "id": "base:foe_starter_skarn",
+      "name": "Scrap-Picker (enemy)",
+      "champion": "base:skarn",
+      "format": "enemy",
+      "cards": {
+        "base:skarn": 2,
+        "base:ash_scrounger": 3,
+        "base:junk_rat": 3,
+        "base:rummage": 2,
+        "base:rubble_golem": 3,
+        "base:brute": 2,
+        "base:spark": 3,
+        "base:junkyard_tinkerer": 3,
+        "base:strip_for_parts": 2,
+        "base:brass_mite": 1,
+        "base:scrap_haul": 1
       }
     },
     {
@@ -263,13 +348,33 @@
         "base:sorvane": 2,
         "base:dominion_recruiter": 3,
         "base:spend_the_ranks": 3,
-        "base:legion_muster": 1,
         "base:war_camp": 3,
         "base:mourner": 3,
         "base:bolt": 3,
         "base:sworn_second": 3,
         "base:shieldwall_recruit": 3,
-        "base:legion_tribune": 1
+        "base:legion_tribune": 1,
+        "base:decimate_the_ranks": 1
+      }
+    },
+    {
+      "id": "base:foe_starter_tamsin",
+      "name": "Clockwright (enemy)",
+      "champion": "base:tamsin",
+      "format": "enemy",
+      "cards": {
+        "base:tamsin": 2,
+        "base:gear_sprite": 3,
+        "base:overclock": 2,
+        "base:static_burst": 1,
+        "base:tinker_bench": 2,
+        "base:spark": 3,
+        "base:bolt": 1,
+        "base:shardwright": 3,
+        "base:formula_student": 2,
+        "base:brass_turret": 2,
+        "base:chain_spark": 2,
+        "base:wind_the_mainspring": 2
       }
     },
     {
@@ -281,9 +386,9 @@
         "base:tibbet": 2,
         "base:burrow_scout": 1,
         "base:whistle_up": 3,
-        "base:burrow_warren": 2,
+        "base:burrow_warren": 1,
         "base:thicket_elder": 2,
-        "base:swarming_bite": 2,
+        "base:swarming_bite": 3,
         "base:forward_march": 2,
         "base:bramble_shrew": 3,
         "base:warren_matriarch": 2,
@@ -298,14 +403,16 @@
       "format": "enemy",
       "cards": {
         "base:tova": 2,
+        "base:banner_squire": 1,
         "base:drill_sergeant": 3,
         "base:forward_march": 3,
         "base:tavern_brawler": 3,
         "base:ward": 3,
         "base:dominion_drummer": 3,
-        "base:shieldwall_recruit": 2,
-        "base:banner_captain": 3,
-        "base:line_captain": 3
+        "base:shieldwall_recruit": 1,
+        "base:banner_captain": 2,
+        "base:line_captain": 1,
+        "base:form_the_line": 3
       }
     },
     {
@@ -317,14 +424,15 @@
         "base:varek": 2,
         "base:ash_guard": 3,
         "base:prideful_strike": 3,
-        "base:rivals_call": 2,
+        "base:rivals_call": 1,
         "base:ashen_lance": 1,
-        "base:bolt": 2,
+        "base:bolt": 1,
         "base:iron_edge": 3,
         "base:pikeline_lancer": 3,
         "base:gauntlet_thrown": 2,
         "base:duel_marshal": 2,
-        "base:honor_guard": 2
+        "base:honor_guard": 2,
+        "base:answer_the_challenge": 2
       }
     },
     {
@@ -341,7 +449,7 @@
         "base:troll": 3,
         "base:blight_leech": 2,
         "base:gibbet_lantern": 3,
-        "base:night_terrors": 3
+        "base:night_terrors": 2
       }
     },
     {
@@ -353,12 +461,13 @@
         "base:vesna": 2,
         "base:burn_the_notes": 3,
         "base:ashreader": 3,
-        "base:kindled_script": 2,
+        "base:kindled_script": 1,
         "base:cinder_hound": 3,
         "base:feed_the_flame": 3,
         "base:ash_scrounger": 3,
         "base:rubble_golem": 3,
-        "base:cinder_scholar": 3
+        "base:cinder_scholar": 2,
+        "base:ash_ledger": 2
       }
     },
     {
@@ -369,14 +478,15 @@
       "cards": {
         "base:veyra": 2,
         "base:leech": 3,
-        "base:mourner": 3,
+        "base:mourner": 2,
         "base:bolt": 3,
         "base:siphon": 1,
         "base:veincut_initiate": 3,
         "base:scabmail_knight": 3,
-        "base:marrow_drinker": 2,
+        "base:marrow_drinker": 1,
         "base:lash_matron": 2,
-        "base:open_vein": 3
+        "base:open_vein": 3,
+        "base:rite_of_the_red_vow": 2
       }
     },
     {
@@ -386,14 +496,16 @@
       "format": "enemy",
       "cards": {
         "base:ysolde": 2,
-        "base:frost_obelisk": 3,
-        "base:rime_lance": 3,
-        "base:snowbound_seer": 3,
+        "base:rime_thrall": 1,
+        "base:frost_obelisk": 2,
+        "base:rime_lance": 2,
+        "base:snowbound_seer": 2,
         "base:chill": 3,
-        "base:troll": 2,
+        "base:troll": 1,
         "base:scribe": 3,
         "base:rimeling": 3,
-        "base:rime_idol": 3
+        "base:rime_idol": 3,
+        "base:rime_vigil": 3
       }
     }
   ]

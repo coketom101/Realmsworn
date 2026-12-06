@@ -13,11 +13,12 @@
         "expansion1:grindstone_cart": 2,
         "expansion1:masters_seal": 3,
         "expansion1:quartermasters_crate": 2,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
+        "base:recruit": 2,
+        "base:shieldbearer": 2,
         "base:duelist": 3,
         "base:troll": 2,
-        "base:bolt": 3
+        "base:bolt": 3,
+        "expansion1:final_fitting": 2
       }
     },
     {
@@ -32,11 +33,12 @@
         "expansion1:lucky_hound": 2,
         "expansion1:hedge_charmwife": 2,
         "expansion1:lucky_streak": 2,
-        "base:recruit": 3,
+        "base:recruit": 2,
         "base:shieldbearer": 2,
         "base:duelist": 3,
-        "base:troll": 3,
-        "base:bolt": 3
+        "base:troll": 2,
+        "base:bolt": 3,
+        "expansion1:lucky_hem": 2
       }
     }
   ]

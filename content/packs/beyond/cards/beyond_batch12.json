@@ -6,16 +6,29 @@
       "name": "Town Deputy",
       "type": "unit",
       "cost": 1,
-      "power": 2,
+      "power": 1,
       "health": 2,
       "keywords": [
         "challenger"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "text": "When summoned: Grant the weakest enemy Vulnerable."
     },
     {
       "id": "beyond:jail_deputy",
@@ -69,11 +82,35 @@
       "keywords": [
         "quick_attack"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "champion_on_board"
+                }
+              ],
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "banner",
         "hue": 35
-      }
+      },
+      "text": "When summoned: If you have a champion on the board, grant me +1|+1."
     },
     {
       "id": "beyond:prison_wagon",
@@ -262,8 +299,19 @@
       "keywords": [
         "beyond:fuse"
       ],
-      "abilities": [],
-      "text": "I start with Fuse 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "I start with Fuse 1. When summoned: Deal 1 to the weakest enemy.",
       "art": {
         "motif": "flame",
         "hue": 15
@@ -337,8 +385,19 @@
         "beyond:fuse",
         "overwhelm"
       ],
-      "abilities": [],
-      "text": "I start with Fuse 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "I start with Fuse 1. When summoned: Deal 2 to the weakest enemy.",
       "art": {
         "motif": "flame",
         "hue": 15
@@ -567,15 +626,26 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 2,
+      "health": 1,
       "keywords": [
         "beyond:prospect"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "text": "When summoned: Create a Gold Nugget in hand."
     },
     {
       "id": "beyond:pan_for_gold",
@@ -620,17 +690,28 @@
       "name": "Sluice Digger",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "beyond:prospect",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "text": "When summoned: Draw 1."
     },
     {
       "id": "beyond:boomtown_brawler",

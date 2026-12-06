@@ -284,11 +284,25 @@
       "keywords": [
         "beyond:stampede"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "text": "When summoned: Grant your other allies +1|+0 this round."
     },
     {
       "id": "beyond:wild_mustang",
@@ -343,11 +357,25 @@
         "beyond:stampede",
         "overwhelm"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "horns",
         "hue": 35
-      }
+      },
+      "text": "When summoned: Grant your other allies +1|+0 this round."
     },
     {
       "id": "beyond:trail_boss",
@@ -637,11 +665,23 @@
       "keywords": [
         "challenger"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "claw",
         "hue": 100
-      }
+      },
+      "text": "When summoned: Deal 1 to the strongest enemy."
     },
     {
       "id": "beyond:diamondback",
@@ -857,11 +897,23 @@
       "keywords": [
         "beyond:rails"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "gear",
         "hue": 30
-      }
+      },
+      "text": "When summoned: The costliest card in your hand costs 1 less."
     },
     {
       "id": "beyond:survey_crew",
@@ -908,16 +960,27 @@
       "type": "unit",
       "cost": 4,
       "power": 4,
-      "health": 5,
+      "health": 4,
       "keywords": [
         "beyond:rails",
         "tough"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "gear",
         "hue": 35
-      }
+      },
+      "text": "When summoned: Draw 1."
     },
     {
       "id": "beyond:iron_horse",

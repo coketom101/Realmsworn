@@ -134,11 +134,22 @@
         "hushed",
         "elusive"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "claw",
         "hue": 205
-      }
+      },
+      "text": "When summoned: Frostbite the weakest enemy."
     },
     {
       "id": "expansion1:wyrm_bell",

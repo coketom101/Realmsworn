@@ -12,11 +12,23 @@
         "elusive",
         "lifesteal"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "moon",
         "hue": 350
-      }
+      },
+      "text": "When summoned: Heal your Nexus 1."
     },
     {
       "id": "beyond:nightborn_courtier",
@@ -77,11 +89,23 @@
         "beyond:embrace",
         "lifesteal"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "moon",
         "hue": 340
-      }
+      },
+      "text": "When summoned: Drain 2 from the weakest enemy."
     },
     {
       "id": "beyond:crimson_chalice",

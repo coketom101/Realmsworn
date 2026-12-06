@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:let_it_ride",
+      "name": "Let It Ride",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:wynn",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "fortune",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Add 3 Fortune. Draw 1.",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "eye",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:two_halves_one_crown",
+      "name": "Two Halves, One Crown",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "expansion1:corwen",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "guard",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hunt",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. Add 1 Guard and 1 Hunt.",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 28
+      }
+    },
+    {
+      "id": "expansion1:copy_the_door",
+      "name": "Copy the Door",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:orrin",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:wet_ink",
+          "count": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create 2 Wet Inks in hand. Draw 1.",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 250
+      }
+    },
+    {
+      "id": "expansion1:read_the_small_print",
+      "name": "Read the Small Print",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "expansion1:severine",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:settle_accounts"
+        }
+      ],
+      "text": "Grant an ally +2|+2. Create a Settle Accounts in hand.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "skull",
+        "hue": 280
+      }
+    },
+    {
+      "id": "expansion1:borrowed_face",
+      "name": "Borrowed Face",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "expansion1:nim",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_barrier",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_elusive",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_overwhelm",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_quick_attack",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_lifesteal",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_tough",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_regeneration",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_spellshield",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_fearsome",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "fearsome",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "learned_challenger",
+                "scope": "adventure"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +1|+1 and every keyword Nim has learned this adventure.",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "mirror",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:cleft_and_bind",
+      "name": "Cleft and Bind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "targets": [
+        "ally_unit",
+        "ally_unit"
+      ],
+      "champion_spell_of": "expansion1:sola",
+      "effects": [
+        {
+          "op": "graft",
+          "target": "chosen",
+          "into": "chosen2"
+        },
+        {
+          "op": "buff",
+          "target": "chosen2",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Graft an ally into another ally, then grant that one +2|+2.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "expansion1:second_charge",
+      "name": "Second Charge",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "champion_spell_of": "expansion1:dagny",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:horn_bearer"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "text": "Summon a Horn-Bearer. Grant your allies +1|+0 this round. Rally.",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:wanted_in_every_port",
+      "name": "Wanted in Every Port",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:quenna",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "vulnerable",
+          "duration": "permanent"
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Mark all enemies (Vulnerable). Deal 1 to them.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "eye",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:pocketful_of_cogs",
+      "name": "Pocketful of Cogs",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:juniper",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:spare_cog",
+          "count": 2
+        }
+      ],
+      "text": "Create 2 Spare Cogs in hand.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:final_fitting",
+      "name": "Final Fitting",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "expansion1:gilda",
+      "effects": [
+        {
+          "op": "outfit",
+          "target": "chosen",
+          "rarity": "rare"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Outfit an ally with a rare item. Draw 1.",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:lucky_hem",
+      "name": "Lucky Hem",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:peregrine",
+      "effects": [
+        {
+          "op": "talisman",
+          "luck": 1
+        },
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:talisman",
+          "count": 2,
+          "side": "own"
+        }
+      ],
+      "text": "Use a Talisman with +1 Luck. Shuffle 2 Talismans into your deck.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "moon",
+        "hue": 280
+      }
+    },
+    {
+      "id": "expansion1:lantern_lure",
+      "name": "Lantern Lure",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:agathe",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "strongest_enemy_follower",
+          "keyword": "fickle",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "weakest_enemy_follower",
+          "keyword": "fickle",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant the strongest and the weakest enemy followers Fickle. Draw 1.",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 280
+      }
+    },
+    {
+      "id": "expansion1:hall_of_glass",
+      "name": "Hall of Glass",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:dorrit",
+      "effects": [
+        {
+          "op": "reflect",
+          "target": "strongest_ally"
+        },
+        {
+          "op": "damage",
+          "target": "enemy_reflections",
+          "amount": 2
+        }
+      ],
+      "text": "Your strongest ally casts its Reflection. Deal 2 to each of your Reflections.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wake_the_wyrm",
+      "name": "Wake the Wyrm",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "expansion1:wenna",
+      "effects": [
+        {
+          "op": "din",
+          "amount": 5
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hushed",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "permanent"
+        }
+      ],
+      "text": "The Din rises by 5. Grant an ally Hushed and Elusive.",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:double_bluff",
+      "name": "Double Bluff",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:corisande",
+      "effects": [
+        {
+          "op": "gambit",
+          "pay": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Make a Gambit. If it comes true, draw 1 and grant your allies +1|+1.",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 28
+      }
+    },
+    {
+      "id": "expansion1:sailors_hitch",
+      "name": "Sailor's Hitch",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:tessaly",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "knot",
+          "pick": "cheapest"
+        }
+      ],
+      "text": "Draw 1. Knot your two cheapest cards in hand.",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:masked_ball",
+      "name": "Masked Ball",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:sabine",
+      "effects": [
+        {
+          "op": "masquerade",
+          "target": "strongest_ally",
+          "count": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Your strongest ally summons two Masks of itself. Draw 1.",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 250
+      }
+    },
+    {
+      "id": "expansion1:drum_circle",
+      "name": "Drum Circle",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "champion_spell_of": "expansion1:kesh",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "on_beat"
+            }
+          ],
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Beat: Rally too.",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:turn_the_almanac",
+      "name": "Turn the Almanac",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:almer",
+      "effects": [
+        {
+          "op": "season",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Turn the Wheel two seasons on. Draw 1.",
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 110
+      }
+    },
+    {
+      "id": "expansion1:pick_every_lock",
+      "name": "Pick Every Lock",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:tansy",
+      "effects": [
+        {
+          "op": "steal_card",
+          "from": "hand",
+          "amount": 1
+        },
+        {
+          "op": "steal_card",
+          "from": "deck",
+          "amount": 1
+        }
+      ],
+      "text": "Filch 1 from the enemy hand and 1 from the top of their deck.",
+      "region": "Gallowmere",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:mirror_lake_form",
+      "name": "Mirror Lake Form",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "champion_spell_of": "expansion1:seren",
+      "effects": [
+        {
+          "op": "volley",
+          "count": 3,
+          "power": 1
+        }
+      ],
+      "text": "Volley 3. The blades have +1|+0.",
+      "region": "Veilspire",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:banked_coals",
+      "name": "Banked Coals",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:brannoc",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "ember",
+          "amount": 2
+        }
+      ],
+      "text": "Grant your allies 2 Ember.",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:turn_of_the_garden",
+      "name": "Turn of the Garden",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "champion_spell_of": "expansion1:oriel",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "bloom",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen2",
+          "keyword": "wither",
+          "amount": 2
+        }
+      ],
+      "text": "Give an ally 2 Bloom and an enemy 2 Wither.",
+      "region": "Thornhollow",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:nine_generations",
+      "name": "Nine Generations",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "expansion1:dain",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "rivalry",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Rivalry and +2|+2.",
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:swarm_season",
+      "name": "Swarm Season",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "champion_spell_of": "expansion1:vessa",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "brood",
+          "amount": 2
+        }
+      ],
+      "text": "Grant your allies Brood 2.",
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "helix",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:muster_the_order",
+      "name": "Muster the Order",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:hallam",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:oathsworn_page",
+          "count": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "oathbound",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon 2 Oathsworn Pages. Grant your allies Oathbound.",
+      "region": "Oakhallow",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:ring_the_market_bell",
+      "name": "Ring the Market Bell",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "champion_spell_of": "expansion1:ebba",
+      "effects": [
+        {
+          "op": "recruit",
+          "count": 2,
+          "max_cost": 2
+        }
+      ],
+      "text": "Recruit 2 units that cost 2 or less.",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    }
+  ]
+}

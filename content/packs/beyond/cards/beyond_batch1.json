@@ -1515,11 +1515,25 @@
       "keywords": [
         "beyond:iai"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "wave",
         "hue": 200
-      }
+      },
+      "text": "When summoned: Grant your other allies +0|+1."
     },
     {
       "id": "beyond:sheathed_blade",
@@ -1880,11 +1894,25 @@
       "keywords": [
         "beyond:blossom"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 335
-      }
+      },
+      "text": "When summoned: Grant your weakest other ally +1|+0."
     },
     {
       "id": "beyond:wind_through_the_garden",
@@ -2200,11 +2228,22 @@
         "lurk",
         "elusive"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "moon",
         "hue": 270
-      }
+      },
+      "text": "When summoned: Foresee 2."
     },
     {
       "id": "beyond:night_watch_ambusher",
@@ -2438,11 +2477,25 @@
       "keywords": [
         "beyond:seal"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "text": "When summoned: The weakest enemy gets -1|-0 this round."
     },
     {
       "id": "beyond:binding_circle",
@@ -2483,11 +2536,22 @@
         "beyond:seal",
         "augment"
       ],
-      "abilities": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
       "art": {
         "motif": "eye",
         "hue": 40
-      }
+      },
+      "text": "When summoned: Draw 1."
     },
     {
       "id": "beyond:library_golem",

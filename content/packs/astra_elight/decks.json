@@ -2,9 +2,9 @@
   "decks": [
     {
       "cards": {
-        "astra_elight:elight_arbiter": 2,
+        "astra_elight:elight_arbiter": 1,
         "astra_elight:elight_aurelian": 3,
-        "astra_elight:elight_blade": 2,
+        "astra_elight:elight_blade": 1,
         "astra_elight:elight_cathedral": 2,
         "astra_elight:elight_divine_blessing": 3,
         "astra_elight:elight_final": 2,
@@ -18,7 +18,8 @@
         "astra_elight:elight_retribution": 3,
         "astra_elight:elight_sacrifice": 2,
         "astra_elight:elight_shield": 3,
-        "astra_elight:elight_throne": 1
+        "astra_elight:elight_throne": 1,
+        "astra_elight:verdict_of_light": 2
       },
       "champion": "astra_elight:elight_aurelian",
       "id": "astra_elight:deck",

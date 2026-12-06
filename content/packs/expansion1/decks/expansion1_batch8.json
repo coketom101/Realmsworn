@@ -13,11 +13,12 @@
         "expansion1:change_of_tempo": 2,
         "expansion1:pit_brawler": 3,
         "expansion1:crowds_roar": 2,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
+        "base:recruit": 2,
+        "base:shieldbearer": 2,
         "base:duelist": 3,
         "base:troll": 3,
-        "base:bolt": 3
+        "base:bolt": 3,
+        "expansion1:drum_circle": 2
       }
     },
     {
@@ -28,15 +29,16 @@
       "cards": {
         "expansion1:almer": 2,
         "expansion1:midsummer_reveller": 3,
-        "expansion1:hoarfrost_shepherd": 3,
+        "expansion1:hoarfrost_shepherd": 2,
         "expansion1:turn_of_the_year": 3,
         "expansion1:spring_sower": 3,
         "expansion1:harvest_feast": 2,
-        "base:recruit": 3,
+        "base:recruit": 2,
         "base:shieldbearer": 3,
         "base:duelist": 3,
         "base:troll": 2,
-        "base:bolt": 3
+        "base:bolt": 3,
+        "expansion1:turn_the_almanac": 2
       }
     }
   ]

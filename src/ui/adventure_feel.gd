@@ -31,6 +31,22 @@ static func go_text(n) -> String:
 
 # ---------- champion token ----------
 
+# Where the token stands for a stop centred at `center`: just above it.
+static func token_spot(center: Vector2, token_size: Vector2, node_size: Vector2) -> Vector2:
+	return center - Vector2(token_size.x / 2, token_size.y + node_size.y * 0.12)
+
+# How long the token takes to walk from `from` to `to` (0 when it is already there): quicker per pixel on long roads.
+static func walk_time(from: Vector2, to: Vector2) -> float:
+	var d = from.distance_to(to)
+	if d < 2.0:
+		return 0.0
+	return clamp(0.25 + d / 900.0, 0.35, 0.8)
+
+# The token's place `f` (0 to 1) of the way along its walk: a straight line with a small hop over the middle.
+static func walk_point(from: Vector2, to: Vector2, f: float) -> Vector2:
+	var hop = min(22.0, from.distance_to(to) * 0.12)
+	return from.lerp(to, f) - Vector2(0, sin(f * PI) * hop)
+
 # Your champion's portrait in a gold ring, standing above a stop and bobbing gently.
 class ChampionToken extends Control:
 	const UITheme = preload("res://src/ui/ui_theme.gd")

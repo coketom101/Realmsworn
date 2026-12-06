@@ -37,6 +37,9 @@ static func hold(widgets, steps):
 		if not s["flip"]:
 			w.modulate.a = 0.0
 			continue
+		if w.has_method("set_face_down"):   # a power medallion draws its own back
+			w.set_face_down(true)
+			continue
 		var back = CardWidget.new()
 		back.name = "RevealBack"
 		back.setup({"back": true})
@@ -63,6 +66,8 @@ static func play(widgets, steps, sound = Callable()):
 		t.tween_property(w, "scale:x", 0.0, FLIP).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		if back != null:
 			t.tween_callback(back.queue_free)
+		elif w.has_method("set_face_down"):
+			t.tween_callback(w.set_face_down.bind(false))
 		if sound.is_valid():
 			t.tween_callback(sound.bind("draw"))
 		t.tween_property(w, "scale:x", 1.0, FLIP).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

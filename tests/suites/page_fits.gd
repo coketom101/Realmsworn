@@ -144,7 +144,8 @@ func test_shop_room_allows_for_its_scroll_bar():
 	var plain = screens.ware_room(false)
 	check(screens.ware_room(false, 24.0).x == plain.x - 24, "the shelf's room leaves out the scroll bar's width")
 	check(screens.ware_room(true).x == plain.x - screens.run_panel_room(), "and the run panel's real width (%d)" % screens.run_panel_room())
-	check(screens.run_panel_room() >= screens.RUN_PANEL_W + 14, "which is at least %d" % (screens.RUN_PANEL_W + 14))
+	# since PoC feel part 6 the shop's run panel waits in a drawer and takes no room beside the shelf
+	check(screens.drawer_mode and screens.run_panel_room() == 0.0, "the shop's run panel takes no room from the shelf")
 	var leave = _last(ui, "LeaveShop")
 	var shelf = _last(ui, "ShopScroll")
 	check(leave != null and not _inside(leave, shelf), "Leave shop stays outside the shelf's scroll list")

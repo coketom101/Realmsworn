@@ -7,6 +7,8 @@ const MapPan = preload("res://src/ui/map_pan.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RewardReveal = preload("res://src/ui/reward_reveal.gd")
+const RewardFeel = preload("res://src/ui/reward_feel.gd")
+const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
@@ -87,7 +89,8 @@ func _layout(title, drawer = false):
 	strip.add_theme_stylebox_override("panel", UITheme.title_bar())
 	page.add_child(strip)
 	var top = HBoxContainer.new()
-	top.add_theme_constant_override("separation", 12)
+	# narrower gaps on a 1280-wide layout, where the DECK button and a late run's numbers fill the bar
+	top.add_theme_constant_override("separation", 12 if ui._content_w() >= 1360 or not drawer_mode else 6)
 	strip.add_child(top)
 	if not run().is_over():
 		var back = ui._add_button(top, "Back", ui.show_menu)
@@ -423,6 +426,8 @@ func _hover(control, text):
 func show_map():
 	var parts = _layout("Map", true)
 	var main = parts[0]
+	map_token = null
+	token_walking = false
 	var open = run().available_nodes()
 	ui._add_label(main, "Choose your next stop: glowing nodes are open." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
 	if run().can_claim_comeback():
@@ -527,8 +532,10 @@ func show_map():
 		var champ = str(run().state.get("champion", ""))
 		var token = AdventureFeel.ChampionToken.new().setup(str(db().art_file(champ)) if db().cards.has(champ) else "")
 		token.moving = not UITheme.reduced_motion and ui.effects_level() != "off"
-		token.position = centers[at] - Vector2(token.size.x / 2, token.size.y + NODE_SIZE.y * 0.12)
+		token.position = AdventureFeel.token_spot(centers[at], token.size, NODE_SIZE)
 		view.add_child(token)
+		map_token = token
+		map_centers = centers
 	view.queue_redraw()
 	ui.render_count += 1
 
@@ -653,11 +660,46 @@ func _on_node(id):
 		ui.message = "You can't go there now. Pick a stop with a green border."
 		show_map()
 		return
+	if token_walking or _walk_token_to(id):
+		return   # the champion walks there first; the stop opens when the token arrives
+	_enter_node(id)
+
+func _enter_node(id, sound = true):
+	token_walking = false
 	ui.message = ""
-	ui.sfx("map_move")
+	if sound:
+		ui.sfx("map_move")
 	run().enter(id)
 	ui.save_run()
 	ui.show_run()
+
+# PoC feel part 6: your champion's token walks along the road to the stop you chose (a little hop on the way), and
+# the stop opens when it arrives. Returns false when there is nothing to walk (no map on screen, effects off, or the
+# token is already there): then the stop opens at once, as in tests.
+var map_token = null       # the map's champion token (AdventureFeel.ChampionToken), while the map is on screen
+var map_centers = {}       # the map's stop centres, in the map view's coordinates
+var token_walking = false  # the token is on its way: further taps wait
+var last_walk = {}         # {"stop", "from", "to", "time"} of the last walk (tests and tools read it)
+func _walk_token_to(id) -> bool:
+	if not is_instance_valid(map_token) or not map_token.is_inside_tree() or map_token.is_queued_for_deletion():
+		return false
+	if not map_centers.has(id) or ui.effects_level() == "off" or UITheme.reduced_motion:
+		return false
+	var from = map_token.position
+	var to = AdventureFeel.token_spot(map_centers[id], map_token.size, NODE_SIZE)
+	var time = AdventureFeel.walk_time(from, to)
+	if time <= 0.0:
+		return false
+	token_walking = true
+	last_walk = {"stop": id, "from": from, "to": to, "time": time}
+	close_stop_preview()
+	ui.sfx("map_move")
+	var token = map_token
+	var t = token.create_tween()
+	t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_interval(0.08)
+	t.tween_callback(_enter_node.bind(id, false))
+	return true
 
 # ---------- reward choice ----------
 func show_reward():
@@ -675,19 +717,27 @@ func show_reward():
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
 		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
-	# the choices sit on a glass panel under a section title, with the prompt over them
+	# Full-screen rewards (PoC feel, part 6): the choices have the whole page, big and centred, under a large title,
+	# with Reroll and Skip under them; the run panel waits behind the DECK button.
+	var above = Control.new()
+	above.name = "RewardAbove"
+	above.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main.add_child(above)
 	var panel = PanelContainer.new()
 	panel.name = "RewardPanel"
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	main.add_child(panel)
 	var box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
+	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
 	main = box
-	var kinds = {"card": "Card reward", "power": "Power reward", "item": "Item reward", "upgrade": "Upgrade", "relic": "Relic",
-		"champion": "Support champion", "loot": "Boss loot"}
-	box.add_child(UITheme.SectionTitle.new(kinds.get(offer["kind"], "Reward"), "%d to choose from" % offer["options"].size()))
-	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
+	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
+		"champion": "Choose a support champion", "loot": "Boss loot"}
+	var big = ui._add_label(box, kinds.get(offer["kind"], "Choose a reward").to_upper(), 30)
+	big.name = "RewardTitle"
+	UITheme.heading(big, 30, UITheme.GOLD_BRIGHT, 6, 700)
+	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 17, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
 	gap.custom_minimum_size.y = 14
@@ -703,14 +753,17 @@ func show_reward():
 	var font = head.get_theme_font("font")
 	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
+	var base = RewardFeel.MEDALLION if RewardFeel.uses_medallion(offer["kind"]) else REWARD_CARD
+	reward_grow = RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
 	var fit = _fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, REWARD_SCALE_MIN)
 	reward_scale = fit[1]
 	var faces = _reward_faces
 	_reveal_rewards(offer, faces)
 	var gap2 = Control.new()
-	gap2.custom_minimum_size.y = 24
+	gap2.custom_minimum_size.y = 20
 	main.add_child(gap2)
 	var skip_row = HBoxContainer.new()
+	skip_row.name = "RewardButtons"
 	skip_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	skip_row.add_theme_constant_override("separation", 16)
 	main.add_child(skip_row)
@@ -722,6 +775,10 @@ func show_reward():
 	if not rb.disabled:
 		UITheme.primary(rb)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
+	var below = Control.new()
+	below.name = "RewardBelow"
+	below.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parts[0].add_child(below)
 	ui.render_count += 1
 
 const REWARD_CARD = Vector2(204, 286)    # a card, power or relic to choose at full size
@@ -729,6 +786,7 @@ const REWARD_SCALE_MIN = 0.6
 const REWARD_PAGE_REST = 272             # the reward page's height around the choices (title bar, panel, titles,
                                          # Reroll and Skip), without the screen's edge margins
 var reward_scale = 1.0                   # the size the last reward's choices were drawn at (tests and tools read it)
+var reward_grow = 1.0                    # how much bigger than size 1 they were drawn on a roomy page (RewardFeel.grow)
 var _reward_faces = []
 
 # The room the reward choices have: Vector2(width, height), beside the run panel.
@@ -757,10 +815,22 @@ func _build_reward_row(parent, offer, scale, wrap):
 		row.add_theme_constant_override("separation", gap)
 	parent.add_child(row)
 	var is_card = offer["kind"] in ["card", "loot"]
-	var card = (REWARD_CARD * scale).round()
+	var card = (REWARD_CARD * scale * reward_grow).round()
 	var icon = int(round(72 * scale))
 	var faces = []
 	last_support_panels = []
+	if RewardFeel.uses_medallion(offer["kind"]):
+		var box = (RewardFeel.MEDALLION * scale * reward_grow).round()
+		for i in range(offer["options"].size()):
+			var id = offer["options"][i]
+			var m = RewardFeel.PowerMedallion.new().setup(power_info(id), reward_rarity(offer["kind"], id), box)
+			m.name = "Medallion%d" % i
+			m.pressed.connect(_on_reward.bind(i))
+			row.add_child(m)
+			_hover(m, power_face(id))
+			faces.append(m)
+		_reward_faces = faces
+		return row
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
 		if offer["kind"] == "upgrade":
@@ -1181,7 +1251,7 @@ func _on_upgrade(i, v):
 # ---------- shop ----------
 func show_shop():
 	var offer = run().state["offer"]
-	var parts = _layout("Shop")
+	var parts = _layout("Shop", true)
 	var main = parts[0]
 	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
 	# Everything for sale and the removal list scroll together; Leave shop sits in the page's footer, outside every
@@ -1206,8 +1276,17 @@ func show_shop():
 	# the wares sit on a glass counter under a "For sale" title
 	var counter = PanelContainer.new()
 	counter.name = "ShopCounter"
-	counter.add_theme_stylebox_override("panel", UITheme.glass())
+	var wood = UITheme.glass()
+	wood.bg_color = Color(0.07, 0.05, 0.04, 0.86)
+	wood.border_color = Color(UITheme.GOLD, 0.4)
+	wood.content_margin_top = 12 + ShopStallAwning
+	counter.add_theme_stylebox_override("panel", wood)
 	main.add_child(counter)
+	# PoC feel part 6: a market stall around the wares (awning, lanterns, counter top), drawn in code
+	var stall = SceneBackdrop.ShopStall.new()
+	stall.name = "ShopStall"
+	stall.flicker = ui.effects_level() == "full" and ui.is_inside_tree()
+	counter.add_child(stall)
 	var ware_box = VBoxContainer.new()
 	ware_box.add_theme_constant_override("separation", 8)
 	counter.add_child(ware_box)
@@ -1218,7 +1297,7 @@ func show_shop():
 	var side_panel = parts[1].get_parent()
 	var bar = shelf_scroll.get_v_scroll_bar().get_combined_minimum_size().x
 	var fit = _fit_wares(ware_box, offer, ware_room(true, bar))
-	if fit[1] < WARE_PANEL_SCALE and not run().state.has("guided"):   # the guided adventure's coach lives in that panel
+	if fit[1] < WARE_PANEL_SCALE and not run().state.has("guided") and not drawer_mode:   # the guided adventure's coach lives in that panel
 		_drop_wares(fit[0])
 		side_panel.visible = false
 		fit = _fit_wares(ware_box, offer, ware_room(false, bar))
@@ -1245,6 +1324,7 @@ func show_shop():
 			b.mouse_exited.connect(ui._hide_inspect)
 	ui.render_count += 1
 
+const ShopStallAwning = 24               # room at the top of the shop counter for its stall's awning
 const WARE_CARD = Vector2(150, 210)      # a card or power for sale at full size
 const WARE_VERSION = Vector2(120, 168)   # each card of an upgrade offer
 const WARE_SCALE_MIN = 0.55
@@ -1259,7 +1339,7 @@ func ware_room(with_panel, bar = 0.0) -> Vector2:
 	var m = ui.edge_margins
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
 	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - (run_panel_room() if with_panel else 0.0) - bar
-	var h = page_h - m[1] - m[3] - WARE_PAGE_REST - (26 if ui.message != "" else 0)
+	var h = page_h - m[1] - m[3] - WARE_PAGE_REST - ShopStallAwning - (26 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
 func _drop_wares(row):
@@ -1455,7 +1535,7 @@ func show_healer():
 	var parts = _layout("Healer", true)
 	var main = parts[0]
 	var amount = run().heal_amount()
-	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(run().current_node()))
+	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(run().current_node()), true)
 	UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal)).custom_minimum_size = Vector2(260, 46)
 	ui.render_count += 1
 
@@ -1534,19 +1614,37 @@ static func scene_file(id, fallback = "") -> String:
 	return hit
 
 # A painted scene with a title and text; returns the column to put choices in.
-func _scene(main, title, text, kind, scene = ""):
+func _scene(main, title, text, kind, scene = "", backdrop = false):
+	var picture = scene_file(scene, {"landmark": "event", "equipment": "healer", "champion": "defeat"}.get(kind, ""))
+	if backdrop:
+		# PoC feel part 6: the scene fills the page behind the story, which sits a little lower on it
+		SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level())
+		var above = Control.new()
+		above.name = "SceneAbove"
+		above.custom_minimum_size.y = 24
+		above.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		main.add_child(above)
 	var panel = PanelContainer.new()
 	panel.name = "ScenePanel"
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	var glass = UITheme.glass()
+	if backdrop:
+		glass.bg_color = Color(0.02, 0.03, 0.08, 0.84)
+		glass.border_color = Color(UITheme.GOLD, 0.45)
+		glass.shadow_size = 16
+		glass.shadow_color = Color(0, 0, 0, 0.55)
+		glass.content_margin_left = 22
+		glass.content_margin_right = 22
+		glass.content_margin_top = 18
+		glass.content_margin_bottom = 18
+	panel.add_theme_stylebox_override("panel", glass)
 	main.add_child(panel)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 24)
 	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.name = "SceneArt"
-	art.custom_minimum_size = Vector2(450, 300)
+	art.custom_minimum_size = Vector2(360, 240) if backdrop else Vector2(450, 300)
 	art.size = art.custom_minimum_size
-	var picture = scene_file(scene, {"landmark": "event", "equipment": "healer", "champion": "defeat"}.get(kind, ""))
 	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(art)
@@ -1573,7 +1671,7 @@ func show_event():
 	var parts = _layout("Event", true)
 	var main = parts[0]
 	var n = run().current_node()
-	var box = _scene(main, n.get("name", "Event"), n["event"].get("text", ""), "landmark", scene_id(n))
+	var box = _scene(main, n.get("name", "Event"), n["event"].get("text", ""), "landmark", scene_id(n), true)
 	var options = run().event_options()
 	for i in range(options.size()):
 		var why = run().why_cannot_pick(i)
@@ -1594,7 +1692,7 @@ var trader_pick = -1   # the service waiting for a card or power choice (-1 = no
 
 func show_trader():
 	var offer = run().state["offer"]
-	var parts = _layout("Trader")
+	var parts = _layout("Trader", true)
 	var main = parts[0]
 	var n = run().current_node()
 	var text = str(offer.get("text", ""))
@@ -1602,7 +1700,7 @@ func show_trader():
 	if tier != "common":
 		text += "\n\n" + tier_text(tier)
 	var art = str(offer.get("art", ""))
-	var box = _scene(main, str(offer.get("name", n.get("name", "Trader"))), text, "equipment", art if art != "" else scene_id(n))
+	var box = _scene(main, str(offer.get("name", n.get("name", "Trader"))), text, "equipment", art if art != "" else scene_id(n), true)
 	var list = run().wayfarers().services()
 	for i in range(list.size()):
 		var sv = list[i]
@@ -1766,20 +1864,20 @@ func show_end():
 		UITheme.heading(ui._add_label(lrow, "%s  -  LEVEL %d" % [db().champions[champ]["name"].to_upper(), xp["level"]], 20), 20, Color.WHITE, 2, 800)
 		var gained = ui._add_label(lrow, "+%d XP" % int(result.get("xp", 0)), 16, UITheme.GOLD_BRIGHT)
 		gained.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var bar = ProgressBar.new()
-		bar.name = "XpBar"
-		bar.max_value = 1000
-		bar.step = 0.1
-		bar.value = xp["from"] * 1000
-		bar.show_percentage = false
-		bar.custom_minimum_size = Vector2(0, 12)
+		# PoC feel part 6: the bar fills through every level reached, with a LEVEL UP flash at each, and the XP counts up
+		var now_xp = int(ui.progression.record(champ)["xp"])
+		var totals = []
+		for lvl in range(1, int(ui.progression.max_level(champ)) + 1):
+			totals.append(int(ui.progression.total_xp_for_level(champ, lvl)))
+		var segs = RewardFeel.xp_segments(now_xp - int(result.get("xp", 0)), now_xp, totals)
+		var animate = info.is_inside_tree() and ui.effects_level() != "off"
+		var bar = RewardFeel.XpFill.new()
+		bar.count_label = gained
+		bar.sound = ui.sfx
+		bar.setup(segs, int(result.get("xp", 0)), animate)
+		if animate:
+			gained.text = "+0 XP"
 		info.add_child(bar)
-		if bar.is_inside_tree() and ui.effects_level() != "off":
-			var tw = bar.create_tween()
-			tw.tween_interval(0.35)
-			tw.tween_property(bar, "value", xp["to"] * 1000, 1.1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		else:
-			bar.value = xp["to"] * 1000
 		ui._add_label(info, xp["caption"], 12, UITheme.DIM)
 		if not result.get("levels", []).is_empty():
 			var chips = HFlowContainer.new()

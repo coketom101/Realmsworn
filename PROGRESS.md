@@ -1960,3 +1960,24 @@ pack's images/*.webp, which stay (re-imports and the phone/import tests use them
 has a pack image when a themed look repaints it. tests/test_themed_art.py checks every original Astralab card has a look
 and a picture. tools/art/themed_cards_shot.gd takes region names after the card width. Cost $2.19 (61 pictures).
 The 15 court champions (PR 109) were already in style. The .astrapack exports still carry Thomas's original pictures.
+## PoC look and feel, part 6: rewards, stop backdrops, token walk, XP bar (2026-12-06, thread "Match the Path of Champions look and feel")
+- Full-screen rewards (src/ui/reward_feel.gd): the reward page has the whole screen (run panel in its drawer), a big
+  "CHOOSE A ..." title, the choices centred and drawn up to 1.45x bigger when the page has room (RewardFeel.grow,
+  AdventureScreens.reward_grow; reward_scale still only shrinks), Reroll and Skip under them. Powers and relics are
+  round medallions (RewardFeel.PowerMedallion: picture in a rarity ring, name, rarity, words) that turn over like the
+  cards (RewardReveal.hold/play call set_face_down on them instead of laying a card back over them).
+- Stop backdrops (src/ui/scene_backdrop.gd): events, healers and traders paint their scene picture over the whole page
+  (dimmed, slowly drifting closer with full effects) and the story panel sits low on it. The shop is a drawn market
+  stall (striped awning, lanterns, counter top) around the wares; shop and trader now keep the run panel in the
+  drawer like the map, so the wares have the whole width. No new paintings (a painted shop scene can follow the
+  phone art pack).
+- The champion token walks (a short hop) to the stop you pick, then the stop opens (AdventureScreens._walk_token_to,
+  AdventureFeel.token_spot/walk_time/walk_point). Outside the scene tree, with effects off or Reduce motion, the stop
+  opens at once.
+- The end-of-run XP bar (RewardFeel.XpFill, segments from RewardFeel.xp_segments) fills through every level reached
+  with a flash and LEVEL UP at each, while "+N XP" counts up.
+- Title bar gaps shrink on a 1280-wide layout with the DECK button (a late run's numbers overflowed at 1280x800).
+- Screenshots: tools/screenshot.gd takes frames=N to wait for animations; new scenarios power_reward, relic_reward,
+  healer_stop, trader_stop. Tests: tests/suites/poc_adventure_feel2.gd (6 tests); page_fits, fullscreen_map_pan and
+  poc_adventure_feel updated for the shop's drawer. Checked: scroll_check heavy (phone touch, 1280x720), shop_check
+  (15 wares, 20 powers, phone), monkeys PC and phone. Not seen on a real phone yet.

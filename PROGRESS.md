@@ -1871,3 +1871,47 @@ Phase 0 of the gameplay overhaul: the APK was about 96 MB with the art inside an
   ArtPack.install and mounted again at start-up (smoke test: 2823 pictures found, card art loads), and Godot's
   HTTPRequest downloads a release asset through GitHub's redirect. Not checked on a real phone.
 - Tests: tests/suites/art_pack.gd, tests/test_android.py (split preset, art_id, release workflow).
+
+## Volley blades and ability damage animated (2026-12-06, thread "Animate Volley blade damage")
+Thomas: the Volley keyword's blades did not animate hitting the Nexus or units.
+- Cause: a Volley's Spectral Blades are Ephemeral, so they strike and vanish in the same move. The screen is
+  rebuilt after the move, so there was no widget left to lunge (the same was true of any attacker that dies in
+  the move), and blades summoned and spent between two renders (Auto pass) were never drawn at all.
+- Combat.volley marks its blades (unit "volley": true); strike fx carry "card" and "blade". A blade strike plans a
+  lunge step with blade true; BattleFx.play draws Juice.blade: a sword of light that flies point first from its
+  card (or from your side of the table if it was never drawn) into the target in LUNGE_IN, with a wake, a ring and
+  a crossed slash where it lands. Its card dims as the blade leaves; the Ephemeral moment (keyword_moments.gd)
+  burns it away after.
+- Death ghosts are now made before the other steps, so attackers that die in the move charge in as their ghost
+  (lunge with stay: no way back) instead of standing still.
+- Non-combat damage: Effects op damage/drain adds a UI-only fx "zap" {p, src, dst | nexus, amount}; the Wyrm's bite
+  counts too, and Duel adds strike fx (the fighter charges, the target strikes back, with clash sparks). plan()
+  turns zaps into "zap" steps (full effects only, at most ZAP_MAX = 12 a move): a Juice.bolt from the source unit
+  (else from the acting side of the table) to the target; the target's hit, death or Nexus hit lands when the
+  bolt arrives (ZAP_FLIGHT). A spell's own bolt to its chosen target is not doubled; damage to itself shows none.
+  This covers every keyword or card whose ability deals damage (Foxfire, Fuse, Venom, Cursed Dolls, Toll, Prune...).
+  Corrupted's Round Start tick still shows only the hit (no source to fly from).
+- Recording: xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <dir> full volley
+  (Storm of Edges, then Static Burst; main.fx_demo_step 12-14). Tests: tests/suites/volley_fx.gd.
+- Second pass (Thomas: "check all the other keywords that work similarly and don't have animations yet"). A probe
+  ran every effect op on a board and listed what the battle screen planned. Missing or wrong before: recall,
+  capture and obliterate showed a death; seize and Fickle showed nothing; Invert and transforms showed a damage
+  number; discard, deck burn and cards shuffled into the enemy deck showed nothing; engine-run keywords never
+  popped. Now:
+  - Effects on a unit from abilities fly a bolt from their source (Effects.ZAP_KINDS: kill, recall, obliterate,
+    transform, Invert, seize, capture, stun, frostbite, silence; Execute too), and the result waits for it.
+  - Combat fx "gone" (recall, obliterate) and the old "capture" fx make the death step carry `how`: the unit says
+    RECALLED / CAPTURED / OBLITERATED and slides back to its owner's hand, is pulled into its captor, or flares
+    out (BattleFx._vanish). It no longer counts for DOUBLE KILL.
+  - Combat fx "turn" (seize, cross, home, invert) and a card change without a level-up plan a "tag" step
+    (SEIZED, CROSSES OVER, GOES HOME, INVERTED, TRANSFORMED); units that change sides are hit where they stood and
+    only then slide across (settle waits).
+  - Hits and heals need the unit's damage to change (snapshot max - health), so Health that moves with a stat
+    change shows only the stat chip.
+  - Combat/Effects fx "cards" (discard, mill, shuffle into the enemy deck) plan a "pile" step: up to PILE_SHOWN
+    card faces at that side's deck (discards rise from that side's hand) burn away or fly into the deck, with
+    DISCARDED / BURNED xN / SHUFFLED IN.
+  - Engine-run keywords add the "keyword" fx that keyword_moments.gd pops: Corrupted, Wither, Rivalry, Fickle,
+    Attune, Oathbound, Hallowed.
+  - Recording: tools/anim_frames.gd -- <dir> full effects (main.fx_demo_step 15-17). Tests:
+    tests/suites/effect_fx.gd.

@@ -314,6 +314,7 @@ func mark_rival(u):
 			best = e["uid"]
 	u["rival"] = best
 	if best != -1:
+		fx.append({"t": "keyword", "uid": u["uid"], "kw": "rivalry", "at_uid": best})
 		_log("%s marks %s as its Rival" % [card(u["card"])["name"], card(find_unit(best)["card"])["name"]])
 
 func rival_of(u) -> Variant:
@@ -862,6 +863,7 @@ func _attack(p, list):
 			if has_kw(u, "oathbound") and not used.has(u["uid"]) and can_be_attacker(u) and built.size() < MAX_BOARD:
 				used.append(u["uid"])
 				built.append({"attacker": u["uid"], "blocker": -1, "was_blocked": false, "forced": false})
+				fx.append({"t": "keyword", "uid": u["uid"], "kw": "oathbound"})
 	var all_scout = true
 	var names = []
 	for uid in used:
@@ -1035,7 +1037,8 @@ func _strike_attacker(a, defender):
 		if strike_power(att) <= 0:
 			return
 		var dealt = damage_nexus(defender, strike_power(att))
-		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"]})
+		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
+			"card": att["card"], "blade": att.get("volley", false)})
 		_lifesteal(att, dealt)
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1)
@@ -1056,7 +1059,8 @@ func _strike(source, target, amount = -1):
 	if rival_of(source) == target:
 		amount *= 2
 	var dealt = damage_unit(target, amount, false)
-	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target)})
+	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target),
+		"card": source["card"], "blade": source.get("volley", false)})
 	_lifesteal(source, dealt)
 	_queue_unit(source, "on_strike", {})
 	_queue_unit(target, "on_struck", {"event_unit": source["uid"]})
@@ -1104,6 +1108,7 @@ func summon(p, card_id) -> Variant:
 	mark_rival(u)
 	if has_kw(u, "attune"):
 		players[p]["spell_mana"] = min(MAX_SPELL_MANA, players[p]["spell_mana"] + 1)
+		fx.append({"t": "keyword", "uid": u["uid"], "kw": "attune"})
 	_queue_unit(u, "on_summon", {})
 	_broadcast(p, "ally_summoned", {"event_unit": u["uid"]})
 	return u
@@ -1125,6 +1130,7 @@ func recall(u):
 	if u["equip"] != "":
 		_return_equipment(p, u["equip"], u["equip_round"])
 	add_to_hand(p, u["card"])
+	fx.append({"t": "gone", "uid": u["uid"], "how": "recall"})   # UI only (battle_fx.gd)
 	_log("%s is recalled" % card(u["card"])["name"])
 	release_captured(u)
 
@@ -1132,6 +1138,7 @@ func recall(u):
 func obliterate(u):
 	players[u["owner"]]["board"].erase(u)
 	remove_from_combat(u["uid"])
+	fx.append({"t": "gone", "uid": u["uid"], "how": "obliterate"})   # UI only (battle_fx.gd)
 	_log("%s is obliterated" % card(u["card"])["name"])
 	release_captured(u)
 
@@ -1324,6 +1331,7 @@ func discard(p, amount, pick = "cheapest"):
 						i = k
 		var id = hand[i]
 		hand.remove_at(i)
+		fx.append({"t": "cards", "how": "discard", "p": p, "card": db.strip_mods(id)})   # UI only (battle_fx.gd)
 		_log("P%d: discarded %s" % [p, card(id)["name"]])
 		_count(p, "cards_discarded", 1)
 		_count(1 - p, "enemy_discards", 1)
@@ -1496,6 +1504,7 @@ func steal_unit(p, u, until = "", mark = ""):
 	mark_rival(u)
 	_count(p, "units_stolen", 1)
 	_count(p, "cards_stolen", 1)
+	fx.append({"t": "turn", "uid": u["uid"], "how": "seize"})   # UI only (battle_fx.gd)
 	_log("P%d: seized %s" % [p, card(u["card"])["name"]])
 	_broadcast(p, "you_steal", {"event_unit": u["uid"], "event_card": u["card"]})
 
@@ -1518,11 +1527,13 @@ func return_borrowed():
 				continue
 			u["owner"] = home
 			players[home]["board"].append(u)
+			fx.append({"t": "turn", "uid": u["uid"], "how": "home"})   # UI only (battle_fx.gd)
 			_log("%s goes home" % card(u["card"])["name"])
 
 # Invert: Power and Health trade places. Damage is healed first and this round's buffs fold into the new
 # numbers (counter inverts for the player who did it; trigger you_invert). A 0-Power unit becomes 0 Health and dies.
 func swap_stats(u, p):
+	fx.append({"t": "turn", "uid": u["uid"], "how": "invert"})   # UI only (battle_fx.gd)
 	var pw = power_of(u)
 	var hp = health_of(u)
 	u["damage"] = 0
@@ -1546,6 +1557,7 @@ func switch_side(u):
 	players[to]["board"].append(u)
 	mark_rival(u)
 	_count(to, "units_joined", 1)
+	fx.append({"t": "turn", "uid": u["uid"], "how": "cross"})   # UI only (battle_fx.gd)
 	_log("P%d: %s crosses over" % [to, card(u["card"])["name"]])
 	_broadcast(to, "ally_joins", {"event_unit": u["uid"], "event_card": u["card"]})
 
@@ -1569,6 +1581,7 @@ func _fickle_drift():
 			continue
 		for u in players[p]["board"].duplicate():
 			if u["owner"] == p and has_kw(u, "fickle") and players[1 - p]["board"].size() < players[p]["board"].size() and has_room(1 - p):
+				fx.append({"t": "keyword", "uid": u["uid"], "kw": "fickle"})
 				_remove_kw(u, "fickle")
 				switch_side(u)
 
@@ -1911,6 +1924,7 @@ func volley(p, card_id, count, bonus = 0):
 		if not has_kw(u, "ephemeral"):
 			u["keywords"].append("ephemeral")
 		u["power"] += bonus
+		u["volley"] = true   # UI only: its strikes fly as blades (battle_fx.gd)
 		made.append(u["uid"])
 	if made.is_empty():
 		return
@@ -2098,6 +2112,7 @@ func _check_deaths():
 				players[p]["board"].erase(u)
 				players[p]["dead"].append(u["card"])
 				if has_kw(u, "hallowed"):
+					fx.append({"t": "keyword", "uid": u["uid"], "kw": "hallowed"})
 					for ally in players[p]["board"]:
 						ally["power_temp"] += 1
 				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u), "event_stacks": stack_counts(u)}
@@ -2474,12 +2489,14 @@ func _start_round():
 	for p in range(2):
 		for u in players[p]["board"].duplicate():
 			if has_kw(u, "corrupted"):
+				fx.append({"t": "keyword", "uid": u["uid"], "kw": "corrupted"})
 				damage_unit(u, 1, true)
 			# Wither N: loses N Power and N Health for good (Cleanse removes Wither).
 			var w = stacks_of(u, "wither")
 			if w > 0:
 				u["power"] = max(0, u["power"] - w)
 				u["health"] -= w
+				fx.append({"t": "keyword", "uid": u["uid"], "kw": "wither"})
 				_log("%s withers (%d)" % [card(u["card"])["name"], w])
 			if has_kw(u, "rivalry") and rival_of(u) == null:
 				mark_rival(u)

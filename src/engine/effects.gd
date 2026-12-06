@@ -417,6 +417,8 @@ static func run(c, effect, ctx, depth = 0):
 				if effect.has("within"):
 					span = clamp(value(c, effect["within"], ctx), 1, deck.size() + 1)
 				deck.insert(c.rng.next_int(span), effect["card"])
+				if into_side != p:
+					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
 		"rally":
 			c.players[p]["attack_token"] = true
 		"mill":
@@ -425,7 +427,7 @@ static func run(c, effect, ctx, depth = 0):
 			for i in range(amount):
 				if c.players[side]["deck"].is_empty():
 					break
-				c.players[side]["deck"].pop_front()
+				c.fx.append({"t": "cards", "how": "mill", "p": side, "card": c.db.strip_mods(c.players[side]["deck"].pop_front())})   # UI only
 		"gain_gold":
 			# Adventure gold, paid after the battle if you win it (AdventureRun.finish_combat); counts gold_gained.
 			var store = c.players[p]["persist"]["counters"]
@@ -531,6 +533,7 @@ static func run(c, effect, ctx, depth = 0):
 				if xu != null and not xu["doomed"] and c.health_of(xu) <= amount:
 					xu["doomed"] = true
 					doomed.append(uid)
+					c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": uid, "amount": 0, "kind": "hurt"})   # UI only
 			c._count(p, "executions", doomed.size())
 			for uid in doomed:
 				var sub = ctx.duplicate()
@@ -650,6 +653,10 @@ static func run(c, effect, ctx, depth = 0):
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
 
+# Effects on a unit that fly from their source as a bolt of this colour (BattleFx "zap"; damage and drain are "hurt").
+const ZAP_KINDS = {"kill": "hurt", "recall": "magic", "obliterate": "curse", "transform": "magic", "swap_stats": "curse",
+	"steal_unit": "curse", "capture": "curse", "stun": "stun", "frostbite": "frost", "silence": "curse"}
+
 static func _on_target(c, effect, t, ctx, amount):
 	var p = ctx["player"]
 	# Masquerade: an enemy effect aimed at a Mask is wasted and the Mask shatters.
@@ -660,6 +667,8 @@ static func _on_target(c, effect, t, ctx, amount):
 			return
 	if typeof(t) == TYPE_STRING:
 		var side = 0 if t == "nexus0" else 1
+		if effect["op"] in ["damage", "drain"] and amount > 0:
+			c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "nexus": side, "amount": amount})   # UI only (battle_fx.gd)
 		match effect["op"]:
 			"damage":
 				c.damage_nexus(side, amount)
@@ -680,6 +689,9 @@ static func _on_target(c, effect, t, ctx, amount):
 	var u = c.find_unit(t)
 	if u == null:
 		return
+	if (effect["op"] in ["damage", "drain"] and amount > 0) or ZAP_KINDS.has(effect["op"]):
+		# UI only (battle_fx.gd): a bolt flies from the source to the unit it hurts, removes, seizes or changes
+		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount, "kind": ZAP_KINDS.get(effect["op"], "hurt")})
 	match effect["op"]:
 		"damage":
 			c.damage_unit(u, amount, true)
@@ -762,14 +774,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			var f = c.find_unit(fs[0]) if not fs.is_empty() else null
 			if f == null or f["doomed"] or f["uid"] == u["uid"]:
 				return
-			c.damage_unit(u, c.power_of(f), true)
+			c.fx.append({"t": "strike", "src": f["uid"], "dst": u["uid"], "amount": c.damage_unit(u, c.power_of(f), true), "hp": c.health_of(u), "card": f["card"]})
 			if u["doomed"] or c.health_of(u) <= 0:
 				var wctx = ctx.duplicate()
 				wctx["event_unit"] = f["uid"]
 				run_list(c, effect.get("on_win", []), wctx, 1)
 				c.won_duel(p, f["uid"])
 			elif c.power_of(u) > 0:
-				c.damage_unit(f, c.power_of(u), true)
+				c.fx.append({"t": "strike", "src": u["uid"], "dst": f["uid"], "amount": c.damage_unit(f, c.power_of(u), true), "hp": c.health_of(f), "card": u["card"]})
 		"capture":
 			# holder (default: the unit with this ability) keeps the target until it leaves play
 			var held = targets(c, effect.get("holder", "self"), ctx)

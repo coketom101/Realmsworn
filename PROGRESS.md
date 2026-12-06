@@ -2445,3 +2445,21 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
   room to outplay); take-back test seed 2024 (the first Ashen Road battle ends by round 3-5 now). New suite
   tests/suites/smaller_decks.gd.
 - Re-run tools/smaller_decks.py (then tools/card_power_pass.py) after anything that rewrites starting decks.
+## Studio leftovers from the gap check (2026-12-06, thread "Finish studio editor gaps")
+- Value editor: a "Subtype count..." mode (`{"subtype_count": id, "in": board|enemies|hand|deck|dead}`, times and plus
+  like the other modes); the hand pick (reduce cost, tax...) lists "the <subtype> cards in your hand" for every
+  subtype (`hand_subtype:<id>`, studio `hand_picks()`); Describe names both (no more "?").
+- Reward profiles: the last JSON-only blocks have forms: revive at full health, the comeback boon (on/off, battles,
+  choices, rarity, rerolls), curse heat pay and the duo partner's XP share, relic rank numbers (scale per rank, the
+  Nexus/gold fallback) and the max-level wild fragment pay, the cache's name. The GDScript validator now accepts
+  and checks `curses` (the bundled profiles have it, so a copy of one failed in the studio) and the rank scale list.
+  Maps: an adventure's own payout ("rewards" win/loss, used when the profile names no entry for it).
+- Pack export (src/packs/pack_manager.gd): every kind CardDB loads (foes, journeys, marks, subtypes... were dropped
+  before), fragment files merged, art-folder pictures of cards, relics, powers, items and keywords carried as
+  images/<kind>-<name> with the entry pointed at them (imported Android textures are saved again as JPEG), music
+  `.ogg` files in "files" (import checks path, size and the Ogg header). Written as a stream, one picture at a time
+  (Worlds Beyond export: 297 MB peak instead of 2.4 GB). "Export without art" on the Packs screen. An Update removes
+  the old copy's fragment files so entries are not doubled. Round trip checked on the bundled packs: Worlds Beyond,
+  Expansion 1 and Eternal Light install from their files into an empty folder with 0 problems and keep every
+  picture (707 of 707 Worlds Beyond cards). Studio Export now carries relic/power/item/keyword pictures too.
+- Tests: tests/suites/studio_gaps3.gd.

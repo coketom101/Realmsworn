@@ -5,6 +5,8 @@ extends RefCounted
 # screen. All drawn in code, our own design. The pure parts are tested (tests/suites/poc_adventure_feel.gd).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
+const Foes = preload("res://src/adventure/foes.gd")
 
 const BATTLE_TYPES = ["encounter", "elite", "boss"]
 
@@ -147,24 +149,53 @@ static func stop_preview(screens, n, can_go) -> Control:
 	UITheme.heading(title, 24, UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.add_child(title)
+	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06)
+	var brief = enemy_brief(screens.run(), screens.db(), n)
+	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
+		words.add_child(style_chips(brief))
+	if brief["style_text"] != "":
+		var style = Label.new()
+		style.name = "StopStyle"
+		style.text = brief["style_text"]
+		style.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		style.add_theme_font_size_override("font_size", UITheme.fs(14))
+		style.add_theme_color_override("font_color", UITheme.TEXT)
+		words.add_child(style)
 	var scroll = ScrollContainer.new()
 	scroll.name = "StopDetailsScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(0, 150)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	words.add_child(scroll)
+	box.add_child(scroll)
+	var inside = VBoxContainer.new()
+	inside.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inside.add_theme_constant_override("separation", 8)
+	scroll.add_child(inside)
+	if not brief["powers"].is_empty():
+		panel.custom_minimum_size.x = 640
+		var cap = Label.new()
+		cap.text = "ENEMY POWERS"
+		UITheme.caption(cap)
+		inside.add_child(cap)
+		for p in brief["powers"]:
+			inside.add_child(power_row(p))
 	var details = Label.new()
 	details.name = "StopDetails"
-	# the first line repeats the kind and name shown above
-	var lines = str(screens.node_details(n)).split("\n")
+	# the first line repeats the kind and name shown above; style and powers are drawn above
+	var lines = str(screens.node_details(n, true)).split("\n")
 	if lines.size() > 1:
 		lines = lines.slice(1)
 	details.text = "\n".join(lines)
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details.add_theme_font_size_override("font_size", UITheme.fs(14))
-	details.add_theme_color_override("font_color", UITheme.TEXT)
-	scroll.add_child(details)
+	details.add_theme_color_override("font_color", UITheme.DIM)
+	inside.add_child(details)
+	# tall enough for what it holds, never taller than the screen leaves (it scrolls past that)
+	var room = 420.0
+	if screens.ui.screen_root != null and screens.ui.screen_root.size.y > 0:
+		room = max(160.0, screens.ui.screen_root.size.y - 330.0)
+	var need = brief["powers"].size() * (POWER_ICON + 16) + (24 if not brief["powers"].is_empty() else 0) + (lines.size() + 1) * UITheme.fs(20)
+	scroll.custom_minimum_size = Vector2(0, clamp(need, 110.0, room))
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 10)
@@ -201,3 +232,214 @@ static func enemy_art(db, n) -> String:
 	if id == "" or not db.has_method("art_file"):
 		return ""
 	return str(db.art_file(id))
+
+# ---------- what the enemy plays ----------
+
+const POWER_ICON = 60
+const ENEMY_RING = Color("#e06a5a")
+const EFFECT_RING = Color("#c08cff")
+
+# What a battle stop's enemy brings, for the stop preview (pure data, tested):
+# {style_name, style_text, personality, deck: {total, units, spells, other, avg_cost, keywords [names]},
+#  powers: [{id, name, text, kind "power"|"effect", art_file}]}. run: the AdventureRun; n: the stop.
+static func enemy_brief(run, db, n) -> Dictionary:
+	var out = {"style_name": "", "style_text": "", "personality": "", "powers": [],
+		"deck": {"total": 0, "units": 0, "spells": 0, "other": 0, "avg_cost": 0.0, "keywords": []}}
+	if not previews(n) or run == null:
+		return out
+	var foe = run.foes().playable(n.get("enemy", {}))
+	var foe_id = str(n.get("enemy", {}).get("foe", ""))
+	if foe_id != "" and db.foes.has(foe_id):
+		var arch = str(db.foes[foe_id].get("archetype", ""))
+		out["style_name"] = arch.capitalize()
+		out["style_text"] = run.foes().archetype_text(n["enemy"])
+		# the archetype line starts with its own name: the chip already says it
+		if out["style_text"].begins_with(out["style_name"] + ": "):
+			var rest = out["style_text"].substr(out["style_name"].length() + 2)
+			out["style_text"] = rest.left(1).to_upper() + rest.substr(1)
+	out["personality"] = str(foe.get("personality", "")).capitalize()
+	if out["style_name"] == "":
+		out["style_name"] = out["personality"]
+	out["deck"] = deck_summary(db, enemy_cards(db, foe))
+	for e in run.stop_enemy_powers(n):
+		var p = db.ability_source(e[0])
+		var kind_dir = "relics" if db.relics.has(e[0]) else "powers"
+		out["powers"].append({"id": e[0], "name": str(p.get("name", e[0])), "kind": e[1],
+			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. "),
+			"art_file": ArtFolder.find(kind_dir, e[0])})
+	return out
+
+# The card ids of an enemy's deck (inline list, counts, or a named deck), repeats included.
+static func enemy_cards(db, foe) -> Array:
+	var src = foe.get("cards", null)
+	if src == null and db.decks.has(str(foe.get("deck", ""))):
+		src = db.decks[str(foe["deck"])].get("cards", {})
+	var out = []
+	if typeof(src) == TYPE_ARRAY:
+		for id in src:
+			out.append(str(id))
+	elif typeof(src) == TYPE_DICTIONARY:
+		for id in src:
+			for i in range(int(src[id])):
+				out.append(str(id))
+	return out
+
+# Units, spells, the rest, average cost and the three keywords most of its cards carry.
+static func deck_summary(db, ids) -> Dictionary:
+	var out = {"total": 0, "units": 0, "spells": 0, "other": 0, "avg_cost": 0.0, "keywords": []}
+	var cost = 0
+	var kw = {}
+	for id in ids:
+		if not db.cards.has(id):
+			continue
+		var c = db.cards[id]
+		out["total"] += 1
+		cost += int(c.get("cost", 0))
+		match str(c.get("type", "")):
+			"unit":
+				out["units"] += 1
+			"spell":
+				out["spells"] += 1
+			_:
+				out["other"] += 1
+		for k in c.get("keywords", []):
+			if db.keywords.has(k):
+				kw[k] = kw.get(k, 0) + 1
+	if out["total"] > 0:
+		out["avg_cost"] = snappedf(float(cost) / out["total"], 0.1)
+	var keys = kw.keys()
+	keys.sort_custom(func(a, b): return kw[a] > kw[b] or (kw[a] == kw[b] and str(a) < str(b)))
+	for k in keys.slice(0, 3):
+		out["keywords"].append(str(db.keywords[k].get("name", k)))
+	return out
+
+# The chips under a stop's name: its style, then its deck (units, spells, average cost, main keywords).
+static func style_chips(brief) -> Control:
+	var row = HFlowContainer.new()
+	row.name = "StopStyleChips"
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
+	if brief["style_name"] != "":
+		_chip(row, brief["style_name"].to_upper(), ENEMY_RING, "StyleChip")
+	var d = brief["deck"]
+	if d["total"] > 0:
+		var bits = ["%d units" % d["units"], "%d spells" % d["spells"]]
+		if d["other"] > 0:
+			bits.append("%d other" % d["other"])
+		_chip(row, ", ".join(PackedStringArray(bits)), UITheme.GOLD, "DeckChip")
+		_chip(row, "Avg cost %s" % str(d["avg_cost"]), UITheme.GOLD, "CostChip")
+		for k in d["keywords"]:
+			_chip(row, k, UITheme.DIM, "KeywordChip")
+	return row
+
+static func _chip(row, text, colour, chip_name):
+	var p = PanelContainer.new()
+	p.name = chip_name
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.04, 0.12, 0.75)
+	sb.border_color = Color(colour, 0.75)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 9
+	sb.content_margin_right = 9
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(p)
+	var l = Label.new()
+	l.text = text
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_size_override("font_size", UITheme.fs(13))
+	l.add_theme_color_override("font_color", colour.lerp(Color.WHITE, 0.25))
+	p.add_child(l)
+
+# One enemy power: its round picture, name and full words (phones have no hover, so the words are always shown).
+static func power_row(p) -> Control:
+	var row = HBoxContainer.new()
+	row.name = "EnemyPower"
+	row.set_meta("power_id", p["id"])
+	row.add_theme_constant_override("separation", 12)
+	var icon = PowerIcon.new().setup(p["art_file"], EFFECT_RING if p["kind"] == "effect" else ENEMY_RING, POWER_ICON)
+	row.add_child(icon)
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 1)
+	row.add_child(col)
+	var title = Label.new()
+	title.name = "PowerName"
+	title.text = p["name"].to_upper() + ("   STOP EFFECT" if p["kind"] == "effect" else "")
+	UITheme.heading(title, 15, UITheme.GOLD_BRIGHT, 1, 700)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(title)
+	var words = Label.new()
+	words.name = "PowerText"
+	words.text = p["text"]
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.add_theme_font_size_override("font_size", UITheme.fs(14))
+	words.add_theme_color_override("font_color", UITheme.TEXT)
+	col.add_child(words)
+	return row
+
+# A power's picture cut to a circle in a coloured ring (a drawn glyph when it has no picture).
+class PowerIcon extends Control:
+	const CardWidget = preload("res://src/ui/card_widget.gd")
+	var art_file = ""
+	var ring = Color.WHITE
+	var _tex = null   # held here: the shared picture cache may drop it while this icon still draws it
+
+	func setup(file, colour, side) -> Control:
+		name = "PowerIcon"
+		art_file = str(file)
+		ring = colour
+		custom_minimum_size = Vector2(side, side)
+		size = custom_minimum_size
+		size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return self
+
+	func _ready():
+		set_process(false)
+
+	func _picture() -> Variant:
+		if _tex != null or art_file == "":
+			return _tex
+		CardWidget.pending_art = false
+		_tex = CardWidget.card_texture(art_file, 256, is_inside_tree())
+		if _tex == null and CardWidget.pending_art:
+			set_process(true)
+		return _tex
+
+	func _process(_delta):
+		if _picture() != null:
+			set_process(false)
+			queue_redraw()
+
+	func _draw():
+		var c = size / 2.0
+		var r = min(size.x, size.y) / 2.0 - 3.0
+		draw_circle(c, r + 3.0, Color(ring, 0.18))
+		var tex = _picture()
+		if tex != null:
+			var pts = PackedVector2Array()
+			var uvs = PackedVector2Array()
+			var cols = PackedColorArray()
+			var ts = tex.get_size()
+			var side = min(ts.x, ts.y)
+			var origin = Vector2((ts.x - side) / 2.0, (ts.y - side) * 0.3)
+			for i in range(48):
+				var dir = Vector2.RIGHT.rotated(TAU * i / 48.0)
+				pts.append(c + dir * r)
+				var px = origin + (Vector2(0.5, 0.5) + dir * 0.5) * side
+				uvs.append(Vector2(px.x / ts.x, px.y / ts.y))
+				cols.append(Color.WHITE)
+			draw_polygon(pts, cols, uvs, tex)
+		else:
+			draw_circle(c, r, ring.darkened(0.78))
+			# a small horned crest: the enemy's mark
+			var h = r * 0.5
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-h, -h * 0.2), c + Vector2(-h * 0.5, h * 0.8), c + Vector2(0, h * 0.35),
+				c + Vector2(h * 0.5, h * 0.8), c + Vector2(h, -h * 0.2), c + Vector2(h * 0.35, h * 0.15), c + Vector2(0, -h),
+				c + Vector2(-h * 0.35, h * 0.15)]), Color(ring, 0.85))
+		draw_arc(c, r + 0.5, 0, TAU, 48, Color("#0a0d18"), 4.0, true)
+		draw_arc(c, r + 0.5, 0, TAU, 48, ring, 2.5, true)

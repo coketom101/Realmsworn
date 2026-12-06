@@ -984,7 +984,7 @@ func zoom_at(pos) -> bool:
 		return false
 	var w = CardZoom.card_at(self, pos, db)
 	if w == null:
-		return false
+		return adventure_ui != null and adventure_ui.preview_at(pos)   # a battle stop on the map: its preview
 	var hi = hand_widgets.find(w) if screen == "combat" else -1
 	return open_card_zoom(CardZoom.info_of(self, w), hand_action(hi) if hi >= 0 else {}) != null
 
@@ -4630,6 +4630,19 @@ func screenshot_setup(scenario):
 			menus.champion_tab = "gameplan"
 			menus.show_champions("base:champ_veyra")
 			menus._scroll_to(menus.detail_scroll, screen_root.find_child("GameplanBody", true, false))
+		"champion_record":
+			# the Record tab with a few adventures won and lost (run history in memory only)
+			var advs = db.adventures.keys().filter(func(x): return not db.adventures[x].get("hidden", false))
+			advs.sort_custom(func(x, y): return int(db.adventures[x].get("difficulty", 0)) + (100 if db.adventures[x].get("nightmare", false) else 0) \
+				> int(db.adventures[y].get("difficulty", 0)) + (100 if db.adventures[y].get("nightmare", false) else 0))
+			for i in range(min(6, advs.size())):
+				progression.record("base:champ_veyra")["adventures"][advs[i * 3 % advs.size()]] = {"won": [1, 0, 3, 2, 0, 4][i], "lost": [1, 2, 1, 0, 3, 1][i]}
+			for i in range(6):
+				run_history.runs.append({"status": ["won", "lost", "won", "abandoned", "won", "lost"][i], "champion": "base:champ_veyra",
+					"adventure": advs[0], "stats": {"wins": 5 + i}, "totals": {"dealt": 60 + 13 * i, "best_hit": 6 + i}, "battles": [{"rounds": 6 + i}, {"rounds": 5}]})
+			menus.champion_tab = "record"
+			menus.show_champions("base:champ_veyra")
+			menus._scroll_to(menus.detail_scroll, screen_root.find_child("ChampionTabBody", true, false))
 		"relic_picker", "level_rewards":
 			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots", "base:relic_old_tome"]:
 				progression.grant_relic(rid)

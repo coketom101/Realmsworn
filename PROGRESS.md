@@ -2409,6 +2409,13 @@ tables in tools/relic_designs/ (base.py, exp1.py, beyond.py, astra.py, upgrades.
 - Tests: tests/suites/overhaul_general_cards.gd (every pack has its cards; every general card can be played on a
   plain board and the round then turns over).
 
+## Enemy powers on the stop preview, champion Record tab (2026-12-06, thread "Show enemy powers and champion stats")
+Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as text only, and the champion page had no record of a champion's runs.
+- Stop preview (src/ui/adventure_feel.gd): the enemy's style (archetype chip, the foe's style line) and deck at a glance (units/spells, average cost, its three most common keywords) under the stop's name, then ENEMY POWERS: each power and the stop's enemy effect as a round painted icon (red ring for powers, violet for the stop effect, a drawn crest when there is no picture) with its name and full words. The words below keep the Nexus, growth and reward lines (AdventureScreens.node_details(n, drawn=true) leaves out what is drawn). AdventureRun.stop_enemy_powers(n) lists the same powers encounter_config() gives the enemy (foe, adventure, mutators, effect); AdventureFeel.enemy_brief/deck_summary are pure.
+- Holding a finger on a battle stop (or right-clicking it) opens its preview even when a tap goes straight in (stop buttons carry meta preview_stop; main.zoom_at falls back to AdventureScreens.preview_at). Settings text updated.
+- Champion page Record tab (src/progression/champion_stats.gd, pure): wins, losses, win rate, adventures cleared, Nightmare clears from Progression.record(id)["adventures"] (kept for good), the best adventure (Nightmares first, then difficulty), recent-run numbers from the run history (battles won, damage, biggest hit, fastest win in rounds, last results) and every adventure with its won/lost. A "N wins, M losses" chip sits by the stars. The champion tabs now wrap (HFlowContainer "ChampionTabs") so seven fit on 1024-wide pages.
+- Checks: tests/suites/stop_preview_record.gd; screenshot/scroll_check scenario champion_record; scroll_check 0 problems at 1280x800, 1024x768 and 1733x800 touch.
+
 ## Gap check fixes: combat tricks, effect gaps, deck view (rules 3, 2026-12-06)
 Thomas asked what players of the genre would expect that is missing; this section builds gaps 3, 4 and 5 of that list
 (memory player-expectation-gaps.md; save transfer, AI, stop preview, champion stats and studio leftovers are other threads).

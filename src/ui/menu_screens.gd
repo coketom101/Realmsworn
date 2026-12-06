@@ -35,6 +35,7 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const ChampionGuide = preload("res://src/content/champion_guide.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const ChampionStats = preload("res://src/progression/champion_stats.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -1182,6 +1183,9 @@ func _champion_detail(box, id):
 	info.add_child(srow)
 	srow.add_child(StarRow.make(prog().stars(id), 6))
 	_stat_chip(srow, "shard", str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
+	var rec = ChampionStats.short_text(champion_stats(id))
+	if rec != "":
+		_stat_chip(srow, "sword", rec, "Adventures with %s (the Record tab has more)" % c["name"].get_slice(",", 0)).name = "RecordChip"
 	var crow = HBoxContainer.new()
 	crow.add_theme_constant_override("separation", 10)
 	info.add_child(crow)
@@ -1199,10 +1203,12 @@ func _champion_detail(box, id):
 	var b = prog().start_bonuses(id)
 	_bonus_chips(info, id, b)
 	# Tabs
-	var tabs = HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 4)
+	var tabs = HFlowContainer.new()   # seven tabs wrap to a second row on a narrow page
+	tabs.name = "ChampionTabs"
+	tabs.add_theme_constant_override("h_separation", 4)
+	tabs.add_theme_constant_override("v_separation", 2)
 	box.add_child(tabs)
-	for t in [["gameplan", "Gameplan"], ["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"], ["marks", "Marks"]]:
+	for t in [["gameplan", "Gameplan"], ["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"], ["marks", "Marks"], ["record", "Record"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], _on_champion_tab.bind(id, t[0])), champion_tab == t[0]).custom_minimum_size = Vector2(0, 36)
 	var body_panel = PanelContainer.new()
 	body_panel.name = "ChampionTabBody"
@@ -1248,10 +1254,111 @@ func _champion_detail(box, id):
 			_journey_tab(body, id)
 		"marks":
 			_marks_tab(body, id)
+		"record":
+			_record_tab(body, id)
 		"relics":
 			_relic_tab(body, id)
 		_:
 			_gameplan_tab(body, id)
+
+# A champion's record (src/progression/champion_stats.gd): wins, best adventure, Nightmare clears, recent runs.
+func champion_stats(id) -> Dictionary:
+	var runs = ui.run_history.filtered(id) if ui.run_history != null else []
+	return ChampionStats.summary(db(), prog().record(id).get("adventures", {}), runs)
+
+func _record_tab(body, id):
+	var st = champion_stats(id)
+	var who = db().champions[id]["name"].get_slice(",", 0)
+	if st["played"] == 0 and st["recent"]["runs"] == 0:
+		var none = ui._add_label(body, "No adventures with %s yet. Their wins, best adventure and Nightmare clears show here." % who, 15, UITheme.DIM)
+		none.name = "RecordEmpty"
+		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		return
+	var tiles = HFlowContainer.new()
+	tiles.name = "RecordTiles"
+	tiles.add_theme_constant_override("h_separation", 10)
+	tiles.add_theme_constant_override("v_separation", 10)
+	body.add_child(tiles)
+	_record_tile(tiles, str(st["won"]), "WINS", Color("#7fd08a"))
+	_record_tile(tiles, str(st["lost"]), "LOSSES", Color("#e07a6a"))
+	_record_tile(tiles, "%d%%" % st["win_rate"], "WIN RATE", UITheme.GOLD_BRIGHT)
+	_record_tile(tiles, str(st["cleared"]), "ADVENTURES CLEARED", UITheme.GOLD_BRIGHT)
+	_record_tile(tiles, str(st["nightmare_clears"]), "NIGHTMARE CLEARS", Color("#e07a7a"))
+	UITheme.caption(ui._add_label(body, "BEST ADVENTURE", 13))
+	if st["best"].is_empty():
+		ui._add_label(body, "No adventure won yet.", 14, UITheme.DIM).name = "RecordBest"
+	else:
+		var best = HFlowContainer.new()
+		best.name = "RecordBest"
+		best.add_theme_constant_override("h_separation", 10)
+		body.add_child(best)
+		UITheme.heading(ui._add_label(best, st["best"]["name"].to_upper(), 18), 18, UITheme.GOLD_BRIGHT, 2, 800)
+		if st["best"]["difficulty"] > 0:
+			UITheme.heading(ui._add_label(best, "%d★" % st["best"]["difficulty"], 18), 18, UITheme.GOLD, 1, 800)
+		if st["best"]["nightmare"] and not st["best"]["name"].to_lower().begins_with("nightmare"):
+			_tag(best, "NIGHTMARE", Color("#e07a7a"), "A Nightmare adventure")
+		_tag(best, "won %d" % st["best"]["won"], UITheme.GOLD, "Times won with %s" % who)
+	var rc = st["recent"]
+	if rc["runs"] > 0:
+		UITheme.caption(ui._add_label(body, "RECENT RUNS (LAST %d)" % rc["runs"], 13))
+		var rt = HFlowContainer.new()
+		rt.name = "RecordRecent"
+		rt.add_theme_constant_override("h_separation", 10)
+		rt.add_theme_constant_override("v_separation", 10)
+		body.add_child(rt)
+		_record_tile(rt, str(rc["battles_won"]), "BATTLES WON", UITheme.GOLD_BRIGHT)
+		_record_tile(rt, str(rc["dealt"]), "DAMAGE DEALT", UITheme.GOLD_BRIGHT)
+		_record_tile(rt, str(rc["best_hit"]), "BIGGEST HIT", UITheme.GOLD_BRIGHT)
+		if rc["fastest_win"] > 0:
+			_record_tile(rt, str(rc["fastest_win"]), "FASTEST WIN (ROUNDS)", UITheme.GOLD_BRIGHT)
+		var last = HFlowContainer.new()
+		last.name = "RecordLast"
+		last.add_theme_constant_override("h_separation", 6)
+		body.add_child(last)
+		for r in rc["last"]:
+			_tag(last, {"won": "WON", "lost": "LOST"}.get(r, "LEFT"), {"won": Color("#7fd08a"), "lost": Color("#e07a6a")}.get(r, UITheme.DIM),
+				{"won": "Won", "lost": "Lost"}.get(r, "Left before the end"))
+	if not st["rows"].is_empty():
+		UITheme.caption(ui._add_label(body, "EVERY ADVENTURE", 13))
+		for row in st["rows"]:
+			var line = HBoxContainer.new()
+			line.name = "RecordRow"
+			line.add_theme_constant_override("separation", 12)
+			body.add_child(line)
+			var nm = ui._add_label(line, row["name"] + ("  (Nightmare)" if row["nightmare"] and not row["name"].to_lower().begins_with("nightmare") else ""), 14, UITheme.TEXT)
+			nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if row["difficulty"] > 0:
+				var d = ui._add_label(line, "%d★" % row["difficulty"], 14, UITheme.GOLD)
+				d.custom_minimum_size.x = 44
+			var wl = ui._add_label(line, "%d won  %d lost" % [row["won"], row["lost"]], 14, UITheme.DIM)
+			wl.custom_minimum_size.x = 130
+
+# A big number with its name under it (Record tab).
+func _record_tile(parent, value, caption, colour):
+	var p = PanelContainer.new()
+	p.name = "RecordTile"
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.04, 0.12, 0.75)
+	sb.border_color = Color(colour, 0.5)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", sb)
+	p.custom_minimum_size.x = 150
+	parent.add_child(p)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	p.add_child(col)
+	var v = ui._add_label(col, value, 28)
+	UITheme.heading(v, 28, colour, 1, 800)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var c = ui._add_label(col, caption, 11, UITheme.DIM)
+	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return p
 
 # Champion Journey (src/progression/journeys.gd): the champion's story legs, what each pays the first time,
 # and a button to set out on the next open one.

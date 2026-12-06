@@ -2415,3 +2415,19 @@ Gap list #6 and #7 (Thomas approved): the stop preview listed enemy powers as te
 - Holding a finger on a battle stop (or right-clicking it) opens its preview even when a tap goes straight in (stop buttons carry meta preview_stop; main.zoom_at falls back to AdventureScreens.preview_at). Settings text updated.
 - Champion page Record tab (src/progression/champion_stats.gd, pure): wins, losses, win rate, adventures cleared, Nightmare clears from Progression.record(id)["adventures"] (kept for good), the best adventure (Nightmares first, then difficulty), recent-run numbers from the run history (battles won, damage, biggest hit, fastest win in rounds, last results) and every adventure with its won/lost. A "N wins, M losses" chip sits by the stars. The champion tabs now wrap (HFlowContainer "ChampionTabs") so seven fit on 1024-wide pages.
 - Checks: tests/suites/stop_preview_record.gd; screenshot/scroll_check scenario champion_record; scroll_check 0 problems at 1280x800, 1024x768 and 1733x800 touch.
+## Champion support cards (2026-12-06, thread "Write general cards and support cards", overhaul Phase 2)
+- 580 new cards, four for every one of the 145 champions, built on that champion's own engine words, keywords,
+  subtypes and tokens (Fortune, Graft, Reflect, Knot, Foxfire, Venom, Detention, Despair, Awakening...): base 160
+  (tools/support_cards_base.py), Expansion 1 108 (tools/support_cards_exp1.py), Worlds Beyond 240
+  (tools/support_cards_beyond.py), Astralab 72 (tools/support_cards_astralab.py, game only). Each prints
+  `support_of: <champion id>`, so it only shows up in that champion's runs (open card pool above). Every card is on
+  the curve (0.8 floor); triggered draws on repeating triggers keep a once-a-round limit, nothing else is capped.
+- Each champion's `support_cards` (what it brings as a support or duo champion) are now its two best own support
+  cards: tools/support_cards_pick.py (one unit and one other card, rare first, then curve ratio; `--check`). Re-run it
+  after the support card scripts or anything that rewrites champion files (balance_astralab.py, astralab_court.py
+  and the roster batches write their own old picks). Note tools/foes_packs.py reads support_cards for pack foe pools:
+  re-check the enemy deck line (validate_content.py) if it is re-run.
+- Art: low quality OpenAI pictures (base 160 $3.00, Expansion 1 108 $2.09, Worlds Beyond 240 $4.58, Astralab 72),
+  logged in spend_log.csv; display copies in art/cards.
+- Tests: tests/suites/overhaul_general_cards.gd also plays every support card on a plain board (a Volley opens an
+  attack, so the loop confirms blocks); describe.gd names subtype counts.

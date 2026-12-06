@@ -273,7 +273,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Signal Spire in hand and advance your landmarks 1. Round Start: Advance your landmarks 1. When an allied countdown ends, grant me +2|+2. Level up: 2 allied countdowns end.",
+      "text": "When summoned: Create a Signal Spire, advance your landmarks 1. Round Start: Advance your landmarks 1. When your countdown ends, I get +2|+2. Level up: 2 countdowns end.",
       "champion": true,
       "level_up": {
         "counter": "countdowns_completed",
@@ -3029,7 +3029,7 @@
           ]
         }
       ],
-      "text": "When I die, gain 1 Light.",
+      "text": "When I die: Gain 1 Light.",
       "art": {
         "motif": "sun",
         "hue": 40
@@ -3476,7 +3476,7 @@
           ]
         }
       ],
-      "text": "When summoned: Gain 1 Light. When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have 2 Light, spend it and grow into a 8|8 giant until Round End. Level up: grow twice.",
+      "text": "Gain 1 Light when summoned, per spell, ally death and first summon each round. Round Start: Spend 2 Light to become an 8|8 giant until Round End. Level up: grow twice.",
       "champion": true,
       "level_up": {
         "counter": "giant_forms",
@@ -3560,7 +3560,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have 2 Light, spend it and grow into a 10|10 giant until Round End. Level up: grow 4 times.",
+      "text": "Gain 1 Light per spell, ally death and first summon each round. Round Start: Spend 2 Light to become a 10|10 giant until Round End. Level up: grow 4 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -3650,7 +3650,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have 2 Light, spend it and grow into a 12|12 giant until Round End. When I grow, deal 2 to all enemies.",
+      "text": "Gain 1 Light per spell, ally death and first summon each round. Round Start: Spend 2 Light to become a 12|12 giant until Round End. When I grow, deal 2 to all enemies.",
       "champion": true,
       "token": true,
       "art": {

@@ -79,7 +79,7 @@
           ]
         }
       ],
-      "text": "When I attack, if you have already attacked this round, grant me +2|+1 and Overwhelm this round.",
+      "text": "When I attack: If you have already attacked this round, grant me +2|+1 and Overwhelm this round.",
       "art": {
         "motif": "blade",
         "hue": 20
@@ -155,7 +155,7 @@
           ]
         }
       ],
-      "text": "When I attack, grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops.",
+      "text": "When I attack: Grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops.",
       "champion": true,
       "level_up": {
         "counter": "gallops",
@@ -210,7 +210,7 @@
           ]
         }
       ],
-      "text": "When I attack, grant your allies +1|+0 this round and add 1 Gallop. The first time I attack each round, Rally. Level up: 4 Gallops.",
+      "text": "When I attack: Grant your allies +1|+0 this round and add 1 Gallop. The first time I attack each round, Rally. Level up: 4 Gallops.",
       "champion": true,
       "token": true,
       "art": {
@@ -356,7 +356,7 @@
           ]
         }
       ],
-      "text": "Tough. When a marked (Vulnerable) enemy dies, grant me +1|+1.",
+      "text": "When a marked (Vulnerable) enemy dies, grant me +1|+1.",
       "art": {
         "motif": "crown",
         "hue": 40
@@ -430,7 +430,7 @@
           ]
         }
       ],
-      "text": "Challenger, Tough. When summoned: Mark the strongest enemy (Vulnerable), then deal 2 to each marked enemy. Round Start: Mark the strongest enemy. When a marked enemy dies, collect a Bounty: 2 adventure gold (paid if you win) and grant me +1|+1. Level up: 2 Bounties.",
+      "text": "When summoned: Mark the strongest enemy, deal 2 to each marked one. Round Start: Mark the strongest. Marked enemy dies: +1|+1, 2-gold Bounty. Level up: 2 Bounties.",
       "champion": true,
       "level_up": {
         "counter": "bounties",
@@ -503,7 +503,7 @@
           ]
         }
       ],
-      "text": "Challenger, Tough. Round Start: Mark the strongest enemy, then deal 2 to each marked enemy. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant me +1|+1. Level up: 6 Bounties.",
+      "text": "Round Start: Mark the strongest enemy, then deal 2 to each marked enemy. When a marked enemy dies: a Bounty (2 gold), draw 1, I get +1|+1. Level up: 6 Bounties.",
       "champion": true,
       "token": true,
       "art": {
@@ -769,7 +769,7 @@
           ]
         }
       ],
-      "text": "When you play your 3rd card in a round: draw 1, deal 2 to the enemy Nexus and add 1 Flurry (once a round). Each card you play after that this round deals 1 to a random enemy. Level up: 6 Flurries.",
+      "text": "Your 3rd card each round: draw 1, deal 2 to the enemy Nexus and add 1 Flurry. Each card after that this round deals 1 to a random enemy. Level up: 6 Flurries.",
       "champion": true,
       "token": true,
       "art": {

@@ -197,7 +197,7 @@
           ]
         }
       ],
-      "text": "When I attack, capture the weakest enemy. Level up: you've captured 6 enemies.",
+      "text": "When I attack: Capture the weakest enemy. Level up: you've captured 6 enemies.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -244,7 +244,7 @@
           ]
         }
       ],
-      "text": "When I attack, capture the weakest enemy. When you capture an enemy, grant your allies +1|+0 this round.",
+      "text": "When I attack: Capture the weakest enemy. When you capture an enemy, grant your allies +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -840,7 +840,7 @@
           ]
         }
       ],
-      "text": "When you play a Gold Nugget, grant your allies +1|+0. Round Start: dig up an extra Gold Nugget.",
+      "text": "When you play a Gold Nugget, grant your allies +1|+0. Round Start: Dig up an extra Gold Nugget.",
       "champion": true,
       "token": true,
       "art": {

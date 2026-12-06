@@ -12,7 +12,7 @@
         "rivalry"
       ],
       "abilities": [],
-      "text": "Rivalry.",
+      "text": "",
       "art": {
         "motif": "claw",
         "hue": 10
@@ -30,7 +30,7 @@
         "rivalry"
       ],
       "abilities": [],
-      "text": "Quick Attack. Rivalry.",
+      "text": "",
       "art": {
         "motif": "claw",
         "hue": 15
@@ -48,7 +48,7 @@
         "rivalry"
       ],
       "abilities": [],
-      "text": "Tough. Rivalry.",
+      "text": "",
       "art": {
         "motif": "crown",
         "hue": 20
@@ -80,7 +80,7 @@
           ]
         }
       ],
-      "text": "Challenger. Rivalry. When summoned, grant your other allies with Rivalry +1|+1.",
+      "text": "When summoned: Grant your other allies with Rivalry +1|+1.",
       "art": {
         "motif": "crown",
         "hue": 25
@@ -183,7 +183,7 @@
           ]
         }
       ],
-      "text": "Tough. When you summon a Broodling, grant it +1|+1.",
+      "text": "When you summon a Broodling, grant it +1|+1.",
       "art": {
         "motif": "maw",
         "hue": 100
@@ -221,7 +221,7 @@
         "brood"
       ],
       "abilities": [],
-      "text": "Overwhelm. Brood 3.",
+      "text": "Brood 3.",
       "stacks": {
         "brood": 3
       },
@@ -288,7 +288,7 @@
         "legacy"
       ],
       "abilities": [],
-      "text": "Oathbound. Legacy.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 120
@@ -306,7 +306,7 @@
         "legacy"
       ],
       "abilities": [],
-      "text": "Oathbound. Legacy.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 125
@@ -325,7 +325,7 @@
         "legacy"
       ],
       "abilities": [],
-      "text": "Challenger. Oathbound. Legacy.",
+      "text": "",
       "art": {
         "motif": "crown",
         "hue": 130
@@ -391,7 +391,7 @@
         "warcry"
       ],
       "abilities": [],
-      "text": "Warcry.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 30
@@ -408,7 +408,7 @@
         "muster"
       ],
       "abilities": [],
-      "text": "Muster.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 35
@@ -426,7 +426,7 @@
         "warcry"
       ],
       "abilities": [],
-      "text": "Muster. Warcry.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 40
@@ -444,7 +444,7 @@
         "muster"
       ],
       "abilities": [],
-      "text": "Tough. Muster.",
+      "text": "",
       "art": {
         "motif": "crown",
         "hue": 40

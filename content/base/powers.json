@@ -5,7 +5,7 @@
       "id": "base:power_red_harvest",
       "name": "Red Harvest",
       "rarity": "epic",
-      "text": "When an ally survives non-combat damage, grant it +3|+3 and drain 4 from the enemy Nexus. Draw 1 if it is a champion. Once per round.",
+      "text": "Once a round, when an ally survives non-combat damage: it gets +3|+3, drain 4 from the enemy Nexus; champion: draw 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -2678,7 +2678,7 @@
       "id": "base:boss_rime_matron",
       "name": "Matron's Chill",
       "rarity": "epic",
-      "text": "Boss power. Round Start from round 3: Summon a Rime Thrall. At half Nexus health: Frostbite all enemies and summon two Rime Thralls.",
+      "text": "Boss power. Round Start from round 3: Summon a Rime Thrall. At half health: Frostbite all enemies, 2 Rime Thralls.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2715,7 +2715,7 @@
       "id": "base:boss_brass_foreman",
       "name": "Foreman's Shift",
       "rarity": "epic",
-      "text": "Boss power. Round Start: Grant your strongest ally +1|+1. At half Nexus health: Summon two Gear Sprites and heal your Nexus 6.",
+      "text": "Boss power. Round Start: Grant your strongest ally +1|+1. At half health: Summon two Gear Sprites and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",

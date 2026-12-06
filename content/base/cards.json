@@ -1034,7 +1034,7 @@
       "cost": 4,
       "power": 3,
       "health": 4,
-      "text": "Play: Forge: grant your equipped allies +1|+1. Round End: do it again.",
+      "text": "Play: Forge: grant your equipped allies +1|+1. Round End: Do it again.",
       "abilities": [
         {
           "trigger": "on_play",
@@ -1562,7 +1562,7 @@
           ]
         }
       ],
-      "text": "When summoned, revive your most recently dead ally."
+      "text": "When summoned: Revive your most recently dead ally."
     },
     {
       "id": "base:corvin",
@@ -1940,7 +1940,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Ascension. When I strike, add 1 Ascension and deal 1 to all enemies. Level up: 10 Ascension.",
+      "text": "Round Start: Add 1 Ascension. When I strike: Add 1 Ascension and deal 1 to all enemies. Level up: 10 Ascension.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -2031,7 +2031,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Ascension. When I strike, add 1 Ascension. Level up: 3 Ascension.",
+      "text": "Round Start: Add 1 Ascension. When I strike: Add 1 Ascension. Level up: 3 Ascension.",
       "champion": true,
       "level_up": {
         "counter": "ascension",
@@ -2078,7 +2078,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Ascension and heal me 2. When I strike, add 1 Ascension. Level up: 6 Ascension.",
+      "text": "Round Start: Add 1 Ascension and heal me 2. When I strike: Add 1 Ascension. Level up: 6 Ascension.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -2200,7 +2200,7 @@
           ]
         }
       ],
-      "text": "When I attack, add 1 Pride. When I kill a unit, add 2 Pride. Level up: 4 Pride.",
+      "text": "When I attack: Add 1 Pride. When I kill a unit, add 2 Pride. Level up: 4 Pride.",
       "champion": true,
       "level_up": {
         "counter": "pride",
@@ -2267,7 +2267,7 @@
           ]
         }
       ],
-      "text": "When I attack, grant me +1|+0 and add 1 Pride. When I kill a unit, deal 2 to the enemy Nexus and add 2 Pride. Level up: 12 Pride.",
+      "text": "When I attack: Grant me +1|+0 and add 1 Pride. When I kill a unit, deal 2 to the enemy Nexus and add 2 Pride. Level up: 12 Pride.",
       "champion": true,
       "token": true,
       "art": {
@@ -2366,7 +2366,7 @@
           ]
         }
       ],
-      "text": "Brood 1. When summoned, summon a Morsel.",
+      "text": "Brood 1. When summoned: Summon a Morsel.",
       "stacks": {
         "brood": 1
       }
@@ -2547,7 +2547,7 @@
           ]
         }
       ],
-      "text": "When summoned, summon a Legion Soldier.",
+      "text": "When summoned: Summon a Legion Soldier.",
       "subtypes": [
         "soldier"
       ]
@@ -3062,7 +3062,7 @@
           ]
         }
       ],
-      "text": "Round Start: Deal 1 to all enemies. When I attack, deal 2 to the enemy Nexus.",
+      "text": "Round Start: Deal 1 to all enemies. When I attack: Deal 2 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -3190,7 +3190,7 @@
           ]
         }
       ],
-      "text": "When summoned, Corrupt a random enemy."
+      "text": "When summoned: Corrupt a random enemy."
     },
     {
       "id": "base:rift_fiend",
@@ -3365,7 +3365,7 @@
           ]
         }
       ],
-      "text": "When summoned, Corrupt the strongest enemy. When a Corrupted enemy dies, add 1 Corruption. Level up: 3 Corruption.",
+      "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, add 1 Corruption. Level up: 3 Corruption.",
       "champion": true,
       "level_up": {
         "counter": "corruption",
@@ -3497,7 +3497,7 @@
           ]
         }
       ],
-      "text": "Spirit. When played: Foresee 3."
+      "text": "When played: Foresee 3."
     },
     {
       "id": "base:mourning_knight",
@@ -3533,7 +3533,7 @@
           ]
         }
       ],
-      "text": "Augment. When played: Conjure a spell that costs 2 or less."
+      "text": "When played: Conjure a spell that costs 2 or less."
     },
     {
       "id": "base:tidepool_mimic",
@@ -4122,7 +4122,7 @@
           ]
         }
       ],
-      "text": "Augment. When played: Create a Spark in hand."
+      "text": "When played: Create a Spark in hand."
     },
     {
       "id": "base:lio",
@@ -4348,7 +4348,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me Deathless. When an ally blocks, grant it +1|+1 this round. Level up: your allies have blocked 7 times (Dawnwarden), or with 3 stars, allies survived damage 5 times (Lantern Saint).",
+      "text": "Round Start: Grant me Deathless. Blocking allies get +1|+1 this round. Level up: 7 ally blocks (Dawnwarden) or, at 3 stars, 5 allies survive damage (Lantern Saint).",
       "champion": true,
       "token": true,
       "art": {
@@ -4511,7 +4511,7 @@
           ]
         }
       ],
-      "text": "Support: Grant it +2|+1 and Overwhelm this round and add 1 Command. When I attack, grant other allies +1|+0 this round. Level up: 6 Command.",
+      "text": "Support: Grant it +2|+1 and Overwhelm this round and add 1 Command. When I attack: Grant other allies +1|+0 this round. Level up: 6 Command.",
       "champion": true,
       "token": true,
       "art": {
@@ -4701,7 +4701,7 @@
           ]
         }
       ],
-      "text": "When I attack, deal 1 to all enemies. Round End: I take off the mask.",
+      "text": "When I attack: Deal 1 to all enemies. Round End: I take off the mask.",
       "champion": true,
       "token": true,
       "art": {
@@ -4798,7 +4798,7 @@
           ]
         }
       ],
-      "text": "When I block, grant me +2|+0 this round. Round End: I take off the mask.",
+      "text": "When I block: Grant me +2|+0 this round. Round End: I take off the mask.",
       "champion": true,
       "token": true,
       "art": {
@@ -4844,7 +4844,7 @@
           ]
         }
       ],
-      "text": "When I attack, deal 2 to all enemies. Round End: I take off the mask. Level up: 10 masks worn.",
+      "text": "When I attack: Deal 2 to all enemies. Round End: I take off the mask. Level up: 10 masks worn.",
       "champion": true,
       "token": true,
       "art": {
@@ -4943,7 +4943,7 @@
           ]
         }
       ],
-      "text": "When I block, grant me +3|+0 this round. Round End: I take off the mask. Level up: 10 masks worn.",
+      "text": "When I block: Grant me +3|+0 this round. Round End: I take off the mask. Level up: 10 masks worn.",
       "champion": true,
       "token": true,
       "art": {
@@ -4976,7 +4976,7 @@
           ]
         }
       ],
-      "text": "When summoned: add 1 mask worn (counts for Oren's level-up).",
+      "text": "When summoned: Add 1 mask worn (counts for Oren's level-up).",
       "art": {
         "motif": "horns",
         "hue": 60

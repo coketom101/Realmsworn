@@ -12,7 +12,7 @@
         "vulnerable"
       ],
       "abilities": [],
-      "text": "A glass Reflection of an enemy unit: its Power, 1 Health. When I die, the unit I show gains the Power and Health it had when I was cast, and its owner draws 1.",
+      "text": "Glass copy of an enemy: its Power, 1 Health. When I die: It gains its stats from when I was cast; its owner draws 1.",
       "token": true,
       "art": {
         "motif": "mirror",

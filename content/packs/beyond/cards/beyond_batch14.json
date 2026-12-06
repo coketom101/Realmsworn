@@ -527,7 +527,7 @@
           ]
         }
       ],
-      "text": "When I attack, deal 1 to the strongest enemy for every 2 Clues you've gathered. Level up: you've gathered 8 Clues.",
+      "text": "When I attack: Deal 1 to the strongest enemy for every 2 Clues you've gathered. Level up: you've gathered 8 Clues.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -582,7 +582,7 @@
           ]
         }
       ],
-      "text": "When I attack, deal 1 to the strongest enemy and the enemy Nexus for every 2 Clues you've gathered.",
+      "text": "When I attack: Deal 1 to the strongest enemy and the enemy Nexus for every 2 Clues you've gathered.",
       "champion": true,
       "token": true,
       "art": {

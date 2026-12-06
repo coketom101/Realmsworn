@@ -209,7 +209,7 @@
           ]
         }
       ],
-      "text": "Round Start: Foresee 1. When I attack, Stun the strongest enemy. Level up: you've Foreseen 10 times.",
+      "text": "Round Start: Foresee 1. When I attack: Stun the strongest enemy. Level up: you've Foreseen 10 times.",
       "champion": true,
       "token": true,
       "level_up": {

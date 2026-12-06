@@ -552,7 +552,7 @@
           ]
         }
       ],
-      "text": "Deep. When summoned: Toss 3 (not below 8 cards in your deck).",
+      "text": "When summoned: Toss 3 (not below 8 cards in your deck).",
       "art": {
         "motif": "lantern",
         "hue": 195
@@ -634,7 +634,7 @@
           ]
         }
       ],
-      "text": "Deep. When summoned: Toss 4 (not below 8 cards in your deck).",
+      "text": "When summoned: Toss 4 (not below 8 cards in your deck).",
       "art": {
         "motif": "maw",
         "hue": 190
@@ -791,7 +791,7 @@
           ]
         }
       ],
-      "text": "Deep. Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round. Level up: you have Tossed 18 cards.",
+      "text": "Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round. Level up: you have Tossed 18 cards.",
       "champion": true,
       "token": true,
       "art": {

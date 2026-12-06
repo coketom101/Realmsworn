@@ -163,7 +163,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally strikes the enemy Nexus, grant all allies +1|+0 this round (once per round). From round 3, the first time each battle, also Rally.",
+   "text": "When an ally hits the enemy Nexus, allies get +1|+0 this round (once a round). From round 3, the first time, also Rally.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",

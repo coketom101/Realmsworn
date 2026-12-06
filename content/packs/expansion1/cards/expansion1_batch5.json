@@ -189,7 +189,7 @@
           ]
         }
       ],
-      "text": "Your Fickle units never leave you. When summoned: Summon two Bog Mites on the enemy's side. When a unit crosses over to your side, grant it +2|+2. Level up: 3 units crossed over to you.",
+      "text": "Your Fickle units never leave you. When summoned: Summon two Bog Mites for the enemy. Units that cross over to you get +2|+2. Level up: 3 units cross over.",
       "champion": true,
       "fickle_anchor": true,
       "level_up": {
@@ -241,7 +241,7 @@
           ]
         }
       ],
-      "text": "Your Fickle units never leave you. Round Start: Grant the enemy's weakest unit Fickle and summon a Bog Mite on their side. When a unit crosses over to your side, grant it +3|+3. Level up: 8 units crossed over to you.",
+      "text": "Your Fickle units never leave you. Round Start: The weakest enemy gets Fickle; summon a Bog Mite for them. Units that cross over get +3|+3. Level up: 8 cross over.",
       "champion": true,
       "token": true,
       "fickle_anchor": true,
@@ -512,7 +512,7 @@
           }
         }
       ],
-      "text": "Your Fickle units never leave you. Round Start: Grant the enemy's weakest and strongest units Fickle and summon a Bog Mite on their side. When a unit crosses over to your side, grant it +3|+3 and draw 1 (once a round).",
+      "text": "Your Fickle units never leave you. Round Start: Weakest and strongest enemies get Fickle; summon them a Bog Mite. Units that cross over get +3|+3 (once a round, draw 1).",
       "champion": true,
       "token": true,
       "fickle_anchor": true,
@@ -571,7 +571,7 @@
           ]
         }
       ],
-      "text": "Your Reflections are cast as 1|1 but still pay out full stats. Round Start: Your weakest ally casts its Reflection. When one of your Reflections shatters, deal 1 to the enemy Nexus.",
+      "text": "Your Reflections are cast as 1|1 but pay out full stats. Round Start: Your weakest ally casts its Reflection. When your Reflection shatters, deal 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {

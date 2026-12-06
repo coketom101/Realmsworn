@@ -79,7 +79,7 @@
       "applies_to": [
         "unit"
       ],
-      "text": "When summoned, deal 2 to a random enemy.",
+      "text": "When summoned: Deal 2 to a random enemy.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -123,7 +123,7 @@
       "applies_to": [
         "unit"
       ],
-      "text": "When summoned, summon a Wisp.",
+      "text": "When summoned: Summon a Wisp.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -157,7 +157,7 @@
       "applies_to": [
         "champion"
       ],
-      "text": "When summoned, draw 1.",
+      "text": "When summoned: Draw 1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -239,7 +239,7 @@
       "applies_to": [
         "landmark"
       ],
-      "text": "When played, heal your Nexus 3.",
+      "text": "When played: Heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "on_play",
@@ -347,7 +347,7 @@
         "landmark"
       ],
       "archetype": "landmarks",
-      "text": "When played, grant all allies +0|+2.",
+      "text": "When played: Grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "on_play",
@@ -371,7 +371,7 @@
         "landmark"
       ],
       "archetype": "landmarks",
-      "text": "When played, draw 1.",
+      "text": "When played: Draw 1.",
       "abilities": [
         {
           "trigger": "on_play",
@@ -392,7 +392,7 @@
         "unit"
       ],
       "archetype": "swarm",
-      "text": "When summoned, grant me +2|+0 this round.",
+      "text": "When summoned: Grant me +2|+0 this round.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -441,7 +441,7 @@
         "unit"
       ],
       "archetype": "deck_burn",
-      "text": "When summoned, the enemy discards the top card of their deck.",
+      "text": "When summoned: The enemy discards the top card of their deck.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -463,7 +463,7 @@
         "unit"
       ],
       "archetype": "discard",
-      "text": "When summoned, discard your cheapest card to draw 2.",
+      "text": "When summoned: Discard your cheapest card to draw 2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -532,7 +532,7 @@
         "champion"
       ],
       "archetype": "swarm",
-      "text": "When summoned, grant your other allies +2|+2.",
+      "text": "When summoned: Grant your other allies +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",

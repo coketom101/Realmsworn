@@ -295,7 +295,7 @@
           ]
         }
       ],
-      "text": "Immobile. When I die, deal 2 to my Nexus.",
+      "text": "When I die: Deal 2 to my Nexus.",
       "token": true,
       "art": {
         "motif": "skull",
@@ -1347,7 +1347,7 @@
           ]
         }
       ],
-      "text": "Entropy: Round End: every unit without Endure gets -1|-1. Level up: Entropy has worn down 8 units.",
+      "text": "Entropy: Round End: Every unit without Endure gets -1|-1. Level up: Entropy has worn down 8 units.",
       "champion": true,
       "level_up": {
         "counter": "entropy",
@@ -1392,7 +1392,7 @@
           ]
         }
       ],
-      "text": "Entropy: Round End: every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy. Level up: Entropy has worn down 20 units.",
+      "text": "Entropy: Round End: Every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy. Level up: Entropy has worn down 20 units.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1447,7 +1447,7 @@
           ]
         }
       ],
-      "text": "Entropy: Round End: every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy and grant your Endure allies +1|+1.",
+      "text": "Entropy: Round End: Every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy and grant your Endure allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {

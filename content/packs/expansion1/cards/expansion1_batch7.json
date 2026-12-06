@@ -191,7 +191,7 @@
           ]
         }
       ],
-      "text": "When summoned: Knot your cheapest unit and cheapest spell in hand (a Knot costs their total minus 2 and plays both). When you play a Knot, grant me +1|+1. Level up: play 2 Knots.",
+      "text": "When summoned: Knot your cheapest unit and spell in hand (costs their total minus 2, plays both). When you play a Knot, grant me +1|+1. Level up: play 2 Knots.",
       "champion": true,
       "level_up": {
         "counter": "knots_played",

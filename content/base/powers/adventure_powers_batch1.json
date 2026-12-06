@@ -783,7 +783,7 @@
       "name": "White Silence",
       "rarity": "epic",
       "archetype": "frostbite",
-      "text": "Round Start from round 3: Frostbite the strongest enemy. The first time you Frostbite an enemy each round, deal 2 to the enemy Nexus.",
+      "text": "Round Start from round 3: Frostbite the strongest enemy. Your first Frostbite each round deals 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1095,7 +1095,7 @@
       "name": "Library of Ages",
       "rarity": "legendary",
       "archetype": "spells",
-      "text": "Round Start: Create a Spark or a Cinder Bolt in hand at random. Game Start: Reduce the cost of the spells in your hand by 1.",
+      "text": "Game Start: Spells in your hand cost 1 less. Round Start: Create a Spark or a Cinder Bolt in hand at random.",
       "abilities": [
         {
           "trigger": "round_start",

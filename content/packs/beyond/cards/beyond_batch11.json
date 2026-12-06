@@ -252,7 +252,7 @@
           ]
         }
       ],
-      "text": "When I attack, give the strongest enemy Detention. Level up: you've given 7 Detentions.",
+      "text": "When I attack: Give the strongest enemy Detention. Level up: you've given 7 Detentions.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -299,7 +299,7 @@
           ]
         }
       ],
-      "text": "When I attack, give the strongest enemy Detention and grant your allies +1|+0 this round.",
+      "text": "When I attack: Give the strongest enemy Detention and grant your allies +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {

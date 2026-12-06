@@ -1986,3 +1986,15 @@ The 15 court champions (PR 109) were already in style. The .astrapack exports st
   (15 wares, 20 powers, phone), monkeys PC and phone. Not seen on a real phone yet.
 ## Star pictures on the star map and Stars tab (2026-12-06)
 Thomas: "no icons are showed for star powers". The star map (MenuScreens.show_constellation) and the adventure setup Stars tab drew a plain star for every node. Now `MenuScreens.star_picture(node)` finds the picture of the node's first power with one (ArtFolder "powers"), NodeButton.picture draws it inside the orb as a disc (dimmed while locked), and the Stars tab rows show it at 56 px (StarPicture). Nodes without a picture keep the drawn star. Today 408 of 876 star powers have a picture (none in the Astralab packs); the overhaul repaints all of them as their powers are rewritten. Tests: tests/suites/star_pictures.gd.
+
+## Keyword icons for every pack keyword and simpler card wording (2026-12-06, thread "Match the Path of Champions look and feel")
+- Thomas asked whether any keyword had no icon: 87 pack keywords (59 Worlds Beyond, 28 Astralab) showed none. Each now
+  has its own icon (OpenAI low quality, 91 pictures with retries, $2.29 logged in the spend log; one symbol per keyword
+  in tools/art/pack_keyword_icons.py). tests/test_keyword_icons.py checks every keyword of every bundled pack has an
+  icon, that no two share a symbol or a picture, and that no icon file is left over.
+- Thomas: "make the wording on cards simple as possible". tools/card_wording.py (rules R1-R4, see CLAUDE.md) fixed 163
+  texts by itself: 90 cards no longer repeat their keywords in the text (the keyword line and icons show them;
+  keyword-only units now have no rules text, like equipment), every trigger uses one wording ("When summoned:",
+  "When I attack:", set in bold on the card), 5 "Whenever"s. 81 long texts were shortened by hand (tools/card_wording_rewrites.json; champions and
+  their level-ups, boss powers, a few relics and powers), meaning kept. 5 stay over the limit on purpose (LONG_OK).
+  Star powers were left alone for the gameplay overhaul. tests/test_card_wording.py runs the check in CI.

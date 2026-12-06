@@ -12,7 +12,7 @@
         "herald"
       ],
       "abilities": [],
-      "text": "Herald.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 40
@@ -30,7 +30,7 @@
         "warcry"
       ],
       "abilities": [],
-      "text": "Herald. Warcry.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 45
@@ -70,7 +70,7 @@
         "echo_of_legend"
       ],
       "abilities": [],
-      "text": "Echo of Legend.",
+      "text": "",
       "art": {
         "motif": "moon",
         "hue": 48
@@ -88,7 +88,7 @@
         "echo_of_legend"
       ],
       "abilities": [],
-      "text": "Tough. Echo of Legend.",
+      "text": "",
       "art": {
         "motif": "eye",
         "hue": 52
@@ -105,7 +105,7 @@
         "mantle"
       ],
       "abilities": [],
-      "text": "Mantle.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 210
@@ -123,7 +123,7 @@
         "mantle"
       ],
       "abilities": [],
-      "text": "Challenger. Mantle.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 215
@@ -140,7 +140,7 @@
         "warcry"
       ],
       "abilities": [],
-      "text": "Warcry.",
+      "text": "",
       "art": {
         "motif": "banner",
         "hue": 15
@@ -158,7 +158,7 @@
         "warcry"
       ],
       "abilities": [],
-      "text": "Quick Attack. Warcry.",
+      "text": "",
       "art": {
         "motif": "claw",
         "hue": 20
@@ -175,7 +175,7 @@
         "martyr"
       ],
       "abilities": [],
-      "text": "Martyr.",
+      "text": "",
       "art": {
         "motif": "lantern",
         "hue": 35
@@ -193,7 +193,7 @@
         "martyr"
       ],
       "abilities": [],
-      "text": "Challenger. Martyr.",
+      "text": "",
       "art": {
         "motif": "lantern",
         "hue": 30
@@ -210,7 +210,7 @@
         "inspire"
       ],
       "abilities": [],
-      "text": "Inspire.",
+      "text": "",
       "art": {
         "motif": "flame",
         "hue": 42
@@ -240,7 +240,7 @@
           ]
         }
       ],
-      "text": "Inspire. When summoned, grant your other allies +1|+0 this round.",
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
       "art": {
         "motif": "banner",
         "hue": 38
@@ -257,7 +257,7 @@
         "ascendant"
       ],
       "abilities": [],
-      "text": "Ascendant.",
+      "text": "",
       "art": {
         "motif": "sun",
         "hue": 230
@@ -275,7 +275,7 @@
         "ascendant"
       ],
       "abilities": [],
-      "text": "Spellshield. Ascendant.",
+      "text": "",
       "art": {
         "motif": "sun",
         "hue": 50
@@ -292,7 +292,7 @@
         "afterimage"
       ],
       "abilities": [],
-      "text": "Afterimage.",
+      "text": "",
       "art": {
         "motif": "mirror",
         "hue": 260
@@ -310,7 +310,7 @@
         "afterimage"
       ],
       "abilities": [],
-      "text": "Quick Attack. Afterimage.",
+      "text": "",
       "art": {
         "motif": "blade",
         "hue": 250
@@ -355,7 +355,7 @@
         "brimming"
       ],
       "abilities": [],
-      "text": "Brimming.",
+      "text": "",
       "art": {
         "motif": "eye",
         "hue": 60
@@ -383,7 +383,7 @@
           ]
         }
       ],
-      "text": "Tough. Brimming. When summoned, draw 1.",
+      "text": "When summoned: Draw 1.",
       "art": {
         "motif": "maw",
         "hue": 65
@@ -400,7 +400,7 @@
         "undertow"
       ],
       "abilities": [],
-      "text": "Undertow.",
+      "text": "",
       "art": {
         "motif": "wave",
         "hue": 195
@@ -418,7 +418,7 @@
         "tough"
       ],
       "abilities": [],
-      "text": "Undertow. Tough.",
+      "text": "",
       "art": {
         "motif": "wave",
         "hue": 200
@@ -435,7 +435,7 @@
         "grudge"
       ],
       "abilities": [],
-      "text": "Grudge.",
+      "text": "",
       "art": {
         "motif": "blade",
         "hue": 0
@@ -453,7 +453,7 @@
         "grudge"
       ],
       "abilities": [],
-      "text": "Tough. Grudge.",
+      "text": "",
       "art": {
         "motif": "crown",
         "hue": 5
@@ -470,7 +470,7 @@
         "momentum"
       ],
       "abilities": [],
-      "text": "Momentum.",
+      "text": "",
       "art": {
         "motif": "horns",
         "hue": 28
@@ -488,7 +488,7 @@
         "momentum"
       ],
       "abilities": [],
-      "text": "Overwhelm. Momentum.",
+      "text": "",
       "art": {
         "motif": "horns",
         "hue": 190
@@ -564,7 +564,7 @@
         "scavenger"
       ],
       "abilities": [],
-      "text": "Elusive. Scavenger.",
+      "text": "",
       "art": {
         "motif": "claw",
         "hue": 280
@@ -581,7 +581,7 @@
         "scavenger"
       ],
       "abilities": [],
-      "text": "Scavenger.",
+      "text": "",
       "art": {
         "motif": "skull",
         "hue": 285
@@ -598,7 +598,7 @@
         "omen"
       ],
       "abilities": [],
-      "text": "Omen.",
+      "text": "",
       "art": {
         "motif": "eye",
         "hue": 270
@@ -616,7 +616,7 @@
         "spellbound"
       ],
       "abilities": [],
-      "text": "Omen. Spellbound.",
+      "text": "",
       "art": {
         "motif": "eye",
         "hue": 240
@@ -633,7 +633,7 @@
         "spellbound"
       ],
       "abilities": [],
-      "text": "Spellbound.",
+      "text": "",
       "art": {
         "motif": "spiral",
         "hue": 220
@@ -660,7 +660,7 @@
           ]
         }
       ],
-      "text": "Spellbound. When summoned, create a Spark in hand.",
+      "text": "When summoned: Create a Spark in hand.",
       "art": {
         "motif": "spiral",
         "hue": 225

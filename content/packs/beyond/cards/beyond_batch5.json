@@ -379,7 +379,7 @@
           ]
         }
       ],
-      "text": "When I die, grant the strongest ally Deathless.",
+      "text": "When I die: Grant the strongest ally Deathless.",
       "art": {
         "motif": "spiral",
         "hue": 150
@@ -696,7 +696,7 @@
           ]
         }
       ],
-      "text": "When summoned: I get +1|+0 for every 2 Scarabs reborn this game (up to +5). When I die, I dig back into your deck (a Scarab is reborn).",
+      "text": "When summoned: +1|+0 per 2 Scarabs reborn this game (max +5). When I die: I go back into your deck (a Scarab is reborn).",
       "art": {
         "motif": "moon",
         "hue": 175

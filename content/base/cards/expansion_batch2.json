@@ -999,7 +999,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Thistlings. When I attack, grant all other allies +1|+1 this round. Level up: 14 Thistlings called.",
+      "text": "Round Start: Summon 2 Thistlings. When I attack: Grant all other allies +1|+1 this round. Level up: 14 Thistlings called.",
       "champion": true,
       "token": true,
       "art": {

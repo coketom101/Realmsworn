@@ -2157,7 +2157,7 @@
       "rarity": "legendary",
       "archetype": "draw",
       "universal": true,
-      "text": "Round Start: Reduce the cost of the costliest card in your hand by 2. Round End: Heal the enemy Nexus 3. (You can hold only one Pact.)",
+      "text": "Round Start: The costliest card in your hand costs 2 less. Round End: Heal the enemy Nexus 3. (Only one Pact at a time.)",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2407,7 +2407,7 @@
       "rarity": "legendary",
       "archetype": "pickpocket",
       "universal": true,
-      "text": "Round Start from round 3: Filch 1 from the top of the enemy deck. When you steal a card or unit, grant your allies +2|+0 this round. Once per round.",
+      "text": "Round Start from round 3: Filch the enemy's top card. When you steal, allies get +2|+0 this round (once a round).",
       "abilities": [
         {
           "trigger": "round_start",

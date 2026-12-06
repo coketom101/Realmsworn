@@ -7,7 +7,7 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Grant an ally +3|+3. Take the Debt of Blood (Round Start: pay 1 from your Nexus; repaid when an ally kills).",
+      "text": "Grant an ally +3|+3. Take the Debt of Blood (Round Start: Pay 1 from your Nexus; repaid when an ally kills).",
       "effects": [
         {
           "op": "buff",
@@ -91,7 +91,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Draw 3. Take the Debt of Hunger (Round Start: discard your cheapest card; repaid when you play 3 cards in a round).",
+      "text": "Draw 3. Take the Debt of Hunger (Round Start: Discard your cheapest card; repaid when you play 3 cards in a round).",
       "effects": [
         {
           "op": "draw",
@@ -159,7 +159,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant all allies +0|+3. Take the Debt of Stone (Round End: deal 1 to your weakest ally; repaid when an ally blocks).",
+      "text": "Grant all allies +0|+3. Take the Debt of Stone (Round End: Deal 1 to your weakest ally; repaid when an ally blocks).",
       "effects": [
         {
           "op": "buff",
@@ -693,7 +693,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +2|+1 this round for each Debt you owe. If you owe none, create a random Pact in hand; it costs 3 less. When you repay a Debt, heal your Nexus 3. Level up: keep 5 Oaths.",
+      "text": "Round Start: +2|+1 this round per Debt you owe; with none, create a random Pact that costs 3 less. When you repay a Debt, heal your Nexus 3. Level up: keep 5 Oaths.",
       "champion": true,
       "token": true,
       "art": {
@@ -2751,7 +2751,7 @@
           ]
         }
       ],
-      "text": "When any other unit with a keyword I don't know dies, I learn it for this adventure. When summoned: I have every keyword I've learned. Round Start: Your other allies have one of my learned keywords (at random) this round.",
+      "text": "I learn the keywords of units that die (this adventure). When summoned: I have all learned keywords. Round Start: Other allies get one of them at random this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -5589,7 +5589,7 @@
           ]
         }
       ],
-      "text": "When any other unit with a keyword I don't know dies, I learn it for this adventure. When summoned: I have every keyword I've learned. Round Start: Grant me +1|+1 this round for each lesson beyond 2. Level up: 5 lessons.",
+      "text": "I learn the keywords of units that die (this adventure). When summoned: I have all learned keywords. Round Start: +1|+1 this round per lesson past 2. Level up: 5 lessons.",
       "champion": true,
       "token": true,
       "level_up": {

@@ -275,7 +275,7 @@
           ]
         }
       ],
-      "text": "When I die, draw 1.",
+      "text": "When I die: Draw 1.",
       "art": {
         "motif": "moon",
         "hue": 220
@@ -308,7 +308,7 @@
           ]
         }
       ],
-      "text": "When I die, deal 1 to the enemy Nexus and to the weakest enemy.",
+      "text": "When I die: Deal 1 to the enemy Nexus and to the weakest enemy.",
       "art": {
         "motif": "moon",
         "hue": 215
@@ -502,7 +502,7 @@
           ]
         }
       ],
-      "text": "Round Start: hold a Seance: the last ally that died returns as an Ephemeral ghost (it stays dead, so it can come back again). Level up: 4 ghosts have come back.",
+      "text": "Round Start: Hold a Seance: the last ally that died returns as an Ephemeral ghost (it stays dead, so it can come back again). Level up: 4 ghosts have come back.",
       "champion": true,
       "level_up": {
         "counter": "ghosts",
@@ -691,7 +691,7 @@
           ]
         }
       ],
-      "text": "When I die, add 2 Spare Parts.",
+      "text": "When I die: Add 2 Spare Parts.",
       "art": {
         "motif": "gear",
         "hue": 120

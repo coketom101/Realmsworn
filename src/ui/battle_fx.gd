@@ -17,6 +17,10 @@ const HIT_STOP = 0.07       # seconds the action freezes
 const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
 const ROUND_BANNER = 1.3    # seconds the round banner stays up
 const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target
+const PILE_SHOWN = 3        # card faces shown when cards are discarded, burned or shuffled in (the count says the rest)
+# What a unit that changes sides or stats says over itself: engine fx "turn" how -> [words, colour]
+const TURN_WORDS = {"seize": ["SEIZED", [1.0, 0.5, 0.85]], "cross": ["CROSSES OVER", [0.75, 0.9, 1.0]],
+	"home": ["GOES HOME", [0.75, 0.9, 1.0]], "invert": ["INVERTED", [0.8, 0.6, 1.0]]}
 const ZAP_MAX = 12          # at most this many such bolts in one move (a board-wide burn shows a dozen, not fifty)
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
@@ -132,7 +136,7 @@ static func plan(before, after, events, level):
 				continue
 			# launched as the strike before it lands (or once the spell has been seen)
 			var launch = (n - 1) * STRIKE_GAP + LUNGE_IN if n > 0 else after_cast
-			var z = {"anim": "zap", "at": launch, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else "hurt"}
+			var z = {"anim": "zap", "at": launch, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
 			if typeof(key) == TYPE_STRING:
 				z["nexus"] = int(key.substr(5))
 				if e.get("t") == "wyrm":
@@ -172,26 +176,67 @@ static func plan(before, after, events, level):
 		n += 1
 	var struck = n * STRIKE_GAP + (LUNGE_IN if full else 0.0)
 	out.append_array(zaps)
+	# units leaving the board without dying, or changing sides or shape (engine fx "gone", "capture", "turn")
+	var gone = {}
+	var marks = {}
+	for e in events:
+		match e.get("t"):
+			"gone":
+				gone[e["uid"]] = {"how": str(e["how"])}
+			"capture":
+				gone[e["uid"]] = {"how": "capture", "by": e.get("by", -1)}
+			"turn":
+				marks[e["uid"]] = str(e["how"])
+	for uid in marks:
+		if after["units"].has(uid) and TURN_WORDS.has(marks[uid]):
+			var tw = TURN_WORDS[marks[uid]]
+			out.append({"anim": "tag", "at": zap_land.get(uid, struck if n > 0 else after_cast) + 0.05, "uid": uid, "text": tw[0], "colour": tw[1]})
+	# a unit that became another card (Petrify, a stance swap...) without levelling up says so
+	var levelling = {}
+	for e in events:
+		if e.get("t") == "level_up":
+			levelling[e["uid"]] = true
+	for uid in after["units"]:
+		if before["units"].has(uid) and not levelling.has(uid) and not marks.has(uid) \
+				and _base_card(before["units"][uid]["card"]) != _base_card(after["units"][uid]["card"]):
+			out.append({"anim": "tag", "at": zap_land.get(uid, after_cast) + 0.05, "uid": uid, "text": "TRANSFORMED", "colour": [0.7, 0.85, 1.0]})
+	# cards discarded, burned off the top of a deck or shuffled into the enemy's: a few card faces at that deck
+	var piles = {}
+	for e in events:
+		if e.get("t") == "cards":
+			var pk = "%s:%d" % [e["how"], int(e["p"])]
+			if not piles.has(pk):
+				piles[pk] = {"anim": "pile", "at": max(after_cast, struck if n > 0 else 0.0) + 0.05 + piles.size() * 0.3, "how": str(e["how"]), "side": int(e["p"]), "cards": [], "n": 0}
+			piles[pk]["n"] += 1
+			if piles[pk]["cards"].size() < PILE_SHOWN:
+				piles[pk]["cards"].append(str(e.get("card", "")))
+	out.append_array(piles.values())
 	# units: damage, healing, deaths and arrivals
 	for uid in after["units"]:
 		var now = after["units"][uid]
 		if before["units"].has(uid):
 			var was = before["units"][uid]["health"]
+			# Health that moves with a stat change (Invert, a transform, a debuff) is not damage or healing: the chips say it
+			var wound = _wound(now) - _wound(before["units"][uid]) if now.has("max") and before["units"][uid].has("max") else was - now["health"]
 			if landed.has(uid):
 				_strike_steps(out, "hit", "heal", "uid", uid, was, now["health"], landed[uid], struck, full)
-			elif now["health"] < was:
+			elif now["health"] < was and wound > 0:
 				var dmg = was - now["health"]
 				out.append({"anim": "hit", "at": impact.get(uid, zap_land.get(uid, after_cast)), "uid": uid, "amount": dmg, "shake": full,
 					"size": hit_size(dmg), "from": was, "to": now["health"], "stop": full and dmg >= HIT_STOP_MIN})
-			elif now["health"] > was:
+			elif now["health"] > was and wound < 0:
 				out.append({"anim": "heal", "at": after_cast, "uid": uid, "amount": now["health"] - was, "from": was, "to": now["health"]})
 		else:
 			out.append({"anim": "summon", "at": 0.0, "uid": uid, "side": now["side"], "fly": full, "card": now["card"]})
 	for uid in before["units"]:
 		if not after["units"].has(uid):
 			var was = before["units"][uid]
-			out.append({"anim": "death", "at": impact.get(uid, zap_land.get(uid, struck if n > 0 else after_cast)) + 0.08, "uid": uid,
-				"side": was["side"], "card": was["card"], "fall": full})
+			var death = {"anim": "death", "at": impact.get(uid, zap_land.get(uid, struck if n > 0 else after_cast)) + 0.08, "uid": uid,
+				"side": was["side"], "card": was["card"], "fall": full}
+			if gone.has(uid):
+				# recalled to hand, captured by a unit, obliterated: it leaves its own way, not as a death
+				death.merge(gone[uid], true)
+			out.append(death)
 	# survivors stay where they were until the dead have faded, then slide to their new places
 	var settle = 0.0
 	for st in out:
@@ -262,6 +307,14 @@ static func plan(before, after, events, level):
 	if not grown.is_empty():
 		out = out.filter(func(st): return not (st["anim"] == "heal" and grown.has(st.get("uid", -1)) and int(st["amount"]) <= grown[st["uid"]]))
 	return out
+
+# Damage a unit carries: its maximum Health less its Health now.
+static func _wound(u) -> int:
+	return int(u.get("max", 0)) - int(u.get("health", 0))
+
+# A card id without its hand mods ("~...") and items ("@..."): two forms of one card compare equal.
+static func _base_card(id) -> String:
+	return str(id).get_slice("~", 0).get_slice("@", 0)
 
 # Strike by strike: one hit per strike that lands, each taking the number from where the last one left it,
 # then whatever else changed it (Overwhelm spill, Last Breath, healing) lands once the fighting is over.
@@ -385,6 +438,23 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		if s["anim"] == "death" and old_rects.has(s["uid"]) and make_card.is_valid():
 			var r = old_rects[s["uid"]]
 			var ghost = make_card.call(s["card"], r.size)
+			var how = str(s.get("how", ""))
+			if how != "":
+				# recalled, captured or obliterated: it says so and leaves its own way
+				var words = {"recall": "RECALLED", "capture": "CAPTURED", "obliterate": "OBLITERATED"}
+				var col = {"recall": Color(0.6, 0.85, 1.0), "capture": Color(1.0, 0.55, 0.85), "obliterate": Color(0.85, 0.5, 1.0)}.get(how, Color.WHITE)
+				Juice.tag(layer, r, words.get(how, how.to_upper()), null, col, float(s["at"]), true)
+				if ghost != null:
+					var to = r.get_center() + Vector2(0, 170 if s["side"] == 0 else -170)   # back to its owner's hand
+					if how == "capture":
+						var hw = widgets.get(s.get("by", -1))
+						to = _center_of(hw) if is_instance_valid(hw) else old_rects.get(s.get("by", -1), r).get_center()
+						Juice.ring(layer, to, col, float(s["at"]) + 0.3, 1.0)
+					_vanish(layer, ghost, r, how, to, float(s["at"]))
+					ghosts[s["uid"]] = ghost
+				if how == "obliterate" and flashes:
+					Juice.shatter(layer, r, col, float(s["at"]) + 0.06, int(s["uid"]), 1.5)
+				continue
 			if ghost != null:
 				_fall(layer, ghost, r, s.get("fall", false), float(s["at"]))
 				ghosts[s["uid"]] = ghost
@@ -420,6 +490,14 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_lunge(w, to, at, ghost)
 					if s.get("trail", false):
 						Juice.streak(layer, _center_of(w), to, at, col)
+			"tag":
+				var w = widgets.get(s["uid"])
+				if is_instance_valid(w):
+					var c = Color(s["colour"][0], s["colour"][1], s["colour"][2])
+					Juice.tag(layer, w, s["text"], null, c, at, true)
+					Juice.ring(layer, _center_of(w), c, at, 1.2)
+			"pile":
+				_pile(layer, s, more.get("deck", []), center, make_card, at)
 			"zap":
 				var to = _target_point(s, widgets, old_rects, orbs)
 				var src = s.get("src", -1)
@@ -739,6 +817,79 @@ static func _lunge(w, to, at, stay = false):
 		return
 	t.tween_property(w, "position", home, LUNGE_OUT).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func(): w.z_index = 0)
+
+# A unit leaving without dying: recalled (it slides back towards its owner's hand), captured (it is pulled into its
+# captor) or obliterated (it flares and is gone, without falling).
+static func _vanish(layer, ghost, rect, how, to, at):
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(ghost)
+	ghost.global_position = rect.position
+	ghost.size = rect.size
+	ghost.pivot_offset = rect.size / 2
+	var t = _tween(ghost)
+	t.tween_interval(at)
+	if how == "obliterate":
+		t.tween_property(ghost, "modulate", Color(2.2, 1.4, 2.4, 1.0), 0.08)
+		t.set_parallel(true)
+		t.tween_property(ghost, "modulate", Color(1.0, 0.6, 1.0, 0.0), 0.3).set_delay(0.08)
+		t.tween_property(ghost, "scale", Vector2(1.15, 1.15), 0.3).set_delay(0.08)
+	else:
+		var end = ghost.position + (to - rect.get_center())
+		var shrink = Vector2(0.2, 0.2) if how == "capture" else Vector2(0.55, 0.55)
+		t.tween_property(ghost, "modulate", Color(1.3, 1.3, 1.6, 1.0), 0.08)
+		t.set_parallel(true)
+		t.tween_property(ghost, "position", end, 0.4).set_delay(0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_property(ghost, "scale", shrink, 0.4).set_delay(0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_property(ghost, "modulate:a", 0.0, 0.2).set_delay(0.3)
+	t.chain().tween_callback(ghost.queue_free)
+
+# Cards discarded, burned off a deck (mill) or shuffled into the enemy's deck: up to PILE_SHOWN small card faces
+# at that side's deck pile (discards rise from that side's hand), and a word with the count.
+static func _pile(layer, s, decks, center, make_card, at):
+	var side = int(s["side"])
+	var pile = decks[side] if side < decks.size() and decks[side] is Rect2 and decks[side].size != Vector2.ZERO else Rect2()
+	var home = pile.get_center() if pile.size != Vector2.ZERO else center + Vector2(300, 220 if side == 0 else -220)
+	if s["how"] == "discard":
+		home = center + Vector2(0, 260 if side == 0 else -260)
+	var words = {"discard": "DISCARDED", "mill": "BURNED", "shuffle": "SHUFFLED IN"}
+	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "shuffle": Color(0.8, 0.6, 1.0)}.get(s["how"], Color.WHITE)
+	var text = words.get(s["how"], "") + ("" if int(s["n"]) <= 1 else " x%d" % int(s["n"]))
+	Juice.callout(layer, text, home + Vector2(0, -90 if side == 0 else 90), at, col, 26, true, "", 0.5)
+	if not make_card.is_valid():
+		return
+	var k = 0
+	for id in s["cards"]:
+		var card = make_card.call(id, Vector2(84, 118))
+		if card == null:
+			continue
+		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(card)
+		card.pivot_offset = card.size / 2
+		var spread = Vector2((k - (s["cards"].size() - 1) / 2.0) * 70.0, 0)
+		var shown = home + spread - card.size / 2 + Vector2(0, -40 if side == 0 else 40)
+		var start = shown if s["how"] != "shuffle" else center + spread - card.size / 2
+		card.global_position = start
+		card.modulate.a = 0.0
+		card.rotation_degrees = (k - 1) * 6.0
+		var t = _tween(card)
+		t.tween_interval(at + k * 0.08)
+		t.tween_property(card, "modulate:a", 1.0, 0.12)
+		if s["how"] == "shuffle":
+			# flies into the deck and is lost among its cards
+			t.tween_interval(0.25)
+			t.set_parallel(true)
+			t.chain().tween_property(card, "global_position", pile.get_center() - card.size / 2 if pile.size != Vector2.ZERO else home - card.size / 2, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			t.tween_property(card, "scale", Vector2(0.5, 0.5), 0.35)
+			t.tween_property(card, "modulate:a", 0.0, 0.15).set_delay(0.2)
+		else:
+			# shown for a moment, then it burns away
+			t.tween_interval(0.45)
+			t.tween_property(card, "modulate", Color(2.0, 0.8, 0.4, 1.0), 0.08)
+			t.tween_property(card, "modulate", Color(0.5, 0.2, 0.1, 0.0), 0.3)
+			if flashes:
+				Juice.shatter(layer, Rect2(shown, card.size), col, at + k * 0.08 + 0.65, 900 + k, 0.6)
+		t.chain().tween_callback(card.queue_free)
+		k += 1
 
 # A Volley blade's card dims as the blade leaves it (it vanishes for good when it dies).
 static func _launch_fade(w, at):

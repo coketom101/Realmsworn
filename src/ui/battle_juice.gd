@@ -53,7 +53,7 @@ static func extra(before, after, events, full, out, timing):
 	for st in out:
 		if st["anim"] == "level_up":
 			levelled[st["uid"]] = true
-		elif st["anim"] == "death":
+		elif st["anim"] == "death" and not st.has("how"):   # recalled or captured units did not die
 			deaths[st["uid"]] = float(st["at"])
 	# stat changes, keywords and statuses on units that were already there
 	for uid in after["units"]:
@@ -150,7 +150,7 @@ static func bolt_kind(steps, uid) -> String:
 	return kind
 
 static func duration_of(anim) -> float:
-	return {"finisher": 1.7, "flawless": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5}.get(anim, 0.5)
+	return {"finisher": 1.7, "flawless": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -465,7 +465,7 @@ static func tag(layer, w, text, icon, color, at, punch, slot = 0):
 	p.color = color
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.size = Vector2(max(110.0, 26.0 + 9.5 * text.length() + (24.0 if icon != null else 0.0)), 30)
-	var top = w.get_global_rect()
+	var top = w if w is Rect2 else w.get_global_rect()   # a widget, or where a unit that has gone stood
 	p.position = _local(layer, Vector2(top.get_center().x, top.position.y + 6 + slot * 32)) - Vector2(p.size.x / 2, 0)
 	p.pivot_offset = p.size / 2
 	p.modulate.a = 0.0

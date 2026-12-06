@@ -101,7 +101,11 @@ static func build(relic, rank, rules) -> Dictionary:
 	if changes.is_empty():
 		var fb = rules.get("fallback", [])
 		var bonus = fb[clamp(int(rank) - 1, 0, fb.size() - 1)] if not fb.is_empty() else {}
-		r["start_bonus"] = bonus.duplicate(true)
+		# A relic that already has a start bonus (run-shaping relics) keeps it and adds the rank's bonus.
+		var sb = relic.get("start_bonus", {}).duplicate(true)
+		for k in bonus:
+			sb[k] = int(sb.get(k, 0)) + int(bonus[k])
+		r["start_bonus"] = sb
 		r["text"] = relic.get("text", "") + _bonus_text(bonus)
 	else:
 		r["text"] = _rewrite_text(relic.get("text", ""), changes)

@@ -25,7 +25,7 @@
       "id": "base:relic_brood_jar",
       "name": "Brood Jar",
       "rarity": "common",
-      "text": "The first ally you summon each battle gets Brood 1.",
+      "text": "When you summon an ally that costs 2 or less, grant it Brood 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -37,9 +37,17 @@
               "amount": 1
             }
           ],
-          "restriction": {
-            "per_game": 1
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
         }
       ],
       "archetype": "brood"
@@ -48,7 +56,7 @@
       "id": "base:relic_order_charter",
       "name": "Order Charter",
       "rarity": "common",
-      "text": "The first ally you summon each battle gets Legacy.",
+      "text": "When you summon a champion, grant it Legacy and +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -58,11 +66,20 @@
               "target": "event_unit",
               "keyword": "legacy",
               "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
-          "restriction": {
-            "per_game": 1
-          }
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
         }
       ],
       "archetype": "legacy"

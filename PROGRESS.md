@@ -2365,3 +2365,27 @@ the first test are kept). Measured here, same checks and 0 failures before and a
 tests, 9 minutes). The three parts stay (they finish in 3 minutes side by side); the memory guard now warns from
 3 GB and stops from 6 GB. A frame between tests was tried first and dropped: it also runs every deferred call the
 UIs queued, which changed what two tests saw.
+## Overhaul relics: ~300 new, 30 legendaries, 24 dull relics rewritten (2026-12-06, gameplay overhaul Phase 2)
+Thomas: relics should grant keywords and twist how keywords work, follow the inspiration game's relic philosophy
+(common = small edge, rare = repeating effect, epic = build-around through the champion, synergy-gated offers), add
+game-breaking legendaries for Nightmares, and upgrade the dull ones. Built by tools/relics_batch2.py from the design
+tables in tools/relic_designs/ (base.py, exp1.py, beyond.py, astra.py, upgrades.py; helpers in dsl.py).
+- 300 new universal relics, split by Thomas's pack rule: base 85 (75 + the 10 for Studio Champions, which is not a
+  bundled pack), Expansion 1 50, Worlds Beyond 105 (17 per set + 3 pack-wide), each Astralab pack 20 (game only, no
+  .astrapack export). Rarities: 74 common, 113 rare, 83 epic, 30 legendary. Files: `<pack>/relics/relics_batch2.json`.
+- About a quarter give or twist keywords with op keyword_rule (Corrupted/Wither/Frostbite/Stun/Impact/Gloom and more);
+  pack-keyword relics carry `requires` (2-3 cards with that keyword in the deck) so they are only offered to decks
+  that use them, and every relic names a `synergy` bucket tag that raises its offer weight.
+- Legendaries drop only from Nightmare final bosses and secret bosses (a choice of 3 after the boss's own reward) and
+  the Weekly Cache's new top tier (450 embers; economy.json, Vault.DEFAULTS). One per champion (Phase 1 rule).
+- 24 of the 57 old universal relics that did one small thing were rewritten in place (guarded by their old text).
+  Old tests that read Rime Pin, Briar Bracer and the Whetstone rank fallback were moved to the new texts.
+- Engine: `you_heal` now carries the healing done as event_amount; relic `start_bonus` rerolls/revives apply at run
+  start; relic `after_win` is paid like a power's; the validator accepts relic start_bonus.
+- No per-round caps except on triggered draws (tools/uncap_pass.py --check: 0). Card wording check: 0 problems.
+- Tests: tests/suites/relics_batch2.gd (counts per pack, validator, universal pool, legendary offers only at
+  Nightmare/secret bosses and the cache, requires gates, three keyword-twist relics by number, and every new or
+  rewritten relic in a 7-round AI battle: no engine error, 290 of 324 fire; the quiet ones need a champion, landmark,
+  subtype or keyword the test deck did not draw).
+- Art: looks in tools/art/relic_looks.json (base, Expansion 1) and tools/art/themed_looks/<set>.json "relics"
+  (Worlds Beyond, Astralab); pictures follow in a second PR.

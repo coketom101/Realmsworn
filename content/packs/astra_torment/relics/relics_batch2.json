@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_torment:relic_iron_thorn_crown",
+      "name": "Iron Thorn Crown",
+      "rarity": "common",
+      "archetype": "spite",
+      "universal": true,
+      "text": "When you summon a champion, grant it Spite.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_torment:spite",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_widows_ledger",
+      "name": "Widow's Ledger",
+      "rarity": "common",
+      "archetype": "despair",
+      "universal": true,
+      "text": "Game Start: Your opponent discards a random card.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "side": "enemy",
+              "pick": "random"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_hex_pouch",
+      "name": "Hex Pouch",
+      "rarity": "common",
+      "archetype": "hexcraft",
+      "universal": true,
+      "text": "Game Start: Create an Evil Eye in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_torment:evil_eye"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_puppeteers_cross",
+      "name": "Puppeteer's Cross",
+      "rarity": "common",
+      "archetype": "strings",
+      "universal": true,
+      "text": "When you summon a champion, grant it Strings.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_torment:strings",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_headsmans_block",
+      "name": "Headsman's Block",
+      "rarity": "common",
+      "archetype": "execute",
+      "universal": true,
+      "text": "Round End: Kill each enemy with 1 Health or less.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_cracked_mirror",
+      "name": "Cracked Mirror",
+      "rarity": "common",
+      "archetype": "spite",
+      "universal": true,
+      "text": "When your Nexus takes damage, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_tormentors_quill",
+      "name": "Tormentor's Quill",
+      "rarity": "rare",
+      "archetype": "torment",
+      "universal": true,
+      "text": "When your opponent draws a card, deal 1 to their Nexus.",
+      "abilities": [
+        {
+          "trigger": "enemy_draws",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:torment_keyword",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_witchs_cauldron",
+      "name": "Witch's Cauldron",
+      "rarity": "rare",
+      "archetype": "hexcraft",
+      "universal": true,
+      "text": "Round Start: Plant a Hex among the top 6 cards of your opponent's deck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_torment:hex",
+              "side": "enemy",
+              "within": 6
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:hexcraft",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_hexfire_brand",
+      "name": "Hexfire Brand",
+      "rarity": "rare",
+      "archetype": "hexcraft",
+      "universal": true,
+      "text": "When a Hex you planted goes off, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:hexcraft",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_sorrow_bell",
+      "name": "Sorrow Bell",
+      "rarity": "rare",
+      "archetype": "despair",
+      "universal": true,
+      "text": "When your opponent discards a card, deal 1 to their Nexus.",
+      "abilities": [
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:despair",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_gibbet_chain",
+      "name": "Gibbet Chain",
+      "rarity": "rare",
+      "archetype": "removal",
+      "universal": true,
+      "text": "Round Start: Grant the weakest enemy Vulnerable this round and deal 1 to it.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_bloodied_scepter",
+      "name": "Bloodied Scepter",
+      "rarity": "rare",
+      "archetype": "removal",
+      "universal": true,
+      "text": "When an enemy dies, heal your Nexus 1 and deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_strings_of_dominion",
+      "name": "Strings of Dominion",
+      "rarity": "epic",
+      "archetype": "strings",
+      "universal": true,
+      "text": "Round Start: Take the weakest enemy follower until Round End.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:strings",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_vengeful_heart",
+      "name": "Vengeful Heart",
+      "rarity": "epic",
+      "archetype": "spite",
+      "universal": true,
+      "text": "When your Nexus takes damage, deal 1 to the enemy Nexus and grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:spite",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_decree_of_despair",
+      "name": "Decree of Despair",
+      "rarity": "epic",
+      "archetype": "despair",
+      "universal": true,
+      "text": "When you summon an ally, your opponent discards their top deck card.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:despair",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_hangmans_cowl",
+      "name": "Hangman's Cowl",
+      "rarity": "epic",
+      "archetype": "execute",
+      "universal": true,
+      "text": "Round End: Kill each enemy with 2 or less Health. Then grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:execute",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_maw_of_ruin",
+      "name": "Maw of Ruin",
+      "rarity": "epic",
+      "archetype": "spells",
+      "universal": true,
+      "text": "Round Start: Deal 2 to your Nexus and draw 1. Your spells deal 1 more damage.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "spells",
+              "rule": "damage",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_eternal_torment",
+      "name": "Crown of Eternal Torment",
+      "rarity": "epic",
+      "archetype": "torment",
+      "universal": true,
+      "text": "When your opponent draws a card, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_draws",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "astra_torment:torment_keyword",
+          "at_least": 1
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_throne_of_thorns",
+      "name": "Throne of Thorns",
+      "rarity": "legendary",
+      "archetype": "despair",
+      "universal": true,
+      "text": "Round Start: Your opponent discards a random card and takes 2 damage.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "side": "enemy",
+              "pick": "random"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:relic_heart_of_the_tyrant",
+      "name": "Heart of the Tyrant",
+      "rarity": "legendary",
+      "archetype": "execute",
+      "universal": true,
+      "text": "Round End: Kill each enemy with 3 or less Health. Heal your Nexus 1 for each.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 3,
+              "per_kill": [
+                {
+                  "op": "heal",
+                  "target": "own_nexus",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -60,7 +60,8 @@ static func value(c, v, ctx, depth = 0) -> int:
 	if v.has("nexus_max"):
 		return c.players[p if v["nexus_max"] == "own" else 1 - p]["max_nexus"]
 	if v.has("event_amount"):
-		# How much the event moved: the damage a Nexus took (nexus_damaged), the healing past full (nexus_overheals).
+		# How much the event moved: the damage a Nexus took (nexus_damaged), the healing past full (nexus_overheals),
+		# the healing done (you_heal).
 		return int(ctx.get("amount", 0))
 	if v.has("mod"):
 		var m = value(c, v["mod"][1], ctx, depth + 1)
@@ -779,7 +780,7 @@ static func _on_target(c, effect, t, ctx, amount):
 				var before = c.players[side]["nexus"]
 				c.heal_nexus(side, amount)
 				if c.players[side]["nexus"] > before and side == p:
-					c.healed(p, -1)
+					c.healed(p, -1, c.players[side]["nexus"] - before)
 			"drain":
 				c.heal_nexus(p, c.damage_nexus(side, amount))
 		return
@@ -802,7 +803,7 @@ static func _on_target(c, effect, t, ctx, amount):
 			var healed = min(u["damage"], max(0, amount))
 			u["damage"] -= healed
 			if healed > 0 and u["owner"] == p:
-				c.healed(p, u["uid"])
+				c.healed(p, u["uid"], healed)
 		"drain":
 			c.heal_nexus(p, c.damage_unit(u, amount, true))
 		"buff":

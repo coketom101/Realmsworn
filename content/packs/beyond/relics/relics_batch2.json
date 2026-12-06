@@ -1,0 +1,3142 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_hull_plating",
+      "name": "Salvaged Hull Plating",
+      "rarity": "common",
+      "archetype": "bulwark",
+      "universal": true,
+      "text": "When you summon a champion, grant it +0|+3.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_tuning_crystal",
+      "name": "Tuning Crystal",
+      "rarity": "common",
+      "archetype": "landmarks",
+      "universal": true,
+      "text": "Game Start: Create a Tuning Shard in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tuning_shard"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:signal",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_mutagen_vial",
+      "name": "Mutagen Vial",
+      "rarity": "common",
+      "archetype": "mutagen",
+      "universal": true,
+      "text": "When you summon a champion, grant it Mutagen.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:mutagen",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_tractor_lens",
+      "name": "Tractor Lens",
+      "rarity": "rare",
+      "archetype": "crush",
+      "universal": true,
+      "text": "Round Start: The weakest enemy gets -1|-0 for good.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:crush",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_spore_censer",
+      "name": "Spore Censer",
+      "rarity": "rare",
+      "archetype": "infest",
+      "universal": true,
+      "text": "Round Start: Infest a random enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:infest",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_hive_beacon",
+      "name": "Hive Beacon",
+      "rarity": "rare",
+      "archetype": "hive",
+      "universal": true,
+      "text": "When you summon an ally with Hive, grant your other allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:hive",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_clone_vat",
+      "name": "Clone Vat",
+      "rarity": "rare",
+      "archetype": "clone",
+      "universal": true,
+      "text": "Round Start: If you have 3 or less allies, summon a Vat-Tender Clone.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:vat_tender_clone"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:clone",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_study_slide",
+      "name": "Specimen Slide",
+      "rarity": "rare",
+      "archetype": "study",
+      "universal": true,
+      "text": "When you create a card, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:study",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_abduction_beam",
+      "name": "Abduction Beam",
+      "rarity": "rare",
+      "archetype": "abduct",
+      "universal": true,
+      "text": "When you summon a champion, grant it Abduct.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:abduct",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:abduct",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_hunger_pit",
+      "name": "Hunger Pit",
+      "rarity": "epic",
+      "archetype": "hunger",
+      "universal": true,
+      "text": "Round End: If you have 2 or more unspent mana, grant your strongest ally +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:hunger",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_ascension_prism",
+      "name": "Ascension Prism",
+      "rarity": "epic",
+      "archetype": "ascended",
+      "universal": true,
+      "text": "Round End: Grant your strongest ally Elusive and +0|+2 if it has 6 or more Power.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "elusive",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:ascended",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_crushing_gauntlet",
+      "name": "Gravity Gauntlet",
+      "rarity": "epic",
+      "archetype": "crush",
+      "universal": true,
+      "text": "Round Start: The strongest enemy gets -2|-0 for good.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:crush",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_signal_mast",
+      "name": "Signal Mast",
+      "rarity": "epic",
+      "archetype": "landmarks",
+      "universal": true,
+      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:signal",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_xeno_codex",
+      "name": "Xeno Codex",
+      "rarity": "epic",
+      "archetype": "study",
+      "universal": true,
+      "text": "Round Start: Create a copy of the strongest enemy in hand. It is Fleeting.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:study",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_starfall_shard",
+      "name": "Starfall Shard",
+      "rarity": "common",
+      "archetype": "burn",
+      "universal": true,
+      "text": "Round Start: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_biolume_lamp",
+      "name": "Biolume Lamp",
+      "rarity": "rare",
+      "archetype": "healing",
+      "universal": true,
+      "text": "Round End: Heal all allies 1 and grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_heart_of_the_ark",
+      "name": "Heart of the Ark",
+      "rarity": "legendary",
+      "archetype": "swarm",
+      "universal": true,
+      "text": "Round Start: Summon an Ark Sentinel, then grant all allies +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ark_sentinel"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_sheath_of_stillness",
+      "name": "Sheath of Stillness",
+      "rarity": "common",
+      "archetype": "iai",
+      "universal": true,
+      "text": "When you summon a champion, grant it Iai.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:iai",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_paper_lantern",
+      "name": "Paper Lantern",
+      "rarity": "common",
+      "archetype": "blossom",
+      "universal": true,
+      "text": "Game Start: Create a Scatter the Petals in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:scatter_the_petals"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:blossom",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_inkstone",
+      "name": "Inkstone",
+      "rarity": "common",
+      "archetype": "spells",
+      "universal": true,
+      "text": "Round Start: If you have 3 or more cards in hand, gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:inked",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_taiko_mallet",
+      "name": "Taiko Mallet",
+      "rarity": "common",
+      "archetype": "drumbeat",
+      "universal": true,
+      "text": "When you summon a champion, grant it 2 Drumbeat.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:drumbeat",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_petal_charm",
+      "name": "Falling Petal Charm",
+      "rarity": "rare",
+      "archetype": "blossom",
+      "universal": true,
+      "text": "When an ally with Blossom dies, deal 1 more to the enemy Nexus and grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:blossom",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_foxfire_lantern",
+      "name": "Foxfire Lantern",
+      "rarity": "rare",
+      "archetype": "foxfire",
+      "universal": true,
+      "text": "Round Start: Light 1 Foxfire on the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:foxfire",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_gale_fan",
+      "name": "Gale Fan",
+      "rarity": "rare",
+      "archetype": "elusive",
+      "universal": true,
+      "text": "When an ally attacks alone, grant it Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "elusive",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_dueling_ribbon",
+      "name": "Dueling Ribbon",
+      "rarity": "rare",
+      "archetype": "duel",
+      "universal": true,
+      "text": "When an ally wins a duel, grant it +1|+1 and draw 1. Once a round.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:duel",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_tea_ceremony_set",
+      "name": "Tea Ceremony Set",
+      "rarity": "rare",
+      "archetype": "serenity",
+      "universal": true,
+      "text": "Round End: If you didn't attack this round, grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:serenity",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_pruning_shears",
+      "name": "Pruning Shears",
+      "rarity": "rare",
+      "archetype": "prune",
+      "universal": true,
+      "text": "Round Start: Prune your weakest ally (deal 1 to it, then grant it +1|+2).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_ally",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:prune",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_ink_brush_of_ages",
+      "name": "Brush of Living Ink",
+      "rarity": "epic",
+      "archetype": "inked",
+      "universal": true,
+      "text": "When you cast a spell, summon an Ink Sketch.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ink_sketch"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:inked",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_war_drum_of_the_isles",
+      "name": "War Drum of the Isles",
+      "rarity": "epic",
+      "archetype": "drumbeat",
+      "universal": true,
+      "text": "Round Start: Grant all allies 1 Drumbeat. Each time an ally gains Drumbeat, it gains 1 more.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "beyond:drumbeat",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:drumbeat",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_kitsune_mask",
+      "name": "Spirit Fox Mask",
+      "rarity": "epic",
+      "archetype": "foxfire",
+      "universal": true,
+      "text": "Game Start: Enemies gain 1 more Foxfire each time. When you summon an ally, light 1 Foxfire on a random enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "beyond:foxfire",
+              "rule": "stacks",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:foxfire",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_iaido_scroll",
+      "name": "Iaido Scroll",
+      "rarity": "epic",
+      "archetype": "iai",
+      "universal": true,
+      "text": "When an ally blocks, deal 2 to the attacker.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:iai",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_moon_shrine_bell",
+      "name": "Moon Shrine Bell",
+      "rarity": "common",
+      "archetype": "healing",
+      "universal": true,
+      "text": "Round End: Heal your Nexus 1. Round Start: Grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_shuriken_belt",
+      "name": "Shuriken Belt",
+      "rarity": "rare",
+      "archetype": "removal",
+      "universal": true,
+      "text": "When you summon an ally, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_moonblade_of_the_tides",
+      "name": "Moonblade of the Tides",
+      "rarity": "legendary",
+      "archetype": "duel",
+      "universal": true,
+      "text": "When an ally attacks, it duels the strongest enemy first.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "strongest_enemy",
+              "fighter": "event_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_student_id_card",
+      "name": "Student ID Card",
+      "rarity": "common",
+      "archetype": "bonded",
+      "universal": true,
+      "text": "When you summon a champion, grant it Bonded.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:bonded",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_hall_pass",
+      "name": "Hall Pass",
+      "rarity": "common",
+      "archetype": "tempo",
+      "universal": true,
+      "text": "Game Start: Create a Quick Pass and a Late Slip in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:quick_pass"
+            },
+            {
+              "op": "create",
+              "card": "beyond:late_slip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_lucky_omamori",
+      "name": "Lucky Charm Pouch",
+      "rarity": "common",
+      "archetype": "champion",
+      "universal": true,
+      "text": "When you summon a champion, grant it +1|+1 and Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_sealing_tags",
+      "name": "Sealing Tags",
+      "rarity": "rare",
+      "archetype": "seal",
+      "universal": true,
+      "text": "When an ally kills a unit, grant it Seal.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:seal",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:seal",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_student_gavel",
+      "name": "Student Council Gavel",
+      "rarity": "rare",
+      "archetype": "council",
+      "universal": true,
+      "text": "When you summon an ally with Council, grant your other allies with Council +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:council"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:council"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:council",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_mecha_toolbox",
+      "name": "Mecha Toolbox",
+      "rarity": "rare",
+      "archetype": "pilot",
+      "universal": true,
+      "text": "When you equip an ally, grant it Pilot.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:pilot",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:pilot",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_rewind_watch",
+      "name": "Rewind Wristwatch",
+      "rarity": "rare",
+      "archetype": "rewind",
+      "universal": true,
+      "text": "When you summon a champion, grant it Rewind.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:rewind",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:rewind",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_detention_slip",
+      "name": "Detention Slip",
+      "rarity": "rare",
+      "archetype": "detention",
+      "universal": true,
+      "text": "Round Start: Give the strongest enemy Detention.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:detention",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_psi_headband",
+      "name": "Psi Headband",
+      "rarity": "rare",
+      "archetype": "psi",
+      "universal": true,
+      "text": "When you summon an ally, the strongest enemy gets -1|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:psi",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_tempo_metronome",
+      "name": "Club Metronome",
+      "rarity": "rare",
+      "archetype": "tempo",
+      "universal": true,
+      "text": "When you play your third card in a round, grant your strongest ally +2|+1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:momentum",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_kindling_matchbox",
+      "name": "Kindling Matchbox",
+      "rarity": "rare",
+      "archetype": "kindle",
+      "universal": true,
+      "text": "Round Start: Create a Fleeting Light Signal in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:light_signal",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:kindle",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_promotion_letter",
+      "name": "Promotion Letter",
+      "rarity": "epic",
+      "archetype": "promote",
+      "universal": true,
+      "text": "When an ally strikes the enemy Nexus, grant it Promote.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:promote",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_friendship_bracelet",
+      "name": "Friendship Bracelet",
+      "rarity": "epic",
+      "archetype": "bonded",
+      "universal": true,
+      "text": "When you summon an ally, if you have a champion on board, grant it and your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:bonded",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_class_rewind_clock",
+      "name": "Classroom Clock",
+      "rarity": "epic",
+      "archetype": "rewind",
+      "universal": true,
+      "text": "When an ally with Rewind dies, refill 1 mana and draw 1. Once a round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:rewind",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_rooftop_wind",
+      "name": "Rooftop Wind",
+      "rarity": "epic",
+      "archetype": "tempo",
+      "universal": true,
+      "text": "When you play your second card in a round, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:momentum",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_festival_fireworks",
+      "name": "Festival Fireworks",
+      "rarity": "common",
+      "archetype": "burn",
+      "universal": true,
+      "text": "Round End: If you played 3 or more cards this round, deal 2 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_ace_of_the_academy",
+      "name": "Ace of the Academy",
+      "rarity": "legendary",
+      "archetype": "champion",
+      "universal": true,
+      "text": "When you play a card, grant your champions +1|+0. Round Start: Grant your champions +0|+2.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_tin_star",
+      "name": "Tin Star",
+      "rarity": "common",
+      "archetype": "quickdraw",
+      "universal": true,
+      "text": "When you summon a champion, grant it Quickdraw and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:quickdraw",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_prospectors_pan",
+      "name": "Prospector's Pan",
+      "rarity": "common",
+      "archetype": "prospect",
+      "universal": true,
+      "text": "Game Start: Create a Gold Nugget in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_saddlebag_tonics",
+      "name": "Saddlebag of Tonics",
+      "rarity": "common",
+      "archetype": "brew",
+      "universal": true,
+      "text": "Game Start: Create a Bitter Tonic and a Fizzy Tonic in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:bitter_tonic"
+            },
+            {
+              "op": "create",
+              "card": "beyond:fizzy_tonic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_bandolier",
+      "name": "Spare Bandolier",
+      "rarity": "rare",
+      "archetype": "rounds",
+      "universal": true,
+      "text": "When you summon an ally, give it 1 Rounds.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:rounds",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_rattler_fang",
+      "name": "Rattler Fang",
+      "rarity": "rare",
+      "archetype": "venom",
+      "universal": true,
+      "text": "Round Start: Give the strongest enemy 1 Venom.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:venom",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_wanted_ledger",
+      "name": "Wanted Ledger",
+      "rarity": "rare",
+      "archetype": "bounty",
+      "universal": true,
+      "text": "Round Start: Post a Bounty on the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:bounty",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_long_fuse",
+      "name": "Long Fuse Spool",
+      "rarity": "rare",
+      "archetype": "fuse",
+      "universal": true,
+      "text": "When you summon an ally with Fuse, grant it +2|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:fuse"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:fuse",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_stampede_bell",
+      "name": "Cattle Bell",
+      "rarity": "rare",
+      "archetype": "stampede",
+      "universal": true,
+      "text": "When an ally attacks, grant your other attacking allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:stampede",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_railroad_spike",
+      "name": "Golden Railroad Spike",
+      "rarity": "rare",
+      "archetype": "rails",
+      "universal": true,
+      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:rails",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_jailers_keys",
+      "name": "Jailer's Keys",
+      "rarity": "epic",
+      "archetype": "lockup",
+      "universal": true,
+      "text": "When you summon an ally, if you have 2 or less allies, it captures the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy",
+              "holder": "event_unit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:lockup",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_gunpowder_keg",
+      "name": "Powder Keg",
+      "rarity": "epic",
+      "archetype": "fuse",
+      "universal": true,
+      "text": "Game Start: Each time an ally gains Fuse, it gains 1 more. Round Start: Give your weakest ally Fuse 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "beyond:fuse",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "beyond:fuse",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:fuse",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_snake_oil",
+      "name": "Snake Oil Tonic",
+      "rarity": "epic",
+      "archetype": "venom",
+      "universal": true,
+      "text": "Game Start: Each time an enemy gains Venom, it gains 1 more. When an ally attacks, give the weakest enemy 1 Venom.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "beyond:venom",
+              "rule": "stacks",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:venom",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_six_shooter",
+      "name": "Pearl-Handled Six-Shooter",
+      "rarity": "epic",
+      "archetype": "quickdraw",
+      "universal": true,
+      "text": "When you summon an ally, deal 1 to the weakest enemy and 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:quickdraw",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_gold_rush_claim",
+      "name": "Gold Rush Claim",
+      "rarity": "epic",
+      "archetype": "prospect",
+      "universal": true,
+      "text": "Round Start: Create a Fleeting Gold Nugget in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:prospect",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_dust_devil",
+      "name": "Dust Devil",
+      "rarity": "common",
+      "archetype": "assault",
+      "universal": true,
+      "text": "Round Start: Grant your weakest ally +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_sheriffs_badge",
+      "name": "Marshal's Badge",
+      "rarity": "rare",
+      "archetype": "removal",
+      "universal": true,
+      "text": "When an ally kills a unit, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_last_train_lantern",
+      "name": "Last Train Lantern",
+      "rarity": "legendary",
+      "archetype": "rounds",
+      "universal": true,
+      "text": "When an ally attacks, give it 2 Rounds. Your Rounds deal 1 more each.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "beyond:rounds",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_magnifier",
+      "name": "Brass Magnifier",
+      "rarity": "common",
+      "archetype": "clue",
+      "universal": true,
+      "text": "When you summon a champion, grant it Clue.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:clue",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_silver_vial",
+      "name": "Silver Vial",
+      "rarity": "common",
+      "archetype": "lockdown",
+      "universal": true,
+      "text": "Game Start: Create a Holy Water in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:holy_water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_wolfsbane_sprig",
+      "name": "Wolfsbane Sprig",
+      "rarity": "common",
+      "archetype": "feral",
+      "universal": true,
+      "text": "When you summon a champion, grant it Feral.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:feral",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_porcelain_doll",
+      "name": "Porcelain Doll",
+      "rarity": "rare",
+      "archetype": "gift",
+      "universal": true,
+      "text": "Round Start: Give the enemy a Cursed Doll.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:gift",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_crow_feather_quill",
+      "name": "Crow-Feather Quill",
+      "rarity": "rare",
+      "archetype": "carrion",
+      "universal": true,
+      "text": "When an enemy dies, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:carrion",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_vigil_candle",
+      "name": "Vigil Candle",
+      "rarity": "rare",
+      "archetype": "vigil",
+      "universal": true,
+      "text": "When an ally blocks, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:vigil",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_banshee_comb",
+      "name": "Banshee Comb",
+      "rarity": "rare",
+      "archetype": "wail",
+      "universal": true,
+      "text": "When an ally with Wail dies, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wail"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:wail",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_censer_of_rites",
+      "name": "Censer of Rites",
+      "rarity": "rare",
+      "archetype": "sanctify",
+      "universal": true,
+      "text": "Round Start: Silence the strongest enemy follower.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy_follower"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:sanctify",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_seance_board",
+      "name": "Spirit Board",
+      "rarity": "rare",
+      "archetype": "seance",
+      "universal": true,
+      "text": "Round Start: If an ally has died this battle, revive your most recently dead ally as Ephemeral.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:seance",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_stitching_kit",
+      "name": "Body Stitcher's Kit",
+      "rarity": "epic",
+      "archetype": "salvage",
+      "universal": true,
+      "text": "When an ally dies, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:salvage",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_vampire_kiss",
+      "name": "Crimson Kiss",
+      "rarity": "epic",
+      "archetype": "embrace",
+      "universal": true,
+      "text": "When an enemy follower dies, if you have 2 or less allies, summon an Ephemeral copy of it.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:embrace",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_full_moon_locket",
+      "name": "Full Moon Locket",
+      "rarity": "epic",
+      "archetype": "feral",
+      "universal": true,
+      "text": "When an ally survives damage, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:feral",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_detectives_casebook",
+      "name": "Detective's Casebook",
+      "rarity": "epic",
+      "archetype": "clue",
+      "universal": true,
+      "text": "When an ally strikes the enemy Nexus, gain a Clue and draw 1. Once a round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clues",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:clue",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_gas_lamp",
+      "name": "Flickering Gas Lamp",
+      "rarity": "common",
+      "archetype": "bulwark",
+      "universal": true,
+      "text": "Round Start: Grant your weakest ally +0|+1 and Vigil.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:vigil",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_grave_dirt",
+      "name": "Pouch of Grave Dirt",
+      "rarity": "rare",
+      "archetype": "death",
+      "universal": true,
+      "text": "When an ally dies, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "last_breath",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_cursed_heirloom",
+      "name": "Cursed Heirloom",
+      "rarity": "epic",
+      "archetype": "gift",
+      "universal": true,
+      "text": "Round Start: Give the strongest enemy Cursed, then deal 1 to each Cursed enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:cursed",
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "beyond:cursed"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:gift",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_heart_of_the_veil",
+      "name": "Heart of the Veil",
+      "rarity": "legendary",
+      "archetype": "death",
+      "universal": true,
+      "text": "When an enemy follower dies, summon an Ephemeral copy of it on your side. Your Ephemeral allies have +2|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "ephemeral",
+              "rule": "power",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_canopic_seal",
+      "name": "Canopic Seal",
+      "rarity": "common",
+      "archetype": "canopic",
+      "universal": true,
+      "text": "When you summon a champion, grant it Canopic.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:canopic",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_solar_disc",
+      "name": "Solar Disc",
+      "rarity": "common",
+      "archetype": "solar",
+      "universal": true,
+      "text": "Round Start: Gain 1 spell mana and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:solar",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_linen_shroud",
+      "name": "Burial Linen",
+      "rarity": "common",
+      "archetype": "embalm",
+      "universal": true,
+      "text": "When you summon a champion, grant it Deathless.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_scarab_amulet",
+      "name": "Scarab Amulet",
+      "rarity": "rare",
+      "archetype": "rebirth",
+      "universal": true,
+      "text": "When you summon an ally, grant it Deathless if it costs 2 or less.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:rebirth",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_hourglass_of_sand",
+      "name": "Tomb Hourglass",
+      "rarity": "rare",
+      "archetype": "sandglass",
+      "universal": true,
+      "text": "Round Start: Give your strongest ally 1 Sandglass.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:sandglass",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_sphinx_tablet",
+      "name": "Sphinx Tablet",
+      "rarity": "rare",
+      "archetype": "riddle",
+      "universal": true,
+      "text": "Round Start: Foresee 1. When you Foresee, grant your weakest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:riddle",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_obelisk_shard",
+      "name": "Obelisk Shard",
+      "rarity": "rare",
+      "archetype": "monument",
+      "universal": true,
+      "text": "Round Start: Grant your strongest other ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:monument",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_veil_of_the_desert",
+      "name": "Desert Shroud",
+      "rarity": "rare",
+      "archetype": "shroud",
+      "universal": true,
+      "text": "When you summon an ally, the strongest enemy gets -1|-0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:shroud",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_tax_ledger",
+      "name": "Royal Tax Ledger",
+      "rarity": "rare",
+      "archetype": "tithe",
+      "universal": true,
+      "text": "Round Start: A random card in the enemy's hand costs 1 more.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:tithe",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_lion_claw",
+      "name": "Lion's Claw",
+      "rarity": "rare",
+      "archetype": "pounce",
+      "universal": true,
+      "text": "When an ally attacks, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "beyond:pounce",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_jar_of_hearts",
+      "name": "Jar of Hearts",
+      "rarity": "epic",
+      "archetype": "canopic",
+      "universal": true,
+      "text": "When an ally with Canopic dies, grant your champions +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:canopic"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:canopic",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_eternal_sarcophagus",
+      "name": "Eternal Sarcophagus",
+      "rarity": "epic",
+      "archetype": "embalm",
+      "universal": true,
+      "text": "When an ally refuses to die, grant it +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "deathless",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_sand_of_ages",
+      "name": "Sand of Ages",
+      "rarity": "epic",
+      "archetype": "sandglass",
+      "universal": true,
+      "text": "Game Start: Each time an ally gains Sandglass, it gains 1 more. Round Start: Give all allies 1 Sandglass.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "beyond:sandglass",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "beyond:sandglass",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_solar_barque",
+      "name": "Solar Barque",
+      "rarity": "epic",
+      "archetype": "solar",
+      "universal": true,
+      "text": "When you cast a spell, deal 1 to the strongest enemy and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "spell",
+        "at_least": 8,
+        "times": 3
+      }
+    },
+    {
+      "id": "beyond:relic_ushabti_figure",
+      "name": "Servant Figurine",
+      "rarity": "common",
+      "archetype": "swarm",
+      "universal": true,
+      "text": "Game Start: Summon a Skitterling.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:skitterling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_crook_and_flail",
+      "name": "Crook and Flail",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "text": "When you summon a champion, grant your other allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_eye_of_the_sun_king",
+      "name": "Eye of the Sun King",
+      "rarity": "legendary",
+      "archetype": "solar",
+      "universal": true,
+      "text": "Game Start: Your spells deal 1 more damage. When you cast a spell, grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "spells",
+              "rule": "damage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_worlds_beyond_compass",
+      "name": "Compass of Worlds",
+      "rarity": "legendary",
+      "archetype": "empower",
+      "universal": true,
+      "text": "When you summon an ally, grant it a random keyword: Quick Attack, Tough, Overwhelm, Lifesteal or Elusive.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_traveler_patchwork_bag",
+      "name": "Traveler's Patchwork Bag",
+      "rarity": "rare",
+      "archetype": "engine",
+      "universal": true,
+      "text": "Game Start: Create a Fizzy Tonic, a Quick Pass and a Sunbeam in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:fizzy_tonic"
+            },
+            {
+              "op": "create",
+              "card": "beyond:quick_pass"
+            },
+            {
+              "op": "create",
+              "card": "beyond:sunbeam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:relic_portal_key",
+      "name": "Portal Key",
+      "rarity": "epic",
+      "archetype": "engine",
+      "universal": true,
+      "text": "Round Start: Conjure a card that costs 2 or less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

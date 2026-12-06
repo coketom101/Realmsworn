@@ -21,6 +21,7 @@ const DEFAULTS = {
 		{"points": 120, "rewards": {"gemstones": 90, "wild_fragments": 12, "star_crystals": 1}, "relic_choice": {"count": 3, "min_rarity": "rare"}},
 		{"points": 200, "rewards": {"gemstones": 120, "wild_fragments": 20, "stardust": 120, "star_crystals": 1}},
 		{"points": 320, "rewards": {"gemstones": 160, "wild_fragments": 30, "nova_crystals": 1}, "relic_choice": {"count": 3, "min_rarity": "epic"}},
+		{"points": 450, "rewards": {"gemstones": 200, "stardust": 200}, "relic_choice": {"count": 3, "min_rarity": "legendary"}},
 	],
 }
 
@@ -162,7 +163,8 @@ func open_sealed(index, auto = false):
 	v["opened"] = int(v.get("opened", 0)) + 1
 	return {"week": entry["week"], "tier": int(entry["tier"]), "currencies": c["currencies"], "relic_choices": picks}
 
-# Relics for a choice: universal relics of at least `min_rarity`, ones you don't own first.
+# Relics for a choice: universal relics of at least `min_rarity`, ones you don't own first. Legendary relics only
+# come from a "legendary" choice (and every relic of such a choice is legendary).
 func relic_options(rng, count, min_rarity):
 	var fresh = []
 	var owned = []
@@ -171,6 +173,8 @@ func relic_options(rng, count, min_rarity):
 	for id in ids:
 		var r = db.relics[id]
 		if r.get("champion", "") != "" or RARITY_RANK.get(r.get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
+			continue
+		if r.get("rarity", "common") == "legendary" and min_rarity != "legendary":
 			continue
 		if prog.owned(id) > 0:
 			owned.append(id)

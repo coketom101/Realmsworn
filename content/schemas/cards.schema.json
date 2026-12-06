@@ -1740,7 +1740,8 @@
                 "gems",
                 "levelups",
                 "enemy_hand",
-                "attack_token"
+                "attack_token",
+                "attackers"
               ]
             },
             "stat": {

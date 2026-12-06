@@ -1,0 +1,1485 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_rabbit_foot_fob",
+      "name": "Rabbit-Foot Fob",
+      "rarity": "common",
+      "archetype": "talisman",
+      "universal": true,
+      "text": "Game Start: Create a Talisman in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:talisman"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "talisman",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_jackpot_bell",
+      "name": "Jackpot Bell",
+      "rarity": "rare",
+      "archetype": "talisman",
+      "universal": true,
+      "text": "When a Talisman lands on an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "talisman",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_charmed_dice_cup",
+      "name": "Charmed Dice Cup",
+      "rarity": "epic",
+      "archetype": "talisman",
+      "universal": true,
+      "text": "When a Talisman reaches epic or better, draw 1 and deal 2 to the enemy Nexus. Once a round.",
+      "abilities": [
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "epic"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "deck": "talisman",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_honing_oil",
+      "name": "Honing Oil",
+      "rarity": "common",
+      "archetype": "hone",
+      "universal": true,
+      "text": "When an item on an ally is Honed, grant that ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "hone",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_master_tailors_tape",
+      "name": "Master Tailor's Tape",
+      "rarity": "rare",
+      "archetype": "outfit",
+      "universal": true,
+      "text": "Round Start: Outfit your weakest ally with a random common item.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "weakest_ally",
+              "rarity": "common"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "outfit",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_gilded_whetwheel",
+      "name": "Gilded Whetwheel",
+      "rarity": "epic",
+      "archetype": "hone",
+      "universal": true,
+      "text": "When you summon a champion, Hone every item on it.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "event_unit",
+              "amount": 1,
+              "all_items": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "hone",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_velvet_domino",
+      "name": "Velvet Domino",
+      "rarity": "rare",
+      "archetype": "masks",
+      "universal": true,
+      "text": "When one of your Masks shatters, grant its real unit +1|+1.",
+      "abilities": [
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "masquerade",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_masquerade_fan",
+      "name": "Masquerade Fan",
+      "rarity": "epic",
+      "archetype": "masks",
+      "universal": true,
+      "text": "When one of your Masks shatters, deal 1 to the enemy Nexus and draw 1. Once a round.",
+      "abilities": [
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "requires": [
+        {
+          "deck": "masquerade",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_sailors_twine",
+      "name": "Sailor's Twine",
+      "rarity": "common",
+      "archetype": "knots",
+      "universal": true,
+      "text": "When you play a Knot, gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "knot",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_gordian_spindle",
+      "name": "Gordian Spindle",
+      "rarity": "epic",
+      "archetype": "knots",
+      "universal": true,
+      "text": "When you play a Knot, grant all allies +1|+1 this round and deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "knot",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_marked_card",
+      "name": "Marked Card",
+      "rarity": "rare",
+      "archetype": "gambit",
+      "universal": true,
+      "text": "When one of your Gambits comes true, grant your strongest ally +2|+2.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "gambit",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_house_edge",
+      "name": "House Edge",
+      "rarity": "epic",
+      "archetype": "gambit",
+      "universal": true,
+      "text": "When one of your Gambits comes true, deal 3 to the enemy Nexus and refill 1 mana.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
+            },
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "gambit",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_almanac_of_turns",
+      "name": "Almanac of Turns",
+      "rarity": "rare",
+      "archetype": "seasons",
+      "universal": true,
+      "text": "When the Wheel turns, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "season",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_evergreen_wreath",
+      "name": "Evergreen Wreath",
+      "rarity": "epic",
+      "archetype": "seasons",
+      "universal": true,
+      "text": "When the Wheel turns, heal your Nexus 2 and grant your weakest ally +1|+2.",
+      "abilities": [
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "season",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_muffled_bell",
+      "name": "Muffled Bell",
+      "rarity": "rare",
+      "archetype": "din",
+      "universal": true,
+      "text": "Game Start: The Din rises by 3.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "din",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "din",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_wyrm_scale_drum",
+      "name": "Wyrm-Scale Drum",
+      "rarity": "epic",
+      "archetype": "din",
+      "universal": true,
+      "text": "When the Wyrm wakes on your opponent, grant all allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "din",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_suture_kit",
+      "name": "Suture Kit",
+      "rarity": "rare",
+      "archetype": "graft",
+      "universal": true,
+      "text": "When you Graft, grant the unit that received it +1|+1 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "graft",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_silvered_glass",
+      "name": "Silvered Glass",
+      "rarity": "rare",
+      "archetype": "reflect",
+      "universal": true,
+      "text": "When one of your Reflections dies, deal 2 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "reflect",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_turncoat_ribbon",
+      "name": "Turncoat Ribbon",
+      "rarity": "epic",
+      "archetype": "fickle",
+      "universal": true,
+      "text": "When a unit crosses to your side, grant it +2|+2 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "fickle",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_metronome_charm",
+      "name": "Metronome Charm",
+      "rarity": "rare",
+      "archetype": "cadence",
+      "universal": true,
+      "text": "When you play a card On the Beat, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "on_beat",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_drumroll_sticks",
+      "name": "Drumroll Sticks",
+      "rarity": "epic",
+      "archetype": "cadence",
+      "universal": true,
+      "text": "When you play your third card On the Beat in a round, Rally.",
+      "abilities": [
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "on_beat",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_brood_mothers_lamp",
+      "name": "Brood Mother's Lamp",
+      "rarity": "rare",
+      "archetype": "brood",
+      "universal": true,
+      "text": "When you summon a Broodling, grant it +1|+0 and Fearsome this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fearsome",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "brood",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_heirloom_sword",
+      "name": "Heirloom Sword",
+      "rarity": "epic",
+      "archetype": "legacy",
+      "universal": true,
+      "text": "Round Start: Grant your allies with Legacy +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "legacy"
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "legacy",
+          "at_least": 2
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_feud_horn",
+      "name": "Feud Horn",
+      "rarity": "rare",
+      "archetype": "rivalry",
+      "universal": true,
+      "text": "When you summon an ally with 4 or more Power, grant it Rivalry.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "rivalry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "rivalry",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_lockpick_ring",
+      "name": "Lockpick Ring",
+      "rarity": "common",
+      "archetype": "steal",
+      "universal": true,
+      "text": "Game Start: Create a Light Fingers in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:light_fingers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_shield_boss",
+      "name": "Greywall Shield Boss",
+      "rarity": "common",
+      "archetype": "thorns",
+      "universal": true,
+      "text": "When you summon a champion, grant it +0|+1 and Thorns 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "thorns",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_gallows_coin",
+      "name": "Gallows Coin",
+      "rarity": "common",
+      "archetype": "removal",
+      "universal": true,
+      "text": "Game Start: Grant the strongest enemy Vulnerable this round. Draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_fenlight_jar",
+      "name": "Fenlight Jar",
+      "rarity": "common",
+      "archetype": "bulwark",
+      "universal": true,
+      "text": "Round Start: Grant your weakest ally +0|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_hearthsmith_tongs",
+      "name": "Hearthsmith Tongs",
+      "rarity": "common",
+      "archetype": "ember",
+      "universal": true,
+      "text": "When you summon a champion, grant it Ember 2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "ember",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_oakhallow_acorn",
+      "name": "Oakhallow Acorn",
+      "rarity": "common",
+      "archetype": "bloom",
+      "universal": true,
+      "text": "When you summon a champion, grant it Bloom 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_veilspire_quill",
+      "name": "Veilspire Quill",
+      "rarity": "common",
+      "archetype": "removal",
+      "universal": true,
+      "text": "Game Start: Create a Wanted Poster in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:wanted_poster"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_clockspring_coil",
+      "name": "Clockspring Coil",
+      "rarity": "rare",
+      "archetype": "ramp",
+      "universal": true,
+      "text": "Round Start: If you have 3 or more cards in hand, refill 1 mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_greywall_brick",
+      "name": "Greywall Brick",
+      "rarity": "rare",
+      "archetype": "bulwark",
+      "universal": true,
+      "text": "When an ally blocks, grant it +0|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "tough",
+        "at_least": 3,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_hornblow_banner",
+      "name": "Hornblow Banner",
+      "rarity": "rare",
+      "archetype": "assault",
+      "universal": true,
+      "text": "When an ally attacks, grant it +1|+0. If it's a champion, +2|+0 instead.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_mirelight_veil",
+      "name": "Mirelight Veil",
+      "rarity": "rare",
+      "archetype": "elusive",
+      "universal": true,
+      "text": "Round Start: Grant your weakest ally Elusive this round and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "elusive",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_saltspire_compass",
+      "name": "Saltspire Compass",
+      "rarity": "rare",
+      "archetype": "foresee",
+      "universal": true,
+      "text": "When you Foresee, deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "foresee",
+        "at_least": 3,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_kiln_bellows",
+      "name": "Kiln Bellows",
+      "rarity": "rare",
+      "archetype": "engine",
+      "universal": true,
+      "text": "When you create a card, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "create",
+        "at_least": 4,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_thornhollow_seedpod",
+      "name": "Thornhollow Seedpod",
+      "rarity": "epic",
+      "archetype": "bloom",
+      "universal": true,
+      "text": "Round End: Grant all allies Bloom 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "bloom",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_cinderforge_crucible",
+      "name": "Cinderforge Crucible",
+      "rarity": "epic",
+      "archetype": "ember",
+      "universal": true,
+      "text": "When an ally attacks, grant it Ember 1. Your Ember grants 1 more each time.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "ember",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "ember",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "ember",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_varrow_tally_stick",
+      "name": "Varrow Tally Stick",
+      "rarity": "epic",
+      "archetype": "rivalry",
+      "universal": true,
+      "text": "When an ally with Rivalry kills a unit, draw 1 and grant all allies +1|+1. Once a round.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "rivalry"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "synergy": {
+        "deck": "rivalry",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_gearhaven_pocketwatch",
+      "name": "Gearhaven Pocketwatch",
+      "rarity": "epic",
+      "archetype": "ramp",
+      "universal": true,
+      "text": "Round Start: Create a Fleeting Clockspring in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:clockspring",
+              "fleeting": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_frostmere_hush_stone",
+      "name": "Frostmere Hush Stone",
+      "rarity": "epic",
+      "archetype": "frostbite",
+      "universal": true,
+      "text": "Round Start: Frostbite the strongest enemy. Enemies you Frostbite also take 1 damage.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "frostbite",
+              "rule": "damage",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "frostbite",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_crimson_reach_tithe",
+      "name": "Crimson Tithe",
+      "rarity": "rare",
+      "archetype": "self_damage",
+      "universal": true,
+      "text": "When an ally survives damage, grant it +1|+0 and deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "synergy": {
+        "deck": "ally_survives_damage",
+        "at_least": 2,
+        "times": 3
+      }
+    },
+    {
+      "id": "expansion1:relic_starweald_lantern",
+      "name": "Starweald Lantern",
+      "rarity": "rare",
+      "archetype": "foresee",
+      "universal": true,
+      "text": "Round Start: Foresee 1. If you have a champion on board, also gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_dagnys_warhorn",
+      "name": "Warhorn of the Charge",
+      "rarity": "epic",
+      "archetype": "assault",
+      "universal": true,
+      "text": "When your champion strikes the enemy Nexus, grant your attacking allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_fortunes_crown",
+      "name": "Fortune's Crown",
+      "rarity": "legendary",
+      "archetype": "talisman",
+      "universal": true,
+      "text": "Round Start: Create a Talisman in hand. Your Talismans roll with 2 more Luck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:talisman",
+              "fleeting": true
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_wheel_of_ages",
+      "name": "Wheel of Ages",
+      "rarity": "legendary",
+      "archetype": "seasons",
+      "universal": true,
+      "text": "Game Start: Start the Wheel of seasons. When it turns, gain 1 mana gem and draw 1. Once a round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "season",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_grand_masquerade",
+      "name": "The Grand Masquerade",
+      "rarity": "legendary",
+      "archetype": "masks",
+      "universal": true,
+      "text": "When you summon a champion, it summons two Masks of itself.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "event_unit",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_rivalry_eternal",
+      "name": "Blood Feud Eternal",
+      "rarity": "legendary",
+      "archetype": "rivalry",
+      "universal": true,
+      "text": "When you summon an ally, grant it Rivalry and +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "rivalry",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:relic_hearth_of_legends",
+      "name": "Hearth of Legends",
+      "rarity": "legendary",
+      "archetype": "legacy",
+      "universal": true,
+      "text": "When you summon an ally, grant it Legacy. Round End: Grant your allies with Legacy +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "legacy",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "legacy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

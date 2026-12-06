@@ -205,8 +205,8 @@ func _chip() -> Variant:
 	var lists = ui.screen_root.find_children("RemovalList", "", true, false)
 	if lists.is_empty() or sc == null:
 		return null
-	for b in lists[-1].get_children():
-		if b is Button and not b.disabled and sc.get_global_rect().encloses(b.get_global_rect()):
+	for b in lists[-1].find_children("*", "Button", true, false):   # the removal cards sit in lazy-list slots
+		if not b.disabled and sc.get_global_rect().encloses(b.get_global_rect()):
 			return b
 	return null
 

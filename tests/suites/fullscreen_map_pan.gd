@@ -251,19 +251,20 @@ func test_shop_wares_fit_one_page():
 	var screens = ui.adventure_ui
 	var with_panel = screens.ware_room(true)
 	var without = screens.ware_room(false)
-	check(without.x == with_panel.x + 284 and with_panel.x < ui._content_w() and with_panel.y > 300 and with_panel.y < 600,
-		"the shelf's room: %s beside the run panel, %s without it" % [with_panel, without])
+	# since PoC feel part 6 the run panel waits in a drawer: the shelf has the whole width either way
+	check(screens.drawer_mode and without.x == with_panel.x and with_panel.x < ui._content_w() and with_panel.y > 300 and with_panel.y < 600,
+		"the shelf's room: %s with the run panel in its drawer, %s without it" % [with_panel, without])
 	# a small shop: full size, the run panel stays
 	var row = _shop(ui, 2, 1, 0, 0)
 	var panel = ui.screen_root.find_children("RunPanel", "", true, false)[-1]
-	check(row.get_child_count() == 3 and screens.ware_scale == 1.0 and panel.visible, "three wares are full size beside the run panel")
+	check(row.get_child_count() == 3 and screens.ware_scale == 1.0 and panel.visible == screens.drawer_open, "three wares are full size, the run panel in its drawer")
 	check(row.get_combined_minimum_size().x <= with_panel.x, "and fit the shelf")
 	# a big shop: one row that fits, smaller wares, the run panel makes room
 	row = _shop(ui, 5, 2, 1, 1)
 	panel = ui.screen_root.find_children("RunPanel", "", true, false)[-1]
 	var n = ui.run.state["offer"]["items"].size()
 	check(n >= 8 and row.get_child_count() == n, "a big shop shows all %d wares" % n)
-	check(not panel.visible, "the run panel makes room for them")
+	check(panel.visible == screens.drawer_open, "the run panel stays in its drawer")
 	check(screens.ware_scale < 1.0 and screens.ware_scale >= screens.WARE_SCALE_MIN, "they are drawn smaller (%.2f)" % screens.ware_scale)
 	var need = row.get_combined_minimum_size()
 	check(row is HFlowContainer or (need.x <= without.x and need.y <= without.y + 1), "and the row fits the page (%s in %s)" % [need, without])

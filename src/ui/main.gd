@@ -4910,7 +4910,7 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end":
+		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
@@ -4956,6 +4956,20 @@ func screenshot_setup(scenario):
 				run.state["position"] = "d1"
 				run.enter("mid1")
 				run.finish_combat(0, 15)
+			elif scenario == "healer_stop" or scenario == "trader_stop":   # the first healer or trader of the adventure
+				run.choose_reward(0)
+				var kind = scenario.get_slice("_", 0)
+				for n in run.adventure()["nodes"]:
+					if n["type"] == kind:
+						run.state["node"] = n["id"]
+						run.state["status"] = kind
+						if kind == "trader":
+							run.state["offer"] = run.wayfarers().open_trader(n)
+						break
+			elif scenario == "power_reward" or scenario == "relic_reward":
+				run.choose_reward(0)
+				run.state["status"] = "map"
+				run._grant({"choose": scenario.get_slice("_", 0), "count": 3})
 			elif scenario == "item_reward":
 				run.choose_reward(0)
 				run.state["node"] = "e2"

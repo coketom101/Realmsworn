@@ -19,17 +19,21 @@ Ordered by impact on feel. Status in brackets.
 8. Round start: banner, gems refilling one by one, attack token flipping across. [done, part 3]
 9. Mulligan: bigger cards, clear swap mark, Confirm. [done, part 3: flat row, OPENING HAND heading, swap mark]
 10. Victory/defeat: full-screen banner, champion XP bar filling, then rewards. [part 3: result screen with a crest over the
-    table; the XP bar belongs to the run's end screen, part 4]
+    table; part 6: the run's end screen fills the XP bar through every level reached, LEVEL UP at each]
 11. (Thomas, 2026-12-06) Keyword interactions: every keyword gets a stronger combat moment (trigger flash, impact,
     sound) and the whole hit feel is stronger. [done, part 2: src/ui/keyword_moments.gd, Nexus cracks]
 
 ## Adventure
 12. Map: full-screen painted map with the champion's portrait as a token walking between stops; deck and powers
     behind buttons instead of an always-open side panel. [part 4: the run panel is a drawer behind DECK & POWERS on
-    the map, rewards, events and healers; the champion token stands at your stop (no walking animation yet)]
+    the map, rewards, events and healers; the champion token stands at your stop; part 6: it walks to the stop you
+    pick before the stop opens]
 13. Stop preview: tapping a battle shows the enemy, its power and a Fight button in a popup. [done, part 4]
-14. Rewards: full screen, three big cards or power medallions flip over, Reroll and Skip under them.
-15. Shop and events: scene picture as the backdrop, deck behind a button.
+14. Rewards: full screen, three big cards or power medallions flip over, Reroll and Skip under them. [done, part 6:
+    src/ui/reward_feel.gd]
+15. Shop and events: scene picture as the backdrop, deck behind a button. [part 6: events, healers and traders paint
+    their scene over the page (src/ui/scene_backdrop.gd); the shop is a drawn market stall (no shop painting yet: one
+    can come after the phone art pack); shop and trader keep the deck in the drawer]
 
 ## Menus
 16. Home screen with large picture tiles (Adventures, Champions, Cache, Quests). [part 5: CONTINUE/ADVENTURE, CHAMPIONS and

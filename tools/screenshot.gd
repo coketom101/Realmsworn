@@ -6,6 +6,7 @@ var ui
 var frames = 0
 var scenario_name = ""
 var out = "user://shot.png"
+var shot_at = 10   # the frame the picture is taken on; a "frames=N" argument waits longer (animations that settle)
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -17,6 +18,9 @@ func _initialize():
 		view = Vector2i(int(args[2].get_slice("x", 0)), int(args[2].get_slice("x", 1)))
 		DisplayServer.window_set_size(view)
 		root.content_scale_size = view
+	for a in args:
+		if a.begins_with("frames="):
+			shot_at = max(10, int(a.get_slice("=", 1)))
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0   # every picture on the first frame
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://shot_profiles"
@@ -28,7 +32,7 @@ func _process(_delta):
 	frames += 1
 	if frames == 2:
 		ui.screenshot_setup(scenario_name)
-	if frames == 10:
+	if frames == shot_at:
 		root.get_texture().get_image().save_png(out)
 		quit()
 	return false

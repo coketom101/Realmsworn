@@ -54,7 +54,7 @@ func test_guided_runs_and_the_shop_keep_the_panel_beside():
 	check(not a.drawer_mode and a.run_panel_room() > 0.0, "a guided run keeps its coach panel beside the map")
 	ui.run.state.erase("guided")
 	ui.screenshot_setup("shop")
-	check(not ui.adventure_ui.drawer_mode, "the shop still decides about its panel itself")
+	check(ui.adventure_ui.drawer_mode, "the shop keeps its deck in the drawer too (part 6)")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true

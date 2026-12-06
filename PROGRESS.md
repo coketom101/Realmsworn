@@ -1893,3 +1893,25 @@ Thomas: the Volley keyword's blades did not animate hitting the Nexus or units.
   Corrupted's Round Start tick still shows only the hit (no source to fly from).
 - Recording: xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <dir> full volley
   (Storm of Edges, then Static Burst; main.fx_demo_step 12-14). Tests: tests/suites/volley_fx.gd.
+- Second pass (Thomas: "check all the other keywords that work similarly and don't have animations yet"). A probe
+  ran every effect op on a board and listed what the battle screen planned. Missing or wrong before: recall,
+  capture and obliterate showed a death; seize and Fickle showed nothing; Invert and transforms showed a damage
+  number; discard, deck burn and cards shuffled into the enemy deck showed nothing; engine-run keywords never
+  popped. Now:
+  - Effects on a unit from abilities fly a bolt from their source (Effects.ZAP_KINDS: kill, recall, obliterate,
+    transform, Invert, seize, capture, stun, frostbite, silence; Execute too), and the result waits for it.
+  - Combat fx "gone" (recall, obliterate) and the old "capture" fx make the death step carry `how`: the unit says
+    RECALLED / CAPTURED / OBLITERATED and slides back to its owner's hand, is pulled into its captor, or flares
+    out (BattleFx._vanish). It no longer counts for DOUBLE KILL.
+  - Combat fx "turn" (seize, cross, home, invert) and a card change without a level-up plan a "tag" step
+    (SEIZED, CROSSES OVER, GOES HOME, INVERTED, TRANSFORMED); units that change sides are hit where they stood and
+    only then slide across (settle waits).
+  - Hits and heals need the unit's damage to change (snapshot max - health), so Health that moves with a stat
+    change shows only the stat chip.
+  - Combat/Effects fx "cards" (discard, mill, shuffle into the enemy deck) plan a "pile" step: up to PILE_SHOWN
+    card faces at that side's deck (discards rise from that side's hand) burn away or fly into the deck, with
+    DISCARDED / BURNED xN / SHUFFLED IN.
+  - Engine-run keywords add the "keyword" fx that keyword_moments.gd pops: Corrupted, Wither, Rivalry, Fickle,
+    Attune, Oathbound, Hallowed.
+  - Recording: tools/anim_frames.gd -- <dir> full effects (main.fx_demo_step 15-17). Tests:
+    tests/suites/effect_fx.gd.

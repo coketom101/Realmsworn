@@ -52,6 +52,7 @@ func test_seize_invert_and_transform_say_so():
 	var steps = _run(g, [{"op": "steal_unit", "target": "chosen"}], ally["uid"], foe["uid"])
 	var t = _find(steps, "tag", "uid", foe["uid"])
 	check(t != null and t["text"] == "SEIZED" and _find(steps, "zap", "uid", foe["uid"]) != null, "SEIZED, with a bolt")
+	check(_find(steps, "settle")["at"] > t["at"], "hit where it stood, then it crosses over")
 	# Invert: Health moving with the swap is no hit
 	g = make_game()
 	ally = runner.put(g, 0, "base:troll")

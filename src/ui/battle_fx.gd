@@ -190,7 +190,8 @@ static func plan(before, after, events, level):
 	for uid in marks:
 		if after["units"].has(uid) and TURN_WORDS.has(marks[uid]):
 			var tw = TURN_WORDS[marks[uid]]
-			out.append({"anim": "tag", "at": zap_land.get(uid, struck if n > 0 else after_cast) + 0.05, "uid": uid, "text": tw[0], "colour": tw[1]})
+			out.append({"anim": "tag", "at": zap_land.get(uid, struck if n > 0 else after_cast) + 0.05, "uid": uid, "text": tw[0], "colour": tw[1],
+				"moves": marks[uid] != "invert"})
 	# a unit that became another card (Petrify, a stance swap...) without levelling up says so
 	var levelling = {}
 	for e in events:
@@ -242,6 +243,8 @@ static func plan(before, after, events, level):
 	for st in out:
 		if st["anim"] == "death":
 			settle = max(settle, float(st["at"]) + 0.35)
+		elif st["anim"] == "tag" and st.get("moves", false):
+			settle = max(settle, float(st["at"]) + 0.3)   # a seized unit is hit where it stood, then crosses over
 	out.append({"anim": "settle", "at": settle})
 	for p in range(2):
 		var d = after["nexus"][p] - before["nexus"][p]

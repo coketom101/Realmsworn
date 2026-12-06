@@ -4195,6 +4195,19 @@ func fx_demo_step(n):
 			_do({"type": "play", "player": ME, "index": 0})
 			if not game.stack.is_empty() and game.priority == FOE:
 				_do({"type": "pass", "player": FOE})
+		15, 16, 17:
+			# "fx_juice" + effects: one of your units recalls an enemy (15), burns three cards off the enemy deck and
+			# makes the enemy discard (16), then seizes an enemy and inverts another (17) (dev demo: runs the effects)
+			var mine = game.players[ME]["board"]
+			var foe = game.players[FOE]["board"]
+			if mine.is_empty() or foe.is_empty():
+				return
+			var lists = {15: [{"op": "recall", "target": "chosen"}],
+				16: [{"op": "mill", "amount": 3, "side": "enemy"}, {"op": "discard", "amount": 1, "side": "enemy"}],
+				17: [{"op": "steal_unit", "target": "chosen"}, {"op": "swap_stats", "target": "all_enemies"}]}
+			load("res://src/engine/effects.gd").run_list(game, lists[n], {"player": ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
+			game._resolve_events()
+			_refresh()
 		13:
 			if game.phase == "block" and game.priority == FOE:
 				game.apply({"type": "block", "player": FOE, "blocks": {}})

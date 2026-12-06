@@ -2404,6 +2404,19 @@ func tournament():
 		tournament_screen = load(TOURNAMENT_SCREEN).new(ui)
 	return tournament_screen
 
+# astralab keeps its list pages in one centred column (about two thirds of a wide screen).
+func centred_column(page, most = 1240.0) -> VBoxContainer:
+	var centre = HBoxContainer.new()
+	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	centre.alignment = BoxContainer.ALIGNMENT_CENTER
+	page.add_child(centre)
+	var col = VBoxContainer.new()
+	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.custom_minimum_size = Vector2(min(ui._content_w(), max(most * 0.62, min(most, ui._content_w() * 0.68))), 0)
+	col.add_theme_constant_override("separation", 10)
+	centre.add_child(col)
+	return col
+
 func show_battles():
 	ui.screen = "battles"
 	var page = _header("Battles")
@@ -2420,17 +2433,17 @@ func show_battles():
 	if battles_tab == "history":
 		if history_screen == null:
 			history_screen = load(HISTORY_SCREEN).new(ui)
-		history_screen.show(page)
+		history_screen.show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "runs":
 		if run_history_screen == null:
 			run_history_screen = load(RUN_HISTORY_SCREEN).new(ui)
-		run_history_screen.show(page)
+		run_history_screen.show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "tournament":
-		tournament().show(page)
+		tournament().show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "sim":

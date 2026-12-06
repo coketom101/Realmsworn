@@ -13,6 +13,7 @@ const FADE = 0.62           # the bottom fade starts this far down
 var paths = []      # one or two picture files
 var regions = []    # region names, drawn as badges top right
 var dim = 0.0       # 0..1 darker (tiles that are not picked)
+var strip = false   # a deck list row: dark on the left behind the name, the picture showing on the right
 var _tex = []
 var _tries = 0
 
@@ -56,6 +57,12 @@ func _draw():
 		draw_line(Vector2(w * SPLIT_TOP, 0), Vector2(w * SPLIT_BOTTOM, h), Color(UITheme.GOLD, 0.95), 1.4, true)
 	elif paths.size() == 1:
 		_draw_part(0, [Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(0, h)], Rect2(Vector2.ZERO, size))
+	if strip:
+		draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(0, h)]),
+			PackedColorArray([Color(0.02, 0.03, 0.08, 0.94), Color(0.02, 0.03, 0.08, 0.15), Color(0.02, 0.03, 0.08, 0.15), Color(0.02, 0.03, 0.08, 0.94)]))
+		if dim > 0.0:
+			draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.08, dim))
+		return
 	# the fade under the name
 	var top = h * FADE
 	draw_polygon(PackedVector2Array([Vector2(0, top), Vector2(w, top), Vector2(w, h), Vector2(0, h)]),

@@ -53,21 +53,40 @@ func _fill_defaults():
 		if not ui.db.decks.has(sides[s]["deck"]) and not ids.is_empty():
 			sides[s]["deck"] = ids[min(s, ids.size() - 1)]
 
+# astralab's Simulation page: one centred column; a set-up panel (MATCHUP / ALL DECKS, Side 1 VS Side 2 with
+# bot, style and deck, then games, first seed and RUN) and the results under it.
 func show(page):
 	_fill_defaults()
+	var centre = HBoxContainer.new()
+	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	centre.alignment = BoxContainer.ALIGNMENT_CENTER
+	page.add_child(centre)
+	var col = VBoxContainer.new()
+	col.custom_minimum_size = Vector2(clamp(ui._content_w() * 0.62, min(ui._content_w(), 760.0), 1180.0), 0)
+	col.add_theme_constant_override("separation", 12)
+	centre.add_child(col)
 	var top = PanelContainer.new()
-	page.add_child(top)
+	top.add_theme_stylebox_override("panel", UITheme.panel_box())
+	col.add_child(top)
+	var tv = VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 12)
+	top.add_child(tv)
+	var vrow = HBoxContainer.new()
+	vrow.add_theme_constant_override("separation", 4)
+	tv.add_child(vrow)
+	for t in [["matchup", "Matchup"], ["all", "All decks"]]:
+		UITheme.tab(ui._add_button(vrow, t[1], set_view.bind(t[0])), view == t[0]).custom_minimum_size = Vector2(0, 32)
+	var sides_row = HBoxContainer.new()
+	sides_row.add_theme_constant_override("separation", 18)
+	tv.add_child(sides_row)
+	_side_panel(sides_row, 0)
+	var vs = ui._add_label(sides_row, "VS", 22, UITheme.GOLD)
+	UITheme.heading(vs, 22, UITheme.GOLD, 2, 700)
+	vs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_side_panel(sides_row, 1)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	top.add_child(row)
-	var vcol = VBoxContainer.new()
-	row.add_child(vcol)
-	UITheme.caption(ui._add_label(vcol, "PLAY", 12))
-	var vrow = HBoxContainer.new()
-	vrow.add_theme_constant_override("separation", 6)
-	vcol.add_child(vrow)
-	UITheme.chip(ui._add_button(vrow, "Matchup", set_view.bind("matchup")), view == "matchup")
-	UITheme.chip(ui._add_button(vrow, "All decks", set_view.bind("all")), view == "all")
+	tv.add_child(row)
 	_number(row, "GAMES", games, 1, 1000, func(v): games = int(v))
 	_number(row, "FIRST SEED", first_seed, 1, 2147483647, func(v): first_seed = int(v))
 	_number(row, "NEXUS", nexus, 1, 99, func(v): nexus = int(v))
@@ -75,21 +94,15 @@ func show(page):
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 	_progress = ui._add_label(row, progress_text(), 13, UITheme.DIM)
-	_progress.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_progress.size_flags_vertical = Control.SIZE_SHRINK_END
 	var go = ui._add_button(row, "Stop" if running else "Run", stop if running else run)
 	UITheme.primary(go)
 	go.custom_minimum_size = Vector2(130, 44)
-	ui._add_label(page, "Seats swap every other game; each side keeps its bot and deck.", 12, UITheme.FAINT)
+	go.size_flags_vertical = Control.SIZE_SHRINK_END
+	ui._add_label(tv, "Seats swap every other game; each side keeps its bot and deck.", 12, UITheme.FAINT)
 	var body = HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
-	page.add_child(body)
-	var left = VBoxContainer.new()
-	left.custom_minimum_size = Vector2(380, 0)
-	left.add_theme_constant_override("separation", 10)
-	body.add_child(left)
-	for s in range(2):
-		_side_panel(left, s)
+	col.add_child(body)
 	_results_panel(body)
 	if running and ui.is_inside_tree():
 		_timer = Timer.new()
@@ -106,49 +119,63 @@ func _number(parent, title, value, lo, hi, on_change):
 	sb.min_value = lo
 	sb.max_value = hi
 	sb.value = value
-	sb.custom_minimum_size = Vector2(110, 0)
+	sb.custom_minimum_size = Vector2(120, 36)
 	sb.value_changed.connect(on_change)
 	col.add_child(sb)
 
+func _field(parent, title) -> VBoxContainer:
+	var f = VBoxContainer.new()
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f.add_theme_constant_override("separation", 3)
+	parent.add_child(f)
+	UITheme.caption(ui._add_label(f, title, 11))
+	return f
+
 func _side_panel(parent, s):
-	var panel = PanelContainer.new()
-	parent.add_child(panel)
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	var t = ui._add_label(v, "SIDE %d" % (s + 1), 18)
-	UITheme.heading(t, 18, UITheme.GOLD if s == 0 else Color(0.55, 0.75, 1.0), 3, 700)
-	var lv = HBoxContainer.new()
-	lv.add_theme_constant_override("separation", 4)
-	v.add_child(lv)
-	for l in LEVELS:
-		var b = ui._add_button(lv, l[1], set_level.bind(s, l[0]))
-		UITheme.chip(b, sides[s]["level"] == l[0])
-		b.custom_minimum_size = Vector2(70, 30)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 8)
+	parent.add_child(v)
+	var t = ui._add_label(v, "SIDE %d" % (s + 1), 17)
+	UITheme.heading(t, 17, UITheme.GOLD if s == 0 else Color(0.62, 0.78, 1.0), 3, 700)
+	var pair = HBoxContainer.new()
+	pair.add_theme_constant_override("separation", 10)
+	v.add_child(pair)
+	var lv = OptionButton.new()
+	lv.custom_minimum_size = Vector2(0, 36)
+	for i in range(LEVELS.size()):
+		lv.add_item(LEVELS[i][1])
+		if sides[s]["level"] == LEVELS[i][0]:
+			lv.select(i)
+	lv.item_selected.connect(func(i): set_level(s, LEVELS[i][0]))
+	_field(pair, "BOT").add_child(lv)
 	var style = OptionButton.new()
-	style.add_theme_font_override("font", ThemeDB.fallback_font)
+	style.custom_minimum_size = Vector2(0, 36)
 	for i in range(Vocab.PERSONALITIES.size()):
-		style.add_item("Style: " + Vocab.PERSONALITIES[i].capitalize())
+		style.add_item(Vocab.PERSONALITIES[i].capitalize())
 		if Vocab.PERSONALITIES[i] == sides[s]["style"]:
 			style.select(i)
 	style.item_selected.connect(func(i): sides[s]["style"] = Vocab.PERSONALITIES[i])
-	v.add_child(style)
+	_field(pair, "STYLE").add_child(style)
+	var deck_field = _field(v, "DECK")
 	if s == 1 and view == "all":
-		ui._add_label(v, "Plays every deck in turn (%d decks)." % deck_ids().size(), 13, UITheme.DIM)
+		ui._add_label(deck_field, "Plays every deck in turn (%d decks)." % deck_ids().size(), 13, UITheme.DIM).custom_minimum_size = Vector2(0, 36)
 		return
 	var pick = OptionButton.new()
-	pick.add_theme_font_override("font", ThemeDB.fallback_font)
+	pick.custom_minimum_size = Vector2(0, 36)
+	pick.fit_to_longest_item = false
 	var ids = deck_ids()
 	for i in range(ids.size()):
 		pick.add_item(_deck_name(ids[i]))
 		if ids[i] == sides[s]["deck"]:
 			pick.select(i)
 	pick.item_selected.connect(func(i): sides[s]["deck"] = ids[i])
-	v.add_child(pick)
+	deck_field.add_child(pick)
 
 func _results_panel(body):
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.panel_box())
 	body.add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)

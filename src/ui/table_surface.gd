@@ -19,38 +19,21 @@ func setup(tint_value, fill_value, is_back, centre_below):
 	add_theme_stylebox_override("panel", s)
 	return self
 
+# Realmsworn 2.0 (astralab's table): each back row is a framed glass panel, a rounded box with a thin rim in
+# the owner's colour over a dark see-through fill; the attack lanes stay open sky between them.
 func _draw():
 	var w = size.x
 	var h = size.y
-	if w <= 2 or h <= 2:
+	if w <= 2 or h <= 2 or not back:
 		return
-	# the surface: strongest in the middle, fading out over the last fifth at each end
-	var steps = 14
-	var fade = w * 0.2
-	var a_mid = 0.42 if back else 0.14
-	draw_rect(Rect2(fade, 0, w - fade * 2, h), Color(fill, a_mid))
-	for i in range(steps):
-		var t0 = float(i) / steps
-		var a = a_mid * (t0 + 0.5 / steps)
-		var x = fade * t0
-		var sw = fade / steps + 0.5
-		draw_rect(Rect2(x, 0, sw, h), Color(fill, a))
-		draw_rect(Rect2(w - x - sw, 0, sw, h), Color(fill, a))
-	if not back:
-		return
-	# a soft inner shade towards the far edge, so the row reads as a recessed bench
-	var far_y = 0.0 if edge_down else h
-	for i in range(6):
-		var band = h * 0.06
-		var y = far_y + (i * band if edge_down else -(i + 1) * band)
-		draw_rect(Rect2(fade * 0.6, y, w - fade * 1.2, band), Color(0, 0, 0, 0.10 * (1.0 - i / 6.0)))
-	# the glowing edge that faces the centre line, brightest in the middle
-	var ey = h - 1.0 if edge_down else 1.0
-	var segs = 24
-	for i in range(segs):
-		var t = (i + 0.5) / segs
-		var a = sin(t * PI)
-		var x0 = w * float(i) / segs
-		var x1 = w * float(i + 1) / segs
-		draw_line(Vector2(x0, ey), Vector2(x1, ey), Color(tint, 0.55 * a), 1.5)
-		draw_line(Vector2(x0, ey + (-3 if edge_down else 3)), Vector2(x1, ey + (-3 if edge_down else 3)), Color(tint, 0.12 * a), 4.0)
+	var box = StyleBoxFlat.new()
+	box.bg_color = Color(fill.lerp(Color("#0a1434"), 0.5), 0.62)
+	box.border_color = Color(tint.lerp(Color("#6f9dff"), 0.55), 0.62)
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(8)
+	box.shadow_color = Color(0, 0, 0, 0.35)
+	box.shadow_size = 8
+	draw_style_box(box, Rect2(Vector2.ZERO, size))
+	# a brighter line on the edge that faces the centre line
+	var ey = h - 1.5 if edge_down else 1.5
+	draw_line(Vector2(10, ey), Vector2(w - 10, ey), Color(tint.lerp(Color("#8fb4ff"), 0.5), 0.55), 1.5, true)

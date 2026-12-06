@@ -1713,6 +1713,12 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
+	if screen == "combat" and game != null:
+		# astralab's battle sky: a nebula behind the table, no painting (Realmsworn 2.0)
+		if background != null:
+			background.set_mood("nebula")
+		backdrop.show_picture("")
+		return
 	if screen == "menu":
 		# astralab's home: the galaxy, no painting
 		if background != null:
@@ -2188,11 +2194,21 @@ func _spacer(box, h):
 
 func _side_plate(box, side):
 	var pl = game.players[side]
+	# astralab's name plate: a small pill with the side's name, its attack token and Passed
+	var plate = PanelContainer.new()
+	plate.name = "SidePlate%d" % side
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var pill = UITheme.box(Color(0.03, 0.05, 0.14, 0.85), Color(0.80, 0.82, 0.92, 0.35), 1, 14)
+	pill.content_margin_left = 12
+	pill.content_margin_right = 10
+	pill.content_margin_top = 2
+	pill.content_margin_bottom = 2
+	plate.add_theme_stylebox_override("panel", pill)
+	box.add_child(plate)
 	var row = HBoxContainer.new()
-	row.custom_minimum_size.y = 30
+	row.custom_minimum_size.y = 26
 	row.add_theme_constant_override("separation", 6)
-	box.add_child(row)
-	row.name = "SidePlate%d" % side
+	plate.add_child(row)
 	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
 	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -2206,8 +2222,12 @@ func _side_plate(box, side):
 		tok.tooltip_text = "%s the attack token this round" % ("The enemy holds" if side == FOE else "You hold")
 		tok.mouse_filter = Control.MOUSE_FILTER_PASS
 	if pl.get("passed", false) or (game.passes >= 1 and game.priority != side and game.phase == "main" and game.stack.is_empty()):
-		var passed = _add_label(row, "PASSED", 10)
-		UITheme.heading(passed, 10, UITheme.DIM, 2, 600)
+		var passed = _add_label(row, "Passed", 10)
+		passed.add_theme_color_override("font_color", Color("#c9cfe2"))
+		var tag = UITheme.box(Color(0.10, 0.12, 0.26, 0.9), Color(0.80, 0.82, 0.92, 0.35), 1, 8)
+		tag.content_margin_left = 7
+		tag.content_margin_right = 7
+		passed.add_theme_stylebox_override("normal", tag)
 		passed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 func _nexus_orb(side):
@@ -3088,7 +3108,7 @@ func _fx_card(card_id, card_size) -> Variant:
 	if board:
 		info.erase("cost")
 		info["level"] = champion_level(card_id)
-		_tile_info(info, _fx_sides.get(card_id, ME), null, card_size.x / card_size.y >= 1.3)
+		_tile_info(info, _fx_sides.get(card_id, ME), null, card_size.x / card_size.y >= 1.48)   # lane cards are 1.6 wide, back-row tiles about 1.36
 	w.setup(info, "none", board)
 	return w
 
@@ -3617,7 +3637,7 @@ func _landmark_card(parent, l, side, card_size):
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
-const BOARD_CARD = Vector2(112, 116)   # a small card in a back row; the stat badges sit on its top or bottom edge
+const BOARD_CARD = Vector2(150, 110)   # a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
 const LANE_CARD = Vector2(240, 148)    # the wide full-art card a unit becomes in the battle lane
 const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole
 const LANE_GAP = 14
@@ -3822,8 +3842,9 @@ func _fill_hand(box):
 		# while choosing a mulligan the hand is lifted to the middle of the empty table
 		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y
 		var t = offset / max(1.0, mid)   # -1 at the left end of the fan, 1 at the right
-		var arc_drop = 0.0 if game.phase == "mulligan" else min(30.0, 7.0 * mid)
-		var arc_turn = 0.0 if game.phase == "mulligan" else min(13.0, 3.8 * mid)
+		# Realmsworn 2.0: astralab holds the hand as a flat, overlapping row (no fan)
+		var arc_drop = 0.0
+		var arc_turn = 0.0
 		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
 		w.rotation_degrees = t * arc_turn
 		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan

@@ -99,9 +99,11 @@ void fragment() {
 """
 
 const MOODS = {"menu": [1.5, Vector2(0.60, 0.52)], "screen": [0.6, Vector2(0.82, 0.22)], "battle": [0.4, Vector2(0.42, 0.5)],
-	"page": [0.0, Vector2(0.5, 0.5)], "home": [1.55, Vector2(0.66, 0.50)]}
+	"page": [0.0, Vector2(0.5, 0.5)], "home": [1.55, Vector2(0.66, 0.50)],
+	"nebula": [1.05, Vector2(0.50, 0.42)]}   # battles: astralab's blue-teal nebula sky
 # The home galaxy's colours (teal, blue, pale gold) and the default nebula's.
 const HOME_TINTS = [Vector3(0.14, 0.60, 0.62), Vector3(0.20, 0.36, 0.98), Vector3(0.95, 0.82, 0.58)]
+const NEBULA_TINTS = [Vector3(0.14, 0.30, 0.78), Vector3(0.10, 0.52, 0.62), Vector3(0.42, 0.30, 0.82)]
 const TINTS = [Vector3(0.52, 0.26, 0.86), Vector3(0.18, 0.62, 0.78), Vector3(0.92, 0.48, 0.76)]   # page: astralab-style plain navy behind library, battles, studio and settings
 
 func _ready():
@@ -126,6 +128,6 @@ func set_mood(mood):
 	material.set_shader_parameter("center", MOODS[mood][1])
 	material.set_shader_parameter("page", 1.0 if mood == "page" else 0.0)
 	material.set_shader_parameter("thin", 1.0 if mood == "home" else 0.0)
-	var tints = HOME_TINTS if mood == "home" else TINTS
+	var tints = HOME_TINTS if mood == "home" else (NEBULA_TINTS if mood == "nebula" else TINTS)
 	for i in range(3):
 		material.set_shader_parameter(["tint_a", "tint_b", "tint_c"][i], tints[i])

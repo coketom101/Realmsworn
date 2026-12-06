@@ -437,6 +437,71 @@ static func choice_box(b, chosen):
 	b.add_theme_color_override("font_color", GOLD_BRIGHT if chosen else TEXT)
 	return b
 
+# A choice on a story page (event outcomes, trader services) as astralab's choice box: the title over a smaller
+# line of what it does (detail), a quiet rim that turns gold on a warm fill under the pointer. The button keeps its
+# whole text (tools and tests find choices by it) but draws its own two lines instead.
+static func option_box(b, title, detail = "", detail_color = GOLD):
+	choice_box(b, false)
+	var h = b.get_theme_stylebox("hover").duplicate()
+	h.bg_color = CHOSEN_FILL
+	h.border_color = Color("#f0d58a")
+	h.shadow_color = Color(GOLD, 0.2)
+	h.shadow_size = 8
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("hover_pressed", h)
+	var off = b.get_theme_stylebox("normal").duplicate()
+	off.bg_color = Color(BOX_FILL, 0.6)
+	off.border_color = Color(BOX_RIM, 0.5)
+	b.add_theme_stylebox_override("disabled", off)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
+		b.add_theme_color_override(c, Color(0, 0, 0, 0))
+	b.clip_text = true
+	b.custom_minimum_size.y = 58 if detail != "" else 44
+	var m = MarginContainer.new()
+	m.name = "OptionText"
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["left", "right"]:
+		m.add_theme_constant_override("margin_" + side, 18)
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	b.add_child(m)
+	var v = VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(v)
+	var t = Label.new()
+	t.name = "OptionTitle"
+	t.text = title
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var f = display(700, 1)
+	if f != null:
+		t.add_theme_font_override("font", f)
+	t.add_theme_font_size_override("font_size", fs(16))
+	t.add_theme_color_override("font_color", TEXT if not b.disabled else FAINT)
+	v.add_child(t)
+	if detail != "":
+		var d = Label.new()
+		d.name = "OptionDetail"
+		d.text = detail
+		d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		d.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		d.add_theme_font_size_override("font_size", fs(13))
+		d.add_theme_color_override("font_color", detail_color if not b.disabled else FAINT)
+		v.add_child(d)
+	b.mouse_entered.connect(func(): t.add_theme_color_override("font_color", GOLD_BRIGHT if not b.disabled else FAINT))
+	b.mouse_exited.connect(func(): t.add_theme_color_override("font_color", TEXT if not b.disabled else FAINT))
+	return b
+
+# "Bleed on the altar (lose 3 Nexus health, choose a power)" -> ["Bleed on the altar", "Lose 3 Nexus health, choose a power"]
+static func split_option(text) -> Array:
+	text = str(text).strip_edges()
+	var i = text.find(" (")
+	if i <= 0 or not text.ends_with(")"):
+		return [text, ""]
+	var rest = text.substr(i + 2, text.length() - i - 3).strip_edges()
+	return [text.substr(0, i), rest.substr(0, 1).to_upper() + rest.substr(1)]
+
 # A 22-pixel check box icon drawn in code: a rounded outline, filled gold with a tick when checked.
 static func check_icon(checked, enabled = true) -> ImageTexture:
 	var n = 22

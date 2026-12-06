@@ -1677,7 +1677,7 @@ func _sounds_from_changes():
 			break
 	log_seen = game.log_lines.size()
 	if is_same(fx_game, game):
-		for name in BattleSounds.moments(fx_before, BattleFx.snapshot(game), last_stack, game.stack.size()):
+		for name in BattleSounds.moments(fx_before, BattleFx.snapshot(game), last_stack, game.stack.size(), game.fx.slice(fx_seen)):
 			sound.play(name)
 	if game.phase == "over" and not over_sounded:
 		over_sounded = true
@@ -2005,6 +2005,7 @@ func _refresh():
 	unit_widgets = {}
 	nexus_widgets = [null, null]
 	hand_widgets = []
+	choice_widgets = []
 	target_widgets = {}
 	# The old screen stays on top until the new one has been laid out and its animations have taken hold,
 	# so nothing jumps for a frame (dead units vanishing, survivors in their new slots).
@@ -2051,6 +2052,7 @@ func _refresh():
 		_tutorial_panel()
 	_sounds_from_changes()
 	_plan_fx(old_rects, stale)
+	_start_choice_rise()
 	_remember_state()
 	if not intro.is_empty():
 		if is_inside_tree() and effects_level() == "full":
@@ -2683,50 +2685,126 @@ func _danger_edges():
 func _my_choice():
 	return game != null and not game.choices.is_empty() and game.choices[0]["player"] == ME and game.phase != "over"
 
+# Realmsworn 2.0 (astralab's "pick one"): no boxed panel. The table dims, a small title sits over big cards in
+# the middle of the table, and the cards rise in (backdrop 0.22 s, cards 0.34 s with a little overshoot, measured
+# on astralab). Hovering a card lifts it in place with its keyword boxes beside it (no second copy of the card).
+const CHOICE_CARD = Vector2(200, 280)
+const CHOICE_GAP = 26.0
+const CHOICE_MID_Y = 382.0   # the middle of the cards: on the table's centre line
+const CHOICE_SHADE = 0.6
+const CHOICE_SHADE_IN = 0.22
+const CHOICE_IN = 0.34
+const CHOICE_RISE = 28.0
+const CHOICE_STAGGER = 0.06
+var choice_widgets = []
+var choice_seen = ""   # the choice the rise-in last played for (a redraw of the same choice does not replay it)
+
+func choice_layout(n: int, room: float) -> Dictionary:
+	var size = CHOICE_CARD
+	var need = n * size.x + max(0, n - 1) * CHOICE_GAP
+	if need > room - 40.0:
+		var k = max(0.55, (room - 40.0 - max(0, n - 1) * CHOICE_GAP) / (n * size.x))
+		size = (size * k).floor()
+		need = n * size.x + max(0, n - 1) * CHOICE_GAP
+	return {"card": size, "width": need, "left": (room - need) / 2.0, "top": CHOICE_MID_Y - size.y / 2.0}
+
 func _choice_panel(overlay):
 	var ch = game.choices[0]
+	choice_widgets = []
+	var key = "%d|%s|%s" % [game.history.size(), ch["kind"], str(ch["options"])]
+	var animate = key != choice_seen and is_inside_tree() and effects_level() != "off" and not UITheme.reduced_motion
+	if key != choice_seen:
+		choice_seen = key
+		if not animate:
+			sfx("rise")
 	var shade = ColorRect.new()
-	shade.color = Color(0, 0, 0, 0.55)
+	shade.name = "ChoiceShade"
+	shade.color = Color(0, 0, 0, CHOICE_SHADE)
 	shade.position = Vector2(-edge_margins[0], -edge_margins[1])
 	shade.size = Vector2(_content_w() + edge_margins[0] + edge_margins[2], max(800.0, size.y))
 	overlay.add_child(shade)
-	var panel = PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(0, 0, 0, 0.7), 2, 12, 18))
-	overlay.add_child(panel)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
 	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT"}
-	var hints = {"top": "Choose the card to put on top of your deck.", "create": "Choose a card to create in your hand.",
+	var hints = {"top": "Pick the card to put on top of your deck.", "create": "Pick one to create in your hand.",
 		"gambit": "Secretly call what the enemy does before Round End. If you are right, the Gambit pays.",
-		"path": "Your champion is ready to level up. Choose the form it becomes."}
-	var title = _add_label(v, titles.get(ch["kind"], "CHOOSE"), 24)
-	UITheme.heading(title, 24)
+		"path": "Your champion is ready to level up. Pick the form it becomes."}
+	var n = ch["options"].size()
+	var lay = choice_layout(n, _content_w())
+	var card_size = lay["card"]
+	var top = float(lay["top"])
+	var head = Control.new()
+	head.name = "ChoiceHead"
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.position = Vector2(0, top - 72)
+	head.size = Vector2(_content_w(), 56)
+	overlay.add_child(head)
+	var title = _add_label(head, titles.get(ch["kind"], "PICK ONE"), 26)
+	title.name = "ChoiceTitle"
+	UITheme.heading(title, 26)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var hint = _add_label(v, hints.get(ch["kind"], "Choose one."), 14, UITheme.DIM)
+	title.size = Vector2(_content_w(), 32)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	title.add_theme_constant_override("shadow_offset_y", 2)
+	var hint = _add_label(head, hints.get(ch["kind"], "Pick one."), 14, UITheme.TEXT)
+	hint.name = "ChoiceHint"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(row)
-	var card_size = Vector2(150, 210)
-	for i in range(ch["options"].size()):
-		var col = VBoxContainer.new()
-		col.add_theme_constant_override("separation", 6)
-		row.add_child(col)
+	hint.position = Vector2(0, 34)
+	hint.size = Vector2(_content_w(), 20)
+	hint.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	for i in range(n):
 		var holder = Control.new()
-		holder.custom_minimum_size = card_size
-		col.add_child(holder)
+		holder.name = "ChoiceCard%d" % i
+		holder.position = Vector2(float(lay["left"]) + i * (card_size.x + CHOICE_GAP), top)
+		holder.size = card_size
+		overlay.add_child(holder)
 		var id = ch["options"][i]
-		_card_widget(holder, _card_info(id), "playable", card_size, false, _on_choose.bind(i), CardView.details(game, ME, id))
+		var w = _card_widget(holder, _card_info(id), "playable", card_size, false, _on_choose.bind(i), CardView.details(game, ME, id))
+		w.pivot_offset = card_size / 2.0
+		choice_widgets.append(w)
 		if ch["kind"] == "path":
-			var label = _add_label(col, _path_label(ch, i), 14, UITheme.GOLD)
+			var label = _add_label(holder, _path_label(ch, i), 15, UITheme.GOLD)
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			label.custom_minimum_size.x = card_size.x
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var w = 60 + ch["options"].size() * (card_size.x + 16)
-	panel.position = Vector2((_content_w() - w) / 2.0, 170)
-	panel.custom_minimum_size = Vector2(w, 0)
+			label.position = Vector2(0, card_size.y + 8)
+			label.size = Vector2(card_size.x, 40)
+			label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	choice_rise = {}
+	if animate:
+		# hidden until the move's own animations (the spell flying in) are over: _start_choice_rise plays it in
+		shade.modulate.a = 0.0
+		head.modulate.a = 0.0
+		for w in choice_widgets:
+			w.modulate.a = 0.0
+		choice_rise = {"shade": shade, "head": head, "cards": choice_widgets.duplicate()}
+
+var choice_rise = {}
+const CHOICE_WAIT_MAX = 1.6   # the longest the choice waits for the move's animations
+
+# Plays the choice in once the battle's animations for this move are planned (called after _plan_fx).
+func _start_choice_rise():
+	if choice_rise.is_empty():
+		return
+	var parts = choice_rise
+	choice_rise = {}
+	var wait = min(BattleFx.duration(last_fx_plan), CHOICE_WAIT_MAX) if not last_fx_plan.is_empty() else 0.0
+	if wait > 0.0 and is_inside_tree():
+		get_tree().create_timer(wait).timeout.connect(sfx.bind("rise"))
+	else:
+		sfx("rise")
+	if is_instance_valid(parts["shade"]):
+		parts["shade"].create_tween().tween_property(parts["shade"], "modulate:a", 1.0, CHOICE_SHADE_IN).set_delay(wait)
+	if is_instance_valid(parts["head"]):
+		parts["head"].create_tween().tween_property(parts["head"], "modulate:a", 1.0, CHOICE_SHADE_IN).set_delay(wait + CHOICE_SHADE_IN * 0.5)
+	for i in range(parts["cards"].size()):
+		var w = parts["cards"][i]
+		if not is_instance_valid(w):
+			continue
+		w.position.y = CHOICE_RISE
+		w.scale = Vector2(0.9, 0.9)
+		var t = w.create_tween().set_parallel(true)
+		var delay = wait + CHOICE_SHADE_IN * 0.5 + i * CHOICE_STAGGER
+		Motion.prop(t, w, "position", Vector2(0, CHOICE_RISE), Vector2.ZERO, CHOICE_IN, Motion.CHOICE, delay)
+		Motion.prop(t, w, "scale", Vector2(0.9, 0.9), Vector2.ONE, CHOICE_IN, Motion.CHOICE, delay)
+		t.tween_property(w, "modulate:a", 1.0, CHOICE_IN * 0.6).set_delay(delay)
 
 # The name of a level-up path offered in a choice (from the champion card's level_paths).
 func _path_label(ch, i):
@@ -2879,7 +2957,7 @@ func _show_inspect(text, w, info = {}):
 	var preview = INSPECT_CARD_TOUCH if UITheme.touch else INSPECT_CARD
 	# Realmsworn 2.0 (astralab): a hand card lifts and grows itself, so its keyword boxes stand right beside it
 	# and no second copy of the card is shown; the details keep only what the card face does not say
-	var lifted = _lifts_in_hand(w)
+	var lifted = _lifts_in_hand(w) or choice_widgets.has(w)   # big choice cards show themselves too
 	if lifted:
 		text = hand_inspect_text(text, str(info.get("id", "")))
 	if not lifted and not info.is_empty() and not info.get("back", false) and info.has("name"):
@@ -2925,10 +3003,12 @@ func _show_inspect(text, w, info = {}):
 	if CardZoom.zoomable(db, info):
 		var hint = _add_label(col, "LET GO TO SEE THE FULL CARD" if UITheme.touch else "RIGHT-CLICK FOR THE FULL CARD", 10, UITheme.FAINT)
 		hint.name = "ZoomHint"
+		hint.add_theme_constant_override("outline_size", 4)   # it may stand over a card's picture
+		hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var width = preview_w + 290
 	if lifted:
-		var r = lifted_hand_rect(w)
+		var r = lifted_hand_rect(w) if not choice_widgets.has(w) else choice_card_rect(w)
 		var x = r.end.x + 10 if r.end.x + 10 + width <= _content_w() else r.position.x - width - 10
 		inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), max(40.0, r.position.y))
 		inspect_panel.visible = true
@@ -2963,6 +3043,13 @@ func lifted_hand_rect(w) -> Rect2:
 	var k = w.hover_scale() if w.has_method("hover_scale") else CardWidget.HAND_HOVER_SCALE
 	var size = w.size * k
 	return Rect2(origin + Vector2(w.size.x / 2.0 - size.x / 2.0, w.size.y - size.y), size)
+
+# Where a hovered choice card stands (page coordinates): it grows a little about its middle.
+func choice_card_rect(w) -> Rect2:
+	var k = 1.07
+	var size = w.size * k
+	var origin = w.get_parent().global_position - screen_root.global_position - (size - w.size) / 2.0
+	return Rect2(origin, size)
 
 # The hover details of a lifted hand card: the card itself shows its face, so only the rest is listed
 # (items, level-up progress, counters, speed and rules notes).
@@ -4677,6 +4764,11 @@ func fx_demo_step(n):
 			game.priority = FOE
 			game.apply({"type": "play", "player": FOE, "index": 0})
 			_refresh()
+		19:
+			# "fx_combat" with a huge first attacker: its blocker is overkilled and thrown off the table
+			var att = game.players[ME]["board"][0]
+			att["power"] += 8
+			_do({"type": "pass", "player": ME})
 	profile["settings"]["enemy_pace"] = pace
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
@@ -4870,13 +4962,17 @@ func screenshot_setup(scenario):
 		"choice", "cards_rules":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+			if game.phase == "mulligan":   # in the tree the enemy keeps its hand after a pause: do it now
+				game.apply({"type": "mulligan", "player": FOE, "indices": []})
 			game.players[ME]["hand"] = ["base:wild_conjuring", "base:haggle", "base:letters_home", "base:colossus", "base:reed_stalker", "base:oathstone_golem"]
 			game.players[ME]["gems"] = 10
 			game.players[ME]["mana"] = 10
 			game.priority = ME
 			if scenario == "choice":
 				_do({"type": "play", "player": ME, "index": 0})
-				_advance()
+				if game.priority == FOE and not game.stack.is_empty():
+					game.apply({"type": "pass", "player": FOE})
+				_refresh()
 			else:
 				_do({"type": "play", "player": ME, "index": 1})
 				_do({"type": "play", "player": ME, "index": 1})

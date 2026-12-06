@@ -20,7 +20,7 @@ const UI_NAMES = ["hover", "flip", "round", "vs_whoosh", "vs_impact", "dial", "r
 # style: pass, token (the attack token used), clash (both sides struck), buff, debuff, keyword (one gained),
 # resolve (a spell resolves), explode (a Nexus destroyed), sweat (a unit left on 1 health), flex (a big boost);
 # tab, back and confirm for menus.
-const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "resolve", "explode", "sweat", "flex",
+const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "resolve", "explode", "sweat", "flex", "overkill",
 	"tab", "back", "confirm", "toggle", "open", "pick", "screen", "card_add", "card_remove"]
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
@@ -281,6 +281,12 @@ static func samples(name) -> PackedFloat32Array:
 			out = _tone(0.3, func(t): return sin(TAU * (900.0 + 90.0 * sin(TAU * 18.0 * t)) * t) * exp(-t * 9.0) * 0.14 * min(1.0, t * 200.0))
 		"flex":       # a big boost: a punchy upward sweep that lands on a bell
 			out = _tone(0.6, func(t): return sin(TAU * (200.0 + 900.0 * min(t, 0.18)) * t) * exp(-t * 6.0) * 0.3 * min(1.0, t * 200.0) + sin(TAU * 1046.5 * t) * exp(-max(0.0, t - 0.16) * 5.0) * 0.12 * float(t >= 0.16))
+		"overkill":   # a unit hit far past its Health: a thump, then a whistle flying up and away
+			out = _tone(0.7, func(t):
+				var thump = sin(TAU * (140.0 - 80.0 * t) * t) * exp(-t * 16.0) * 0.45 + rng.randf_range(-1, 1) * exp(-t * 60.0) * 0.2
+				var u = max(0.0, t - 0.08)
+				var whistle = sin(TAU * (700.0 + 1500.0 * u) * u) * sin(PI * min(1.0, u / 0.62)) * 0.13 * float(t >= 0.08)
+				return thump + whistle)
 		"tab":        # switching tabs: a soft wooden tick
 			out = _tone(0.05, func(t): return (sin(TAU * 1250.0 * t) * 0.3 + rng.randf_range(-1, 1) * 0.1) * exp(-t * 110.0))
 		"back":       # going back: a short breath of air falling away

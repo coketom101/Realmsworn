@@ -133,10 +133,7 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "base:duelist",
-        "base:key_change",
-        "base:shieldbearer",
-        "base:troll"
+        "base:key_change"
       ]
     },
     {

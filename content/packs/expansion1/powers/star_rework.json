@@ -174,7 +174,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_orrin",
-      "text": "Game Start: Gain 1 mana gem. When you play a champion, draw 1 (once a round).",
+      "text": "Game Start: Gain 1 mana gem and create a Wet Ink in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,25 +182,12 @@
             {
               "op": "gain_gem",
               "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:wet_ink"
             }
           ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "draw",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_is_champion"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
         }
       ]
     },
@@ -1207,7 +1194,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+0 this round.",
+      "text": "Game Start: Gain 1 mana gem and create a Mirror Lake Form in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1215,18 +1202,10 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+            },
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "op": "create",
+              "card": "expansion1:mirror_lake_form"
             }
           ]
         }

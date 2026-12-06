@@ -437,12 +437,12 @@
           "effect": {
             "acquire_items": [
               {
-                "bucket": "base:syn_bulwark",
-                "item": "base:bonus_item_bulwark_unit"
+                "bucket": "base:syn_swarm",
+                "item": "base:bonus_item_swarm_unit"
               },
               {
-                "bucket": "base:syn_bulwark",
-                "item": "base:bonus_item_bulwark_spell"
+                "bucket": "base:syn_swarm",
+                "item": "base:bonus_item_swarm_spell"
               }
             ]
           }

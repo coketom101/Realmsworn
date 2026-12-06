@@ -552,7 +552,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Nerra carries Tide Compass (+1|+1, Lifesteal). Your Pirate allies have Lifesteal.",
+      "text": "Nerra carries Tide Compass (+1|+1, Elusive). Your Pirate allies have Lifesteal.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1022,7 +1022,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +2|+0 this round.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, grant your champions +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1034,12 +1034,12 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
+              "power": 1,
               "health": 0,
               "duration": "round"
             }
@@ -1240,7 +1240,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Hessa carries Bellows Brand (+1|+1, Quick Attack). When you Forge an ally, grant it Quick Attack this round. Your Smith allies have Overwhelm.",
+      "text": "Hessa carries Bellows Brand (+1|+1, Tough). When you Forge an ally, grant it Quick Attack this round. Your Smith allies have Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -1664,7 +1664,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+1 this round.",
+      "text": "Game Start: Gain 1 mana gem and create a Wear Every Face in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1672,18 +1672,10 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+            },
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "round"
+              "op": "create",
+              "card": "base:wear_every_face"
             }
           ]
         }
@@ -2556,7 +2548,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+0 this round.",
+      "text": "Game Start: Gain 1 mana gem and create a Lark's Call in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2564,18 +2556,10 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+            },
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "op": "create",
+              "card": "base:larks_call"
             }
           ]
         }
@@ -2619,16 +2603,26 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Ilse carries Lark Feather (+1|+1, Quick Attack). Round Start: Grant your strongest ally Quick Attack this round.",
+      "text": "Ilse carries Lark Feather (+1|+1, Quick Attack). When you play your first card each round, grant your strongest ally Quick Attack this round.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "grant_keyword",
               "target": "strongest_ally",
               "keyword": "quick_attack",
               "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
             }
           ]
         }
@@ -2813,7 +2807,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Aldous carries Grey Ledger (+1|+1, Overwhelm). When your Nexus takes damage, deal 1 to the enemy Nexus.",
+      "text": "Aldous carries Grey Ledger (+1|+1, Lifesteal). When your Nexus takes damage, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "nexus_damaged",
@@ -2914,7 +2908,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Mordaunt carries Shepherd's Lantern (+1|+1, Overwhelm). Round Start: Enemy cards in hand cost 1 more for every 3 Dread you have.",
+      "text": "Mordaunt carries Shepherd's Lantern (+1|+1, Fearsome). Round Start: Enemy cards in hand cost 1 more for every 3 Dread you have.",
       "abilities": [
         {
           "trigger": "round_start",

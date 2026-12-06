@@ -10,11 +10,11 @@
       ],
       "champion": "base:champ_aldous",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Lifesteal.",
       "power": 1,
       "health": 1,
       "keywords": [
-        "overwhelm"
+        "lifesteal"
       ]
     },
     {
@@ -170,11 +170,11 @@
       ],
       "champion": "base:champ_hessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Tough.",
       "power": 1,
       "health": 1,
       "keywords": [
-        "quick_attack"
+        "tough"
       ]
     },
     {
@@ -346,11 +346,11 @@
       ],
       "champion": "base:champ_mordaunt",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Fearsome.",
       "power": 1,
       "health": 1,
       "keywords": [
-        "overwhelm"
+        "fearsome"
       ]
     },
     {
@@ -362,11 +362,11 @@
       ],
       "champion": "base:champ_nerra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Elusive.",
       "power": 1,
       "health": 1,
       "keywords": [
-        "lifesteal"
+        "elusive"
       ]
     },
     {

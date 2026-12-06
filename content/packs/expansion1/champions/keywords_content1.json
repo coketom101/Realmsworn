@@ -266,8 +266,6 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "base:shieldbearer",
-        "base:skirmisher",
         "base:storm_of_edges"
       ]
     },

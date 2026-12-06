@@ -119,13 +119,6 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     },
     {
@@ -246,13 +239,6 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_empower"
-      ],
-      "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
-        "base:troll"
       ]
     },
     {
@@ -375,10 +361,6 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "base:bolt",
-        "base:duelist",
-        "base:recruit",
-        "base:shieldbearer",
         "beyond:endgame_study"
       ]
     }

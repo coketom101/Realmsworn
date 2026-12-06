@@ -14,10 +14,10 @@
         "beyond:starwake_choir": 2,
         "beyond:descent_beacon": 1,
         "beyond:call_from_above": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 3,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:beacon_tech": 2,
+        "beyond:open_frequency": 2,
+        "beyond:sky_relay": 1,
+        "beyond:spire_warden": 1
       }
     },
     {
@@ -33,11 +33,10 @@
         "beyond:probe_technician": 3,
         "beyond:study_chamber": 1,
         "beyond:collectors_beam": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 2,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:beam_them_up": 2,
+        "beyond:cold_examination": 2,
+        "beyond:specimen_keeper": 1,
+        "beyond:tractor_drone": 1
       }
     },
     {
@@ -53,11 +52,10 @@
         "beyond:hive_sire": 2,
         "beyond:brood_pool": 1,
         "beyond:final_form_serum": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 2,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:apex_brood": 2,
+        "beyond:forced_mutation": 2,
+        "beyond:gene_shaper": 1,
+        "beyond:splice_larva": 1
       }
     },
     {
@@ -73,11 +71,10 @@
         "beyond:dojo_master": 2,
         "beyond:dojo_of_still_rain": 1,
         "beyond:rainfall_stance": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 2,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:dojo_elder": 2,
+        "beyond:rain_of_steel": 2,
+        "beyond:rain_sentry": 1,
+        "beyond:still_blade": 1
       }
     },
     {
@@ -93,11 +90,10 @@
         "beyond:garden_keeper": 3,
         "beyond:moon_viewing_pavilion": 1,
         "beyond:thousand_petal_storm": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:garden_spirit": 2,
+        "beyond:hanami_night": 1,
+        "beyond:sakura_dancer": 1,
+        "beyond:spring_gust": 1
       }
     },
     {
@@ -113,10 +109,10 @@
         "beyond:shuriken_flurry": 2,
         "beyond:vanishing_smoke": 2,
         "beyond:death_from_the_dark": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:hidden_blades": 1,
+        "beyond:night_master": 1,
+        "beyond:roof_runner": 1,
+        "beyond:smoke_adept": 1
       }
     },
     {
@@ -132,11 +128,10 @@
         "beyond:library_golem": 2,
         "beyond:release_the_seal": 2,
         "beyond:wardens_decree": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:binding_charm": 2,
+        "beyond:library_aide": 1,
+        "beyond:open_the_archive": 1,
+        "beyond:seal_prefect": 1
       }
     },
     {
@@ -152,11 +147,10 @@
         "beyond:rival_turned_friend": 2,
         "beyond:class_3b_homeroom": 1,
         "beyond:all_together_now": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 1,
-        "base:troll": 1,
-        "base:bolt": 1
+        "beyond:club_captain": 2,
+        "beyond:festival_together": 1,
+        "beyond:new_friend": 1,
+        "beyond:pinky_promise": 1
       }
     },
     {
@@ -172,11 +166,11 @@
         "beyond:patrol_mech": 3,
         "beyond:dawn_observatory": 1,
         "beyond:transformation_device": 1,
-        "base:recruit": 1,
-        "base:shieldbearer": 1,
-        "base:duelist": 2,
-        "base:troll": 1,
-        "base:bolt": 1
+        "base:bolt": 1,
+        "beyond:flare_of_dawn": 2,
+        "beyond:guardian_mech": 1,
+        "beyond:henshin": 1,
+        "beyond:signal_cadet": 1
       }
     }
   ]

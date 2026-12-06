@@ -507,7 +507,7 @@
       ],
       "synergies": [
         "base:syn_lockdown",
-        "base:syn_giants"
+        "base:syn_empower"
       ],
       "reward_cards": [
         "astra_rev:mirror_pool",

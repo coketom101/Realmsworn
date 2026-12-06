@@ -3975,7 +3975,7 @@
           "name": "Steam Rats",
           "description": "Rats with brass teeth.",
           "enemy": {
-            "deck": "base:starter_tamsin",
+            "deck": "base:foe_starter_tamsin",
             "personality": "midrange",
             "powers": [],
             "nexus": 9
@@ -3997,7 +3997,7 @@
           "name": "Pipe Fitters",
           "description": "They fit pipes. And fists.",
           "enemy": {
-            "deck": "base:starter_skarn",
+            "deck": "base:foe_starter_skarn",
             "personality": "midrange",
             "powers": [],
             "nexus": 9
@@ -4073,7 +4073,7 @@
           "name": "The Valve Master",
           "description": "Mid-boss: she holds the pressure of the whole undercity. Beat it for a champion item and a power.",
           "enemy": {
-            "deck": "base:starter_tamsin",
+            "deck": "base:foe_starter_tamsin",
             "nexus": 12,
             "powers": [
               "base:boss_legion_prefect"

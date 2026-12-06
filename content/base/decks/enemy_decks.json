@@ -253,8 +253,9 @@
       "format": "enemy",
       "cards": {
         "base:nerra": 2,
+        "base:reef_runner": 1,
         "base:powder_imp": 3,
-        "base:broadside": 2,
+        "base:broadside": 1,
         "base:riptide": 3,
         "base:bolt": 3,
         "base:troll": 1,
@@ -310,10 +311,10 @@
         "base:second_dawn": 3,
         "base:pyre_offering": 3,
         "base:ember_pilgrim": 1,
-        "base:flicker_moth": 1,
+        "base:flicker_moth": 2,
         "base:bone_wisp": 3,
         "base:fen_revenant": 1,
-        "base:lantern_warden": 3,
+        "base:lantern_warden": 2,
         "base:kindle_the_vault": 2,
         "base:spark_whelp": 1,
         "base:lantern_vigil": 2
@@ -328,14 +329,14 @@
         "base:skarn": 2,
         "base:ash_scrounger": 3,
         "base:junk_rat": 3,
-        "base:rummage": 1,
-        "base:rubble_golem": 1,
+        "base:rummage": 2,
+        "base:rubble_golem": 3,
         "base:brute": 2,
         "base:spark": 3,
         "base:junkyard_tinkerer": 3,
-        "base:strip_for_parts": 3,
-        "base:brass_mite": 2,
-        "base:scrap_haul": 2
+        "base:strip_for_parts": 2,
+        "base:brass_mite": 1,
+        "base:scrap_haul": 1
       }
     },
     {
@@ -347,13 +348,13 @@
         "base:sorvane": 2,
         "base:dominion_recruiter": 3,
         "base:spend_the_ranks": 3,
+        "base:legion_muster": 1,
         "base:war_camp": 3,
         "base:mourner": 3,
         "base:bolt": 3,
         "base:sworn_second": 3,
         "base:shieldwall_recruit": 3,
-        "base:legion_tribune": 1,
-        "base:decimate_the_ranks": 1
+        "base:legion_tribune": 1
       }
     },
     {
@@ -477,12 +478,12 @@
       "cards": {
         "base:veyra": 2,
         "base:leech": 3,
-        "base:mourner": 1,
+        "base:mourner": 2,
         "base:bolt": 3,
         "base:siphon": 1,
         "base:veincut_initiate": 3,
         "base:scabmail_knight": 3,
-        "base:marrow_drinker": 2,
+        "base:marrow_drinker": 1,
         "base:lash_matron": 2,
         "base:open_vein": 3,
         "base:rite_of_the_red_vow": 2
@@ -495,15 +496,15 @@
       "format": "enemy",
       "cards": {
         "base:ysolde": 2,
-        "base:rime_thrall": 2,
-        "base:frost_obelisk": 1,
+        "base:rime_thrall": 1,
+        "base:frost_obelisk": 2,
         "base:rime_lance": 2,
         "base:snowbound_seer": 2,
         "base:chill": 3,
-        "base:troll": 2,
+        "base:troll": 1,
         "base:scribe": 3,
         "base:rimeling": 3,
-        "base:rime_idol": 2,
+        "base:rime_idol": 3,
         "base:rime_vigil": 3
       }
     }

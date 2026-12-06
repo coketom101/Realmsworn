@@ -107,9 +107,10 @@ SPELLS = {
     "base:tova": dict(id="base:form_the_line", name="Form the Line", cost=2, speed="burst", target="ally_unit",
         text="Grant an ally Support and +1|+1. Add 1 Command.", motif="banner",
         effects=[kw("chosen", "support"), buff("chosen", 1, 1), counter("command")]),
-    "base:skarn": dict(id="base:scrap_haul", name="Scrap Haul", cost=2, speed="burst",
-        text="Discard your 2 cheapest cards, then draw 3.", motif="gear",
-        effects=[{"op": "discard", "amount": 2, "pick": "cheapest"}, {"op": "draw", "amount": 3}]),
+    "base:skarn": dict(id="base:scrap_haul", name="Scrap Haul", cost=1, speed="burst",
+        text="Discard your 2 cheapest cards. Create 2 Sparks in hand and grant your champions +1|+1.", motif="gear",
+        effects=[{"op": "discard", "amount": 2, "pick": "cheapest"}, {"op": "create", "card": "base:spark", "count": 2},
+                 buff("ally_champions", 1, 1)]),
     "base:oren": dict(id="base:wear_every_face", name="Wear Every Face", cost=2, speed="burst", target="ally_unit",
         text="Grant an ally +2|+2 this round and Elusive, Overwhelm or Tough. Add 2 masks worn.", motif="horns",
         effects=[buff("chosen", 2, 2, "round"),
@@ -347,23 +348,31 @@ def protected(ch):
     return out
 
 
+# Decks where the spell takes the place of named cards (one copy each) instead of the default picks.
+SWAP_OUT = {"base:kettu": ["base:frozen_grasp", "base:rimeling"],     # keep its ramp (tests/suites/six_star.gd)
+            "base:skarn": ["base:rummage", "base:ash_scrounger"]}    # fewer draws, so Skarn doesn't deck out
+
+
 def fit_into_deck(deck, spell_id, ch):
+    """Two copies of the spell in, two copies out: one copy each from two cards, filler first, then the cards with
+    the most copies. Cards the champion's level rewards name and the champion itself stay."""
     cards = deck["cards"]
     if spell_id in cards:
         return False
     keep = protected(ch) | {ch["card"]}
-    need = COPIES
-    order = [c for c in FILLER if c in cards and c not in keep]
-    # then the most-copied card that is not the champion's own or protected
+    order = [c for c in SWAP_OUT.get(ch["card"], []) if c in cards]
+    order += [c for c in FILLER if c in cards and c not in keep and c not in order]
     order += sorted((c for c in cards if c not in keep and c not in order), key=lambda c: -cards[c])
-    for cid in order:
-        while need > 0 and cards.get(cid, 0) > 1:
-            cards[cid] -= 1
-            need -= 1
-        if need == 0:
-            break
-    for cid in order:
-        while need > 0 and cards.get(cid, 0) > 0:
+    need = COPIES
+    for min_left in (1, 0):                 # first never empty a card out, then if there is no other way
+        for cid in order:
+            if need > 0 and cards.get(cid, 0) > min_left:
+                cards[cid] -= 1
+                need -= 1
+                if cards[cid] == 0:
+                    del cards[cid]
+        while need > 0 and min_left == 0 and any(cards.get(c, 0) > 0 for c in order):
+            cid = next(c for c in order if cards.get(c, 0) > 0)
             cards[cid] -= 1
             need -= 1
             if cards[cid] == 0:

@@ -472,7 +472,7 @@
       "id": "base:scrap_haul",
       "name": "Scrap Haul",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "champion_spell_of": "base:skarn",
       "effects": [
@@ -482,11 +482,19 @@
           "pick": "cheapest"
         },
         {
-          "op": "draw",
-          "amount": 3
+          "op": "create",
+          "card": "base:spark",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
         }
       ],
-      "text": "Discard your 2 cheapest cards, then draw 3.",
+      "text": "Discard your 2 cheapest cards. Create 2 Sparks in hand and grant your champions +1|+1.",
       "region": "Gearhaven",
       "art": {
         "motif": "gear",

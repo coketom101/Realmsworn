@@ -1,0 +1,30 @@
+{
+ "_about": "Adventure powers batch 3 icons for The Final Revelation (tools/powers_batch3_packs.py writes this file).",
+ "region": "The Final Revelation",
+ "prefix": "astra_rev:",
+ "style": "paint",
+ "theme": "cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars",
+ "object_theme": "cosmic apocalypse theme, gold ornament, magenta and violet starlight",
+ "powers": {
+  "power_ash_gaze": "a stone eye cracked with glowing magenta light",
+  "power_awakening_bell": "a great golden bell ringing waves of starlight",
+  "power_comet_trail": "a comet streaking across a magenta sky trailing gold dust",
+  "power_cosmic_patience": "an hourglass full of galaxies instead of sand",
+  "power_devotion_candles": "a row of golden candles with magenta flames",
+  "power_doomsday_clock": "a golden clock face with its hands at one minute to midnight",
+  "power_end_of_days": "a burning sky raining golden stars on a dark world",
+  "power_endless_vigil": "a golden lantern with an eternal flame inside a star",
+  "power_endurance_rite": "a monolith of black stone untouched by a storm of dust",
+  "power_entropy_tide": "a tide of grey dust eating away at a ring of statues",
+  "power_inverted_sky": "a sky turned upside down with stars falling upward",
+  "power_last_trumpet": "a golden trumpet blasting a beam of light through clouds",
+  "power_medusas_court": "a courtyard of grey statues frozen mid-scream",
+  "power_new_creation": "a newborn star bursting out of a golden cosmic egg",
+  "power_nursery_of_stars": "a nebula cradle with tiny stars sleeping inside",
+  "power_prophecy_scroll": "an unrolled golden scroll of prophecy glowing with stars",
+  "power_revelation_eye": "a great golden eye opening in a galaxy",
+  "power_star_seed_garden": "a cupped pair of golden hands holding a glowing star seed",
+  "power_starfall_harvest": "a basket of glowing fallen stars",
+  "power_statue_garden": "a garden of grey ash statues under a starry sky"
+ }
+}

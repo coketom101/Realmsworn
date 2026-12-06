@@ -1,0 +1,27 @@
+{
+ "_about": "Adventure powers batch 3 icons for The Starfall (tools/powers_batch3_packs.py writes this file).",
+ "region": "The Starfall",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology",
+ "object_theme": "alien science-fantasy theme, crashed sky-ship metal, bioluminescent teal and violet glow",
+ "powers": {
+  "power_abductor_beam": "a cone of pale green light beaming down from a saucer-shaped hull",
+  "power_ark_signal": "a burning signal flare rising toward an ark-ship in the clouds",
+  "power_clone_bay": "a row of glass birthing pods with identical silhouettes inside",
+  "power_cloning_array": "a vast chamber of cloning pods glowing teal, each holding the same shape",
+  "power_collapsing_star": "a tiny dying star crushing in on itself inside a glass sphere",
+  "power_crater_glass_shards": "jagged shards of green crater glass humming with starlight",
+  "power_deep_space_beacon": "a glass spire beacon humming a beam of light into the stars",
+  "power_drone_swarm": "a cloud of tiny chitin drones circling a hive spire",
+  "power_event_horizon": "a black hole ringed with a blazing violet accretion disk",
+  "power_hive_relay": "a pulsing organic antenna dish grown from chitin",
+  "power_hungry_void": "a swirling black maw drinking a stream of blue mana motes",
+  "power_mutation_vats": "a row of bubbling glass vats with something twisting inside",
+  "power_pilots_harness": "a scorched alien pilot harness strung with glass charms",
+  "power_skitter_plague": "a cracked alien egg pod leaking glowing violet spores",
+  "power_specimen_jars": "glass specimen jars with tiny warriors floating in teal fluid",
+  "power_spore_bloom": "a fungal flower opening to release a cloud of glowing spores",
+  "power_starlit_ascent": "a column of starlight lifting a feather into the night sky"
+ }
+}

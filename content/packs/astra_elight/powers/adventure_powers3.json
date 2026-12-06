@@ -1,0 +1,626 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "astra_elight:power_oath_of_judgement",
+   "name": "Oath of Judgement",
+   "rarity": "rare",
+   "archetype": "judgement",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon an ally with 3 or more Power, grant it Judgement (when it attacks, deal 1 to the enemy Nexus).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:judgement_keyword",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:judgement_keyword",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_blessing_of_dawn",
+   "name": "Blessing of Dawn",
+   "rarity": "rare",
+   "archetype": "blessed",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "When you summon a champion, grant it Blessed (it heals itself 1 and your Nexus 1 each Round Start).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:blessed_keyword",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:blessed_keyword",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_crusaders_zeal",
+   "name": "Crusader's Zeal",
+   "rarity": "common",
+   "archetype": "conviction",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally that costs 2 or less, grant it Conviction.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:conviction_keyword",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:conviction_keyword",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_aegis_doctrine",
+   "name": "Aegis Doctrine",
+   "rarity": "rare",
+   "archetype": "aegis",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_removal"
+   ],
+   "text": "When you summon an ally with Barrier, grant it Aegis.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:aegis",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "barrier"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:aegis",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_valiant_hearts",
+   "name": "Valiant Hearts",
+   "rarity": "epic",
+   "archetype": "valor",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a champion, grant it Valor.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:valor",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:valor",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_sacred_vows",
+   "name": "Sacred Vows",
+   "rarity": "rare",
+   "archetype": "vow",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally while you have 2 or fewer cards in hand, grant it Vow.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:vow",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:vow",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_radiant_font",
+   "name": "Radiant Font",
+   "rarity": "rare",
+   "archetype": "radiance",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "Round Start: Heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:radiance",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_anointing_oil",
+   "name": "Anointing Oil",
+   "rarity": "rare",
+   "archetype": "anoint",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "costliest_hand_unit",
+       "power": 1,
+       "health": 1
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "astra_elight:anoint",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "astra_elight:power_chapel_bells",
+   "name": "Chapel Bells",
+   "rarity": "common",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_empower"
+   ],
+   "text": "When you heal your Nexus past full, grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "nexus_overheals",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_shield_wall_of_light",
+   "name": "Shield Wall of Light",
+   "rarity": "rare",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When an ally's Barrier breaks, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_barrier_breaks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_paladins_charge",
+   "name": "Paladin's Charge",
+   "rarity": "rare",
+   "archetype": "valor",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When an ally with Valor attacks, grant your other attacking allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "astra_elight:valor"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "astra_elight:valor",
+     "at_least": 1
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_judgement_day",
+   "name": "Judgement Day",
+   "rarity": "epic",
+   "archetype": "judgement",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "When an ally with Judgement strikes the enemy Nexus, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "astra_elight:judgement_keyword"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "astra_elight:judgement_keyword",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_hymn_of_mercy",
+   "name": "Hymn of Mercy",
+   "rarity": "common",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "When you heal an ally, heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "you_heal",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_ally"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_halo_ward",
+   "name": "Halo Ward",
+   "rarity": "rare",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "Round Start: Grant your strongest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_order_of_the_dawn",
+   "name": "Order of the Dawn",
+   "rarity": "epic",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_healing"
+   ],
+   "text": "When you heal your Nexus past full, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "nexus_overheals",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_martyrs_light",
+   "name": "Martyr's Light",
+   "rarity": "rare",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_healing"
+   ],
+   "text": "When an ally dies, heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_templar_vigil",
+   "name": "Templar Vigil",
+   "rarity": "common",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When an ally blocks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_elight:power_eternal_light",
+   "name": "Eternal Light",
+   "rarity": "legendary",
+   "archetype": "elight",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_bulwark"
+   ],
+   "text": "Round Start: Heal your Nexus 3 and grant all allies Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "astra_elight:power_host_of_heaven",
+   "name": "Host of Heaven",
+   "rarity": "legendary",
+   "archetype": "valor",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally, grant it Valor and Judgement.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:valor",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_elight:judgement_keyword",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "astra_elight:power_saints_radiance",
+   "name": "Saint's Radiance",
+   "rarity": "legendary",
+   "archetype": "radiance",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_removal"
+   ],
+   "text": "When you heal your Nexus past full, deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "nexus_overheals",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  }
+ ]
+}

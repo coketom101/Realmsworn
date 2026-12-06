@@ -2220,6 +2220,30 @@ Thomas: bonus stars should have real impact instead of +Nexus, gold and healing 
 Engine: src/progression/star_effects.gd (acquire_items, support_items, perks; describe() for the star map, Stars tab and studio), AdventureRun (_star_item_card, perk(), support items in _add_support, shop discount, extra options in _grant). Studio constellation and champion editors edit the new keys (StudioScreen.star_run_effects). The six main star powers are unchanged (the overhaul thread rewrites them). Pictures: 56 medium OpenAI icons ($2.47, art/items/base--bonus_*, art/powers/base--bonus_wonder_*). Re-run `python tools/bonus_stars_pass.py` after batch scripts that rewrite constellations or add champion spells; `--check` reports drift. Every bundled pack is covered (base, Expansion 1, Worlds Beyond, the three Astralab packs; the .astrapack export has no constellations); `--pack-file` updated the Studio Champions pack export (/mnt/project-files/studio/studio_champions_pack.json; champions without synergies get the two buckets their starting deck fits most). Tests: tests/suites/bonus_stars.gd.
 Sims (Nightmare: The Ashen Road, level 30, enemy weaker, 10 base champions x 5 runs): all stars with the new bonus stars 50/50, average Nexus left 24.8-32.8; main stars only 48/50 (Ysolde 3/5), 26-32; the old bonus stars 50/50, 29-37 (they gave +5 max Nexus). Max-star Nightmares are still too easy for every champion; that is the enemy thread's job (overhaul Phase 3).
 
+## Adventure powers batch 3 (2026-12-06, thread "Add 300 new adventure powers", gameplay overhaul Phase 2)
+Thomas approved ~480 player powers (184 + 200 + 100), Path of Champions as the design direction (patterns only:
+rarity ladder, keyword givers and twists, build-arounds, run-shaping, chains, game-breaking legendaries).
+- 303 new universal powers: base 90 (tools/powers_batch3.py -> content/base/powers/adventure_powers3.json), Expansion 1
+  48, Worlds Beyond 105 (17-18 per set), each Astralab pack 20 (tools/powers_batch3_packs.py -> <pack>/powers/
+  adventure_powers3.json; Studio Champions is not bundled, so its 10 went to base). Pack powers join every adventure's
+  pool while their pack is on.
+- Mix: 27 subtype powers (one per subtype, offered once the deck holds 3 of that subtype or its token maker), ~80
+  keyword givers and twists (op keyword_rule at Game Start, pack keywords included: Iai, Rewind, Venom, Foxfire,
+  Valor, Spite...), 20 run-shaping, 10 combo chains (`requires` an older power), 41 legendaries.
+- New power fields (AdventureRun): `synergies` (bucket ids; offer weight x2, x3 for a champion's main bucket),
+  `boss_offer` (x4 on boss rewards and Nightmare elites, x0.15 elsewhere; every new legendary has it),
+  `run` {price_percent, heal_percent, reward_options, gold_percent} added to the curses' numbers (AdventureRun.run_rule),
+  `after_elite` / `after_boss` (paid for those wins). Validators (Godot and Python) and CONTENT_SCHEMA.md know them.
+- 12 dull legendaries rewritten or re-tagged by id (Star Well, Champion's Ascent, Titan's Stride, Library of Ages,
+  Hive Mother, Crown of Conquest, Phoenix Ember; Everwinter, Gravekeeper's Lantern, Giant's Footfall, Endless Winter
+  and Blade Tempest became boss offers).
+- Icons: 303 OpenAI pictures at low quality (base and Expansion 1 looks in tools/art/power_looks3.json, themed sets in
+  tools/art/themed_looks/powers3_<set>.json with each set's style), shrunk to art/powers.
+- Sims (tools/power_sim.gd, 96 battles each): strongest new legendaries Sundial of Ruin +33, Sovereign's Decree +28,
+  Colossus Engine +27, Thousand Banners +25 (cut from +46), Infinite Library +21 points of win rate.
+- Tests: tests/suites/adventure_powers3.gd (counts, validity, tags, every new power in 102 bot games, offer weights,
+  run rules, elite/boss pay).
+
 ## Update offer missing on the main menu (polish thread, 2026-12-06)
 Thomas's first in-game update (0.39 to 0.40): the main menu showed no UPDATE AVAILABLE; Settings > Updates > Check now
 found it. Cause: the automatic check ran only at start-up and at most every 6 hours (Updater.CHECK_HOURS). He had

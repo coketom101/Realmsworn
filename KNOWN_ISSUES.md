@@ -360,6 +360,13 @@
   The Phase 3 balance pass should even them out.
 - Pack adventures carry "foes": "region", which does nothing until PR 139 (pack-themed run-time foes) is merged.
 
+## Adventure powers batch 3 (2026-12-06)
+- The 27 subtype powers need 3 deck cards of their subtype; only a handful of cards carry subtypes today, so most stay
+  out of offers until the Phase 2 subtype tagging lands.
+- Pack powers were not simmed in tools/power_sim.gd (it loads the base game only); they play out in bot games
+  without errors. The Phase 3 balance pass should sim them with their packs.
+- Reward screens do not mark a power that fits the run's synergy buckets (cards get a SYNERGY mark).
+
 ## Update offer on the main menu (after 0.40)
 - 0.39 and 0.40 themselves still ask only at start-up and at most every 6 hours, so the offer of the next version
   can again be missing on their main menu for up to 6 hours after their last check: Settings > Updates > Check now

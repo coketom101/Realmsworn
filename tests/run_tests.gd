@@ -5516,7 +5516,7 @@ func test_music_follows_the_screens():
 	var ui = make_ui(5)
 	ui.update_music()
 	var first = ui.music.current_track
-	check(ui.music.current_key.begins_with("battle:") and ui.music_lib.pool("battle").has(first), "a battle plays battle music: " + first)
+	check(ui.music.current_key.begins_with("battle:") and (ui.music_lib.pool("battle").has(first) or ui.music_lib.region_uses(first).has("battle")), "a battle plays battle music: " + first)
 	ui.update_music()
 	check(ui.music.played.size() == 1, "redraws keep the same track")
 	ui.game.declare_winner(0, "test")

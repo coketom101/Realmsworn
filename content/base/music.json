@@ -10,7 +10,9 @@
       "file": "core/menu_main.ogg",
       "slots": [
         "menu"
-      ]
+      ],
+      "start": 0.37,
+      "loop_end": 188.03
     },
     {
       "id": "base:music_adventure_map",
@@ -21,7 +23,9 @@
       "file": "core/adventure_map.ogg",
       "slots": [
         "map"
-      ]
+      ],
+      "start": 1.12,
+      "loop_end": 232.72
     },
     {
       "id": "base:music_battle_normal_a",
@@ -32,7 +36,9 @@
       "file": "core/battle_normal_a.ogg",
       "slots": [
         "battle"
-      ]
+      ],
+      "start": 0.19,
+      "loop_end": 95.34
     },
     {
       "id": "base:music_battle_normal_b",
@@ -43,7 +49,8 @@
       "file": "core/battle_normal_b.ogg",
       "slots": [
         "battle"
-      ]
+      ],
+      "loop_end": 71.33
     },
     {
       "id": "base:music_battle_boss",
@@ -160,7 +167,9 @@
       "regions": [
         "The Gilded Necropolis",
         "Desert"
-      ]
+      ],
+      "start": 0.33,
+      "loop_end": 95.96
     },
     {
       "id": "base:music_region_coast",
@@ -189,7 +198,8 @@
       "adventures": [
         "base:adv_ashen_road",
         "base:adv_nightmare_ashen_road"
-      ]
+      ],
+      "loop_end": 283.68
     },
     {
       "id": "base:music_menu_a_legend_will_rise",
@@ -200,7 +210,8 @@
       "file": "alternates/menu_a_legend_will_rise.ogg",
       "slots": [
         "menu"
-      ]
+      ],
+      "loop_end": 68.23
     },
     {
       "id": "base:music_menu_ubermensch_loop",
@@ -233,7 +244,8 @@
       "file": "alternates/map_treasure_hunter.ogg",
       "slots": [
         "map"
-      ]
+      ],
+      "start": 0.36
     },
     {
       "id": "base:music_battle_determined_pursuit",
@@ -256,7 +268,8 @@
       "file": "alternates/battle_swordfight.ogg",
       "slots": [
         "battle"
-      ]
+      ],
+      "loop_end": 54.61
     },
     {
       "id": "base:music_boss_fall_of_nightmares",
@@ -267,7 +280,9 @@
       "file": "alternates/boss_fall_of_nightmares.ogg",
       "slots": [
         "boss"
-      ]
+      ],
+      "start": 1.25,
+      "loop_end": 84.68
     },
     {
       "id": "base:music_stinger_victory_fanfare",
@@ -301,7 +316,9 @@
       "file": "alternates/healer_a_fallen_dawn.ogg",
       "slots": [
         "healer"
-      ]
+      ],
+      "start": 0.21,
+      "loop_end": 71.45
     },
     {
       "id": "base:music_healer_lament",
@@ -312,7 +329,9 @@
       "file": "alternates/healer_lament.ogg",
       "slots": [
         "healer"
-      ]
+      ],
+      "start": 1.48,
+      "loop_end": 156.45
     },
     {
       "id": "base:music_region_dark_shrine",
@@ -324,7 +343,8 @@
       "regions": [
         "Hollowfen",
         "Haunted"
-      ]
+      ],
+      "loop_end": 55.27
     }
   ]
 }

@@ -72,3 +72,16 @@ Built by `tools/music/region_music.py` (downloads each piece, matches loudness t
 | `regions/necropolis_battle.ogg` | The Gilded Necropolis, battle | Hidden Temple | Eldritch Grim | https://opengameart.org/content/hidden-temple |
 
 Older tracks given a region as well: Dark Forest Theme and Dark Shrine Loop (Hollowfen), A sailor's chant (Saltspire), Desert theme (The Gilded Necropolis), War Theme (Iron Dominion).
+
+## Region battle music batch 2 (2026-12-06)
+
+Same processing as batch 1; every piece is **CC0 1.0** on OpenGameArt (checked 2026-12-06). Every region now has its own battle music, played in every normal battle there; Iron Dominion's battle track also plays in Ashfall Keep.
+
+| File | Region, plays | Title | Composer | Source |
+|---|---|---|---|---|
+| `regions/frostmere_battle.ogg` | Frostmere, battle | Viking Tales: Vikings at Shore | Eldritch Grim | https://opengameart.org/content/viking-tales |
+| `regions/hollowfen_battle.ogg` | Hollowfen, battle | Evil Battle | KarateStudios | https://opengameart.org/content/evil-battle |
+| `regions/saltspire_battle.ogg` | Saltspire, battle | Pirate Adventure | Eldritch Grim | https://opengameart.org/content/pirate-adventure |
+| `regions/rift_battle.ogg` | The Rift, battle | Dark Bishop | ARoachIFoundOnMyPillow | https://opengameart.org/content/dark-bishop |
+
+Loop points (2026-12-06): `tools/music/loop_points.py` stores where each track's sound starts and ends (`start`, `loop_end` in the music JSON); the game skips the silence and crossfades its loops. The files themselves are unchanged.

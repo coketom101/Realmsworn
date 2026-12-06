@@ -3,34 +3,18 @@
   "powers": [
     {
       "id": "beyond:star_mae_1",
-      "name": "First Lesson I",
+      "name": "Fan the Hammer",
       "rarity": "legendary",
-      "text": "Game Start: Create a Greenhorn Gunslinger in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:greenhorn_gunslinger"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_mae"
-    },
-    {
-      "id": "beyond:star_mae_2",
-      "name": "Steady Hand",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Quickdraw ally, grant it +0|+1.",
+      "champion": "beyond:champ_mae",
+      "text": "Game Start: Count 1 toward my level-up. When you summon an ally with Quickdraw, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "shots",
               "amount": 1
             }
           ]
@@ -41,8 +25,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
-              "health": 1,
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],
@@ -53,22 +37,22 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_mae"
+      ]
     },
     {
-      "id": "beyond:star_mae_3",
-      "name": "First Lesson III",
+      "id": "beyond:star_mae_2",
+      "name": "Rapid Fire",
       "rarity": "legendary",
-      "text": "Game Start: Create a Greenhorn Gunslinger and a Rapid Fire in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_mae",
+      "text": "Game Start: Gain 1 mana gem and create a Rapid Fire in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:greenhorn_gunslinger"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -76,22 +60,39 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_mae"
+      ]
     },
     {
-      "id": "beyond:star_mae_4",
-      "name": "Trick Shot",
+      "id": "beyond:star_mae_3",
+      "name": "Fan the Hammer III",
       "rarity": "legendary",
-      "text": "When you summon a Quickdraw ally, it also fires at the enemy Nexus (deal 1).",
+      "kind": "star_power",
+      "champion": "beyond:champ_mae",
+      "text": "Game Start: Count 2 toward my level-up. When you summon an ally with Quickdraw, grant it +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "shots",
+              "amount": 2
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
               "op": "damage",
-              "target": "enemy_nexus",
+              "target": "weakest_enemy",
               "amount": 1
             }
           ],
@@ -102,82 +103,163 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_mae_4",
+      "name": "Fastest Gun",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_mae"
+      "champion": "beyond:champ_mae",
+      "text": "Allies without Quickdraw shoot too: when you summon one, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "shots",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:quickdraw"
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_mae_5",
-      "name": "Warning Shot",
+      "name": "Gunslingers",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the enemy Nexus.",
+      "kind": "star_power",
+      "champion": "beyond:champ_mae",
+      "text": "Mae carries Pearl-Handled Revolver (+1|+1, Quick Attack). Your Outlaw allies have Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent",
+              "with_subtype": "outlaw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mae_6",
+      "name": "High Noon",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mae",
+      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 4 Quickdraw shots fired.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_mae"
-    },
-    {
-      "id": "beyond:star_mae_6",
-      "name": "Itchy Trigger Finger",
-      "rarity": "legendary",
-      "text": "When your opponent plays a card, Mae fires: deal 2 to the weakest enemy and 1 to the enemy Nexus (three times a round).",
-      "abilities": [
-        {
-          "trigger": "enemy_plays",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 2
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "shots"
+                  },
+                  4
+                ]
+              }
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": {
+                "div": [
+                  {
+                    "counter": "shots"
+                  },
+                  4
+                ]
+              }
             }
           ],
-          "restriction": {
-            "per_round": 3
-          }
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "shots",
+              "value": 4
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_mae"
+      ]
     },
     {
       "id": "beyond:star_wren_1",
-      "name": "Saddle Up I",
+      "name": "Mustang",
       "rarity": "legendary",
-      "text": "Game Start: Create an Unbroken Colt in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_wren",
+      "text": "Game Start: Count 1 toward my level-up. When an ally with Overwhelm attacks, grant it +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:unbroken_colt"
+              "op": "add_counter",
+              "counter": "stampedes",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "overwhelm"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_wren"
+      ]
     },
     {
       "id": "beyond:star_wren_2",
-      "name": "Good Feed",
+      "name": "Spur On",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_wren",
+      "text": "Game Start: Gain 1 mana gem and create a Spur On in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -185,37 +267,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_wren"
-    },
-    {
-      "id": "beyond:star_wren_3",
-      "name": "Saddle Up III",
-      "rarity": "legendary",
-      "text": "Game Start: Create an Unbroken Colt and a Spur On in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:unbroken_colt"
             },
             {
               "op": "create",
@@ -223,21 +274,152 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_wren_3",
+      "name": "Mustang III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_wren"
+      "champion": "beyond:champ_wren",
+      "text": "Game Start: Count 2 toward my level-up. When an ally with Overwhelm attacks, grant it +2|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "stampedes",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "overwhelm"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_wren_4",
-      "name": "Cattle Drive",
+      "name": "Thundering Herd",
       "rarity": "legendary",
-      "text": "When you attack with 3 or more allies, draw 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_wren",
+      "text": "Your Beast allies have Stampede.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:stampede",
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_wren_5",
+      "name": "Open Range",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_wren",
+      "text": "Wren carries Lasso (+1|+1, Quick Attack). When a Beast ally attacks, grant it Overwhelm this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "draw",
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_wren_6",
+      "name": "Endless Plains",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_wren",
+      "text": "When an ally attacks, it gets +1|+1 and deals 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_odessa_1",
+      "name": "Snakebite",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_odessa",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Give the strongest enemy 1 Venom.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
               "amount": 1
             }
           ],
@@ -245,101 +427,22 @@
             {
               "type": "compare",
               "left": {
-                "count": "attackers"
+                "count": "enemies"
               },
               "op": ">=",
-              "right": 3
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_wren"
-    },
-    {
-      "id": "beyond:star_wren_5",
-      "name": "Open Range",
-      "rarity": "legendary",
-      "text": "Round Start: Grant your weakest ally +1|+0.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "right": 1
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_wren"
-    },
-    {
-      "id": "beyond:star_wren_6",
-      "name": "Thunder of the Plains",
-      "rarity": "legendary",
-      "text": "When you attack, your attackers get Overwhelm this round. The first time an ally strikes the enemy Nexus each round, Rally.",
-      "abilities": [
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "attacking_allies",
-              "keyword": "overwhelm",
-              "duration": "round"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        },
-        {
-          "trigger": "ally_strikes_nexus",
-          "effects": [
-            {
-              "op": "rally"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_wren"
-    },
-    {
-      "id": "beyond:star_odessa_1",
-      "name": "Hatchling I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Rattler in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:rattler"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_odessa"
+      ]
     },
     {
       "id": "beyond:star_odessa_2",
-      "name": "Antivenom",
+      "name": "Rattler",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_odessa",
+      "text": "Game Start: Gain 1 mana gem and summon a Rattler.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -347,6 +450,30 @@
             {
               "op": "gain_gem",
               "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:rattler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_odessa_3",
+      "name": "Snakebite III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_odessa",
+      "text": "Game Start: Count 3 toward my level-up. Round Start: Give the strongest enemy 2 Venom.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 3
             }
           ]
         },
@@ -354,77 +481,58 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_odessa"
-    },
-    {
-      "id": "beyond:star_odessa_3",
-      "name": "Hatchling III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Rattler and a Snakebite in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:rattler"
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 2
             },
             {
-              "op": "create",
-              "card": "beyond:snakebite"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_odessa"
-    },
-    {
-      "id": "beyond:star_odessa_4",
-      "name": "Milking the Fangs",
-      "rarity": "legendary",
-      "text": "When an enemy with Venom dies, draw 1 and heal your Nexus 2 (once a round).",
-      "abilities": [
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "draw",
-              "amount": 1
-            },
-            {
-              "op": "heal",
-              "target": "own_nexus",
+              "op": "add_counter",
+              "counter": "envenomed",
               "amount": 2
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:venom"
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_odessa_4",
+      "name": "Slow Poison",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_odessa"
+      "champion": "beyond:champ_odessa",
+      "text": "Round End: Deal 1 to every enemy with Venom.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "beyond:venom"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_odessa_5",
-      "name": "Fangs Bared",
+      "name": "Snake Pit",
       "rarity": "legendary",
-      "text": "When you summon an ally, give the strongest enemy 1 Venom.",
+      "kind": "star_power",
+      "champion": "beyond:champ_odessa",
+      "text": "Odessa carries Fang Necklace (+1|+1, Lifesteal). When you summon a Beast ally, give the strongest enemy 1 Venom.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -441,216 +549,10 @@
               "amount": 1
             }
           ],
-          "restriction": {
-            "per_round": 2
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_odessa"
-    },
-    {
-      "id": "beyond:star_odessa_6",
-      "name": "Paralysing Venom",
-      "rarity": "legendary",
-      "text": "Round Start: If the strongest enemy has 2 or more Venom, it's paralysed: Stun it and give it 2 more Venom.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "stun",
-              "target": "strongest_enemy"
-            },
-            {
-              "op": "add_stacks",
-              "target": "strongest_enemy",
-              "keyword": "beyond:venom",
-              "amount": 2
-            },
-            {
-              "op": "add_counter",
-              "counter": "venom_given",
-              "amount": 2
-            }
-          ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "stacks": "beyond:venom",
-                "of": "strongest_enemy"
-              },
-              "op": ">=",
-              "right": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_odessa"
-    },
-    {
-      "id": "beyond:star_hosea_1",
-      "name": "Groundbreaking I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Rail Worker in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:rail_worker"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hosea"
-    },
-    {
-      "id": "beyond:star_hosea_2",
-      "name": "Company Town",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hosea"
-    },
-    {
-      "id": "beyond:star_hosea_3",
-      "name": "Groundbreaking III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Rail Worker and a Golden Spike in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:rail_worker"
-            },
-            {
-              "op": "create",
-              "card": "beyond:golden_spike"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hosea"
-    },
-    {
-      "id": "beyond:star_hosea_4",
-      "name": "Express Line",
-      "rarity": "legendary",
-      "text": "When you play a unit that costs 5 or more, draw 1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "draw",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "stat": "cost",
-                "of": "event_unit"
-              },
-              "op": ">=",
-              "right": 5
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hosea"
-    },
-    {
-      "id": "beyond:star_hosea_5",
-      "name": "Full Steam",
-      "rarity": "legendary",
-      "text": "When you summon a unit that costs 5 or more, grant it +2|+2.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "stat": "cost",
-                "of": "event_unit"
-              },
-              "op": ">=",
-              "right": 5
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hosea"
-    },
-    {
-      "id": "beyond:star_hosea_6",
-      "name": "Runaway Train",
-      "rarity": "legendary",
-      "text": "When you summon a unit that costs 6 or more, it smashes through: deal damage equal to its Power to the strongest enemy.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "strongest_enemy",
-              "amount": {
-                "stat": "power",
-                "of": "event_unit"
-              }
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "stat": "cost",
-                "of": "event_unit"
-              },
-              "op": ">=",
-              "right": 6
+              "type": "event_card_subtype",
+              "subtype": "beast"
             },
             {
               "type": "compare",
@@ -662,9 +564,223 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_odessa_6",
+      "name": "Paralysis",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_hosea"
+      "champion": "beyond:champ_odessa",
+      "text": "Round Start: Enemies with Venom can't block this round. When an enemy with Venom dies, give every enemy 1 Venom.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "with_keyword": "beyond:venom"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "beyond:venom",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:venom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hosea_1",
+      "name": "Lay Track",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: The costliest unit in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "track",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hosea_2",
+      "name": "Golden Spike",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea",
+      "text": "Game Start: Gain 1 mana gem and create a Golden Spike in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:golden_spike"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hosea_3",
+      "name": "Lay Track III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "track",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            },
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hosea_4",
+      "name": "Heavy Freight",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea",
+      "text": "When you play a card that costs 5 or more, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hosea_5",
+      "name": "Rail Crew",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea",
+      "text": "Hosea carries Conductor's Lantern (+1|+2, Tough). Round Start: Grant the costliest unit in your hand +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 2,
+              "health": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hosea_6",
+      "name": "Full Steam",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea",
+      "text": "When you play a card that costs 6 or more, deal 3 to all enemies and the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ]
     }
   ]
 }

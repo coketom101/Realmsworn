@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Veiled Grief I",
+          "name": "1 Star: Grief",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Taste of Ash",
+          "name": "2 Stars: Ashes of Letters",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Veiled Grief III",
+          "name": "3 Stars: Grief III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Empty Chairs",
+          "name": "4 Stars: Sorrow Spreads",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Weight of Sorrow",
+          "name": "5 Stars: Heavy Hearts",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_torment:weep"
-            ],
             "powers": [
               "astra_torment:star_sorrowyn_5"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:sorrowyn",
+                "item": "astra_torment:sig_sorrowyn"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Endless Mourning",
+          "name": "6 Stars: Empty Hands",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Opening Act I",
+          "name": "1 Star: Puppeteer",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Strings Attached",
+          "name": "2 Stars: Marionette",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Opening Act III",
+          "name": "3 Stars: Puppeteer III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Encore",
+          "name": "4 Stars: Cut the Strings",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Curtain Rises",
+          "name": "5 Stars: Troupe",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_torment:curtain_call"
-            ],
             "powers": [
               "astra_torment:star_casimir_5"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:casimir",
+                "item": "astra_torment:sig_casimir"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Grand Production",
+          "name": "6 Stars: Grand Guignol",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Iron Crown I",
+          "name": "1 Star: Scarred Oath",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Grievance Ledger",
+          "name": "2 Stars: Blood Price",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Iron Crown III",
+          "name": "3 Stars: Scarred Oath III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Wounds",
+          "name": "4 Stars: Bloodied Banner",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Answer in Kind",
+          "name": "5 Stars: Spiteful Court",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_torment:grudge"
-            ],
             "powers": [
               "astra_torment:star_ysgarde_5"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:ysgarde",
+                "item": "astra_torment:sig_ysgarde"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Mirror of Hate",
+          "name": "6 Stars: Eye for an Eye",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -735,7 +744,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Black Cat I",
+          "name": "1 Star: Witch's Mark",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -752,7 +761,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Familiar's Gift",
+          "name": "2 Stars: Cauldron Seeds",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -772,7 +781,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Black Cat III",
+          "name": "3 Stars: Witch's Mark III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -793,7 +802,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bubbling Cauldron",
+          "name": "4 Stars: Curse Spreads",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -819,7 +828,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Hexed Doll",
+          "name": "5 Stars: Coven",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -832,17 +841,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_torment:brew_of_ill_luck"
-            ],
             "powers": [
               "astra_torment:star_grizelda_5"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:grizelda",
+                "item": "astra_torment:sig_grizelda"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Witching Hour",
+          "name": "6 Stars: Coven's Doom",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -977,7 +989,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Waiting Guard I",
+          "name": "1 Star: Headsman's Mark",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -994,7 +1006,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Grim Tally",
+          "name": "2 Stars: Headsman's Guard",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1014,7 +1026,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Waiting Guard III",
+          "name": "3 Stars: Headsman's Mark III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1035,7 +1047,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Chopping Block",
+          "name": "4 Stars: Sharper Axe",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1061,7 +1073,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Dreaded Name",
+          "name": "5 Stars: Gallows Crowd",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1074,17 +1086,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_torment:the_block"
-            ],
             "powers": [
               "astra_torment:star_brask_5"
+            ],
+            "items": [
+              {
+                "card": "astra_torment:brask",
+                "item": "astra_torment:sig_brask"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Final Sentence",
+          "name": "6 Stars: Chopping Block",
           "kind": "star",
           "star": 6,
           "x": 5,

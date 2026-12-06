@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Swearing In I",
+          "name": "1 Star: Warrant",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Iron Cuffs",
+          "name": "2 Stars: Iron Bars",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Swearing In III",
+          "name": "3 Stars: Warrant III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bail Money",
+          "name": "4 Stars: Life Sentence",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Long Ride",
+          "name": "5 Stars: Jailhouse Rules",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:long_arm_of_the_law"
-            ],
             "powers": [
               "beyond:star_ezra_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ezra",
+                "item": "beyond:sig_ezra"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Martial Law",
+          "name": "6 Stars: Full Jail",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Short Fuse I",
+          "name": "1 Star: Short Fuse",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Blast Shield",
+          "name": "2 Stars: Powder Monkey",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Short Fuse",
+          "name": "4 Stars: Extra Powder",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Shrapnel",
+          "name": "5 Stars: Lit and Loaded",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:big_bang"
-            ],
             "powers": [
               "beyond:star_grady_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:grady",
+                "item": "beyond:sig_grady"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Everything Explodes",
+          "name": "6 Stars: Big Bang",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Grubstake I",
+          "name": "1 Star: Claim Staked",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -511,7 +517,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Fool's Gold",
+          "name": "2 Stars: Claim Staker",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -531,7 +537,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Grubstake III",
+          "name": "3 Stars: Claim Staked III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,7 +558,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Boomtown",
+          "name": "4 Stars: Mother Lode",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -578,7 +584,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Rich Seam",
+          "name": "5 Stars: Panning Crew",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -591,17 +597,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:mother_lode"
-            ],
             "powers": [
               "beyond:star_jed_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:jed",
+                "item": "beyond:sig_jed"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Gold Fever",
+          "name": "6 Stars: Gold Rush",
           "kind": "star",
           "star": 6,
           "x": 5,

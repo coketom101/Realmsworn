@@ -3,87 +3,22 @@
   "powers": [
     {
       "id": "beyond:star_seskra_1",
-      "name": "First Seed I",
+      "name": "Seed Spitter",
       "rarity": "legendary",
-      "text": "Game Start: Create a Seed Spitter in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:seed_spitter"
-            }
-          ]
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_seskra"
-    },
-    {
-      "id": "beyond:star_seskra_2",
-      "name": "Compost",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When an infested enemy dies, heal your Nexus 1.",
+      "champion": "beyond:champ_seskra",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Infest the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
+              "op": "add_counter",
+              "counter": "hatchings",
               "amount": 1
             }
           ]
         },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:infest"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_seskra"
-    },
-    {
-      "id": "beyond:star_seskra_3",
-      "name": "First Seed III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Seed Spitter and a Spore Lance in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:seed_spitter"
-            },
-            {
-              "op": "create",
-              "card": "beyond:spore_lance"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_seskra"
-    },
-    {
-      "id": "beyond:star_seskra_4",
-      "name": "Root Rot",
-      "rarity": "legendary",
-      "text": "Round Start: Infest the strongest enemy.",
-      "abilities": [
         {
           "trigger": "round_start",
           "effects": [
@@ -92,194 +27,6 @@
               "target": "strongest_enemy",
               "keyword": "beyond:infest",
               "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_seskra"
-    },
-    {
-      "id": "beyond:star_seskra_5",
-      "name": "Burrowing Young",
-      "rarity": "legendary",
-      "text": "When an infested enemy dies, deal 1 to the enemy Nexus.",
-      "abilities": [
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:infest"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_seskra"
-    },
-    {
-      "id": "beyond:star_seskra_6",
-      "name": "Spore Burst",
-      "rarity": "legendary",
-      "text": "When an infested enemy dies, it bursts: deal 1 to every enemy (three times a round). Plagues spread.",
-      "abilities": [
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "all_enemies",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:infest"
-            }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_seskra"
-    },
-    {
-      "id": "beyond:star_tomoe_1",
-      "name": "First Bow I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Crane Disciple in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:crane_disciple"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tomoe"
-    },
-    {
-      "id": "beyond:star_tomoe_2",
-      "name": "Honoured Victor",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When an ally wins a duel, heal your Nexus 1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_wins_duel",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tomoe"
-    },
-    {
-      "id": "beyond:star_tomoe_3",
-      "name": "First Bow III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Crane Disciple and a Thrown Gauntlet in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:crane_disciple"
-            },
-            {
-              "op": "create",
-              "card": "beyond:thrown_gauntlet"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tomoe"
-    },
-    {
-      "id": "beyond:star_tomoe_4",
-      "name": "Open Challenge",
-      "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally Duel.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "beyond:duel",
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tomoe"
-    },
-    {
-      "id": "beyond:star_tomoe_5",
-      "name": "Unbroken Guard",
-      "rarity": "legendary",
-      "text": "When an ally wins a duel, grant it Barrier this round.",
-      "abilities": [
-        {
-          "trigger": "ally_wins_duel",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "barrier",
-              "duration": "round"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tomoe"
-    },
-    {
-      "id": "beyond:star_tomoe_6",
-      "name": "The Thousand Duels",
-      "rarity": "legendary",
-      "text": "When an ally wins a duel, it bows and challenges the next one: it duels the weakest enemy (twice a round).",
-      "abilities": [
-        {
-          "trigger": "ally_wins_duel",
-          "effects": [
-            {
-              "op": "duel",
-              "target": "weakest_enemy",
-              "fighter": "event_unit"
             }
           ],
           "conditions": [
@@ -291,39 +38,17 @@
               "op": ">=",
               "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_tomoe"
-    },
-    {
-      "id": "beyond:star_rin_1",
-      "name": "First Move I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a First-Year Pawn in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:first_year_pawn"
-            }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_rin"
+      ]
     },
     {
-      "id": "beyond:star_rin_2",
-      "name": "Tempo",
+      "id": "beyond:star_seskra_2",
+      "name": "Spore Lance",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When an ally strikes the enemy Nexus, heal your Nexus 1.",
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra",
+      "text": "Game Start: Gain 1 mana gem and create a Spore Lance in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -331,35 +56,381 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_strikes_nexus",
-          "effects": [
+            },
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "create",
+              "card": "beyond:spore_lance"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_rin"
+      ]
     },
     {
-      "id": "beyond:star_rin_3",
-      "name": "First Move III",
+      "id": "beyond:star_seskra_3",
+      "name": "Seed Spitter III",
       "rarity": "legendary",
-      "text": "Game Start: Create a First-Year Pawn and a Knight's Leap in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
+              "op": "add_counter",
+              "counter": "hatchings",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_seskra_4",
+      "name": "Brood Burst",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra",
+      "text": "When an infested enemy dies, summon one more Skitterling.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:skitterling"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_seskra_5",
+      "name": "Spore Carriers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra",
+      "text": "Seskra carries Spore Gland (+1|+1, Regeneration). When you summon an Alien ally, Infest the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_seskra_6",
+      "name": "Hive World",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra",
+      "text": "Round Start: Deal 1 to every infested enemy and grant your Broodling allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "beyond:infest"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "broodling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tomoe_1",
+      "name": "Crane Stance",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe",
+      "text": "Game Start: Count 1 toward my level-up. When an ally wins a duel, heal it and grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "duels_won",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tomoe_2",
+      "name": "Thrown Gauntlet",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe",
+      "text": "Game Start: Gain 1 mana gem and create a Thrown Gauntlet in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
               "op": "create",
-              "card": "beyond:first_year_pawn"
+              "card": "beyond:thrown_gauntlet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tomoe_3",
+      "name": "Crane Stance III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe",
+      "text": "Game Start: Count 2 toward my level-up. When an ally wins a duel, heal it and grant it +2|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "duels_won",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tomoe_4",
+      "name": "Honour Bound",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe",
+      "text": "Every ally you summon has Duel.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:duel",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tomoe_5",
+      "name": "Dojo",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe",
+      "text": "Tomoe carries Crane-Feather Blade (+1|+1, Tough). When an ally wins a duel, grant your Samurai allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "samurai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tomoe_6",
+      "name": "Undefeated",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe",
+      "text": "When an ally wins a duel, grant your champions +1|+1. When your allies have won 10 duels, you win.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "ten duels won"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "duels_won",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rin_1",
+      "name": "Opening Move",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest other ally Promote, and Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "promotions",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rin_2",
+      "name": "Knight's Leap",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "Game Start: Gain 1 mana gem and create a Knight's Leap in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -367,15 +438,85 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_rin_3",
+      "name": "Opening Move III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_rin"
+      "champion": "beyond:champ_rin",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest and weakest other allies Promote, and Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "promotions",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_rin_4",
-      "name": "Castling",
+      "name": "Back Rank",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it Promote (once a round).",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "When an ally strikes the enemy Nexus, it gets Promote again.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rin_5",
+      "name": "Chess Club",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "Rin carries Chess Club Pin (+1|+1, SpellShield). Your Student allies have Promote.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -384,53 +525,20 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "beyond:promote",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_unit_has_keyword",
-                "keyword": "beyond:promote"
-              }
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_rin"
-    },
-    {
-      "id": "beyond:star_rin_5",
-      "name": "Open Files",
-      "rarity": "legendary",
-      "text": "Round Start: Grant your allies with Promote Elusive this round.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "all_allies",
-              "keyword": "elusive",
-              "duration": "round",
-              "with_keyword": "beyond:promote"
+              "duration": "permanent",
+              "with_subtype": "student"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_rin"
+      ]
     },
     {
       "id": "beyond:star_rin_6",
-      "name": "Endgame",
+      "name": "Checkmate",
       "rarity": "legendary",
-      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have promoted 12 times, you win.",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. When your units have promoted 8 times, you win.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -443,24 +551,22 @@
           ]
         },
         {
-          "trigger": "round_end",
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
               "op": "win_game",
-              "reason": "the endgame is won"
+              "reason": "checkmate"
             }
           ],
           "conditions": [
             {
               "type": "counter_at_least",
               "counter": "promotions",
-              "value": 12
+              "value": 8
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_rin"
+      ]
     }
   ]
 }

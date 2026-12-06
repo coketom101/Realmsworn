@@ -82,10 +82,13 @@ func test_six_star_eternus_malachar_scaling():
 	check(cost == 100 - 2 - 3, "The Hour Approaches: Awakening 2 then 3 (%d)" % cost)
 	var m = make_bundled_game(["astra_torment:star_malachar_6"])
 	var mn = m.players[1]["nexus"]
-	m.players[1]["counters"]["cards_played_round"] = 3
 	m.players[0]["counters"]["enemy_cards_played_round"] = 3
-	end_round(m)
-	check(m.players[1]["nexus"] == mn - 3, "Reckoning: 1 for each card the opponent played this round")
+	m._fire_powers(0, "enemy_plays", {})
+	m._resolve_events()
+	check(m.players[1]["nexus"] == mn - 3, "Reign of Torment: the opponent's third card in a round drains 3")
+	m.draw_card(1)
+	m._resolve_events()
+	check(m.players[1]["nexus"] == mn - 4, "and each of their draws deals 1 to their Nexus")
 	completed = true
 
 func _bundled(d, powers):

@@ -5,7 +5,7 @@
       "id": "expansion1:relic_quartermasters_ledger",
       "name": "Quartermaster's Ledger",
       "rarity": "epic",
-      "text": "Gilda only. Round Start: Outfit your weakest ally with a common item.",
+      "text": "Gilda only. Round Start: Outfit your weakest ally with a common item, then Hone it 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -14,6 +14,21 @@
               "op": "outfit",
               "target": "weakest_ally",
               "rarity": "common"
+            },
+            {
+              "op": "hone",
+              "target": "weakest_ally",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -24,20 +39,29 @@
       "id": "expansion1:relic_lucky_thimble",
       "name": "Lucky Thimble",
       "rarity": "epic",
-      "text": "Peregrine only. Game Start: Gain 1 Luck and shuffle 2 Talismans into your deck.",
+      "text": "Peregrine only. Round Start: Use a Talisman on an ally and gain 1 Luck.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
+            {
+              "op": "talisman",
+              "count": 1
+            },
             {
               "op": "add_counter",
               "counter": "luck",
               "amount": 1
-            },
+            }
+          ],
+          "conditions": [
             {
-              "op": "shuffle_into_deck",
-              "card": "expansion1:talisman",
-              "count": 2
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Seed I",
+          "name": "1 Star: Quickening",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Born Hungry",
+          "name": "2 Stars: Star-Seed",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Seed III",
+          "name": "3 Stars: Quickening III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Starlight Feeding",
+          "name": "4 Stars: Brood Mother",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Birth Cry",
+          "name": "5 Stars: Void Spawn",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_rev:star_seed_spell"
-            ],
             "powers": [
               "astra_rev:star_ilyth_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:ilyth",
+                "item": "astra_rev:sig_ilyth"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Cosmic Womb",
+          "name": "6 Stars: Everything Grows",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Gaze of Ash I",
+          "name": "1 Star: Ashen Gaze",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Ash on the Wind",
+          "name": "2 Stars: Grave Dust",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Gaze of Ash III",
+          "name": "3 Stars: Ashen Gaze III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Grey Rain",
+          "name": "4 Stars: Gorgon's Court",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Petrified Watch",
+          "name": "5 Stars: Stone Heralds",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_rev:grey_rain"
-            ],
             "powers": [
               "astra_rev:star_azrakel_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:azrakel",
+                "item": "astra_rev:sig_azrakel"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Stone Gallery",
+          "name": "6 Stars: Age of Stone",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Watch I",
+          "name": "1 Star: Hourglass",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Slow Sand",
+          "name": "2 Stars: Hourwatch",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Watch III",
+          "name": "3 Stars: Hourglass III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Late Hour",
+          "name": "4 Stars: Time Is Short",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Dread Clockwork",
+          "name": "5 Stars: Heralds of Doom",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_rev:final_toll"
-            ],
             "powers": [
               "astra_rev:star_vaeth_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:vaeth",
+                "item": "astra_rev:sig_vaeth"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Final Hour",
+          "name": "6 Stars: The End Is Here",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -735,7 +744,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Fall I",
+          "name": "1 Star: Turn the Sky",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -752,7 +761,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Soft Landing",
+          "name": "2 Stars: Sky Turner",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -772,7 +781,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Fall III",
+          "name": "3 Stars: Turn the Sky III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -793,7 +802,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Falling Stars",
+          "name": "4 Stars: Overturned",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -819,7 +828,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Mirror Sight",
+          "name": "5 Stars: Mirror Court",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -832,17 +841,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_rev:turnabout"
-            ],
             "powers": [
               "astra_rev:star_thessilune_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:thessilune",
+                "item": "astra_rev:sig_thessilune"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: World Upturned",
+          "name": "6 Stars: World Turned Over",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -977,7 +989,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Still Sentry I",
+          "name": "1 Star: Stillness",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -994,7 +1006,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Dust to Dust",
+          "name": "2 Stars: Stillness Warden",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1014,7 +1026,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Still Sentry III",
+          "name": "3 Stars: Stillness III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1035,7 +1047,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Event Horizon",
+          "name": "4 Stars: Heat Death",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1061,7 +1073,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Unfading",
+          "name": "5 Stars: Void Patience",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1074,17 +1086,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_rev:heat_death"
-            ],
             "powers": [
               "astra_rev:star_morvath_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:morvath",
+                "item": "astra_rev:sig_morvath"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Long Cold",
+          "name": "6 Stars: Final Stillness",
           "kind": "star",
           "star": 6,
           "x": 5,

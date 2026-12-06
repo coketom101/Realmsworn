@@ -480,6 +480,486 @@
     "gemstones": 50
    },
    "text": "Down where the bell still rings, the tide is strongest."
+  },
+  {
+   "id": "base:mark_veyra_6",
+   "name": "Mark of the Blood Oath",
+   "champion": "base:champ_veyra",
+   "power": "base:power_mark_veyra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "What she bleeds, they pay back."
+  },
+  {
+   "id": "base:mark_orla_6",
+   "name": "Mark of the Masterwork",
+   "champion": "base:champ_orla",
+   "power": "base:power_mark_orla_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every blade she makes remembers the last."
+  },
+  {
+   "id": "base:mark_kael_6",
+   "name": "Mark of the Roaring Crowd",
+   "champion": "base:champ_kael",
+   "power": "base:power_mark_kael_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The pit cheers for blood, and the blood answers."
+  },
+  {
+   "id": "base:mark_ysolde_6",
+   "name": "Mark of the Deep Winter",
+   "champion": "base:champ_ysolde",
+   "power": "base:power_mark_ysolde_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The cold reaches the throne room last, but it reaches it."
+  },
+  {
+   "id": "base:mark_tamsin_6",
+   "name": "Mark of the Overwound Clock",
+   "champion": "base:champ_tamsin",
+   "power": "base:power_mark_tamsin_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every gear she turns turns another."
+  },
+  {
+   "id": "base:mark_corvin_6",
+   "name": "Mark of the Black Ferry",
+   "champion": "base:champ_corvin",
+   "power": "base:power_mark_corvin_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every passenger pays, one way or the other."
+  },
+  {
+   "id": "base:mark_nerra_6",
+   "name": "Mark of the Undertow",
+   "champion": "base:champ_nerra",
+   "power": "base:power_mark_nerra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing that swims with her can be caught."
+  },
+  {
+   "id": "base:mark_kaito_6",
+   "name": "Mark of the Open Palm",
+   "champion": "base:champ_kaito",
+   "power": "base:power_mark_kaito_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The second strike is the one they never see."
+  },
+  {
+   "id": "base:mark_varek_6",
+   "name": "Mark of the Final Bout",
+   "champion": "base:champ_varek",
+   "power": "base:power_mark_varek_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Pick the strongest. Then beat them."
+  },
+  {
+   "id": "base:mark_gorm_6",
+   "name": "Mark of the Bottomless Maw",
+   "champion": "base:champ_gorm",
+   "power": "base:power_mark_gorm_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He was hungry before the world began."
+  },
+  {
+   "id": "base:mark_sorvane_6",
+   "name": "Mark of the Iron Throne",
+   "champion": "base:champ_sorvane",
+   "power": "base:power_mark_sorvane_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The empire is the soldiers. The soldiers are the empire."
+  },
+  {
+   "id": "base:mark_specimen_v_6",
+   "name": "Mark of the Perfect Form",
+   "champion": "base:champ_specimen_v",
+   "power": "base:power_mark_specimen_v_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Each part it takes, it keeps."
+  },
+  {
+   "id": "base:mark_grask_6",
+   "name": "Mark of the Blood Frenzy",
+   "champion": "base:champ_grask",
+   "power": "base:power_mark_grask_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The more it hurts, the harder he swings."
+  },
+  {
+   "id": "base:mark_velzhar_6",
+   "name": "Mark of the Hungering Rift",
+   "champion": "base:champ_velzhar",
+   "power": "base:power_mark_velzhar_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "What the rift touches forgets how to fight."
+  },
+  {
+   "id": "base:mark_hessa_6",
+   "name": "Mark of the Living Anvil",
+   "champion": "base:champ_hessa",
+   "power": "base:power_mark_hessa_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Sparks fly, and so do the splinters."
+  },
+  {
+   "id": "base:mark_mirela_6",
+   "name": "Mark of the Fixed Stars",
+   "champion": "base:champ_mirela",
+   "power": "base:power_mark_mirela_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She read the ending first."
+  },
+  {
+   "id": "base:mark_lio_6",
+   "name": "Mark of the Echoing Choir",
+   "champion": "base:champ_lio",
+   "power": "base:power_mark_lio_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every word he says, the room says back."
+  },
+  {
+   "id": "base:mark_rhoswen_6",
+   "name": "Mark of the Unbroken Line",
+   "champion": "base:champ_rhoswen",
+   "power": "base:power_mark_rhoswen_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The wall does not move. The wall does not fall."
+  },
+  {
+   "id": "base:mark_tova_6",
+   "name": "Mark of the Iron Tide",
+   "champion": "base:champ_tova",
+   "power": "base:power_mark_tova_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The banner goes forward, and so does everyone behind it."
+  },
+  {
+   "id": "base:mark_skarn_6",
+   "name": "Mark of the Junk King",
+   "champion": "base:champ_skarn",
+   "power": "base:power_mark_skarn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One man's rubbish is the next round's mana."
+  },
+  {
+   "id": "base:mark_oren_6",
+   "name": "Mark of the Thousand Faces",
+   "champion": "base:champ_oren",
+   "power": "base:power_mark_oren_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every mask he wears, the whole herd wears."
+  },
+  {
+   "id": "base:mark_brisa_6",
+   "name": "Mark of the Open Door",
+   "champion": "base:champ_brisa",
+   "power": "base:power_mark_brisa_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "No one leaves her table hungry."
+  },
+  {
+   "id": "base:mark_idris_6",
+   "name": "Mark of the Last Page",
+   "champion": "base:champ_idris",
+   "power": "base:power_mark_idris_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every story ends. He decides when."
+  },
+  {
+   "id": "base:mark_sefa_6",
+   "name": "Mark of the Eternal Flame",
+   "champion": "base:champ_sefa",
+   "power": "base:power_mark_sefa_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The wick burns down. The light does not."
+  },
+  {
+   "id": "base:mark_hollis_6",
+   "name": "Mark of the Standing Stones",
+   "champion": "base:champ_hollis",
+   "power": "base:power_mark_hollis_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Where he builds, the land stands with him."
+  },
+  {
+   "id": "base:mark_vesna_6",
+   "name": "Mark of the Ash Letter",
+   "champion": "base:champ_vesna",
+   "power": "base:power_mark_vesna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Burn the page, keep the words."
+  },
+  {
+   "id": "base:mark_caius_6",
+   "name": "Mark of the Hall of Mirrors",
+   "champion": "base:champ_caius",
+   "power": "base:power_mark_caius_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Each reflection costs a little less light."
+  },
+  {
+   "id": "base:mark_tibbet_6",
+   "name": "Mark of the Great Warren",
+   "champion": "base:champ_tibbet",
+   "power": "base:power_mark_tibbet_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "For every one you see, there are ten in the hedge."
+  },
+  {
+   "id": "base:mark_rosalind_6",
+   "name": "Mark of the Grand Chorus",
+   "champion": "base:champ_rosalind",
+   "power": "base:power_mark_rosalind_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One voice starts it. Every voice finishes it."
+  },
+  {
+   "id": "base:mark_hesper_6",
+   "name": "Mark of the Storm Lamp",
+   "champion": "base:champ_hesper",
+   "power": "base:power_mark_hesper_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The lamp hums, then the sky answers."
+  },
+  {
+   "id": "base:mark_garrow_6",
+   "name": "Mark of the Last Thane",
+   "champion": "base:champ_garrow",
+   "power": "base:power_mark_garrow_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Alone on the cairn, he is an army."
+  },
+  {
+   "id": "base:mark_ilse_6",
+   "name": "Mark of the Daybreak Choir",
+   "champion": "base:champ_ilse",
+   "power": "base:power_mark_ilse_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The first note wakes the whole valley."
+  },
+  {
+   "id": "base:mark_kettu_6",
+   "name": "Mark of the Old Mountain",
+   "champion": "base:champ_kettu",
+   "power": "base:power_mark_kettu_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The hill was here first. It will be here last."
+  },
+  {
+   "id": "base:mark_aldous_6",
+   "name": "Mark of the Gloaming Toll",
+   "champion": "base:champ_aldous",
+   "power": "base:power_mark_aldous_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every coin he pays comes back with interest."
+  },
+  {
+   "id": "base:mark_mordaunt_6",
+   "name": "Mark of the Long Night",
+   "champion": "base:champ_mordaunt",
+   "power": "base:power_mark_mordaunt_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The herd walks, and the fields go quiet."
+  },
+  {
+   "id": "base:mark_corra_6",
+   "name": "Mark of the Dragon's Hoard",
+   "champion": "base:champ_corra",
+   "power": "base:power_mark_corra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Count it twice. Then make them pay for every coin."
+  },
+  {
+   "id": "base:mark_liesl_6",
+   "name": "Mark of the Golden Thread",
+   "champion": "base:champ_liesl",
+   "power": "base:power_mark_liesl_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every thread she spins comes off the spool a little lighter."
+  },
+  {
+   "id": "base:mark_maren_6",
+   "name": "Mark of the Healing Tide",
+   "champion": "base:champ_maren",
+   "power": "base:power_mark_maren_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the cup runs over, the whole camp drinks."
+  },
+  {
+   "id": "base:mark_anselm_6",
+   "name": "Mark of the Returning Tide",
+   "champion": "base:champ_anselm",
+   "power": "base:power_mark_anselm_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "What the sea takes back, it returns twice as strong."
+  },
+  {
+   "id": "base:mark_oswin_6",
+   "name": "Mark of the Drowned Choir",
+   "champion": "base:champ_oswin",
+   "power": "base:power_mark_oswin_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The bell rings under the water, and the drowned answer."
   }
  ]
 }

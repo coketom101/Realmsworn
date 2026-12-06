@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Contact I",
+          "name": "1 Star: Field Notes",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Careful Notes",
+          "name": "2 Stars: Sample Capsule",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Contact III",
+          "name": "3 Stars: Field Notes III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Dissection Notes",
+          "name": "4 Stars: Deep Scan",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Improved Copies",
+          "name": "5 Stars: Survey Team",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:total_comprehension"
-            ],
             "powers": [
               "beyond:star_ulshen_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ulshen",
+                "item": "beyond:sig_ulshen"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Know Thy Enemy",
+          "name": "6 Stars: Total Assimilation",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Brood I",
+          "name": "1 Star: Drone Link",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Royal Jelly",
+          "name": "2 Stars: Carapace Drone",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Brood III",
+          "name": "3 Stars: Drone Link III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: One Mind",
+          "name": "4 Stars: Shared Mind",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Sting",
+          "name": "5 Stars: Drone Swarm",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:swarm_mind"
-            ],
             "powers": [
               "beyond:star_vrell_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:vrell",
+                "item": "beyond:sig_vrell"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Swarm Tide",
+          "name": "6 Stars: The Swarm Remembers",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Step I",
+          "name": "1 Star: Guiding Star",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -511,7 +517,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Gentle Light",
+          "name": "2 Stars: Lift Up",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -531,7 +537,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Step III",
+          "name": "3 Stars: Guiding Star III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,7 +558,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Born Bright",
+          "name": "4 Stars: Starlit Path",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -578,7 +584,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Constellation",
+          "name": "5 Stars: Choir of Stars",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -591,17 +597,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:apotheosis"
-            ],
             "powers": [
               "beyond:star_aunee_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:aunee",
+                "item": "beyond:sig_aunee"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Shooting Star",
+          "name": "6 Stars: Constellation",
           "kind": "star",
           "star": 6,
           "x": 5,

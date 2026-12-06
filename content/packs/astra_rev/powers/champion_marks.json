@@ -14,10 +14,10 @@
      "effects": [
       {
        "op": "reduce_cost",
-       "cards": "hand",
-       "amount": 3,
        "card": "astra_rev:rev_eternus",
-       "deck": true
+       "cards": "hand",
+       "deck": true,
+       "amount": 3
       }
      ]
     }
@@ -50,15 +50,27 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an enemy dies, deal 1 to the enemy Nexus.",
+   "text": "When an enemy dies, grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "enemy_dies",
      "effects": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 1
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -70,16 +82,15 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant all allies +1|+1.",
+   "text": "When you summon an ally, grant it Doom.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 1,
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_rev:doom",
        "duration": "permanent"
       }
      ]
@@ -92,22 +103,16 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Invert an ally, grant it +1|+1.",
+   "text": "When you summon an ally, grant it Invert.",
    "abilities": [
     {
-     "trigger": "you_invert",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
+       "op": "grant_keyword",
        "target": "event_unit",
-       "power": 1,
-       "health": 1,
+       "keyword": "astra_rev:invert",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_unit_is_ally"
       }
      ]
     }
@@ -119,15 +124,218 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Deal 1 to all enemies.",
+   "text": "When you summon an ally, grant it Endure.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_rev:endure",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_rev_eternus_6",
+   "name": "Mark of the Final Seal",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally dies, Awakening 3 and grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "card": "astra_rev:rev_eternus",
+       "cards": "hand",
+       "deck": true,
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_ilyth_6",
+   "name": "Mark of the Star Nursery",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally that costs 5 or more, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_azrakel_6",
+   "name": "Mark of the Grey Court",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Turn the weakest enemy follower into an Ash Statue.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "transform",
+       "target": "weakest_enemy_follower",
+       "card": "astra_rev:ash_statue"
+      },
+      {
+       "op": "add_counter",
+       "counter": "petrified",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_vaeth_6",
+   "name": "Mark of the Final Hour",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant all allies +1|+0 for every 3 rounds played.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": {
+        "div": [
+         {
+          "round": true
+         },
+         3
+        ]
+       },
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "round": true
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_thessilune_6",
+   "name": "Mark of the Inverted Heavens",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Invert the strongest enemy and deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "swap_stats",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_morvath_6",
+   "name": "Mark of the Heat Death",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: All enemies get -1|-1 for good.",
    "abilities": [
     {
      "trigger": "round_end",
      "effects": [
       {
-       "op": "damage",
+       "op": "buff",
        "target": "all_enemies",
-       "amount": 1
+       "power": -1,
+       "health": -1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

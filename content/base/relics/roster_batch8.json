@@ -5,48 +5,34 @@
       "id": "base:relic_bridge_keepers_ledger",
       "name": "Bridge-Keeper's Ledger",
       "rarity": "epic",
-      "text": "Aldous only. Game Start: Pay 3 from your Nexus, add 3 Toll and draw 1.",
+      "text": "Aldous only. Round Start: Add 1 Toll. If your Nexus has 15 or less, refill 1 mana.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "add_counter",
               "counter": "toll",
-              "amount": {
-                "min": [
-                  3,
-                  {
-                    "sub": [
-                      {
-                        "nexus": "own"
-                      },
-                      1
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "op": "damage",
-              "target": "own_nexus",
-              "amount": {
-                "min": [
-                  3,
-                  {
-                    "sub": [
-                      {
-                        "nexus": "own"
-                      },
-                      1
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "op": "draw",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 15
             }
           ]
         }
@@ -57,33 +43,27 @@
       "id": "base:relic_shepherds_bell",
       "name": "Shepherd's Bell",
       "rarity": "epic",
-      "text": "Mordaunt only. Round Start: If Mordaunt Vale is on the board, stun the weakest enemy.",
+      "text": "Mordaunt only. Stun also deals 2 to the enemy it hits. Round Start: Add 1 Dread.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "stun",
+              "rule": "damage",
+              "amount": 2,
+              "on": "enemies"
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "stun",
-              "target": "weakest_enemy"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "base:mordaunt"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:mordaunt_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "base:mordaunt_3"
-                }
-              ]
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
             }
           ]
         }
@@ -94,19 +74,49 @@
       "id": "base:relic_pawnbrokers_scale",
       "name": "Pawnbroker's Scale",
       "rarity": "epic",
-      "text": "Corra only. Game Start: Draw 1 and add 1 Hoard.",
+      "text": "Corra only. Round Start: Grant your strongest ally +1|+1 for every 3 cards in your hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             },
             {
-              "op": "add_counter",
-              "counter": "hoard",
-              "amount": 1
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -117,14 +127,16 @@
       "id": "base:relic_silver_shuttle",
       "name": "Silver Shuttle",
       "rarity": "epic",
-      "text": "Liesl only. Game Start: Create a Dream Weft in hand.",
+      "text": "Liesl only. Round Start: Create a Fleeting Dream Weft in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "create",
-              "card": "base:dream_weft"
+              "card": "base:dream_weft",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }

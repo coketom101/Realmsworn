@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Keen I",
+          "name": "1 Star: Keening",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Echoes",
+          "name": "2 Stars: Final Lament",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Keen III",
+          "name": "3 Stars: Keening III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Keening",
+          "name": "4 Stars: Banshee Chorus",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Shrill Note",
+          "name": "5 Stars: Haunting",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:keening_night"
-            ],
             "powers": [
               "beyond:star_aisling_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:aisling",
+                "item": "beyond:sig_aisling"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Chorus of the Lost",
+          "name": "6 Stars: Requiem",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -252,7 +255,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Vespers I",
+          "name": "1 Star: Vespers",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -269,7 +272,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Blessed Bread",
+          "name": "2 Stars: Holy Water",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -310,7 +313,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Exorcist's Aim",
+          "name": "4 Stars: Consecration",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -336,7 +339,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Consecrated Ground",
+          "name": "5 Stars: Holy Order",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -349,17 +352,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:rite_of_exorcism"
-            ],
             "powers": [
               "beyond:star_lucan_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:lucan",
+                "item": "beyond:sig_lucan"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Banishing Light",
+          "name": "6 Stars: Exorcism",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -494,7 +500,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Feather I",
+          "name": "1 Star: Murder of Crows",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -511,7 +517,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Nest Lining",
+          "name": "2 Stars: Peck the Eyes",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -531,7 +537,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Feather III",
+          "name": "3 Stars: Murder of Crows III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,7 +558,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Murder of Crows",
+          "name": "4 Stars: Feeding Frenzy",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -578,7 +584,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Carrion Feast",
+          "name": "5 Stars: Scavengers",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -591,17 +597,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:unkindness_of_ravens"
-            ],
             "powers": [
               "beyond:star_nell_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:nell",
+                "item": "beyond:sig_nell"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Pecking Order",
+          "name": "6 Stars: Picked Clean",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -737,7 +746,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Sentry I",
+          "name": "1 Star: Night Watch",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -754,7 +763,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Weathered",
+          "name": "2 Stars: Stone Imp",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -774,7 +783,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sentry III",
+          "name": "3 Stars: Night Watch III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -795,7 +804,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Stone Skin",
+          "name": "4 Stars: Gargoyle Ward",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -821,7 +830,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Stone Teeth",
+          "name": "5 Stars: Watchtower",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -834,17 +843,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:dawn_of_stone"
-            ],
             "powers": [
               "beyond:star_grimwald_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:grimwald",
+                "item": "beyond:sig_grimwald"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Six Hundred Years",
+          "name": "6 Stars: Turned to Stone",
           "kind": "star",
           "star": 6,
           "x": 5,

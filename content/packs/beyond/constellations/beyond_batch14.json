@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Wrapped with Care I",
+          "name": "1 Star: Dollmaker",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Stitched Together",
+          "name": "2 Stars: Seamstress",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Wrapped with Care III",
+          "name": "3 Stars: Dollmaker III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Porcelain Smile",
+          "name": "4 Stars: Hex Stitching",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Pins and Needles",
+          "name": "5 Stars: Gift Wrapped",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:dolls_tea_party"
-            ],
             "powers": [
               "beyond:star_linnet_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:linnet",
+                "item": "beyond:sig_linnet"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: A Doll for Every Bed",
+          "name": "6 Stars: Dollhouse",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Lead I",
+          "name": "1 Star: Hunch",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Keen Eye",
+          "name": "2 Stars: Magnifying Glass",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Lead III",
+          "name": "3 Stars: Hunch III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Interrogation",
+          "name": "4 Stars: Elementary",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Elementary",
+          "name": "5 Stars: Street Informants",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_reveal"
-            ],
             "powers": [
               "beyond:star_thale_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:thale",
+                "item": "beyond:sig_thale"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Culprit Is...",
+          "name": "6 Stars: Case Closed",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Moonrise I",
+          "name": "1 Star: Full Moon",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Thick Hide",
+          "name": "2 Stars: Silver Scratch",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Moonrise III",
+          "name": "3 Stars: Full Moon III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Blood Frenzy",
+          "name": "4 Stars: Pack Instinct",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Blood on the Moon",
+          "name": "5 Stars: Moonlit Pack",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:howl_at_the_moon"
-            ],
             "powers": [
               "beyond:star_edmund_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:edmund",
+                "item": "beyond:sig_edmund"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Night of the Wolf",
+          "name": "6 Stars: Wild Hunt",
           "kind": "star",
           "star": 6,
           "x": 5,

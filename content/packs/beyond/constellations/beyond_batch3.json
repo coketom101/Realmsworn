@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Quick Hands I",
+          "name": "1 Star: Bandolier",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steady Aim",
+          "name": "2 Stars: Reload",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Quick Hands III",
+          "name": "3 Stars: Bandolier III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bandolier",
+          "name": "4 Stars: Hollow Points",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Ricochet",
+          "name": "5 Stars: Hired Guns",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:dead_mans_volley"
-            ],
             "powers": [
               "beyond:star_silas_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:silas",
+                "item": "beyond:sig_silas"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Six-Shooter Sunset",
+          "name": "6 Stars: Dead Eye",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Fresh Posters I",
+          "name": "1 Star: Manhunt",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Reward Money",
+          "name": "2 Stars: Tin-Star Deputy",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fresh Posters III",
+          "name": "3 Stars: Manhunt III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Deputised",
+          "name": "4 Stars: Dead or Alive",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Most Wanted",
+          "name": "5 Stars: Posse",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:posse_ride"
-            ],
             "powers": [
               "beyond:star_ada_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:ada",
+                "item": "beyond:sig_ada"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Posse Rides Again",
+          "name": "6 Stars: Most Wanted",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Free Sample I",
+          "name": "1 Star: House Special",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Repeat Customer",
+          "name": "2 Stars: Travelling Barker",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Free Sample III",
+          "name": "3 Stars: House Special III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Snake Oil Discount",
+          "name": "4 Stars: Bottomless Bottle",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Strong Stuff",
+          "name": "5 Stars: Snake Oil Show",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:miracle_cure"
-            ],
             "powers": [
               "beyond:star_hettie_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hettie",
+                "item": "beyond:sig_hettie"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Bottled Lightning",
+          "name": "6 Stars: Cure-All",
           "kind": "star",
           "star": 6,
           "x": 5,

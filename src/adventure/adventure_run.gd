@@ -1255,7 +1255,7 @@ func _roll_support_items(champ_ids, per_card):
 		for card in db.champions[cid].get("support_cards", []):
 			if not db.cards.has(card):
 				continue
-			var fits = pool.filter(func(i): return db.why_no_item(card, i) == "")
+			var fits = pool.filter(func(i): return db.why_no_item(card, i) == "" and why_no_item_offer(i) == "")
 			for k in range(per_card):
 				if fits.is_empty():
 					break
@@ -1268,13 +1268,44 @@ func _roll_support_items(champ_ids, per_card):
 func _weighted_item(ids, weights):
 	var total = 0
 	for id in ids:
-		total += int(weights.get(_rarity("item", id), 1))
+		total += item_weight(id, weights)
 	var roll = rng.next_int(max(1, total))
 	for id in ids:
-		roll -= int(weights.get(_rarity("item", id), 1))
+		roll -= item_weight(id, weights)
 		if roll < 0:
 			return id
 	return ids[0]
+
+# ---------- item offer rules (items batch 2) ----------
+# Archetypes never offered as random items (rewards, shops, support items): upgrade stops' items, trader burdens,
+# bonus-star items and the 5-star signature items. An item with "weight": 0 is never offered either.
+const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature"]
+func item_offered(id) -> bool:
+	var it = db.items.get(id, {})
+	return not it.is_empty() and not ITEM_NOT_OFFERED.has(str(it.get("archetype", ""))) and float(it.get("weight", 1.0)) > 0.0
+
+# Items take the power offer rules: champions [ids] (only offered when one is your champion, the second or a
+# support), requires [{deck: tag, at_least}] and synergy {deck, at_least, times} (weight bonus). "" = can be offered.
+func why_no_item_offer(id) -> String:
+	var it = db.items.get(id, {})
+	var champs = it.get("champions", [])
+	if not champs.is_empty():
+		var mine = run_champions()
+		if not champs.any(func(c): return mine.has(c)):
+			return "for another champion"
+	for r in it.get("requires", []):
+		if r.has("deck") and deck_tag_count(r["deck"]) < int(r.get("at_least", 1)):
+			return "needs %d %s cards in your deck" % [int(r.get("at_least", 1)), r["deck"]]
+	return ""
+
+# Offer weight of an item: rarity weight x weight x synergy bonus (whole numbers, hundredths).
+func item_weight(id, weights) -> int:
+	var it = db.items.get(id, {})
+	var w = float(weights.get(it.get("rarity", "common"), 1)) * float(it.get("weight", 1.0))
+	var syn = it.get("synergy", {})
+	if not syn.is_empty() and deck_tag_count(syn.get("deck", "")) >= int(syn.get("at_least", 1)):
+		w *= float(syn.get("times", 2))
+	return 0 if w <= 0.0 else max(1, int(round(w * 100.0)))
 
 # ---------- rewards ----------
 func _pool(kind, pool_name):
@@ -1283,9 +1314,11 @@ func _pool(kind, pool_name):
 	if kind in ["item", "upgrade"] and not pools.has(key):
 		# by default upgrade stops use the items marked "archetype": "upgrade", and item rewards everything else
 		# bonus-star items (archetype "bonus_star") only come from bonus stars, signature star items
-		# (archetype "star_signature", tools/star_rewrite.py) only from 5-stars
+		# (archetype "star_signature", tools/star_rewrite.py) only from 5-stars; ITEM_NOT_OFFERED and weight 0 never
 		var all = db.items.keys().filter(func(id): return (db.items[id].get("archetype", "") == "upgrade") == (kind == "upgrade") \
 			and not db.items[id].get("archetype", "") in ["bonus_star", "star_signature"])
+		if kind == "item":
+			all = all.filter(func(id): return item_offered(id))
 		all.sort()
 		return all
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
@@ -1515,21 +1548,12 @@ func _roll_item_offers(count, pool_name, target = ""):
 	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 	var candidates = []
 	for id in _pool("item", pool_name):
-		if db.items.has(id) and db.items[id].get("archetype", "") != Wayfarers.BURDEN and not item_targets(id, target).is_empty():
+		if db.items.has(id) and item_offered(id) and why_no_item_offer(id) == "" and not item_targets(id, target).is_empty():
 			candidates.append(id)
 	var out = []
 	var used_cards = []
 	while out.size() < count and not candidates.is_empty():
-		var total = 0
-		for id in candidates:
-			total += int(weights.get(_rarity("item", id), 1))
-		var roll = rng.next_int(max(1, total))
-		var pick = candidates[0]
-		for id in candidates:
-			roll -= int(weights.get(_rarity("item", id), 1))
-			if roll < 0:
-				pick = id
-				break
+		var pick = _weighted_item(candidates, weights)
 		candidates.erase(pick)
 		var targets = item_targets(pick, target)
 		var fresh = targets.filter(func(i): return not used_cards.has(db.base_of(state["deck"][i])))

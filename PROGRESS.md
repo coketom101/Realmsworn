@@ -2256,6 +2256,20 @@ started 0.39 about two hours earlier, when 0.39 was the newest, so the next star
 - Settings text and PRIVACY.md say when the game asks GitHub. tools/update_check.gd has `auto=<minutes>` to try the
   automatic check against the live release (as=0.39 auto=120: asks, offers 0.40; auto=5: asks nothing).
 - 0.39 and 0.40 keep the old rule, so the first update away from them may still need Check now (KNOWN_ISSUES.md).
+## Adventure picture choice and regional Journey pictures (2026-12-06)
+Thomas's phone playtest of 0.40: he missed the paged picture view of adventures on the champion-first setup page and
+wanted Journeys shown the same way, with background art, after setting up his champion.
+- The setup page opens on the champion (Relics, Stars, Mark, Gameplan); the Adventure tab is gone. CHOOSE ADVENTURE
+  (CHANGE ADVENTURE once chosen) in the footer opens the paged picture choice (src/ui/adventure_picker.gd).
+- Page 1: the champion's Journey, its four legs as tall picture tiles (story, adventure, first-clear reward, DONE /
+  CHOSEN / locked). Then every adventure the champion can take as picture tiles, as many per page as fit (4 x 2 on a
+  phone, 3 x 2 on the 1280 layout), Nightmares on their own pages. Arrows, page dots, Journey/Adventures/Nightmares
+  chips, finger or mouse swipes and the wheel turn pages. The chosen tile's picture becomes the screen backdrop.
+- 72 regional pictures (OpenAI medium, $2.51): four per region for the 9 base regions, the 6 Worlds Beyond sets and
+  the 3 Astralab realms, one per Journey leg (setting out, a trial, the enemy stronghold, the legendary place). Shared
+  by every champion of the region and free for future adventures (RegionArt.find). Phones get them in the art pack.
+- Tests: tests/suites/adventure_picker.gd, adventure_setup.gd (updated), tests/test_region_art.py; real taps and a
+  swipe in tools/adventure_start_check.gd (PC and phone layouts: 0 failures).
 
 ## Star powers rebuilt, batch 1: base champions (2026-12-06, thread "Rewrite star powers for all champions", overhaul Phase 2)
 - tools/star_rewrite.py (framework, apply/--check/--list) + one design module per pack (tools/star_rewrite_base.py now;
@@ -2270,6 +2284,14 @@ started 0.39 about two hours earlier, when 0.39 was the newest, so the next star
   deep.threshold (EFFECT_ENGINE.md). Tests tests/suites/star_rewrite.gd, tests/test_star_rewrite.py.
 - tools/star_uniqueness_pass.py now skips rewritten champions; tools/uncap_pass.py covers their star powers
   (no per-round caps except triggered draws).
+- Batch 2 (PR 152): Expansion 1, tools/star_rewrite_exp1.py (27). Batches 3 and 4: Worlds Beyond
+  (tools/star_rewrite_beyond.py, 60) and Astralab (tools/star_rewrite_astra.py, 18, game only, no .astrapack export).
+  All 145 champions now use the new style. Signature item keywords must be base keywords (the pack loader refuses
+  pack keywords on items; star_rewrite.py reports it). tests/suites/star_uniqueness.gd is gone (all its tests were for
+  the old Worlds Beyond stars); star_rewrite.gd fires all six stars of every Worlds Beyond and Astralab champion.
+- Icons: every star power (870) and signature item (145) has a new picture (OpenAI low, $25.80, spend_log.csv).
+  Prompts come from tools/art/star_motifs.json (one emblem motif per base, Expansion 1 and Astralab champion; Worlds
+  Beyond keep themed_star_motifs.json) + the star's name, what it does and a rim by star number (make_art_list.star_prompt).
 
 ## Test run split into three parts on GitHub (polish thread, 2026-12-06)
 The Godot suite passed 31,000 checks and one process no longer fitted in a GitHub runner's memory: the job was killed
@@ -2298,3 +2320,72 @@ only when every part passed. tests/suites/test_shards.gd checks that the parts c
   "Battle details before going in" (stop_preview, off) brings the box back for open battles.
 - Tools: tools/hand_shot.gd (rest/hover/tap, spells), tools/feel_video.gd (movie writer demo). Tests:
   tests/suites/phone_hand_result.gd, poc_adventure_feel (preview with the setting on).
+
+
+
+
+## PC full screen: clicks land where things are drawn, 1080p window (2026-12-06, thread "Fix PC fullscreen click misalignment")
+Thomas: on the PC in full screen, buttons and clicks were out of step; he wants the PC version to be 1080p by default and work normally.
+- Cause: main.fit_window_shape (the screen-shape fit from 0.36) changed the root Window's content scale inside its size_changed signal. Godot emits that signal in the middle of Window._update_viewport_size, so the rest of that update attached the picture to the screen with the old scale's rectangle. Going full screen from the 1280x800 window on a 1920x1080 monitor, the game was drawn 1728 px wide, 96 px in from the left (cards and art 10% narrower, black bars), while clicks were mapped over the whole screen: up to 96 px off near the edges. Same on 21:9 and 4:3 screens.
+- Fix: the signal is connected deferred, so the fit runs after Godot's update. The real game opens its window at 1920x1080 (default window_size), shrunk to fit the screen with its title bar and keeping 16:9 (SettingsModel.window_fit); tools keep their own window. Phones are unchanged (TouchInput.fit_window, no window code on mobile).
+- Checks: tools/fullscreen_click_check.gd captures the real X screen (ImageMagick import) and compares it with the game's picture placed where input puts it, for 1920x1080, 2560x1440, 1024x768, 2560x1080 and 1280x800, plus a battle and the card library at 1080p, and clicks a home tile at its drawn centre: 6 failures before the fix, 0 after. Before/after pictures in docs/screenshots/fullscreen_1080p/. Tests: tests/suites/window_1080p.gd.
+## Signature relics and Champion Marks rebuilt, 6-star Marks (overhaul Phase 2, 2026-12-06)
+- Thomas: signature relics and Marks follow the overhaul style (repeating effects, keyword givers and twists,
+  build-around), with a second, stronger Mark for the 6-star slot. All 145 champions, Astralab included (game only).
+- One kit per champion in tools/kits/<pack>.py (base, expansion1, beyond, astra; helpers in tools/kits/fx.py):
+  - signature relic: a steady engine around the champion's own plan (Round Start Fleeting copies of its key card,
+    keyword twists such as Frostbite/Stun dealing damage, per-event growth);
+  - 3-star Mark (keeps its id, name and flavour, so saves keep it): a team keyword giver or a twist;
+  - 6-star Mark (new, `<pack>:mark_<champ>_6`, legendary, 500 stardust + 150 gemstones): a big build-around.
+- tools/signature_relics.py edits each champion's signature relic in place by id (text after "<Name> only.",
+  abilities, champion field; rarity, art and ids unchanged). tools/champion_marks.py reads the kits for both Mark
+  rows. Both run uncap_pass on what they write: no per-round caps except triggered draws and self-looping copies.
+- Schema: keyword_rule keyword may be "frostbite" or "stun" (damage twists, on "enemies").
+- tools/mark_sim.gd takes piece=mark|mark6|relic. Sims (8 battles a side, base + Expansion 1, with vs without):
+  relic 57.6% -> 67.5%, 3-star Mark -> 67.0%, 6-star Mark -> 73.3% (the old Marks gave about +5.5 points).
+  Worlds Beyond + Astralab (78 champions): relic 59.5% -> 67.8%, 3-star Mark -> 67.5%, 6-star Mark -> 75.2%. Every piece
+  fires; no piece loses more than 2 of 8 battles (noise at this size).
+- Tests: tests/test_signature_relics.py (--check, one kit per champion, no repeated text), champion_marks tests
+  (exactly one 6-star Mark per champion), tests/suites/champion_marks.gd (Veyra, Kessa, Teremun/Linnet updated).
+- Pictures: relic names were kept, so their pictures still fit; no repaint was needed.
+
+## Items batch 2: 400 new card items in every pack (2026-12-06, thread "Add 400 new card items", overhaul Phase 2)
+Thomas asked for many more card items (68 -> ~470) with playstyle variety, effects tied to champions and subtypes,
+keyword givers and twists, items that grant Siege, and game-breaking legendaries, split over every pack. 400 in all:
+326 below plus 74 subtype items (tools/items_batch2/subtypes.py, on the subtypes of PR 144).
+- Designs: tools/items_batch2/<pack>.py (base, expansion1, astra, beyond; small builders in kit.py); run
+  `python tools/make_items_batch2.py` to write each pack's content/<pack>/items/items_batch2.json and the picture
+  looks in tools/art/item_looks.json (make_art_list.py reads them). `--check` reports drift.
+- Base 150: one item per base champion that feeds its own counter or plan (offered only in that champion's runs),
+  36 keyword givers (Elusive, Double Attack, Muster, Herald, Afterimage, Thorns/Bloom/Sunder/Ember/Brood stacks...),
+  15 keyword twists (keyword_rule for the rest of the battle: Impact, Frostbite, Stun, Vulnerable, Corrupted, Wither,
+  Tough, Fury, Lifesteal, Regeneration, Overwhelm, Ephemeral, Barrier, spells, Gloom), 11 spell items (Siege Sigil,
+  Battering Glyph, Trebuchet Rune legendary, ally and enemy spell riders), 12 equipment/landmark items, 5 champion
+  items, 22 playstyle items and 9 legendaries (Eclipse Diadem, Phoenix Ember once a battle, Grand Orrery...).
+- Expansion 1 37 (27 champion-tied on Fortune, Guard/Hunt, Gambits, Knots, Masks, Seasons, Volley, Recruit...),
+  Astralab 47 (game only; 18 champion-tied, each pack's own keywords, a Siege glyph and a legendary per pack),
+  Worlds Beyond 92 (60 champion-tied, the sets' keywords, a Siege glyph and a legendary per set).
+- Engine: item `subtypes` and `fits` (CardDB._item_fit), offer rules `champions`/`requires`/`synergy`/`weight` and
+  AdventureRun.ITEM_NOT_OFFERED (upgrade, burden, bonus_star, star_signature: the star rewrite's 5-star signature
+  items stay out of random offers); the item pool for support items no longer hands out burdens. The validator takes
+  pack keywords on items and lets targeted spell items name "chosen". keyword_rule may name frostbite and stun in
+  the schema (they were in vocabulary.gd already).
+- Draws on repeating triggers carry "Once per round"; nothing else is capped (Thomas, 11:44).
+- Tests: tests/suites/items_batch2.gd (every new item validates, fits some collectible card and plays; fit rules;
+  Siege at the Nexus; offer rules; a champion item feeds its counter; a keyword twist), tests/suites/items_subtypes.gd.
+- Subtype items (74: base 27, Expansion 1 12, Worlds Beyond 26, Astralab 3 per pack): each fits one subtype
+  (field "subtypes") or pays off for it (with_subtype, subtype_count, event_card_subtype, draw/recruit/conjure by
+  subtype), and is offered only when the deck holds enough of that subtype (requires/synergy on the subtype id).
+  Pack subtypes (alien, samurai, templar...) are used only inside their own pack; Expansion 1 uses base subtypes.
+- Icons: 400 OpenAI pictures at low quality ($10.12, ledger art/openai_run/items_batch2_ledger.jsonl), shrunk to
+  art/items/<pack>--<item>.jpg. Two looks were re-worded after moderation blocks (word weapons as objects softly).
+
+## Tests give their memory back (polish thread, 2026-12-06)
+Where the 14 GB went: tests run outside the scene tree and never see a frame, so every page a test's UI redrew
+(queue_free waits for a frame) and every UI a test left behind stayed until the end of the run. tests/run_tests.gd now
+frees every node that hangs on nothing after each test (free_leftovers: Node.get_orphan_node_ids, the ones from before
+the first test are kept). Measured here, same checks and 0 failures before and after: part 1 of 3 from 7.1 GB to
+1.4 GB, part 2 from 4.2 to 1.0, part 3 from 7.1 to 1.3; the whole suite in one process 1.9 GB (31,731 checks, 959
+tests, 9 minutes). The three parts stay (they finish in 3 minutes side by side); the memory guard now warns from
+3 GB and stops from 6 GB. A frame between tests was tried first and dropped: it also runs every deferred call the
+UIs queued, which changed what two tests saw.

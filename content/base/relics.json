@@ -147,22 +147,17 @@
       "id": "base:relic_crimson_vial",
       "name": "Crimson Vial",
       "rarity": "epic",
-      "text": "Veyra only. Round Start: Grant all allies +2|+2, then deal 1 to them.",
+      "text": "Veyra only. When an ally survives damage, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_survives_damage",
           "effects": [
             {
               "op": "buff",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent",
-              "target": "all_allies"
-            },
-            {
-              "op": "damage",
-              "amount": 1,
-              "target": "all_allies"
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -173,18 +168,16 @@
       "id": "base:relic_forge_spark",
       "name": "Forge Spark",
       "rarity": "epic",
-      "text": "Orla only. Game Start: Create a Hunter's Fang and an Iron Edge in hand.",
+      "text": "Orla only. Round Start: Create a Fleeting Iron Edge in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "create",
-              "card": "base:fang"
-            },
-            {
-              "op": "create",
-              "card": "base:iron_edge"
+              "card": "base:iron_edge",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -195,14 +188,27 @@
       "id": "base:relic_heart_of_rime",
       "name": "Heart of Rime",
       "rarity": "epic",
-      "text": "Ysolde only. Game Start: Create a Frost Obelisk in hand.",
+      "text": "Ysolde only. Frostbite also deals 1 to the enemy it hits. Round Start: Advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:frost_obelisk"
+              "op": "keyword_rule",
+              "keyword": "frostbite",
+              "rule": "damage",
+              "amount": 1,
+              "on": "enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
@@ -213,18 +219,16 @@
       "id": "base:relic_mainspring",
       "name": "Mainspring",
       "rarity": "epic",
-      "text": "Tamsin only. Game Start: Gain 2 spell mana and create a Ticking Shard in hand.",
+      "text": "Tamsin only. Round Start: Create a Fleeting Ticking Shard in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "gain_spell_mana",
-              "amount": 2
-            },
-            {
               "op": "create",
-              "card": "base:ticking_shard"
+              "card": "base:ticking_shard",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -235,16 +239,28 @@
       "id": "base:relic_ferrymans_coin",
       "name": "Ferryman's Coin",
       "rarity": "epic",
-      "text": "Corvin only. When an ally dies, grant your strongest ally +2|+2.",
+      "text": "Corvin only. When any unit dies, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -256,19 +272,35 @@
       "id": "base:relic_tidebell",
       "name": "Tidebell",
       "rarity": "epic",
-      "text": "Nerra only. When an ally strikes the enemy Nexus, draw 1. Once per round.",
+      "text": "Nerra only. Round Start: Grant your weakest ally Elusive and +1|+0.",
       "abilities": [
         {
-          "trigger": "ally_strikes_nexus",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "elusive",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
       "champion": "base:champ_nerra"
@@ -277,14 +309,19 @@
       "id": "base:relic_lotus_band",
       "name": "Lotus Band",
       "rarity": "epic",
-      "text": "Kaito only. Game Start: Add 2 Ascension.",
+      "text": "Kaito only. Round Start: Add 1 Ascension and heal your champions 2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "add_counter",
               "counter": "ascension",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "ally_champions",
               "amount": 2
             }
           ]
@@ -296,7 +333,7 @@
       "id": "base:relic_ember_gauntlet",
       "name": "Ember Gauntlet",
       "rarity": "epic",
-      "text": "Varek only. When an ally attacks, add 1 Pride.",
+      "text": "Varek only. When an ally with Challenger attacks, add 1 Pride and grant it +1|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -305,6 +342,19 @@
               "op": "add_counter",
               "counter": "pride",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "challenger"
             }
           ]
         }
@@ -315,15 +365,28 @@
       "id": "base:relic_gluttons_tusk",
       "name": "Glutton's Tusk",
       "rarity": "epic",
-      "text": "Gorm only. Game Start: Summon 2 Morsels.",
+      "text": "Gorm only. When a Morsel dies, grant your champions +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "base:morsel",
-              "count": 2
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "morsel"
             }
           ]
         }
@@ -334,25 +397,17 @@
       "id": "base:relic_tyrants_seal",
       "name": "Tyrant's Seal",
       "rarity": "epic",
-      "text": "Sorvane only. When an allied Soldier dies, draw 1. Once per round.",
+      "text": "Sorvane only. When an ally dies, summon a Legion Soldier.",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 1
             }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "soldier"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champion": "base:champ_sorvane"
@@ -361,15 +416,15 @@
       "id": "base:relic_vat_core",
       "name": "Vat Core",
       "rarity": "epic",
-      "text": "Specimen V only. Game Start: Summon 2 Lab Drones.",
+      "text": "Specimen V only. Round Start: Summon a Lab Drone.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "summon",
               "card": "base:lab_drone",
-              "count": 2
+              "count": 1
             }
           ]
         }
@@ -380,18 +435,8 @@
       "id": "base:relic_chain_of_fury",
       "name": "Chain of Fury",
       "rarity": "epic",
-      "text": "Grask only. Game Start: Add 1 Rage. Round Start: Deal 1 to your strongest ally.",
+      "text": "Grask only. Round Start: Deal 1 to your strongest ally and grant it +2|+0.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "rage",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
@@ -399,6 +444,23 @@
               "op": "damage",
               "target": "strongest_ally",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -409,14 +471,26 @@
       "id": "base:relic_rift_shard",
       "name": "Rift Shard",
       "rarity": "epic",
-      "text": "Vel'Zhar only. Game Start: Create a Rift Touch in hand.",
+      "text": "Vel'Zhar only. Round Start: Corrupt the strongest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:rift_touch"
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -427,14 +501,25 @@
       "id": "base:relic_ember_tongs",
       "name": "Ember Tongs",
       "rarity": "epic",
-      "text": "Hessa only. Game Start: Create a Quench in hand.",
+      "text": "Hessa only. Round Start: Forge your strongest ally 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:quench"
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -445,14 +530,27 @@
       "id": "base:relic_astrolabe_pendant",
       "name": "Astrolabe Pendant",
       "rarity": "epic",
-      "text": "Mirela only. Game Start: Foresee 3.",
+      "text": "Mirela only. When you Foresee, grant your strongest ally +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "foreseen",
           "effects": [
             {
-              "op": "foresee",
-              "amount": 3
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -463,15 +561,16 @@
       "id": "base:relic_twin_quill",
       "name": "Twin Quill",
       "rarity": "epic",
-      "text": "Lio only. Game Start: Reduce the cost of the spells in your hand by 1.",
+      "text": "Lio only. Round Start: Create a Fleeting Spark in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "reduce_cost",
-              "cards": "hand_spells",
-              "amount": 1
+              "op": "create",
+              "card": "base:spark",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -482,20 +581,19 @@
       "id": "base:relic_watch_lantern",
       "name": "Watch Lantern",
       "rarity": "epic",
-      "text": "Rhoswen only. The first time an ally blocks each battle, grant it Deathless.",
+      "text": "Rhoswen only. When an ally blocks, grant it +1|+2.",
       "abilities": [
         {
           "trigger": "ally_blocks",
           "effects": [
             {
-              "op": "grant_keyword",
+              "op": "buff",
               "target": "event_unit",
-              "keyword": "deathless"
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_game": 1
-          }
+          ]
         }
       ],
       "champion": "base:champ_rhoswen"
@@ -504,14 +602,25 @@
       "id": "base:relic_signal_horn",
       "name": "Signal Horn",
       "rarity": "epic",
-      "text": "Tova only. Game Start: Create a Banner Squire in hand.",
+      "text": "Tova only. Round Start: If you have the attack token, summon a Banner Squire.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:banner_squire"
+              "op": "summon",
+              "card": "base:banner_squire",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -522,14 +631,16 @@
       "id": "base:relic_rusted_hook",
       "name": "Rusted Hook",
       "rarity": "epic",
-      "text": "Skarn only. Game Start: Create a Rummage in hand.",
+      "text": "Skarn only. Round Start: Create a Fleeting Rummage in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "create",
-              "card": "base:rummage"
+              "card": "base:rummage",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }
@@ -540,14 +651,39 @@
       "id": "base:relic_carved_antler",
       "name": "Carved Antler",
       "rarity": "epic",
-      "text": "Oren only. Game Start: Create a Spirit Call in hand.",
+      "text": "Oren only. Round Start: Grant your champions a random gift this round: Overwhelm, Lifesteal or Tough.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:spirit_call"
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "overwhelm",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "lifesteal",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "tough",
+                    "duration": "round"
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -558,14 +694,22 @@
       "id": "base:relic_hearthstone_charm",
       "name": "Hearthstone Charm",
       "rarity": "epic",
-      "text": "Brisa only. Game Start: Create a Warm Meal in hand.",
+      "text": "Brisa only. When you cast a spell, heal your Nexus 1 and grant your weakest ally +0|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "create",
-              "card": "base:warm_meal"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -576,20 +720,28 @@
       "id": "base:relic_torn_folio",
       "name": "Torn Folio",
       "rarity": "epic",
-      "text": "Idris only. Game Start: The enemy discards the top 2 cards of their deck.",
+      "text": "Idris only. Round End: If the enemy's deck has fewer cards than yours, create a Fleeting Blot Out in hand.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "mill",
-              "side": "enemy",
-              "amount": 2
-            },
+              "op": "create",
+              "card": "base:blot_out",
+              "count": 1,
+              "fleeting": true
+            }
+          ],
+          "conditions": [
             {
-              "op": "add_counter",
-              "counter": "pages_unwritten",
-              "amount": 2
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<",
+              "right": {
+                "count": "deck"
+              }
             }
           ]
         }
@@ -600,14 +752,25 @@
       "id": "base:relic_ever_lit_wick",
       "name": "Ever-lit Wick",
       "rarity": "epic",
-      "text": "Sefa only. Game Start: Create a Second Dawn in hand.",
+      "text": "Sefa only. Round End: Revive your most recently dead ally as Ephemeral.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "create",
-              "card": "base:second_dawn"
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

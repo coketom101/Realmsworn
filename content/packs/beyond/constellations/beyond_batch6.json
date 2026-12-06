@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Heavy Orbit I",
+          "name": "1 Star: Graviton Pulse",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Tidal Pull",
+          "name": "2 Stars: Event Horizon",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Heavy Orbit III",
+          "name": "3 Stars: Graviton Pulse III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Accretion",
+          "name": "4 Stars: Singularity",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Crushing Weight",
+          "name": "5 Stars: Heavy World",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,11 +106,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:singularity"
-            ],
             "powers": [
               "beyond:star_velorrun_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:velorrun",
+                "item": "beyond:sig_velorrun"
+              }
             ]
           }
         },
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Appetite I",
+          "name": "1 Star: Hold the Feast",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Slow Digestion",
+          "name": "2 Stars: Void Larva",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Appetite III",
+          "name": "3 Stars: Hold the Feast III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Event Horizon",
+          "name": "4 Stars: Bottomless",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Feeding Ground",
+          "name": "5 Stars: Swarm Feeding",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:devour_a_star"
-            ],
             "powers": [
               "beyond:star_oxx_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:oxx",
+                "item": "beyond:sig_oxx"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Eat the Sun",
+          "name": "6 Stars: Endless Hunger",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Fresh Batch I",
+          "name": "1 Star: Growth Vat",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Recycled Matter",
+          "name": "2 Stars: Growth Serum",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fresh Batch III",
+          "name": "3 Stars: Growth Vat III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Overgrown",
+          "name": "4 Stars: Batch Cloning",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Overflowing Vats",
+          "name": "5 Stars: Lab Specimens",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,17 +596,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:the_hundredfold"
-            ],
             "powers": [
               "beyond:star_kessa_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:kessa",
+                "item": "beyond:sig_kessa"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Clone Army",
+          "name": "6 Stars: Perfect Copy",
           "kind": "star",
           "star": 6,
           "x": 5,

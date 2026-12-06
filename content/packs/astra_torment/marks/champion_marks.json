@@ -72,6 +72,78 @@
     "gemstones": 50
    },
    "text": "He tires them out first. Then he does his work."
+  },
+  {
+   "id": "astra_torment:mark_torment_king_6",
+   "name": "Mark of the Iron Maiden",
+   "champion": "astra_torment:champ_torment_king",
+   "power": "astra_torment:power_mark_torment_king_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every card they touch has thorns."
+  },
+  {
+   "id": "astra_torment:mark_sorrowyn_6",
+   "name": "Mark of the Weeping Court",
+   "champion": "astra_torment:champ_sorrowyn",
+   "power": "astra_torment:power_mark_sorrowyn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Each tear they shed is a gift to her court."
+  },
+  {
+   "id": "astra_torment:mark_casimir_6",
+   "name": "Mark of the Grand Puppeteer",
+   "champion": "astra_torment:champ_casimir",
+   "power": "astra_torment:power_mark_casimir_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every string leads back to his hand."
+  },
+  {
+   "id": "astra_torment:mark_ysgarde_6",
+   "name": "Mark of the Long Grudge",
+   "champion": "astra_torment:champ_ysgarde",
+   "power": "astra_torment:power_mark_ysgarde_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She writes down every blow, and pays back every one."
+  },
+  {
+   "id": "astra_torment:mark_grizelda_6",
+   "name": "Mark of the Coven",
+   "champion": "astra_torment:champ_grizelda",
+   "power": "astra_torment:power_mark_grizelda_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Pull one out of the cauldron, and two more bubble up."
+  },
+  {
+   "id": "astra_torment:mark_brask_6",
+   "name": "Mark of the Headsman's Due",
+   "champion": "astra_torment:champ_brask",
+   "power": "astra_torment:power_mark_brask_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The axe is patient. The axe is never late."
   }
  ]
 }

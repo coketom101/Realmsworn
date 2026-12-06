@@ -17,7 +17,7 @@
           },
           "id": "s1",
           "kind": "star",
-          "name": "1 Star: Dawn Vow I",
+          "name": "1 Star: Dawn Vow",
           "requires": [],
           "star": 1,
           "x": 0,
@@ -35,7 +35,7 @@
           },
           "id": "s2",
           "kind": "star",
-          "name": "2 Stars: Lantern of Mercy",
+          "name": "2 Stars: Mark of Judgement",
           "requires": [
             "s1"
           ],
@@ -91,11 +91,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "astra_elight:elight_mark"
-            ],
             "powers": [
               "astra_elight:star_aurelian_5"
+            ],
+            "items": [
+              {
+                "card": "astra_elight:elight_aurelian",
+                "item": "astra_elight:sig_elight_aurelian"
+              }
             ]
           },
           "id": "s5",

@@ -23,12 +23,15 @@ func _initialize():
 		# TEST_FILTER=<text> runs only the tests whose name contains it (for re-running failures)
 		if in_shard(own - 1) and (OS.get_environment("TEST_FILTER") == "" or m["name"].contains(OS.get_environment("TEST_FILTER"))):
 			names.append(m["name"])
+	for id in Node.get_orphan_node_ids():
+		_kept_nodes[id] = true
 	for n in names:
 		current = n
 		completed = false
 		call(n)
 		# A script error aborts a test before it can set this flag.
 		check(completed, "test reached its end")
+		free_leftovers()
 	var ran = names.size() + _run_suites()
 	print("peak memory: %d MB" % int(OS.get_static_memory_peak_usage() / 1048576.0))
 	print("%d checks, %d failures, %d tests%s" % [checks, failures, ran, "" if shard_count() == 1 else " (part %s)" % OS.get_environment("TEST_SHARD")])
@@ -83,7 +86,21 @@ func _run_suites() -> int:
 			suite.call(n)
 			check(suite.completed, "test reached its end")
 			ran += 1
+			suite = null
+			free_leftovers()
 	return ran
+
+# Tests run outside the scene tree and never see a frame, so every page a test's UI redrew (queue_free waits for a
+# frame) and every UI a test left behind stayed in memory until the end of the run: a third of the suite held 7 GB.
+# After each test every node that hangs on nothing is freed (the ones from before the first test are kept).
+var _kept_nodes = {}
+func free_leftovers():
+	for id in Node.get_orphan_node_ids():
+		if _kept_nodes.has(id):
+			continue
+		var n = instance_from_id(id)
+		if is_instance_valid(n) and n is Node and n.get_parent() == null:
+			n.free()
 
 func check(ok, label):
 	checks += 1
@@ -5694,19 +5711,19 @@ func test_astralab_star_powers_run():
 		"enemy": {"cards": filler}, "sandbox": true})
 	gm.apply({"type": "mulligan", "player": 0, "indices": []})
 	gm.apply({"type": "mulligan", "player": 1, "indices": []})
-	var hand = gm.players[0]["hand"]
-	check(hand.has("astra_elight:elight_divine_blessing") and hand.has("astra_elight:elight_mark"), "Dawn Vow III creates its two cards: " + str(hand))
+	check(int(gm.players[0]["counters"].get("cards_drawn", 0)) >= 4, "Dawn Vow III counts 4 cards drawn toward the level-up")
 	gm.players[0]["hand"].append("astra_rev:rev_eternus")
 	Effects.run(gm, {"op": "reduce_cost", "card": "astra_rev:rev_eternus", "cards": "hand", "deck": true, "amount": 0}, {"player": 0, "source": -1})
 	check(gm.card(gm.players[0]["hand"].back())["cost"] == 100, "Eternus added after Game Start keeps its base cost")
-	# Malachar's Weight of Chains heals once per round when the opponent draws.
+	# Malachar's Rack and Ruin: every enemy draw deals 1 to their strongest unit.
 	var gm2 = pack_game(d)
-	gm2.players[0]["powers"].append("astra_torment:star_malachar_2")
-	gm2.players[0]["nexus"] = 10
+	gm2.players[0]["powers"].append("astra_torment:star_malachar_4")
+	var foe = put(gm2, 1, "base:troll")
+	var hp = gm2.health_of(foe)
 	gm2.draw_card(1)
 	gm2.draw_card(1)
 	gm2._resolve_events()
-	check(gm2.players[0]["nexus"] == 11, "Weight of Chains: heal 1, once per round")
+	check(gm2.health_of(foe) == hp - 2, "Rack and Ruin: 1 per enemy draw, no round cap")
 	completed = true
 
 # ---------- android and touch ----------

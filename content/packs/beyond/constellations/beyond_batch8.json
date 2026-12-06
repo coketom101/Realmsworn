@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Stroke I",
+          "name": "1 Star: Brush Stroke",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Wet Ink",
+          "name": "2 Stars: Splash of Ink",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Stroke III",
+          "name": "3 Stars: Brush Stroke III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Bleeding Ink",
+          "name": "4 Stars: Living Ink",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Bold Lines",
+          "name": "5 Stars: Calligraphy",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -106,17 +106,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:living_scroll"
-            ],
             "powers": [
               "beyond:star_sumi_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:sumi",
+                "item": "beyond:sig_sumi"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Masterwork",
+          "name": "6 Stars: Masterpiece",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -251,7 +254,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Beat I",
+          "name": "1 Star: Taiko Rhythm",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -268,7 +271,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steady Rhythm",
+          "name": "2 Stars: Rolling Thunder",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -288,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Beat III",
+          "name": "3 Stars: Taiko Rhythm III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -309,7 +312,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: The Band Plays On",
+          "name": "4 Stars: Thunder Drums",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -335,7 +338,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Echo",
+          "name": "5 Stars: Festival March",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -348,17 +351,20 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:thunder_finale"
-            ],
             "powers": [
               "beyond:star_daigo_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:daigo",
+                "item": "beyond:sig_daigo"
+              }
             ]
           }
         },
         {
           "id": "s6",
-          "name": "6 Stars: Storm Festival",
+          "name": "6 Stars: Great Festival",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -493,7 +499,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Flight I",
+          "name": "1 Star: Paper Kites",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -510,7 +516,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Tailwind",
+          "name": "2 Stars: Updraft",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -530,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Flight III",
+          "name": "3 Stars: Paper Kites III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -551,7 +557,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Sky Roads",
+          "name": "4 Stars: Whirlwind",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -577,7 +583,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Crosswind",
+          "name": "5 Stars: Wind Spirits",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -590,11 +596,14 @@
             "star_crystals": 3
           },
           "effect": {
-            "cards": [
-              "beyond:great_typhoon"
-            ],
             "powers": [
               "beyond:star_hisoka_5"
+            ],
+            "items": [
+              {
+                "card": "beyond:hisoka",
+                "item": "beyond:sig_hisoka"
+              }
             ]
           }
         },

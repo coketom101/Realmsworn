@@ -640,6 +640,13 @@ if os.path.exists(_FOE_LOOKS_FILE):
         for _k, _v in json.load(_f).items():
             OBJECT_LOOKS.setdefault(_k, _v)
 
+# Card items of items batch 2 (tools/make_items_batch2.py writes item_looks.json).
+_ITEM_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "item_looks.json")
+if os.path.exists(_ITEM_LOOKS_FILE):
+    with open(_ITEM_LOOKS_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
+
 MOTIF_CUES = {
     "horns": "horned beast mask motif", "sun": "radiant sunlight", "blade": "gleaming blades", "banner": "war banners",
     "eye": "a great watching eye", "helix": "alchemical vats and glass tubes", "flame": "embers and fire", "snowflake": "ice and snow",
@@ -710,6 +717,11 @@ _load_themed()
 # a cue from what it does and a rim that grows richer with the star number, so six icons of one champion differ.
 _MOTIF_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "themed_star_motifs.json")
 STAR_MOTIFS = json.load(open(_MOTIF_FILE, encoding="utf-8")) if os.path.exists(_MOTIF_FILE) else {}
+# The other champions' emblems (base, Expansion 1, Astralab; 2026-12-06 star rewrite) use the game's own painted STYLE.
+_PLAIN_MOTIF_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "star_motifs.json")
+PLAIN_STAR_MOTIFS = {k: v for k, v in (json.load(open(_PLAIN_MOTIF_FILE, encoding="utf-8")) if os.path.exists(_PLAIN_MOTIF_FILE) else {}).items()
+                     if not k.startswith("_")}
+STAR_MOTIFS.update(PLAIN_STAR_MOTIFS)
 STAR_RIMS = {1: "a plain bronze rim, soft glow", 2: "a silver rim", 3: "a silver rim set with one gem, brighter glow",
              4: "a gold rim", 5: "an ornate gold rim, radiant", 6: "a blazing legendary gold rim with rays"}
 STAR_CUES = {
@@ -733,11 +745,10 @@ def star_prompt(power, object_theme, style):
     if key not in STAR_MOTIFS or not num.isdigit():
         return ""
     name = power["name"].rsplit(" ", 1)[0] if power["name"].split(" ")[-1] in ("I", "II", "III") else power["name"]
-    cue = ""
-    for op in ops_of(power.get("abilities", []), []):
-        if op in STAR_CUES:
-            cue = STAR_CUES[op]
-            break
+    # The head-start counter and the 2-star mana gem are on many stars: prefer the cue of what else the star does.
+    ops = [op for op in ops_of(power.get("abilities", []), []) if op in STAR_CUES]
+    main_ops = [op for op in ops if op not in ("add_counter", "gain_mana")]
+    cue = STAR_CUES[(main_ops or ops)[0]] if ops else ""
     object_style = style.replace("expressive anime faces, richly painted detailed background, ", "")
     subject = "fantasy object illustration of an emblem of a mystical power called %s: %s" % (name.lower(), STAR_MOTIFS[key])
     return join(subject, cue, STAR_RIMS.get(int(num), ""), "centered on a dark background, object only, no people", object_theme, object_style)
@@ -840,6 +851,8 @@ def rows_for(pack_dir, prefix_note):
                 skey = r["id"].split(":star_")[1].rpartition("_")[0]
                 if skey in THEMED_STYLES:
                     star = star_prompt(r, *THEMED_STYLES[skey])
+                elif skey in PLAIN_STAR_MOTIFS:
+                    star = star_prompt(r, "", STYLE)
             if star:
                 rows.append({"category": kind, "what": "star power", "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),
                              "size": SIZES[kind], "shown_as": SHOWN[kind], "prompt": star, "negative": NEGATIVE, "pack": prefix_note})

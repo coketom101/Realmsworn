@@ -324,6 +324,330 @@
     "gemstones": 50
    },
    "text": "A company from a market crowd, in one bell."
+  },
+  {
+   "id": "expansion1:mark_wynn_6",
+   "name": "Mark of the House Edge",
+   "champion": "expansion1:champ_wynn",
+   "power": "expansion1:power_mark_wynn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The house always wins. Tonight, she is the house."
+  },
+  {
+   "id": "expansion1:mark_twins_6",
+   "name": "Mark of the Shared Crown",
+   "champion": "expansion1:champ_twins",
+   "power": "expansion1:power_mark_twins_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Two heads, one crown, no gaps in the wall."
+  },
+  {
+   "id": "expansion1:mark_orrin_6",
+   "name": "Mark of the Seventh Sigil",
+   "champion": "expansion1:champ_orrin",
+   "power": "expansion1:power_mark_orrin_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Seven marks, and the door forgets it was ever shut."
+  },
+  {
+   "id": "expansion1:mark_severine_6",
+   "name": "Mark of the Iron Clause",
+   "champion": "expansion1:champ_severine",
+   "power": "expansion1:power_mark_severine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every contract has a price. She makes them pay it twice."
+  },
+  {
+   "id": "expansion1:mark_nim_6",
+   "name": "Mark of the Thousand Lessons",
+   "champion": "expansion1:champ_nim",
+   "power": "expansion1:power_mark_nim_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It watches every fight, and it forgets nothing."
+  },
+  {
+   "id": "expansion1:mark_sola_6",
+   "name": "Mark of the Grafted Grove",
+   "champion": "expansion1:champ_sola",
+   "power": "expansion1:power_mark_sola_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One root, many branches, one fight."
+  },
+  {
+   "id": "expansion1:mark_dagny_6",
+   "name": "Mark of the Thundering Herd",
+   "champion": "expansion1:champ_dagny",
+   "power": "expansion1:power_mark_dagny_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One horn, then a thousand hooves."
+  },
+  {
+   "id": "expansion1:mark_quenna_6",
+   "name": "Mark of Dead or Alive",
+   "champion": "expansion1:champ_quenna",
+   "power": "expansion1:power_mark_quenna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Dead pays the same. Dead is quicker."
+  },
+  {
+   "id": "expansion1:mark_juniper_6",
+   "name": "Mark of the Overclocked Heart",
+   "champion": "expansion1:champ_juniper",
+   "power": "expansion1:power_mark_juniper_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Faster, then faster again."
+  },
+  {
+   "id": "expansion1:mark_gilda_6",
+   "name": "Mark of the Golden Forge",
+   "champion": "expansion1:champ_gilda",
+   "power": "expansion1:power_mark_gilda_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing leaves her stall the way it came in."
+  },
+  {
+   "id": "expansion1:mark_peregrine_6",
+   "name": "Mark of the Golden Needle",
+   "champion": "expansion1:champ_peregrine",
+   "power": "expansion1:power_mark_peregrine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every stitch she sews is a lucky one."
+  },
+  {
+   "id": "expansion1:mark_agathe_6",
+   "name": "Mark of the Will-o'-Wisp",
+   "champion": "expansion1:champ_agathe",
+   "power": "expansion1:power_mark_agathe_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Follow the light. Everyone does, in the end."
+  },
+  {
+   "id": "expansion1:mark_dorrit_6",
+   "name": "Mark of the Hall of Glass",
+   "champion": "expansion1:champ_dorrit",
+   "power": "expansion1:power_mark_dorrit_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Break one mirror and the whole hall cuts."
+  },
+  {
+   "id": "expansion1:mark_wenna_6",
+   "name": "Mark of the Sleeping Wyrm",
+   "champion": "expansion1:champ_wenna",
+   "power": "expansion1:power_mark_wenna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Walk softly. Something under the snow is listening."
+  },
+  {
+   "id": "expansion1:mark_corisande_6",
+   "name": "Mark of the Perfect Read",
+   "champion": "expansion1:champ_corisande",
+   "power": "expansion1:power_mark_corisande_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She saw it coming three moves ago."
+  },
+  {
+   "id": "expansion1:mark_tessaly_6",
+   "name": "Mark of the Endless Rope",
+   "champion": "expansion1:champ_tessaly",
+   "power": "expansion1:power_mark_tessaly_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Tie it tight and nothing gets away."
+  },
+  {
+   "id": "expansion1:mark_sabine_6",
+   "name": "Mark of the Grand Masquerade",
+   "champion": "expansion1:champ_sabine",
+   "power": "expansion1:power_mark_sabine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Which face is real? None of them, darling."
+  },
+  {
+   "id": "expansion1:mark_kesh_6",
+   "name": "Mark of the War Chant",
+   "champion": "expansion1:champ_kesh",
+   "power": "expansion1:power_mark_kesh_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the drums agree, the whole pit charges."
+  },
+  {
+   "id": "expansion1:mark_almer_6",
+   "name": "Mark of the Fifth Season",
+   "champion": "expansion1:champ_almer",
+   "power": "expansion1:power_mark_almer_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Between winter and spring there is a season only he knows."
+  },
+  {
+   "id": "expansion1:mark_tansy_6",
+   "name": "Mark of the Gallows Bargain",
+   "champion": "expansion1:champ_tansy",
+   "power": "expansion1:power_mark_tansy_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything she takes, she shares with the gang."
+  },
+  {
+   "id": "expansion1:mark_seren_6",
+   "name": "Mark of the Thousand Blades",
+   "champion": "expansion1:champ_seren",
+   "power": "expansion1:power_mark_seren_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The lake remembers every blade that crossed it."
+  },
+  {
+   "id": "expansion1:mark_brannoc_6",
+   "name": "Mark of the Banked Coals",
+   "champion": "expansion1:champ_brannoc",
+   "power": "expansion1:power_mark_brannoc_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Feed the fire and it feeds you back."
+  },
+  {
+   "id": "expansion1:mark_oriel_6",
+   "name": "Mark of the Wild Bloom",
+   "champion": "expansion1:champ_oriel",
+   "power": "expansion1:power_mark_oriel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The garden grows twice as fast for those who tend it."
+  },
+  {
+   "id": "expansion1:mark_dain_6",
+   "name": "Mark of the Blood Feud",
+   "champion": "expansion1:champ_dain",
+   "power": "expansion1:power_mark_dain_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nine generations of grudges, and every one remembered."
+  },
+  {
+   "id": "expansion1:mark_vessa_6",
+   "name": "Mark of the Queen's Swarm",
+   "champion": "expansion1:champ_vessa",
+   "power": "expansion1:power_mark_vessa_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The hive does not mourn. It multiplies."
+  },
+  {
+   "id": "expansion1:mark_hallam_6",
+   "name": "Mark of the Oak Hall",
+   "champion": "expansion1:champ_hallam",
+   "power": "expansion1:power_mark_hallam_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The order is gone. The oath is not."
+  },
+  {
+   "id": "expansion1:mark_ebba_6",
+   "name": "Mark of the Mustered Town",
+   "champion": "expansion1:champ_ebba",
+   "power": "expansion1:power_mark_ebba_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One bell, and every door on the street opens."
   }
  ]
 }

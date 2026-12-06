@@ -5,7 +5,7 @@
       "id": "beyond:relic_fox_mask",
       "name": "White Fox Mask",
       "rarity": "epic",
-      "text": "Tsubaki only. When you summon an ally, Light 1 Foxfire on the weakest enemy.",
+      "text": "Tsubaki only. When you summon an ally, light 1 Foxfire on the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -40,11 +40,16 @@
       "id": "beyond:relic_tea_bowl",
       "name": "Cracked Tea Bowl",
       "rarity": "epic",
-      "text": "Hanae only. Round End: If you didn't attack this round, draw 1.",
+      "text": "Hanae only. Round End: If you didn't attack this round, heal your Nexus 2 and draw 1.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
             {
               "op": "draw",
               "amount": 1
@@ -68,17 +73,32 @@
       "id": "beyond:relic_bonsai_shears",
       "name": "Bonsai Shears",
       "rarity": "epic",
-      "text": "Kenzo only. When an ally survives damage, grant it +1|+0.",
+      "text": "Kenzo only. Round Start: Deal 1 to your weakest ally, then grant it +1|+2.",
       "abilities": [
         {
-          "trigger": "ally_survives_damage",
+          "trigger": "round_start",
           "effects": [
             {
+              "op": "damage",
+              "target": "weakest_ally",
+              "amount": 1
+            },
+            {
               "op": "buff",
-              "target": "event_unit",
+              "target": "weakest_ally",
               "power": 1,
-              "health": 0,
+              "health": 2,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

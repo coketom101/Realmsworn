@@ -3,28 +3,44 @@
   "powers": [
     {
       "id": "beyond:star_sumi_1",
-      "name": "First Stroke I",
+      "name": "Brush Stroke",
       "rarity": "legendary",
-      "text": "Game Start: Create a Flowing Stroke in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_sumi",
+      "text": "Game Start: Count 2 toward my level-up. When you cast a spell, your Inked allies get +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:flowing_stroke"
+              "op": "add_counter",
+              "counter": "ink_grown",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:inked"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_sumi"
+      ]
     },
     {
       "id": "beyond:star_sumi_2",
-      "name": "Wet Ink",
+      "name": "Splash of Ink",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an Ink Sketch, grant it +1|+0.",
+      "kind": "star_power",
+      "champion": "beyond:champ_sumi",
+      "text": "Game Start: Gain 1 mana gem and create a Splash of Ink in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,43 +48,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is",
-              "card": "beyond:ink_sketch"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_sumi"
-    },
-    {
-      "id": "beyond:star_sumi_3",
-      "name": "First Stroke III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Flowing Stroke and a Splash of Ink in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:flowing_stroke"
             },
             {
               "op": "create",
@@ -76,15 +55,48 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_sumi_3",
+      "name": "Brush Stroke III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_sumi"
+      "champion": "beyond:champ_sumi",
+      "text": "Game Start: Count 3 toward my level-up. When you cast a spell, your Inked allies get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink_grown",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:inked"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_sumi_4",
-      "name": "Bleeding Ink",
+      "name": "Living Ink",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it Inked (it grows +1|+0 whenever you cast a spell).",
+      "kind": "star_power",
+      "champion": "beyond:champ_sumi",
+      "text": "Every ally you summon is Inked.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -95,103 +107,85 @@
               "keyword": "beyond:inked",
               "duration": "permanent"
             }
-          ],
-          "conditions": [
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_unit_has_keyword",
-                "keyword": "beyond:inked"
-              }
-            }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_sumi"
+      ]
     },
     {
       "id": "beyond:star_sumi_5",
-      "name": "Bold Lines",
+      "name": "Calligraphy",
       "rarity": "legendary",
-      "text": "When you cast a spell, grant your strongest ally +1|+0.",
+      "kind": "star_power",
+      "champion": "beyond:champ_sumi",
+      "text": "Sumi carries Inkstone (+1|+1, Elusive). When you cast a spell, your Yokai allies get +1|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
-              "duration": "permanent"
+              "duration": "round",
+              "with_subtype": "yokai"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_sumi"
+      ]
     },
     {
       "id": "beyond:star_sumi_6",
-      "name": "Masterwork",
+      "name": "Masterpiece",
       "rarity": "legendary",
-      "text": "Sumi's sketches come alive: when you summon an Ink Sketch, it becomes an Ink Tiger (twice a round).",
+      "kind": "star_power",
+      "champion": "beyond:champ_sumi",
+      "text": "When you cast a spell that costs 3 or more, summon an Ink Tiger and grant your Inked allies +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "transform",
-              "target": "event_unit",
+              "op": "summon",
               "card": "beyond:ink_tiger"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:inked"
             }
           ],
           "conditions": [
             {
-              "type": "event_card_is",
-              "card": "beyond:ink_sketch"
-            }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_sumi"
-    },
-    {
-      "id": "beyond:star_daigo_1",
-      "name": "First Beat I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Taiko Apprentice in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "beyond:taiko_apprentice"
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_daigo"
+      ]
     },
     {
-      "id": "beyond:star_daigo_2",
-      "name": "Steady Rhythm",
+      "id": "beyond:star_daigo_1",
+      "name": "Taiko Rhythm",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally, Beat 1 on it.",
+      "kind": "star_power",
+      "champion": "beyond:champ_daigo",
+      "text": "Game Start: Count 2 toward my level-up. When you summon a Samurai ally, Beat 1 on it.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "gain_gem",
-              "amount": 1
+              "op": "add_counter",
+              "counter": "beats_spent",
+              "amount": 2
             }
           ]
         },
@@ -204,24 +198,30 @@
               "keyword": "beyond:drumbeat",
               "amount": 1
             }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "samurai"
+            }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_daigo"
+      ]
     },
     {
-      "id": "beyond:star_daigo_3",
-      "name": "First Beat III",
+      "id": "beyond:star_daigo_2",
+      "name": "Rolling Thunder",
       "rarity": "legendary",
-      "text": "Game Start: Create a Taiko Apprentice and a Rolling Thunder in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_daigo",
+      "text": "Game Start: Gain 1 mana gem and create a Rolling Thunder in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:taiko_apprentice"
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -229,114 +229,23 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_daigo"
+      ]
     },
     {
-      "id": "beyond:star_daigo_4",
-      "name": "The Band Plays On",
+      "id": "beyond:star_daigo_3",
+      "name": "Taiko Rhythm III",
       "rarity": "legendary",
-      "text": "When an ally attacks, Beat 1 on every ally (once a round).",
-      "abilities": [
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "all_allies",
-              "keyword": "beyond:drumbeat",
-              "amount": 1
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
       "kind": "star_power",
-      "champion": "beyond:champ_daigo"
-    },
-    {
-      "id": "beyond:star_daigo_5",
-      "name": "Echo",
-      "rarity": "legendary",
-      "text": "Round End: Beat 1 on your strongest ally.",
-      "abilities": [
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "strongest_ally",
-              "keyword": "beyond:drumbeat",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_daigo"
-    },
-    {
-      "id": "beyond:star_daigo_6",
-      "name": "Storm Festival",
-      "rarity": "legendary",
-      "text": "Round Start: If you have 3 or more allies, the festival marches: Rally (you may attack again).",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "rally"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 3
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_daigo"
-    },
-    {
-      "id": "beyond:star_hisoka_1",
-      "name": "First Flight I",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Paper Kite in hand.",
+      "champion": "beyond:champ_daigo",
+      "text": "Game Start: Count 3 toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:paper_kite"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hisoka"
-    },
-    {
-      "id": "beyond:star_hisoka_2",
-      "name": "Tailwind",
-      "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When you summon an Elusive ally, grant it +1|+0.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
+              "op": "add_counter",
+              "counter": "beats_spent",
+              "amount": 3
             }
           ]
         },
@@ -344,36 +253,144 @@
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
+              "op": "add_stacks",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "keyword": "beyond:drumbeat",
+              "amount": 2
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "elusive"
+              "type": "event_card_subtype",
+              "subtype": "samurai"
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hisoka"
+      ]
     },
     {
-      "id": "beyond:star_hisoka_3",
-      "name": "First Flight III",
+      "id": "beyond:star_daigo_4",
+      "name": "Thunder Drums",
       "rarity": "legendary",
-      "text": "Game Start: Create a Paper Kite and an Updraft in hand.",
+      "kind": "star_power",
+      "champion": "beyond:champ_daigo",
+      "text": "Each time you Beat, add 1 more Drumbeat.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:paper_kite"
+              "op": "keyword_rule",
+              "keyword": "beyond:drumbeat",
+              "rule": "stacks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_daigo_5",
+      "name": "Festival March",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_daigo",
+      "text": "Daigo carries War Drum Sash (+1|+1, Overwhelm). When an ally attacks, Beat 1 on it for next time.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_daigo_6",
+      "name": "Great Festival",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_daigo",
+      "text": "Round End: Deal 1 to the enemy Nexus for every 4 Drumbeats your allies have spent.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "beats_spent"
+                  },
+                  4
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "beats_spent",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hisoka_1",
+      "name": "Paper Kites",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hisoka",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Your Elusive allies get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gusted",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "elusive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hisoka_2",
+      "name": "Updraft",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hisoka",
+      "text": "Game Start: Gain 1 mana gem and create an Updraft in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
             },
             {
               "op": "create",
@@ -381,75 +398,124 @@
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_hisoka_3",
+      "name": "Paper Kites III",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_hisoka"
+      "champion": "beyond:champ_hisoka",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Your Elusive allies get +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gusted",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_keyword": "elusive"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_hisoka_4",
-      "name": "Sky Roads",
+      "name": "Whirlwind",
       "rarity": "legendary",
-      "text": "When you summon an Elusive ally, draw 1 (once a round).",
+      "kind": "star_power",
+      "champion": "beyond:champ_hisoka",
+      "text": "When you summon a Yokai ally, Gust: the weakest enemy is blown back to hand.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "draw",
+              "op": "recall",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gusted",
               "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "elusive"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hisoka"
-    },
-    {
-      "id": "beyond:star_hisoka_5",
-      "name": "Crosswind",
-      "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
+              "type": "event_card_subtype",
+              "subtype": "yokai"
+            },
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "id": "beyond:star_hisoka_5",
+      "name": "Wind Spirits",
+      "rarity": "legendary",
       "kind": "star_power",
-      "champion": "beyond:champ_hisoka"
+      "champion": "beyond:champ_hisoka",
+      "text": "Hisoka carries Kite String (+1|+1, Quick Attack). Your Yokai allies have Elusive.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent",
+              "with_subtype": "yokai"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:star_hisoka_6",
       "name": "Divine Wind",
       "rarity": "legendary",
-      "text": "Round Start: Gust the strongest enemy too (it's blown back to its owner's hand).",
+      "kind": "star_power",
+      "champion": "beyond:champ_hisoka",
+      "text": "Round Start: Gust the weakest enemy and the strongest enemy follower.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "recall",
-              "target": "strongest_enemy"
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "recall",
+              "target": "strongest_enemy_follower"
             },
             {
               "op": "add_counter",
               "counter": "gusted",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -463,9 +529,7 @@
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hisoka"
+      ]
     }
   ]
 }

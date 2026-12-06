@@ -583,6 +583,22 @@ MARKS = [
 ]
 
 
+# ---------- the kit rework (overhaul Phase 2, 2026-12-06) ----------
+# The 3-star marks above keep their ids, names and flavour (saves own and bind them), but take their new rules from
+# tools/kits/<pack>.py, where each champion's signature relic and both marks are written together. Every kit also
+# brings a 6-star mark (its own name, stronger, pricier).
+import kits  # noqa: E402
+
+KITS = kits.by_champion()
+for _m in MARKS:
+    _k = KITS.get(_m["champion"])
+    if _k and int(_m.get("stars", STARS)) < 6:
+        _m["text"], _m["abilities"] = _k["mark3"][0], list(_k["mark3"][1])
+for _cid, _k in KITS.items():
+    _name, _flavour, _text, _abilities = _k["mark6"]
+    MARKS.append(dict(mark(_cid, _name, _flavour, _text, *_abilities), stars=6))
+
+
 # ---------- build and audit ----------
 def load_entries(pack_dir, kind):
     out = []
@@ -642,6 +658,8 @@ def audit():
     for cid in champs:
         if len(seen.get((cid, 3), [])) != 1:
             errs.append(f"{cid}: needs exactly one mark, has {seen.get((cid, 3), [])}")
+        if cid in KITS and len(seen.get((cid, 6), [])) != 1:
+            errs.append(f"{cid}: its kit needs exactly one 6-star mark, has {seen.get((cid, 6), [])}")
         if len(seen.get((cid, 6), [])) > 1:
             errs.append(f"{cid}: at most one 6-star mark, has {seen.get((cid, 6), [])}")
     for field in ("name", "text", "flavour"):
@@ -686,9 +704,10 @@ def global_audit():
     owners = {}
     for m in entries:
         if m.get("champion"):
-            owners.setdefault(m["champion"], []).append(m["id"])
-    errs += [f"{c} has more than one mark: {v}" for c, v in owners.items() if len(v) > 1]
-    errs += [f"{c} has no mark of its own" for c in all_champions() if c not in owners]
+            slot = 6 if int(m.get("stars", STARS)) >= 6 else 3
+            owners.setdefault((m["champion"], slot), []).append(m["id"])
+    errs += [f"{c} has more than one {s}-star mark: {v}" for (c, s), v in owners.items() if len(v) > 1]
+    errs += [f"{c} has no mark of its own" for c in all_champions() if (c, 3) not in owners]
     return errs
 
 

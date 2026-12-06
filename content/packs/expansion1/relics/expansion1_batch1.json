@@ -5,7 +5,7 @@
       "id": "expansion1:relic_lucky_knucklebone",
       "name": "Lucky Knucklebone",
       "rarity": "epic",
-      "text": "Wynn only. Round Start: If your Fortune is 18 or more, set it to 20.",
+      "text": "Wynn only. Round Start: If your Fortune is 18 to 20, set it to 20. When you cast a spell, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -38,7 +38,19 @@
                 "counter": "fortune"
               },
               "op": "<=",
-              "right": 21
+              "right": 20
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -49,20 +61,22 @@
       "id": "expansion1:relic_broken_circlet",
       "name": "Broken Circlet",
       "rarity": "epic",
-      "text": "The twins only. Game Start: Add 1 Guard and 1 Hunt.",
+      "text": "The twins only. When an ally blocks, add 1 Hunt and grant it +1|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_blocks",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "guard",
-              "amount": 1
-            },
             {
               "op": "add_counter",
               "counter": "hunt",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
@@ -73,38 +87,18 @@
       "id": "expansion1:relic_gilded_stylus",
       "name": "Gilded Stylus",
       "rarity": "epic",
-      "text": "Orrin only. Game Start: Create a Wet Ink in hand. Round Start: If 7 or more marks are set, draw 1 (once).",
+      "text": "Orrin only. Round Start: Create a Fleeting Wet Ink in hand.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:wet_ink"
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "create",
+              "card": "expansion1:wet_ink",
+              "count": 1,
+              "fleeting": true
             }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "marks"
-              },
-              "op": ">=",
-              "right": 7
-            }
-          ],
-          "restriction": {
-            "per_game": 1
-          }
+          ]
         }
       ],
       "champion": "expansion1:champ_orrin"

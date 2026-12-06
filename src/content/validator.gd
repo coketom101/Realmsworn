@@ -473,6 +473,7 @@ func _bundle(b, w, extra, relics_ok):
 		elif not _int_range(b[k], 0, 100000):
 			_err("%s: %s must be 0 to 100000" % [w, k])
 
+const ITEM_FITS = ["enemy_target", "ally_target", "damage"]
 func _item(it, extra):
 	if not Vocab.RARITIES.has(it.get("rarity", "")):
 		_err("unknown rarity")
@@ -493,14 +494,16 @@ func _item(it, extra):
 	if it.has("countdown") and slots != ["landmark"]:
 		_err("countdown changes fit landmark items only")
 	for kw in it.get("keywords", []):
-		if not keyword_ids.has(kw):
+		if not _is_keyword(kw, extra):   # pack keywords too (items batch 2 hands them out)
 			_err("unknown keyword " + str(kw))
 	var spell_only = slots == ["spell"]
 	if it.has("effects") or it.get("cast_again", false):
 		if not spell_only:
 			_err("spell effects only fit items that go on spells only")
 		elif it.has("effects"):
-			_effects(it["effects"], extra, 0, "")
+			# an item that only fits targeted spells (fits enemy_target / ally_target) may name "chosen"
+			var fits = it.get("fits", []) if typeof(it.get("fits", [])) == TYPE_ARRAY else []
+			_effects(it["effects"], extra, 0, "any_unit" if fits.has("enemy_target") or fits.has("ally_target") else "")
 	if it.has("abilities"):
 		if slots.has("spell"):
 			_err("abilities do not fit spells")
@@ -508,8 +511,22 @@ func _item(it, extra):
 			_abilities(it["abilities"], extra)
 	if it.has("champion") and not _has(null, it["champion"], extra, "champions"):
 		_err("unknown champion " + str(it["champion"]))
+	# Offer rules (items batch 2): the power rules' champions, requires (deck only), synergy and weight.
+	_power_rules(it, extra)
+	for r in it.get("requires", []):
+		if typeof(r) == TYPE_DICTIONARY and not r.has("deck"):
+			_err("item requirements take {deck, at_least} only")
+	if typeof(it.get("subtypes", [])) != TYPE_ARRAY or typeof(it.get("fits", [])) != TYPE_ARRAY:
+		_err("subtypes and fits must be lists")
+	else:
+		for f in it.get("fits", []):
+			if not f in ITEM_FITS:
+				_err("unknown fit %s (one of %s)" % [str(f), ", ".join(PackedStringArray(ITEM_FITS))])
+		if not it.get("subtypes", []).is_empty() and not (slots.has("unit") or slots.has("champion")):
+			_err("subtypes fit unit or champion items only")
 	for key in it:
-		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image"]:
+		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image",
+				"subtypes", "fits", "champions", "requires", "synergy", "weight"]:
 			_err("unknown field " + str(key))
 
 # Relics, powers, card items and keywords may name a picture in the pack: "image": "images/<name>.png".

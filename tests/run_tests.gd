@@ -1536,7 +1536,7 @@ func test_every_screen_draws_in_the_new_style():
 	check(ui._primary()[0] == "SWAP 1", "ring counts mulligan swaps")
 	ui._on_hand(0)
 	ui._on_confirm_mulligan()
-	check(ui._primary()[0] in ["PASS", "END ROUND", "WAIT"], "ring shows pass during the main phase: " + ui._primary()[0])
+	check(ui._primary()[0] in ["PASS", "END ROUND", "ENEMY TURN"], "ring shows pass during the main phase: " + ui._primary()[0])
 	var drawn = ui.render_count
 	ui._on_toggle_log()
 	check(ui.show_log and ui.render_count == drawn + 1, "battle log opens")

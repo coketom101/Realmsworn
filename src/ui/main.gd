@@ -34,6 +34,8 @@ const RunRecap = preload("res://src/progression/run_recap.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const UndoGuard = preload("res://src/ui/undo_guard.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
+const BattleMenu = preload("res://src/ui/battle_menu.gd")
+const TableSurface = preload("res://src/ui/table_surface.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
@@ -1228,25 +1230,6 @@ func skip():
 	skip_pending = true
 	_advance()
 
-func _playback_buttons(bar):
-	var sp = _bar_button(bar, "Speed: " + playback_speed(), cycle_speed)
-	sp.custom_minimum_size = Vector2(116, 30)
-	sp.tooltip_text = "How fast enemy moves and replays play: slow, normal, fast or instant"
-	var bs = _bar_button(bar, str(SettingsModel.value(profile.get("settings", {}), "battle_speed")), cycle_battle_speed)
-	bs.name = "BattleSpeed"
-	bs.custom_minimum_size = Vector2(44, 30)
-	bs.tooltip_text = "Battle speed: 1x, 2x or 3x (animations and enemy moves)"
-	var sk = _bar_button(bar, "Skip", skip)
-	sk.custom_minimum_size = Vector2(58, 30)
-	sk.disabled = not can_skip()
-	sk.tooltip_text = "Play the enemy's moves (or the rest of a replay) at once"
-	var fx = _bar_button(bar, "FX: " + effects_level(), cycle_effects)
-	fx.custom_minimum_size = Vector2(96, 30)
-	fx.tooltip_text = "Animations: full, reduced or off"
-	var so = _bar_button(bar, "Sound" if sound_on() else "Muted", toggle_sound)
-	so.custom_minimum_size = Vector2(72, 30)
-	so.tooltip_text = "Sound effects and music on or off"
-
 # ---------- match history ----------
 func show_history():
 	menus.battles_tab = "history"
@@ -1763,6 +1746,10 @@ func _refresh():
 	_build_table(table)
 	_build_right(right)
 	_build_overlays()
+	if battle_menu_open and is_same(battle_menu_game, game):
+		_add_battle_menu()   # over everything else on the table
+	else:
+		battle_menu_open = false
 	if tutorial != null:
 		_tutorial_panel()
 	_sounds_from_changes()
@@ -1791,24 +1778,36 @@ func _bar_button(parent, text, callback):
 	b.custom_minimum_size = Vector2(96, 30)
 	return b
 
+# The top edge stays clear like a card table: the gear menu and Take back on the left (BattleMenu), the battle's
+# name and its rule chips in the middle, Skip and the battle speed on the right.
+var battle_menu_open = false
+var battle_menu_game = null   # the battle the open menu belongs to (a new battle starts with it closed)
+
+func toggle_battle_menu():
+	battle_menu_open = not battle_menu_open
+	battle_menu_game = game
+	for c in screen_root.get_children():
+		if c.name == "BattleMenu":
+			c.hide()
+			c.queue_free()
+	if battle_menu_open and screen == "combat":
+		_add_battle_menu()
+
+func _add_battle_menu():
+	for c in screen_root.get_children():
+		if c.name == "BattleMenu":
+			c.name = "BattleMenuOld"   # a closing one waits to be freed: the new one keeps the name
+	screen_root.add_child(BattleMenu.panel(self))
+
+func battle_speed_label():
+	return str(SettingsModel.value(profile.get("settings", {}), "battle_speed"))
+
 func _top_bar(box):
 	var bar = HBoxContainer.new()
+	bar.name = "BattleBar"
 	bar.add_theme_constant_override("separation", 8)
 	box.add_child(bar)
-	_bar_button(bar, "Save & quit" if run != null else "Menu", show_menu)
-	if run == null and game.phase != "over" and not watching:
-		_bar_button(bar, "Restart", start_config.bind(battle_config))
-	if not watching and (not take_back_mode() or take_back_on()):
-		var ub = _bar_button(bar, "Take back" if take_back_mode() else "Undo", undo)
-		ub.disabled = not undo_allowed()
-		ub.tooltip_text = ("Take back your last move: one step, before the enemy answers it and while it revealed nothing (no draws or random results)"
-			if take_back_mode() else "Take back your last move")
-		var rb = _bar_button(bar, "Redo", redo)
-		rb.disabled = redo_stack.is_empty()
-		rb.tooltip_text = "Play the move you took back again"
-	var log_btn = _bar_button(bar, "Hide log" if show_log else "Log", _on_toggle_log)
-	log_btn.tooltip_text = "Show the battle log"
-	_playback_buttons(bar)
+	BattleMenu.bar_left(self, bar)
 	if game.sandbox:
 		UITheme.primary(_bar_button(bar, "Close tools" if show_tools else "Tools", _on_toggle_tools))
 		_bar_button(bar, "Hide state" if show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
@@ -1837,10 +1836,12 @@ func _top_bar(box):
 	_gambit_chip(rest)
 	_season_chip(rest)
 	_song_chip(rest)
-	var seed_label = _add_label(rest, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
-	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	seed_label.custom_minimum_size.x = 130
-	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if game.sandbox:
+		var seed_label = _add_label(rest, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
+		seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		seed_label.custom_minimum_size.x = 130
+		seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	BattleMenu.bar_right(self, bar)
 
 # Din (Wenna): once the Wyrm has stirred, the shared meter shows in the top bar; red when one more card could wake it.
 func _din_chip(bar) -> Variant:
@@ -1937,20 +1938,20 @@ func _effect_chip(bar) -> Variant:
 
 func _build_left(box):
 	# the enemy's Nexus sits just above the centre line and yours just below it; your deck at the bottom
+	# each name plate sits against its own Nexus (enemy above, yours below), so whose is whose reads at a glance;
+	# the decks are on the right, beside each side's mana
 	box.add_theme_constant_override("separation", 0)
-	_side_plate(box, FOE)
 	_spacer(box, CENTRE_Y - 4 - 92 - 30)
+	_side_plate(box, FOE)
 	box.add_child(_nexus_orb(FOE))
 	_spacer(box, 8)
 	box.add_child(_nexus_orb(ME))
+	_side_plate(box, ME)
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap)
 	box.add_child(ChampionTracker.new().setup(game, ME))   # your champions' level-up progress
-	_spacer(box, 4)
-	_deck_pile(box, ME)
 	_spacer(box, 6)
-	_side_plate(box, ME)
 
 func _spacer(box, h):
 	var c = Control.new()
@@ -1965,9 +1966,19 @@ func _side_plate(box, side):
 	row.custom_minimum_size.y = 30
 	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)
+	row.name = "SidePlate%d" % side
 	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
 	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if pl["attack_token"] and game.phase != "over":   # the attack token, by the Nexus of the side that holds it
+		var tok = _add_label(row, "\u2694 ATTACK", 10)
+		UITheme.heading(tok, 10, UITheme.GOLD_BRIGHT, 2, 700)
+		var f = UITheme.symbols()
+		if f != null:
+			tok.add_theme_font_override("font", f)
+		tok.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		tok.tooltip_text = "%s the attack token this round" % ("The enemy holds" if side == FOE else "You hold")
+		tok.mouse_filter = Control.MOUSE_FILTER_PASS
 	if pl.get("passed", false) or (game.passes >= 1 and game.priority != side and game.phase == "main" and game.stack.is_empty()):
 		var passed = _add_label(row, "PASSED", 10)
 		UITheme.heading(passed, 10, UITheme.DIM, 2, 600)
@@ -2030,28 +2041,19 @@ func _enemy_hand(box):
 		w.size = w.custom_minimum_size
 		w.setup({"back": true})
 		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		w.position = Vector2(left + step * i, -36)   # a little over half of each card shows below the top bar
-		w.rotation_degrees = (i - (n - 1) / 2.0) * -2.0
+		# the enemy holds its cards fanned towards you, a little over half of each showing below the top edge
+		var t = (i - (n - 1) / 2.0) / max(1.0, (n - 1) / 2.0)
+		w.position = Vector2(left + step * i, -36 - t * t * min(10.0, 2.5 * n))
+		w.pivot_offset = Vector2(29, 0)
+		w.rotation_degrees = -t * min(12.0, 2.2 * n)
 		strip.add_child(w)
 
 # A back row (framed, tinted for its side) or an attack lane (open, only a faint edge) holding one centred row.
 func _board_zone(box, side, height, back):
-	var panel = PanelContainer.new()
-	var s
 	var look = board_look()   # the board theme you wear (Cosmetics)
-	if back:
-		s = UITheme.box(Color(Color(str(look.get("back_bg", "#080d24"))), 0.45), Color(0.30, 0.38, 0.70, 0.35), 1, 14)
-		if side == ME:
-			s.border_color = Color(Color(str(look.get("mine", "#7387f2"))), 0.5)
-		else:
-			s.border_color = Color(Color(str(look.get("foe", "#b3668c"))), 0.42)
-	else:
-		s = StyleBoxFlat.new()
-		s.bg_color = Color(Color(str(look.get("lane_bg", "#05081a"))), 0.14 if look.is_empty() else 0.22)
-		s.set_corner_radius_all(10)
-	s.content_margin_top = 4
-	s.content_margin_bottom = 4
-	panel.add_theme_stylebox_override("panel", s)
+	var tint = Color(str(look.get("mine", "#7387f2"))) if side == ME else Color(str(look.get("foe", "#b3668c")))
+	var fill = Color(str(look.get("back_bg", "#080d24"))) if back else Color(str(look.get("lane_bg", "#05081a")))
+	var panel = TableSurface.new().setup(tint, fill, back, side == FOE)
 	panel.custom_minimum_size.y = height
 	panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.add_child(panel)
@@ -2091,9 +2093,11 @@ func _build_right(box):
 		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		st.custom_minimum_size.x = RIGHT_W
 	_spacer(box, 6)
-	var controls = VBoxContainer.new()
-	controls.alignment = BoxContainer.ALIGNMENT_CENTER
-	controls.add_theme_constant_override("separation", 6)
+	var controls = HFlowContainer.new()   # two small buttons side by side, so your deck still fits below
+	controls.alignment = FlowContainer.ALIGNMENT_CENTER
+	controls.add_theme_constant_override("h_separation", 6)
+	controls.add_theme_constant_override("v_separation", 6)
+	controls.custom_minimum_size.x = RIGHT_W
 	box.add_child(controls)
 	_build_controls(controls)
 	if ai_enabled and game.phase != "over":
@@ -2109,8 +2113,15 @@ func _build_right(box):
 		ap.add_theme_color_override("font_color", UITheme.GOLD if auto_pass_on() else UITheme.DIM)
 		ap.toggled.connect(set_auto_pass)
 		var apc = CenterContainer.new()
+		apc.custom_minimum_size.x = RIGHT_W
 		apc.add_child(ap)
 		controls.add_child(apc)
+	var gap = Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(gap)
+	_deck_pile(box, ME)   # your deck in the bottom-right corner, under your mana (the enemy's is top right)
+	_spacer(box, 6)
 
 var prompt_label = null
 var token_widgets = [null, null]   # each side's attack-token moon beside its mana
@@ -3014,7 +3025,7 @@ func _primary():
 	if _my_choice():
 		return ["CHOOSE", null, false]
 	if game.priority != ME:
-		return ["WAIT", null, false]
+		return ["ENEMY TURN", null, false]
 	if selected_hand != -1:
 		return ["CANCEL", _on_clear, false]
 	if _defending():
@@ -3057,9 +3068,7 @@ func _fill_board(row, side, pairs = []):
 	var units = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
 	var n = units.size() + pl["landmarks"].size()
 	if n == 0:
-		var empty = _add_label(row, "ENEMY BOARD" if side == FOE else "YOUR BOARD", 13)
-		UITheme.heading(empty, 13, Color(UITheme.FAINT, 0.5), 6, 600)
-		return
+		return   # an empty row is plain table (no placeholder words)
 	var size = board_card_size(n)
 	row.add_theme_constant_override("separation", 10 if size == BOARD_CARD else 4)
 	for u in units:
@@ -3490,7 +3499,10 @@ func _fill_hand(box):
 	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
 	var avail = _table_w()
 	var n = hand.size()
-	var step = 142.0 if n <= 1 else min(142.0, (avail - card_size.x - 20) / float(n - 1))
+	# held cards overlap a little and fan out from the bottom edge (a deeper arc the more cards you hold);
+	# the card under the pointer comes to the front, so overlapping hides nothing you need
+	var max_step = 142.0 if game.phase == "mulligan" else 116.0
+	var step = max_step if n <= 1 else min(max_step, (avail - card_size.x - 20) / float(n - 1))
 	var total = card_size.x + step * max(0, n - 1)
 	var left = max(0.0, (avail - total) / 2.0)
 	var mid = (n - 1) / 2.0
@@ -3510,8 +3522,12 @@ func _fill_hand(box):
 		var offset = i - mid
 		# while choosing a mulligan the hand is lifted to the middle of the empty table
 		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y
-		w.position = Vector2(left + step * i, rest_y + abs(offset) * abs(offset) * 1.8 - (18 if mark == "selected" else 0))
-		w.rotation_degrees = offset * 2.4
+		var t = offset / max(1.0, mid)   # -1 at the left end of the fan, 1 at the right
+		var arc_drop = 0.0 if game.phase == "mulligan" else min(30.0, 7.0 * mid)
+		var arc_turn = 2.0 * mid if game.phase == "mulligan" else min(13.0, 3.8 * mid)
+		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
+		w.rotation_degrees = t * arc_turn
+		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
 		w.lift_by = HAND_LIFT if game.phase != "mulligan" else 16.0
@@ -4094,6 +4110,10 @@ func screenshot_setup(scenario):
 		"combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+		"battle_menu":
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			toggle_battle_menu()
 		"mulligan":
 			start_game("base:enc_hours", 21)
 		"mythic_combat":

@@ -24,6 +24,22 @@ func setup(text_value, is_active, is_urgent, round_value):
 	mouse_exited.connect(queue_redraw)
 	return self
 
+# Each kind of move has its own colour, so the state of play reads at a glance: blue to pass or end the round,
+# fiery orange to attack, steel teal to block, gold to confirm or carry on, and a dull red while the enemy acts.
+static func tone(text_value, is_urgent) -> Color:
+	var t = str(text_value).to_upper()
+	if t.begins_with("ATTACK") or t == "FIGHT!":
+		return Color("#ff7a3a")
+	if t.begins_with("BLOCK") or t == "NO BLOCK":
+		return Color("#4fd0c8")
+	if t == "ENEMY TURN" or t == "WATCHING" or t == "CHOOSE":
+		return Color("#c0504a")
+	if t == "END ROUND":
+		return Color("#8a7cff")
+	if is_urgent or t.begins_with("KEEP") or t.begins_with("SWAP") or t in ["CONTINUE", "RESULTS", "AGAIN", "HISTORY", "BRACKET"]:
+		return UITheme.GOLD
+	return Color("#5a8cff")
+
 func _process(delta):
 	if active:
 		pulse = fmod(pulse + delta, 2.0)
@@ -33,10 +49,10 @@ func _draw():
 	var c = size / 2
 	var r = min(size.x, size.y) / 2 - 4
 	var hot = is_hovered() and active
-	var glow = UITheme.GOLD if urgent else Color("#5a8cff")
+	var glow = tone(caption, urgent)
 	var wave = 0.5 + 0.5 * sin(pulse * PI)
 	for i in range(6):
-		draw_circle(c, r + 8 - i * 2, Color(glow, (0.03 + i * 0.012) * (1.0 if active else 0.3) * (0.7 + 0.3 * wave)))
+		draw_circle(c, r + 8 - i * 2, Color(glow, (0.03 + i * 0.012) * (1.0 if active else 0.55) * (0.7 + 0.3 * wave)))
 	draw_circle(c, r, Color("#060b22"))
 	draw_arc(c, r, 0, TAU, 64, Color("#2a3770"), 2.0, true)
 	draw_arc(c, r - 7, 0, TAU, 64, Color(glow, 0.25 if active else 0.1), 1.0, true)
@@ -46,10 +62,10 @@ func _draw():
 		draw_arc(c, r - 3, a0 + PI, a0 + PI * 1.6, 24, Color(glow, 0.8), 2.0, true)
 	var inner = r * 0.62
 	var core = Color("#0d1a4a") if not hot else Color("#16286a")
-	if urgent and active:
-		core = Color("#2a1f08") if not hot else Color("#3a2a0c")
+	if active and glow != Color("#5a8cff"):
+		core = glow.darkened(0.82) if not hot else glow.darkened(0.72)
 	draw_circle(c, inner, core)
-	draw_arc(c, inner, 0, TAU, 48, Color(glow, 0.9 if active else 0.3), 2.0, true)
+	draw_arc(c, inner, 0, TAU, 48, Color(glow, 0.9 if active else 0.5), 2.0, true)
 	# Small up/down markers like a dial
 	for d in [-1, 1]:
 		var tip = c + Vector2(0, d * (inner + 10))
@@ -58,7 +74,7 @@ func _draw():
 	var font = UITheme.display(800, 2)
 	if font == null:
 		font = get_theme_default_font()
-	var fs = 15 if caption.length() <= 8 else 12
+	var fs = 15 if caption.length() <= 8 else (13 if caption.length() <= 10 else 12)
 	var dims = font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-	var col = UITheme.GOLD_BRIGHT if (urgent and active) or hot else (Color.WHITE if active else UITheme.FAINT)
+	var col = UITheme.GOLD_BRIGHT if (urgent and active) or hot else (Color.WHITE if active else Color(glow.lightened(0.25), 0.85))
 	draw_string(font, c + Vector2(-dims.x / 2, font.get_ascent(fs) * 0.38), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)

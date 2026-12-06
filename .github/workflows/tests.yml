@@ -12,6 +12,8 @@ concurrency:
 
 env:
   GODOT_VERSION: 4.7.2
+  MEMORY_WARN_MB: 6500
+  MEMORY_STOP_MB: 8500
 
 jobs:
   content:
@@ -64,6 +66,17 @@ jobs:
         run: |
           grep -E "checks, [0-9]+ failures" test_output.txt
           if grep -q "SCRIPT ERROR" test_output.txt; then echo "::error::Script errors found"; grep -A3 "SCRIPT ERROR" test_output.txt | head -40; exit 1; fi
+      # Keep every part well inside the runner's 16 GB. The figure is Godot's own count (the process holds about a
+      # third more): a warning from MEMORY_WARN_MB, and from MEMORY_STOP_MB the part fails with what to do, long
+      # before the runner would be killed without a word.
+      - name: Check memory headroom
+        run: |
+          peak=$(grep -aoE "peak memory: [0-9]+ MB" test_output.txt | tail -1 | grep -oE "[0-9]+" || true)
+          echo "Peak memory of part ${{ matrix.part }}: ${peak:-unknown} MB (warning from ${MEMORY_WARN_MB}, stop from ${MEMORY_STOP_MB})"
+          echo "Part ${{ matrix.part }}: peak memory ${peak:-unknown} MB" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$peak" ]; then echo "::error::The test run printed no peak memory line"; exit 1; fi
+          if [ "$peak" -ge "$MEMORY_STOP_MB" ]; then echo "::error::Test part ${{ matrix.part }} used ${peak} MB, too close to the runner's limit. Add a part: the matrix and TEST_SHARD in .github/workflows/tests.yml."; exit 1; fi
+          if [ "$peak" -ge "$MEMORY_WARN_MB" ]; then echo "::warning::Test part ${{ matrix.part }} used ${peak} MB of memory. Add a part soon (the matrix and TEST_SHARD in .github/workflows/tests.yml)."; fi
       - name: Upload test output
         if: always()
         uses: actions/upload-artifact@v4

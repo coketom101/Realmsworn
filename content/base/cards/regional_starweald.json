@@ -29,7 +29,10 @@
    "art": {
     "motif": "sun",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:ascetic_pilgrim",
@@ -62,7 +65,10 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "monk"
+   ]
   },
   {
    "id": "base:mirror_sprite",
@@ -103,7 +109,10 @@
    "art": {
     "motif": "mirror",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:dawnbell_disciple",
@@ -145,7 +154,10 @@
    "art": {
     "motif": "sun",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "monk"
+   ]
   },
   {
    "id": "base:celestial_cartographer",
@@ -177,7 +189,10 @@
    "art": {
     "motif": "eye",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:constellation_seer",
@@ -210,7 +225,10 @@
    "art": {
     "motif": "eye",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:mirror_twin",
@@ -240,7 +258,10 @@
    "art": {
     "motif": "mirror",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:mirrorblade_monk",
@@ -280,7 +301,10 @@
    "art": {
     "motif": "blade",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "monk"
+   ]
   },
   {
    "id": "base:astral_guardian",
@@ -312,7 +336,10 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:starfall_herald",
@@ -349,7 +376,10 @@
    "art": {
     "motif": "sun",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:last_astrologer",
@@ -388,7 +418,10 @@
    "art": {
     "motif": "eye",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   },
   {
    "id": "base:guiding_star",
@@ -634,7 +667,10 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "beast"
+   ]
   },
   {
    "id": "base:cloudstep_monk",
@@ -677,7 +713,10 @@
    "art": {
     "motif": "blade",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "monk"
+   ]
   },
   {
    "id": "base:heavenly_judgment",
@@ -736,7 +775,10 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "subtypes": [
+    "celestial"
+   ]
   }
  ]
 }

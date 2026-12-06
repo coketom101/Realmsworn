@@ -28,7 +28,10 @@
         "motif": "banner",
         "hue": 30
       },
-      "text": "When summoned: Grant the weakest enemy Vulnerable."
+      "text": "When summoned: Grant the weakest enemy Vulnerable.",
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:jail_deputy",
@@ -44,7 +47,10 @@
       "art": {
         "motif": "banner",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:iron_bars",
@@ -110,7 +116,10 @@
         "motif": "banner",
         "hue": 35
       },
-      "text": "When summoned: If you have a champion on the board, grant me +1|+1."
+      "text": "When summoned: If you have a champion on the board, grant me +1|+1.",
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:prison_wagon",
@@ -127,7 +136,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:frontier_jailhouse",
@@ -211,7 +223,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:ezra_2",
@@ -245,7 +260,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:ezra_3",
@@ -287,7 +305,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:powder_monkey",
@@ -315,7 +336,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:tnt_crate",
@@ -344,7 +368,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:light_the_fuse",
@@ -401,7 +428,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:demolition_foreman",
@@ -435,7 +465,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:blasting_shed",
@@ -523,7 +556,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:grady_2",
@@ -555,7 +591,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:grady_3",
@@ -591,7 +630,10 @@
       "art": {
         "motif": "flame",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:gold_nugget",
@@ -645,7 +687,10 @@
         "motif": "sun",
         "hue": 40
       },
-      "text": "When summoned: Create a Gold Nugget in hand."
+      "text": "When summoned: Create a Gold Nugget in hand.",
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:pan_for_gold",
@@ -683,7 +728,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:sluice_digger",
@@ -711,7 +759,10 @@
         "motif": "sun",
         "hue": 45
       },
-      "text": "When summoned: Draw 1."
+      "text": "When summoned: Draw 1.",
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:boomtown_brawler",
@@ -745,7 +796,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:assay_office",
@@ -837,7 +891,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:jed_2",
@@ -880,7 +937,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:jed_3",
@@ -927,7 +987,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     }
   ]
 }

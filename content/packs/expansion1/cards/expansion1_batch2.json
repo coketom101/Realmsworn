@@ -270,7 +270,10 @@
       "art": {
         "motif": "eye",
         "hue": 10
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:settle_accounts",
@@ -557,7 +560,10 @@
       "art": {
         "motif": "crown",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:severine_2",
@@ -704,7 +710,10 @@
         "counter": "oaths_kept",
         "at_least": 5,
         "into": "expansion1:severine_3"
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "expansion1:kiln_lesson",
@@ -784,7 +793,10 @@
       "art": {
         "motif": "helix",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:unfired_golem",
@@ -1020,7 +1032,10 @@
       "art": {
         "motif": "anvil",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:mirror_glaze",
@@ -2757,7 +2772,10 @@
       "art": {
         "motif": "helix",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:nim",
@@ -4119,7 +4137,10 @@
       "art": {
         "motif": "helix",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:nim_2",
@@ -5600,7 +5621,10 @@
       "art": {
         "motif": "helix",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "expansion1:grafting_knife",
@@ -5670,7 +5694,10 @@
       "art": {
         "motif": "helix",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:rootstock_guard",
@@ -5708,7 +5735,10 @@
       "art": {
         "motif": "banner",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:orchard_hound",
@@ -5748,7 +5778,10 @@
       "art": {
         "motif": "claw",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "expansion1:hundred_branch_tree",
@@ -5781,7 +5814,10 @@
       "art": {
         "motif": "helix",
         "hue": 105
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:sola",
@@ -5825,7 +5861,10 @@
       "art": {
         "motif": "helix",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "expansion1:sola_2",
@@ -5882,7 +5921,10 @@
         "counter": "grafts",
         "at_least": 7,
         "into": "expansion1:sola_3"
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     }
   ]
 }

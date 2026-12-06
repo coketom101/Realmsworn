@@ -30,7 +30,10 @@
       "art": {
         "motif": "claw",
         "hue": 10
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:feud_hound",
@@ -59,7 +62,10 @@
       "art": {
         "motif": "claw",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:sworn_challenger",
@@ -89,7 +95,10 @@
       "art": {
         "motif": "crown",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:arena_champion",
@@ -121,7 +130,10 @@
       "art": {
         "motif": "crown",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:call_out",
@@ -200,7 +212,10 @@
       "art": {
         "motif": "maw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "base:brood_warden",
@@ -236,7 +251,10 @@
       "art": {
         "motif": "maw",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "base:skittering_matron",
@@ -266,7 +284,10 @@
       "art": {
         "motif": "maw",
         "hue": 105
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "base:hive_tyrant",
@@ -297,7 +318,10 @@
       "art": {
         "motif": "maw",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "base:lay_eggs",
@@ -361,7 +385,10 @@
       "art": {
         "motif": "banner",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:order_veteran",
@@ -389,7 +416,10 @@
       "art": {
         "motif": "banner",
         "hue": 125
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:knight_errant",
@@ -408,7 +438,10 @@
       "art": {
         "motif": "crown",
         "hue": 130
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:banner_of_oaths",
@@ -497,7 +530,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:drill_yard_sergeant",
@@ -514,7 +550,10 @@
       "art": {
         "motif": "banner",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:levy_captain",
@@ -532,7 +571,10 @@
       "art": {
         "motif": "banner",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:garrison_commander",
@@ -550,7 +592,10 @@
       "art": {
         "motif": "crown",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:muster_horn",

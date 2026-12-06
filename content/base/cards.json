@@ -33,7 +33,10 @@
       "keywords": [
         "challenger"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:skirmisher",
@@ -45,7 +48,10 @@
       "keywords": [
         "quick_attack"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:moth",
@@ -57,7 +63,10 @@
       "keywords": [
         "elusive"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:ranger",
@@ -69,7 +78,10 @@
       "keywords": [
         "scout"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "base:horror",
@@ -81,7 +93,10 @@
       "keywords": [
         "fearsome"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:leech",
@@ -93,7 +108,10 @@
       "keywords": [
         "lifesteal"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:brute",
@@ -105,7 +123,10 @@
       "keywords": [
         "overwhelm"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:troll",
@@ -117,7 +138,10 @@
       "keywords": [
         "regeneration"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "giant"
+      ]
     },
     {
       "id": "base:mourner",
@@ -140,7 +164,10 @@
           ]
         }
       ],
-      "text": "Last Breath: Summon a Wisp."
+      "text": "Last Breath: Summon a Wisp.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:wisp",
@@ -153,7 +180,10 @@
         "ephemeral"
       ],
       "abilities": [],
-      "token": true
+      "token": true,
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:scribe",
@@ -174,7 +204,10 @@
           ]
         }
       ],
-      "text": "Play: Draw 1."
+      "text": "Play: Draw 1.",
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:colossus",
@@ -187,7 +220,10 @@
         "overwhelm",
         "tough"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "giant"
+      ]
     },
     {
       "id": "base:veyra",
@@ -219,7 +255,10 @@
       "art": {
         "motif": "flame",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:veyra_2",
@@ -254,7 +293,10 @@
         "counter": "allies_survived_damage",
         "at_least": 12,
         "into": "base:veyra_3"
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:kael",
@@ -290,6 +332,9 @@
           "into": "base:kael_warlord",
           "text": "Tough leader who strengthens the whole board."
         }
+      ],
+      "subtypes": [
+        "gladiator"
       ]
     },
     {
@@ -315,7 +360,10 @@
         "at_least": 5,
         "into": "base:kael_3"
       },
-      "text": "Level up: I get 5 kills."
+      "text": "Level up: I get 5 kills.",
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:spark",
@@ -521,7 +569,10 @@
           ]
         }
       ],
-      "text": "Play: Create an Iron Edge in hand."
+      "text": "Play: Create an Iron Edge in hand.",
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:acolyte",
@@ -543,7 +594,10 @@
           ]
         }
       ],
-      "text": "Play: Advance your landmarks 1."
+      "text": "Play: Advance your landmarks 1.",
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "base:orla",
@@ -574,7 +628,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:orla_2",
@@ -609,7 +666,10 @@
         "counter": "allies_equipped",
         "at_least": 7,
         "into": "base:orla_3"
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:sennet",
@@ -817,7 +877,11 @@
         "tough"
       ],
       "token": true,
-      "text": "Created by Glacier Cairn."
+      "text": "Created by Glacier Cairn.",
+      "subtypes": [
+        "giant",
+        "rimeborn"
+      ]
     },
     {
       "id": "base:glacier_cairn",
@@ -882,6 +946,9 @@
             }
           ]
         }
+      ],
+      "subtypes": [
+        "bloodsworn"
       ]
     },
     {
@@ -956,6 +1023,9 @@
             }
           ]
         }
+      ],
+      "subtypes": [
+        "smith"
       ]
     },
     {
@@ -1070,6 +1140,9 @@
             }
           ]
         }
+      ],
+      "subtypes": [
+        "smith"
       ]
     },
     {
@@ -1125,6 +1198,9 @@
       "health": 4,
       "keywords": [
         "deep"
+      ],
+      "subtypes": [
+        "deepkin"
       ]
     },
     {
@@ -1136,6 +1212,9 @@
       "health": 3,
       "keywords": [
         "hallowed"
+      ],
+      "subtypes": [
+        "monk"
       ]
     },
     {
@@ -1147,6 +1226,9 @@
       "health": 4,
       "keywords": [
         "impact"
+      ],
+      "subtypes": [
+        "beast"
       ]
     },
     {
@@ -1159,6 +1241,10 @@
       "keywords": [
         "attune",
         "fated"
+      ],
+      "subtypes": [
+        "monk",
+        "celestial"
       ]
     },
     {
@@ -1185,7 +1271,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0."
+      "text": "Round Start: Grant me +1|+0.",
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:frost_obelisk",
@@ -1248,7 +1337,11 @@
           }
         }
       ],
-      "text": "When an allied countdown ends, draw 1. Once per round."
+      "text": "When an allied countdown ends, draw 1. Once per round.",
+      "subtypes": [
+        "rimeborn",
+        "mage"
+      ]
     },
     {
       "id": "base:ysolde",
@@ -1279,7 +1372,10 @@
       "art": {
         "motif": "snowflake",
         "hue": 205
-      }
+      },
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:ysolde_2",
@@ -1316,7 +1412,10 @@
         "counter": "countdowns_completed",
         "at_least": 4,
         "into": "base:ysolde_3"
-      }
+      },
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:gear_sprite",
@@ -1340,7 +1439,10 @@
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +1|+0."
+      "text": "When you cast a spell, grant me +1|+0.",
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:overclock",
@@ -1429,7 +1531,11 @@
       "art": {
         "motif": "gear",
         "hue": 175
-      }
+      },
+      "subtypes": [
+        "construct",
+        "inventor"
+      ]
     },
     {
       "id": "base:tamsin_2",
@@ -1471,7 +1577,11 @@
         "counter": "spells_cast",
         "at_least": 8,
         "into": "base:tamsin_3"
-      }
+      },
+      "subtypes": [
+        "construct",
+        "inventor"
+      ]
     },
     {
       "id": "base:bone_wisp",
@@ -1494,7 +1604,10 @@
           ]
         }
       ],
-      "text": "Last Breath: Summon a Wisp."
+      "text": "Last Breath: Summon a Wisp.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:lantern_keeper",
@@ -1518,7 +1631,10 @@
           }
         }
       ],
-      "text": "When an ally dies, draw 1. Once per round."
+      "text": "When an ally dies, draw 1. Once per round.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:soul_harvest",
@@ -1559,7 +1675,10 @@
           ]
         }
       ],
-      "text": "When summoned: Revive your most recently dead ally."
+      "text": "When summoned: Revive your most recently dead ally.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:corvin",
@@ -1606,6 +1725,9 @@
           "into": "base:corvin_ferryman",
           "text": "Turns enemy deaths into Bone Wisps."
         }
+      ],
+      "subtypes": [
+        "wraith"
       ]
     },
     {
@@ -1650,7 +1772,10 @@
         "counter": "allies_died",
         "at_least": 10,
         "into": "base:corvin_3"
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:reef_runner",
@@ -1673,7 +1798,10 @@
           ]
         }
       ],
-      "text": "When summoned: Gain 1 spell mana."
+      "text": "When summoned: Gain 1 spell mana.",
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:powder_imp",
@@ -1695,7 +1823,10 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus, deal 1 to the enemy Nexus."
+      "text": "When I strike the enemy Nexus, deal 1 to the enemy Nexus.",
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "base:broadside",
@@ -1781,7 +1912,10 @@
       "art": {
         "motif": "wave",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:nerra_2",
@@ -1818,7 +1952,10 @@
         "counter": "nexus_strikes",
         "at_least": 5,
         "into": "base:nerra_3"
-      }
+      },
+      "subtypes": [
+        "pirate"
+      ]
     },
     {
       "id": "base:sky_monk",
@@ -1840,7 +1977,10 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Ascension."
+      "text": "Round Start: Add 1 Ascension.",
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:mountain_herb",
@@ -1959,7 +2099,10 @@
       "art": {
         "motif": "sun",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:kaito_4",
@@ -2007,7 +2150,10 @@
       "art": {
         "motif": "sun",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:kaito",
@@ -2049,7 +2195,10 @@
       "art": {
         "motif": "sun",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:kaito_2",
@@ -2097,7 +2246,10 @@
       "art": {
         "motif": "sun",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:ash_guard",
@@ -2121,7 +2273,10 @@
           ]
         }
       ],
-      "text": "When summoned: Deal 1 to the weakest enemy."
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:prideful_strike",
@@ -2230,7 +2385,10 @@
       "art": {
         "motif": "blade",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:varek_2",
@@ -2298,7 +2456,10 @@
         "counter": "pride",
         "at_least": 12,
         "into": "base:varek_3"
-      }
+      },
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:morsel",
@@ -2363,7 +2524,10 @@
           ]
         }
       ],
-      "text": "Last Breath: Summon a Morsel."
+      "text": "Last Breath: Summon a Morsel.",
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "base:gluttonous_grub",
@@ -2389,7 +2553,10 @@
       "text": "Brood 1. When summoned: Summon a Morsel.",
       "stacks": {
         "brood": 1
-      }
+      },
+      "subtypes": [
+        "morsel"
+      ]
     },
     {
       "id": "base:feast",
@@ -2473,7 +2640,10 @@
       "art": {
         "motif": "maw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "morsel"
+      ]
     },
     {
       "id": "base:gorm_2",
@@ -2518,7 +2688,10 @@
         "counter": "morsels_eaten",
         "at_least": 10,
         "into": "base:gorm_3"
-      }
+      },
+      "subtypes": [
+        "morsel"
+      ]
     },
     {
       "id": "base:legion_soldier",
@@ -2662,7 +2835,10 @@
       "art": {
         "motif": "crown",
         "hue": 220
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:sorvane_2",
@@ -2715,7 +2891,10 @@
         "counter": "allies_died",
         "at_least": 12,
         "into": "base:sorvane_3"
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:lab_drone",
@@ -2727,7 +2906,8 @@
       "keywords": [],
       "abilities": [],
       "subtypes": [
-        "construct"
+        "construct",
+        "inventor"
       ]
     },
     {
@@ -2866,7 +3046,10 @@
       "art": {
         "motif": "helix",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:specimen_v",
@@ -2911,7 +3094,10 @@
       "art": {
         "motif": "helix",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:specimen_v_2",
@@ -2959,7 +3145,10 @@
       "art": {
         "motif": "helix",
         "hue": 55
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:steppe_hound",
@@ -2984,7 +3173,10 @@
           ]
         }
       ],
-      "text": "When summoned: Grant the weakest enemy Vulnerable this round."
+      "text": "When summoned: Grant the weakest enemy Vulnerable this round.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:scarred_veteran",
@@ -3010,7 +3202,10 @@
           ]
         }
       ],
-      "text": "When I survive damage, grant me +1|+0."
+      "text": "When I survive damage, grant me +1|+0.",
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:war_howl",
@@ -3101,7 +3296,10 @@
       "art": {
         "motif": "horns",
         "hue": 8
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:grask",
@@ -3143,7 +3341,10 @@
       "art": {
         "motif": "horns",
         "hue": 8
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:grask_2",
@@ -3200,7 +3401,10 @@
       "art": {
         "motif": "horns",
         "hue": 8
-      }
+      },
+      "subtypes": [
+        "bloodsworn"
+      ]
     },
     {
       "id": "base:rift_fragment",
@@ -3223,7 +3427,10 @@
           ]
         }
       ],
-      "text": "When summoned: Corrupt a random enemy."
+      "text": "When summoned: Corrupt a random enemy.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:rift_fiend",
@@ -3253,7 +3460,10 @@
           ]
         }
       ],
-      "text": "When a Corrupted enemy dies, grant me +1|+1."
+      "text": "When a Corrupted enemy dies, grant me +1|+1.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:rift_touch",
@@ -3359,7 +3569,10 @@
       "art": {
         "motif": "eye",
         "hue": 265
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "base:velzhar",
@@ -3408,7 +3621,10 @@
       "art": {
         "motif": "eye",
         "hue": 265
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "base:velzhar_2",
@@ -3458,7 +3674,10 @@
       "art": {
         "motif": "eye",
         "hue": 265
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "base:oathstone_golem",
@@ -3470,7 +3689,10 @@
       "keywords": [
         "formidable"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:reedback_colossus",
@@ -3483,7 +3705,10 @@
         "titanic",
         "overwhelm"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "giant"
+      ]
     },
     {
       "id": "base:tavern_brawler",
@@ -3495,7 +3720,10 @@
       "keywords": [
         "brash"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:undying_squire",
@@ -3507,7 +3735,10 @@
       "keywords": [
         "deathless"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:lantern_ghost",
@@ -3530,7 +3761,10 @@
           ]
         }
       ],
-      "text": "When played: Foresee 3."
+      "text": "When played: Foresee 3.",
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:mourning_knight",
@@ -3542,7 +3776,11 @@
       "keywords": [
         "gloom"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "knight",
+        "wraith"
+      ]
     },
     {
       "id": "base:tinker_apprentice",
@@ -3566,7 +3804,10 @@
           ]
         }
       ],
-      "text": "When played: Conjure a spell that costs 2 or less."
+      "text": "When played: Conjure a spell that costs 2 or less.",
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:tidepool_mimic",
@@ -3578,7 +3819,10 @@
       "keywords": [
         "evolve"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "deepkin"
+      ]
     },
     {
       "id": "base:reed_stalker",
@@ -3590,7 +3834,10 @@
       "keywords": [
         "lurk"
       ],
-      "abilities": []
+      "abilities": [],
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "base:banner_squire",
@@ -3616,7 +3863,10 @@
           ]
         }
       ],
-      "text": "Support: Grant the supported ally +1|+1 this round."
+      "text": "Support: Grant the supported ally +1|+1 this round.",
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "base:hearth_smith",
@@ -3638,7 +3888,10 @@
           ]
         }
       ],
-      "text": "When played: Forge all allies by 1."
+      "text": "When played: Forge all allies by 1.",
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:ash_scrounger",
@@ -3664,7 +3917,10 @@
           ]
         }
       ],
-      "text": "When played: Discard your cheapest card, then draw 2."
+      "text": "When played: Discard your cheapest card, then draw 2.",
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:watchful_sentry",
@@ -3685,7 +3941,10 @@
           ]
         }
       ],
-      "text": "When I block: Frostbite the attacker."
+      "text": "When I block: Frostbite the attacker.",
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:echo_scribe",
@@ -3708,7 +3967,10 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Cast a copy of it (once per round)."
+      "text": "When you cast a spell: Cast a copy of it (once per round).",
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:seers_glance",
@@ -3812,7 +4074,10 @@
           ]
         }
       ],
-      "text": "When summoned: Forge me 1."
+      "text": "When summoned: Forge me 1.",
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:quench",
@@ -3882,7 +4147,10 @@
       "art": {
         "motif": "anvil",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:hessa_2",
@@ -3928,7 +4196,10 @@
         "counter": "forges",
         "at_least": 15,
         "into": "base:hessa_3"
-      }
+      },
+      "subtypes": [
+        "smith"
+      ]
     },
     {
       "id": "base:omen_reader",
@@ -3952,7 +4223,10 @@
           ]
         }
       ],
-      "text": "When you Foresee, grant me +1|+0."
+      "text": "When you Foresee, grant me +1|+0.",
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "base:glimpse",
@@ -4034,7 +4308,10 @@
       "art": {
         "motif": "moon",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "base:mirela_2",
@@ -4085,7 +4362,10 @@
         "counter": "foresees",
         "at_least": 10,
         "into": "base:mirela_3"
-      }
+      },
+      "subtypes": [
+        "celestial"
+      ]
     },
     {
       "id": "base:twin_bolt",
@@ -4155,7 +4435,10 @@
           ]
         }
       ],
-      "text": "When played: Create a Spark in hand."
+      "text": "When played: Create a Spark in hand.",
+      "subtypes": [
+        "monk"
+      ]
     },
     {
       "id": "base:lio",
@@ -4198,7 +4481,10 @@
       "art": {
         "motif": "mirror",
         "hue": 160
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:lio_2",
@@ -4246,7 +4532,10 @@
         "counter": "spells_cast",
         "at_least": 12,
         "into": "base:lio_3"
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:greyhollow_sentinel",
@@ -4270,7 +4559,10 @@
           ]
         }
       ],
-      "text": "When I block: Grant me +2|+0 this round."
+      "text": "When I block: Grant me +2|+0 this round.",
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:night_watch",
@@ -4343,7 +4635,10 @@
       "art": {
         "motif": "lantern",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:rhoswen_2",
@@ -4406,6 +4701,9 @@
           "requires_power": "base:star_rhoswen_3",
           "text": "Needs Rhoswen's 3-star power. Shields the weakest ally and heals the Nexus."
         }
+      ],
+      "subtypes": [
+        "rimeborn"
       ]
     },
     {
@@ -4431,7 +4729,10 @@
           ]
         }
       ],
-      "text": "Support: Grant the supported ally Quick Attack this round."
+      "text": "Support: Grant the supported ally Quick Attack this round.",
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:forward_march",
@@ -4489,7 +4790,10 @@
       "art": {
         "motif": "banner",
         "hue": 140
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:tova_2",
@@ -4555,7 +4859,10 @@
         "counter": "command",
         "at_least": 6,
         "into": "base:tova_3"
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:junk_rat",
@@ -4579,7 +4886,10 @@
           ]
         }
       ],
-      "text": "When you discard a card, grant me +1|+0."
+      "text": "When you discard a card, grant me +1|+0.",
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "base:rummage",
@@ -4622,7 +4932,10 @@
           ]
         }
       ],
-      "text": "When you discard a card, grant me +1|+0."
+      "text": "When you discard a card, grant me +1|+0.",
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "base:skarn",
@@ -4658,7 +4971,10 @@
       "art": {
         "motif": "claw",
         "hue": 75
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:skarn_2",
@@ -4700,7 +5016,10 @@
         "counter": "cards_discarded",
         "at_least": 7,
         "into": "base:skarn_3"
-      }
+      },
+      "subtypes": [
+        "inventor"
+      ]
     },
     {
       "id": "base:oren_stag",
@@ -5013,7 +5332,10 @@
       "art": {
         "motif": "horns",
         "hue": 60
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:spirit_call",
@@ -5068,7 +5390,10 @@
         "motif": "horns",
         "hue": 80
       },
-      "text": "When summoned: Heal your Nexus 2."
+      "text": "When summoned: Heal your Nexus 2.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:wild_stampede",
@@ -5188,7 +5513,10 @@
       "art": {
         "motif": "horns",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:oren_2",
@@ -5297,7 +5625,10 @@
         "counter": "masks_worn",
         "at_least": 10,
         "into": "base:oren_3"
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:hearth_guard",
@@ -5331,7 +5662,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "soldier"
+      ]
     },
     {
       "id": "base:warm_meal",
@@ -5410,7 +5744,10 @@
       "art": {
         "motif": "sun",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "base:unbroken_promise",
@@ -5487,7 +5824,10 @@
       "art": {
         "motif": "sun",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:brisa_2",
@@ -5566,7 +5906,10 @@
         "counter": "bond",
         "at_least": 8,
         "into": "base:brisa_3"
-      }
+      },
+      "subtypes": [
+        "treant"
+      ]
     },
     {
       "id": "base:margin_scribbler",
@@ -5597,7 +5940,10 @@
       "art": {
         "motif": "eye",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:blot_out",
@@ -5654,7 +6000,10 @@
       "art": {
         "motif": "eye",
         "hue": 275
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:lost_chapter",
@@ -5737,7 +6086,10 @@
       "art": {
         "motif": "eye",
         "hue": 240
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:idris",
@@ -5774,7 +6126,10 @@
       "art": {
         "motif": "eye",
         "hue": 255
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:idris_2",
@@ -5833,7 +6188,10 @@
         "counter": "pages_unwritten",
         "at_least": 18,
         "into": "base:idris_3"
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "base:kindling_acolyte",
@@ -5861,7 +6219,11 @@
       "art": {
         "motif": "lantern",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "acolyte",
+        "elemental"
+      ]
     },
     {
       "id": "base:second_dawn",
@@ -5942,7 +6304,10 @@
       "art": {
         "motif": "lantern",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:flicker_moth",
@@ -5970,7 +6335,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "base:sefa",
@@ -6016,7 +6384,10 @@
       "art": {
         "motif": "lantern",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "elemental"
+      ]
     },
     {
       "id": "base:sefa_2",
@@ -6075,7 +6446,10 @@
         "counter": "rekindled",
         "at_least": 7,
         "into": "base:sefa_3"
-      }
+      },
+      "subtypes": [
+        "elemental"
+      ]
     }
   ]
 }

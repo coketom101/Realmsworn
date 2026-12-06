@@ -28,7 +28,11 @@
         "motif": "moon",
         "hue": 350
       },
-      "text": "When summoned: Heal your Nexus 1."
+      "text": "When summoned: Heal your Nexus 1.",
+      "subtypes": [
+        "beast",
+        "phantom"
+      ]
     },
     {
       "id": "beyond:nightborn_courtier",
@@ -56,7 +60,10 @@
       "art": {
         "motif": "moon",
         "hue": 345
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:velvet_kiss",
@@ -105,7 +112,10 @@
         "motif": "moon",
         "hue": 340
       },
-      "text": "When summoned: Drain 2 from the weakest enemy."
+      "text": "When summoned: Drain 2 from the weakest enemy.",
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:crimson_chalice",
@@ -190,7 +200,10 @@
       "art": {
         "motif": "moon",
         "hue": 350
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:morwen_2",
@@ -234,7 +247,10 @@
       "art": {
         "motif": "moon",
         "hue": 350
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:morwen_3",
@@ -278,7 +294,10 @@
       "art": {
         "motif": "moon",
         "hue": 350
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:veiled_mourner",
@@ -303,7 +322,10 @@
       "art": {
         "motif": "moon",
         "hue": 220
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:candle_widow",
@@ -336,7 +358,10 @@
       "art": {
         "motif": "moon",
         "hue": 215
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:planchette",
@@ -536,7 +561,10 @@
       "art": {
         "motif": "spiral",
         "hue": 220
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:ottilie_2",
@@ -587,7 +615,10 @@
       "art": {
         "motif": "spiral",
         "hue": 220
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:ottilie_3",
@@ -645,7 +676,10 @@
       "art": {
         "motif": "spiral",
         "hue": 220
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:patchwork_horror",
@@ -691,7 +725,11 @@
       "art": {
         "motif": "maw",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "phantom",
+        "construct"
+      ]
     },
     {
       "id": "beyond:lab_assistant",
@@ -935,7 +973,10 @@
       "art": {
         "motif": "gear",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "beyond:pike_2",
@@ -1034,7 +1075,10 @@
       "art": {
         "motif": "gear",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "beyond:pike_3",
@@ -1142,7 +1186,10 @@
       "art": {
         "motif": "maw",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     }
   ]
 }

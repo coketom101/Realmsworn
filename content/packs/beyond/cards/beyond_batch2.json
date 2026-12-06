@@ -14,7 +14,10 @@
       "art": {
         "motif": "maw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "broodling"
+      ]
     },
     {
       "id": "beyond:seed_spitter",
@@ -41,7 +44,10 @@
       "art": {
         "motif": "helix",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:spore_lance",
@@ -101,7 +107,10 @@
       "art": {
         "motif": "maw",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:host_carrier",
@@ -128,7 +137,10 @@
       "art": {
         "motif": "maw",
         "hue": 80
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:hatching_ground",
@@ -224,7 +236,10 @@
       "art": {
         "motif": "helix",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:seskra_2",
@@ -294,7 +309,10 @@
       "art": {
         "motif": "maw",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:seskra_3",
@@ -341,7 +359,10 @@
       "art": {
         "motif": "maw",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:crane_disciple",
@@ -357,7 +378,10 @@
       "art": {
         "motif": "blade",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:wandering_kensei",
@@ -395,7 +419,10 @@
       "art": {
         "motif": "blade",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:thrown_gauntlet",
@@ -543,7 +570,10 @@
       "art": {
         "motif": "blade",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:tomoe_2",
@@ -597,7 +627,10 @@
       "art": {
         "motif": "blade",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:tomoe_3",
@@ -644,7 +677,10 @@
       "art": {
         "motif": "blade",
         "hue": 190
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:first_year_pawn",
@@ -660,7 +696,10 @@
       "art": {
         "motif": "spiral",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:lance_runner",
@@ -677,7 +716,10 @@
       "art": {
         "motif": "blade",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:knights_leap",
@@ -722,7 +764,10 @@
       "art": {
         "motif": "gear",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:shogi_club_room",
@@ -835,7 +880,10 @@
       "art": {
         "motif": "spiral",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:rin_2",
@@ -872,7 +920,10 @@
       "art": {
         "motif": "spiral",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:rin_3",
@@ -916,7 +967,10 @@
       "art": {
         "motif": "spiral",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     }
   ]
 }

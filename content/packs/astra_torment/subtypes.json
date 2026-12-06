@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "tormentor",
+      "name": "Tormentor",
+      "plural": "Tormentors",
+      "regions": [
+        "Reign of Torment"
+      ],
+      "text": "Servants of the court of torment and its cruel games."
+    }
+  ]
+}

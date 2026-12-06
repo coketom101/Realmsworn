@@ -15,7 +15,10 @@
       "art": {
         "motif": "skull",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:graveyard_mourner",
@@ -43,7 +46,10 @@
         "motif": "skull",
         "hue": 205
       },
-      "text": "When summoned: Deal 1 to the weakest enemy."
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:final_lament",
@@ -106,7 +112,10 @@
         "motif": "skull",
         "hue": 205
       },
-      "text": "When summoned: If an ally has died this battle, draw 1."
+      "text": "When summoned: If an ally has died this battle, draw 1.",
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:wailing_wraith",
@@ -135,7 +144,10 @@
         "motif": "skull",
         "hue": 200
       },
-      "text": "When summoned: Deal 1 to the strongest enemy."
+      "text": "When summoned: Deal 1 to the strongest enemy.",
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:lonely_moor",
@@ -215,7 +227,10 @@
       "art": {
         "motif": "skull",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:aisling_2",
@@ -256,7 +271,10 @@
       "art": {
         "motif": "skull",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:aisling_3",
@@ -298,7 +316,10 @@
       "art": {
         "motif": "skull",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:candle_bearer",
@@ -314,7 +335,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:holy_water",
@@ -359,7 +383,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:bell_ringer",
@@ -376,7 +403,10 @@
       "art": {
         "motif": "lantern",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:witch_finder",
@@ -393,7 +423,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:moorside_chapel",
@@ -479,7 +512,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:lucan_2",
@@ -518,7 +554,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:lucan_3",
@@ -564,7 +603,10 @@
       "art": {
         "motif": "lantern",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:carrion_crow",
@@ -593,7 +635,10 @@
         "motif": "claw",
         "hue": 270
       },
-      "text": "When summoned: Deal 1 to the weakest enemy."
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:peck_the_eyes",
@@ -633,7 +678,10 @@
       "art": {
         "motif": "claw",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:churchyard_raven",
@@ -661,7 +709,10 @@
       "art": {
         "motif": "claw",
         "hue": 275
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:crow_swarm",
@@ -689,7 +740,10 @@
         "motif": "claw",
         "hue": 270
       },
-      "text": "When summoned: Summon a Carrion Crow."
+      "text": "When summoned: Summon a Carrion Crow.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:rookery",
@@ -760,7 +814,10 @@
       "art": {
         "motif": "claw",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:nell_2",
@@ -796,7 +853,10 @@
       "art": {
         "motif": "claw",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:nell_3",
@@ -837,7 +897,10 @@
       "art": {
         "motif": "claw",
         "hue": 270
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:stone_imp",
@@ -853,7 +916,10 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:grotesque",
@@ -870,7 +936,10 @@
       "art": {
         "motif": "horns",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:turn_to_stone",
@@ -931,7 +1000,10 @@
         "motif": "horns",
         "hue": 35
       },
-      "text": "When summoned: Grant your other allies +0|+1."
+      "text": "When summoned: Grant your other allies +0|+1.",
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:cathedral_sentinel",
@@ -961,7 +1033,10 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:cathedral_roof",
@@ -1035,7 +1110,10 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:grimwald_2",
@@ -1072,7 +1150,10 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     },
     {
       "id": "beyond:grimwald_3",
@@ -1115,7 +1196,10 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "sentinel"
+      ]
     }
   ]
 }

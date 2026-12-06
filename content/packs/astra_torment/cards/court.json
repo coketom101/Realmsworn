@@ -22,7 +22,10 @@
       "art": {
         "motif": "eye",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:sorrowyn_2",
@@ -68,7 +71,10 @@
       "art": {
         "motif": "eye",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:sorrowyn_3",
@@ -117,7 +123,10 @@
       "art": {
         "motif": "eye",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:mourning_maid",
@@ -133,7 +142,10 @@
       "art": {
         "motif": "eye",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:tear_collector",
@@ -161,7 +173,10 @@
       "art": {
         "motif": "eye",
         "hue": 285
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:veiled_weeper",
@@ -178,7 +193,10 @@
       "art": {
         "motif": "eye",
         "hue": 275
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:grief_hound",
@@ -206,7 +224,10 @@
       "art": {
         "motif": "maw",
         "hue": 280
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "astra_torment:sorrows_grasp",
@@ -334,7 +355,10 @@
       "art": {
         "motif": "spiral",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:casimir_2",
@@ -385,7 +409,10 @@
       "art": {
         "motif": "spiral",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:casimir_3",
@@ -449,7 +476,10 @@
       "art": {
         "motif": "spiral",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:marionette",
@@ -465,7 +495,10 @@
       "art": {
         "motif": "spiral",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:hollow_jester",
@@ -493,7 +526,10 @@
       "art": {
         "motif": "spiral",
         "hue": 305
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:crowd_pleaser",
@@ -527,7 +563,10 @@
       "art": {
         "motif": "spiral",
         "hue": 295
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:sever",
@@ -610,7 +649,10 @@
       "art": {
         "motif": "spiral",
         "hue": 295
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:curtain_call",
@@ -692,7 +734,11 @@
       "art": {
         "motif": "crown",
         "hue": 345
-      }
+      },
+      "subtypes": [
+        "tormentor",
+        "knight"
+      ]
     },
     {
       "id": "astra_torment:ysgarde_2",
@@ -735,7 +781,11 @@
       "art": {
         "motif": "crown",
         "hue": 345
-      }
+      },
+      "subtypes": [
+        "tormentor",
+        "knight"
+      ]
     },
     {
       "id": "astra_torment:ysgarde_3",
@@ -774,7 +824,11 @@
       "art": {
         "motif": "crown",
         "hue": 345
-      }
+      },
+      "subtypes": [
+        "tormentor",
+        "knight"
+      ]
     },
     {
       "id": "astra_torment:spiteful_page",
@@ -807,7 +861,10 @@
         "motif": "crown",
         "hue": 345
       },
-      "text": "When summoned: Deal 1 to both Nexuses."
+      "text": "When summoned: Deal 1 to both Nexuses.",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:bitter_courtier",
@@ -835,7 +892,10 @@
       "art": {
         "motif": "crown",
         "hue": 350
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:thorn_crowned_guard",
@@ -869,7 +929,11 @@
         "motif": "crown",
         "hue": 340
       },
-      "text": "When summoned: Deal 1 to your Nexus and to all enemies."
+      "text": "When summoned: Deal 1 to your Nexus and to all enemies.",
+      "subtypes": [
+        "tormentor",
+        "knight"
+      ]
     },
     {
       "id": "astra_torment:vengeful_knight",
@@ -917,7 +981,10 @@
         "motif": "blade",
         "hue": 345
       },
-      "text": "When summoned: If your Nexus is at half health or less, grant me +2|+2."
+      "text": "When summoned: If your Nexus is at half health or less, grant me +2|+2.",
+      "subtypes": [
+        "knight"
+      ]
     },
     {
       "id": "astra_torment:open_the_gates",
@@ -1072,7 +1139,10 @@
       "art": {
         "motif": "skull",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "astra_torment:grizelda_2",
@@ -1118,7 +1188,10 @@
       "art": {
         "motif": "skull",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "astra_torment:grizelda_3",
@@ -1165,7 +1238,10 @@
       "art": {
         "motif": "skull",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "astra_torment:cauldron_imp",
@@ -1181,7 +1257,10 @@
       "art": {
         "motif": "skull",
         "hue": 105
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "astra_torment:hags_familiar",
@@ -1209,7 +1288,10 @@
       "art": {
         "motif": "claw",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "astra_torment:witch_light",
@@ -1252,7 +1334,11 @@
       "art": {
         "motif": "claw",
         "hue": 105
-      }
+      },
+      "subtypes": [
+        "witch",
+        "beast"
+      ]
     },
     {
       "id": "astra_torment:evil_eye",
@@ -1336,7 +1422,10 @@
       "art": {
         "motif": "skull",
         "hue": 105
-      }
+      },
+      "subtypes": [
+        "witch"
+      ]
     },
     {
       "id": "astra_torment:brew_of_ill_luck",
@@ -1386,7 +1475,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:brask_2",
@@ -1427,7 +1519,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:brask_3",
@@ -1471,7 +1566,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:axe_apprentice",
@@ -1497,7 +1595,10 @@
       "art": {
         "motif": "blade",
         "hue": 20
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:cell_torturer",
@@ -1523,7 +1624,10 @@
       "art": {
         "motif": "blade",
         "hue": 15
-      }
+      },
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:notched_axe",
@@ -1605,7 +1709,10 @@
         "motif": "blade",
         "hue": 20
       },
-      "text": "When summoned: Deal 1 to the weakest enemy."
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:hooded_brute",
@@ -1634,7 +1741,10 @@
         "motif": "blade",
         "hue": 15
       },
-      "text": "When summoned: Deal 1 to all enemies."
+      "text": "When summoned: Deal 1 to all enemies.",
+      "subtypes": [
+        "tormentor"
+      ]
     },
     {
       "id": "astra_torment:the_scaffold",

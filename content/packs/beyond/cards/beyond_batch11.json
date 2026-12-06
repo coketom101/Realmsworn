@@ -30,7 +30,10 @@
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:late_slip",
@@ -86,7 +89,10 @@
         "motif": "blade",
         "hue": 0
       },
-      "text": "When summoned: Stun the weakest enemy."
+      "text": "When summoned: Stun the weakest enemy.",
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:stern_lecture",
@@ -142,7 +148,10 @@
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:disciplinary_office",
@@ -236,7 +245,10 @@
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:ayame_2",
@@ -274,7 +286,10 @@
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:ayame_3",
@@ -316,7 +331,10 @@
       "art": {
         "motif": "blade",
         "hue": 0
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:psychic_novice",
@@ -332,7 +350,10 @@
       "art": {
         "motif": "spiral",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:spoon_bender",
@@ -348,7 +369,10 @@
       "art": {
         "motif": "spiral",
         "hue": 295
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:mind_over_matter",
@@ -391,7 +415,11 @@
       "art": {
         "motif": "spiral",
         "hue": 295
-      }
+      },
+      "subtypes": [
+        "student",
+        "mage"
+      ]
     },
     {
       "id": "beyond:telekinetic_senior",
@@ -408,7 +436,10 @@
       "art": {
         "motif": "spiral",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:psychic_research_club",
@@ -491,7 +522,10 @@
       "art": {
         "motif": "spiral",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:kyo_2",
@@ -532,7 +566,10 @@
       "art": {
         "motif": "spiral",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:kyo_3",
@@ -580,7 +617,10 @@
       "art": {
         "motif": "spiral",
         "hue": 290
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:council_treasurer",
@@ -596,7 +636,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:council_secretary",
@@ -612,7 +655,10 @@
       "art": {
         "motif": "crown",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:motion_carried",
@@ -654,7 +700,10 @@
       "art": {
         "motif": "crown",
         "hue": 50
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:council_auditor",
@@ -681,7 +730,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:council_room",
@@ -758,7 +810,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:reiko_2",
@@ -792,7 +847,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:reiko_3",
@@ -842,7 +900,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     }
   ]
 }

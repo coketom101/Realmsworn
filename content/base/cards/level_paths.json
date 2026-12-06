@@ -50,7 +50,10 @@
         "counter": "ally_kills",
         "at_least": 7,
         "into": "base:kael_warlord_3"
-      }
+      },
+      "subtypes": [
+        "gladiator"
+      ]
     },
     {
       "id": "base:corvin_ferryman",
@@ -95,7 +98,10 @@
         "counter": "enemies_died",
         "at_least": 10,
         "into": "base:corvin_ferryman_3"
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "base:rhoswen_dawn",
@@ -149,7 +155,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "rimeborn"
+      ]
     },
     {
       "id": "base:rhoswen_saint",
@@ -204,7 +213,10 @@
       "art": {
         "motif": "lantern",
         "hue": 195
-      }
+      },
+      "subtypes": [
+        "rimeborn"
+      ]
     }
   ]
 }

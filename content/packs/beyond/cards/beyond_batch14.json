@@ -19,7 +19,10 @@
       "art": {
         "motif": "mirror",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:gift_box",
@@ -64,7 +67,10 @@
       "art": {
         "motif": "mirror",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:marionette",
@@ -98,7 +104,10 @@
       "art": {
         "motif": "mirror",
         "hue": 305
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:porcelain_guard",
@@ -115,7 +124,10 @@
       "art": {
         "motif": "mirror",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:music_box",
@@ -195,7 +207,10 @@
       "art": {
         "motif": "mirror",
         "hue": 305
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:linnet",
@@ -218,7 +233,10 @@
       "art": {
         "motif": "mirror",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:linnet_2",
@@ -257,7 +275,10 @@
       "art": {
         "motif": "mirror",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:linnet_3",
@@ -307,7 +328,10 @@
       "art": {
         "motif": "mirror",
         "hue": 300
-      }
+      },
+      "subtypes": [
+        "phantom"
+      ]
     },
     {
       "id": "beyond:constable",
@@ -324,7 +348,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:magnifying_glass",
@@ -372,7 +399,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:night_watchman",
@@ -400,7 +430,10 @@
         "motif": "eye",
         "hue": 215
       },
-      "text": "When summoned: Foresee 2."
+      "text": "When summoned: Foresee 2.",
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:consulting_detective",
@@ -428,7 +461,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:case_room",
@@ -506,7 +542,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:thale_2",
@@ -549,7 +588,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:thale_3",
@@ -599,7 +641,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "hunter"
+      ]
     },
     {
       "id": "beyond:moonstruck_villager",
@@ -627,7 +672,10 @@
         "motif": "claw",
         "hue": 25
       },
-      "text": "When summoned: Deal 1 to me."
+      "text": "When summoned: Deal 1 to me.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:moor_hound",
@@ -643,7 +691,10 @@
       "art": {
         "motif": "claw",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:silver_scratch",
@@ -706,7 +757,10 @@
         "motif": "claw",
         "hue": 30
       },
-      "text": "When summoned: Deal 1 to all allies, then grant them +1|+0."
+      "text": "When summoned: Deal 1 to all allies, then grant them +1|+0.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:gnarled_stalker",
@@ -740,7 +794,10 @@
         "motif": "claw",
         "hue": 25
       },
-      "text": "When summoned: Deal 1 to me and to the weakest enemy."
+      "text": "When summoned: Deal 1 to me and to the weakest enemy.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:full_moon",
@@ -824,7 +881,10 @@
       "art": {
         "motif": "claw",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:edmund_2",
@@ -860,7 +920,10 @@
       "art": {
         "motif": "claw",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:edmund_3",
@@ -894,7 +957,10 @@
       "art": {
         "motif": "claw",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     }
   ]
 }

@@ -16,7 +16,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:ark_herald",
@@ -34,7 +37,10 @@
       "art": {
         "motif": "sun",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:signal_spire",
@@ -110,7 +116,11 @@
       "art": {
         "motif": "eye",
         "hue": 230
-      }
+      },
+      "subtypes": [
+        "drone",
+        "construct"
+      ]
     },
     {
       "id": "beyond:tuning_shard",
@@ -170,7 +180,11 @@
       "art": {
         "motif": "spiral",
         "hue": 240
-      }
+      },
+      "subtypes": [
+        "alien",
+        "acolyte"
+      ]
     },
     {
       "id": "beyond:starlight_relay",
@@ -283,7 +297,11 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "drone",
+        "alien"
+      ]
     },
     {
       "id": "beyond:ixa_2",
@@ -330,7 +348,11 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "drone",
+        "alien"
+      ]
     },
     {
       "id": "beyond:ixa_3",
@@ -377,7 +399,11 @@
       "art": {
         "motif": "sun",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "drone",
+        "alien"
+      ]
     },
     {
       "id": "beyond:hull_drone",
@@ -393,7 +419,11 @@
       "art": {
         "motif": "eye",
         "hue": 160
-      }
+      },
+      "subtypes": [
+        "drone",
+        "construct"
+      ]
     },
     {
       "id": "beyond:tractor_saucer",
@@ -410,7 +440,10 @@
       "art": {
         "motif": "eye",
         "hue": 150
-      }
+      },
+      "subtypes": [
+        "drone"
+      ]
     },
     {
       "id": "beyond:specimen_jar",
@@ -458,7 +491,10 @@
       "art": {
         "motif": "gear",
         "hue": 160
-      }
+      },
+      "subtypes": [
+        "drone"
+      ]
     },
     {
       "id": "beyond:study_chamber",
@@ -544,7 +580,10 @@
       "art": {
         "motif": "eye",
         "hue": 160
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:quorra_2",
@@ -602,7 +641,10 @@
       "art": {
         "motif": "eye",
         "hue": 160
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:quorra_3",
@@ -655,7 +697,10 @@
       "art": {
         "motif": "eye",
         "hue": 160
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:spore_larva",
@@ -671,7 +716,11 @@
       "art": {
         "motif": "helix",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "alien",
+        "broodling"
+      ]
     },
     {
       "id": "beyond:gene_weaver",
@@ -764,7 +813,10 @@
       "art": {
         "motif": "helix",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:rapid_evolution",
@@ -940,7 +992,11 @@
       "art": {
         "motif": "maw",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "alien",
+        "broodling"
+      ]
     },
     {
       "id": "beyond:adaptive_carapace",
@@ -1294,7 +1350,10 @@
       "art": {
         "motif": "helix",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:nnel_2",
@@ -1390,7 +1449,10 @@
       "art": {
         "motif": "maw",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:nnel_3",
@@ -1487,7 +1549,10 @@
       "art": {
         "motif": "maw",
         "hue": 110
-      }
+      },
+      "subtypes": [
+        "alien"
+      ]
     },
     {
       "id": "beyond:rain_ronin",
@@ -1503,7 +1568,10 @@
       "art": {
         "motif": "blade",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:still_water_sentinel",
@@ -1533,7 +1601,10 @@
         "motif": "wave",
         "hue": 200
       },
-      "text": "When summoned: Grant your other allies +0|+1."
+      "text": "When summoned: Grant your other allies +0|+1.",
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:sheathed_blade",
@@ -1617,7 +1688,10 @@
       "art": {
         "motif": "moon",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:dojo_of_still_rain",
@@ -1736,7 +1810,10 @@
       "art": {
         "motif": "blade",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:hayato_2",
@@ -1797,7 +1874,10 @@
       "art": {
         "motif": "blade",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:hayato_3",
@@ -1864,7 +1944,10 @@
       "art": {
         "motif": "blade",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:petal_spirit",
@@ -1882,7 +1965,10 @@
       "art": {
         "motif": "spiral",
         "hue": 330
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:blossom_dancer",
@@ -1912,7 +1998,10 @@
         "motif": "spiral",
         "hue": 335
       },
-      "text": "When summoned: Grant your weakest other ally +1|+0."
+      "text": "When summoned: Grant your weakest other ally +1|+0.",
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:wind_through_the_garden",
@@ -1990,7 +2079,10 @@
       "art": {
         "motif": "moon",
         "hue": 320
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:moon_viewing_pavilion",
@@ -2042,7 +2134,10 @@
       "art": {
         "motif": "blade",
         "hue": 330
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:thousand_petal_storm",
@@ -2096,7 +2191,10 @@
       "art": {
         "motif": "spiral",
         "hue": 330
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:chiyo_2",
@@ -2149,7 +2247,10 @@
       "art": {
         "motif": "spiral",
         "hue": 330
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:chiyo_3",
@@ -2198,7 +2299,10 @@
       "art": {
         "motif": "spiral",
         "hue": 330
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:shadow_genin",
@@ -2215,7 +2319,10 @@
       "art": {
         "motif": "moon",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:smoke_runner",
@@ -2243,7 +2350,10 @@
         "motif": "moon",
         "hue": 270
       },
-      "text": "When summoned: Foresee 2."
+      "text": "When summoned: Foresee 2.",
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:night_watch_ambusher",
@@ -2260,7 +2370,10 @@
       "art": {
         "motif": "blade",
         "hue": 265
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:shuriken_flurry",
@@ -2383,7 +2496,10 @@
       "art": {
         "motif": "moon",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:kuroha_2",
@@ -2421,7 +2537,10 @@
       "art": {
         "motif": "moon",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:kuroha_3",
@@ -2465,7 +2584,10 @@
       "art": {
         "motif": "moon",
         "hue": 260
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:sealing_apprentice",
@@ -2495,7 +2617,10 @@
         "motif": "spiral",
         "hue": 45
       },
-      "text": "When summoned: The weakest enemy gets -1|-0 this round."
+      "text": "When summoned: The weakest enemy gets -1|-0 this round.",
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:binding_circle",
@@ -2551,7 +2676,10 @@
         "motif": "eye",
         "hue": 40
       },
-      "text": "When summoned: Draw 1."
+      "text": "When summoned: Draw 1.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:library_golem",
@@ -2568,7 +2696,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "construct"
+      ]
     },
     {
       "id": "beyond:release_the_seal",
@@ -2668,7 +2799,10 @@
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:hoshi_2",
@@ -2704,7 +2838,10 @@
       "art": {
         "motif": "spiral",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:hoshi_3",
@@ -2747,7 +2884,10 @@
       "art": {
         "motif": "crown",
         "hue": 45
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:transfer_student",
@@ -2763,7 +2903,10 @@
       "art": {
         "motif": "sun",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:club_president",
@@ -2793,7 +2936,10 @@
       "art": {
         "motif": "banner",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:rooftop_promise",
@@ -2839,7 +2985,10 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:power_of_friendship",
@@ -2967,7 +3116,10 @@
       "art": {
         "motif": "sun",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:haru_2",
@@ -3007,7 +3159,10 @@
       "art": {
         "motif": "sun",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:haru_3",
@@ -3066,7 +3221,10 @@
       "art": {
         "motif": "sun",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:defence_force_cadet",
@@ -3094,7 +3252,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:light_signal",
@@ -3177,7 +3338,10 @@
       "art": {
         "motif": "gear",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "mecha"
+      ]
     },
     {
       "id": "beyond:dawn_vanguard",
@@ -3206,7 +3370,11 @@
       "art": {
         "motif": "banner",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "student",
+        "knight"
+      ]
     },
     {
       "id": "beyond:dawn_observatory",
@@ -3535,7 +3703,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:kaiden_2",
@@ -3617,7 +3788,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     },
     {
       "id": "beyond:kaiden_3",
@@ -3699,7 +3873,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "subtypes": [
+        "student"
+      ]
     }
   ]
 }

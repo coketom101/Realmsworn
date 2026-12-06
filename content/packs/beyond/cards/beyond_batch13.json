@@ -15,7 +15,10 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:trick_shooter",
@@ -31,7 +34,11 @@
       "art": {
         "motif": "blade",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw",
+        "hunter"
+      ]
     },
     {
       "id": "beyond:rapid_fire",
@@ -81,7 +88,10 @@
       "art": {
         "motif": "blade",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:stagecoach_guard",
@@ -98,7 +108,10 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:shooting_gallery",
@@ -173,7 +186,10 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:mae_2",
@@ -222,7 +238,10 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:mae_3",
@@ -272,7 +291,10 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:unbroken_colt",
@@ -302,7 +324,10 @@
         "motif": "horns",
         "hue": 30
       },
-      "text": "When summoned: Grant your other allies +1|+0 this round."
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:wild_mustang",
@@ -318,7 +343,10 @@
       "art": {
         "motif": "horns",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:spur_on",
@@ -375,7 +403,10 @@
         "motif": "horns",
         "hue": 35
       },
-      "text": "When summoned: Grant your other allies +1|+0 this round."
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:trail_boss",
@@ -405,7 +436,10 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:horse_corral",
@@ -483,7 +517,11 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "beast",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:wren_2",
@@ -520,7 +558,11 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "beast",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:wren_3",
@@ -559,7 +601,11 @@
       "art": {
         "motif": "horns",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "beast",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:rattler",
@@ -591,7 +637,10 @@
       "art": {
         "motif": "claw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:snakebite",
@@ -653,7 +702,10 @@
       "art": {
         "motif": "claw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:charmed_cobra",
@@ -681,7 +733,10 @@
         "motif": "claw",
         "hue": 100
       },
-      "text": "When summoned: Deal 1 to the strongest enemy."
+      "text": "When summoned: Deal 1 to the strongest enemy.",
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:diamondback",
@@ -713,7 +768,10 @@
       "art": {
         "motif": "claw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:snake_pit",
@@ -810,7 +868,11 @@
       "art": {
         "motif": "claw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:odessa_2",
@@ -849,7 +911,11 @@
       "art": {
         "motif": "claw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:odessa_3",
@@ -885,7 +951,11 @@
       "art": {
         "motif": "claw",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "beast",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:rail_worker",
@@ -913,7 +983,10 @@
         "motif": "gear",
         "hue": 30
       },
-      "text": "When summoned: The costliest card in your hand costs 1 less."
+      "text": "When summoned: The costliest card in your hand costs 1 less.",
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:survey_crew",
@@ -929,7 +1002,10 @@
       "art": {
         "motif": "gear",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:golden_spike",
@@ -980,7 +1056,10 @@
         "motif": "gear",
         "hue": 35
       },
-      "text": "When summoned: Draw 1."
+      "text": "When summoned: Draw 1.",
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:iron_horse",
@@ -996,7 +1075,11 @@
       "art": {
         "motif": "gear",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw",
+        "beast"
+      ]
     },
     {
       "id": "beyond:railway_depot",
@@ -1075,7 +1158,10 @@
       "art": {
         "motif": "gear",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:hosea_2",
@@ -1119,7 +1205,10 @@
       "art": {
         "motif": "gear",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:hosea_3",
@@ -1153,7 +1242,10 @@
       "art": {
         "motif": "gear",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     }
   ]
 }

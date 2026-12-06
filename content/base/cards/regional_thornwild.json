@@ -28,7 +28,10 @@
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "thistling"
+   ]
   },
   {
    "id": "base:dew_sprite",
@@ -59,7 +62,10 @@
    "art": {
     "motif": "wave",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "thistling"
+   ]
   },
   {
    "id": "base:mossback_toad",
@@ -94,7 +100,10 @@
    "art": {
     "motif": "spiral",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "beast"
+   ]
   },
   {
    "id": "base:herbwife",
@@ -131,7 +140,10 @@
    "art": {
     "motif": "lantern",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "witch"
+   ]
   },
   {
    "id": "base:hedgerow_archer",
@@ -168,7 +180,11 @@
    "art": {
     "motif": "blade",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "thistling",
+    "hunter"
+   ]
   },
   {
    "id": "base:briar_guardian",
@@ -201,7 +217,10 @@
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:root_warden",
@@ -243,7 +262,10 @@
    "art": {
     "motif": "spiral",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:stonewright",
@@ -271,7 +293,10 @@
    "art": {
     "motif": "anvil",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:greatantler_stag",
@@ -306,7 +331,10 @@
    "art": {
     "motif": "horns",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "beast"
+   ]
   },
   {
    "id": "base:warren_matriarch",
@@ -345,7 +373,10 @@
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "thistling"
+   ]
   },
   {
    "id": "base:glenwood_guardian",
@@ -378,7 +409,10 @@
    "art": {
     "motif": "horns",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:oakheart_ancient",
@@ -413,7 +447,10 @@
    "art": {
     "motif": "spiral",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:hearthgreen_elder",
@@ -445,7 +482,10 @@
    "art": {
     "motif": "sun",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:overgrowth",
@@ -664,7 +704,10 @@
    "art": {
     "motif": "horns",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "beast"
+   ]
   },
   {
    "id": "base:gnarlwood_sentinel",
@@ -699,7 +742,10 @@
     "motif": "spiral",
     "hue": 105
    },
-   "text": "When summoned: Give your allies Bloom 1."
+   "text": "When summoned: Give your allies Bloom 1.",
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:old_scarecrow",
@@ -731,7 +777,10 @@
    "art": {
     "motif": "eye",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "treant"
+   ]
   },
   {
    "id": "base:harvest_festival",
@@ -789,7 +838,10 @@
    "art": {
     "motif": "lantern",
     "hue": 105
-   }
+   },
+   "subtypes": [
+    "thistling"
+   ]
   }
  ]
 }

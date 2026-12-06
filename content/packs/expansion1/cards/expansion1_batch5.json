@@ -26,7 +26,10 @@
       "art": {
         "motif": "lantern",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:bog_mite",
@@ -44,7 +47,10 @@
       "art": {
         "motif": "claw",
         "hue": 100
-      }
+      },
+      "subtypes": [
+        "vermin"
+      ]
     },
     {
       "id": "expansion1:fen_wisp",
@@ -61,7 +67,10 @@
       "art": {
         "motif": "lantern",
         "hue": 170
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:bog_gift",
@@ -129,7 +138,10 @@
       "art": {
         "motif": "lantern",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:whispered_promise",
@@ -200,7 +212,10 @@
       "art": {
         "motif": "lantern",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:agathe_2",
@@ -253,7 +268,10 @@
       "art": {
         "motif": "lantern",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:silvered_footman",
@@ -269,7 +287,10 @@
       "art": {
         "motif": "mirror",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:mirror_polisher",
@@ -297,7 +318,10 @@
       "art": {
         "motif": "mirror",
         "hue": 210
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:glass_gaze",
@@ -352,7 +376,10 @@
       "art": {
         "motif": "blade",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:hall_of_mirrors",
@@ -411,7 +438,10 @@
       "art": {
         "motif": "mirror",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:dorrit_2",
@@ -453,7 +483,10 @@
       "art": {
         "motif": "mirror",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     },
     {
       "id": "expansion1:agathe_3",
@@ -519,7 +552,10 @@
       "art": {
         "motif": "lantern",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "wraith"
+      ]
     },
     {
       "id": "expansion1:dorrit_3",
@@ -577,7 +613,10 @@
       "art": {
         "motif": "mirror",
         "hue": 200
-      }
+      },
+      "subtypes": [
+        "mage"
+      ]
     }
   ]
 }

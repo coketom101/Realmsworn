@@ -26,7 +26,11 @@
       "art": {
         "motif": "blade",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "lawman",
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:reload",
@@ -80,7 +84,11 @@
       "art": {
         "motif": "blade",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "outlaw",
+        "hunter"
+      ]
     },
     {
       "id": "beyond:ammunition_wagon",
@@ -212,7 +220,10 @@
       "art": {
         "motif": "blade",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:silas_2",
@@ -252,7 +263,10 @@
       "art": {
         "motif": "blade",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:silas_3",
@@ -283,7 +297,10 @@
       "art": {
         "motif": "blade",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:wanted_poster",
@@ -343,7 +360,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:bounty_hunter",
@@ -379,7 +399,11 @@
       "art": {
         "motif": "blade",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "outlaw",
+        "hunter"
+      ]
     },
     {
       "id": "beyond:dead_or_alive",
@@ -535,7 +559,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:ada_2",
@@ -599,7 +626,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:ada_3",
@@ -676,7 +706,10 @@
       "art": {
         "motif": "moon",
         "hue": 35
-      }
+      },
+      "subtypes": [
+        "lawman"
+      ]
     },
     {
       "id": "beyond:bitter_tonic",
@@ -857,7 +890,10 @@
       "art": {
         "motif": "spiral",
         "hue": 135
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:tonic_tester",
@@ -891,7 +927,10 @@
       "art": {
         "motif": "helix",
         "hue": 140
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:rattlesnake_wrangler",
@@ -923,7 +962,10 @@
       "art": {
         "motif": "maw",
         "hue": 135
-      }
+      },
+      "subtypes": [
+        "beast"
+      ]
     },
     {
       "id": "beyond:patent_remedy",
@@ -1245,7 +1287,10 @@
       "art": {
         "motif": "spiral",
         "hue": 140
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:hettie_2",
@@ -1322,7 +1367,10 @@
       "art": {
         "motif": "spiral",
         "hue": 140
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     },
     {
       "id": "beyond:hettie_3",
@@ -1428,7 +1476,10 @@
       "art": {
         "motif": "spiral",
         "hue": 140
-      }
+      },
+      "subtypes": [
+        "outlaw"
+      ]
     }
   ]
 }

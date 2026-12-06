@@ -41,7 +41,11 @@
       "art": {
         "motif": "spiral",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "yokai",
+        "beast"
+      ]
     },
     {
       "id": "beyond:will_o_wisp",
@@ -109,7 +113,10 @@
       "art": {
         "motif": "spiral",
         "hue": 30
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:nine_tailed_matron",
@@ -153,7 +160,10 @@
       "art": {
         "motif": "maw",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:fox_wedding_rain",
@@ -302,7 +312,10 @@
       "art": {
         "motif": "spiral",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:tsubaki_2",
@@ -353,7 +366,10 @@
       "art": {
         "motif": "spiral",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:tsubaki_3",
@@ -420,7 +436,10 @@
       "art": {
         "motif": "spiral",
         "hue": 25
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:tea_server",
@@ -436,7 +455,10 @@
       "art": {
         "motif": "spiral",
         "hue": 120
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:garden_sweeper",
@@ -464,7 +486,10 @@
       "art": {
         "motif": "spiral",
         "hue": 115
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:whisked_matcha",
@@ -520,7 +545,10 @@
         "motif": "spiral",
         "hue": 110
       },
-      "text": "When summoned: Heal your Nexus 3."
+      "text": "When summoned: Heal your Nexus 3.",
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:tea_house",
@@ -658,7 +686,10 @@
       "art": {
         "motif": "spiral",
         "hue": 115
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:hanae_2",
@@ -705,7 +736,10 @@
       "art": {
         "motif": "spiral",
         "hue": 115
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:hanae_3",
@@ -764,7 +798,10 @@
       "art": {
         "motif": "spiral",
         "hue": 115
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:seedling",
@@ -792,7 +829,10 @@
       "art": {
         "motif": "spiral",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:garden_apprentice",
@@ -808,7 +848,10 @@
       "art": {
         "motif": "spiral",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:careful_cut",
@@ -870,7 +913,10 @@
       "art": {
         "motif": "spiral",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:master_gardener",
@@ -887,7 +933,10 @@
       "art": {
         "motif": "spiral",
         "hue": 95
-      }
+      },
+      "subtypes": [
+        "yokai"
+      ]
     },
     {
       "id": "beyond:moss_garden",
@@ -1014,7 +1063,10 @@
       "art": {
         "motif": "spiral",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:kenzo_2",
@@ -1088,7 +1140,10 @@
       "art": {
         "motif": "spiral",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     },
     {
       "id": "beyond:kenzo_3",
@@ -1131,7 +1186,10 @@
       "art": {
         "motif": "spiral",
         "hue": 90
-      }
+      },
+      "subtypes": [
+        "samurai"
+      ]
     }
   ]
 }

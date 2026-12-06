@@ -1654,6 +1654,7 @@ func _clear_screen():
 
 # A new screen fades in over a fifth of a second. Battle refreshes (same screen) and Reduce motion do not fade.
 var _faded_screen = ""
+const SLIDE_IN = 44.0   # pixels a new screen slides in from
 func _fade_in():
 	if screen == _faded_screen:
 		return
@@ -1663,6 +1664,11 @@ func _fade_in():
 	screen_root.modulate.a = 0.0
 	var t = create_tween()
 	t.tween_property(screen_root, "modulate:a", 1.0, 0.2 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	# and slides in a little from the right, the way card roguelikes move between map, battle and rewards
+	# (PoC feel part 5); the screen always ends where its layout put it
+	var home = screen_root.position
+	screen_root.position = home + Vector2(SLIDE_IN, 0)
+	t.parallel().tween_property(screen_root, "position", home, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()

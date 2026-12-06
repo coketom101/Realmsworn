@@ -32,6 +32,7 @@ Ordered by impact on feel. Status in brackets.
 15. Shop and events: scene picture as the backdrop, deck behind a button.
 
 ## Menus
-16. Home screen with large picture tiles (Adventures, Champions, Cache, Quests).
-17. Champion select with large portraits, stars and level.
-18. Slide transitions between map, battle and rewards.
+16. Home screen with large picture tiles (Adventures, Champions, Cache, Quests). [part 5: CONTINUE/ADVENTURE, CHAMPIONS and
+    QUESTS tiles beside the menu list]
+17. Champion select with large portraits, stars and level. [done, part 5]
+18. Slide transitions between map, battle and rewards. [part 5: every screen slides in a little as it fades in]

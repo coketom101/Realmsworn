@@ -1787,3 +1787,13 @@ Thomas approved a large gameplay overhaul (spec and costs: Claude Doc "Realmswor
 - Measured (tests/suites/synergy_buckets.gd): Orla 68 of 90 offered cards fit her buckets (47 without the quota), about one Equipment card per offer; Tibbet shops 23 of 30 swarm-fitting cards; every base bucket fits 14-175 cards of the 495-card offer pool.
 - Checks: validate_content.py (CI) runs synergy_buckets.check(); pytest tests/test_synergies.py; the in-game validator accepts pack buckets and champion synergies (unknown ids refused).
 
+## PoC look and feel, part 5: menus (2026-12-06, thread "Match the Path of Champions look and feel")
+- Home screen: three picture tiles beside the menu list (MenuScreens.home_tiles_plan, pure data; _home_tiles builds
+  them as ArtTile): HomeTilePlay (CONTINUE with a saved run, else ADVENTURE, adventure picture), HomeTileChampions and
+  HomeTileQuests (claimable count). Existing pictures only, no new art.
+- Adventure champion choice: champions are tall portraits (src/ui/champion_portrait.gd, drawn in code): picture cut
+  around the face (face_rect), name band, six star pips, level badge or lock. Named Portrait_<id>, meta zoom_card opens
+  the full card. Portraits hold their own texture reference (the shared picture cache drops full-size pictures past
+  40, which drew white boxes) and load the "small" copy on a worker thread.
+- Screens slide in 44 px from the right while they fade in (main._fade_in, SLIDE_IN; follows battle speed).
+- Tests: tests/suites/poc_menu_feel.gd. scroll_check (phone, menu + adventure_pick) 0 problems; phone monkey clean.

@@ -23,6 +23,7 @@ const LocalScreen = preload("res://src/ui/local_screen.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
@@ -149,24 +150,8 @@ func show_menu():
 	var page = Control.new()
 	page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.screen_root.add_child(page)
-	# Fanned champion cards on the right
-	var fan = Control.new()
-	fan.position = Vector2(640, 150)
-	page.add_child(fan)
-	var champs = db().champions.keys()
-	champs.sort()
-	var shown = []
-	for id in champs:
-		var card = db().champions[id].get("card", "")
-		if db().cards.has(card) and shown.size() < 3:
-			shown.append([id, card])
-	var spots = [[Vector2(20, 70), -14.0], [Vector2(330, 70), 14.0], [Vector2(175, 20), 0.0]]
-	for i in range(shown.size()):
-		var w = ui._card_widget(fan, ui._card_info(shown[i][1]), "none", Vector2(220, 308), false,
-			show_champions.bind(shown[i][0]), "")
-		w.position = spots[i][0]
-		w.rotation_degrees = spots[i][1]
-		w.tooltip_text = "Open %s" % db().champions[shown[i][0]]["name"]
+	# Picture tiles on the right (PoC feel part 5): the adventure (or the run to continue), champions and quests
+	_home_tiles(page)
 	# Title block
 	var left = VBoxContainer.new()
 	left.position = Vector2(56, 28)
@@ -244,6 +229,54 @@ func show_menu():
 	cr.add_theme_color_override("font_color", UITheme.FAINT)
 	_pin_bottom(cr, 860)
 	ui.render_count += 1
+
+# The home screen's picture tiles: one big tile for playing (Continue when a run is saved) and two beside each
+# other under it, Champions and Quests. They go where the list beside them goes; the list stays the full menu.
+const HOME_TILE_X = 600
+func home_tiles_plan() -> Array:
+	var saved = ui.saves.load_run(ui.PROFILE)
+	var adv_id = ""
+	if saved != null and db().adventures.has(str(saved.get("adventure", ""))):
+		adv_id = str(saved["adventure"])
+	elif not db().adventures.is_empty():
+		var ids = db().adventures.keys()
+		ids.sort()
+		adv_id = "base:adv_ashen_road" if db().adventures.has("base:adv_ashen_road") else ids[0]
+	var champ_card = ""
+	if saved != null and db().cards.has(str(saved.get("champion", ""))):
+		champ_card = str(saved["champion"])
+	else:
+		var champs = db().champions.keys()
+		champs.sort()
+		for id in champs:
+			if db().cards.has(db().champions[id].get("card", "")) and prog().is_unlocked(id):
+				champ_card = db().champions[id]["card"]
+				break
+	var ready = ui.goals.claimable_count() if ui.goals != null else 0
+	return [
+		{"name": "HomeTilePlay", "title": "CONTINUE" if saved != null else "ADVENTURE",
+			"lines": ["Pick up your run where you left it"] if saved != null else ["Choose a road and a champion"],
+			"art": ArtFolder.find("adventures", adv_id) if adv_id != "" else "", "go": "continue" if saved != null else "adventures"},
+		{"name": "HomeTileChampions", "title": "CHAMPIONS", "lines": ["Levels, stars and relics"],
+			"art": db().art_file(champ_card) if champ_card != "" else "", "go": "champions"},
+		{"name": "HomeTileQuests", "title": "QUESTS", "lines": [("%d ready to claim" % ready) if ready > 0 else "Daily, weekly and monthly"],
+			"art": ArtFolder.find("backgrounds", "starweald"), "go": "quests"}]
+
+func _home_tiles(page):
+	var plan = home_tiles_plan()
+	var go = {"continue": ui.resume_adventure, "adventures": show_adventures, "champions": show_champions, "quests": show_quests}
+	var spots = [Rect2(HOME_TILE_X, 120, 560, 250), Rect2(HOME_TILE_X, 386, 272, 190), Rect2(HOME_TILE_X + 288, 386, 272, 190)]
+	for i in range(plan.size()):
+		var p = plan[i]
+		var tile = ArtTile.new()
+		tile.name = p["name"]
+		tile.setup(p["title"], p["lines"], p["art"])
+		tile.position = spots[i].position
+		tile.size = spots[i].size
+		tile.custom_minimum_size = spots[i].size
+		tile.pressed.connect(go[p["go"]])
+		tile.pressed.connect(ui._click)
+		page.add_child(tile)
 
 # Sits a footer control on the bottom edge of its parent, however tall the screen is (phones keep the bottom
 # edge clear of rounded corners, so the page is shorter there).
@@ -594,9 +627,13 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 		go = ui.start_adventure.bind(adv_id, first, -1, champ, curses)
 	elif double:
 		go = ui.start_mode.bind(mode_id, first, -1, champ, curses)
-	var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
+	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
+	w.name = "Portrait_" + champ.replace(":", "_")
+	w.set_meta("zoom_card", c["card"])
+	w.pressed.connect(go)
+	holder.add_child(w)
 	w.tooltip_text = (("Start as %s" % c["name"]) if why == "" else why) + "\n" + champion_summary(champ)
-	w.dim = why != ""
 	var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
 	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

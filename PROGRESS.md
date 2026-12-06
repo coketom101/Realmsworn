@@ -2645,3 +2645,15 @@ The gameplay overhaul release (everything from PR 135 to PR 167 except new champ
   old=<dir>` on the new version.
 - Sizes: phone art pack 81 MB (5,501 pictures; 0.40 had 42 MB), APK about 60 MB, desktop art 673 MB (the Windows zip
   grows to about 800 MB).
+
+
+## Realmsworn 2.0, astralab look part 1 (2026-12-06, thread "Rebuild the UI to match astralab")
+- Research notes and timings: docs/designs/astralab_ui_research.md (gap list doc linked there).
+- Shared style (src/ui/ui_theme.gd): navy title bar with a gold line, pale-rimmed panels, box buttons with gold
+  chosen rims (UITheme.choice_box), gold call-to-action button, dark fields, drawn pill toggles (switch_icon).
+- Menu pages use a navy starfield (Starfield mood "page"; main.ASTRAL_PAGES) instead of painted backdrops.
+- Play local (src/ui/local_screen.gd): centred column, MODE / STYLE bar, a panel per side with the chosen deck as a
+  wide banner (src/ui/deck_banner.gd: diagonal split of the deck's champion pictures, region badges drawn in
+  code), search, two-column deck tiles, START bar. Region badges are letters until we have region icons.
+- Cards library (src/ui/cards_screen.gd): group headings with counts, sizes 160-300, a Board frames toggle that
+  shows each unit's board tile under it, and a details panel on the right (card, other forms, keyword chips, facts).

@@ -183,7 +183,7 @@ func _side_panel(parent, side):
 	v.add_child(find)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size.y = 220
+	scroll.custom_minimum_size.y = 150   # the list shrinks first when the page has a message line or a short screen
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var grid = GridContainer.new()

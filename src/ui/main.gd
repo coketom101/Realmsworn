@@ -2955,10 +2955,10 @@ func _tutorial_panel():
 const VsIntro = preload("res://src/ui/vs_intro.gd")
 func _show_intro(info):
 	var v = VsIntro.new()
-	add_child(v)
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.size = size
+	v.size = size   # setup lays the halves out for this size, before the node has anchors
 	v.setup(self, info, game.first_attacker if game != null else 0)
+	add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.play()
 
 func _hover_shot():

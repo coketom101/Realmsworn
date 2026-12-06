@@ -37,7 +37,10 @@ func show():
 	ui._add_button(top, "Update", on_update).tooltip_text = "Replace an installed pack with the file (the old version is backed up)"
 	ui._add_button(top, "Import Astralab pack", on_import_astralab).tooltip_text = "Convert an Astralab .astrapack (cards, keywords, art and a deck list .txt from the same folder) into a pack with playable champions"
 	if note != "":
-		ui._add_label(page, note, 14, UITheme.GOLD)
+		var nl = ui._add_label(page, note, 14, UITheme.GOLD)
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nl.max_lines_visible = 2   # a long note never pushes the page off the screen
+		nl.tooltip_text = note
 	var cols = HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 14)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL

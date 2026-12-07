@@ -1,0 +1,381 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "beyond:foe_smoke_riders",
+   "name": "Smoke Riders",
+   "archetype": "raiders",
+   "style": "Drake Clans: riders and drakes of the fire mountains, quick in the air and proud on the ground",
+   "description": "Riders who dive out of the ash clouds and are gone again.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_smoke_riders"
+   ],
+   "cards": [
+    "beyond:fledgling_rider",
+    "beyond:fledgling_rider",
+    "beyond:fledgling_rider",
+    "beyond:ember_nursemaid",
+    "beyond:ember_nursemaid",
+    "beyond:ember_nursemaid",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:wyrmfang_spear",
+    "beyond:wyrmfang_spear",
+    "beyond:wyrmfang_spear",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "beyond:glittering_breath",
+    "beyond:glittering_breath",
+    "beyond:glittering_breath",
+    "beyond:saddled_drake",
+    "beyond:saddled_drake",
+    "beyond:saddled_drake",
+    "beyond:skyclaw_dive",
+    "beyond:big_sister_drake",
+    "beyond:old_bone_drake"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  },
+  {
+   "id": "beyond:foe_moot_champions",
+   "name": "The Moot Champions",
+   "archetype": "legion",
+   "style": "Drake Clans: riders and drakes of the fire mountains, quick in the air and proud on the ground",
+   "description": "Elite. Every clan sends its best to the Moot, and they fight as one.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_moot_champions"
+   ],
+   "cards": [
+    "beyond:ember_acolyte",
+    "beyond:ember_acolyte",
+    "beyond:ember_acolyte",
+    "beyond:clan_merchant",
+    "beyond:clan_merchant",
+    "beyond:clan_merchant",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:warhorn_of_the_clans",
+    "beyond:warhorn_of_the_clans",
+    "beyond:warhorn_of_the_clans",
+    "beyond:saddled_drake",
+    "beyond:saddled_drake",
+    "beyond:saddled_drake",
+    "beyond:armoured_wyrm",
+    "beyond:armoured_wyrm",
+    "beyond:big_sister_drake",
+    "beyond:big_sister_drake",
+    "beyond:hatchling_pack",
+    "beyond:hatchling_pack",
+    "beyond:old_bone_drake",
+    "beyond:old_bone_drake",
+    "beyond:ash_wyrm"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  },
+  {
+   "id": "beyond:foe_fire_eaters",
+   "name": "The Fire-Eaters",
+   "archetype": "pyre",
+   "style": "Hollow Carnival: performers, beasts and wind-up toys under the striped tents",
+   "description": "They drink lamp oil and breathe it back out at you.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_fire_eaters"
+   ],
+   "cards": [
+    "beyond:flick",
+    "beyond:flick",
+    "beyond:flick",
+    "beyond:springboard_tumbler",
+    "beyond:springboard_tumbler",
+    "beyond:springboard_tumbler",
+    "beyond:sword_swallower",
+    "beyond:sword_swallower",
+    "beyond:sword_swallower",
+    "beyond:tent_peg_urchin",
+    "beyond:tent_peg_urchin",
+    "beyond:tent_peg_urchin",
+    "beyond:torch_twirler",
+    "beyond:torch_twirler",
+    "beyond:wheel_spinner",
+    "beyond:wheel_spinner",
+    "beyond:wheel_spinner",
+    "beyond:brimstone_barker",
+    "beyond:dancing_bear",
+    "beyond:dancing_bear",
+    "beyond:the_last_card",
+    "beyond:the_last_card",
+    "beyond:sell_out_crowd",
+    "beyond:sell_out_crowd"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
+  },
+  {
+   "id": "beyond:foe_clockwork_band",
+   "name": "The Clockwork Band",
+   "archetype": "clockwork",
+   "style": "Hollow Carnival: performers, beasts and wind-up toys under the striped tents",
+   "description": "Elite. Tin soldiers who play the same march forever, and march to it.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_clockwork_band"
+   ],
+   "cards": [
+    "beyond:kindle",
+    "beyond:kindle",
+    "beyond:kindle",
+    "base:treasure_cache",
+    "base:treasure_cache",
+    "base:treasure_cache",
+    "beyond:porcelain_twins",
+    "beyond:porcelain_twins",
+    "beyond:porcelain_twins",
+    "beyond:tent_peg_urchin",
+    "beyond:tent_peg_urchin",
+    "beyond:tent_peg_urchin",
+    "beyond:brimstone_barker",
+    "beyond:brimstone_barker",
+    "beyond:dancing_bear",
+    "beyond:dancing_bear",
+    "beyond:sword_box_magician",
+    "beyond:sword_box_magician",
+    "beyond:toy_box",
+    "beyond:toy_box",
+    "beyond:sell_out_crowd",
+    "beyond:sell_out_crowd",
+    "base:trench_behemoth",
+    "base:trench_behemoth"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
+  },
+  {
+   "id": "beyond:foe_rooftop_snipers",
+   "name": "Rooftop Snipers",
+   "archetype": "hunters",
+   "style": "Neon Verge: street crews, drones and hacks that switch your units off",
+   "description": "Red dots on every wall, and the shots come from nowhere.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_rooftop_snipers"
+   ],
+   "cards": [
+    "beyond:code_injection",
+    "beyond:code_injection",
+    "beyond:code_injection",
+    "beyond:malware_kid",
+    "beyond:malware_kid",
+    "beyond:malware_kid",
+    "beyond:server_farm",
+    "beyond:server_farm",
+    "beyond:server_farm",
+    "beyond:watch_post",
+    "beyond:watch_post",
+    "beyond:watch_post",
+    "beyond:worm_drone",
+    "beyond:worm_drone",
+    "beyond:worm_drone",
+    "beyond:pandemic",
+    "beyond:pandemic",
+    "beyond:pandemic",
+    "beyond:ransomware",
+    "beyond:ransomware",
+    "beyond:ransomware",
+    "beyond:zombie_server",
+    "beyond:steel_juggernaut",
+    "beyond:mech_prototype"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_rogue_mainframe",
+   "name": "The Rogue Mainframe",
+   "archetype": "arcane",
+   "style": "Neon Verge: street crews, drones and hacks that switch your units off",
+   "description": "Elite. It runs the lights, the doors and now the fight.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "control",
+   "powers": [
+    "beyond:foe_rogue_mainframe"
+   ],
+   "cards": [
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:smash_and_dash",
+    "beyond:smash_and_dash",
+    "beyond:smash_and_dash",
+    "beyond:clinic_orderly",
+    "beyond:clinic_orderly",
+    "beyond:clinic_orderly",
+    "beyond:outbreak",
+    "beyond:outbreak",
+    "beyond:zombie_server",
+    "beyond:zombie_server",
+    "beyond:chrome_mercenary",
+    "beyond:chrome_mercenary",
+    "beyond:superfan_mob",
+    "beyond:heavy_sentinel",
+    "beyond:heavy_sentinel"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_thunder_herders",
+   "name": "Thunder Herders",
+   "archetype": "raiders",
+   "style": "Worldspine: giants, storm herds and titans that shake the ground when they walk",
+   "description": "They drive storm-goats down the mountain, and you are in the way.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_thunder_herders"
+   ],
+   "cards": [
+    "beyond:gale_runner",
+    "beyond:gale_runner",
+    "beyond:gale_runner",
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:titan_youngster",
+    "beyond:titan_youngster",
+    "beyond:titan_youngster",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:caldera",
+    "beyond:caldera",
+    "beyond:caldera",
+    "beyond:final_rivet",
+    "beyond:final_rivet",
+    "beyond:final_rivet",
+    "beyond:growing_guardian",
+    "beyond:colossus_frame",
+    "beyond:spine_titan"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
+  },
+  {
+   "id": "beyond:foe_quarry_giants",
+   "name": "The Quarry Giants",
+   "archetype": "bastion",
+   "style": "Worldspine: giants, storm herds and titans that shake the ground when they walk",
+   "description": "Elite. Giants who break the mountain into weapons.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "beyond:foe_quarry_giants"
+   ],
+   "cards": [
+    "beyond:crane_ox",
+    "beyond:crane_ox",
+    "beyond:crane_ox",
+    "beyond:rock_tosser",
+    "beyond:rock_tosser",
+    "beyond:rock_tosser",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:growing_guardian",
+    "beyond:growing_guardian",
+    "beyond:mountain_bellow",
+    "beyond:mountain_bellow",
+    "base:sunrise_vigil",
+    "base:sunrise_vigil",
+    "beyond:lava_titan",
+    "beyond:lava_titan",
+    "beyond:charging_titan",
+    "beyond:charging_titan",
+    "base:trench_behemoth",
+    "base:trench_behemoth"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
+  }
+ ]
+}

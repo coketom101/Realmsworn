@@ -410,6 +410,126 @@
       "regions": [
         "The Hollow Carnival"
       ]
+    },
+    {
+      "id": "beyond_drake_hatching",
+      "title": "The Hatching Season",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_drake_hatching"
+      ],
+      "regions": [
+        "The Drake Clans"
+      ]
+    },
+    {
+      "id": "beyond_nightmare_wyrm_moot",
+      "title": "Nightmare: The Wyrm Moot",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_nightmare_wyrm_moot"
+      ],
+      "regions": [
+        "The Drake Clans"
+      ]
+    },
+    {
+      "id": "beyond_carnival_matinee",
+      "title": "The Afternoon Matinee",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_carnival_matinee"
+      ],
+      "regions": [
+        "The Hollow Carnival"
+      ]
+    },
+    {
+      "id": "beyond_nightmare_last_show",
+      "title": "Nightmare: The Show That Never Ends",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_nightmare_last_show"
+      ],
+      "regions": [
+        "The Hollow Carnival"
+      ]
+    },
+    {
+      "id": "beyond_neon_night_market",
+      "title": "Night Market Run",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_neon_night_market"
+      ],
+      "regions": [
+        "Neon Verge"
+      ]
+    },
+    {
+      "id": "beyond_nightmare_system_crash",
+      "title": "Nightmare: System Crash",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_nightmare_system_crash"
+      ],
+      "regions": [
+        "Neon Verge"
+      ]
+    },
+    {
+      "id": "beyond_spine_foothills",
+      "title": "The Foothill Trek",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_spine_foothills"
+      ],
+      "regions": [
+        "The Worldspine"
+      ]
+    },
+    {
+      "id": "beyond_nightmare_titan_wake",
+      "title": "Nightmare: When the Mountains Walk",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_nightmare_titan_wake"
+      ],
+      "regions": [
+        "The Worldspine"
+      ]
     }
   ]
 }

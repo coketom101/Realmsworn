@@ -63,6 +63,11 @@ LONG_OK = {
     "expansion1:talisman": "the rarity roll is the whole card",
     "expansion1:power_the_table": "the rules of the Table (Jackpot and Bust) in one place",
     "expansion1:power_the_door": "lists the seven sigils and what marks each",
+    # Nightmare final bosses of tools/set_adventures2.py: three phases (Round Start, half and a quarter health).
+    "beyond:boss_voice_of_the_moot": "three boss phases",
+    "beyond:boss_endless_lullaby": "three boss phases",
+    "beyond:boss_every_copy_at_once": "three boss phases",
+    "beyond:boss_spine_awakens": "three boss phases",
 }
 # Hand-written shorter texts (R3): id -> {"old", "new"}. --fix puts "new" in only while the text is still "old", so a
 # batch script that redesigns a card is never overwritten with words for the old design.

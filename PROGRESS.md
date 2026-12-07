@@ -2957,3 +2957,18 @@ everywhere.
 - Check: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_notice_check.gd -- <out dir> <w> <h> [phone]`
   (a made-up newer release, no network; must print "NOTICE problems 0"). Run at 1280x800, 1422x800, 1778x800 phone
   and 1934x1080 phone: 0 problems.
+
+## Card weight and 3D card feel (2026-12-07)
+Thomas asked for cards that feel weighty and alive, studied from both games by observation (gap list:
+docs/designs/card_feel_gap_list.md).
+- Card weight (src/ui/card_weight.gd): a played unit lands as heavily as it costs. Four weights by mana cost
+  (0-2 light, 3-4 medium, 5-6 heavy, 7+ colossal; champions at least heavy) set the rise, hang, drop, squash,
+  screen shake, hit-stop, stone chips, shockwave, neighbour jolt, champion rays and the code-made thud
+  (Sound land_0..land_3, played at the impact through Juice.sound_times). BattleFx.snapshot keeps each unit's
+  printed cost; the "summon" step carries `weight`. Effects "full" only; shake/flash settings still apply.
+- Big spells: 5+ mana spells swell bigger and darken the table, 7+ also boom with a ring of light (CardWeight.heavy_cast).
+  Big hitters: attackers with Power 6+ (BattleFx.HEAVY_BLOW) charge harder and jolt the table.
+- 3D feel: a lifted hand card leans towards the pointer, its picture slides inside the frame, its foil follows the
+  pointer and a soft shadow falls below it (CardWidget._tilt_*; off with Reduce motion). A dragged card swings
+  the way it is pulled and carries a high shadow (aim_layer.gd _swing).
+- Tests: tests/suites/card_weight.gd. Clips: tools/anim_frames.gd -- <dir> full weight; tools/card_feel_shot.gd.

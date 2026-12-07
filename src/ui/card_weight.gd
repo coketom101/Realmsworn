@@ -1,0 +1,353 @@
+extends RefCounted
+# Card weight: a card lands on the table as heavily as it costs. A 1-mana unit drops in lightly; an 8-mana unit is
+# lifted high, hangs a moment while the table darkens, then slams down: the screen shakes, time stalls for a beat,
+# dust and stone chips fly, a shockwave runs along the row, the units beside it jolt, and the thud is deeper.
+# Champions always land at least as "heavy", with a gold flare.
+#
+# tier()/profile() are pure (tested in tests/suites/card_weight.gd); land() runs the drop on a card widget.
+# Everything is drawn in code (no pictures). Effects level "full" only (BattleFx calls land() only then);
+# BattleFx.shake/flashes switch the screen shake and the flashes off as before.
+
+const Motion = preload("res://src/ui/astral_motion.gd")
+
+const NAMES = ["light", "medium", "heavy", "colossal"]
+
+# Tiers by mana cost: 0-2 light, 3-4 medium, 5-6 heavy, 7+ colossal. Champions are at least heavy.
+static func tier(cost, champion = false) -> int:
+	var c = int(cost)
+	var t = 0 if c <= 2 else (1 if c <= 4 else (2 if c <= 6 else 3))
+	if champion:
+		t = max(t, 2)
+	return t
+
+# How a card of this tier lands. lift: px it starts above its place (towards you); grow: the scale it starts at;
+# hang: seconds it hovers before the drop; drop: seconds of the fall; quake: screen shake px; dust: size of the dust
+# ring; chips: stone chips flung out; wave: a shockwave runs along the row; jolt: degrees the neighbours rock;
+# stop: hit-stop seconds at the impact; dim: how dark the table goes while it hangs; squash: the landing squash.
+const PROFILES = [
+	{"lift": 46.0, "grow": 1.32, "hang": 0.0, "drop": 0.26, "quake": 2.0, "dust": 1.0, "chips": 0, "wave": false, "jolt": 0.0, "stop": 0.0, "dim": 0.0, "squash": 0.05},
+	{"lift": 64.0, "grow": 1.42, "hang": 0.06, "drop": 0.3, "quake": 4.0, "dust": 1.25, "chips": 6, "wave": false, "jolt": 1.5, "stop": 0.0, "dim": 0.0, "squash": 0.07},
+	{"lift": 86.0, "grow": 1.58, "hang": 0.14, "drop": 0.3, "quake": 7.0, "dust": 1.55, "chips": 12, "wave": true, "jolt": 3.0, "stop": 0.05, "dim": 0.12, "squash": 0.1},
+	{"lift": 112.0, "grow": 1.78, "hang": 0.24, "drop": 0.3, "quake": 11.0, "dust": 1.95, "chips": 20, "wave": true, "jolt": 5.0, "stop": 0.09, "dim": 0.24, "squash": 0.13},
+]
+
+static func profile(t) -> Dictionary:
+	return PROFILES[clamp(int(t), 0, PROFILES.size() - 1)]
+
+const RISE = 0.16   # seconds a played card takes to rise from your hand (or fade in) to where it hangs
+
+# Seconds from the start of the landing to the impact.
+static func impact_time(t) -> float:
+	var p = profile(t)
+	return RISE + float(p["hang"]) + float(p["drop"])
+
+# Seconds the whole landing takes (impact plus the settle and the dust).
+static func land_time(t) -> float:
+	return impact_time(t) + 0.4
+
+# The thud at the impact: deeper and longer the heavier the card.
+static func sound_of(t) -> String:
+	return "land_%d" % clamp(int(t), 0, 3)
+
+# ---------- play side ----------
+
+# Drops widget w onto its place. side 0 = yours (it comes from below), 1 = the enemy's (from above).
+# start: the global rect it comes from (your hand card), or Rect2() to drop from straight above its place.
+# neighbours: the other unit widgets on that side (they jolt as it lands). Returns nothing; tweens own everything.
+static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], champion = false):
+	if not is_instance_valid(w) or not w.is_inside_tree():
+		return   # tweens need the scene tree (tests and tools outside it just show the card where it is)
+	var p = profile(t)
+	var home = w.position
+	var dir = 1.0 if side == 0 else -1.0
+	var g = float(p["grow"])
+	var hang = float(p["hang"])
+	var drop = float(p["drop"])
+	# where it hangs: just off its slot towards its owner, big (lifted towards you); the scale and the shadow say
+	# how high it is
+	var peak = home + Vector2(0, float(p["lift"]) * 0.35 * dir)
+	var from_hand = start.size.x > 0
+	# from your hand it rises out of the hand card's place; otherwise it fades in at the hang point
+	var a0 = home + (start.get_center() - w.global_position) if from_hand else peak   # (a centre when from_hand)
+	var s0 = clamp(start.size.x / max(1.0, w.size.x), 0.6, 1.6) if from_hand else g
+	var shadow = Shadow.new()
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shadow.show_behind_parent = true
+	shadow.height = 1.0
+	shadow.modulate.a = 0.0
+	w.add_child(shadow)
+	w.modulate.a = 0.0
+	w.z_index = 6
+	var wob = 0.0 if int(t) == 0 else (1.5 if int(t) < 3 else 2.5)
+	var power = 2.0 if int(t) <= 0 else (3.0 if int(t) == 1 else 4.5)   # the heavier, the more sudden the fall
+	# one driver for the whole flight, so the card's size and pivot are read every frame (a new card may be laid out
+	# after this is called): RISE to the hang point, HANG (a slow turn and bob), then DROP onto the slot
+	var pre = RISE + hang
+	var apply = func(k):
+		if not is_instance_valid(w):
+			return
+		var sec = k * (pre + drop)
+		w.pivot_offset = w.size / 2
+		shadow.size = w.size
+		var pos = home
+		var sc = 1.0
+		var rot = 0.0
+		var hgt = 1.0
+		if sec < RISE:
+			var e = Motion.curve_at(sec / RISE, Motion.HOVER)
+			pos = peak
+			if from_hand:
+				# a0 is where the hand card's centre was: arc from there to the hang point (centres, then back to corners)
+				var pk = peak + w.size / 2
+				var ctrl = (a0 + pk) / 2.0 + Vector2(0, -50.0 * dir)
+				pos = a0.lerp(ctrl, e).lerp(ctrl.lerp(pk, e), e) - w.size / 2
+			sc = lerp(s0, g, e)
+		elif sec < pre:
+			var u = (sec - RISE) / max(0.001, hang)
+			pos = peak + Vector2(0, -6.0 * dir * sin(PI * u))
+			sc = g
+			rot = wob * sin(PI * u)
+		else:
+			var u = clamp((sec - pre) / drop, 0.0, 1.0)
+			var e = pow(u, power)
+			pos = peak.lerp(home, e)
+			sc = lerp(g, 1.0, e)
+			hgt = 1.0 - e
+		w.position = pos
+		w.scale = Vector2.ONE * sc
+		w.rotation_degrees = rot
+		shadow.height = hgt
+	apply.call(0.0)
+	var tw = fx._tween(w)
+	tw.tween_interval(at)
+	tw.tween_property(w, "modulate:a", 1.0, 0.08)
+	tw.parallel().tween_property(shadow, "modulate:a", 1.0, 0.12)
+	tw.parallel().tween_method(apply, 0.0, 1.0, pre + drop)
+	if hang > 0.0 and float(p["dim"]) > 0.0 and fx.flashes:
+		# the table holds its breath while a big card hangs
+		_dim(fx, layer, at + 0.08, pre + drop - 0.08, float(p["dim"]))
+	tw.tween_callback(func():
+		if not is_instance_valid(w):
+			return
+		w.z_index = 0
+		if is_instance_valid(layer):
+			_impact(fx, layer, w, side, t, neighbours, champion))
+	var sq = float(p["squash"])
+	tw.tween_property(w, "scale", Vector2(1.0 + sq, 1.0 - sq), 0.05)
+	tw.tween_property(w, "scale", Vector2.ONE, 0.16 + 0.04 * int(t)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(shadow, "modulate:a", 0.0, 0.2)
+	tw.tween_callback(shadow.queue_free)
+
+# A dear spell (heavy or colossal) shown in the middle of the table: it swells a little bigger than a cheap one,
+# the table darkens under it, and a colossal one shakes the table with a deep boom and a ring of light behind it.
+static func heavy_cast(fx, layer, card, t, at, sfx = Callable()):
+	if not is_instance_valid(card) or not card.is_inside_tree():
+		return
+	var grow = 1.0 + 0.06 * (int(t) - 1)
+	var tw = fx._tween(card)
+	tw.tween_interval(at + 0.22)
+	tw.tween_property(card, "scale", Vector2.ONE * grow, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if fx.flashes:
+		_dim(fx, layer, at, 0.75, 0.14 * (int(t) - 1))
+	if int(t) >= 3:
+		var t0 = fx._tween(card)
+		t0.tween_interval(at + 0.22)
+		t0.tween_callback(func():
+			if not is_instance_valid(card) or not is_instance_valid(layer):
+				return
+			var rc = card.get_global_rect().get_center()
+			if fx.flashes:
+				fx._rays(layer, rc, card.size.x * 2.6, 0.0, 0.6)
+				_wave(fx, layer, rc, card.size.x * 2.2, Color(0.8, 0.85, 1.0))
+			fx._quake(layer.get_parent(), 6.0, 0.0)
+			if sfx.is_valid():
+				sfx.call("vs_impact"))
+
+# Units resting in a back row breathe: their slot swells and settles very slightly, each on its own beat, the
+# heavier ones slower and deeper. It runs from the clock, so a redraw after a move does not restart the breath, and
+# it only moves the slot's transform (no card redraws), so it costs almost nothing per frame.
+const BREATH_PERIOD = 3.4   # seconds for a light unit; + 0.5 s for each weight tier
+const BREATH_DEPTH = 0.008  # scale swing for a light unit; + 0.003 for each tier
+
+static func breath_at(time: float, uid: int, t: int) -> float:
+	var period = BREATH_PERIOD + 0.5 * t
+	var phase = fmod(float(uid) * 0.618, 1.0)
+	return 1.0 + (BREATH_DEPTH + 0.003 * t) * (0.5 - 0.5 * cos(TAU * (time / period + phase)))
+
+static func breathe(slot, uid: int, t: int):
+	if not is_instance_valid(slot) or not slot.is_inside_tree():
+		return
+	slot.pivot_offset = slot.size / 2
+	var tw = slot.create_tween().set_loops()
+	tw.tween_method(func(_k):
+		if is_instance_valid(slot):
+			slot.pivot_offset = slot.size / 2
+			slot.scale = Vector2.ONE * breath_at(Time.get_ticks_msec() / 1000.0, uid, t), 0.0, 1.0, 1.0)
+
+# Everything that happens the moment it hits the table.
+static func _impact(fx, layer, w, side, t, neighbours, champion):
+	var p = profile(t)
+	var r = w.get_global_rect()
+	var foot = r.get_center() + Vector2(0, r.size.y * 0.3 * (1 if side == 0 else -1))
+	var tint = Color(0.75, 0.82, 1.0) if side == 0 else Color(1.0, 0.72, 0.6)
+	if champion:
+		tint = Color(1.0, 0.85, 0.45)
+	fx._burst(layer, foot, tint, 0.0, float(p["dust"]), fx.LAND_BURST + 0.08 * int(t))
+	fx._quake(layer.get_parent(), float(p["quake"]), 0.0)
+	if float(p["stop"]) > 0.0 and fx.shake:
+		fx._hit_stop(layer, 0.0, 0.08, float(p["stop"]))
+	if fx.flashes:
+		if int(p["chips"]) > 0:
+			_chips(fx, layer, foot, int(p["chips"]), tint, int(t), side)
+		if p["wave"]:
+			_wave(fx, layer, Vector2(r.get_center().x, foot.y), r.size.x * (1.6 + 0.5 * int(t)), tint)
+		if int(t) >= 3:
+			_flash(fx, layer, 0.16)
+		if champion:
+			fx._rays(layer, r.get_center(), r.size.x * 2.4, 0.0, 0.55)
+	var jolt = float(p["jolt"])
+	if jolt > 0.0 and fx.shake:
+		for n in neighbours:
+			if not is_instance_valid(n) or n == w:
+				continue
+			var away = 1.0 if n.get_global_rect().get_center().x > r.get_center().x else -1.0
+			var near = clamp(1.0 - abs(n.get_global_rect().get_center().x - r.get_center().x) / 600.0, 0.3, 1.0)
+			n.pivot_offset = Vector2(n.size.x / 2, n.size.y if side == 0 else 0.0)
+			var nt = fx._tween(n)
+			nt.tween_property(n, "rotation_degrees", jolt * away * near, 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			nt.tween_property(n, "rotation_degrees", -jolt * away * near * 0.4, 0.1)
+			nt.tween_property(n, "rotation_degrees", 0.0, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+# The table darkens a little while a big card hangs (it lifts as the card lands).
+static func _dim(fx, layer, at, length, amount):
+	var d = ColorRect.new()
+	d.color = Color(0.0, 0.0, 0.03, 1.0)
+	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d.set_anchors_preset(Control.PRESET_FULL_RECT)
+	d.modulate.a = 0.0
+	d.z_index = -1
+	layer.add_child(d)
+	layer.move_child(d, 0)
+	var tw = fx._tween(d)
+	tw.tween_interval(at)
+	tw.tween_property(d, "modulate:a", amount, length * 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(length * 0.4)
+	tw.tween_property(d, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(d.queue_free)
+
+# A white flash over the whole table for the biggest landings.
+static func _flash(fx, layer, amount):
+	var d = ColorRect.new()
+	d.color = Color(1.0, 0.97, 0.9, 1.0)
+	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d.set_anchors_preset(Control.PRESET_FULL_RECT)
+	d.modulate.a = amount
+	layer.add_child(d)
+	var tw = fx._tween(d)
+	tw.tween_property(d, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(d.queue_free)
+
+static func _chips(fx, layer, at_pos, n, tint, t, side):
+	var c = Chips.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = Vector2(4, 4)
+	c.position = at_pos - layer.get_global_rect().position
+	c.tint = tint
+	c.count = n
+	c.reach = 70.0 + 26.0 * t
+	c.up = -1.0 if side == 0 else 1.0
+	c.seed_from(hash(at_pos))
+	layer.add_child(c)
+	var tw = fx._tween(c)
+	tw.tween_property(c, "k", 1.0, 0.55 + 0.08 * t)
+	tw.tween_callback(c.queue_free)
+
+static func _wave(fx, layer, at_pos, reach, tint):
+	var wv = Wave.new()
+	wv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wv.size = Vector2(4, 4)
+	wv.position = at_pos - layer.get_global_rect().position
+	wv.reach = reach
+	wv.tint = tint
+	layer.add_child(wv)
+	var tw = fx._tween(wv)
+	tw.tween_property(wv, "k", 1.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(wv.queue_free)
+
+# Stone chips and sparks flung out from the impact, falling back under gravity and fading.
+class Chips extends Control:
+	var tint = Color.WHITE
+	var count = 8
+	var reach = 80.0
+	var up = -1.0
+	var parts = []
+	var k = 0.0:
+		set(v):
+			k = v
+			queue_redraw()
+
+	func seed_from(h):
+		var rng = RandomNumberGenerator.new()
+		rng.seed = h
+		parts = []
+		for i in range(count):
+			var a = lerp(-PI * 0.95, -PI * 0.05, rng.randf())   # a fan pointing away from the table edge
+			parts.append({"v": Vector2(cos(a), sin(a) * up * -1.0) * rng.randf_range(0.5, 1.0), "s": rng.randf_range(2.5, 6.0),
+				"spin": rng.randf_range(-6.0, 6.0), "stone": rng.randf() < 0.6})
+
+	func _draw():
+		var fade = 1.0 - k
+		for p in parts:
+			var d = p["v"] * reach * k + Vector2(0, -up * 90.0 * k * k)   # thrown out, then falling back
+			var s = p["s"] * (1.0 - 0.4 * k)
+			var rot = p["spin"] * k
+			var col = Color(0.86, 0.8, 0.7, fade) if p["stone"] else Color(tint.lightened(0.45), fade)
+			var pts = PackedVector2Array()
+			for j in range(3):
+				var a = rot + TAU * j / 3.0
+				pts.append(d + Vector2(cos(a), sin(a)) * s)
+			draw_colored_polygon(pts, col)
+
+# A flat ring of force running out along the table from under the card.
+class Wave extends Control:
+	var reach = 200.0
+	var tint = Color.WHITE
+	var k = 0.0:
+		set(v):
+			k = v
+			queue_redraw()
+
+	func _draw():
+		var r = reach * (0.2 + 0.8 * k)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.26))
+		draw_arc(Vector2.ZERO, r, 0, TAU, 48, Color(tint, 0.55 * (1.0 - k)), 6.0 * (1.0 - k) + 1.5, true)
+		draw_arc(Vector2.ZERO, r * 0.82, 0, TAU, 48, Color(1, 1, 1, 0.25 * (1.0 - k)), 2.0, true)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+# A soft shadow under a card that is lifted off the table: the higher (height 0..1), the further it falls below
+# the card, the bigger, softer and fainter it is. Drawn behind its card (show_behind_parent).
+class Shadow extends Control:
+	var height = 0.0:
+		set(v):
+			height = v
+			queue_redraw()
+	var _box = null
+	var lean = 0.0:    # -1..1: a tilted card throws its shadow a little to one side
+		set(v):
+			lean = v
+			queue_redraw()
+
+	func _draw():
+		var off = Vector2(6.0 + 10.0 * lean, 10.0) + Vector2(18.0, 34.0) * height
+		var spread = 4.0 + 18.0 * height
+		var alpha = 0.5 - 0.28 * height
+		var base = Rect2(Vector2.ZERO, size)
+		if _box == null:
+			_box = StyleBoxFlat.new()   # one box, recoloured per layer (no allocations while it animates)
+		for i in range(5):
+			var g = spread * (1.0 - i / 5.0)
+			var r = base.grow(g)
+			r.position += off
+			_box.bg_color = Color(0, 0, 0, alpha / 5.0)
+			_box.set_corner_radius_all(int(10 + g))
+			draw_style_box(_box, r)

@@ -17,6 +17,7 @@ const Modes = preload("res://src/adventure/modes.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const CardWeight = preload("res://src/ui/card_weight.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
@@ -3760,6 +3761,9 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false):
 	target_widgets[u["uid"]] = w
 	if side == ME:
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
+	if not lane and effects_level() == "full" and not UITheme.reduced_motion and is_inside_tree():
+		var data = db.cards.get(db.base_of(u["card"]), {})
+		CardWeight.breathe(slot, int(u["uid"]), CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))
 	return slot
 
 # Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the
@@ -4824,6 +4828,24 @@ func fx_demo_step(n):
 			game.players[FOE]["mana"] = 10
 			game.priority = FOE
 			game.apply({"type": "play", "player": FOE, "index": 0})
+			_refresh()
+		20, 21, 22, 23:
+			# card weight: a 1-mana, a 5-mana and a 9-mana unit, then the enemy's 8-mana unit (card_weight.gd)
+			var ids = {20: "base:wisp", 21: "base:gorebull", 22: "base:barrowback_titan", 23: "base:frost_colossus"}
+			var p = FOE if n == 23 else ME
+			game.players[p]["hand"] = [ids[n]]
+			game.players[p]["mana"] = 10
+			game.priority = p
+			if p == ME:
+				_do({"type": "play", "player": ME, "index": 0})
+			else:
+				game.apply({"type": "play", "player": FOE, "index": 0})
+				_refresh()
+		24:
+			# drawing a champion: the deck gives as the card leaves, a gold flare as it lands in the hand
+			game.players[ME]["deck"].push_front("base:kael")
+			game.draw_card(ME)
+			game._resolve_events()
 			_refresh()
 		19:
 			# "fx_combat" with a huge first attacker: its blocker is overkilled and thrown off the table

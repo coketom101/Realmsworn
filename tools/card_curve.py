@@ -327,6 +327,15 @@ class Scorer:
         # Astralab court words (tools/astralab_court.py).
         if op == "discard":
             return 1.8 * self.amount(e.get("amount", 1), notes) * cond if e.get("side") == "enemy" else 0.0
+        # The Hollow Carnival (2026-12-07): Pop balloons, Wind-up Toys, Fortunes (hex cards with their own effects).
+        if op == "balloon":
+            per = 3.0 if e.get("target") else 1.5       # a 1|1 Ephemeral chump; a copy also replays a When summoned
+            return per * self.amount(e.get("count", 1), notes) * self.target_mult(t) * cond
+        if op == "transform" and "max_power" in e:
+            return 5.0 * (self.target_mult(t) if t in MANY else 1.0) * cond   # a small enemy becomes a 1|1 for good
+        if op == "shuffle_into_deck" and e.get("side") == "enemy" and str(e.get("card", "")).startswith("beyond:fortune_"):
+            sub = self.db.cards[e["card"]]
+            return max(1.2, 0.8 * self.effects(sub.get("effects", []), notes, depth + 1)) * self.amount(e.get("count", 1), notes) * cond
         if op == "shuffle_into_deck" and e.get("side") == "enemy":
             return 1.2 * self.amount(e.get("count", 1), notes) * cond     # a Hex: 2 to their Nexus, some time later
         if op == "steal_unit" and e.get("until"):

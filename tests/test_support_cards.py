@@ -14,7 +14,8 @@ def test_every_champion_has_four_support_cards():
     for c in db.cards.values():
         if c.get("support_of"):
             count[c["support_of"]] = count.get(c["support_of"], 0) + 1
-    wrong = {cid: count.get(cid, 0) for cid in sp.all_champions() if count.get(cid, 0) != 4}
+    # Four each, or eight for champions built after Thomas asked for eight (2026-12-07, Hollow Carnival and later).
+    wrong = {cid: count.get(cid, 0) for cid in sp.all_champions() if count.get(cid, 0) not in (4, 8)}
     assert not wrong, "champions without exactly four support cards: %s" % wrong
 
 

@@ -722,6 +722,126 @@
    "text": "More eyes in the dark than it seems."
   },
   {
+   "id": "beyond:mark_moxie",
+   "name": "Mark of the Wagon",
+   "champion": "beyond:champ_moxie",
+   "power": "beyond:power_mark_moxie",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every face in the crowd has a balloon waiting."
+  },
+  {
+   "id": "beyond:mark_corvo",
+   "name": "Mark of the Ring",
+   "champion": "beyond:champ_corvo",
+   "power": "beyond:power_mark_corvo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everyone gets one night in the light."
+  },
+  {
+   "id": "beyond:mark_zell",
+   "name": "Mark of the Crystal",
+   "champion": "beyond:champ_zell",
+   "power": "beyond:power_mark_zell",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It was always going to happen."
+  },
+  {
+   "id": "beyond:mark_otto",
+   "name": "Mark of the Iron Bar",
+   "champion": "beyond:champ_otto",
+   "power": "beyond:power_mark_otto",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Bend, never break."
+  },
+  {
+   "id": "beyond:mark_vesper",
+   "name": "Mark of the Wheel",
+   "champion": "beyond:champ_vesper",
+   "power": "beyond:power_mark_vesper",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Round and round it goes."
+  },
+  {
+   "id": "beyond:mark_mirthmaker",
+   "name": "Mark of the Tin Heart",
+   "champion": "beyond:champ_mirthmaker",
+   "power": "beyond:power_mark_mirthmaker",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every toy needs a heart that ticks."
+  },
+  {
+   "id": "beyond:mark_tilda",
+   "name": "Mark of the Trapeze",
+   "champion": "beyond:champ_tilda",
+   "power": "beyond:power_mark_tilda",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Never look down."
+  },
+  {
+   "id": "beyond:mark_barnaby",
+   "name": "Mark of the Feeding Bell",
+   "champion": "beyond:champ_barnaby",
+   "power": "beyond:power_mark_barnaby",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "They know the sound of supper."
+  },
+  {
+   "id": "beyond:mark_calliope",
+   "name": "Mark of the Lullaby",
+   "champion": "beyond:champ_calliope",
+   "power": "beyond:power_mark_calliope",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Close your eyes."
+  },
+  {
+   "id": "beyond:mark_gutterlamp",
+   "name": "Mark of the Ember Throat",
+   "champion": "beyond:champ_gutterlamp",
+   "power": "beyond:power_mark_gutterlamp",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A penny a show, and the fire is free."
+  },
+  {
    "id": "beyond:mark_ixa_6",
    "name": "Mark of the Singing Spires",
    "champion": "beyond:champ_ixa",
@@ -1440,6 +1560,126 @@
     "gemstones": 150
    },
    "text": "The sun dies every night. It always comes back."
+  },
+  {
+   "id": "beyond:mark_moxie_6",
+   "name": "Mark of the Thousand Strings",
+   "champion": "beyond:champ_moxie",
+   "power": "beyond:power_mark_moxie_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Hold on tight."
+  },
+  {
+   "id": "beyond:mark_corvo_6",
+   "name": "Mark of the Sell-Out Show",
+   "champion": "beyond:champ_corvo",
+   "power": "beyond:power_mark_corvo_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Not a seat left in the house."
+  },
+  {
+   "id": "beyond:mark_zell_6",
+   "name": "Mark of the Final Card",
+   "champion": "beyond:champ_zell",
+   "power": "beyond:power_mark_zell_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "There is always one more card."
+  },
+  {
+   "id": "beyond:mark_otto_6",
+   "name": "Mark of the Unbent",
+   "champion": "beyond:champ_otto",
+   "power": "beyond:power_mark_otto_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He has never once been hurt."
+  },
+  {
+   "id": "beyond:mark_vesper_6",
+   "name": "Mark of Thirteen Blades",
+   "champion": "beyond:champ_vesper",
+   "power": "beyond:power_mark_vesper_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She has never missed."
+  },
+  {
+   "id": "beyond:mark_mirthmaker_6",
+   "name": "Mark of the Toymaker",
+   "champion": "beyond:champ_mirthmaker",
+   "power": "beyond:power_mark_mirthmaker_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything is a toy if you hold it right."
+  },
+  {
+   "id": "beyond:mark_tilda_6",
+   "name": "Mark of the Double Somersault",
+   "champion": "beyond:champ_tilda",
+   "power": "beyond:power_mark_tilda_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Twice as high, twice as fast."
+  },
+  {
+   "id": "beyond:mark_barnaby_6",
+   "name": "Mark of the Open Gate",
+   "champion": "beyond:champ_barnaby",
+   "power": "beyond:power_mark_barnaby_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He unlocks the doors and steps aside."
+  },
+  {
+   "id": "beyond:mark_calliope_6",
+   "name": "Mark of the Long Sleep",
+   "champion": "beyond:champ_calliope",
+   "power": "beyond:power_mark_calliope_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nobody hears the end of it."
+  },
+  {
+   "id": "beyond:mark_gutterlamp_6",
+   "name": "Mark of the Dragon's Breath",
+   "champion": "beyond:champ_gutterlamp",
+   "power": "beyond:power_mark_gutterlamp_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The sky goes orange."
   }
  ]
 }

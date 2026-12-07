@@ -2873,6 +2873,394 @@
         "at_least": 6,
         "times": 2
       }
+    },
+    {
+      "id": "beyond:item_helium_charm",
+      "name": "Helium Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Balloon of me.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_moxie"
+      ]
+    },
+    {
+      "id": "beyond:item_ringmasters_cane",
+      "name": "Ringmaster's Cane",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Round Start: Summon a Balloon and grant the centre ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon"
+            },
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_corvo"
+      ]
+    },
+    {
+      "id": "beyond:item_fortune_beads",
+      "name": "Fortune Beads",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Plant a random Fortune in the top 3 of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 3
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_zell"
+      ]
+    },
+    {
+      "id": "beyond:item_iron_belt_buckle",
+      "name": "Iron Belt Buckle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2. When I attack or block: My Power rises to my Health this round.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "max": [
+                  0,
+                  {
+                    "sub": [
+                      {
+                        "stat": "health",
+                        "of": "self"
+                      },
+                      {
+                        "stat": "power",
+                        "of": "self"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "max": [
+                  0,
+                  {
+                    "sub": [
+                      {
+                        "stat": "health",
+                        "of": "self"
+                      },
+                      {
+                        "stat": "power",
+                        "of": "self"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_otto"
+      ]
+    },
+    {
+      "id": "beyond:item_throwing_glove",
+      "name": "Throwing Glove",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When you cast your second spell in a round: Deal 2 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_vesper"
+      ]
+    },
+    {
+      "id": "beyond:item_brass_wind_up_key",
+      "name": "Brass Wind-up Key",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Turn the weakest enemy with 1 or less Power into a Wind-up Toy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 1
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_mirthmaker"
+      ]
+    },
+    {
+      "id": "beyond:item_spangled_wristbands",
+      "name": "Spangled Wristbands",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: I strike twice this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "double_attack",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_tilda"
+      ]
+    },
+    {
+      "id": "beyond:item_feeding_bell",
+      "name": "Feeding Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "landmarks",
+      "text": "When summoned: Advance your cages by 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "ally_countdown",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_barnaby"
+      ]
+    },
+    {
+      "id": "beyond:item_organ_stop",
+      "name": "Organ Stop",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Stun the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_calliope"
+      ]
+    },
+    {
+      "id": "beyond:item_fire_eaters_torch",
+      "name": "Fire-Eater's Torch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When you cast a spell, grant me +1|+0 this round and deal 1 to the enemy Nexus (once a round).",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champions": [
+        "beyond:champ_gutterlamp"
+      ]
     }
   ]
 }

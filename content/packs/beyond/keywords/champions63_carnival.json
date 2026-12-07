@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:pop",
+      "name": "Pop",
+      "text": "When summoned: Summon a Balloon of me. When it pops, my When summoned effect happens again.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "beyond:spotlight",
+      "name": "Spotlight",
+      "text": "Round Start: Grant the ally in the centre of your board +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "halo"
+    },
+    {
+      "id": "beyond:tarot",
+      "name": "Tarot",
+      "text": "When summoned: Plant a random Fortune in the enemy deck. It comes true when they draw it.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 8
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "runes"
+    },
+    {
+      "id": "beyond:strongman",
+      "name": "Strongman",
+      "text": "When I attack or block: My Power rises to my Health this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "max": [
+                  0,
+                  {
+                    "sub": [
+                      {
+                        "stat": "health",
+                        "of": "self"
+                      },
+                      {
+                        "stat": "power",
+                        "of": "self"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lifts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "max": [
+                  0,
+                  {
+                    "sub": [
+                      {
+                        "stat": "health",
+                        "of": "self"
+                      },
+                      {
+                        "stat": "power",
+                        "of": "self"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lifts",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "stone"
+    },
+    {
+      "id": "beyond:knives",
+      "name": "Knives",
+      "text": "When you cast your 2nd, 4th or 6th spell in a round: Deal 2 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "knives",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "counter": "spells_cast_round"
+                  },
+                  2
+                ]
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "streaks"
+    },
+    {
+      "id": "beyond:clockwork",
+      "name": "Clockwork",
+      "text": "When summoned: Turn the weakest enemy with 2 or less Power into a Wind-up Toy (1|1, no abilities) for good.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 2
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 2
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.9,
+      "board_fx": "runes"
+    },
+    {
+      "id": "beyond:leap",
+      "name": "Leap",
+      "text": "When I attack: I strike twice this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "double_attack",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "leaps",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "wind"
+    },
+    {
+      "id": "beyond:caged",
+      "name": "Caged",
+      "text": "A cage with a Countdown. When it ends, the beast inside breaks free onto the board.",
+      "ai_value": 0.4,
+      "board_fx": "chains"
+    },
+    {
+      "id": "beyond:tamer",
+      "name": "Tamer",
+      "text": "When you summon a beast, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "gilded_thin"
+    },
+    {
+      "id": "beyond:asleep",
+      "name": "Asleep",
+      "text": "Round Start: I'm Stunned. I wake when I take damage, or by chance at Round End (1 in 3).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "self"
+            }
+          ]
+        },
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "beyond:asleep"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "beyond:asleep"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "chance",
+              "percent": 33
+            }
+          ]
+        }
+      ],
+      "ai_value": -1.0,
+      "board_fx": "mist",
+      "harmful": true
+    },
+    {
+      "id": "beyond:lullaby",
+      "name": "Lullaby",
+      "text": "When summoned: Put a random enemy to Sleep (it's Stunned now and each Round Start until it wakes).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "spectral"
+    },
+    {
+      "id": "beyond:swallow",
+      "name": "Swallow",
+      "text": "Stacking. When you cast a spell, I gain 1 Swallow. Round End: I spend all my Swallow to deal that much to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "self",
+              "keyword": "beyond:swallow",
+              "effects": [
+                {
+                  "op": "damage",
+                  "target": "enemy_nexus",
+                  "amount": {
+                    "spent": true
+                  }
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "swallowed",
+                  "amount": {
+                    "spent": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 0.7,
+      "board_fx": "embers"
+    }
+  ]
+}

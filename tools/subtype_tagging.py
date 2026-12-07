@@ -44,6 +44,10 @@ PACK_SUBTYPES = {
         ("phantom", "Phantom", "Phantoms", ["The Gaslit Veil"], "Ghosts, dolls and the things that walk the Veil at night."),
         ("mummy", "Mummy", "Mummies", ["The Gilded Necropolis"], "The wrapped dead of the Necropolis and those who serve them."),
         ("sentinel", "Sentinel", "Sentinels", ["The Gilded Necropolis"], "Statues, sphinxes and colossi that guard the tombs."),
+        # The Hollow Carnival (2026-12-07, tools/champions63/carnival_*_extras.py)
+        ("performer", "Performer", "Performers", ["The Hollow Carnival"], "Acts of the Hollow Carnival who never stop performing."),
+        ("balloon", "Balloon", "Balloons", ["The Hollow Carnival"], "Paper balloons of the carnival. They pop, and what they copy happens again."),
+        ("toy", "Toy", "Toys", ["The Hollow Carnival"], "Tin and porcelain wind-up toys from the Mirthmaker's tent."),
     ],
     "astra_torment": [
         ("tormentor", "Tormentor", "Tormentors", ["Reign of Torment"], "Servants of the court of torment and its cruel games."),

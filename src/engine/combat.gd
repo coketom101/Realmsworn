@@ -1707,6 +1707,28 @@ func summon_copy(p, card_id, ephemeral, without) -> Variant:
 		u["keywords"].append("ephemeral")
 	return u
 
+# Pop (Hollow Carnival): op balloon summons a Balloon (a card with "balloon": true) that remembers the card it copies
+# (unit field pop_of). When a Balloon dies it pops: counter "pops", the copied card's When summoned / When played
+# abilities go off again for the Balloon's owner (no "self": the Balloon is gone), then trigger balloon_pops.
+func make_balloon(p, of_card, balloon_card) -> Variant:
+	if balloon_card == "" or not db.materialize(balloon_card):
+		return null
+	var b = summon(p, balloon_card)
+	if b != null and of_card != "" and not card(db.base_of(of_card)).get("balloon", false):
+		b["pop_of"] = db.base_of(db.strip_mods(of_card))
+	return b
+
+func _pop(u):
+	var p = u["owner"]
+	_count(p, "pops", 1)
+	_log("P%d: a Balloon pops" % p)
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": "balloon"})   # UI only
+	var of = str(u.get("pop_of", ""))
+	if of != "" and db.materialize(of):
+		for trigger in ["on_summon", "on_play"]:
+			_queue_abilities(of, trigger, {"event_card": of}, p, -1, "pop%d:%s" % [u["uid"], of])
+	_broadcast(p, "balloon_pops", {"event_card": of if of != "" else u["card"]})
+
 # Mantle: a unit takes the keywords (and stacks) that a dead unit had.
 func inherit(u, keywords, stacks):
 	if u == null:
@@ -2375,6 +2397,8 @@ func _check_deaths():
 				_queue_unit(u, "on_death", {"source_stacks": stack_counts(u), "event_card": u["card"]}, p)
 				players[p]["board"].erase(u)
 				players[p]["dead"].append(u["card"])
+				if card(u["card"]).get("balloon", false):
+					_pop(u)
 				if has_kw(u, "hallowed"):
 					fx.append({"t": "keyword", "uid": u["uid"], "kw": "hallowed"})
 					for ally in players[p]["board"]:

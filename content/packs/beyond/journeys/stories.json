@@ -1620,6 +1620,276 @@
           "outro": "The night is full of eyes and claws. By dawn, nothing is left to chase."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_moxie",
+      "name": "The Journey of Moxie Puffwright",
+      "champion": "beyond:champ_moxie",
+      "story": [
+        {
+          "name": "The First Balloon",
+          "intro": "A crowd gathers at the wagon in {adventure}, and none of them have faces Moxie knows.",
+          "outro": "By the end of the night every stranger had a balloon, and every balloon knew a name."
+        },
+        {
+          "name": "Strings Cut",
+          "intro": "Someone in {adventure} is cutting the strings of Moxie's balloons.",
+          "outro": "The cutter turned out to be a balloon too, one that wanted to float away. Moxie let it."
+        },
+        {
+          "name": "The Gas Runs Low",
+          "intro": "The brass tanks are nearly empty. There is said to be more in {adventure}.",
+          "outro": "The tanks are full again, and they hiss in a voice that sounds a little like laughing."
+        },
+        {
+          "name": "The Thousand Strings",
+          "intro": "Moxie ties the biggest balloon the carnival has ever seen, over {adventure}.",
+          "outro": "It rose over the big top and burst like a firework, and for a moment every act played twice."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_corvo",
+      "name": "The Journey of Ringmaster Corvo Lurch",
+      "champion": "beyond:champ_corvo",
+      "story": [
+        {
+          "name": "Roll Up",
+          "intro": "The posters have appeared in {adventure} overnight. Corvo has a show to fill.",
+          "outro": "Every seat in {adventure} was taken, and nobody remembers buying a ticket."
+        },
+        {
+          "name": "The Missing Act",
+          "intro": "One of Corvo's acts has run off to {adventure}. The show cannot go on without it.",
+          "outro": "The act came back. It says it never left. Corvo says that's what they all say."
+        },
+        {
+          "name": "A Rival Show",
+          "intro": "A brighter, newer carnival has pitched its tents in {adventure}.",
+          "outro": "By morning the rival's tents were faded and patched, and its posters showed Corvo's face."
+        },
+        {
+          "name": "The Last Night",
+          "intro": "Corvo announces the final show in {adventure}. Tonight, the house sells out.",
+          "outro": "The last balloon popped and the crowd stood up as one. The carnival rested, for a little while."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_zell",
+      "name": "The Journey of Madame Zell",
+      "champion": "beyond:champ_zell",
+      "story": [
+        {
+          "name": "A Reading",
+          "intro": "A stranger in {adventure} asks Zell for a reading. She already knows how it ends.",
+          "outro": "The stranger's fortune came true before the candle burned down."
+        },
+        {
+          "name": "The Torn Card",
+          "intro": "One card is missing from Zell's deck. She saw it last in {adventure}.",
+          "outro": "She found the card. It showed her own face, and she put it back very carefully."
+        },
+        {
+          "name": "The Rival Seer",
+          "intro": "A seer in {adventure} tells only happy fortunes, and the crowds love her.",
+          "outro": "None of the happy fortunes came true. Zell's did, every one."
+        },
+        {
+          "name": "The Last Fortune",
+          "intro": "Zell deals the last card of her deck in {adventure}.",
+          "outro": "The card was blank. Zell smiled for the first time anyone can remember, and dealt again."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_otto",
+      "name": "The Journey of Iron Otto",
+      "champion": "beyond:champ_otto",
+      "story": [
+        {
+          "name": "The Sinking Wagon",
+          "intro": "The carnival's wagons are sinking in the mud of {adventure}.",
+          "outro": "Otto lifted every wagon out, one by one, and then he lifted the mud off his boots."
+        },
+        {
+          "name": "The Challenger",
+          "intro": "A brute in {adventure} says he can out-lift the Hollow Carnival's strongman.",
+          "outro": "The brute lifted the anvil. Otto lifted the brute, and the anvil with him."
+        },
+        {
+          "name": "The Iron Belt",
+          "intro": "Someone in {adventure} has stolen Otto's iron belt.",
+          "outro": "Otto got his belt back. He will not say what it holds in, and nobody asks twice."
+        },
+        {
+          "name": "Holding Up the Sky",
+          "intro": "A storm over {adventure} is tearing the big top apart.",
+          "outro": "Otto held the centre pole all night. In the morning the tent stood, and so did he."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_vesper",
+      "name": "The Journey of Vesper Knell",
+      "champion": "beyond:champ_vesper",
+      "story": [
+        {
+          "name": "A New Volunteer",
+          "intro": "Vesper needs someone new for the wheel. The crowd in {adventure} looks promising.",
+          "outro": "The volunteer survived. They always do. They just never volunteer again."
+        },
+        {
+          "name": "The Bent Blade",
+          "intro": "One of Vesper's knives flew wide last night and landed somewhere in {adventure}.",
+          "outro": "She found it buried in a door. Behind the door was someone who deserved it."
+        },
+        {
+          "name": "The Rival Thrower",
+          "intro": "A knife thrower in {adventure} says Vesper's act is a trick.",
+          "outro": "There was no trick. The rival's hat is still pinned to the wheel."
+        },
+        {
+          "name": "Thirteen Blades",
+          "intro": "Vesper prepares the act no one has ever seen, in {adventure}.",
+          "outro": "Thirteen knives, one wheel, no misses. The crowd did not breathe until the last one landed."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_mirthmaker",
+      "name": "The Journey of The Mirthmaker",
+      "champion": "beyond:champ_mirthmaker",
+      "story": [
+        {
+          "name": "A New Toy",
+          "intro": "The Mirthmaker needs tin and paint, and {adventure} has plenty of both.",
+          "outro": "There are more toys on the shelves of the Toy Tent tonight. Some of them still blink."
+        },
+        {
+          "name": "The Broken Key",
+          "intro": "The Mirthmaker's golden key has snapped. The only smith who could mend it is in {adventure}.",
+          "outro": "The key turns again. The smith was very grateful, in a tinny little voice."
+        },
+        {
+          "name": "Runaway Toys",
+          "intro": "A shelf of toys has wound itself up and marched off to {adventure}.",
+          "outro": "They came home. Toys always come home. That is what the key is for."
+        },
+        {
+          "name": "All Wound Up",
+          "intro": "The Mirthmaker winds the biggest key of all, in the middle of {adventure}.",
+          "outro": "When it stopped ticking, the whole of {adventure} was very small, very bright, and very still."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_tilda",
+      "name": "The Journey of Tilda Tumble",
+      "champion": "beyond:champ_tilda",
+      "story": [
+        {
+          "name": "No Net",
+          "intro": "The carnival's safety net was left behind in {adventure}. Tilda says she doesn't need it.",
+          "outro": "She didn't. The net stayed where it was, and nobody has dared to fetch it."
+        },
+        {
+          "name": "The Fall",
+          "intro": "Someone cut a trapeze rope in {adventure}. Tilda wants to know who.",
+          "outro": "She found them. They are still falling, as far as anyone can tell."
+        },
+        {
+          "name": "The Rival Troupe",
+          "intro": "A troupe of flyers in {adventure} says no one can do the triple.",
+          "outro": "Tilda did the triple. Then she did it backwards, to be sure."
+        },
+        {
+          "name": "The Girl Who Flies",
+          "intro": "There is no trapeze high enough in {adventure}. Tilda will go without one.",
+          "outro": "The crowd says she went up and never came down. Tilda says she came down twice."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_barnaby",
+      "name": "The Journey of Barnaby Cage",
+      "champion": "beyond:champ_barnaby",
+      "story": [
+        {
+          "name": "Midnight Feeding",
+          "intro": "The menagerie is hungry, and the only butcher who still sells to Barnaby is in {adventure}.",
+          "outro": "The beasts ate well. The butcher threw in the cleaver for free, and ran."
+        },
+        {
+          "name": "The Empty Cage",
+          "intro": "One cage was found open this morning. The tracks lead into {adventure}.",
+          "outro": "Barnaby walked the beast home on a rope of plaited straw. It came like a lamb."
+        },
+        {
+          "name": "The Collector",
+          "intro": "A collector in {adventure} wants to buy the menagerie, cage by cage.",
+          "outro": "The collector went to look at the elephant up close. Barnaby has kept his hat."
+        },
+        {
+          "name": "Open the Gates",
+          "intro": "The carnival is under siege in {adventure}. Barnaby reaches for his keys.",
+          "outro": "Every door opened at once. By dawn there was no siege, only very large footprints."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_calliope",
+      "name": "The Journey of Calliope",
+      "champion": "beyond:champ_calliope",
+      "story": [
+        {
+          "name": "A Sleepless Town",
+          "intro": "Nobody in {adventure} has slept for a week. Calliope has brought the organ.",
+          "outro": "Everyone in {adventure} slept like stones. Most of them have woken up since."
+        },
+        {
+          "name": "The Cracked Pipe",
+          "intro": "The steam organ's biggest pipe has cracked. Brass of the right note is found in {adventure}.",
+          "outro": "The organ sings true again, and the brass it was mended with hums along."
+        },
+        {
+          "name": "The Night Choir",
+          "intro": "A choir in {adventure} sings to keep the carnival away.",
+          "outro": "Calliope joined in on the last verse. The choir is asleep, and the carnival has moved in."
+        },
+        {
+          "name": "The Last Verse",
+          "intro": "Calliope will sing the last verse in {adventure}. Nobody has heard the end of it.",
+          "outro": "The song ended. Calliope is the only one who knows how, and she isn't telling."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_gutterlamp",
+      "name": "The Journey of Gutterlamp the Fire-Eater",
+      "champion": "beyond:champ_gutterlamp",
+      "story": [
+        {
+          "name": "A Penny a Show",
+          "intro": "The sideshow alley in {adventure} has no fire-eater. Gutterlamp has come to fix that.",
+          "outro": "He swallowed every torch in {adventure} and handed back the sticks."
+        },
+        {
+          "name": "Damp Coals",
+          "intro": "Rain has put out every fire in the carnival. Dry coal is stored in {adventure}.",
+          "outro": "Gutterlamp ate the coal on the way home. The carnival is warm again anyway."
+        },
+        {
+          "name": "The Fire Brigade",
+          "intro": "A fire brigade in {adventure} wants to put Gutterlamp out for good.",
+          "outro": "The brigade emptied every bucket. Gutterlamp drank them, and sneezed steam."
+        },
+        {
+          "name": "The Sky Goes Orange",
+          "intro": "Gutterlamp has been saving something for {adventure}.",
+          "outro": "He opened his mouth at midnight. They say the glow could be seen three towns away."
+        }
+      ]
     }
   ]
 }

@@ -27,7 +27,17 @@ static func keyword_worth(c, kw):
 		return float(info["ai_value"])
 	if BUFFED_VALUES.has(kw) and c.kw_buffs_on():
 		return float(BUFFED_VALUES[kw])
-	return float(KEYWORD_VALUES.get(kw, 0.5))
+	if KEYWORD_VALUES.has(kw):
+		return float(KEYWORD_VALUES[kw])
+	return derived_worth(info)
+
+# A pack keyword with no "ai_value" (2.1 sets): a harmful one (Hacked, Virus, Rime, Asleep...) is a curse, and one
+# that carries abilities is worth a little more for each thing it does.
+static func derived_worth(info):
+	if info.get("harmful", false):
+		return -1.0
+	var n = info.get("abilities", []).size() if typeof(info.get("abilities", [])) == TYPE_ARRAY else 0
+	return min(1.2, 0.5 + 0.25 * n)
 
 # One side of a fight: [hp, barrier, tough, deathless, thorns] (an array is cheaper than a dictionary here).
 static func _body(c, u, extra_hp):

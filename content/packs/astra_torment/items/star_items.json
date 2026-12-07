@@ -34,6 +34,22 @@
       ]
     },
     {
+      "id": "astra_torment:sig_dreadmaw",
+      "name": "Dreadmaw's Black Fang",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_dreadmaw",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Overwhelm.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
       "id": "astra_torment:sig_grizelda",
       "name": "Hag's Charm",
       "rarity": "legendary",
@@ -47,6 +63,49 @@
       "health": 1,
       "keywords": [
         "spellshield"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_hollowmaw",
+      "name": "Hollowmaw's Bone Knife",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_hollowmaw",
+      "archetype": "star_signature",
+      "text": "+1|+1. Last Breath: Draw 1.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:sig_seratha",
+      "name": "Seratha's Fever Flask",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_seratha",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
       ]
     },
     {
@@ -79,6 +138,22 @@
       "health": 1,
       "keywords": [
         "lifesteal"
+      ]
+    },
+    {
+      "id": "astra_torment:sig_vexis",
+      "name": "Warden's Keyring",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_torment:champ_vexis",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
       ]
     },
     {

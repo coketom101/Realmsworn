@@ -1,0 +1,126 @@
+{
+ "_about": "The four new The Final Revelation champions (tools/champions63/astra_rev.py, written by astra_extras.py): the pack's own theme words, so they match its repainted pictures.",
+ "prefix": "astra_rev:",
+ "region": "The Final Revelation",
+ "style": "paint",
+ "theme": "cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars",
+ "object_theme": "cosmic apocalypse theme, gold ornament, magenta and violet starlight",
+ "champions": {
+  "unburdened": {
+   "look": "the Unburdened, a serene old king with a long white beard and bare feet, wearing simple undyed white robes, pale blue starlight in his eyes, an empty circlet mark on his brow where a crown once sat",
+   "forms": {
+    "unburdened": "a barefoot old king in plain white robes floating a hand's width above a stone stair, a crown lying at his feet",
+    "unburdened_2": "rising through a starry void as chains, coins and a broken crown fall away from him",
+    "unburdened_3": "floating weightless at the heart of a slow cosmic storm, robes and hair drifting, eyes full of starlight"
+   },
+   "own_looks": true
+  },
+  "null": {
+   "look": "Null, a tall thin robed figure in layered black and deep blue robes edged with pale starlight, its face a perfect empty black void with no features, long pale hands",
+   "forms": {
+    "null": "a tall robed figure whose face is a perfect black void, one hand erasing a star from the sky",
+    "null_2": "floating in a cathedral whose walls are dissolving into black nothing, motes of light vanishing around it",
+    "null_3": "a vast void-shaped silhouette swallowing a galaxy, a single pale eye opening in the black"
+   },
+   "own_looks": true
+  },
+  "orvanne": {
+   "look": "Orvanne, a pale ageless woman with long silver-white hair and grey eyes ringed with light, wearing layered silver-grey robes, her outline repeating faintly behind her like an echo",
+   "forms": {
+    "orvanne": "a pale woman in silver-grey robes whose outline repeats behind her in fading echoes, a hand raised to listen",
+    "orvanne_2": "standing in a hall of grey stone where ghostly copies of fallen soldiers rise from the floor and stand again",
+    "orvanne_3": "floating at the centre of endless echoing rings of light, an army of silver echoes marching out of them"
+   },
+   "own_looks": true
+  },
+  "kethra": {
+   "look": "Kethra, a tall serene woman with dark skin and a silver blindfold over her eyes, long braided white hair, wearing midnight-blue robes embroidered with silver stars, holding a great golden scale",
+   "forms": {
+    "kethra": "a tall blindfolded judge in silver and midnight blue holding a great golden scale, starlight pouring from its pans",
+    "kethra_2": "the blindfolded judge lowering her scale over a battlefield as soldiers on one side fade into starlight",
+    "kethra_3": "towering over the end of the world, her golden scale weighing two whole armies of stars"
+   },
+   "own_looks": true
+  }
+ },
+ "cards": {
+  "ash_pilgrim": "a pilgrim in grey ash-dusted robes setting down a heavy pack by the road",
+  "weightless_monk": "a monk sitting cross-legged in the air above a cliff, eyes closed",
+  "laid_down": "a sword, a shield and a crown laid down on a stone altar under the stars",
+  "featherfall": "a warrior drifting gently down from a great height, wrapped in pale light",
+  "empty_vessel": "a towering hollow statue of light with nothing inside its chest",
+  "open_hands": "two great stone hands open toward the sky on a mountain top",
+  "star_shedder": "a giant shedding a skin of burning stars as it steps forward",
+  "let_it_fall": "the old king opening his hands as every burden he held turns into falling light",
+  "unbound_novice": "a young novice cutting the straps of a heavy backpack",
+  "shed_the_weight": "a heavy iron chain falling from a pair of wrists into the dark",
+  "hollow_ascetic": "a gaunt ascetic sitting before an empty bowl",
+  "drifting_sage": "a sage floating on a raft of clouds reading a blank book",
+  "nothing_held": "an empty open palm with a single star resting in it",
+  "weightless_titan": "a titan of pale light walking on clouds without leaving a footprint",
+  "stair_of_release": "a white stone stair rising into the stars",
+  "final_penitent": "a penitent who has set down every chain kneeling in starlight",
+  "patient_hermit": "a hermit waiting at the mouth of a cave as the stars turn overhead",
+  "long_wait": "an hourglass with sand falling upward",
+  "void_mote": "a small floating sphere of perfect black with a pale rim of light",
+  "into_nothing": "a soldier dissolving into black dust from the feet up",
+  "voidspawn": "a crawling thing of black glass and starlight hatching from an empty space",
+  "unwrite": "a page of a prophecy book going blank as the ink lifts off it",
+  "hollow_star": "a dead star with a black hole where its heart should be",
+  "edge_of_creation": "the edge of the world where the stars simply stop and black nothing begins",
+  "erasure": "a wave of black silence sweeping across a battlefield, leaving no trace of the soldiers",
+  "unmaking_word": "the void-faced figure speaking a single word as a knight unravels into nothing",
+  "silence_acolyte": "a hooded acolyte with sewn-shut lips holding a candle with a black flame",
+  "fade": "a soldier's outline flickering and growing transparent",
+  "event_horizon": "a swirling ring of light around a perfect black centre",
+  "null_knight": "a knight in armour of black glass with nothing inside the helm",
+  "gone_without_trace": "an empty suit of armour clattering to the ground",
+  "void_well": "a stone well with no bottom and no reflection",
+  "abyssal_maw": "a huge circular mouth opening in empty space, ringed with pale teeth",
+  "quiet_one": "a faceless figure walking silently through a wall",
+  "void_gazer": "a scholar staring into a black mirror",
+  "unravel": "a creature unravelling like a knitted thread pulled by an unseen hand",
+  "echo_sentinel": "a translucent silver soldier with a faint double outline, spear raised",
+  "returning_pilgrim": "a hooded pilgrim walking out of a ring of light, footprints glowing behind her",
+  "unending_choir": "a choir of grey echo-singers whose voices overlap in rings",
+  "last_light": "a dying soldier's last breath turning into a ring of silver light",
+  "hall_of_echoes": "a vast grey hall whose every sound repeats a hundred times",
+  "echo_of_the_vanguard": "a charging silver knight leaving a trail of afterimages",
+  "twice_fallen_giant": "a huge grey giant with the faint shape of a second giant behind it",
+  "call_the_echoes": "the echo woman raising both arms as rings of silver light pour out over her soldiers",
+  "echo_squire": "a young squire flickering like a candle flame",
+  "remember_me": "a hand pressing a glowing silver ring onto a soldier's chest",
+  "echo_warden": "a heavy silver-grey warden whose shield shows a hundred faint reflections",
+  "memory_keeper": "an old librarian writing names in a glowing book",
+  "echoing_charge": "a line of soldiers charging alongside their own silver echoes",
+  "ring_of_return": "a standing ring of grey stones humming with silver light",
+  "final_echo": "a towering silver echo of a hero, stepping out of a mirror",
+  "once_more": "an hourglass turning over in a ghostly hand",
+  "grey_mourner": "a mourner in grey veils laying a ring of flowers",
+  "echo_strike": "a silver blade striking with a ghostly second blade a moment behind it",
+  "scalebearer": "a young herald carrying a small silver scale on a chain",
+  "counterweight": "a heavy armoured guardian shaped like a great bronze weight",
+  "tip_the_scale": "a golden scale tipping hard, a bolt of light flying from the heavy pan",
+  "silent_arbiter": "a robed arbiter with a featureless silver mask holding a gavel of light",
+  "final_scale": "a colossal golden scale standing alone on a plain of stars",
+  "weigh_the_soul": "a ghostly heart placed on a scale against a single feather",
+  "star_warden": "a tall sentinel in star-patterned armour leaning on a halberd",
+  "equal_measure": "the blindfolded judge's scale swinging level as half an army fades away",
+  "herald_of_balance": "a herald holding up a staff topped with a tiny golden scale",
+  "even_footing": "a soldier planting his feet on level stone as a golden ray steadies him",
+  "lone_judge": "a single robed judge standing on a high stone bench",
+  "measured_strike": "a precise blade of light striking from a balanced scale",
+  "bronze_colossus": "a colossus of bronze holding up a scale the size of a city",
+  "court_of_weighing": "an open-air court of white marble under the stars, a golden scale at its centre",
+  "feather_of_truth": "a sentinel with feathered wings folded like a cloak",
+  "verdict_of_stars": "a beam of starlight striking down from a judge's raised hand",
+  "dusk_magistrate": "a magistrate in a long blue robe reading a verdict",
+  "weight_of_stars": "a shower of falling stars crushing a line of soldiers"
+ },
+ "relics": {
+  "relic_crown_laid_down": "a simple gold crown lying abandoned on a white stone step, starlight on it",
+  "relic_shard_of_nothing": "a jagged shard of black glass that swallows the light around it",
+  "relic_bell_of_return": "a small silver bell whose ring is visible as circles of light",
+  "relic_golden_pan": "a single golden scale pan engraved with stars, glowing softly"
+ }
+}

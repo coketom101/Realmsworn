@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "astra_rev:unburden",
+      "name": "Unburden",
+      "text": "Round Start: While I'm in your hand, I cost 1 less.",
+      "ai_value": 0.3,
+      "board_fx": "runes",
+      "hand_growth": {
+        "cost": -1,
+        "counter": "unburdened"
+      }
+    },
+    {
+      "id": "astra_rev:unmake",
+      "name": "Unmake",
+      "text": "Unmade cards are obliterated: no Last Breath, no revival. Each adds Void.",
+      "ai_value": 0.6,
+      "board_fx": "hush"
+    },
+    {
+      "id": "astra_rev:recur",
+      "name": "Recur",
+      "text": "When I die, I go on top of your deck. When you draw me, I'm summoned at once.",
+      "ai_value": 0.8,
+      "board_fx": "runes",
+      "recur": true
+    },
+    {
+      "id": "astra_rev:equivalence",
+      "name": "Equivalence",
+      "text": "Round End: The side with more units loses its weakest units until both sides are even.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "sub": [
+                  {
+                    "count": "enemies"
+                  },
+                  {
+                    "count": "allies"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "weighed",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "op": "repeat",
+              "times": {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  {
+                    "count": "enemies"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_ally"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "runes"
+    }
+  ]
+}

@@ -38,6 +38,7 @@ const TRIGGERS = {
 	"on_barrier_break": "When my Barrier breaks", "ally_barrier_breaks": "When an ally's Barrier breaks (that unit)",
 	"nexus_damaged": "When your Nexus takes damage", "nexus_overheals": "When you heal your Nexus past full",
 	"you_invert": "When you Invert a unit (swap its Power and Health; that unit)",
+	"ally_recurs": "When an ally Recurs (comes back into play from the top of your deck; that unit)",
 }
 
 const TARGETS = {
@@ -65,7 +66,7 @@ const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
-	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage"]
+	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -110,7 +111,7 @@ const OPS = {
 	"silence": {"params": {"target": "target"}, "required": ["target"], "text": "Silence {target}"},
 	"unequip": {"params": {"target": "target", "into": "unequip_into"}, "required": ["target"], "text": "Take the equipment off {target} ({into})"},
 	"recall": {"params": {"target": "target"}, "required": ["target"], "text": "Recall {target}"},
-	"obliterate": {"params": {"target": "target"}, "required": ["target"], "text": "Obliterate {target}"},
+	"obliterate": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Obliterate {target}"},
 	"transform": {"params": {"target": "target", "card": "unit_card"}, "required": ["target", "card"], "text": "Transform {target} into {card}"},
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
@@ -172,6 +173,7 @@ const OPS = {
 	"outfit": {"params": {"target": "target", "rarity": "rarity"}, "required": ["target"], "text": "Outfit {target} with a random {rarity} item"},
 	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
 	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},
+	"pass_equipment": {"params": {"target": "target", "power": "value", "health": "value"}, "required": [], "text": "The equipment of the ally that died passes to {target}, which gets +{power}|+{health}"},
 	"conjure": {"params": {"card_type": "card_type", "subtype": "subtype", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
 

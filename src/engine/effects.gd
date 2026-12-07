@@ -732,6 +732,13 @@ static func run(c, effect, ctx, depth = 0):
 				var into = targets(c, effect.get("into", "strongest_other_ally"), sub)
 				if not into.is_empty() and into[0] != d:
 					c.graft(donor, c.find_unit(into[0]))
+		"pass_equipment":
+			# Reliquary (Benedikt): the equipment of the ally that just died (ctx event_equip) passes to the target
+			# (default your strongest ally), which gets +power|+health (Combat.pass_equipment).
+			var heirs = targets(c, effect.get("target", "strongest_ally"), ctx)
+			if not heirs.is_empty():
+				c.pass_equipment(p, str(ctx.get("event_equip", "")), c.find_unit(heirs[0]),
+					value(c, effect.get("power", 0), ctx), value(c, effect.get("health", 0), ctx))
 		"din":
 			# Stirs the Wyrm (Wenna): the Din starts (at least `at_least`) and moves by amount (effects never wake it).
 			c.stir_din(value(c, effect.get("amount", 0), ctx), value(c, effect.get("at_least", 0), ctx))

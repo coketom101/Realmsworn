@@ -2809,3 +2809,27 @@ Thomas: "anywhere possible for everything in the game with both code and free so
 - Per champion: 3 forms, 20-card deck, champion spell, 6 new-style stars + signature item, signature relic, 3-star and 6-star Marks, champion item, 8 support cards. Per set: 10 pack keywords with icons, 18 reward cards, 18 powers (2 legendary), 17 relics (1 legendary), 4 subtype items, 5 foes, an adventure (Climb the Arcology, Walk the Worldspine), 4 regional pictures, CC0 map and battle music, codex lore.
 - Sims (tools/champion_matchups.gd games=4 vs the 40 base champions): existing Worlds Beyond champions run 28-63%; the four lowest new ones were buffed (stats, faster level-ups, stronger Trample): Brunhar 15% -> 36%, Grenna 28% -> 31%, Sev 28% -> 38%, Juno 32% -> 38%; nothing was nerfed. Lumen (82%), Tiko (71%), Nyx and Halden (71%) sit above the roster.
 - Art: 704 OpenAI pictures, $20.73 (ledgers art/openai_run/worlds_{neon,spine}_ledger.jsonl). Tests: tests/suites/worlds_neon.gd, worlds_spine.gd.
+
+## The new Astralab champions: 4 per pack (2026-12-07, thread "Build the new Astralab pack champions")
+- Twelve new champions bring each of Thomas's three Astralab packs to 10 (game only, no .astrapack exports). Built
+  with the 63-champions framework: one module per pack, tools/champions63/astra_torment.py, astra_elight.py,
+  astra_rev.py, plus astra_extras.py (shared helpers and the themed art looks, tools/art/themed_looks/<pack>_new63.json:
+  `python tools/champions63/astra_extras.py` after editing a kit's looks). Rebuild with `sh tools/champions63/run_chain.sh`.
+- Reign of Torment: Vexis (Shackle: can't block, damage it takes also hits its own Nexus), Hollowmaw (Offering: kill
+  your own allies for power, Last Breath echoes), Seratha (Contagion: spreads to neighbours every Round Start), Dreadmaw
+  (Terror: weaker enemies can't block it). Order of the Eternal Light: Odile (Bellsong: Hallowed deaths toll the bell),
+  Benedikt (Reliquary: equipment passes on when its bearer dies), Ysmeine (Hymn: play rising costs to sing Crescendos),
+  Lumen (Lightwatch: Unlit Beacons light after a countdown). The Final Revelation: the Unburdened (Unburden: cards get
+  cheaper in hand, payoffs for 0-cost plays), Null (Unmake: obliterate small enemies, Void), Orvanne (Recur), Kethra
+  (Equivalence: the bigger board loses its weakest units until both are even).
+- Each has the full kit (3 forms, champion spell, 20-card deck, 8 support cards, 2 general cards, stars 1-6, signature
+  item, signature relic, both Marks, champion item, Journey story). Engine words: see EFFECT_ENGINE.md. Tests:
+  tests/suites/champions63_astra.gd (each word, plus an AI battle with every new starting deck).
+- The Godot pack loader is stricter than tools/validate_content.py: unknown champion themes, board_fx looks outside
+  keyword_fx.LOOKS, unknown keyword fields and duplicate ids across a pack's files only fail there. Run the suite.
+- Sims (tools/champion_matchups.gd games=4, starting deck vs the 40 base champions; ids need the champ_ part, e.g.
+  only=champ_vexis): first draft 2% to 60%; after lifting the weakest eight (TUNING tables at the end of each module:
+  bigger followers via astra_extras.boost_deck; Hymn keeps its Verses across rounds; Bellsong +1|+1; Hollowmaw's later
+  forms no longer eat an ally every Round End and his deck plays Bone Bearer and Hollow Choir) all twelve win 41% to
+  60%: Vexis 60, Null 57, Orvanne 57, Dreadmaw 54, Unburdened 52, Seratha 50, Kethra 47, Benedikt 42, Ysmeine 42,
+  Hollowmaw 41, Odile 41, Lumen 41 (the older Astralab champions: 34% to 92%). Nothing was lowered.

@@ -1,0 +1,127 @@
+{
+ "_about": "The four new Reign of Torment champions (tools/champions63/astra_torment.py, written by astra_extras.py): the pack's own theme words, so they match its repainted pictures.",
+ "prefix": "astra_torment:",
+ "region": "Reign of Torment",
+ "style": "paint",
+ "theme": "dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm",
+ "object_theme": "dark fantasy tyrant's court theme, black iron, violet and crimson glow",
+ "champions": {
+  "vexis": {
+   "look": "Warden Vexis, a stern woman in her fifties with cropped iron-grey hair and pale violet eyes, wearing black plate over a dark violet gaoler's coat, a ring of black keys at her hip and chains wound round her forearms",
+   "forms": {
+    "vexis": "standing in a torchlit dungeon passage, a ring of black iron keys at her belt and a glowing violet chain in her fist",
+    "vexis_2": "dragging a chained ogre prisoner up a spiral stair, violet sparks running along every link",
+    "vexis_3": "enthroned above a vast pit of hanging cages, a hundred violet chains rising from the dark into her hands"
+   },
+   "own_looks": true
+  },
+  "hollowmaw": {
+   "look": "Hollowmaw, a gaunt hooded priest with a lower jaw of bare grey bone, sunken violet eyes and long spidery hands, wearing layered black and blood-red vestments hung with small bone charms",
+   "forms": {
+    "hollowmaw": "a gaunt hooded priest with a jaw of bare bone, laying a candle on a blood-dark altar",
+    "hollowmaw_2": "raising a bone knife over a hollow altar as violet smoke pours from the cracks in the floor",
+    "hollowmaw_3": "standing in the open jaws of a colossal stone altar-beast, the ghosts of the offered kneeling around him"
+   },
+   "own_looks": true
+  },
+  "seratha": {
+   "look": "Seratha, a pale elegant woman in a high-collared black and violet gown, half her face hidden by a delicate silver plague mask, sickly green light in her eyes, rats and violet flies gathered around her",
+   "forms": {
+    "seratha": "cradling a glass flask of green fever-light as rats swarm around the hem of her robe",
+    "seratha_2": "walking through a deserted plague street wrapped in a swarm of violet flies",
+    "seratha_3": "rising over a city of green-lit windows, a vast cloak of plague mist spreading from her arms"
+   },
+   "own_looks": true
+  },
+  "dreadmaw": {
+   "look": "Dreadmaw, a huge wolf-like nightmare beast made of black smoke and shadow fur, a crown of curling horns, rows of pale teeth and many glowing violet eyes",
+   "forms": {
+    "dreadmaw": "a huge wolf-like nightmare beast of black smoke and violet eyes crouching in a moonlit throne room",
+    "dreadmaw_2": "the nightmare beast bursting through a bedroom wall, its shadow filling the whole castle",
+    "dreadmaw_3": "a colossal shadow beast swallowing the moon over the tyrant's castle"
+   },
+   "own_looks": true
+  }
+ },
+ "cards": {
+  "chain_gaoler": "a hunched gaoler in a leather mask swinging a short length of chain",
+  "manacle_hound": "a lean black hound wearing a spiked iron collar with a broken chain",
+  "rusted_fetters": "rusted iron fetters snapping shut around an armoured ankle",
+  "dungeon_inquisitor": "a tall inquisitor in black robes holding a lantern up to a chained prisoner's face",
+  "drag_below": "violet chains erupting from cracks in the floor to drag soldiers down",
+  "iron_oubliette": "a round iron grate over a bottomless pit, chains vanishing into the dark",
+  "gibbet_keeper": "a giant hooded executioner carrying an iron gibbet cage on his back",
+  "tighten_the_chains": "the chain warden hauling on a violet chain as every prisoner in the hall is pulled to their knees",
+  "turnkey": "a skinny boy turnkey with an enormous key on a string round his neck",
+  "heavy_irons": "a ball and chain slamming down onto a soldier's boot",
+  "gaol_warder": "a broad gaol warder in a studded jerkin counting cells on a slate",
+  "chain_whip": "a whip of fine black chain with hooked barbs",
+  "penitents_rack": "a wooden rack in a stone cell, chains hanging from both ends",
+  "lockjaw_mastiff": "a scarred mastiff with an iron muzzle straining at its leash",
+  "hanging_cages": "iron cages dropping from a vaulted ceiling over a row of startled knights",
+  "keymaster_of_dolour": "a pale keymaster in violet robes holding up a glowing black key",
+  "bound_confessor": "a chained monk murmuring confessions, his chains wrapped round an enemy's wrist",
+  "weight_of_iron": "an iron yoke settling across a knight's shoulders",
+  "lamb_of_the_altar": "a frightened young novice in a white shift holding a candle",
+  "votive_bearer": "a robed acolyte carrying a tray of votive candles and small bone charms",
+  "blood_offering": "a bowl of blood tipped onto an altar, a crimson bolt leaping from it",
+  "rite_of_exchange": "a skeletal hand trading a coin for a beating heart over a candlelit altar",
+  "altar_butcher": "a hulking butcher-priest in a blood-stained apron sharpening a cleaver on an altar stone",
+  "hungering_altar": "a black stone altar with a mouth of carved teeth, candles burning in its eyes",
+  "hollow_choir": "a choir of hollow-eyed singers in bone masks, their song visible as violet smoke",
+  "unholy_communion": "the bone-jawed priest holding a glowing cup over a kneeling figure as a violet beam lances out",
+  "ashen_novice": "a young novice dusted in grey ash, eyes closed in prayer",
+  "knife_of_the_rite": "a curved bone knife lying on a red altar cloth",
+  "reliquary_bearer": "an acolyte with a reliquary of bones strapped to his back",
+  "martyr_of_the_maw": "a smiling martyr walking calmly toward a smoking altar",
+  "candle_keeper": "an old keeper lighting one black candle from another in a crypt",
+  "tithe_of_flesh": "a line of acolytes kneeling as red light rises from the altar into them",
+  "ossuary_door": "a heavy door studded with skulls, light leaking round its edge",
+  "feaster_of_names": "a tall thin priest unrolling a scroll of names that writhe like worms",
+  "grave_candle": "a fat black candle on a gravestone, its flame burning violet",
+  "final_tithe": "a coin dropped into an open grave",
+  "rat_herald": "a giant rat in a tiny herald's tabard blowing a cracked horn",
+  "fever_nurse": "a masked plague nurse carrying a basin of green-glowing water",
+  "pox_censer": "a hanging censer leaking green smoke over a city wall",
+  "miasma": "a rolling wave of green miasma pouring through a soldiers' camp",
+  "blight_brood": "a writhing heap of plague grubs with a single violet eye",
+  "carrion_priest": "a crow-masked priest scattering seed for the rats at his feet",
+  "epidemic": "a whole army doubled over as a green fog rolls across the battlefield",
+  "plague_bloom": "the plague mother breathing a bloom of green spores over a line of soldiers",
+  "fever_leech": "a swollen violet leech on a wet stone",
+  "bad_air": "a puff of sick yellow air from a sewer grate",
+  "sickhouse_matron": "a stout matron with a ring of keys and a plague mask pushed up on her forehead",
+  "plague_rat_swarm": "a carpet of rats pouring over a city wall",
+  "quarantine": "soldiers boarding up a house door marked with a violet cross",
+  "plague_pit": "a lime-covered pit outside a city wall, crows on its rim",
+  "bubo_hulk": "a massive diseased brute covered in glowing violet boils",
+  "rot_physician": "a plague doctor with a long beak mask holding up a pair of bone saws",
+  "sewer_whisperer": "a ragged girl crouching at a sewer mouth, rats climbing onto her shoulders",
+  "plague_rat": "a mangy rat with glowing violet eyes",
+  "fester": "a battlefield of wilting grass and sick soldiers",
+  "shadow_jackal": "a thin black jackal made of smoke with violet eyes",
+  "nightmare_stalker": "a long-limbed shadow cat stalking along castle battlements",
+  "dread_packleader": "a scarred shadow wolf howling as smaller wolves gather behind it",
+  "feast_of_fear": "a shadow beast devouring a ghostly scream that pours from a fleeing soldier",
+  "bad_dream": "a sleeping knight twisting in bed as shadow claws reach from under it",
+  "night_kennels": "a row of iron kennels under the castle, violet eyes glowing in each",
+  "mire_horror": "an enormous many-eyed shadow rising out of a black bog",
+  "nightmare_roar": "the nightmare beast roaring as a shockwave of violet shadow blows out every torch",
+  "whimpering_cur": "a small shadow dog with too many teeth",
+  "dread_hunt": "shadow beasts loping after a fleeing rider",
+  "gorged_terror": "a bloated shadow beast with a belly full of violet light",
+  "night_mare": "a black horse of smoke with violet flame hooves",
+  "sudden_fright": "a soldier frozen in terror at the sight of glowing eyes in the dark",
+  "fang_collar": "a spiked collar of black fangs",
+  "moonless_night": "a black sky with no moon over a silent castle",
+  "dream_eater": "a tapir-like shadow beast inhaling a stream of glowing dreams",
+  "fear_hound": "a grey hound with bared teeth and raised hackles",
+  "loom_large": "a beast's shadow stretching enormous up a castle wall"
+ },
+ "relics": {
+  "relic_black_iron_keyring": "a ring of black iron keys of every size, one key glowing violet",
+  "relic_censer_of_ash": "a black iron censer shaped like a skull, grey ash smoke curling from its eyes",
+  "relic_flask_of_first_fever": "a small round glass flask of swirling green fever-light, stoppered with a silver skull",
+  "relic_collar_of_bad_dreams": "a heavy spiked collar of black iron with a violet gem that looks like an eye"
+ }
+}

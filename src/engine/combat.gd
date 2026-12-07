@@ -1420,6 +1420,35 @@ func unequip(u, into = "hand", taker = -1) -> bool:
 			_log("%s's %s goes back to hand" % [card(u["card"])["name"], card(gear)["name"]])
 	return true
 
+# Recur: a follower with a keyword whose definition has "recur": true (astra_rev:recur). Champions never recur.
+func _recurs(u) -> bool:
+	if card(u["card"]).get("champion", false):
+		return false
+	for kw in keywords_of(u):
+		if db.keywords.get(kw, {}).get("recur", false):
+			return true
+	return false
+
+# Reliquary (op pass_equipment): the equipment a dying ally wore (back in its owner's hand by now) is taken out of the
+# hand again and equipped to `u` for free, and `u` gets +power|+health. Returns false when it isn't in hand any more.
+func pass_equipment(p, gear, u, power, health) -> bool:
+	if gear == "" or u == null or u["owner"] != p:
+		return false
+	var hand = players[p]["hand"]
+	var at = hand.rfind(gear)
+	if at == -1:
+		return false
+	hand.remove_at(at)
+	var locked = players[p]["equip_locked"]
+	if int(locked.get(gear, 0)) > 0:
+		locked[gear] = int(locked[gear]) - 1
+	u["power"] += power
+	u["health"] += health
+	equip(u, gear)
+	_count(p, "equipment_passed", 1)
+	_log("P%d: %s passes to %s" % [p, card(gear)["name"], card(u["card"])["name"]])
+	return true
+
 func _return_equipment(p, equip_id, equipped_round):
 	if players[p]["hand"].size() >= MAX_HAND:
 		_log("P%d: hand full; %s is lost" % [p, card(equip_id)["name"]])
@@ -1508,6 +1537,16 @@ func draw_card(p, quiet = false, wanted = ""):
 		_broadcast(1 - p, "hex_bursts", {"event_card": id})
 		draw_card(p, quiet, wanted)
 		return
+	# Recur: a follower that went back to the top of the deck on death comes straight back into play when drawn.
+	if not quiet and pl.get("recurring", []).has(id) and has_room(p):
+		pl["recurring"].erase(id)
+		var ru = summon(p, id)
+		if ru != null:
+			_count(p, "recurs", 1)
+			fx.append({"t": "keyword", "uid": ru["uid"], "kw": "recur"})   # UI only
+			_log("P%d: %s recurs" % [p, card(id)["name"]])
+			_broadcast(p, "ally_recurs", {"event_unit": ru["uid"], "event_card": id})
+			return
 	if pl["hand"].size() < MAX_HAND:
 		pl["hand"].append(id)
 		if not quiet:
@@ -2313,7 +2352,8 @@ func damage_unit(u, amount, noncombat):
 	# Keyword rule frostbite.shatter: a Frostbitten unit that is dealt damage shatters (dies).
 	if u["frozen"] and kw_bonus(u, "frostbite.shatter") > 0:
 		u["doomed"] = true
-	_queue_unit(u, "on_damaged", {"event_unit": u["uid"], "noncombat": noncombat})
+	# amount: the damage the unit really took (up to its Health), for event_amount (Shackle, astra_torment).
+	_queue_unit(u, "on_damaged", {"event_unit": u["uid"], "noncombat": noncombat, "amount": dealt})
 	if health_of(u) > 0:
 		var p = u["owner"]
 		_count(p, "allies_survived_damage", 1)
@@ -2383,9 +2423,20 @@ func _check_deaths():
 					_count(p, "refused_death", 1)
 					_broadcast(p, "ally_refuses_death", {"event_unit": u["uid"], "event_card": u["card"]})
 					continue
-				_queue_unit(u, "on_death", {"source_stacks": stack_counts(u), "event_card": u["card"]}, p)
+				# Echo on_death (Hollowmaw's 6-star): Last Breath goes off 1 + echo times.
+				for _i in range(1 + min(MAX_ECHO, int(players[p].get("echo", NO_ECHO).get("on_death", 0)))):
+					_queue_unit(u, "on_death", {"source_stacks": stack_counts(u), "event_card": u["card"], "event_equip": u["equip"]}, p)
 				players[p]["board"].erase(u)
-				players[p]["dead"].append(u["card"])
+				if _recurs(u):
+					# Recur (astra_rev, Orvanne): the follower goes back on top of its owner's deck instead of the
+					# graveyard, marked so that drawing it summons it (draw_card).
+					players[p]["deck"].insert(0, u["card"])
+					if not players[p].has("recurring"):
+						players[p]["recurring"] = []
+					players[p]["recurring"].append(u["card"])
+					_log("%s echoes back to the top of the deck" % card(u["card"])["name"])
+				else:
+					players[p]["dead"].append(u["card"])
 				if has_kw(u, "hallowed"):
 					fx.append({"t": "keyword", "uid": u["uid"], "kw": "hallowed"})
 					for ally in players[p]["board"]:
@@ -2393,7 +2444,8 @@ func _check_deaths():
 							ally["power"] += 1   # rules 4: for good
 						else:
 							ally["power_temp"] += 1
-				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u), "event_stacks": stack_counts(u)}
+				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u), "event_stacks": stack_counts(u),
+					"event_equip": u["equip"]}
 				_count(p, "allies_died", 1)
 				_count(1 - p, "enemies_died", 1)
 				_broadcast(p, "ally_dies", dead_info)

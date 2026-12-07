@@ -623,8 +623,8 @@ ch.stars = {
          ab("ally_equipped", perm("all_equipped_allies", 1, 1), grant("all_equipped_allies", "overwhelm"))),
 }
 ch.sig = ("Smelter's Ladle", 2, 1, ["overwhelm"])
-ch.relic = ("Slag Pit Crucible", "When an enemy dies, grant your champions +1|+0.",
-            [ab("enemy_dies", perm("ally_champions", 1, 0))])
+ch.relic = ("Slag Pit Crucible", "When an enemy dies, grant your champions and equipped allies +1|+0.",
+            [ab("enemy_dies", perm("ally_champions", 1, 0), perm("all_equipped_allies", 1, 0))])
 ch.mark3 = ("Mark of the Slag Pits", "Nothing that falls in battle is wasted.",
             "Game Start: Create an Ingot in hand. It costs 0.",
             [gs(create(INGOT), op("reduce_cost", cards="newest_hand_card", amount=1))])

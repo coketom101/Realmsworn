@@ -375,6 +375,101 @@
           "at_least": 4
         }
       ]
+    },
+    {
+      "id": "astra_rev:item_cut_straps",
+      "name": "Cut Straps",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+0. When summoned: The costliest card in your hand costs 1 less.",
+      "power": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_rev:champ_unburdened"
+      ]
+    },
+    {
+      "id": "astra_rev:item_shard_of_unmaking",
+      "name": "Shard of Unmaking",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Add 2 Void.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_rev:champ_null"
+      ]
+    },
+    {
+      "id": "astra_rev:item_echo_charm",
+      "name": "Echo Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Last Breath: Draw 1.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_rev:champ_orvanne"
+      ]
+    },
+    {
+      "id": "astra_rev:item_balance_weight",
+      "name": "Balance Weight",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "Tough. +0|+2.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "champions": [
+        "astra_rev:champ_kethra"
+      ]
     }
   ]
 }

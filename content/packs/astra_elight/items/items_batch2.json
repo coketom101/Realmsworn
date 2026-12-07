@@ -464,6 +464,103 @@
           "at_least": 3
         }
       ]
+    },
+    {
+      "id": "astra_elight:item_little_bell",
+      "name": "Little Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Hallowed. +0|+2.",
+      "health": 2,
+      "keywords": [
+        "hallowed"
+      ],
+      "champions": [
+        "astra_elight:champ_odile"
+      ]
+    },
+    {
+      "id": "astra_elight:item_relic_rivets",
+      "name": "Relic Rivets",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+1|+1. When my bearer dies, I pass to your strongest ally, and it gets +1|+1.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "pass_equipment",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_benedikt"
+      ]
+    },
+    {
+      "id": "astra_elight:item_hymnal",
+      "name": "Gilded Hymnal",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_ysmeine"
+      ]
+    },
+    {
+      "id": "astra_elight:item_lantern_pole",
+      "name": "Lantern Pole",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "landmarks",
+      "text": "When summoned: Advance your Beacons 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_elight:champ_lumen"
+      ]
     }
   ]
 }

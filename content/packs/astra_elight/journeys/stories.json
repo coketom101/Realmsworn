@@ -162,6 +162,114 @@
           "outro": "The order stands. Halvard's banner flies over the broken wall once more."
         }
       ]
+    },
+    {
+      "id": "astra_elight:journey_odile",
+      "name": "The Journey of Saint Odile the Bellwarden",
+      "champion": "astra_elight:champ_odile",
+      "story": [
+        {
+          "name": "The Silent Bell",
+          "intro": "The bell of a chapel in {adventure} has stopped ringing. Odile goes to hear why.",
+          "outro": "The bell rings again. Odile found the clapper in a raider's pack and the raider in a hurry."
+        },
+        {
+          "name": "A Knight Unmourned",
+          "intro": "A knight of the order fell in {adventure} and no bell was rung for him.",
+          "outro": "Odile rang for him three times. The order says the whole valley heard it."
+        },
+        {
+          "name": "The Cracked Bell",
+          "intro": "The great bell has cracked. The only bronze to mend it lies in {adventure}.",
+          "outro": "The bell is whole again, and rings a little deeper than before."
+        },
+        {
+          "name": "The Last Toll",
+          "intro": "The order fears a battle in {adventure} where too many will fall.",
+          "outro": "The bell rang all day. When it stopped, the order was still standing."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_benedikt",
+      "name": "The Journey of Brother Benedikt of the Lightforge",
+      "champion": "astra_elight:champ_benedikt",
+      "story": [
+        {
+          "name": "Cold Forge",
+          "intro": "The Lightforge's fire went out in the night. The coal that lights it comes from {adventure}.",
+          "outro": "The forge burns again, hotter than before. Benedikt kept a few coals in his pocket, just in case."
+        },
+        {
+          "name": "The Lost Sword",
+          "intro": "The sword of the order's first knight was lost in {adventure}.",
+          "outro": "It was found in a troll's den, used as a toothpick. Benedikt has polished it eleven times."
+        },
+        {
+          "name": "Too Many Blades",
+          "intro": "A forge in {adventure} turns out a thousand cheap swords a day for the enemy.",
+          "outro": "The forge is quiet now. Benedikt brought home its anvil and is teaching it better habits."
+        },
+        {
+          "name": "The Heir",
+          "intro": "The order's oldest armour must pass to a new knight, to be chosen in {adventure}.",
+          "outro": "The armour chose its own heir: a squire who carried it the whole way home without complaint."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_ysmeine",
+      "name": "The Journey of Lady Ysmeine",
+      "champion": "astra_elight:champ_ysmeine",
+      "story": [
+        {
+          "name": "The Lost Hymn",
+          "intro": "The oldest hymn of the order was copied once, and the copy was taken to {adventure}.",
+          "outro": "The hymn is sung again. Ysmeine says it was a little flat, and has fixed it."
+        },
+        {
+          "name": "The Tone-Deaf Knight",
+          "intro": "The order's bravest knight cannot sing a note. Ysmeine takes him to {adventure} to learn.",
+          "outro": "He still cannot sing, but he can count to three, which turns out to be enough."
+        },
+        {
+          "name": "A Rival Choir",
+          "intro": "A choir in {adventure} claims to sing louder than the order's.",
+          "outro": "It was louder. It is now also part of the order's choir."
+        },
+        {
+          "name": "The Last Chorus",
+          "intro": "The order marches on {adventure}. Ysmeine means them to arrive singing.",
+          "outro": "They arrived singing, fought singing and won singing. The enemy has asked for some quiet."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_lumen",
+      "name": "The Journey of Sir Lumen",
+      "champion": "astra_elight:champ_lumen",
+      "story": [
+        {
+          "name": "The Dark Road",
+          "intro": "The beacons along the road through {adventure} have all gone out.",
+          "outro": "They burn again, every one. Lumen lit the last with his own lantern."
+        },
+        {
+          "name": "The Thief of Light",
+          "intro": "Something in {adventure} steals the fire from the beacons each night.",
+          "outro": "It was a lonely moth the size of a horse. It now follows Lumen everywhere."
+        },
+        {
+          "name": "The Signal",
+          "intro": "A chain of beacons must carry a warning across {adventure} before dawn.",
+          "outro": "The warning arrived in time, and so did the order's army."
+        },
+        {
+          "name": "The Longest Night",
+          "intro": "A night that will not end has fallen on {adventure}.",
+          "outro": "It ended when the last beacon was lit. Lumen says nights are always shorter than they look."
+        }
+      ]
     }
   ]
 }

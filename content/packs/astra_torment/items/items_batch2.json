@@ -454,6 +454,152 @@
           "at_least": 3
         }
       ]
+    },
+    {
+      "id": "astra_torment:item_gaolers_chain",
+      "name": "Gaoler's Chain",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When I attack: Shackle the strongest enemy follower.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy_follower",
+              "keyword": "cant_block",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy_follower",
+              "keyword": "astra_torment:shackle",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shackled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_vexis"
+      ]
+    },
+    {
+      "id": "astra_torment:item_sacrificial_knife",
+      "name": "Sacrificial Knife",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Last Breath: Grant your champions +2|+2.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_hollowmaw"
+      ]
+    },
+    {
+      "id": "astra_torment:item_plague_mask",
+      "name": "Plague Mask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When I attack: Give the strongest enemy Contagion.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "astra_torment:contagion",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "contagion",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_seratha"
+      ]
+    },
+    {
+      "id": "astra_torment:item_nightmare_fang",
+      "name": "Nightmare Fang",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+2|+0. When I strike the enemy Nexus: Grant your strongest ally +1|+1.",
+      "power": 2,
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "astra_torment:champ_dreadmaw"
+      ]
     }
   ]
 }

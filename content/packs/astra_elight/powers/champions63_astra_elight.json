@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_elight:star_odile_1",
+      "name": "First Toll",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_odile",
+      "text": "Game Start: Add 1 toll toward my level-up. Hallowed allies you summon get +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tolls",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_odile_2",
+      "name": "Morning Bell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_odile",
+      "text": "Game Start: Gain 1 mana gem and create a Last Rites in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_elight:last_rites"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_odile_3",
+      "name": "First Toll III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_odile",
+      "text": "Game Start: Add 2 tolls toward my level-up. Hallowed allies you summon get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tolls",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_odile_4",
+      "name": "The Bell Rings for All",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_odile",
+      "text": "When a Hallowed ally dies, the bell also grants all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_odile_5",
+      "name": "Templars of the Belfry",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_odile",
+      "text": "Odile carries Odile's Bell Rope (+1|+2, Tough). Your Templars have Hallowed.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "templar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_odile_6",
+      "name": "The Bell Never Stops",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_odile",
+      "text": "When a Hallowed ally dies, grant your weakest ally Hallowed and +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_benedikt_1",
+      "name": "Old Iron",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_benedikt",
+      "text": "Game Start: Add 1 pass toward my level-up. When you equip an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "equipment_passed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_benedikt_2",
+      "name": "Abbey Stores",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_benedikt",
+      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_elight:lightforged_mace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_benedikt_3",
+      "name": "Old Iron III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_benedikt",
+      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "equipment_passed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_benedikt_4",
+      "name": "Every Blade an Heirloom",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_benedikt",
+      "text": "When you equip an ally, grant it Reliquary.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:reliquary",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_benedikt_5",
+      "name": "Templars of the Forge",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_benedikt",
+      "text": "Benedikt carries Benedikt's Forge Hammer (+1|+1, Tough). Your Templars have Reliquary.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:reliquary",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "templar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_benedikt_6",
+      "name": "Relics of the Saints",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_benedikt",
+      "text": "Round Start: Grant your equipped allies +1|+1 and Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_equipped_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_ysmeine_1",
+      "name": "Tuning Fork",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_ysmeine",
+      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:hymn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_ysmeine_2",
+      "name": "Morning Practice",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_ysmeine",
+      "text": "Game Start: Gain 1 mana gem and create a Canticle in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_elight:canticle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_ysmeine_3",
+      "name": "Tuning Fork III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_ysmeine",
+      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +2|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:hymn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_ysmeine_4",
+      "name": "Two-Part Harmony",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_ysmeine",
+      "text": "Round Start: Add a Verse.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_ysmeine_5",
+      "name": "Pilgrim Choir",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_ysmeine",
+      "text": "Ysmeine carries Ysmeine's Baton (+1|+1, Barrier). When you summon a Pilgrim or a Templar, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_card_subtype",
+                  "subtype": "pilgrim"
+                },
+                {
+                  "type": "event_card_subtype",
+                  "subtype": "templar"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_ysmeine_6",
+      "name": "The Endless Hymn",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_ysmeine",
+      "text": "Your Crescendos also deal 2 to all enemies. Round Start: Grant all allies +1|+0 this round for each Crescendo sung (up to 3).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "endless_hymn",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "counter": "crescendos"
+                  },
+                  3
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "crescendos",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_lumen_1",
+      "name": "First Light",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_lumen",
+      "text": "Game Start: Add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "countdowns_completed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_lumen_2",
+      "name": "Lantern Oil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_lumen",
+      "text": "Game Start: Gain 1 mana gem and create a Kindle in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_elight:kindle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_lumen_3",
+      "name": "First Light III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_lumen",
+      "text": "Game Start: Play an Unlit Beacon and add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:unlit_beacon"
+            },
+            {
+              "op": "add_counter",
+              "counter": "countdowns_completed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_lumen_4",
+      "name": "Every Lamp a Shield",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_lumen",
+      "text": "When a Beacon is lit, grant all allies Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_lumen_5",
+      "name": "Knights of the Lantern",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_lumen",
+      "text": "Lumen carries Lumen's Lantern (+1|+1, Barrier). Your Knights have Lightwatch.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:lightwatch",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:star_lumen_6",
+      "name": "The Long Night Ends",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_elight:champ_lumen",
+      "text": "When a Beacon is lit, grant all allies +1|+1 and play an Unlit Beacon.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "summon",
+              "card": "astra_elight:unlit_beacon"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

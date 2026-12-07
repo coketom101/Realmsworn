@@ -74,6 +74,54 @@
    "text": "He tires them out first. Then he does his work."
   },
   {
+   "id": "astra_torment:mark_vexis",
+   "name": "Mark of the Gaoler",
+   "champion": "astra_torment:champ_vexis",
+   "power": "astra_torment:power_mark_vexis",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every cell has a number. Every number has a name."
+  },
+  {
+   "id": "astra_torment:mark_hollowmaw",
+   "name": "Mark of the Bone Chapel",
+   "champion": "astra_torment:champ_hollowmaw",
+   "power": "astra_torment:power_mark_hollowmaw",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The altar remembers every name it was given."
+  },
+  {
+   "id": "astra_torment:mark_seratha",
+   "name": "Mark of the Sickhouse",
+   "champion": "astra_torment:champ_seratha",
+   "power": "astra_torment:power_mark_seratha",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She knows every cough in the city by name."
+  },
+  {
+   "id": "astra_torment:mark_dreadmaw",
+   "name": "Mark of the Night Kennels",
+   "champion": "astra_torment:champ_dreadmaw",
+   "power": "astra_torment:power_mark_dreadmaw",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Feed it fear, and it never stops growing."
+  },
+  {
    "id": "astra_torment:mark_torment_king_6",
    "name": "Mark of the Iron Maiden",
    "champion": "astra_torment:champ_torment_king",
@@ -144,6 +192,54 @@
     "gemstones": 150
    },
    "text": "The axe is patient. The axe is never late."
+  },
+  {
+   "id": "astra_torment:mark_vexis_6",
+   "name": "Mark of the Oubliette",
+   "champion": "astra_torment:champ_vexis",
+   "power": "astra_torment:power_mark_vexis_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Down here, even kings wear iron."
+  },
+  {
+   "id": "astra_torment:mark_hollowmaw_6",
+   "name": "Mark of the Opened Altar",
+   "champion": "astra_torment:champ_hollowmaw",
+   "power": "astra_torment:power_mark_hollowmaw_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "What is given is never lost. Only lent."
+  },
+  {
+   "id": "astra_torment:mark_seratha_6",
+   "name": "Mark of the Pale Mother",
+   "champion": "astra_torment:champ_seratha",
+   "power": "astra_torment:power_mark_seratha_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every child of hers is a gift. Most are fevers."
+  },
+  {
+   "id": "astra_torment:mark_dreadmaw_6",
+   "name": "Mark of the Devourer",
+   "champion": "astra_torment:champ_dreadmaw",
+   "power": "astra_torment:power_mark_dreadmaw_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The dream ends when it is done eating."
   }
  ]
 }

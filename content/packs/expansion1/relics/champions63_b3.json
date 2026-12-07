@@ -107,7 +107,7 @@
       "id": "expansion1:relic_slag_pit_crucible",
       "name": "Slag Pit Crucible",
       "rarity": "epic",
-      "text": "Hulda only. When an enemy dies, grant your champions +1|+0.",
+      "text": "Hulda only. When an enemy dies, grant your champions and equipped allies +1|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -115,6 +115,13 @@
             {
               "op": "buff",
               "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
               "power": 1,
               "health": 0,
               "duration": "permanent"

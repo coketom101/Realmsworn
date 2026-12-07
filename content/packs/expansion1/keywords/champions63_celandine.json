@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:resonant",
+      "name": "Resonant",
+      "text": "When a Chime rings: I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "runes"
+    }
+  ]
+}

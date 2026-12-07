@@ -2899,6 +2899,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:resonant": {
+   "v": "bell",
+   "root": 69,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "expansion1:rime": {
    "v": "ice",
    "root": 70,
@@ -5291,6 +5302,15 @@
     20
    ]
   },
+  "expansion1:celandine": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    9,
+    11,
+    18
+   ]
+  },
   "expansion1:corisande": {
    "theme": "iron dominion",
    "notes": [
@@ -6222,6 +6242,8 @@
   "expansion1:brynja_3": "expansion1:brynja",
   "expansion1:caldera_2": "expansion1:caldera",
   "expansion1:caldera_3": "expansion1:caldera",
+  "expansion1:celandine_2": "expansion1:celandine",
+  "expansion1:celandine_3": "expansion1:celandine",
   "expansion1:corisande_2": "expansion1:corisande",
   "expansion1:corisande_3": "expansion1:corisande",
   "expansion1:corwen_2": "expansion1:corwen",

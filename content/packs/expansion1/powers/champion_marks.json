@@ -1695,6 +1695,28 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_celandine",
+   "name": "Mark of the Chime-Keeper",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Chime rings: Grant your champions +0|+1.",
+   "abilities": [
+    {
+     "trigger": "chime_rung",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_odran",
    "name": "Mark of the Spirit-Walker",
    "rarity": "epic",
@@ -3421,6 +3443,38 @@
        "keyword": "expansion1:thaw",
        "amount": -2,
        "with_keyword": "expansion1:thaw"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_celandine_6",
+   "name": "Mark of the High Wind",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If 3 or more Chimes rang this round, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "chimes_rung_round"
+       },
+       "op": ">=",
+       "right": 3
       }
      ]
     }

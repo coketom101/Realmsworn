@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_celandine",
+      "name": "Chime-Keeper (starter)",
+      "champion": "expansion1:celandine",
+      "format": "starter",
+      "cards": {
+        "expansion1:celandine": 2,
+        "expansion1:catch_the_wind": 2,
+        "expansion1:choir_novice": 2,
+        "expansion1:chime_hanger": 2,
+        "expansion1:toll_the_hour": 2,
+        "expansion1:stair_pilgrim": 2,
+        "expansion1:gust_ward": 2,
+        "expansion1:glasswind_sentinel": 2,
+        "expansion1:glassblower": 2,
+        "expansion1:mountain_hymn": 2
+      }
+    }
+  ]
+}

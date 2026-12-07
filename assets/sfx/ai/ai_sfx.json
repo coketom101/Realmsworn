@@ -563,6 +563,9 @@
   "champ:expansion1:caldera": [
    "ai/champ_expansion1_caldera.ogg"
   ],
+  "champ:expansion1:celandine": [
+   "ai/champ_expansion1_celandine.ogg"
+  ],
   "champ:expansion1:corisande": [
    "ai/champ_expansion1_corisande.ogg"
   ],
@@ -1390,6 +1393,9 @@
   ],
   "kw:expansion1:redline": [
    "ai/kw_expansion1_redline.ogg"
+  ],
+  "kw:expansion1:resonant": [
+   "ai/kw_expansion1_resonant.ogg"
   ],
   "kw:expansion1:rime": [
    "ai/kw_expansion1_rime.ogg"

@@ -92,14 +92,15 @@
                   "target": "ally_champions",
                   "power": 1,
                   "health": 1,
-                  "duration": "permanent"
+                  "duration": "permanent",
+                  "everywhere": true
                 }
               ]
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your champions +1|+1.",
+      "text": "When summoned: Grant your champions Everywhere +1|+1.",
       "art": {
         "motif": "moon",
         "hue": 48
@@ -163,12 +164,13 @@
               "target": "ally_champions",
               "power": 0,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Heal your champions 2 and grant them +0|+2.",
+      "text": "When summoned: Heal your champions 2 and grant them Everywhere +0|+2.",
       "art": {
         "motif": "banner",
         "hue": 210
@@ -196,19 +198,21 @@
               "op": "grant_keyword",
               "target": "ally_champions",
               "keyword": "challenger",
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "buff",
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your champions Challenger and +1|+1.",
+      "text": "When summoned: Grant your champions Everywhere Challenger and +1|+1.",
       "art": {
         "motif": "banner",
         "hue": 215

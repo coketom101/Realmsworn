@@ -2228,7 +2228,7 @@
    "rarity": "legendary",
    "archetype": "champion",
    "universal": true,
-   "text": "Round Start: Grant your champions +2|+2 and Barrier this round.",
+   "text": "Round Start: Grant your champions Everywhere +2|+2 and Barrier this round.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2238,7 +2238,8 @@
        "target": "ally_champions",
        "power": 2,
        "health": 2,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",

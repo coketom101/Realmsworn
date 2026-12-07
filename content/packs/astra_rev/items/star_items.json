@@ -205,7 +205,7 @@
       ],
       "champion": "astra_rev:champ_rev_eternus",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When summoned: Heal your Nexus 5 and grant your Herald allies +1|+1.",
+      "text": "+1|+1 and Lifesteal. When summoned: Heal your Nexus 5 and grant your Herald allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -226,7 +226,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "herald"
+              "with_subtype": "herald",
+              "everywhere": true
             }
           ]
         }

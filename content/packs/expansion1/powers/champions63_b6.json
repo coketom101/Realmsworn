@@ -55,7 +55,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Round End: Grant your Treant allies +2|+2.",
+      "text": "Round End: Grant your Treant allies Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -66,7 +66,8 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "treant"
+              "with_subtype": "treant",
+              "everywhere": true
             }
           ]
         }

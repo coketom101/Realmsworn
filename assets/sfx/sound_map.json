@@ -2618,6 +2618,17 @@
    "len": 0.6,
    "gain": 0.4
   },
+  "everywhere": {
+   "v": "glass",
+   "root": 76,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "evolve": {
    "v": "pluck",
    "root": 56,

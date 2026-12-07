@@ -88,6 +88,7 @@ GLYPHS = {
     "fleeting": "a playing card dissolving into drifting sparks at one corner",
     "siege": "a flaming catapult stone arcing toward a castle tower",
     "rampage": "a charging horned beast bursting through one broken shield toward a second one",
+    "everywhere": "a small card ringed by four arrows pointing outward to the four corners",
 }
 
 

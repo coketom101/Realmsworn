@@ -523,7 +523,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Aunee carries Star-Woven Halo (+1|+1, SpellShield). Round Start: Your Ascended allies get +1|+1.",
+      "text": "Aunee carries Star-Woven Halo (+1|+1, SpellShield). Round Start: Your Ascended allies get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -534,7 +534,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:ascended"
+              "with_keyword": "beyond:ascended",
+              "everywhere": true
             }
           ]
         }

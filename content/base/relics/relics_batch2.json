@@ -1948,7 +1948,7 @@
       "rarity": "epic",
       "archetype": "drake",
       "universal": true,
-      "text": "When you summon a Drake, grant it Overwhelm. Round Start: Your Drakes get +1|+1.",
+      "text": "When you summon a Drake, grant it Overwhelm. Round Start: Your Drakes get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1976,7 +1976,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }

@@ -426,7 +426,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Round End: Grant your Pilgrim allies +1|+1.",
+      "text": "Round End: Grant your Pilgrim allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -437,7 +437,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "pilgrim"
+              "with_subtype": "pilgrim",
+              "everywhere": true
             }
           ]
         }
@@ -609,7 +610,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Round End: Grant your Knight allies +0|+2.",
+      "text": "Round End: Grant your Knight allies Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -620,7 +621,8 @@
               "power": 0,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "knight"
+              "with_subtype": "knight",
+              "everywhere": true
             }
           ]
         }

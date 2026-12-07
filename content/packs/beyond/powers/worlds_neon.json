@@ -1378,7 +1378,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Give your allies with Hype 2 Hype.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Give your allies with Hype Everywhere 2 Hype.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1398,7 +1398,8 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 2,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
@@ -2460,7 +2461,7 @@
     "base:syn_empower",
     "base:syn_bulwark"
    ],
-   "text": "Round Start: Grant your Synths +1|+1.",
+   "text": "Round Start: Grant your Synths Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2471,7 +2472,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "synth"
+       "with_subtype": "synth",
+       "everywhere": true
       }
      ]
     }
@@ -2492,7 +2494,7 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "Round End: Grant your allies with Patch +1|+1.",
+   "text": "Round End: Grant your allies with Patch Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -2503,7 +2505,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:patch"
+       "with_keyword": "beyond:patch",
+       "everywhere": true
       }
      ]
     }

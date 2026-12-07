@@ -21,12 +21,13 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Last Breath: Grant your champions +1|+1.",
+   "text": "Last Breath: Grant your champions Everywhere +1|+1.",
    "rarity": "common",
    "region": "Iron Dominion",
    "art": {
@@ -380,12 +381,13 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your champions +1|+1.",
+   "text": "When summoned: Grant your champions Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "art": {

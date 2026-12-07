@@ -318,7 +318,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Round Start: Iterate twice. Grant your Prototype allies Overwhelm.",
+      "text": "Round Start: Iterate twice. Grant your Prototype allies Everywhere Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -340,7 +340,8 @@
               "target": "all_allies",
               "keyword": "overwhelm",
               "duration": "permanent",
-              "with_keyword": "expansion1:prototype"
+              "with_keyword": "expansion1:prototype",
+              "everywhere": true
             }
           ]
         }
@@ -428,7 +429,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round End: Grant your allies with Redline +1|+1.",
+      "text": "Round End: Grant your allies with Redline Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -439,7 +440,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "expansion1:redline"
+              "with_keyword": "expansion1:redline",
+              "everywhere": true
             }
           ]
         }

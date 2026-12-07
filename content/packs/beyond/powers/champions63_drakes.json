@@ -149,7 +149,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "When an allied countdown ends, summon an Ember Whelp and grant your drakes +1|+1.",
+      "text": "When an allied countdown ends, summon an Ember Whelp and grant your drakes Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -164,7 +164,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
@@ -728,7 +729,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Round Start: If you have 4 or more drakes, grant them +2|+2 and Overwhelm.",
+      "text": "Round Start: If you have 4 or more drakes, grant them Everywhere +2|+2 and Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -739,14 +740,16 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             },
             {
               "op": "grant_keyword",
               "target": "all_allies",
               "keyword": "overwhelm",
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -914,7 +917,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Round Start: Grant your drakes +1|+1 for each 2 Hoard Coins in your hand.",
+      "text": "Round Start: Grant your drakes Everywhere +1|+1 for each 2 Hoard Coins in your hand.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -941,7 +944,8 @@
                 ]
               },
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -1287,7 +1291,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Round Start: Your units in hand cost 1 less and your Elusive allies get +1|+1.",
+      "text": "Round Start: Your units in hand cost 1 less and your Elusive allies get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1303,7 +1307,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "elusive"
+              "with_keyword": "elusive",
+              "everywhere": true
             }
           ]
         }

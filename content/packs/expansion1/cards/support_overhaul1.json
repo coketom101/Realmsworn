@@ -569,10 +569,11 @@
      "target": "ally_champions",
      "power": 1,
      "health": 1,
-     "duration": "permanent"
+     "duration": "permanent",
+     "everywhere": true
     }
    ],
-   "text": "Deal 3 to an enemy. Grant your champions +1|+1.",
+   "text": "Deal 3 to an enemy. Grant your champions Everywhere +1|+1.",
    "rarity": "common",
    "region": "Cinderholt",
    "support_of": "expansion1:champ_nim",

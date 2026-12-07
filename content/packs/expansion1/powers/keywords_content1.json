@@ -146,7 +146,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Round Start: Grant your champions +1|+0 for every 4 Spectral Blades you have called.",
+      "text": "Round Start: Grant your champions Everywhere +1|+0 for every 4 Spectral Blades you have called.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -163,7 +163,8 @@
                 ]
               },
               "health": 0,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

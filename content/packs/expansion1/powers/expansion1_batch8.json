@@ -256,7 +256,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Almer carries Pressed Leaf Charm (+1|+1, Regeneration). When the Wheel turns, grant your Treant allies +1|+1.",
+      "text": "Almer carries Pressed Leaf Charm (+1|+1, Regeneration). When the Wheel turns, grant your Treant allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "season_turns",
@@ -267,7 +267,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "treant"
+              "with_subtype": "treant",
+              "everywhere": true
             }
           ]
         }

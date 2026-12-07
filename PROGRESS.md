@@ -3245,6 +3245,9 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
   constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
   frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).
+- Badges (follow-up PR): the adventure title bar shows the run's prestige difficulty (else the champion's tier) beside
+  Back and names it first in the adventure line; battle name plates show YOU (champion tier) and ENEMY (difficulty,
+  no crest). PrestigeBadge.for_run, AdventureScreens._title_prestige, main._plate_prestige; prestige_shot map/battle.
 ## Treasures you carry and levels to 10 (2026-12-07, thread "Redesign treasure rewards like relics")
 Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
 categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.
@@ -3413,3 +3416,48 @@ looks, weapons, familiars, lines or systems from any existing game (agreed bound
   journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
 - Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
   a deck rule ({"deck": "arm", "at_least": 3}) instead.
+## Related cards and keywords beside powers, relics, items, Marks and stars (2026-12-07, thread "Show previews of cards that powers create")
+Thomas: "with powers is there a way to see the card if it says create a x card in hand", then "same for any of the
+powers that have keywords on them". Like the associated cards a card game shows beside a card.
+- src/ui/card_refs.gd (pure, tested): CardRefs.cards(db, what) lists the cards a power, star power (prestige tiers
+  too), relic (ranked too), item, Mark, constellation node, treasure or card creates, summons, transforms into or
+  otherwise names in its effect data (never the text); conditions/requires/synergy fields are skipped, a Mark or star
+  node is followed into its power, a card's items count. CardRefs.keywords lists the keywords its effects grant or
+  name (keyword params, an item's own keywords), then keywords and rules words its text names (CardText.glossary,
+  no timing words), at most 4.
+- src/ui/ref_peek.gd (main.ref_peek): a panel beside whatever the pointer is on with those cards (full card faces,
+  190x266 for one or two) and keyword boxes with icons. Sources: meta "ref_source" (an id or entry), "power_id"
+  (enemy power rows), "zoom_card" (deck rows, treasure tiles), else a CardWidget (a power drawn as a card shows cards
+  and keywords; a real card shows the cards it makes, not on battle screens). With a mouse the panel lets the pointer
+  through and goes when it leaves; on touch a long-press opens it (TouchInput.ref_peek) and it stays until the next
+  touch outside it, so its cards can be tapped open in the full card view.
+- Tagged: reward medallions and power/relic reward cards, shop wares, trader power trades, the run panel's powers,
+  relics and set bonuses, run viewer tiles, stop preview enemy powers, the battle's enemy effect chip, relic picker,
+  inventory and slots, constellation stars (bonus stars too), Marks, Codex rules, deck rows, treasure tiles. New
+  screens that list a power/relic/item: set meta "ref_source" on the row (mouse_filter not IGNORE).
+- Battle hover panel: the hovered card's related cards (main.related_cards: own effects + its items, two at most).
+  Full card view: its RELATED CARDS now include cards its items make.
+- Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
+  tests/suites/ref_peek.gd.
+
+
+## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")
+Thomas asked for an Everywhere buff keyword and for the places that fit it to use it.
+- Engine: `buff`, `grant_keyword` and `add_stacks` take `"everywhere": true` (and `"scope": "adventure"` to keep it for
+  the whole adventure). The buff lands on the matching units on the board at once and on every matching unit card of
+  yours wherever it is: hand, deck, created or summoned later, recalled and replayed. Who it reaches: your units, your
+  champions, a subtype or keyword group, or one card and its copies. Equal buffs merge, counter `everywhere_buffs`.
+  EFFECT_ENGINE.md "Everywhere", CONTENT_SCHEMA.md "Everywhere buffs".
+- Look: keyword Everywhere (tooltip, icon art/keywords/base--everywhere.png, $0.02 low), shown in card text and as a
+  mark on hand cards and board units that carry one; hand cards show the bigger stats and the keywords given (the AI
+  reads the same numbers through Combat.shown_stats). Studio: the rule builder offers the two new fields.
+- Content: tools/everywhere_pass.py turned 297 player effects into Everywhere effects: 169 cards, 7 treasures, 35 star
+  powers, 23 Champion Marks, 28 relics, 27 card items, 8 adventure powers, across base, Expansion 1, Worlds Beyond and
+  the three Astralab packs. Change list: docs/balance/everywhere_2026-12-07.md. Rule: permanent buffs/keywords/stacks
+  for your champions or a subtype/keyword group, fired once or once a round (spells, When played/summoned, Game Start,
+  Round Start/End, level-ups, Countdowns, Last Breath); treasures also for plain "your allies". Enemy powers and
+  enemy-only cards are untouched (buffs only, enemies not stronger).
+- Sims: the 64 most-affected champions on Nightmare Ashen Road (level 30, every star, 8 runs) went from 56.2% to 60.5%
+  wins; none lost more than noise. Enemies unchanged.
+- Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
+

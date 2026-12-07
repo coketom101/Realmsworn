@@ -459,7 +459,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Round End: Grant your Council allies +0|+2.",
+      "text": "Round End: Grant your Council allies Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -470,7 +470,8 @@
               "power": 0,
               "health": 2,
               "duration": "permanent",
-              "with_keyword": "beyond:council"
+              "with_keyword": "beyond:council",
+              "everywhere": true
             },
             {
               "op": "add_counter",
@@ -531,7 +532,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Round Start: Grant your Council allies +1|+1. When your Council allies have grown 25 times, you win.",
+      "text": "Round Start: Grant your Council allies Everywhere +1|+1. When your Council allies have grown 25 times, you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -542,7 +543,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:council"
+              "with_keyword": "beyond:council",
+              "everywhere": true
             }
           ]
         },

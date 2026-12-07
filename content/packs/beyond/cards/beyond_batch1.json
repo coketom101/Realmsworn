@@ -2947,7 +2947,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant an ally and your champions +1|+1.",
+      "text": "Grant an ally and your champions Everywhere +1|+1.",
       "effects": [
         {
           "op": "buff",
@@ -2961,7 +2961,8 @@
           "target": "ally_champions",
           "power": 1,
           "health": 1,
-          "duration": "permanent"
+          "duration": "permanent",
+          "everywhere": true
         }
       ],
       "target": "ally_unit",
@@ -3023,7 +3024,7 @@
       "name": "Class 3-B Homeroom",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: If you have 3 or more allies, grant your champions +1|+1.",
+      "text": "Round Start: If you have 3 or more allies, grant your champions Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3033,7 +3034,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ],
           "conditions": [

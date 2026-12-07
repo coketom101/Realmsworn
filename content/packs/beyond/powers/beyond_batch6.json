@@ -322,7 +322,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Round End: Grant your champions +1|+1 for each unspent mana above 3.",
+      "text": "Round End: Grant your champions Everywhere +1|+1 for each unspent mana above 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -346,7 +346,8 @@
                   3
                 ]
               },
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -368,7 +369,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Oxx carries Void Maw (+1|+2, Lifesteal). Round End: If you have unspent mana, grant your Alien allies +1|+0.",
+      "text": "Oxx carries Void Maw (+1|+2, Lifesteal). Round End: If you have unspent mana, grant your Alien allies Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -379,7 +380,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "alien"
+              "with_subtype": "alien",
+              "everywhere": true
             }
           ],
           "conditions": [

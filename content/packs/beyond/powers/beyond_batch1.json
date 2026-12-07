@@ -2089,7 +2089,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: Gain 1 Light and grant your Student allies +0|+1.",
+      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2105,7 +2105,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "student"
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         }

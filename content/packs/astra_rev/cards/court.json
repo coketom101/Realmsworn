@@ -1592,12 +1592,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "astra_rev:endure"
+              "with_keyword": "astra_rev:endure",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Entropy: Round End: Every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy and grant your Endure allies +1|+1.",
+      "text": "Entropy: Round End: Every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy and grant your Endure allies Everywhere +1|+1.",
       "champion": true,
       "token": true,
       "art": {

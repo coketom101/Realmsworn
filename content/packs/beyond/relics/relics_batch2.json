@@ -1530,7 +1530,7 @@
       "rarity": "legendary",
       "archetype": "champion",
       "universal": true,
-      "text": "When you play a card, grant your champions +1|+0. Round Start: Grant your champions +0|+2.",
+      "text": "When you play a card, grant your champions +1|+0. Round Start: Grant your champions Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1552,7 +1552,8 @@
               "target": "ally_champions",
               "power": 0,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
@@ -2679,7 +2680,7 @@
       "rarity": "rare",
       "archetype": "sandglass",
       "universal": true,
-      "text": "Round End: Give every ally with Sandglass 1 more Sandglass.",
+      "text": "Round End: Give every ally with Sandglass Everywhere 1 more Sandglass.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -2689,7 +2690,8 @@
               "target": "all_allies",
               "keyword": "beyond:sandglass",
               "amount": 1,
-              "with_keyword": "beyond:sandglass"
+              "with_keyword": "beyond:sandglass",
+              "everywhere": true
             }
           ]
         }

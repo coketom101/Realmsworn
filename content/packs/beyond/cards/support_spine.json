@@ -70,12 +70,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Dormant allies +1|+1.",
+   "text": "When summoned: Grant your Dormant allies Everywhere +1|+1.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -159,12 +160,13 @@
        "power": 0,
        "health": 2,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your Dormant allies +0|+2.",
+   "text": "Round Start: Grant your Dormant allies Everywhere +0|+2.",
    "rarity": "rare",
    "region": "The Worldspine",
    "support_of": "beyond:champ_ommu",
@@ -193,12 +195,13 @@
        "power": 0,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Titans +0|+2.",
+   "text": "When summoned: Grant your other Titans Everywhere +0|+2.",
    "rarity": "rare",
    "region": "The Worldspine",
    "subtypes": [
@@ -698,12 +701,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "elemental"
+       "with_subtype": "elemental",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Elementals +1|+1.",
+   "text": "When summoned: Grant your Elementals Everywhere +1|+1.",
    "rarity": "rare",
    "region": "The Worldspine",
    "subtypes": [
@@ -815,10 +819,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "titan"
+     "with_subtype": "titan",
+     "everywhere": true
     }
    ],
-   "text": "Grant your Titans +1|+1.",
+   "text": "Grant your Titans Everywhere +1|+1.",
    "rarity": "common",
    "region": "The Worldspine",
    "support_of": "beyond:champ_kethra",
@@ -930,10 +935,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "titan"
+     "with_subtype": "titan",
+     "everywhere": true
     }
    ],
-   "text": "Summon a Titan Foal. Grant your Titans +1|+1.",
+   "text": "Summon a Titan Foal. Grant your Titans Everywhere +1|+1.",
    "rarity": "rare",
    "region": "The Worldspine",
    "support_of": "beyond:champ_kethra",
@@ -2011,12 +2017,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "with_keyword": "beyond:growth_spurt",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your allies with Growth Spurt +1|+1.",
+   "text": "When summoned: Grant your allies with Growth Spurt Everywhere +1|+1.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -2101,10 +2108,11 @@
      "power": 2,
      "health": 2,
      "duration": "permanent",
-     "with_keyword": "beyond:growth_spurt"
+     "with_keyword": "beyond:growth_spurt",
+     "everywhere": true
     }
    ],
-   "text": "Grant your allies with Growth Spurt +2|+2.",
+   "text": "Grant your allies with Growth Spurt Everywhere +2|+2.",
    "rarity": "rare",
    "region": "The Worldspine",
    "support_of": "beyond:champ_tiko",

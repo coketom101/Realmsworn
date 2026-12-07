@@ -706,7 +706,7 @@
       ],
       "champion": "beyond:champ_halden",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When summoned: Grant your Construct allies Patch.",
+      "text": "+1|+2 and Tough. When summoned: Grant your Construct allies Everywhere Patch.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -721,7 +721,8 @@
               "target": "all_allies",
               "keyword": "beyond:patch",
               "duration": "permanent",
-              "with_subtype": "construct"
+              "with_subtype": "construct",
+              "everywhere": true
             }
           ]
         }
@@ -1590,7 +1591,7 @@
       ],
       "champion": "beyond:champ_mereku",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When summoned: Grant your Mummy allies +1|+1.",
+      "text": "+1|+1 and Tough. When summoned: Grant your Mummy allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1606,7 +1607,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "mummy"
+              "with_subtype": "mummy",
+              "everywhere": true
             }
           ]
         }
@@ -2217,7 +2219,7 @@
       ],
       "champion": "beyond:champ_pip_and_cinder",
       "archetype": "star_signature",
-      "text": "+1|+2 and Quick Attack. When summoned: Grant your drakes +1|+1.",
+      "text": "+1|+2 and Quick Attack. When summoned: Grant your drakes Everywhere +1|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -2233,7 +2235,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
@@ -2778,7 +2781,7 @@
       ],
       "champion": "beyond:champ_tiko",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. When summoned: Grant your Titan allies +1|+1.",
+      "text": "+1|+1 and Regeneration. When summoned: Grant your Titan allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2794,7 +2797,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "titan"
+              "with_subtype": "titan",
+              "everywhere": true
             }
           ]
         }
@@ -2809,7 +2813,7 @@
       ],
       "champion": "beyond:champ_tilda",
       "archetype": "star_signature",
-      "text": "+1|+0 and Elusive. When summoned: Grant your Scouts +1|+1.",
+      "text": "+1|+0 and Elusive. When summoned: Grant your Scouts Everywhere +1|+1.",
       "power": 1,
       "keywords": [
         "elusive"
@@ -2824,7 +2828,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "scout"
+              "with_keyword": "scout",
+              "everywhere": true
             }
           ]
         }
@@ -3179,7 +3184,7 @@
       ],
       "champion": "beyond:champ_vrell",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When summoned: Grant your Drone allies +1|+1.",
+      "text": "+1|+1 and SpellShield. When summoned: Grant your Drone allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -3195,7 +3200,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drone"
+              "with_subtype": "drone",
+              "everywhere": true
             }
           ]
         }

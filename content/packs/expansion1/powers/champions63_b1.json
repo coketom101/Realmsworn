@@ -62,7 +62,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies +1|+1.",
+      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -73,7 +73,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "bloodsworn"
+              "with_subtype": "bloodsworn",
+              "everywhere": true
             }
           ],
           "conditions": [

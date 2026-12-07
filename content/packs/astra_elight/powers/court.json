@@ -606,7 +606,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_seraphine",
-      "text": "Round End: If your Nexus is at full health, grant your Celestial allies +1|+1.",
+      "text": "Round End: If your Nexus is at full health, grant your Celestial allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -617,7 +617,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "celestial"
+              "with_subtype": "celestial",
+              "everywhere": true
             }
           ],
           "conditions": [

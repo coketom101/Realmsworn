@@ -209,7 +209,7 @@
       ],
       "champion": "expansion1:champ_corisande",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger. When summoned: Make a Gambit. If it comes true, grant your champions +2|+2.",
+      "text": "+1|+1 and Challenger. When summoned: Make a Gambit. If it comes true, grant your champions Everywhere +2|+2.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -227,7 +227,8 @@
                   "target": "ally_champions",
                   "power": 2,
                   "health": 2,
-                  "duration": "permanent"
+                  "duration": "permanent",
+                  "everywhere": true
                 }
               ]
             }
@@ -1373,7 +1374,7 @@
       ],
       "champion": "expansion1:champ_teodric",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield. When summoned: Grant your Monk allies Spellshield.",
+      "text": "+0|+2 and SpellShield. When summoned: Grant your Monk allies Everywhere Spellshield.",
       "health": 2,
       "keywords": [
         "spellshield"
@@ -1387,7 +1388,8 @@
               "target": "all_allies",
               "keyword": "spellshield",
               "duration": "permanent",
-              "with_subtype": "monk"
+              "with_subtype": "monk",
+              "everywhere": true
             }
           ]
         }

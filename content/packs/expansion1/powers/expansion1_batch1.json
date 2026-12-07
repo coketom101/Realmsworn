@@ -300,7 +300,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Round End: Heal your champions fully and grant them +0|+2.",
+      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -315,7 +315,8 @@
               "target": "ally_champions",
               "power": 0,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
@@ -327,7 +328,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Round Start: If both twins are on the board, grant your champions +2|+2 and Double Attack this round.",
+      "text": "Round Start: If both twins are on the board, grant your champions Everywhere +2|+2 and Double Attack this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -337,7 +338,8 @@
               "target": "ally_champions",
               "power": 2,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "grant_keyword",

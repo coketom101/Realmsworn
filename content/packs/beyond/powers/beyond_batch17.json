@@ -229,7 +229,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Round End: Grant your allies with Sandglass +1|+1.",
+      "text": "Round End: Grant your allies with Sandglass Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -240,7 +240,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:sandglass"
+              "with_keyword": "beyond:sandglass",
+              "everywhere": true
             }
           ]
         }

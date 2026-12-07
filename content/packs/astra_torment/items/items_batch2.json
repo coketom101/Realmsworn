@@ -510,7 +510,7 @@
         "unit"
       ],
       "archetype": "death",
-      "text": "Last Breath: Grant your champions +2|+2.",
+      "text": "Last Breath: Grant your champions Everywhere +2|+2.",
       "keywords": [
         "last_breath"
       ],
@@ -523,7 +523,8 @@
               "target": "ally_champions",
               "power": 2,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

@@ -42,6 +42,22 @@ static func make(t: int, region_name: String, px: float = 28.0) -> Control:
 	b._add_crest()
 	return b
 
+# The badge for an adventure run or one of its battles: the run's prestige difficulty when it has one, else the
+# champion's own prestige tier; null when neither is above Normal. Shown on the adventure title bar and the battle
+# name plates (enemy side: the difficulty only, with no crest, as the enemy has no region of its own).
+static func for_run(run_tier: int, champ_tier: int, region_name: String, px: float = 24.0) -> Variant:
+	var t = run_tier if run_tier > 0 else champ_tier
+	if t <= 0:
+		return null
+	var b = make(t, region_name, px)
+	var lines = []
+	if run_tier > 0:
+		lines.append("%s prestige adventure: stronger enemies, bigger rewards." % PrestigeLook.Prestige.tier_name(run_tier))
+	if champ_tier > 0:
+		lines.append("Champion at %s prestige." % PrestigeLook.Prestige.tier_name(champ_tier))
+	b.tooltip_text = "\n".join(lines)
+	return b
+
 # The crest texture for a region from the region icons, or null (no crests yet, or none for this region).
 static func crest(region_name) -> Variant:
 	if str(region_name) == "" or not ResourceLoader.exists(REGION_ICON):

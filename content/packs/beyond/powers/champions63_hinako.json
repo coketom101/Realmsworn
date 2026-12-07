@@ -7,58 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Hinako's first two Trials start 1 step done. Create a Morning Kata in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hinako_endure",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "hinako_guard",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:morning_kata"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_hinako_2",
-      "name": "Packed Lunch",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_hinako",
-      "text": "Game Start: Gain 1 mana gem and create a Bento for Two in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:bento_for_two"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_hinako_3",
-      "name": "Rising Light",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_hinako",
       "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +1|+1.",
       "abilities": [
         {
@@ -98,6 +46,85 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:godspark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hinako_2",
+      "name": "Packed Lunch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hinako",
+      "text": "Game Start: Gain 1 mana gem and create a Bento for Two in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:bento_for_two"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_hinako_3",
+      "name": "Shrine of Small Prayers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_hinako",
+      "text": "When an ally dies: Grant Hinako Everywhere +1|+1, and 1 Devotion if she is on the board.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:godspark",
+              "everywhere": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_devotion",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_3"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_4"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_5"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Rising Light",
+          "name": "3 Stars: Shrine of Small Prayers",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_hinako_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

@@ -1668,6 +1668,33 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_thyra",
+   "name": "Mark of the Tomb-Singer",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with Thaw: Bury 1 card from the bottom of the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 1,
+       "side": "enemy",
+       "bottom": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "expansion1:thaw"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_wynn_6",
    "name": "Mark of the House Edge",
    "rarity": "legendary",
@@ -3340,6 +3367,32 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_thyra_6",
+   "name": "Mark of the Deep Ice",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Frostbite the strongest enemy and Melt 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "expansion1:thaw",
+       "amount": -2,
+       "with_keyword": "expansion1:thaw"
       }
      ]
     }

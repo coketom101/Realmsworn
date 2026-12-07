@@ -100,6 +100,7 @@ STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8
           # (the host takes 1 each Round End)
           "debt": 1.5, "infused": 1.8}
 STACK_DEFAULT = 1.0
+MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner
 KEYWORD_DEFAULT = 1.0
 
 # How often a trigger fires over a typical battle (on_summon = once).
@@ -279,6 +280,8 @@ class Scorer:
             notes.add("unrated op " + op)
         if op == "damage":
             a = self.amount(e.get("amount", 0), notes)
+            if e.get("spare_allies") and t == "all_units":
+                t = "all_enemies"     # Hailfall: your own units are spared (and count as surviving it)
             if t in OWN:
                 return 0.0           # self-damage is a cost the card's other text pays for
             if t == "enemy_nexus":
@@ -322,6 +325,10 @@ class Scorer:
         if op == "choose_random":
             opts = [self.effects(o, notes, depth) for o in e.get("options", []) if isinstance(o, list)]
             return (sum(opts) / len(opts) if opts else 0.0) * cond
+        if op == "add_stacks" and e.get("keyword", "").split(":")[-1] == "thaw":
+            # Thaw (Thyra): Melt (removing Thaw from your Sleepers) wakes giants sooner; adding Thaw is a delay.
+            a = self.amount(e.get("amount", 1), notes)
+            return (MELT * -a if a < 0 else -0.5 * a) * cond
         if op == "add_stacks":
             k = e.get("keyword", "").split(":")[-1]
             return STACKS.get(k, STACK_DEFAULT) * self.amount(e.get("amount", 1), notes) * self.target_mult(t) * cond
@@ -385,6 +392,8 @@ class Scorer:
 
     def keyword(self, k, c, notes, depth):
         short = k.split(":")[-1]
+        if short == "thaw":
+            return 0.0        # a Sleeper's Thaw is the wait before it wakes; the wake (transform) is scored itself
         if short in ("immobile", "cant_block") and c.get("power", 0) <= 0:
             return 0.0        # a unit with no Power loses nothing by not attacking
         if short in STACKS or self.db.keywords.get(k, {}).get("stacking"):

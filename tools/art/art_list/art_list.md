@@ -1,6 +1,6 @@
 # Art list
 
-9319 pictures: 4796 cards, 674 relics, 2948 powers, 862 items, 39 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+9364 pictures: 4830 cards, 675 relics, 2956 powers, 864 items, 39 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -14586,6 +14586,12 @@
   heroic character portrait of an old runecarver with a long white beard, a leather apron and a chisel, runes glowing on his hands, one single scene (not a before and after): the runecarver with five glowing runes floating around his chisel hand, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tharald, Voice of the Worldstone** (champion) - `art/cards/expansion1--tharald_3.png`
   heroic character portrait of an old runecarver with a long white beard, a leather apron and a chisel, runes glowing on his hands, a circle of standing stones on a snowy hill under the northern lights, final form, one single scene (not a before and after): the runecarver before a huge glowing standing stone, the five runes blazing on it, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thyra Glasswinter** (champion) - `art/cards/expansion1--thyra.png`
+  heroic character portrait of a pale ice witch with long white hair, a crown of frost and a long white cloak, singing with eyes closed, a hollow glacier of blue ice with dark giant shapes asleep inside, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thyra, Glacier-Caller** (champion) - `art/cards/expansion1--thyra_2.png`
+  heroic character portrait of a pale ice witch with long white hair, a crown of frost and a long white cloak, singing with eyes closed, one single scene (not a before and after): the ice witch with arms raised as a colossal frozen face rises out of a glacier behind her, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thyra, Voice of the Deep Ice** (champion) - `art/cards/expansion1--thyra_3.png`
+  heroic character portrait of a pale ice witch with long white hair, a crown of frost and a long white cloak, singing with eyes closed, a hollow glacier of blue ice with dark giant shapes asleep inside, final form, one single scene (not a before and after): the ice witch standing on the shoulder of an awakened glacier colossus over a buried frozen army, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Treasurer Livia** (champion) - `art/cards/expansion1--livia.png`
   heroic character portrait of a sharp-eyed woman treasurer with her dark hair in a tight bun, in a black velvet coat with iron buttons, holding a ledger and a quill, a candle-lit vault full of iron strongboxes and stacked gold coins, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ulfra, Breaker of Hosts** (champion) - `art/cards/expansion1--ulfra_2.png`
@@ -14680,10 +14686,14 @@
   a circle of nine candles on a flooded chapel floor, a dark rune glowing between them, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Royal Mint** (landmark) - `art/cards/expansion1--royal_mint.png`
   a stone mint with chimneys and coin presses glowing inside, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sleepers' Shrine** (landmark) - `art/cards/expansion1--sleepers_shrine.png`
+  a small stone shrine with blue candles in front of a glacier wall, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Smoking Vent** (landmark) - `art/cards/expansion1--smoking_vent.png`
   a hissing vent of smoke in black volcanic rock, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Great Kiln** (landmark) - `art/cards/expansion1--great_kiln.png`
   a huge brick kiln glowing in a potters' yard at night, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Hollow Glacier** (landmark) - `art/cards/expansion1--hollow_glacier.png`
+  a vast hollow glacier with dark shapes of giants sleeping inside the ice, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Long Night** (landmark) - `art/cards/expansion1--the_long_night.png`
   a frozen fjord under a starless night sky, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Worldstone** (token) - `art/cards/expansion1--the_worldstone.png`
@@ -14716,6 +14726,8 @@
   a treasurer slamming a ledger shut with a bang, imperial regalia, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Avalanche Horn** (spell) - `art/cards/expansion1--avalanche_horn.png`
   a soldier blowing a huge curled horn on a mountain ridge, a wall of snow breaking loose below, horned beast mask motif, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Avalanche Hymn** (spell) - `art/cards/expansion1--avalanche_hymn.png`
+  a witch's song bringing a wall of snow down a mountain onto an army, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Badger Treat** (spell) - `art/cards/expansion1--badger_treat.png`
   a juicy beetle on a leaf held out to a badger, rusted scrap and claws, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Banked Coals** (spell) - `art/cards/expansion1--banked_coals.png`
@@ -14730,6 +14742,8 @@
   warriors singing as they march into battle, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bear's Embrace** (spell) - `art/cards/expansion1--bears_embrace.png`
   a huge bear wrapping its arms around a warrior, rusted scrap and claws, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Biting Frost** (spell) - `art/cards/expansion1--biting_frost.png`
+  white frost creeping up a soldier's armour, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bitter Wind** (spell) - `art/cards/expansion1--bitter_wind.png`
   a howling white wind tearing across a snowfield, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bitter Winds** (spell) - `art/cards/expansion1--bitter_winds.png`
@@ -14764,12 +14778,16 @@
   a shield wall bursting apart as warriors crash through, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Brute Force** (spell) - `art/cards/expansion1--brute_force.png`
   a fist smashing through a wooden shield, rusted scrap and claws, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Buried in Snow** (spell) - `art/cards/expansion1--buried_in_snow.png`
+  a heavy snowfall covering a pile of weapons and banners, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Burn the Library** (spell) - `art/cards/expansion1--burn_the_library.png`
   a vast library collapsing in flames, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Caldera's Eruption** (spell) - `art/cards/expansion1--calderas_eruption.png`
   a volcano erupting behind the old woman as her people stand unharmed in the fire, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call for Hands** (spell) - `art/cards/expansion1--call_for_hands.png`
   a town crier ringing a bell in a crowded square, war banners, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Call of the Deep Ice** (spell) - `art/cards/expansion1--call_of_the_deep_ice.png`
+  a witch singing to a cliff of ice as a colossal frozen hand pushes out of it, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call of the Twins** (spell) - `art/cards/expansion1--call_of_the_twins.png`
   spell illustration evoking 'Call of the Twins', glowing scrolls and pages swirling out of an open tome, imperial regalia, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Call of the Wild** (spell) - `art/cards/expansion1--call_of_the_wild.png`
@@ -14818,6 +14836,8 @@
   the final chapter of a book bursting into flame, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cold Omen** (spell) - `art/cards/expansion1--cold_omen.png`
   a raven landing on a frozen branch at dawn, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cold Patience** (spell) - `art/cards/expansion1--cold_patience.png`
+  snow settling softly on a frozen giant's head, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Collect the Reward** (spell) - `art/cards/expansion1--collect_the_reward.png`
   a hunter tossing a bag of coins onto a table beside a torn wanted poster, gleaming blades, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Constellation Map** (spell) - `art/cards/expansion1--constellation_map.png`
@@ -14940,6 +14960,8 @@
   spell illustration evoking 'Four-Leaf Pouch', an arcane spell being cast, a crescent moon and stars, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Frost Chant** (spell) - `art/cards/expansion1--frost_chant.png`
   a chant turning to frost in the air between two warriors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Frost Shatter** (spell) - `art/cards/expansion1--frost_shatter.png`
+  a frozen soldier cracking into shards of ice, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Frozen Court** (spell) - `art/cards/expansion1--frozen_court.png`
   a frozen throne room full of ice statues, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Frozen Tear** (spell) - `art/cards/expansion1--frozen_tear.png`
@@ -14956,6 +14978,8 @@
   giants feasting at a long table in a mountain hall, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gilded Mask** (spell) - `art/cards/expansion1--gilded_mask.png`
   an ornate gilded masquerade mask on a velvet cushion, its eyes glowing faintly with starlight, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacier Hymn** (spell) - `art/cards/expansion1--glacier_hymn.png`
+  the ice witch singing a single high note as a glacier cracks open, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glass Gaze** (spell) - `art/cards/expansion1--glass_gaze.png`
   a soldier staring into a tall standing mirror as his reflection steps out the other side onto a battlefield, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glaze** (spell) - `art/cards/expansion1--glaze.png`
@@ -14982,6 +15006,8 @@
   a whole army reflected in a giant silver mirror, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grove Awakening** (spell) - `art/cards/expansion1--grove_awakening.png`
   a whole grove of trees opening their eyes at dawn, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hailfall** (spell) - `art/cards/expansion1--hailfall.png`
+  hailstones the size of fists hammering a battlefield, a witch standing calm in the middle, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hailstorm** (spell) - `art/cards/expansion1--hailstorm.png`
   a storm of huge hailstones over a battlefield, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Half-Crown Vow** (spell) - `art/cards/expansion1--half_crown_vow.png`
@@ -15018,6 +15044,8 @@
   a cloud of hot steam blasting from a forge trough, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hit and Run** (spell) - `art/cards/expansion1--hit_and_run.png`
   a raider vaulting over a palisade with a stolen chest, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hoarfrost Lance** (spell) - `art/cards/expansion1--hoarfrost_lance.png`
+  a spear of white frost piercing a soldier's shield, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hold the Line** (spell) - `art/cards/expansion1--hold_the_line.png`
   shields braced against a cavalry charge, spears through the gaps, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Honeycomb** (spell) - `art/cards/expansion1--honeycomb.png`
@@ -15316,6 +15344,8 @@
   spell illustration evoking 'Settle Accounts', warm healing light washing over a wounded warrior, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Settle the Feud** (spell) - `art/cards/expansion1--settle_the_feud.png`
   two old enemies crossing swords at sunset, war banners, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Shardstorm** (spell) - `art/cards/expansion1--shardstorm.png`
+  a whirling storm of ice shards tearing across a battlefield under a white sky, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shatterpoint** (spell) - `art/cards/expansion1--shatterpoint.png`
   a tall mirror on a battlefield exploding into a burst of glittering shards, a reflected warrior breaking apart, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sheepshank Snare** (spell) - `art/cards/expansion1--sheepshank_snare.png`
@@ -15412,6 +15442,8 @@
   a robot taking its first wobbly steps across a workshop, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Testudo** (spell) - `art/cards/expansion1--testudo.png`
   legionaries locked under a roof of shields as arrows rain down, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thaw Song** (spell) - `art/cards/expansion1--thaw_song.png`
+  a witch humming as icicles drip and crack around her, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Crowd Roars** (spell) - `art/cards/expansion1--the_crowd_roars.png`
   a wall of cheering faces in the arena stands, horned beast mask motif, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Drowned Locker** (spell) - `art/cards/expansion1--davy_s_locker.png`
@@ -15420,6 +15452,8 @@
   a whole village singing as ghostly heroes march out of the snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Last Page** (token) - `art/cards/expansion1--the_last_page.png`
   a single page burning white-hot in an empty library, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Long Burial** (spell) - `art/cards/expansion1--the_long_burial.png`
+  snow and ice pouring over a battlefield, burying banners and weapons, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Unmaking Hour** (spell) - `art/cards/expansion1--the_unmaking_hour.png`
   a church clock striking midnight over a drowned village, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Thumbs Down** (spell) - `art/cards/expansion1--thumbs_down.png`
@@ -15660,6 +15694,8 @@
   a young witch's apprentice stitching a charm into a cloth pouch by candlelight, bones and grave mist, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chisel Apprentice** (unit) - `art/cards/expansion1--chisel_apprentice.png`
   a boy with a too-big chisel carving a wobbly rune, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Chorister of the Deep Ice** (unit) - `art/cards/expansion1--deep_ice_chorister.png`
+  a hooded singer in white furs, her breath freezing in the air as she sings, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cinder Monk** (unit) - `art/cards/expansion1--cinder_monk.png`
   a monk meditating on a bed of glowing coals, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cinder Priest** (unit) - `art/cards/expansion1--cinder_priest.png`
@@ -15830,6 +15866,12 @@
   a glowing ghost ship sailing through fog, bones and grave mist, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glacier Giant** (unit) - `art/cards/expansion1--glacier_giant.png`
   a giant made of blue glacier ice dragging a frozen club, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacier Hound** (unit) - `art/cards/expansion1--glacier_hound.png`
+  a white hound with icicle fur howling at a glacier, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacier Pilgrim** (unit) - `art/cards/expansion1--glacier_pilgrim.png`
+  a hooded pilgrim with a walking staff crossing a glacier in the wind, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacier Sleeper** (unit) - `art/cards/expansion1--glacier_sleeper.png`
+  a huge sleeping giant curled up inside a block of glacier ice, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glass Shatterer** (unit) - `art/cards/expansion1--glass_shatterer.png`
   a mage smashing a mirror with a hammer, shards flying like knives, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glass-Eyed Lookout** (unit) - `art/cards/expansion1--glass_eyed_lookout.png`
@@ -15900,6 +15942,10 @@
   full-body character illustration of a young steppe rider blowing a curved bone war horn, a tattered red pennant on his back, war banners, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **House Banker** (unit) - `art/cards/expansion1--house_banker.png`
   a smiling banker behind a counter piled with chips and bone tokens, a great watching eye, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hrimgard, Asleep in the Glacier** (token) - `art/cards/expansion1--hrimgard.png`
+  a colossal giant's face and hands frozen inside a cliff of blue glacier ice, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hrimgard, the Glacier Colossus** (token) - `art/cards/expansion1--hrimgard_awake.png`
+  a colossal giant of blue glacier ice breaking free, chunks of ice falling from its shoulders, massive and towering, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hundred-Branch Tree** (unit) - `art/cards/expansion1--hundred_branch_tree.png`
   full-body character illustration of a giant walking tree with many different grafted branches, each bearing a different fruit, covered in living healing vines, alchemical vats and glass tubes, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hunt Tracker** (unit) - `art/cards/expansion1--hunt_tracker.png`
@@ -15912,8 +15958,12 @@
   a soft-footed thief creeping over a sleeping ice wyrm's hoard without a sound, shadowy and half-visible, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ice Fisher** (unit) - `art/cards/expansion1--ice_fisher.png`
   an old fisher sitting on a stool beside a hole in the ice, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ice-Bound Troll** (unit) - `art/cards/expansion1--icebound_troll.png`
+  a hulking troll frozen in a block of ice with its mouth open, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ice-Crowned Guard** (unit) - `art/cards/expansion1--ice_crowned_guard.png`
   a royal guard in armour of blue ice, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ice-Locked Jarl** (unit) - `art/cards/expansion1--icelocked_jarl.png`
+  an ancient giant king on a throne, frozen solid in a glacier, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ice-Reader Novice** (unit) - `art/cards/expansion1--ice_reader_novice.png`
   a novice seer in a white hood tracing patterns on a frozen pond, a great watching eye, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Icewall Matron** (unit) - `art/cards/expansion1--icewall_matron.png`
@@ -15952,6 +16002,8 @@
   a tinker in a leather apron tightening bolts on a robot, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Iron Whelp** (unit) - `art/cards/expansion1--iron_whelp.png`
   a scrappy young warrior lifting a heavy anvil, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Jarl of the Old Ice** (token) - `art/cards/expansion1--jarl_of_the_old_ice.png`
+  an ancient giant king with a crown of icicles raising a frozen axe, massive and towering, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Kiln Apprentice** (unit) - `art/cards/expansion1--kiln_apprentice.png`
   a child shaping a lumpy clay figure at a wheel, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Kiln Golem** (unit) - `art/cards/expansion1--kiln_golem.png`
@@ -16148,10 +16200,16 @@
   a pale maiden in white furs breathing frost into her cupped hands, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rime Prowler** (unit) - `art/cards/expansion1--rime_prowler.png`
   a lean white snow lynx with frost on its whiskers creeping silently along an icy ledge, shadowy and half-visible, rusted scrap and claws, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rime-Locked Mammoth** (unit) - `art/cards/expansion1--rimelocked_mammoth.png`
+  a woolly mammoth frozen mid-stride in a wall of ice, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rimebound Raider** (unit) - `art/cards/expansion1--rimebound_raider.png`
   a raider in white furs with frost on his axe, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rimeheart Apprentice** (unit) - `art/cards/expansion1--rimeheart_apprentice.png`
+  a young witch apprentice with frost in her hair warming her hands, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ringwood Ent** (unit) - `art/cards/expansion1--ringwood_ent.png`
   a giant walking tree whose trunk shows hundreds of rings, massive and towering, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Risen Ice Giant** (token) - `art/cards/expansion1--risen_ice_giant.png`
+  a giant of ice and stone shaking off frost as it stands up, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rival Spearwife** (unit) - `art/cards/expansion1--rival_spearwife.png`
   a fierce spearwoman in a red sash pointing her spear at one marked rival across a battlefield, gleaming blades, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rivet Runner** (unit) - `art/cards/expansion1--rivet_runner.png`
@@ -16244,6 +16302,8 @@
   a sentry in white furs on a frozen wall, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Snowblind Scout** (unit) - `art/cards/expansion1--snowblind_scout.png`
   a scout in white furs with snow goggles throwing a frost-rune dart through a blizzard, a swift scout, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Snowbound Ogre** (unit) - `art/cards/expansion1--snowbound_ogre.png`
+  an ogre asleep under a snowdrift with only its nose showing, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Snowfield Bear** (unit) - `art/cards/expansion1--snowfield_bear.png`
   a bear lumbering across a snowfield, rusted scrap and claws, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Snowfield Decoy** (unit) - `art/cards/expansion1--snowfield_decoy.png`
@@ -16306,6 +16366,8 @@
   a drake made of storm clouds with lightning for eyes, shadowy and half-visible, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Terracotta Giant** (unit) - `art/cards/expansion1--terracotta_giant.png`
   a towering terracotta golem with cracks of fire across its body, massive and towering, a forge and anvil, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thawed Troll** (token) - `art/cards/expansion1--thawed_troll.png`
+  a hulking blue troll roaring as ice cracks off its arms, covered in living healing vines, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Great White** (unit) - `art/cards/expansion1--great_white.png`
   an enormous white bear asleep on a glacier, massive and towering, rusted scrap and claws, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Thicket Guard** (unit) - `art/cards/expansion1--thicket_guard.png`
@@ -16334,6 +16396,8 @@
   full-body character illustration of a stern night-market bailiff in a crimson tabard holding a ledger and an iron-tipped staff, lanterns behind, a great watching eye, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Toadstool Guard** (unit) - `art/cards/expansion1--toadstool_guard.png`
   a guard with a red spotted toadstool for a shield, a gaping fanged maw, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tomb-Ice Matron** (unit) - `art/cards/expansion1--tomb_ice_matron.png`
+  a tall old witch with a staff of black ice leading a frozen procession, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Torch Scholar** (unit) - `art/cards/expansion1--torch_scholar.png`
   a scholar reading by the light of a burning torch, embers and fire, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tracker Hound** (unit) - `art/cards/expansion1--tracker_hound.png`
@@ -16402,6 +16466,10 @@
   a ghostly shepherd guiding glowing wisps across a bog, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wisp-Lighter** (unit) - `art/cards/expansion1--wisp_lighter.png`
   a tiny figure lighting will-o'-wisps over the marsh, shadowy and half-visible, a glowing lantern, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Woken Mammoth** (token) - `art/cards/expansion1--woken_mammoth.png`
+  a woolly mammoth bursting out of the ice with a furious trumpet, heavily armoured, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Woken Ogre** (token) - `art/cards/expansion1--woken_ogre.png`
+  a grumpy ogre rising from a snowdrift with a club, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Workshop Apprentice** (unit) - `art/cards/expansion1--workshop_apprentice.png`
   an apprentice tinker with a robot arm of her own, a forge and anvil, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wreck Diver** (unit) - `art/cards/expansion1--wreck_diver.png`
@@ -16543,6 +16611,8 @@
   fantasy object illustration of a magical relic: an ornate folding fan of black lace and silver ribs, a cracked porcelain mask behind it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Master Tailor's Tape** (relic) - `art/relics/expansion1--relic_master_tailors_tape.png`
   fantasy object illustration of a magical relic: a coiled measuring tape of gold-stitched ribbon around a pincushion, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Meltwater Phial** (relic) - `art/relics/expansion1--relic_meltwater_phial.png`
+  fantasy object illustration of a magical relic: a small glass phial of glowing blue meltwater with a frost-rimed stopper, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Metronome Charm** (relic) - `art/relics/expansion1--relic_metronome_charm.png`
   fantasy object illustration of a magical relic: a small brass metronome with its pendulum frozen mid-swing, glowing notes around it, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mirelight Veil** (relic) - `art/relics/expansion1--relic_mirelight_veil.png`
@@ -16726,6 +16796,8 @@
   fantasy object illustration of an emblem of a mystical power called charm pouch: a lucky thread knotted around a four-leaf clover, new magic conjured from glowing motes, a silver rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Children of the Mountain** (star power) - `art/powers/expansion1--star_caldera_4.png`
   fantasy object illustration of an emblem of a mystical power called children of the mountain: a volcano with three plumes of smoke, a floating magical sigil above it, a gold rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Choir of the Deep** (star power) - `art/powers/expansion1--star_thyra_5.png`
+  fantasy object illustration of an emblem of a mystical power called choir of the deep: a snowflake over a closed giant's eye, creeping frost, an ornate gold rim, radiant, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chorus** (star power) - `art/powers/expansion1--star_brynja_4.png`
   fantasy object illustration of an emblem of a mystical power called chorus: a carved harp under a crescent of frost, surging with empowering light, a gold rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cinder Margin** (star power) - `art/powers/expansion1--star_ignatia_3.png`
@@ -16746,6 +16818,8 @@
   fantasy object illustration of an emblem of a mystical power called clutch: an amber clasp with tiny hive insects trapped inside, new magic conjured from glowing motes, a plain bronze rim, soft glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cold Glass** (star power) - `art/powers/expansion1--star_dorrit_2.png`
   fantasy object illustration of an emblem of a mystical power called cold glass: a silvered lens reflecting an endless hall of mirrors, new magic conjured from glowing motes, a silver rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cold Sleep** (star power) - `art/powers/expansion1--star_thyra_4.png`
+  fantasy object illustration of an emblem of a mystical power called cold sleep: a snowflake over a closed giant's eye, rising sparks of power, a gold rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Compost** (star power) - `art/powers/expansion1--star_oriel_3.png`
   fantasy object illustration of an emblem of a mystical power called compost: an acorn locket sprouting mossy vines, rising sparks of power, a silver rim set with one gem, brighter glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Compound Interest** (star power) - `art/powers/expansion1--star_livia_4.png`
@@ -16774,6 +16848,8 @@
   fantasy object illustration of an emblem of a mystical power called deep roots: a black stone splitting into glowing amber shards, surging with empowering light, a silver rim set with one gem, brighter glow, centered on a dark background, object only, no people, mythic titan theme, carved stone, moss, bronze and storm light, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Deep Sleep** (star power) - `art/powers/expansion1--star_ulla_1.png`
   fantasy object illustration of an emblem of a mystical power called deep sleep: a sleeping bear curled under a crescent moon, surging with empowering light, a plain bronze rim, soft glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Deep Thaw** (star power) - `art/powers/expansion1--star_thyra_3.png`
+  fantasy object illustration of an emblem of a mystical power called deep thaw: a snowflake over a closed giant's eye, rising sparks of power, a silver rim set with one gem, brighter glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Deeper Chant** (star power) - `art/powers/expansion1--star_sabeth_4.png`
   fantasy object illustration of an emblem of a mystical power called deeper chant: nine candles in a circle, a clockwork dial spinning, a gold rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dig In** (star power) - `art/powers/expansion1--star_fen_4.png`
@@ -16850,6 +16926,8 @@
   fantasy object illustration of an emblem of a mystical power called first pour: a crucible pouring a glowing ingot, new magic conjured from glowing motes, a plain bronze rim, soft glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **First Rumble** (star power) - `art/powers/expansion1--star_ilvane_1.png`
   fantasy object illustration of an emblem of a mystical power called first rumble: a storm cloud with seven lightning bolts, new magic conjured from glowing motes, a plain bronze rim, soft glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **First Thaw** (star power) - `art/powers/expansion1--star_thyra_1.png`
+  fantasy object illustration of an emblem of a mystical power called first thaw: a snowflake over a closed giant's eye, rising sparks of power, a plain bronze rim, soft glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **First Thread** (star power) - `art/powers/expansion1--star_selka_1.png`
   fantasy object illustration of an emblem of a mystical power called first thread: a star with a thread spiralling around it, tally marks of light, a plain bronze rim, soft glow, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Fleet Footing** (power) - `art/powers/expansion1--power_running_start.png`
@@ -17056,6 +17134,8 @@
   fantasy object illustration of a champion's wax seal medallion called mark of the crucible, its face pressed with a crucible pouring a glowing ingot, a searing bolt of magic striking outward, a blazing legendary gold seal rim with rays, two crossed ribbons beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mark of the Curator** (mark) - `art/powers/expansion1--power_mark_ambrel.png`
   fantasy object illustration of a champion's wax seal medallion called mark of the curator, its face pressed with a magnifying lens over a brass gear, surging with empowering light, a polished silver seal rim, one ribbon beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mark of the Deep Ice** (mark) - `art/powers/expansion1--power_mark_thyra_6.png`
+  fantasy object illustration of a champion's wax seal medallion called mark of the deep ice, its face pressed with a snowflake over a closed giant's eye, creeping frost, a blazing legendary gold seal rim with rays, two crossed ribbons beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mark of the Den** (mark) - `art/powers/expansion1--power_mark_ulla.png`
   fantasy object illustration of a champion's wax seal medallion called mark of the den, its face pressed with a sleeping bear curled under a crescent moon, surging with empowering light, a polished silver seal rim, one ribbon beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mark of the Disbanded Order** (mark) - `art/powers/expansion1--power_mark_hallam.png`
@@ -17232,6 +17312,8 @@
   fantasy object illustration of a champion's wax seal medallion called mark of the tidewarden, its face pressed with a wave rising over a wall, surging with empowering light, a polished silver seal rim, one ribbon beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mark of the Tinker** (mark) - `art/powers/expansion1--power_mark_pell.png`
   fantasy object illustration of a champion's wax seal medallion called mark of the tinker, its face pressed with a wrench crossed over a robot head, surging with empowering light, a polished silver seal rim, one ribbon beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mark of the Tomb-Singer** (mark) - `art/powers/expansion1--power_mark_thyra.png`
+  fantasy object illustration of a champion's wax seal medallion called mark of the tomb-singer, its face pressed with a snowflake over a closed giant's eye, a polished silver seal rim, one ribbon beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mark of the Two-Way Garden** (mark) - `art/powers/expansion1--power_mark_oriel.png`
   fantasy object illustration of a champion's wax seal medallion called mark of the two-way garden, its face pressed with an acorn locket sprouting mossy vines, rising sparks of power, a polished silver seal rim, one ribbon beneath, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mark of the Wanted Poster** (mark) - `art/powers/expansion1--power_mark_quenna.png`
@@ -17574,6 +17656,8 @@
   fantasy object illustration of an emblem of a mystical power called the door opens wide: a seventh key of starlit silver in an old lock, a blazing legendary gold rim with rays, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Endless Song** (star power) - `art/powers/expansion1--star_brynja_6.png`
   fantasy object illustration of an emblem of a mystical power called the endless song: a carved harp under a crescent of frost, a blazing legendary gold rim with rays, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Glacier Remembers** (star power) - `art/powers/expansion1--star_thyra_6.png`
+  fantasy object illustration of an emblem of a mystical power called the glacier remembers: a snowflake over a closed giant's eye, a summoning circle opening beneath it, a blazing legendary gold rim with rays, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Great Crucible** (star power) - `art/powers/expansion1--star_hulda_6.png`
   fantasy object illustration of an emblem of a mystical power called the great crucible: a crucible pouring a glowing ingot, surging with empowering light, a blazing legendary gold rim with rays, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Hottest Forge** (star power) - `art/powers/expansion1--star_garn_6.png`
@@ -17680,6 +17764,8 @@
   fantasy object illustration of an emblem of a mystical power called wildfire: a coal gauntlet with embers between its fingers, rising sparks of power, a blazing legendary gold rim with rays, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Winter Court** (star power) - `art/powers/expansion1--star_isveig_2.png`
   fantasy object illustration of an emblem of a mystical power called winter court: a black ice crown over a snowflake, new magic conjured from glowing motes, a silver rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Winter's Patience** (star power) - `art/powers/expansion1--star_thyra_2.png`
+  fantasy object illustration of an emblem of a mystical power called winter's patience: a snowflake over a closed giant's eye, new magic conjured from glowing motes, a silver rim, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Witch's Bargain** (star power) - `art/powers/expansion1--star_severine_5.png`
   fantasy object illustration of an emblem of a mystical power called witch's bargain: a red quill signing a contract in blood, a floating magical sigil above it, an ornate gold rim, radiant, centered on a dark background, object only, no people, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wound Tight** (star power) - `art/powers/expansion1--star_juniper_4.png`
@@ -17791,6 +17877,8 @@
   fantasy object illustration of an enchanted trinket called heartforged whetstone, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hive Jelly** (item) - `art/items/expansion1--item_hive_jelly.png`
   fantasy object illustration of an enchanted trinket: a jar of glowing amber hive jelly, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hoarfrost Circlet** (item) - `art/items/expansion1--sig_thyra.png`
+  fantasy object illustration of an enchanted trinket called hoarfrost circlet, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Honed Whetstone** (item) - `art/items/expansion1--item_whetstone_2.png`
   fantasy object illustration of an enchanted trinket called honed whetstone, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Honing Oil** (item) - `art/items/expansion1--item_honing_oil.png`
@@ -17941,6 +18029,8 @@
   fantasy object illustration of an enchanted trinket called skull maul, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Slag Gauntlet** (item) - `art/items/expansion1--item_slag_gauntlet.png`
   fantasy object illustration of an enchanted trinket: a heavy gauntlet crusted with cooled slag, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sleeper's Cradle** (item) - `art/items/expansion1--item_sleepers_cradle.png`
+  fantasy object illustration of an enchanted trinket: a cradle carved from blue glacier ice with frost runes, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Smelter's Ladle** (item) - `art/items/expansion1--sig_hulda.png`
   fantasy object illustration of an enchanted trinket called smelter's ladle, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spare Cog** (item) - `art/items/expansion1--item_spare_cog.png`

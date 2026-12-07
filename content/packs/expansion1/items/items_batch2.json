@@ -2539,6 +2539,34 @@
       "champions": [
         "expansion1:champ_wrack"
       ]
+    },
+    {
+      "id": "expansion1:item_sleepers_cradle",
+      "name": "Sleeper's Cradle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "+0|+2. When summoned: Melt 1.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_thyra"
+      ]
     }
   ]
 }

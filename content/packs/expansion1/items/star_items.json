@@ -1454,6 +1454,36 @@
       ]
     },
     {
+      "id": "expansion1:sig_thyra",
+      "name": "Hoarfrost Circlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_thyra",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough. When you Frostbite an enemy: Grant me +1|+0.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_twins",
       "name": "Twin Circlet",
       "rarity": "legendary",

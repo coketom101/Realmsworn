@@ -3,6 +3,7 @@ extends SceneTree
 # godot --headless --path . -s tools/simulate_adventure.gd -- [runs] [adventure_id] [level=N] [-v]
 # level=N plays each champion with the start bonuses of champion level N (Nexus, gold, revives, rerolls; relic slots stay empty).
 # "stars" adds every constellation star of the champion's default constellation.
+# prestige=N / champ_tier=N / adv_tier=N: champion prestige tier (needs "stars") and prestige adventure tier.
 # stars=N adds only the main stars 1..N of the active constellation (no bonus stars), to compare star levels (e.g. 5 vs 6).
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
@@ -63,6 +64,20 @@ func _initialize():
 	for a in args:
 		if a.begins_with("stars="):
 			star_cap = int(a.substr(6))
+	# prestige=N plays tier N (1 Bronze .. 4 Diamond) champions (with "stars": every star at that tier) in tier N
+	# prestige adventures; champ_tier=N / adv_tier=N set one side alone (e.g. a fresh prestige: champ_tier=2 adv_tier=3).
+	var champ_tier = 0
+	var adv_tier = 0
+	for a in args:
+		if a.begins_with("prestige="):
+			champ_tier = int(a.substr(9))
+			adv_tier = champ_tier
+	for a in args:
+		if a.begins_with("champ_tier="):
+			champ_tier = int(a.substr(11))
+		if a.begins_with("adv_tier="):
+			adv_tier = int(a.substr(9))
+	profile["settings"]["prestige_test_tier"] = champ_tier
 	var prog = Progression.new(db, profile)
 	# ai=hard plays the player's side with the look-ahead AI.
 	var player_level = "normal"
@@ -172,6 +187,8 @@ func _initialize():
 						relics.append(r if r.contains(":") else "base:" + r)
 			if args.has("signature") and db.champions.has(deck) and db.relics.has(str(db.champions[deck].get("signature_relic", ""))):
 				relics.append(db.champions[deck]["signature_relic"])
+			if adv_tier > 0:
+				gen_opts["prestige"] = adv_tier
 			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
 			if args.has("noloot"):
 				run.state["boss_loot"] = false

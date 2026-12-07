@@ -3239,4 +3239,6 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
   load). Progression: prestige_tier/prestige_record/node_tier/prestige_stars/why_cannot_prestige/prestige/node_cost;
   constellation_effects plays each star at its tier, start_bonuses tiers the bound Marks.
 - Profile key `prestige` (save transfer PROFILE_DICTS). Economy `prestige` block optional (both validators).
-- Tests: tests/suites/prestige.gd, tests/test_prestige_rules.py. Next: prestige adventures + enemy sims, then the look.
+- Part 2 in the same PR: prestige adventures (setup dial, AdventureRun.PRESTIGE_ENEMY, prestige_enemy_powers, rewards
+  x reward_mult, Nightmare nova), sim args prestige=/champ_tier=/adv_tier=. First sims in the design doc.
+- Tests: tests/suites/prestige.gd (13), tests/test_prestige_rules.py. Next: full tier sims after the star rewrite, then the look.

@@ -88,9 +88,9 @@ static func rules_from(economy) -> Dictionary:
 	return out
 
 static func pick(rules, key, tier):
-	var list = rules.get(key, DEFAULT_RULES[key])
+	var list = rules.get(key, DEFAULT_RULES.get(key, [0]))
 	if typeof(list) != TYPE_ARRAY or list.is_empty():
-		list = DEFAULT_RULES[key]
+		list = DEFAULT_RULES.get(key, [0])
 	return list[clamp(int(tier), 0, list.size() - 1)]
 
 static func _rules(db) -> Dictionary:

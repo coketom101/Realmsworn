@@ -9,6 +9,7 @@ extends RefCounted
 # champion") opens the paged picture picker (src/ui/adventure_picker.gd): the Journey's legs with their regional
 # paintings, then every adventure the champion can take.
 # The EMBARK button sits under the page, outside every scroll list, so it stays on screen on phones.
+const Prestige = preload("res://src/progression/prestige.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
@@ -373,6 +374,7 @@ func _footer(page):
 		pick.tooltip_text = "Every Journey leg and adventure in pictures"
 		if not has:
 			UITheme.primary(pick)
+	_prestige_dial(row)
 	var why = why_not_embark()
 	var go = UITheme.primary(ui._add_button(row, "EMBARK", embark))
 	go.name = "Embark"
@@ -380,8 +382,34 @@ func _footer(page):
 	go.disabled = why != ""
 	go.tooltip_text = why if why != "" else "Set out with these relics and stars"
 
+# Prestige adventure tier (src/progression/prestige.gd): Normal up to the champion's own tier. Hidden until the
+# champion has prestiged; modes build their own maps and keep Normal.
+func _prestige_dial(row):
+	var top = prog().prestige_tier(champion())
+	if top <= 0 or plan.get("mode", "") != "":
+		return
+	var dial = HBoxContainer.new()
+	dial.name = "PrestigeDial"
+	dial.add_theme_constant_override("separation", 4)
+	dial.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(dial)
+	for t in range(top + 1):
+		var b = UITheme.tab(ui._add_button(dial, Prestige.tier_name(t).to_upper(), set_prestige.bind(t)), prestige_choice() == t)
+		b.name = "PrestigeTier_%d" % t
+		b.custom_minimum_size = Vector2(84, 38)
+		b.tooltip_text = "Normal enemies" if t == 0 else "%s adventure: much stronger enemies, %s rewards" % [Prestige.tier_name(t), "x" + str(Prestige.pick(prog().prestige_rules(), "reward_mult", t))]
+
+func prestige_choice() -> int:
+	return clamp(int(plan.get("prestige", 0)), 0, prog().prestige_tier(champion()))
+
+func set_prestige(t):
+	plan["prestige"] = int(t)
+	show()
+
 func summary() -> String:
 	var bits = []
+	if prestige_choice() > 0 and plan.get("mode", "") == "":
+		bits.append("%s prestige" % Prestige.tier_name(prestige_choice()))
 	var leg = int(plan.get("journey", -1))
 	if leg >= 0:
 		var l = Journeys.new(db(), prog()).leg(champion(), leg)
@@ -407,12 +435,13 @@ func embark():
 	var id = champion()
 	var second = str(plan.get("second", ""))
 	var curses = plan.get("curses", []).duplicate()
+	var tier = prestige_choice()
 	if plan.get("mode", "") != "":
 		ui.start_mode(plan["mode"], id, -1, second, curses)
 	elif int(plan.get("journey", -1)) >= 0:
-		ui.start_journey(id, int(plan["journey"]), -1, second, curses)
+		ui.start_journey(id, int(plan["journey"]), -1, second, curses, tier)
 	else:
-		ui.start_adventure(plan["adventure"], id, -1, second, curses)
+		ui.start_adventure(plan["adventure"], id, -1, second, curses, tier)
 
 # ---------- Stars: the constellation variant and every star as a row (phones have no hover) ----------
 func _stars_tab(body, id):

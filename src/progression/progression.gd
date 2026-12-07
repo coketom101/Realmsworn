@@ -408,6 +408,16 @@ func why_cannot_prestige(champ_id) -> String:
 		return "Light every star and bonus star first (%d to go)." % missing
 	return ""
 
+# "" when a run with this champion may start at that prestige adventure tier (up to the champion's own tier).
+func why_no_prestige_run(champ_id, tier) -> String:
+	if int(tier) <= 0:
+		return ""
+	if int(tier) > Prestige.MAX_TIER:
+		return "No such tier."
+	if int(tier) > prestige_tier(champ_id):
+		return "%s adventures open when this champion reaches %s." % [Prestige.tier_name(tier), Prestige.tier_name(tier)]
+	return ""
+
 # Moves the champion to the next tier: the tier's star count starts at 0, every power earned stays on.
 func prestige(champ_id) -> bool:
 	if why_cannot_prestige(champ_id) != "":
@@ -836,6 +846,9 @@ func apply_run(run_state):
 	# Curses: the run's heat adds a percentage to the XP and currencies it pays (economy "curses").
 	var bonus = RunExtras.reward_percent(int(run_state.get("heat", 0)), eco.get("curses", {}))
 	var result = {"xp": int(run_state.get("xp", 0)) * (100 + bonus) / 100, "levels": [], "currencies": {}, "converted": {}}
+	var xtier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
+	if xtier > 0:   # prestige adventures pay more XP too
+		result["xp"] = int(round(float(result["xp"]) * float(Prestige.pick(prestige_rules(), "reward_mult", xtier))))
 	if bonus > 0:
 		result["curse_bonus"] = bonus
 	for relic_id in run_state.get("relics_found", []):
@@ -861,8 +874,15 @@ func apply_run(run_state):
 				_note_conversion(result, grant_relic(relic_id))
 				result["relics"] = result.get("relics", []) + [relic_id]
 		gains.erase("relics")
+		# Prestige adventures pay more (economy "prestige" reward_mult) and a won prestige Nightmare adds nova crystals.
+		var ptier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
+		var pmult = float(Prestige.pick(prestige_rules(), "reward_mult", ptier))
+		if ptier > 0:
+			result["prestige"] = ptier
+			if won and db.adventures.get(run_state["adventure"], {}).get("nightmare", false):
+				gains["nova_crystals"] = int(gains.get("nova_crystals", 0)) + int(Prestige.pick(prestige_rules(), "nightmare_nova", ptier))
 		for name in gains:
-			var amount = int(gains[name]) * int(eco.get("multiplier", 1)) * (100 + bonus) / 100
+			var amount = int(round(float(int(gains[name]) * int(eco.get("multiplier", 1)) * (100 + bonus) / 100) * pmult))
 			if amount <= 0:
 				continue
 			var paid = gain(champ, name, amount)

@@ -28,11 +28,22 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
   round), cards made in hand (no hand clog) and one-off changes (`Prestige.NO_REPEAT`).
 - Tier versions are never offered (weight 0, no universal/node_effect) and the Codex skips them.
 
+## Prestige adventures (built, AdventureRun + Progression.apply_run + adventure setup)
+- The setup page footer shows a dial (PrestigeDial, PrestigeTier_<n>) from Normal up to the champion's tier once it
+  has prestiged; main.start_adventure/start_journey take `prestige` and check `Progression.why_no_prestige_run`.
+  The run keeps state "prestige". Modes keep Normal.
+- Enemies (AdventureRun.PRESTIGE_ENEMY, per adventure "prestige_enemy" {field: [5 numbers]}): Nexus x1/1.5/2/3/4
+  (on top of its growth), unit and champion stats x1/1.4/1.8/2.4/3.2 and effects x1/1.3/1.6/2/2.6 (multiplying the
+  threat numbers), +0..4 starting gems (max 10), extra enemy powers rolled from the stop type's enemy effect pool
+  (encounter 0/0/0/1/2, elite 0/0/1/1/2, boss 0/1/1/2/2; seeded by run and stop).
+- Rewards: currencies and XP x `reward_mult` (1.5/2/2.5/3), won prestige Nightmares + `nightmare_nova` nova crystals.
+- Sims: tools/simulate_adventure.gd and tools/balance_sweep.py take prestige=N (champion tier N with "stars", and a
+  tier N adventure), or champ_tier=N / adv_tier=N.
+- First check (2026-12-07, 8 base champions x 2 runs, Nightmare Crown, level 30, Story, enemy weaker): Normal 15/16,
+  Bronze champion in Bronze 14/16, fresh prestige (Normal stars) in Bronze 5/16, Diamond in Diamond 11/16. Full
+  roster sims and tuning wait for the star uniqueness rewrite (target: own tier ~60%, fresh prestige ~30%).
+
 ## Still to build
-- Prestige adventures: a tier dial on adventure setup (up to the champion's tier), enemy Nexus x1.5/2/3/4, stats
-  x1.4/1.8/2.4/3.2, effects x1.3/1.6/2/2.6, +1..4 gems, extra enemy powers; rewards `reward_mult` and
-  `nightmare_nova`; sims with tools/balance_sweep.py (target: own tier all stars ~60% top Nightmares, fresh prestige
-  ~30%). Waits for the star uniqueness rewrite.
 - Look: copper, silver, gold (shine) and diamond (prismatic) rings drawn in code on star, bonus star and Mark
   icons; Prestige panel; tier badges on portraits, adventure tiles and the battle name plate. Badges (Thomas,
   2026-12-07): the champion's own region crest (src/ui/region_icon.gd, region icons thread) recoloured per tier.

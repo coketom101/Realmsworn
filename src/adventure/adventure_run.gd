@@ -155,6 +155,10 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["supports"] = [partner]
 		_apply_duo()
 	_apply_curses(mode_opts.get("curses", []))
+	# Prestige adventure tier (1 Bronze .. 4 Diamond, up to the champion's own tier; main checks that): stronger enemies.
+	var ptier = clamp(int(mode_opts.get("prestige", 0)), 0, Prestige.MAX_TIER)
+	if ptier > 0:
+		state["prestige"] = ptier
 	if mode == "draft":
 		state["status"] = "draft"
 		state["draft"] = {"left": int(mode_opts.get("picks", 20)), "options": [], "picked": 0}
@@ -754,8 +758,15 @@ func encounter_config():
 	var effect = node_effect(n)
 	if effect != "" and not enemy_powers.has(effect):
 		enemy_powers.append(effect)
+	for pw in prestige_enemy_powers(n, fight):
+		if not enemy_powers.has(pw):
+			enemy_powers.append(pw)
 	var nexus = enemy_base_nexus(n, foe)
 	var grown = enemy_nexus_bonus(nexus)
+	var ptier = prestige_tier()
+	if ptier > 0:   # prestige adventures: the whole enemy Nexus (with its growth) times the tier's multiplier
+		var total = int(round(float(nexus + grown) * float(Prestige.pick(prestige_enemy(), "nexus", ptier))))
+		grown = total - nexus
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
@@ -779,6 +790,17 @@ func encounter_config():
 		var extra_gems = enemy_extra_gems(growth)
 		if extra_gems > 0 and not foe.has("gems"):
 			enemy["gems"] = 1 + extra_gems
+	if ptier > 0:
+		var pe = prestige_enemy()
+		var pm = enemy.get("power_mult", {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0})
+		var st = float(Prestige.pick(pe, "stats", ptier))
+		pm["unit_stats"] = float(pm["unit_stats"]) * st
+		pm["champion_stats"] = float(pm["champion_stats"]) * st
+		pm["effects"] = float(pm["effects"]) * float(Prestige.pick(pe, "effects", ptier))
+		enemy["power_mult"] = pm
+		var pg = int(Prestige.pick(pe, "gems", ptier))
+		if pg > 0:
+			enemy["gems"] = min(10, int(enemy.get("gems", 1)) + pg)
 	var player_powers = state["powers"] + state.get("relics", [])
 	# Relic sets (src/content/relic_sets.gd): matching relics turn on their set bonuses.
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
@@ -989,6 +1011,56 @@ func enemy_base_nexus(n, foe = null) -> int:
 	var t = str(n.get("type", "encounter")) if n != null and n.get("enemy", null) == foe else "encounter"
 	var mult = float(enemy_scaling()["nexus"].get(t, 1.0))
 	return max(1, int(round(float(nexus) * mult)) + extra)
+
+# ---------- prestige adventures (src/progression/prestige.gd) ----------
+# A run started at a prestige tier (state "prestige", 1 Bronze .. 4 Diamond) meets stronger enemies: Nexus, unit and
+# champion stats, effect numbers, starting mana gems and extra enemy powers rolled from the stop's own enemy effect
+# pool, all by tier. These sit on top of the normal enemy rules (ENEMY_TUNING, threat). An adventure can change any
+# field with "prestige_enemy" {field: [Normal, Bronze, Silver, Gold, Diamond]}.
+const PRESTIGE_ENEMY = {
+	"nexus": [1.0, 1.5, 2.0, 3.0, 4.0],
+	"stats": [1.0, 1.4, 1.8, 2.4, 3.2],
+	"effects": [1.0, 1.3, 1.6, 2.0, 2.6],
+	"gems": [0, 1, 2, 3, 4],
+	"encounter_powers": [0, 0, 0, 1, 2],
+	"elite_powers": [0, 0, 1, 1, 2],
+	"boss_powers": [0, 1, 1, 2, 2],
+}
+
+func prestige_tier() -> int:
+	return clamp(int(state.get("prestige", 0)), 0, Prestige.MAX_TIER)
+
+func prestige_enemy() -> Dictionary:
+	var out = PRESTIGE_ENEMY.duplicate(true)
+	var own = adventure().get("prestige_enemy", {})
+	if typeof(own) == TYPE_DICTIONARY:
+		for k in own:
+			if out.has(k) and typeof(own[k]) == TYPE_ARRAY and own[k].size() == 5:
+				out[k] = own[k]
+	return out
+
+# The extra enemy powers a prestige tier adds at a battle stop: rolled (seeded by the run and stop) from the stop
+# type's enemy effect pool, never the stop's own effect twice. An event fight counts as an encounter.
+func prestige_enemy_powers(n, fight = {}) -> Array:
+	var tier = prestige_tier()
+	if tier <= 0 or n == null:
+		return []
+	var t = str(n.get("type", "encounter"))
+	if typeof(fight) == TYPE_DICTIONARY and fight.has("enemy"):
+		t = "encounter"
+	if not COMBAT_TYPES.has(t):
+		t = "encounter"
+	var count = int(Prestige.pick(prestige_enemy(), t + "_powers", tier))
+	if count <= 0:
+		return []
+	var pool = node_effect_pool(t).duplicate()
+	pool.erase(node_effect(n))
+	pool.sort()
+	var roll = Rng.new(hash("prestige|%d|%d|%s|%s|%d" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", "")), tier]) & 0x7fffffff | 1)
+	var out = []
+	while out.size() < count and not pool.is_empty():
+		out.append(pool.pop_at(roll.next_int(pool.size())))
+	return out
 
 # Which enemy rules a battle uses. A battle in progress keeps the rules it started with (a save from before
 # ENEMY_TUNING has none, so 1); a new battle takes ENEMY_TUNING the first time its config is built.

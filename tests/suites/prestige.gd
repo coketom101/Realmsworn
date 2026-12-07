@@ -192,3 +192,90 @@ func test_free_stars_pick_a_test_tier():
 	check(prog.start_bonuses(VEYRA)["powers"].has("base:star_veyra_6^3"), "and plays the Gold stars")
 	check(prog.why_cannot_prestige(VEYRA) != "", "no real prestige from free stars")
 	completed = true
+
+# Walks a run to its first battle (same choices for the same seed) and returns that stop.
+func _enter_battle(run) -> Variant:
+	var guard = 0
+	while run.state["status"] != "combat" and guard < 20:
+		guard += 1
+		match run.state["status"]:
+			"map":
+				run.enter(run.available_nodes()[0])
+			"reward":
+				run.choose_reward(0)
+			_:
+				run.leave()
+	return run.current_node() if run.state["status"] == "combat" else null
+
+func test_prestige_adventures_raise_the_enemy():
+	var d = fresh()
+	var plain = AdventureRun.new(d)
+	plain.start(ADV, VEYRA, 5)
+	var hard = AdventureRun.new(d)
+	hard.start(ADV, VEYRA, 5, {}, [], "", {"prestige": 3})
+	check(plain.prestige_tier() == 0 and hard.prestige_tier() == 3, "the run keeps its prestige tier")
+	var n1 = _enter_battle(plain)
+	var n2 = _enter_battle(hard)
+	check(n1 != null and n2 != null and n1["id"] == n2["id"], "same first battle")
+	var a = plain.encounter_config()
+	var b = hard.encounter_config()
+	check(int(b["enemy"]["nexus"]) == int(round(float(a["enemy"]["nexus"]) * 3.0)), "Gold enemy Nexus x3: %d -> %d" % [a["enemy"]["nexus"], b["enemy"]["nexus"]])
+	var pm = b["enemy"].get("power_mult", {})
+	var base_pm = a["enemy"].get("power_mult", {"unit_stats": 1.0, "effects": 1.0})
+	check(is_equal_approx(float(pm.get("unit_stats", 0)), float(base_pm["unit_stats"]) * 2.4), "Gold enemy stats x2.4: " + str(pm))
+	check(is_equal_approx(float(pm.get("effects", 0)), float(base_pm["effects"]) * 2.0), "Gold enemy effects x2")
+	check(int(b["enemy"].get("gems", 1)) >= int(a["enemy"].get("gems", 1)) + 3, "Gold enemy starts with 3 more mana gems")
+	var extra = hard.prestige_enemy_powers(n2)
+	var want = int(AdventureRun.PRESTIGE_ENEMY[str(n2["type"]) + "_powers"][3])
+	check(extra.size() == min(want, hard.node_effect_pool(n2["type"]).size()), "extra enemy powers for a Gold %s: %s" % [n2["type"], str(extra)])
+	check(extra.all(func(pw): return b["enemy"]["powers"].has(pw)), "and the enemy has them")
+	check(hard.prestige_enemy_powers(n2) == extra, "the same roll every time")
+	var back = AdventureRun.new(d, JSON.parse_string(JSON.stringify(hard.state)))
+	check(back.prestige_tier() == 3, "the tier survives save and load")
+	completed = true
+
+func test_prestige_runs_pay_more_and_need_the_tier():
+	var d = fresh()
+	var profile = lit_profile(d)
+	var prog = Progression.new(d, profile)
+	check(prog.why_no_prestige_run(VEYRA, 0) == "" and prog.why_no_prestige_run(VEYRA, 1) != "", "a Normal champion can't take a Bronze adventure")
+	profile["prestige"] = {VEYRA: {"tier": 2, "lit": []}}
+	check(prog.why_no_prestige_run(VEYRA, 2) == "" and prog.why_no_prestige_run(VEYRA, 3) != "", "a Silver champion takes Bronze and Silver adventures")
+	var state = {"champion_id": VEYRA, "status": "won", "adventure": "base:adv_nightmare_ashen_road", "xp": 100, "stats": {"wins": 0}}
+	var plain = prog.apply_run(state.duplicate(true))
+	var silver_state = state.duplicate(true)
+	silver_state["prestige"] = 2
+	var silver = prog.apply_run(silver_state)
+	check(int(silver["currencies"].get("gemstones", 0)) == int(round(plain["currencies"].get("gemstones", 0) * 2.0)), "Silver pays x2: " + str(silver["currencies"]))
+	check(int(silver["currencies"].get("nova_crystals", 0)) > int(plain["currencies"].get("nova_crystals", 0)), "a won prestige Nightmare adds nova crystals")
+	check(int(silver["xp"]) == 200 and int(silver.get("prestige", 0)) == 2, "and twice the XP")
+	completed = true
+
+func _named(n, name) -> Variant:
+	if n.is_queued_for_deletion():
+		return null
+	if n.name == name:
+		return n
+	for c in n.get_children():
+		var f = _named(c, name)
+		if f != null:
+			return f
+	return null
+
+func test_setup_page_dial_starts_a_prestige_run():
+	var ui = make_ui(61)
+	ui.saves.save("prestige_test", ui.saves.new_profile("prestige_test"))
+	ui.use_profile("prestige_test")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.menus.chosen_curses = []
+	ui.menus.duo_on = false
+	ui.menus.open_setup(ADV, "", VEYRA, "")
+	check(_named(ui.screen_root, "PrestigeDial") == null, "no dial before the champion prestiges")
+	ui.profile["prestige"] = {VEYRA: {"tier": 2, "lit": []}}
+	ui.menus.setup.show()
+	check(_named(ui.screen_root, "PrestigeTier_2") != null and _named(ui.screen_root, "PrestigeTier_3") == null, "the dial goes up to the champion's tier")
+	ui.menus.setup.set_prestige(2)
+	ui.menus.setup.embark()
+	check(ui.run != null and ui.run.prestige_tier() == 2, "EMBARK starts a Silver prestige run")
+	ui.abandon_run()
+	completed = true

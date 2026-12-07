@@ -926,7 +926,7 @@
       ],
       "champion": "expansion1:champ_odran",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When you Call a Spirit: I get +1|+0.",
+      "text": "+1|+2 and Regeneration. When you Call a Spirit: I get +1|+0. When I attack: Every Spirit gains 1 Bond.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -934,20 +934,27 @@
       ],
       "abilities": [
         {
-          "trigger": "spell_cast",
+          "trigger": "on_attack",
           "effects": [
             {
-              "op": "buff",
-              "target": "self",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
+              "op": "add_counter",
+              "counter": "odran_bond_boar",
+              "amount": 1
+            },
             {
-              "type": "event_card_subtype",
-              "subtype": "spirit_call"
+              "op": "add_counter",
+              "counter": "odran_bond_wolf",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_elk",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_owl",
+              "amount": 1
             }
           ]
         }

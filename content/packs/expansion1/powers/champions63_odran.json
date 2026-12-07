@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Game Start: Add 1 Spirit toward my level-up. Create a Spirit Drum in hand.",
+      "text": "Game Start: Add 2 Spirits toward my level-up. Create 2 Spirit Drums in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,11 +15,12 @@
             {
               "op": "add_counter",
               "counter": "odran_kinship",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
-              "card": "expansion1:spirit_drum"
+              "card": "expansion1:spirit_drum",
+              "count": 2
             }
           ]
         }
@@ -50,24 +51,33 @@
     },
     {
       "id": "expansion1:star_odran_3",
-      "name": "Old Friends",
+      "name": "Kindred Beasts",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Game Start: Add 2 Spirits toward my level-up. Create 2 Spirit Drums in hand.",
+      "text": "When you summon a Beast, grant it +1|+1 and Barrier this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "odran_kinship",
-              "amount": 2
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             },
             {
-              "op": "create",
-              "card": "expansion1:spirit_drum",
-              "count": 2
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
             }
           ]
         }
@@ -121,7 +131,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Odran carries Pelt of Four Spirits (+1|+2, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too (stats and keyword).",
+      "text": "Odran carries Pelt of Four Spirits (+1|+2, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too, Everywhere (stats and keyword).",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -140,14 +150,16 @@
               "power": 2,
               "health": 0,
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             },
             {
               "op": "grant_keyword",
               "target": "all_allies",
               "keyword": "overwhelm",
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -174,14 +186,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             },
             {
               "op": "grant_keyword",
               "target": "all_allies",
               "keyword": "quick_attack",
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -208,14 +222,16 @@
               "power": 0,
               "health": 2,
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             },
             {
               "op": "grant_keyword",
               "target": "all_allies",
               "keyword": "regeneration",
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -242,7 +258,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "without_keyword": "expansion1:spirit_walker"
+              "without_keyword": "expansion1:spirit_walker",
+              "everywhere": true
             }
           ],
           "conditions": [

@@ -122,3 +122,30 @@ func test_odran_kit_is_complete():
 	var supports = d.cards.keys().filter(func(id): return str(d.cards[id].get("support_of", "")) == X + "champ_odran")
 	check(supports.size() == 8, "eight support cards (%d)" % supports.size())
 	completed = true
+
+func test_pack_of_spirits_buffs_every_ally_everywhere():
+	var d = bdb()
+	var gm = Combat.new(d, 7)
+	var filler = []
+	for i in range(30):
+		filler.append("base:recruit")
+	gm.setup({"rules": Combat.RULES, "player": {"cards": filler, "powers": [X + "star_odran_5"]}, "enemy": {"cards": filler}})
+	gm.apply({"type": "mulligan", "player": 0, "indices": []})
+	gm.apply({"type": "mulligan", "player": 1, "indices": []})
+	for pl in gm.players:
+		pl["hand"] = []
+		pl["gems"] = 10
+		pl["mana"] = 10
+	var od = runner.put(gm, 0, X + "odran")
+	var ally = runner.put(gm, 0, "base:recruit")
+	var od_p = gm.power_of(od)
+	var ally_p = gm.power_of(ally)
+	var base_p = gm.shown_stats(0, "base:recruit")[0]
+	check(play(gm, X + "call_boar"), "cast Call of the Boar")
+	check(gm.power_of(od) == od_p + 4, "Odran gets the Boar buff twice (%d -> %d)" % [od_p, gm.power_of(od)])
+	check(gm.power_of(ally) == ally_p + 2 and gm.has_kw(ally, "overwhelm"), "the ally gets +2|+0 and Overwhelm")
+	check(gm.shown_stats(0, "base:recruit")[0] == base_p + 2, "a Recruit in hand or deck shows +2 Power (Everywhere)")
+	var later = runner.put(gm, 0, "base:recruit")
+	check(gm.has_kw(later, "overwhelm"), "a Recruit summoned later has Overwhelm")
+	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
+	completed = true

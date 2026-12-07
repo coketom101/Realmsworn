@@ -219,13 +219,14 @@ ch.reward_cards = [X + "snowy_owl", X + "moot_of_spirits", X + "ancestor_elk"]
 
 
 def pack_of_spirits():
-    """5-star: each Call's buff again on Odran and on every other ally (Everywhere)."""
+    """5-star: each Call's buff again on Odran, and on every other ally Everywhere (hand, deck, later summons)."""
     out = []
     for s in SPIRITS:
         p, h, k = CALL_BUFF[s]
-        eff = [perm("all_allies", p, h, with_keyword=SW), perm("all_allies", p, h, without_keyword=SW)]
+        eff = [perm("all_allies", p, h, with_keyword=SW),
+               perm("all_allies", p, h, without_keyword=SW, everywhere=True)]
         if k:
-            eff.append(grant("all_allies", k, without_keyword=SW))
+            eff.append(grant("all_allies", k, without_keyword=SW, everywhere=True))
         out.append(ab("spell_cast", *eff, cond=cond("event_card_is", card=X + "call_" + s)))
     return out
 
@@ -240,8 +241,8 @@ ch.stars = {
     4: S("The Spirits Come First", "Round Start: If Odran isn't on the board, Call a Spirit.",
          rs(CALL, cond=NOT(cond("any", conditions=[cond("champion_on_board", card=X + f)
                                                   for f in ("odran", "odran_2", "odran_3")])))),
-    5: S("Pack of Spirits", "When you Call a Spirit: Odran gets its buff again, and all other allies get it too "
-         "(stats and keyword).", *pack_of_spirits()),
+    5: S("Pack of Spirits", "When you Call a Spirit: Odran gets its buff again, and all other allies get it too, "
+         "Everywhere (stats and keyword).", *pack_of_spirits()),
     6: S("Four Winds", "Round Start: Odran takes every Spirit this round.",
          rs(*[grant("all_allies", SPIRIT_KW[s], duration="round", with_keyword=SW) for s in SPIRITS])),
 }

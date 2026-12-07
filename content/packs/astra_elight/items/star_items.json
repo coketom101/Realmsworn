@@ -17,6 +17,22 @@
       ]
     },
     {
+      "id": "astra_elight:sig_benedikt",
+      "name": "Benedikt's Forge Hammer",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_benedikt",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "astra_elight:sig_celestine",
       "name": "Chrism Vial",
       "rarity": "legendary",
@@ -65,6 +81,22 @@
       ]
     },
     {
+      "id": "astra_elight:sig_lumen",
+      "name": "Lumen's Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_lumen",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Barrier.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "barrier"
+      ]
+    },
+    {
       "id": "astra_elight:sig_mirabel",
       "name": "Pilgrim's Staff",
       "rarity": "legendary",
@@ -81,6 +113,22 @@
       ]
     },
     {
+      "id": "astra_elight:sig_odile",
+      "name": "Odile's Bell Rope",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_odile",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "astra_elight:sig_seraphine",
       "name": "Seraph Feather",
       "rarity": "legendary",
@@ -94,6 +142,22 @@
       "health": 1,
       "keywords": [
         "elusive"
+      ]
+    },
+    {
+      "id": "astra_elight:sig_ysmeine",
+      "name": "Ysmeine's Baton",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_elight:champ_ysmeine",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Barrier.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "barrier"
       ]
     }
   ]

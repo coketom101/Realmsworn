@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_rev:star_unburdened_1",
+      "name": "Lighter Steps",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_unburdened",
+      "text": "Game Start: Add 2 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "unburdened",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_unburdened_2",
+      "name": "Nothing to Carry",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_unburdened",
+      "text": "Game Start: Gain 1 mana gem and create a Shed the Weight in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_rev:shed_the_weight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_unburdened_3",
+      "name": "Lighter Steps III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_unburdened",
+      "text": "Game Start: Add 4 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "unburdened",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_unburdened_4",
+      "name": "All Weight Falls",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_unburdened",
+      "text": "Round Start: The cards in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_unburdened_5",
+      "name": "Heralds Unbound",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_unburdened",
+      "text": "Unburdened carries The Discarded Crown (+1|+1, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_unburdened_6",
+      "name": "Weightless World",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_unburdened",
+      "text": "When you play a card that costs 0, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_1",
+      "name": "Empty Places",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Game Start: Add 1 Unmade toward my level-up and 2 Void. Round Start: Add 1 Void.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "unmade",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_2",
+      "name": "A Quiet Start",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Game Start: Gain 1 mana gem and create a Fade in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_rev:fade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_3",
+      "name": "Empty Places III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "unmade",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_4",
+      "name": "Nothing Returns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "When an enemy dies, add 1 Void and grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_5",
+      "name": "Children of the Void",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Null carries Null's Black Mirror (+1|+2, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 5 Void.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "div": [
+                  {
+                    "counter": "void"
+                  },
+                  5
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "void"
+                  },
+                  5
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "voidborn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_6",
+      "name": "The Last Silence",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Round End: Unmake the strongest enemy follower if you have 12 or more Void.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "obliterate",
+              "target": "strongest_enemy_follower"
+            },
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "unmade",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "void",
+              "value": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_orvanne_1",
+      "name": "Faint Echo",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_orvanne",
+      "text": "Game Start: Add 1 Recur toward my level-up. When an ally Recurs, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "recurs",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_orvanne_2",
+      "name": "Remembered",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_orvanne",
+      "text": "Game Start: Gain 1 mana gem and create a Remember Me in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_rev:remember_me"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_orvanne_3",
+      "name": "Faint Echo III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_orvanne",
+      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "recurs",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_orvanne_4",
+      "name": "Nothing Is Forgotten",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_orvanne",
+      "text": "When you summon a follower, grant it Recur.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_rev:recur",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_orvanne_5",
+      "name": "Heralds of the Echo",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_orvanne",
+      "text": "Orvanne carries Orvanne's Silver Ring (+1|+1, Tough). When a Herald ally Recurs, Rally.",
+      "abilities": [
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_orvanne_6",
+      "name": "The Echo Eternal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_orvanne",
+      "text": "When an ally Recurs, grant all allies +1|+0 and deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_kethra_1",
+      "name": "Level Pans",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_kethra",
+      "text": "Game Start: Add 1 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "weighed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_kethra_2",
+      "name": "Even Odds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_kethra",
+      "text": "Game Start: Gain 1 mana gem and create an Even Footing in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_rev:even_footing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_kethra_3",
+      "name": "Level Pans III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_kethra",
+      "text": "Game Start: Add 2 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "weighed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_kethra_4",
+      "name": "A Thumb on the Scale",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_kethra",
+      "text": "Round End: Kill the weakest enemy if the sides are even.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "weighed",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": {
+                "count": "enemies"
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_kethra_5",
+      "name": "Heralds of Judgement",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_kethra",
+      "text": "Kethra carries Kethra's Blindfold (+1|+2, Tough). When you summon a Herald, grant it +1|+1 if you have fewer units than the enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_kethra_6",
+      "name": "The Scale Never Lies",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_kethra",
+      "text": "Round Start: Kill the weakest enemy for each unit the enemy has more than you.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "sub": [
+                  {
+                    "count": "enemies"
+                  },
+                  {
+                    "count": "allies"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "weighed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

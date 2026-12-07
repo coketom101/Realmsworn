@@ -310,5 +310,19 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   as underscores, e.g. `played_iron_dominion`; Combat.region_counter) for every card played that prints a region.
 - Counter `nexus_strikes_round`: allies' Nexus strikes this round (resets at Round Start; Bloodrush).
 
+## Words for the new Astralab champions (2026-12-07, tools/champions63/astra_*.py)
+- Trigger `on_damaged` now carries `event_amount`: the damage the unit really took (up to its Health). Shackle
+  (astra_torment) uses it to hurt the Shackled unit's own Nexus by the same amount.
+- Last Breath echoes: `echo {"trigger": "on_death"}` repeats a dying unit's Last Breath like any other echo
+  (Combat.MAX_ECHO caps it); Last Breath abilities get `event_equip` (the equipment the unit carried).
+- Op `pass_equipment {target (default strongest_ally), power, health}` (Reliquary): in a Last Breath, the equipment
+  the dying unit carried leaves its owner's hand again and is equipped to the target, which also gets +power|+health.
+  Counter `equipment_passed` (level-ups).
+- Keyword field `"recur": true` (Recur): a follower (never a champion) with that keyword goes on top of its owner's
+  deck when it dies instead of the graveyard (players[p].recurring remembers it); when that card is drawn (not in the
+  opening hand) it is summoned at once if there is room. Trigger `ally_recurs` (event_unit, event_card), counter
+  `recurs`. Never put Recur on a champion: the engine ignores it there.
+- `obliterate` takes `max_power` like kill/stun (only targets with at most that much Power).
+
 ## Balloons (The Hollow Carnival, 2026-12-07)
 Op `balloon` {target?, card? (default beyond:balloon), count?}: summons a Balloon token (card field `balloon: true`, 1|1 Ephemeral). With a target, the Balloon copies each target unit (Combat.make_balloon stores `pop_of`; a Balloon of a Balloon copies nothing). When a Balloon dies it pops (Combat._pop, from _check_deaths): counter `pops`, fx keyword "balloon", the copied card's own `on_summon`/`on_play` abilities run again for its owner (keyword abilities such as Pop itself do not, so a Pop unit never loops), then the side trigger `balloon_pops` (event_card = the copied card, or the Balloon). Pack keywords on the same set: Asleep (harmful: stunned at Round Start, wakes on damage or 1 in 3 at Round End), Strongman (Power rises to Health this round on attack/block), Swallow (stacking, spent at Round End on the enemy Nexus). The vocabulary also lets `transform` and `steal_unit` take `max_power`/`with_subtype` and `kill` take `with_subtype` (the target filter in Effects.run already applied them; the Godot pack loader refused them). Tests: tests/suites/champions63_carnival_engine.gd.

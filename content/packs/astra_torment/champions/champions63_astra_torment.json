@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "astra_torment:champ_vexis",
+      "name": "Warden Vexis of the Chains",
+      "card": "astra_torment:vexis",
+      "region": "Reign of Torment",
+      "homeland": "the Oubliette under the Throne",
+      "description": "Vexis keeps the keys to every cell beneath the throne. She never kills a prisoner. She chains them, and lets every blow they take ring all the way up to the throne of whoever sent them.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "sacrifice"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_torment:starter_vexis",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_black_iron_keyring",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:keymaster_of_dolour",
+        "astra_torment:hanging_cages"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:manacle_hound",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Manacle Hounds start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:gibbet_keeper"
+            ]
+          },
+          "text": "Add a Gibbet Keeper to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:rusted_fetters",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rusted Fetters start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_black_iron_keyring"
+            ]
+          },
+          "text": "Unlock the Black Iron Keyring relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:chain_gaoler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Chain Gaolers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:vexis",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:drag_below",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Drag Belows start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:dungeon_inquisitor",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dungeon Inquisitors start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:gibbet_keeper",
+        "astra_torment:gaol_warder",
+        "astra_torment:keymaster_of_dolour"
+      ]
+    },
+    {
+      "id": "astra_torment:champ_hollowmaw",
+      "name": "Hollowmaw, the Offering Priest",
+      "card": "astra_torment:hollowmaw",
+      "region": "Reign of Torment",
+      "homeland": "the Bone Chapel",
+      "description": "Hollowmaw keeps the altar in the chapel no one else will enter. The court sends him its unwanted, and the altar sends back power. He says the dead don't mind. He has asked them.",
+      "playstyle": "combo",
+      "themes": [
+        "sacrifice",
+        "death"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_torment:starter_hollowmaw",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_censer_of_ash",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:feaster_of_names",
+        "astra_torment:tithe_of_flesh"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:lamb_of_the_altar",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Lambs of the Altar start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:blood_offering"
+            ]
+          },
+          "text": "Add a Blood Offering to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:rite_of_exchange",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rites of Exchange start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_censer_of_ash"
+            ]
+          },
+          "text": "Unlock the Censer of Ash relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:votive_bearer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Votive Bearers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:hollowmaw",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:blood_offering",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Blood Offerings start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:altar_butcher",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Altar Butchers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "astra_torment:blood_offering",
+        "astra_torment:tithe_of_flesh",
+        "astra_torment:hungering_altar"
+      ]
+    },
+    {
+      "id": "astra_torment:champ_seratha",
+      "name": "Seratha, Plague Mother",
+      "card": "astra_torment:seratha",
+      "region": "Reign of Torment",
+      "homeland": "the Sickhouse Wing",
+      "description": "When the tyrant needs a city emptied, he does not send soldiers. He sends Seratha and her children: rats, flies and fevers, all of whom love her dearly.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_torment:starter_seratha",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_flask_of_first_fever",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:rot_physician",
+        "astra_torment:quarantine"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:rat_herald",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rat Heralds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:epidemic"
+            ]
+          },
+          "text": "Add a Epidemic to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:miasma",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Miasmas start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_flask_of_first_fever"
+            ]
+          },
+          "text": "Unlock the Flask of First Fever relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:fever_nurse",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Fever Nurses start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:seratha",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:bad_air",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Bad Airs start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:carrion_priest",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Carrion Priests start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_torment:epidemic",
+        "astra_torment:sickhouse_matron",
+        "astra_torment:rot_physician"
+      ]
+    },
+    {
+      "id": "astra_torment:champ_dreadmaw",
+      "name": "Dreadmaw",
+      "card": "astra_torment:dreadmaw",
+      "region": "Reign of Torment",
+      "homeland": "the Night Kennels",
+      "description": "Dreadmaw is what the tyrant's children dream of when they have been bad. Some nights it does not stay in the dream. It grows on fear, and the court is very afraid.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth",
+        "evasion"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "astra_torment:starter_dreadmaw",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_collar_of_bad_dreams",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:dream_eater",
+        "astra_torment:moonless_night"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:shadow_jackal",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Shadow Jackals start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:night_kennels"
+            ]
+          },
+          "text": "Add a The Night Kennels to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:feast_of_fear",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Feasts of Fear start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_collar_of_bad_dreams"
+            ]
+          },
+          "text": "Unlock the Collar of Bad Dreams relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:nightmare_stalker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Nightmare Stalkers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:dreadmaw",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:bad_dream",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Bad Dreams start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:dread_packleader",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dread Packleaders start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "astra_torment:night_kennels",
+        "astra_torment:gorged_terror",
+        "astra_torment:dream_eater"
+      ]
+    }
+  ]
+}

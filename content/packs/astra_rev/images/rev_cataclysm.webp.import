@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/rev_cataclysm.webp-39da8ddaf31a32a88ec508eecc
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

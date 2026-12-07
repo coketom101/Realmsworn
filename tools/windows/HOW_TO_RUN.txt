@@ -9,6 +9,10 @@ How to run
 3. The game is not code-signed, so Windows SmartScreen may say "Windows protected your PC".
    Click "More info", then "Run anyway". This only happens the first time.
 
+Updating: the game offers new versions itself (main menu, or Settings > Updates). To update by hand, unzip the
+new version into a new, empty folder and delete the old one: unzipping over an old folder leaves its old pictures,
+which the game would still show. Your saves are kept elsewhere (see below).
+
 Needs Windows 10 or 11 (64-bit) and a graphics card with Vulkan, or Direct3D 12. If the window stays black
 or closes at once, run it with the OpenGL renderer instead: open the folder, type cmd in the address bar,
 press Enter and run

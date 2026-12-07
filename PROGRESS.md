@@ -3323,3 +3323,25 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   the Champion's Echo card.
 - tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
 - Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
+
+
+
+
+## Smaller PC download (2026-12-07, thread "Shrink the PC download")
+Thomas asked whether the PC download could be smaller: the 2.3 Windows zip was 1.30 GB (card pictures 822 MB, game
+data .pck 169 MB zipped, power pictures 142 MB, items 48, relics 40, exe 38).
+- Pictures: tools/windows/build_windows.sh now copies art/ through tools/windows/pc_art.py, which saves every JPEG
+  as a WebP of the same pixel size at quality 80 (1,086 MB -> 758 MB; SSIM about 0.97-0.98 against the git JPEG as
+  the full card view draws it; side by side no visible change). Sizes stay: the full card view draws a card picture
+  about 680 px wide at 1080p and wider at 1440p, so the 704 px files are what it needs. `PC_ART_WIDTHS=cards:576,
+  powers:400,relics:400,items:400` would take the pictures to about 531 MB (zip about 0.7 GB) at the cost of a
+  slightly softer full card view; `PC_ART=copy` ships the git files as before. git art is never changed.
+- Updater: the in-game update leaves files the new zip doesn't ship, so Updater.drop_replaced_art (called from
+  apply_files) sets aside every art/.../<name>.jpg|.jpeg whose <name>.webp came with the update (else ArtFolder
+  would keep finding the old .jpg first). HOW TO RUN.txt says to unzip a manual update into a new folder.
+- Game data: the 55 Astralab pack images were imported lossless (48 MB of the .pck; on PC every one is covered by
+  an art/ picture, phones already made them lossy): their .import files are now lossy (quality 0.7). docs/ is left
+  out of both presets (3 screenshots, 4.4 MB). The .pck went from 189 MB to 141 MB.
+- Estimated zip: about 0.92 GB (from 1.30 GB). Music was checked and left alone: the tracks are already about 60 kbps
+  (the 35 retired CC0 region tracks, 23 MB, still ship on PC; phones leave them out).
+- Tests: tests/test_pc_art.py, tests/suites/updater.gd test_apply_drops_old_jpg_art_replaced_by_webp.

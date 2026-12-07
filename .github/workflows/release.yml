@@ -55,6 +55,7 @@ jobs:
       - name: Use this workflow's build scripts
         run: |
           git show ${{ github.sha }}:tools/windows/build_windows.sh > tools/windows/build_windows.sh
+          git show ${{ github.sha }}:tools/windows/pc_art.py > tools/windows/pc_art.py
           chmod +x tools/windows/build_windows.sh
           v=$(sed -n 's/^const VERSION = "\(.*\)"/\1/p' src/ui/main.gd)
           if [ "$v" != "${{ inputs.version }}" ]; then echo "main.gd VERSION is $v, not ${{ inputs.version }}" >&2; exit 1; fi
@@ -79,6 +80,10 @@ jobs:
           mkdir -p "$dest"
           unzip -oqj /tmp/templates.tpz 'templates/version.txt' 'templates/windows_*_x86_64*.exe' -d "$dest"
           rm /tmp/templates.tpz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow   # tools/windows/pc_art.py stores the pictures as WebP
       - name: Build
         run: tools/windows/build_windows.sh ~/godot/godot build
       - uses: actions/upload-artifact@v4

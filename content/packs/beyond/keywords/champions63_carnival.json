@@ -43,7 +43,7 @@
     {
       "id": "beyond:tarot",
       "name": "Tarot",
-      "text": "When summoned: Plant a random Fortune in the enemy deck. It comes true when they draw it.",
+      "text": "When summoned: Plant a random Fortune in the top 3 of the enemy deck. It comes true when they draw it.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -56,7 +56,7 @@
                     "op": "shuffle_into_deck",
                     "side": "enemy",
                     "card": "beyond:fortune_falling_tent",
-                    "within": 8
+                    "within": 3
                   }
                 ],
                 [
@@ -64,7 +64,7 @@
                     "op": "shuffle_into_deck",
                     "side": "enemy",
                     "card": "beyond:fortune_empty_chair",
-                    "within": 8
+                    "within": 3
                   }
                 ],
                 [
@@ -72,7 +72,7 @@
                     "op": "shuffle_into_deck",
                     "side": "enemy",
                     "card": "beyond:fortune_cracked_mirror",
-                    "within": 8
+                    "within": 3
                   }
                 ]
               ]
@@ -208,7 +208,7 @@
     {
       "id": "beyond:clockwork",
       "name": "Clockwork",
-      "text": "When summoned: Turn the weakest enemy with 2 or less Power into a Wind-up Toy (1|1, no abilities) for good.",
+      "text": "When summoned: Turn the weakest enemy with 3 or less Power into a Wind-up Toy (1|1, no abilities) for good.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -225,7 +225,7 @@
                     "of": "weakest_enemy"
                   },
                   "op": "<=",
-                  "right": 2
+                  "right": 3
                 },
                 {
                   "type": "compare",
@@ -241,7 +241,7 @@
               "op": "transform",
               "target": "weakest_enemy",
               "card": "beyond:windup_toy",
-              "max_power": 2
+              "max_power": 3
             }
           ]
         }

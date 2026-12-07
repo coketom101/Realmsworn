@@ -3350,11 +3350,11 @@
         }
       ],
       "subtypes": [
-        "balloon"
+        "performer"
       ],
       "requires": [
         {
-          "deck": "balloon",
+          "deck": "performer",
           "at_least": 3
         }
       ]

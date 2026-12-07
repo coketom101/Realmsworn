@@ -442,3 +442,6 @@
 - Sound effects everywhere (2026-12-07): the new CC0 files were chosen by name and length, and the code-made
   keyword, region and champion sounds by recipe; none were heard on real speakers. Some may be too loud, too quiet
   or not fit their moment; tell us which and they are easy to swap (tools/sfx/build_sfx.py, tools/sfx/sound_map.py).
+- The Hollow Carnival (2026-12-07): sims are 4 games against each base champion (160 games), so a champion's
+  number can move by about 5%. Calliope (77%) is high but kept, since player power is never lowered. Balloons and
+  Asleep were only played by the AI in sims; nobody has played the set by hand yet.

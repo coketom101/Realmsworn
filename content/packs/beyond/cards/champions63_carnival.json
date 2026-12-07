@@ -1330,10 +1330,10 @@
         {
           "op": "damage",
           "target": "strongest_enemy",
-          "amount": 2
+          "amount": 3
         }
       ],
-      "text": "Fortune. When your opponent draws me: Deal 2 to their strongest unit.",
+      "text": "Fortune. When your opponent draws me: Deal 3 to their strongest unit.",
       "hex": true,
       "token": true,
       "art": {
@@ -1376,9 +1376,14 @@
           "op": "damage",
           "target": "all_enemies",
           "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
         }
       ],
-      "text": "Fortune. When your opponent draws me: Deal 1 to each of their units.",
+      "text": "Fortune. When your opponent draws me: Deal 1 to each of their units and their Nexus.",
       "hex": true,
       "token": true,
       "art": {
@@ -1411,7 +1416,7 @@
       "name": "Madame Zell",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -1436,7 +1441,7 @@
       "name": "Zell, Reader of Ruin",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 5,
       "champion": true,
       "token": true,
@@ -1572,7 +1577,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "beyond:tarot"
       ],
@@ -1897,7 +1902,7 @@
       "name": "Bead-Curtain Lurker",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "keywords": [
         "beyond:tarot"
@@ -3433,8 +3438,8 @@
       "name": "The Mirthmaker",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "beyond:clockwork"
@@ -3456,69 +3461,6 @@
     {
       "id": "beyond:mirthmaker_2",
       "name": "The Mirthmaker, Winding Up",
-      "type": "unit",
-      "cost": 3,
-      "power": 3,
-      "health": 5,
-      "champion": true,
-      "token": true,
-      "keywords": [
-        "beyond:clockwork"
-      ],
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "toys",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "stat": "power",
-                    "of": "weakest_enemy"
-                  },
-                  "op": "<=",
-                  "right": 2
-                },
-                {
-                  "type": "compare",
-                  "left": {
-                    "count": "enemies"
-                  },
-                  "op": ">=",
-                  "right": 1
-                }
-              ]
-            },
-            {
-              "op": "transform",
-              "target": "weakest_enemy",
-              "card": "beyond:windup_toy",
-              "max_power": 2
-            }
-          ]
-        }
-      ],
-      "text": "Round Start: Turn the weakest enemy with 2 or less Power into a Wind-up Toy. Level up: 8 enemies have become Toys.",
-      "level_up": {
-        "counter": "toys",
-        "at_least": 8,
-        "into": "beyond:mirthmaker_3"
-      },
-      "subtypes": [
-        "toy"
-      ],
-      "art": {
-        "motif": "gear",
-        "hue": 300
-      }
-    },
-    {
-      "id": "beyond:mirthmaker_3",
-      "name": "The Mirthmaker, All Wound Up",
       "type": "unit",
       "cost": 3,
       "power": 4,
@@ -3570,6 +3512,76 @@
               "with_subtype": "toy"
             }
           ]
+        }
+      ],
+      "text": "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. Level up: 8 enemies have become Toys.",
+      "level_up": {
+        "counter": "toys",
+        "at_least": 8,
+        "into": "beyond:mirthmaker_3"
+      },
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:mirthmaker_3",
+      "name": "The Mirthmaker, All Wound Up",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 4
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 4
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "with_subtype": "toy"
+            }
+          ]
         },
         {
           "trigger": "enemy_dies",
@@ -3590,7 +3602,7 @@
           }
         }
       ],
-      "text": "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy Toy dies, draw 1 (once a round).",
+      "text": "Round Start: Turn the weakest enemy with 4 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy Toy dies, draw 1 (once a round).",
       "subtypes": [
         "toy"
       ],
@@ -3605,7 +3617,7 @@
       "type": "unit",
       "cost": 1,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3645,7 +3657,7 @@
       "name": "Key-Turner",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "keywords": [
         "beyond:clockwork"
@@ -3670,7 +3682,7 @@
         {
           "op": "buff",
           "target": "chosen",
-          "power": -2,
+          "power": -3,
           "health": 0,
           "duration": "round"
         },
@@ -3679,7 +3691,7 @@
           "amount": 1
         }
       ],
-      "text": "Give an enemy -2|-0 this round. Draw 1.",
+      "text": "Give an enemy -3|-0 this round. Draw 1.",
       "rarity": "common",
       "art": {
         "motif": "gear",
@@ -3691,7 +3703,7 @@
       "name": "Jack-in-the-Box",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 3,
       "keywords": [
         "beyond:clockwork"
@@ -3710,8 +3722,8 @@
       "name": "Music Box Dancer",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "beyond:clockwork"
       ],
@@ -3804,7 +3816,7 @@
                     "of": "weakest_enemy"
                   },
                   "op": "<=",
-                  "right": 2
+                  "right": 3
                 },
                 {
                   "type": "compare",
@@ -3820,7 +3832,7 @@
               "op": "transform",
               "target": "weakest_enemy",
               "card": "beyond:windup_toy",
-              "max_power": 2
+              "max_power": 3
             }
           ]
         },
@@ -3845,7 +3857,7 @@
           ]
         }
       ],
-      "text": "When played: Turn the weakest enemy with 2 or less Power into a Wind-up Toy. Round Start: Deal 1 to the weakest enemy.",
+      "text": "When played: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Round Start: Deal 1 to the weakest enemy.",
       "rarity": "epic",
       "art": {
         "motif": "gear",
@@ -3863,7 +3875,7 @@
           "op": "transform",
           "target": "all_enemies",
           "card": "beyond:windup_toy",
-          "max_power": 2
+          "max_power": 3
         },
         {
           "op": "add_counter",
@@ -3871,7 +3883,7 @@
           "amount": 1
         }
       ],
-      "text": "Turn every enemy with 2 or less Power into a Wind-up Toy.",
+      "text": "Turn every enemy with 3 or less Power into a Wind-up Toy.",
       "champion_spell_of": "beyond:mirthmaker",
       "rarity": "epic",
       "art": {
@@ -3884,7 +3896,7 @@
       "name": "Porcelain Twins",
       "type": "unit",
       "cost": 2,
-      "power": 1,
+      "power": 2,
       "health": 3,
       "abilities": [
         {
@@ -4026,16 +4038,21 @@
       "target": "enemy_unit",
       "effects": [
         {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
           "op": "kill",
-          "target": "chosen"
+          "target": "chosen",
+          "with_subtype": "toy"
         },
         {
           "op": "draw",
-          "amount": 2
+          "amount": 1
         }
       ],
-      "text": "Kill an enemy Toy. Draw 2.",
-      "target_subtype": "toy",
+      "text": "Deal 2 to an enemy. If it's a Toy, kill it instead. Draw 1.",
       "rarity": "rare",
       "support_of": "beyond:champ_mirthmaker",
       "art": {

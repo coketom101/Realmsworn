@@ -32,30 +32,30 @@ ch = B.champion("mirthmaker", "The Mirthmaker", "Maker of Toys", HC, "the Toy Te
                 "into the Toy Tent come out with a new toy. Grown-ups who wander in come out as one.",
                 "control", ["removal"], "expert", ["removal", "lockdown"], "toy", "gear")
 ch.short = "Mirthmaker"
-B.form("mirthmaker", "The Mirthmaker", 3, 3, 4, [CLOCK], "Level up: 3 enemies have become Wind-up Toys.", [],
+B.form("mirthmaker", "The Mirthmaker", 3, 3, 5, [CLOCK], "Level up: 3 enemies have become Wind-up Toys.", [],
        "a tall thin toymaker in a long coat and porcelain smiling mask, white gloves turning a big brass key",
        level_up=lu("toys", 3, "mirthmaker_2"))
-B.form("mirthmaker_2", "The Mirthmaker, Winding Up", 3, 4, 5, [CLOCK],
+B.form("mirthmaker_2", "The Mirthmaker, Winding Up", 3, 4, 6, [CLOCK],
        "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. "
        "Level up: 8 enemies have become Toys.",
        [rs(*toyify(n=3), with_sub(grant("all_enemies", "cant_block", "round"), "toy"))], "the masked toymaker at a cluttered workbench, tin soldiers marching off the edge",
        level_up=lu("toys", 8, "mirthmaker_3"))
-B.form("mirthmaker_3", "The Mirthmaker, All Wound Up", 3, 5, 6, [CLOCK],
+B.form("mirthmaker_3", "The Mirthmaker, All Wound Up", 3, 5, 7, [CLOCK],
        "Round Start: Turn the weakest enemy with 4 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy "
        "Toy dies, draw 1 (once a round).",
        [rs(*toyify(n=4), with_sub(grant("all_enemies", "cant_block", "round"), "toy")),
         ab("enemy_dies", draw(1), cond=cond("event_card_subtype", subtype="toy"), per_round=1)],
        "the masked toymaker conducting a marching army of tin wind-up toys with a brass key like a baton")
-B.unit("tin_drummer", "Tin Drummer", 1, 2, 2, [], "When summoned: Give the weakest enemy -1|-0 this round.",
+B.unit("tin_drummer", "Tin Drummer", 1, 2, 3, [], "When summoned: Give the weakest enemy -1|-0 this round.",
        [ab("on_summon", temp("weakest_enemy", -1, 0), cond=HAS_ENEMY)], "common",
        "a tin toy drummer with a painted grin beating a tiny drum", subtypes=["toy"])
 B.unit("key_turner", "Key-Turner", 2, 3, 2, [CLOCK], "", [], "common",
        "a small hunched helper in a cap carrying a ring of brass wind-up keys")
-B.spell("wind_down", "Wind Down", 1, "burst", "Give an enemy -2|-0 this round. Draw 1.", [temp("chosen", -2, 0), draw(1)], "common",
+B.spell("wind_down", "Wind Down", 1, "burst", "Give an enemy -3|-0 this round. Draw 1.", [temp("chosen", -3, 0), draw(1)], "common",
         "a wind-up key slowly unwinding, the toy slumping", target="enemy_unit")
 B.unit("jack_in_the_box", "Jack-in-the-Box", 3, 4, 3, [CLOCK], "", [], "rare",
        "a faded jack-in-the-box springing open with a grinning painted face", subtypes=["toy"])
-B.unit("music_box_dancer", "Music Box Dancer", 4, 4, 5, [CLOCK], "When summoned: Grant me +1|+1 for each enemy Toy.",
+B.unit("music_box_dancer", "Music Box Dancer", 4, 4, 6, [CLOCK], "When summoned: Grant me +1|+1 for each enemy Toy.",
        [ab("on_summon", perm("self", sub_count("toy", "enemies"), sub_count("toy", "enemies")))], "rare",
        "a porcelain ballerina turning on a music box, her painted eyes following you")
 B.spell("toy_box", "Toy Box", 4, "slow", "Turn an enemy with 4 or less Power into a Wind-up Toy.",
@@ -69,7 +69,7 @@ B.champion_spell("wind_them_all_up", "Wind Them All Up", 5, "slow",
                  "Turn every enemy with 3 or less Power into a Wind-up Toy.",
                  [max_p(op("transform", target="all_enemies", card=TOY), 3), ctr("toys")],
                  "the masked toymaker turning a giant key in the ground as every small thing around becomes tin")
-B.unit("porcelain_twins", "Porcelain Twins", 2, 1, 3, [], "When summoned: Give all enemies -1|-0 this round.",
+B.unit("porcelain_twins", "Porcelain Twins", 2, 2, 3, [], "When summoned: Give all enemies -1|-0 this round.",
        [ab("on_summon", temp("all_enemies", -1, 0))], "common",
        "two porcelain dolls holding hands on a shelf, cracks in their cheeks", support=True, subtypes=["toy"])
 B.spell("unwind", "Unwind", 2, "fast", "Give an enemy -3|-0 this round. Draw 1.", [temp("chosen", -3, 0), draw(1)],

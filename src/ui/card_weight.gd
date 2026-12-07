@@ -310,6 +310,7 @@ class Shadow extends Control:
 		set(v):
 			height = v
 			queue_redraw()
+	var _box = null
 	var lean = 0.0:    # -1..1: a tilted card throws its shadow a little to one side
 		set(v):
 			lean = v
@@ -320,11 +321,12 @@ class Shadow extends Control:
 		var spread = 4.0 + 18.0 * height
 		var alpha = 0.5 - 0.28 * height
 		var base = Rect2(Vector2.ZERO, size)
+		if _box == null:
+			_box = StyleBoxFlat.new()   # one box, recoloured per layer (no allocations while it animates)
 		for i in range(5):
 			var g = spread * (1.0 - i / 5.0)
 			var r = base.grow(g)
 			r.position += off
-			var sb = StyleBoxFlat.new()
-			sb.bg_color = Color(0, 0, 0, alpha / 5.0)
-			sb.set_corner_radius_all(int(10 + g))
-			draw_style_box(sb, r)
+			_box.bg_color = Color(0, 0, 0, alpha / 5.0)
+			_box.set_corner_radius_all(int(10 + g))
+			draw_style_box(_box, r)

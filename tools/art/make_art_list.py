@@ -621,8 +621,17 @@ def _load_themed():
                     lead = ""
                 THEMED[prefix + cid] = (join("heroic character portrait of " + ch["look"], lead + scene, theme, style), "champion")
                 THEMED_SETS[prefix + cid] = d["region"]
+        # Optional (Hellbreak, 2026-12-07): "card_theme" replaces the set theme on card pictures, and cards listed in
+        # "object_cards" (weapons) are drawn as the object alone, so one character doesn't wander into every card.
+        card_theme = d.get("card_theme", theme)
+        object_cards = set(d.get("object_cards", []))
         for cid, subject in d.get("cards", {}).items():
-            THEMED[prefix + cid] = (join(subject, theme, style), "")
+            if cid in object_cards:
+                THEMED[prefix + cid] = (join("weapon illustration of %s, the weapon alone as the subject, no people, no hands, "
+                                             "lying on a rain-wet street at night" % subject, d.get("object_theme", ""),
+                                             object_style), "")
+            else:
+                THEMED[prefix + cid] = (join(subject, card_theme, style), "")
             THEMED_SETS[prefix + cid] = d["region"]
         for rid, subject in d.get("relics", {}).items():
             THEMED[prefix + rid] = (join("fantasy object illustration of a relic: %s, centered on a dark background, intense glow, "

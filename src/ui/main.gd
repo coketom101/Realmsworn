@@ -1803,8 +1803,8 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
-	if screen == "combat" and game != null:
-		# astralab's battle sky: a nebula behind the table, no painting (Realmsworn 2.0)
+	if (screen == "combat" and game != null) or screen == "constellation":
+		# astralab's battle sky (the constellation hangs in the same night sky): a nebula behind the table, no painting (Realmsworn 2.0)
 		if background != null:
 			background.set_mood("nebula")
 		backdrop.show_picture("")
@@ -4979,6 +4979,22 @@ func screenshot_setup(scenario):
 			toggle_battle_menu()
 		"mulligan":
 			start_game("base:enc_hours", 21)
+		"map_progress":   # a few stops in: the road walked so far is gold
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+			for stop in ["boon0", "a1", "ally0"]:
+				run.enter(stop)
+				if run.state["status"] == "combat":
+					run.finish_combat(0, 15)
+				var guard = 0
+				while run.state["status"] == "reward" and guard < 6:
+					run.choose_reward(0)
+					guard += 1
+			run.state["status"] = "map"
+			show_run()
+		"map_up":   # the map running from the bottom to the top
+			adventure_ui.map_direction = "up"
+			screenshot_setup("map")
 		"map_preview", "map_drawer":
 			# the map with a battle's preview open, or with the run panel's drawer open
 			screenshot_setup("map")

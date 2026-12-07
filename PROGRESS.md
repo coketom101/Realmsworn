@@ -2905,3 +2905,19 @@ Thomas: "anywhere possible for everything in the game with both code and free so
   `rich` profile at PC and phone: 0 problems; playtest PC and phone: 0 errors; Studio walkthrough 597 steps,
   0 failures; random play 3,000 steps x 8 seeds (4 phone, 4 PC): 0 errors, no page taller than the window; six
   saves made by 2.0 (four rich profiles in a battle, two from random play) resume and play to the end: 0 errors.
+## Map and constellation layout (2026-12-07, thread "Redesign adventure map and constellation layout")
+Thomas: "changing the layout of adventure node and star powers fit a constellation around the champion art work".
+- Constellation: src/ui/star_chart.gd (StarChart) draws the champion's picture in a gold oval in the middle, the six
+  main stars on an orbit from lower left over the top to lower right (1 to 6 stars), and each bonus star just outside
+  the orbit half a step on from the star it needs. StarChart.layout(nodes, size) is pure data and ignores the
+  node x/y (the studio graph editor keeps using them); big custom constellations close the ring, unattached bonus
+  stars line up under the name. The page sits on the nebula sky (no painting). Pressing a star shows it in the
+  details panel (picture, words, cost, Unlock button "UnlockStar"); pressing the shown star again unlocks it.
+  NodeButton gained caption_above and selected.
+- Adventure map: src/adventure/map_layout.gd (MapLayout.arrange) keeps every stop's column and re-orders the stops of
+  each column by barycentre sweeps so roads cross as little as possible, centred on the road's middle line (the
+  trader no longer hangs two rows under the road). Adventures with "map_layout": "manual" and studio (custom:)
+  adventures keep their own rows. Roads are S-curves (MapView.curve), battle stops show the enemy's face
+  (AdventureFeel.enemy_art), and a map smaller than its panel sits in the middle (MapPan.lead()).
+  AdventureScreens.map_direction "up" turns the road to climb from the bottom (preview only so far, scenario map_up).
+- Tests tests/suites/map_constellation_layout.gd; screenshot scenarios map_progress, map_up.

@@ -77,6 +77,8 @@ func _process(delta):
 		queue_redraw()
 
 func poll(delta = 0.0):
+	if ui == null:   # on her own (tools/posy_frames.gd): the tool drives her clock
+		return
 	t += delta
 	visible = active()
 	if not visible:
@@ -200,8 +202,7 @@ func say(kind):
 	var text = GirlfriendMode.line(kind, _count.get(kind, 0))
 	_count[kind] = int(_count.get(kind, 0)) + 1
 	_show(text, kind)
-	if kind != "lose" and kind != "hurt" and kind != "idle":
-		cheer()
+	act(MOODS.get(kind, "cheer"))
 
 func _show(text, kind = ""):
 	said = text
@@ -212,7 +213,25 @@ func _show(text, kind = ""):
 	bubble.reset_size()
 
 func cheer():
-	cheer_t = t
+	act("cheer")
+
+# Her animations: cheer (hop, pom-poms up, wink, hearts), dance (a twirl when you win), shield (a heart ring
+# pulses out), sad (droops, a tear; when you are hurt or lose) and think (head tilt, one pom-pom waving, a "!").
+const MOODS = {"win": "dance", "shield": "shield", "lose": "sad", "hurt": "sad", "idle": "think"}
+const MOOD_FOR = {"cheer": 1.4, "dance": 2.0, "shield": 1.6, "sad": 2.6, "think": 2.8}
+var mood = ""
+var mood_t = -10.0
+func act(m):
+	mood = m
+	mood_t = t
+	if m in ["cheer", "dance", "shield"]:
+		cheer_t = t
+
+func mood_amount(m) -> float:
+	if mood != m:
+		return 0.0
+	var k = clamp(1.0 - (t - mood_t) / float(MOOD_FOR.get(m, 1.4)), 0.0, 1.0)
+	return k * k * (3.0 - 2.0 * k)
 
 # Posy's suggestion for your move: what the AI would do on your side (public information only, as it plays).
 func hint_text() -> String:
@@ -227,7 +246,7 @@ func hint_text() -> String:
 func give_hint():
 	var text = hint_text()
 	_show(text if text != "" else GirlfriendMode.line("idle", _count.get("idle", 0)), "hint")
-	cheer()
+	act("think")
 
 func _gui_input(event):
 	var tap = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
@@ -271,59 +290,124 @@ class Heart extends Control:
 		HudWidgets.draw_heart(self, size / 2, size.x / 2, tint)
 
 # ---------- the portrait ----------
+# How much she is cheering now: 1 right after a cheer, easing to 0 over CHEER_FOR seconds.
+const CHEER_FOR = 1.4
+func cheer_amount() -> float:
+	if mood != "" and not mood in ["cheer", "dance", "shield"]:
+		return 0.0
+	var k = clamp(1.0 - (t - cheer_t) / CHEER_FOR, 0.0, 1.0)
+	return k * k * (3.0 - 2.0 * k)
+
 func _draw():
-	var cheering = t - cheer_t < 1.2
-	var bob = sin(t * 14.0) * 3.0 if cheering and not UITheme.reduced_motion else sin(t * 2.0) * 1.0
-	var c = Vector2(SIDE / 2, SIDE / 2 + bob)
-	var r = SIDE / 2 - 3
+	var still = UITheme.reduced_motion
+	var k = cheer_amount()
+	var cheering = k > 0.05
+	var sad = mood_amount("sad")
+	var think = mood_amount("think")
 	var pink = GirlfriendMode.PINK
-	# pom-poms behind her shoulders, shaking while she cheers
-	var shake = sin(t * 20.0) * 4.0 if cheering and not UITheme.reduced_motion else 0.0
+	# a little hop while she cheers, a slow sway the rest of the time
+	var hop = 0.0 if still else -abs(sin(t * 9.0)) * 7.0 * k
+	var breathe = 0.0 if still else sin(t * 2.0) * 1.2
+	var c = Vector2(SIDE / 2, SIDE / 2 + hop + breathe + 4.0 * sad)
+	var r = SIDE / 2 - 3
+	var tilt = 0.0 if still else sin(t * 1.3) * 0.05 + sin(t * 9.0) * 0.07 * k
+	tilt += 0.16 * think - 0.06 * sad
+	if mood == "dance" and not still:   # a twirl when you win
+		var f = clamp((t - mood_t) / 0.8, 0.0, 1.0)
+		tilt += TAU * f * f * (3.0 - 2.0 * f)
+	if mood == "shield" and not still:   # the Heart Shield: rings of pink pulse out from her
+		for j in range(2):
+			var f = clamp((t - mood_t) * 1.2 - j * 0.3, 0.0, 1.0)
+			if f > 0.0 and f < 1.0:
+				draw_arc(c, r + 6 + f * 30.0, 0, TAU, 40, Color(pink, 1.0 - f), 3.0 * (1.0 - f) + 1.0, true)
+	# pom-poms: at her shoulders, thrown up above her head while she cheers
+	var shake = 0.0 if still else sin(t * 22.0) * 4.0 * k
 	for side in [-1, 1]:
-		var pc = c + Vector2(side * (r + 2), r * 0.55 + side * shake)
-		for k in range(10):
-			var ang = TAU * k / 10.0 + t * (1.5 if cheering else 0.0)
-			draw_circle(pc + Vector2(cos(ang), sin(ang)) * 6.0, 5.0, Color("#ffd86b") if k % 2 == 0 else pink)
+		var low = c + Vector2(side * (r + 2), r * 0.55 + 4.0 * sad)
+		var high = c + Vector2(side * (r + 8), -r * 0.75)
+		var up = k if side == -1 else max(k, think)   # thinking, she raises one pom-pom and waves it
+		var pc = low.lerp(high, up) + Vector2(shake * side, -abs(shake) * 0.5)
+		if side == 1 and think > 0.05 and not still:
+			pc += Vector2(sin(t * 8.0) * 5.0 * think, 0)
+		var spin = t * (4.0 * k + 0.4) * side
+		for j in range(12):
+			var ang = TAU * j / 12.0 + spin
+			draw_circle(pc + Vector2(cos(ang), sin(ang)) * 6.5, 5.0, Color("#ffd86b") if j % 2 == 0 else pink)
+		draw_circle(pc, 4.0, Color("#fff2b0"))
+	draw_set_transform(c, tilt, Vector2.ONE)
+	var o = Vector2.ZERO   # her centre, drawn in her own tilted frame
 	# the frame: a soft pink disc with a white rim
-	draw_circle(c, r + 3, Color("#ffe6f2"))
-	draw_circle(c, r, Color("#3a1430"))
-	draw_circle(c + Vector2(0, -r * 0.2), r * 0.85, Color("#5a2048"))
+	draw_circle(o, r + 3, Color("#ffe6f2"))
+	draw_circle(o, r, Color("#3a1430"))
+	draw_circle(o + Vector2(0, -r * 0.2), r * 0.85, Color("#5a2048"))
 	var hair = Color("#f27fb2")
 	var hair_dark = Color("#c95790")
 	var skin = Color("#ffe3d0")
-	var face = c + Vector2(0, r * 0.12)
+	var face = o + Vector2(0, r * 0.12)
 	var fr = r * 0.52
-	# pigtails and the back of her hair
+	# pigtails swing a little behind the beat
+	var swing = 0.0 if still else sin(t * 2.6 - 0.6) * 2.0 + sin(t * 9.0 - 0.8) * 3.0 * k
 	for side in [-1, 1]:
-		draw_circle(face + Vector2(side * fr * 1.25, -fr * 0.35), fr * 0.5, hair_dark)
-		draw_circle(face + Vector2(side * fr * 1.35, -fr * 0.45), fr * 0.42, hair)
+		var tail = face + Vector2(side * fr * 1.3, -fr * 0.4 + swing * side * 0.4)
+		draw_circle(tail + Vector2(side * 1.5, 2), fr * 0.5, hair_dark)
+		draw_circle(tail + Vector2(side * swing * 0.5, 0), fr * 0.42, hair)
 	draw_circle(face + Vector2(0, -fr * 0.18), fr * 1.12, hair_dark)
 	draw_circle(face, fr, skin)
 	# bangs: three scallops over the forehead
-	for k in range(3):
-		draw_circle(face + Vector2((k - 1) * fr * 0.62, -fr * 0.78), fr * 0.46, hair)
+	for j in range(3):
+		draw_circle(face + Vector2((j - 1) * fr * 0.62, -fr * 0.78), fr * 0.46, hair)
 	draw_rect(Rect2(face + Vector2(-fr * 0.95, -fr * 1.2), Vector2(fr * 1.9, fr * 0.45)), hair)
-	# eyes: open with a sparkle, closed for a blink, happy arcs while cheering
-	var blink = fmod(t, 3.7) < 0.12
+	# eyes: open with a sparkle, a blink now and then, and while cheering one happy arc and a wink
+	var blink = not still and fmod(t, 3.7) < 0.12
+	var ink = Color("#3a2440")
 	for side in [-1, 1]:
 		var e = face + Vector2(side * fr * 0.38, fr * 0.05)
-		if cheering:
-			draw_arc(e + Vector2(0, fr * 0.08), fr * 0.17, PI * 1.1, PI * 1.9, 10, Color("#3a2440"), 2.2, true)
+		if sad > 0.05:   # closed, sad little arcs
+			draw_arc(e + Vector2(0, -fr * 0.06), fr * 0.16, PI * 0.15, PI * 0.85, 10, ink, 2.0, true)
+		elif cheering:
+			if side == 1 and k > 0.5:   # the wink
+				draw_line(e + Vector2(-fr * 0.16, fr * 0.02), e + Vector2(fr * 0.16, -fr * 0.04), ink, 2.2, true)
+			else:
+				draw_arc(e + Vector2(0, fr * 0.08), fr * 0.17, PI * 1.1, PI * 1.9, 10, ink, 2.2, true)
 		elif blink:
-			draw_line(e + Vector2(-fr * 0.15, 0), e + Vector2(fr * 0.15, 0), Color("#3a2440"), 2.0, true)
+			draw_line(e + Vector2(-fr * 0.15, 0), e + Vector2(fr * 0.15, 0), ink, 2.0, true)
 		else:
-			draw_set_transform(e, 0.0, Vector2(1.0, 1.3))
-			draw_circle(Vector2.ZERO, fr * 0.15, Color("#3a2440"))
+			var look = Vector2(sin(t * 0.7) * fr * 0.04, 0) if not still else Vector2.ZERO
+			draw_set_transform(c + (e + look).rotated(tilt), tilt, Vector2(1.0, 1.3))
+			draw_circle(Vector2.ZERO, fr * 0.15, ink)
 			draw_circle(Vector2(fr * 0.05, -fr * 0.06), fr * 0.05, Color.WHITE)
-			draw_set_transform(Vector2.ZERO)
-		draw_circle(e + Vector2(side * fr * 0.12, fr * 0.32), fr * 0.13, Color(1.0, 0.45, 0.6, 0.45))   # blush
-	# mouth: a smile, open and happy while cheering
+			draw_set_transform(c, tilt, Vector2.ONE)
+		var blush = 0.45 + 0.3 * k
+		draw_circle(e + Vector2(side * fr * 0.12, fr * 0.32), fr * 0.13, Color(1.0, 0.45, 0.6, blush))
+	# mouth: open and happy while cheering, chatting while a line is up, else a smile
 	var m = face + Vector2(0, fr * 0.48)
-	if cheering:
-		draw_circle(m, fr * 0.14, Color("#c2385f"))
-		draw_rect(Rect2(m - Vector2(fr * 0.16, fr * 0.16), Vector2(fr * 0.32, fr * 0.14)), skin)
+	var talking = not still and said != "" and t - said_at < 1.6 and sin(t * 16.0) > -0.2
+	if sad > 0.05:
+		draw_arc(m + Vector2(0, fr * 0.12), fr * 0.15, PI * 1.2, PI * 1.8, 10, Color("#a03058"), 2.0, true)
+		if not still:   # a tear rolls down
+			var f = fmod((t - mood_t) * 0.8, 1.0)
+			var tp = face + Vector2(-fr * 0.42, fr * 0.2 + f * fr * 0.6)
+			draw_circle(tp, fr * 0.08, Color(0.6, 0.85, 1.0, (1.0 - f) * sad))
+	elif cheering or talking:
+		var open = fr * (0.14 if cheering else 0.09 + 0.04 * sin(t * 16.0))
+		draw_circle(m, open, Color("#c2385f"))
+		draw_rect(Rect2(m - Vector2(fr * 0.18, fr * 0.2), Vector2(fr * 0.36, fr * 0.2)), skin)
 	else:
 		draw_arc(m - Vector2(0, fr * 0.1), fr * 0.17, PI * 0.15, PI * 0.85, 10, Color("#a03058"), 2.0, true)
-	# her heart clip
-	HudWidgets.draw_heart(self, face + Vector2(fr * 0.85, -fr * 0.95), 6.5, Color("#ff3d7f"))
-	draw_arc(c, r + 2, 0, TAU, 40, Color(pink, 0.9), 2.0, true)
+	# her heart clip, which gives a little beat
+	var beat = 1.0 + (0.0 if still else 0.12 * max(0.0, sin(t * 6.0)) * (0.3 + k))
+	HudWidgets.draw_heart(self, face + Vector2(fr * 0.85, -fr * 0.95), 6.5 * beat, Color("#ff3d7f"))
+	draw_arc(o, r + 2, 0, TAU, 40, Color(pink, 0.9), 2.0, true)
+	draw_set_transform(Vector2.ZERO)
+	# thinking: a little gold "!" bobs over her head
+	if think > 0.05:
+		var ex = c + Vector2(r * 0.55, -r - 12 + (0.0 if still else sin(t * 6.0) * 2.0))
+		var gold = Color(UITheme.GOLD_BRIGHT, think)
+		draw_line(ex + Vector2(0, -7), ex + Vector2(0, 2), gold, 3.0, true)
+		draw_circle(ex + Vector2(0, 6), 1.8, gold)
+	# little hearts float up over her while she cheers
+	if cheering and not still:
+		for j in range(3):
+			var f = fmod((t - cheer_t) * 0.9 + j * 0.33, 1.0)
+			var hp = c + Vector2((j - 1) * r * 0.7 + sin(t * 3.0 + j) * 4.0, -r - 4 - f * 26.0)
+			HudWidgets.draw_heart(self, hp, 4.0 + 2.0 * (1.0 - f), Color(pink.lightened(0.2), (1.0 - f) * k))

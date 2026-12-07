@@ -237,3 +237,21 @@ func test_pick_for_me():
 	check(not ui.run.state.has("girlfriend"), "off again: the run plays by the normal numbers")
 	ui.free()
 	completed = true
+
+func test_posy_animations():
+	var posy = preload("res://src/ui/cheerleader.gd").new(null)
+	posy.t = 10.0
+	posy.say("kill")
+	check(posy.mood == "cheer" and posy.cheer_amount() > 0.9, "a kill: she cheers (hop, pom-poms up, wink)")
+	posy.say("hurt")
+	check(posy.mood == "sad" and posy.mood_amount("sad") > 0.9 and posy.cheer_amount() == 0.0, "you get hurt: she droops and sheds a tear")
+	posy.say("shield")
+	check(posy.mood == "shield", "the Heart Shield: rings pulse out")
+	posy.say("win")
+	check(posy.mood == "dance", "a win: she twirls")
+	posy.act("think")
+	check(posy.mood_amount("think") > 0.9, "a hint: head tilt, one pom-pom waving, a '!'")
+	posy.t += 10.0
+	check(posy.mood_amount("think") == 0.0 and posy.cheer_amount() == 0.0, "then back to her idle sway and blinks")
+	posy.free()
+	completed = true

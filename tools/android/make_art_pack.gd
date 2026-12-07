@@ -5,6 +5,21 @@ extends SceneTree
 # res://.godot/imported/, which is all the game needs to load res://art/<kind>/<name> after
 # ProjectSettings.load_resource_pack (src/content/art_pack.gd). Kinds left out (keyword icons by default) stay in the
 # APK. Prints ART_PACK_PICTURES=<n>; exits 1 when nothing was packed or a texture is missing.
+# The packed .import file holds only its [remap] section (2.1): that is all Godot reads to load a picture in an
+# exported game, and the import settings below it were 0.75 kB a picture (6 MB of an 8,301-picture pack).
+const SLIM_DIR = "res://.godot/art_pack_imports"
+
+# The text of an .import file up to its second section: the [remap] block Godot loads the picture by.
+static func slim_import(text: String) -> String:
+	var out = PackedStringArray()
+	var sections = 0
+	for line in text.split("\n"):
+		if line.begins_with("["):
+			sections += 1
+			if sections > 1:
+				break
+		out.append(line)
+	return "\n".join(out).strip_edges() + "\n"
 
 func _init():
 	var args = OS.get_cmdline_user_args()
@@ -21,6 +36,7 @@ func _init():
 		return
 	var n = 0
 	var bad = 0
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SLIM_DIR))
 	var kinds = Array(DirAccess.get_directories_at("res://art"))
 	kinds.sort()
 	for kind in kinds:
@@ -44,7 +60,16 @@ func _init():
 				printerr("not imported: %s/%s" % [dir, f])
 				bad += 1
 				continue
-			pck.add_file(dir.path_join(f), ProjectSettings.globalize_path(dir.path_join(f)))
+			# PCKPacker reads its files at flush(), so the slim copies stay on disk until then.
+			var slim = SLIM_DIR.path_join("%d.import" % n)
+			var fh = FileAccess.open(slim, FileAccess.WRITE)
+			if fh == null:
+				printerr("cannot write " + slim)
+				bad += 1
+				continue
+			fh.store_string(slim_import(FileAccess.get_file_as_string(dir.path_join(f))))
+			fh.close()
+			pck.add_file(dir.path_join(f), ProjectSettings.globalize_path(slim))
 			for t in targets:
 				pck.add_file(t, ProjectSettings.globalize_path(t))
 			n += 1

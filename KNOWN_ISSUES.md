@@ -445,3 +445,10 @@
 - The Hollow Carnival (2026-12-07): sims are 4 games against each base champion (160 games), so a champion's
   number can move by about 5%. Calliope (77%) is high but kept, since player power is never lowered. Balloons and
   Asleep were only played by the AI in sims; nobody has played the set by hand yet.
+
+## 2.1 release (2026-12-07)
+- Phone pictures are a little smaller than in 2.0 (cards 224 px wide, items 240, WebP quality 0.56) to keep the
+  phone art pack under 100 MB with 8,301 pictures. Not yet seen on a real phone; big previews may look a little
+  softer. The PC build keeps the full pictures (its zip grows with every art batch).
+- Still open from 2.0: on a phone with Settings > Display > Screen edge space at Medium or Large the battle page is
+  10 to 26 px taller than the screen (the default fits).

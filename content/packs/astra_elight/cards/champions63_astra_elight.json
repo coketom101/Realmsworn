@@ -1082,17 +1082,24 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "target": "ally_equipped_unit",
+      "target": "ally_unit",
       "effects": [
         {
           "op": "buff",
           "target": "chosen",
-          "power": 2,
+          "power": 1,
           "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_equipped_allies",
+          "power": 1,
+          "health": 0,
           "duration": "permanent"
         }
       ],
-      "text": "Grant an equipped ally +2|+1.",
+      "text": "Grant an ally +1|+1 and your equipped allies +1|+0.",
       "rarity": "common",
       "support_of": "astra_elight:champ_benedikt",
       "art": {

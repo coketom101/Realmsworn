@@ -199,8 +199,9 @@ B.equipment("censer_flail", "Censer Flail", 1, 1, 1, [], "When I attack: Heal yo
 B.unit("armourer_of_the_order", "Armourer of the Order", 3, 2, 4, [], "When you equip an ally, draw 1 (once a round).",
        [ab("ally_equipped", draw(1), per_round=1)], "rare", "a grey-bearded armourer fitting a breastplate on a knight",
        support=True)
-B.spell("temper_the_blade", "Temper the Blade", 1, "burst", "Grant an equipped ally +2|+1.", [perm("chosen", 2, 1)],
-        "common", "a glowing blade plunged hissing into holy water", target="ally_equipped_unit", support=True)
+B.spell("temper_the_blade", "Temper the Blade", 1, "burst", "Grant an ally +1|+1 and your equipped allies +1|+0.",
+        [perm("chosen", 1, 1), perm("all_equipped_allies", 1, 0)],
+        "common", "a glowing blade plunged hissing into holy water", target="ally_unit", support=True)
 B.equipment("heirloom_blade", "Heirloom Blade", 3, 2, 2, [], "When equipped: Grant me +1|+1 for each time equipment has passed on.",
             [ab("on_equip", perm("self", {"min": [C("equipment_passed"), 5]}, {"min": [C("equipment_passed"), 5]}))],
             "rare", "an ancient longsword with a worn leather grip and a golden crossguard", support=True)

@@ -429,7 +429,7 @@ func test_astra_every_champion_has_a_signature_item():
 		prog.profile["constellations"][c] = ids
 		var found = prog.start_bonuses(champ)["items"].filter(func(p): return p.get("card", "") == card and d.items.has(p["item"]) and d.items[p["item"]].get("archetype", "") == "star_signature")
 		check(found.size() == 1, champ + " carries one signature item at 5 stars")
-	check(champs.size() == 18, "all 18 Astralab champions checked (%d)" % champs.size())
+	check(champs.size() == 30, "all 30 Astralab champions checked (%d)" % champs.size())
 	completed = true
 
 # Every Astralab champion's six stars together, through the triggers they listen to: no engine error.
@@ -466,7 +466,7 @@ func test_astra_all_six_stars_run_without_errors():
 		g._resolve_events()
 		g._settle()
 		check(g.error == "", champ + " stars run cleanly (" + g.error + ")")
-	check(champs.size() == 18, "all 18 Astralab champions ran (%d)" % champs.size())
+	check(champs.size() == 30, "all 30 Astralab champions ran (%d)" % champs.size())
 	completed = true
 
 func test_astra_ysgarde_eye_for_an_eye():

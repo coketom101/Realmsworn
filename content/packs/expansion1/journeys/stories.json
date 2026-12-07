@@ -1566,6 +1566,33 @@
           "outro": "Wrack rang it. Every wreck in the sea rose for a moment, and then sank back to sleep."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_thyra",
+      "name": "The Journey of Thyra Glasswinter",
+      "champion": "expansion1:champ_thyra",
+      "story": [
+        {
+          "name": "The Cracked Glacier",
+          "intro": "A glacier in {adventure} has cracked, and something inside it is singing back.",
+          "outro": "It was a giant child, asleep for a thousand years. Thyra sang it back to sleep, very gently."
+        },
+        {
+          "name": "The Ice Thieves",
+          "intro": "Miners in {adventure} are cutting the old ice and selling the giants inside.",
+          "outro": "Thyra woke one of them. The miners have found other work."
+        },
+        {
+          "name": "The Warm Wind",
+          "intro": "A warm wind blows over {adventure}, and the sleeping giants are waking too soon.",
+          "outro": "Thyra stopped the wind with a single long note. The giants turned over and slept on."
+        },
+        {
+          "name": "The Last Burial",
+          "intro": "An army marches on {adventure} to break the Hollow Glacier for good.",
+          "outro": "Hrimgard woke. The army is still there, under the ice, and will be for a very long time."
+        }
+      ]
     }
   ]
 }

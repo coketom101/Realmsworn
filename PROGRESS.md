@@ -3360,6 +3360,23 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   the Champion's Echo card.
 - tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
 - Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
+## Thyra Glasswinter, the ice witch (2026-12-07, thread "Build an original ice-witch champion")
+Thomas asked for a champion in the playstyle of Frostbite control, cheap frozen giants, a colossus and a deck attack that
+wins (inspired by a LoR champion; every card, number, name and picture is our own, no flat copy of any card effect).
+- Expansion 1, Frostmere, tools/champions63/b8_thyra.py (the usual champions63 kit: 3 forms, champion spell Glacier
+  Hymn, 20-card deck, 8 support cards, 2 general cards, stars, signature item, relic Meltwater Phial, both Marks,
+  Sleeper's Cradle item, Journey story). Build with tools/champions63/run_chain.sh.
+- Sleepers: units with Immobile and the stacking pack keyword Thaw (1 melts each Round Start); at the last one they
+  transform into a giant (Glacier Sleeper 2 mana -> 8|8). Melt removes Thaw (Thyra: on every Frostbite). Melted Thaw is
+  Meltwater. Thyra levels when 2 Sleepers wake and raises Hrimgard (Thaw 6) on the board; Hrimgard wakes as a 12|12
+  Overwhelm that buries 1 card from the bottom of the enemy deck per Meltwater, never below 3, and 1 more each Round
+  Start. That levels Thyra to her final form; with both on the board, Round End with 3 or fewer enemy deck cards wins.
+- Thomas's additions (20:57): Rimehide (pack keyword: When I survive damage, +2|+2) on Thyra's forms, her units and the
+  awake giants; Hailfall and Shardstorm deal 1 to all units with op damage `spare_allies` (your own units take none of
+  it but still count as surviving damage, Combat.spared_hit), so they feed Rimehide. Star powers unchanged.
+- Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
+  Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
+  /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.
 
 
 

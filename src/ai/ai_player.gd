@@ -1235,6 +1235,10 @@ func _score_op(c, p, e, target, depth, source):
 				return amt * 0.5 if spec != "chosen" and spec != "self" else -1.0
 			var total = 0.0
 			for h in hits:
+				# spare_allies (Hailfall): own units take none of it; a survival payoff is still worth a little.
+				if e.get("spare_allies", false) and h["u"]["owner"] == p:
+					total += 0.5 * h["share"]
+					continue
 				total += h["share"] * _damage_delta(c, p, h["u"], amt, spec == "chosen")
 			return total + (0.4 * amt if op == "drain" else 0.0)
 		"kill", "obliterate":
@@ -1304,7 +1308,7 @@ func _score_op(c, p, e, target, depth, source):
 			var n = _amount(c, p, e, target)
 			if e.get("side", "enemy") == "enemy":
 				var left = c.players[1 - p]["deck"].size()
-				n = min(n, left)
+				n = min(n, max(0, left - Effects.value(c, e.get("leave", 0), {"player": p, "source": -1})))
 				var mv = 0.5 * n + (3.0 if left <= n + 3 else 0.0)
 				# A deck that will run dry before the game is likely over (from both damage clocks) loses the enemy
 				# the game; its own cards that read the enemy deck (deck-out wins) make every card count.

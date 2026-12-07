@@ -284,11 +284,20 @@ func add_stacks(u, kw, n):
 		u["stacks"] = {}
 	if n > 0:
 		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
-	var v = max(0, int(u["stacks"].get(kw, 0)) + n)
+	var before = int(u["stacks"].get(kw, 0))
+	var v = max(0, before + n)
 	if v == 0:
 		u["stacks"].erase(kw)
 	else:
 		u["stacks"][kw] = v
+	if v < before:
+		# keywords.json "loss_counter": every stack lost counts for the unit's owner (Thaw melting adds Meltwater).
+		var kd = db.keywords.get(kw)
+		if kd != null and kd.get("loss_counter", "") != "":
+			_count(u["owner"], str(kd["loss_counter"]), before - v)
+		# The unit's last stack of a keyword is gone (a Sleeper's last Thaw melts and it wakes).
+		if v == 0:
+			_queue_unit(u, "on_stacks_gone", {"keyword": kw})
 	if n > 0:
 		_count(u["owner"], "stacks_added", n)
 		_broadcast(u["owner"], "ally_gains_stacks", {"event_unit": u["uid"]})
@@ -2426,6 +2435,16 @@ func damage_unit(u, amount, noncombat):
 		_queue_unit(u, "on_survive_damage", info)
 		_broadcast(p, "ally_survives_damage", info)
 	return dealt
+
+# A hit that does no damage but counts as surviving damage (op damage with spare_allies on your own units).
+func spared_hit(u):
+	if u == null or u["doomed"] or health_of(u) <= 0:
+		return
+	var p = u["owner"]
+	_count(p, "allies_survived_damage", 1)
+	var info = {"event_unit": u["uid"], "noncombat": true}
+	_queue_unit(u, "on_survive_damage", info)
+	_broadcast(p, "ally_survives_damage", info)
 
 func damage_nexus(p, amount):
 	var dealt = min(max(0, amount), players[p]["nexus"])

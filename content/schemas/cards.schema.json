@@ -906,6 +906,15 @@
         "wash_up": {
           "type": "boolean"
         },
+        "bottom": {
+          "type": "boolean"
+        },
+        "spare_allies": {
+          "type": "boolean"
+        },
+        "leave": {
+          "$ref": "#/$defs/value"
+        },
         "everywhere": {
           "type": "boolean"
         },
@@ -1219,6 +1228,7 @@
             "ally_gains_stacks",
             "ally_grafted",
             "ally_recurs",
+            "on_stacks_gone",
             "on_struck",
             "ally_honed",
             "talisman_rolled",

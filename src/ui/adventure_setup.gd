@@ -229,7 +229,10 @@ func _champion_column(cols, id):
 	lrow.add_theme_constant_override("separation", 10)
 	v.add_child(lrow)
 	UITheme.heading(ui._add_label(lrow, "LEVEL %d" % prog().level(id), 14), 14, Color.WHITE, 2, 800)
-	lrow.add_child(menus.get_script().StarRow.make(prog().stars(id), 6))
+	var badge = menus.prestige_badge(id, 26.0)
+	if badge != null:
+		lrow.add_child(badge)
+	lrow.add_child(menus.get_script().StarRow.for_champion(prog(), id))
 	if plan.get("second", "") != "" and db().champions.has(plan["second"]):
 		var duo = ui._add_label(v, "WITH " + str(db().champions[plan["second"]]["name"]).to_upper(), 12)
 		UITheme.heading(duo, 12, UITheme.GOLD_BRIGHT, 1, 700)
@@ -612,6 +615,8 @@ func _journey_champion_card(slot, champ):
 	slot.add_child(holder)
 	# the same portrait as the adventure champion choice; the full card opens with the card view
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
+	menus.prestige_portrait(w, champ)
 	w.name = "JourneyPick_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])
 	w.pressed.connect(open_champion.bind(champ, "journeys"))

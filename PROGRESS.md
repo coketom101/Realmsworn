@@ -3242,3 +3242,6 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 2 in the same PR: prestige adventures (setup dial, AdventureRun.PRESTIGE_ENEMY, prestige_enemy_powers, rewards
   x reward_mult, Nightmare nova), sim args prestige=/champ_tier=/adv_tier=. First sims in the design doc.
 - Tests: tests/suites/prestige.gd (13), tests/test_prestige_rules.py. Next: full tier sims after the star rewrite, then the look.
+- Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
+  constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
+  frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).

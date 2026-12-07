@@ -6,6 +6,8 @@ extends Button
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const PrestigeLook = preload("res://src/ui/prestige_look.gd")
+const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const SIZE = Vector2(132, 184)
 const STAR_MAX = 6
 
@@ -16,6 +18,7 @@ var stars = 0
 var locked = false
 var region_colour = UITheme.GOLD
 var region = ""   # the champion's region: its crest sits top right and its colour edges the frame
+var prestige_tier = 0   # after a prestige: pips in the tier's colours, a tier frame and the region-crest badge
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
 func setup(name_text, picture, level_value, star_count, is_locked, colour = UITheme.GOLD) -> Button:
@@ -40,6 +43,17 @@ func with_region(region_name) -> Button:
 	region = str(region_name)
 	if region != "":
 		region_colour = RegionIcon.colour(region)
+# Prestige (2026-12-07): lit = main stars lit again at this tier; the badge is the region crest in the tier colour.
+func set_prestige(tier: int, lit: int, region_name: String) -> Button:
+	prestige_tier = int(tier)
+	if prestige_tier <= 0:
+		return self
+	stars = clamp(int(lit), 0, STAR_MAX)
+	var b = PrestigeBadge.make(prestige_tier, region_name, 30.0)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.position = Vector2(SIZE.x - 3 - 32, SIZE.y - 3 - 30 - 32)
+	add_child(b)
+	queue_redraw()
 	return self
 
 # The part of a picture that holds a face: a square from the upper middle (pictures are portrait-shaped cards).
@@ -93,6 +107,11 @@ func _draw():
 	# the region's crest, under the star pips on the right
 	if region != "":
 		RegionIcon.draw_crest(self, Vector2(inner.end.x - 13, inner.position.y + 32), 10.5, region)
+		if prestige_tier > 0:
+			var pc = PrestigeLook.colour(prestige_tier if i < stars else prestige_tier - 1)
+			_star(c, 5.2, pc if i < stars else pc.darkened(0.4))
+		else:
+			_star(c, 5.2, UITheme.GOLD_BRIGHT if i < stars else Color(1, 1, 1, 0.18))
 	# level badge, or a lock
 	var bc = Vector2(inner.position.x + 17, inner.end.y - 46)
 	draw_circle(bc, 15, Color("#070a1a"))
@@ -108,7 +127,11 @@ func _draw():
 		var lw = lf.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		draw_string(lf, bc + Vector2(-lw / 2, 5), lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 	# frame
-	draw_rect(r.grow(-1), Color(UITheme.GOLD_BRIGHT, 0.95) if hot else Color(region_colour, 0.35 if locked else 0.75), false, 2.0 if hot else 1.5)
+	if prestige_tier > 0 and not hot:   # the tier's colour round the frame, with its glow
+		draw_rect(r.grow(-3), Color(PrestigeLook.glow(prestige_tier), 0.55), false, 3.0)
+		draw_rect(r.grow(-1), PrestigeLook.colour(prestige_tier), false, 2.2)
+	else:
+		draw_rect(r.grow(-1), Color(UITheme.GOLD_BRIGHT, 0.95) if hot else Color(region_colour, 0.35 if locked else 0.75), false, 2.0 if hot else 1.5)
 	if hot:
 		draw_rect(r.grow(-4), Color(UITheme.GOLD, 0.35), false, 1.0)
 

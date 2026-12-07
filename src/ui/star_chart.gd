@@ -8,6 +8,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
+const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 
 const MIN_SIZE = Vector2(640, 500)
 const PHONE_MIN_SIZE = Vector2(520, 360)   # the phone layout: its page is 600 px tall
@@ -29,6 +30,8 @@ var points = {}       # node id -> centre (local), from the last layout
 var plan = {}
 var _tex = null       # held here: the shared picture cache may drop it while this chart still draws it
 var _dust = []        # [position share, radius, alpha]: a few fixed faint stars in the sky
+var tiers = {}        # node id -> prestige tier its power plays at (rings round the stars); empty = no prestige
+var champ_tier = 0    # the champion's prestige tier (portrait ring, pips, tier name under the stars)
 
 func setup(node_list, node_states, picture, name_text, lit, most = 6) -> Control:
 	nodes = node_list
@@ -48,6 +51,21 @@ func setup(node_list, node_states, picture, name_text, lit, most = 6) -> Control
 		_dust.append([Vector2(rng.randf(), rng.randf()), rng.randf_range(0.6, 1.6), rng.randf_range(0.15, 0.5)])
 	resized.connect(_place)
 	return self
+
+# Prestige look (2026-12-07): each star gets the ring of the tier its power plays at, the portrait and pips the
+# champion's tier. lit_stars then counts the stars lit at this tier; the others shine in the tier below.
+func set_prestige(node_tiers: Dictionary, tier: int) -> Control:
+	tiers = node_tiers
+	champ_tier = int(tier)
+	queue_redraw()
+	return self
+
+# Where a star's orb is drawn now (phones may pull a button in from its plan point).
+func orb_point(id) -> Vector2:
+	var b = buttons.get(id)
+	if b != null and is_instance_valid(b):
+		return b.position + b.center()
+	return points.get(id, Vector2.ZERO)
 
 func add_star(id, b):
 	buttons[id] = b
@@ -164,6 +182,11 @@ func _draw():
 				draw_dashed_line(a, b, Color(UITheme.GOLD_BRIGHT, 0.75), 2.0, 8.0, true, true)
 			else:
 				draw_dashed_line(a, b, Color(0.5, 0.58, 0.9, 0.5), 1.4, 6.0, true, true)
+	for n in nodes:   # prestige rings, under the orbs (the buttons draw over the chart)
+		var t = int(tiers.get(n["id"], 0))
+		if t > 0 and points.has(n["id"]):
+			var r = STAR_R if str(n.get("kind", "")) == "star" else BONUS_R
+			PrestigeLook.draw_ring(self, orb_point(n["id"]), r + 5.0, t)
 	_draw_portrait(plan["portrait"])
 	_draw_plate(plan["plate"])
 
@@ -214,6 +237,17 @@ func _draw_portrait(rect: Rect2):
 	var outer = _oval(rect, 6)
 	outer.append(outer[0])
 	draw_polyline(outer, Color(UITheme.GOLD, 0.35), 1.0, true)
+	if champ_tier > 0:   # the champion's prestige: its tier colour round the portrait, glow first
+		var col = PrestigeLook.colour(champ_tier)
+		for i in range(4):
+			var g = _oval(rect, 8 + i * 2)
+			g.append(g[0])
+			draw_polyline(g, Color(PrestigeLook.glow(champ_tier), 0.3 - i * 0.06), 3.0, true)
+		draw_polyline(ring, col, 3.4 if champ_tier >= 3 else 2.8, true)
+		if champ_tier >= 3:
+			var o2 = _oval(rect, 5)
+			o2.append(o2[0])
+			draw_polyline(o2, Color(col, 0.8), 1.4, true)
 
 func _draw_plate(rect: Rect2):
 	var font = UITheme.display(700, 2)
@@ -231,13 +265,20 @@ func _draw_plate(rect: Rect2):
 	var x0 = rect.get_center().x - (star_max - 1) * gap / 2.0
 	for i in range(star_max):
 		var pc = Vector2(x0 + i * gap, rect.position.y + 32)
-		var star = PackedVector2Array()
-		for k in range(11):
-			var rad = pip if k % 2 == 0 else pip * 0.45
-			var ang = -PI / 2 + TAU * k / 10.0
-			star.append(pc + Vector2(cos(ang), sin(ang)) * rad)
-		if i < lit_stars:
+		var star = PrestigeLook.star_points(pc, pip)
+		if champ_tier > 0:   # after a prestige: this tier's colour for stars lit again, the tier below for the rest
+			draw_colored_polygon(star, PrestigeLook.colour(champ_tier if i < lit_stars else champ_tier - 1).darkened(0.0 if i < lit_stars else 0.35))
+			if i < lit_stars and champ_tier >= 2:
+				draw_polyline(star, Color(1, 1, 1, 0.7), 1.0, true)
+		elif i < lit_stars:
 			draw_colored_polygon(star, UITheme.GOLD_BRIGHT)
 		else:
 			draw_colored_polygon(star, Color(0.1, 0.12, 0.25, 0.9))
 			draw_polyline(star, Color(UITheme.GOLD, 0.5), 1.0, true)
+	if champ_tier > 0:   # the tier's name under the pips
+		var tname = PrestigeLook.label(champ_tier) + " PRESTIGE"
+		var tfs = 12
+		var tw = font.get_string_size(tname, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs).x
+		var tat = Vector2(rect.get_center().x - tw / 2.0, rect.position.y + 54)
+		draw_string_outline(font, tat, tname, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs, 3, Color(0, 0, 0, 0.85))
+		draw_string(font, tat, tname, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs, PrestigeLook.colour(champ_tier))

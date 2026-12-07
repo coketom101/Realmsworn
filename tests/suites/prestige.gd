@@ -7,6 +7,7 @@ const Progression = preload("res://src/progression/progression.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
+const PrestigeBadgeScript = preload("res://src/ui/prestige_badge.gd")
 const ADV = "base:adv_ashen_road"
 const VEYRA = "base:champ_veyra"
 const CONST = "base:const_veyra"
@@ -278,4 +279,56 @@ func test_setup_page_dial_starts_a_prestige_run():
 	ui.menus.setup.embark()
 	check(ui.run != null and ui.run.prestige_tier() == 2, "EMBARK starts a Silver prestige run")
 	ui.abandon_run()
+	completed = true
+
+# Part 3, the look: the constellation page offers PRESTIGE once every star is lit, asks first, then shows the tier
+# (rings on stars, tier colours on the star rows, the region-crest badge on portraits and the champion page).
+func test_constellation_page_prestige_button_and_look():
+	var ui = make_ui(62)
+	ui.saves.save("prestige_look", ui.saves.new_profile("prestige_look"))
+	ui.use_profile("prestige_look")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.menus.show_constellation(VEYRA)
+	check(_named(ui.screen_root, "PrestigeButton") == null, "no Prestige button while stars are dark")
+	var ids = []
+	for n in ui.db.constellations[CONST]["nodes"]:
+		ids.append(n["id"])
+	ui.profile["constellations"][CONST] = ids
+	ui.menus.show_constellation(VEYRA)
+	var b = _named(ui.screen_root, "PrestigeButton")
+	check(b != null and not b.disabled, "every star lit: PRESTIGE is offered")
+	ui.menus.open_prestige_confirm(VEYRA)
+	check(_named(ui.screen_root, "PrestigeConfirm") != null, "it asks first")
+	check(ui.menus.prog().prestige_tier(VEYRA) == 0, "nothing happens before the answer")
+	_named(ui.screen_root, "PrestigeGo").pressed.emit()
+	check(ui.menus.prog().prestige_tier(VEYRA) == 1, "PRESTIGE moves the champion to Bronze")
+	check(int(ui.saves.load_profile("prestige_look").get("prestige", {}).get(VEYRA, {}).get("tier", 0)) == 1, "and saves it")
+	var chart = _named(ui.screen_root, "StarChart")
+	check(chart != null and chart.champ_tier == 1 and int(chart.tiers.get("s1", -1)) == 0, "the chart shows Bronze; unbought stars play at Normal")
+	var badge = _named(ui.screen_root, "PrestigeButton")
+	check(badge != null and badge.disabled and badge.text.begins_with("BRONZE"), "the button turns into the tier badge")
+	check(ui.menus._star_text(CONST, ui.menus.prog().const_node(CONST, "s2")).contains("Until you light it again"), "star words say which tier plays now")
+	check(ui.menus._star_text(CONST, ui.menus.prog().const_node(CONST, "s1")).contains("Cost: 15 "), "star costs show the tier price")
+	ui.profile["currencies"]["fragments:" + VEYRA] = 1000
+	ui.menus._unlock_star(VEYRA, CONST, "s1")
+	chart = _named(ui.screen_root, "StarChart")
+	check(int(chart.tiers.get("s1", -1)) == 1 and chart.lit_stars == 1, "the bought star wears the Bronze ring and lights a Bronze pip")
+	ui.menus.show_champions(VEYRA)
+	var row = _named(ui.screen_root, "PrestigeStars")
+	check(row != null and row.tier == 1 and row.filled == 1, "the champion page star row counts Bronze stars")
+	check(_named(ui.screen_root, "PrestigeBadge") != null, "and shows the prestige badge")
+	completed = true
+
+func test_badge_without_a_crest_still_draws():
+	var b = PrestigeBadgeScript.make(3, "No Such Region", 28.0)
+	check(b.tier == 3 and not b.has_crest(), "a region without a crest gets the drawn shield")
+	b.free()
+	completed = true
+
+func test_tier_words_keep_numbers_that_stay():
+	var d = fresh()
+	check(Prestige.materialize(d, "base:star_veyra_1^4"), "Diamond Red Oath builds")
+	var text = str(d.powers["base:star_veyra_1^4"]["text"])
+	check(text.contains("Deal 1 to all allies"), "damage to your own side keeps its number in the words: " + text)
+	check(text.contains("1 -> 6"), "and a line says what grows")
 	completed = true

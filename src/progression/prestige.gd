@@ -290,6 +290,9 @@ static func _scale(x, mult, extra, changes):
 			if n != int(v):
 				changes.append([abs(int(v)), abs(n)])
 			d[k] = n
+		elif fields.has(k) and typeof(v) in [TYPE_INT, TYPE_FLOAT]:
+			changes.append([abs(int(v)), abs(int(v))])   # a number that stays (it would hurt you): the words keep it
+			d[k] = v
 		elif fields.has(k) and typeof(v) == TYPE_DICTIONARY and _helps(x, k, 1) and mult > 1.0:
 			d[k] = {"mul": [v.duplicate(true), int(round(mult))]}
 		else:
@@ -325,21 +328,29 @@ static func slot_extras(slot, tier, champ_card = "", level_form = "") -> Diction
 
 # The rules text with the tier's numbers in place (like a relic rank) and how often it goes off.
 static func _tier_text(text, changes, fires, tier) -> String:
-	var out = _rewrite_numbers(str(text), changes)
+	var out = _rewrite_numbers(str(text), changes, tier)
 	var times = {2: "twice", 3: "three times"}
 	if fires > 1:
 		out += "\n%s: goes off %s." % [tier_name(tier), times.get(fires, "%d times" % fires)]
 	return out
 
-static func _rewrite_numbers(text, changes) -> String:
+# Puts the tier's numbers into the words. When one number in the words stands for both a value that grows and one
+# that stays (Veyra's "Deal 1 to all allies, then grant them +1|+0"), or a number is not in the words, the words stay
+# and a line lists what grows.
+static func _rewrite_numbers(text, changes, tier = 0) -> String:
 	var map = {}
 	var clash = false
+	var stays = {}
 	for pair in changes:
 		if pair[0] == pair[1]:
+			stays[pair[0]] = true
 			continue
 		if map.has(pair[0]) and map[pair[0]] != pair[1]:
 			clash = true
 		map[pair[0]] = pair[1]
+	for old in map:
+		if stays.has(old):
+			clash = true
 	if map.is_empty():
 		return text
 	var re = RegEx.new()
@@ -355,7 +366,8 @@ static func _rewrite_numbers(text, changes) -> String:
 		var bits = []
 		for old in map:
 			bits.append("%d -> %d" % [old, map[old]])
-		return text + "\nPrestige numbers: " + ", ".join(PackedStringArray(bits)) + "."
+		var head = (tier_name(tier) + ":") if int(tier) > 0 else "Prestige:"
+		return text + "\n%s the numbers that help you grow (%s); numbers that hit your own side stay." % [head, ", ".join(PackedStringArray(bits))]
 	var out = ""
 	var last = 0
 	for m in re.search_all(text):

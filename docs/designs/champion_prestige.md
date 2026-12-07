@@ -43,7 +43,22 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
   Bronze champion in Bronze 14/16, fresh prestige (Normal stars) in Bronze 5/16, Diamond in Diamond 11/16. Full
   roster sims and tuning wait for the star uniqueness rewrite (target: own tier ~60%, fresh prestige ~30%).
 
+## The look (built, part 3)
+- src/ui/prestige_look.gd: tier colours and draw_ring (Bronze copper rim, Silver bright rim with a glint, Gold
+  doubled rim with a shine arc, Diamond faceted ice rim with sparkles), all drawn in code, no art.
+- Constellation page: every star and bonus star wears the ring of the tier its power plays at (StarChart.set_prestige,
+  node tiers from Progression.node_tier); the portrait gets the tier ring; the plate pips show stars lit again in the
+  tier colour (the rest in the tier below's) and "<TIER> PRESTIGE" under them. Star words show the tier version and
+  which tier plays until it is lit again; costs come from Progression.node_cost.
+- PRESTIGE button over the star details once every star and bonus star is lit (then a disabled tier badge that
+  says what is left); PrestigeConfirm (PrestigeGo / PrestigeCancel) explains the next tier before anything happens.
+- Badges (Thomas, 2026-12-07: region icon recoloured): src/ui/prestige_badge.gd draws the champion's region crest
+  (src/ui/region_icon.gd, loaded by path, so it lights up when the region crests merge) in the tier colour with a
+  shader, inside the tier ring; a drawn shield stands in without a crest. On the champion page, the setup page, the
+  champion choice portraits (with tier frame and tier pips) and the Journey picks. Star rows: StarRow.for_champion.
+- Tier words: a number that both grows and stays in the same text (Veyra's "Deal 1 to all allies, then grant them
+  +1|+0") is never rewritten; a line lists what grows instead.
+- Screens: tools/prestige_shot.gd <stars|confirm|champion|choice> <out.png> tier=N lit=N [phone 2400 1080].
+
 ## Still to build
-- Look: copper, silver, gold (shine) and diamond (prismatic) rings drawn in code on star, bonus star and Mark
-  icons; Prestige panel; tier badges on portraits, adventure tiles and the battle name plate. Badges (Thomas,
-  2026-12-07): the champion's own region crest (src/ui/region_icon.gd, region icons thread) recoloured per tier.
+- Badges on the adventure title bar and the battle name plate.

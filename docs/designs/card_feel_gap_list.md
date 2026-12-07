@@ -30,11 +30,13 @@ they are dragged, expensive units hit the board much harder than cheap ones, cha
 | Dragged card is stiff | Done: swings the way it is pulled and settles when the pointer stops; picked up at 1.06x with a high shadow | aim_layer.gd _swing |
 | Big spells look like small ones | Done: 5+ mana spells swell bigger and darken the table; 7+ also boom, ring of light and a shake | CardWeight.heavy_cast |
 | Big hitters strike like small ones | Done: Power 6+ attackers swell and drive in harder, the table jolts as the blow lands | BattleFx._lunge power, HEAVY_BLOW |
+| Enemy colossal cards appear like small ones | Done: heavy/colossal enemy plays are held up longer in the middle (REVEAL_HANG), swell, the table darkens; colossal ones land the reveal with a shockwave, quake and thud | BattleFx._show_reveal, reveal_lead |
+| Drag source leaves no trace | Done: a greyed place stays in the hand where the card was until it is let go | aim_layer.gd HandGap |
+| Drawing a champion is like any draw | Done: champions and legendary cards flare gold (burst + rays behind them) as they land in the hand; the deck tips as its top card leaves | BattleFx._draw_flare, _deal_kick |
+| Resting units are frozen | Done: back-row units breathe (clock-driven scale, heavier slower and deeper; frame times unchanged) | CardWeight.breathe |
+| Level-up rays appeared before their moment | Fixed (set_parallel right after tween_interval) | BattleFx._rays |
 
-## Still open (next)
+## Still open
 
-- Enemy plays: the reveal could hold a colossal card a moment longer before it slams down.
-- Drag source: astralab greys out the place the dragged card left in the hand; ours moves the card itself.
-- Card draw: a champion or legendary drawn could flare gold as it lands in the hand.
-- Board units idle: a slow breathing glow or bob on resting units (astralab bobs its decks).
 - Nothing felt on a real phone yet (the tilt needs a hold on touch; the shadows are drawn, not shaders).
+- Waiting on Thomas's view of the clips before tuning numbers further.

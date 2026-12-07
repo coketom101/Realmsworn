@@ -596,6 +596,11 @@ MARKS += [mark(c.cid, c.mark3[0], c.mark3[1], c.mark3[2], *c.mark3[3]) for c in 
 import kits  # noqa: E402
 
 KITS = kits.by_champion()
+# Kits that name their own 3-star Mark (tools/kits/worlds2.py) bring the row here too.
+_HAS3 = {m["champion"] for m in MARKS if int(m.get("stars", STARS)) < 6}
+for _cid, _k in KITS.items():
+    if _cid not in _HAS3 and _k.get("mark3_meta"):
+        MARKS.append(mark(_cid, _k["mark3_meta"][0], _k["mark3_meta"][1], _k["mark3"][0], *_k["mark3"][1]))
 for _m in MARKS:
     _k = KITS.get(_m["champion"])
     if _k and int(_m.get("stars", STARS)) < 6:

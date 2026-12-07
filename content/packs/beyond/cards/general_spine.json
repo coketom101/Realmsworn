@@ -1,0 +1,505 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "beyond:wandering_hillfolk",
+   "name": "Wandering Hillfolk",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "beyond:trample"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:moss_sleeper",
+   "name": "Moss Sleeper",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 5,
+   "keywords": [
+    "beyond:dormant"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:boulder_lobber",
+   "name": "Boulder Lobber",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "beyond:hurl"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:stoneborn_calf",
+   "name": "Stoneborn Calf",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:titanborn"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:living_rockpile",
+   "name": "Living Rockpile",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "beyond:splinter"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:thunder_yak",
+   "name": "Thunder Yak",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:footfall"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:magma_whelp",
+   "name": "Magma Whelp",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "beyond:roar"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to the weakest enemy.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:young_sprout_giant",
+   "name": "Sapling Giant",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "beyond:growth_spurt"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:growth_spurt"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies with Growth Spurt +1|+0.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:cave_mouth",
+   "name": "Cave Mouth",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "beyond:engulf"
+   ],
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:titan_mason",
+   "name": "Titan Mason",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:assemble"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "smith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:ridgeback_titan",
+   "name": "Ridgeback Titan",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "beyond:titanborn",
+    "tough"
+   ],
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:worldspine_behemoth",
+   "name": "Worldspine Behemoth",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 9,
+   "keywords": [
+    "beyond:footfall",
+    "overwhelm",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Titans +2|+2.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:titan_bones",
+   "name": "Titan Bones",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Titans +1|+0 this round.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rock_skin",
+   "name": "Rock Skin",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "tough",
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally +1|+2 and Tough this round.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:mountain_toss",
+   "name": "Mountain Toss",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "add_counter",
+     "counter": "hurls",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 3 to an enemy. Count a Hurl.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:ground_quake",
+   "name": "Ground Quake",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    },
+    {
+     "op": "stun",
+     "target": "strongest_enemy"
+    }
+   ],
+   "text": "Deal 2 to all enemies. Stun the strongest enemy.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:the_titans_rise",
+   "name": "The Titans Rise",
+   "type": "spell",
+   "cost": 7,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:spine_titan"
+    },
+    {
+     "op": "summon",
+     "card": "beyond:stone_colossus"
+    }
+   ],
+   "text": "Summon a Spine Titan and a Stone Colossus.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:pass_warden",
+   "name": "Pass Warden",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal your Nexus 2 and grant your Titans +0|+1.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "acolyte"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  }
+ ]
+}

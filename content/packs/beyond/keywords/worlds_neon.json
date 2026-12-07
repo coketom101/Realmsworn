@@ -1,0 +1,367 @@
+{
+ "schema_version": 1,
+ "keywords": [
+  {
+   "id": "beyond:hacked",
+   "name": "Hacked",
+   "text": "I can't block this round.",
+   "abilities": [],
+   "harmful": true
+  },
+  {
+   "id": "beyond:backdoor",
+   "name": "Backdoor",
+   "text": "When I attack, Hack the strongest enemy (it can't block this round).",
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:overclock",
+   "name": "Overclock",
+   "text": "When I attack, I get +2|+0 this round and take 1 damage.",
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "overclocks",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:sync",
+   "name": "Sync",
+   "text": "Round Start: I copy the Power, Health and keywords of your strongest other Sync ally when they're higher than mine.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "mirror_strongest",
+       "target": "self",
+       "with_keyword": "beyond:sync"
+      },
+      {
+       "op": "add_counter",
+       "counter": "syncs",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:install",
+   "name": "Install",
+   "text": "When summoned: Install (the costliest unit in your hand gets a random piece of Cyberware: Chrome Arm, Dermal Plating, Reflex Wiring or Optic Suite).",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:patch",
+   "name": "Patch",
+   "text": "Round Start: I upgrade to my next model.",
+   "abilities": []
+  },
+  {
+   "id": "beyond:launch",
+   "name": "Launch",
+   "text": "When summoned: Summon a Courier Bot Mk I.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:courier_bot_1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:uplink",
+   "name": "Uplink",
+   "text": "Round Start: I get +1|+0 this round for each other Drone ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": {
+        "sub": [
+         {
+          "subtype_count": "drone"
+         },
+         1
+        ]
+       },
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:getaway",
+   "name": "Getaway",
+   "text": "When I strike the enemy Nexus, I go back to your hand and cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "self"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "getaways",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:hype",
+   "name": "Hype",
+   "text": "Stacking. When you play a card, I gain 1 Hype. At 4 Hype I spend them all: your allies get +1|+1.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "beyond:hype",
+       "amount": 1
+      },
+      {
+       "op": "spend_stacks",
+       "target": "self",
+       "keyword": "beyond:hype",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent"
+        },
+        {
+         "op": "add_counter",
+         "counter": "shows",
+         "amount": 1
+        }
+       ],
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "stacks": "beyond:hype"
+         },
+         "op": ">=",
+         "right": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "stacking": true
+  },
+  {
+   "id": "beyond:sentry",
+   "name": "Sentry",
+   "text": "When your opponent plays a unit, I deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "shots",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:virus",
+   "name": "Virus",
+   "text": "Round End: I get -1|-0 for good, then my weakest other ally catches Virus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_other_ally",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "infections",
+       "amount": 1,
+       "side": "enemy"
+      }
+     ]
+    }
+   ],
+   "harmful": true
+  },
+  {
+   "id": "beyond:payload",
+   "name": "Payload",
+   "text": "When summoned: Give the strongest enemy Virus (Round End: it gets -1|-0 for good and spreads to its weakest other ally).",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "infections",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

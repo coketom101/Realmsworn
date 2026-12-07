@@ -124,6 +124,42 @@
         "The Drake Clans"
       ],
       "text": "Coins, cups and crowns from a dragon's hoard."
+    },
+    {
+      "id": "cyborg",
+      "name": "Cyborg",
+      "plural": "Cyborgs",
+      "regions": [
+        "Neon Verge"
+      ],
+      "text": "Street fighters and mercenaries more chrome than flesh."
+    },
+    {
+      "id": "netrunner",
+      "name": "Netrunner",
+      "plural": "Netrunners",
+      "regions": [
+        "Neon Verge"
+      ],
+      "text": "Hackers who walk through the city's locked doors."
+    },
+    {
+      "id": "synth",
+      "name": "Synth",
+      "plural": "Synths",
+      "regions": [
+        "Neon Verge"
+      ],
+      "text": "Androids, holograms and runaway minds of the megacity."
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "plural": "Titans",
+      "regions": [
+        "The Worldspine"
+      ],
+      "text": "Colossal primordial giants whose bodies are the mountains."
     }
   ]
 }

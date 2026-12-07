@@ -127,6 +127,9 @@ BEYOND = {
     "hekau": ("control", ["engine", "defence"], "expert"), "ourin": ("midrange", ["growth", "removal"], "intermediate"),
     "abaket": ("aggro", ["removal", "swarm"], "beginner"),
 }
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402  second-wave Worlds Beyond sets
+BEYOND.update({cid.split("champ_", 1)[1]: tuple(p) for cid, p in _worlds2.table("profile").items()})
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)
     THEMES["beyond:champ_" + _key] = _themes

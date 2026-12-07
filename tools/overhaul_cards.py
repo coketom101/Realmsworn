@@ -26,12 +26,14 @@ THEMED_FILE = {
     "The Starfall": "starfall", "The Moonward Isles": "moonward", "Hikari Academy": "hikari",
     "The Ashfall Frontier": "ashfall", "The Gaslit Veil": "gaslit", "The Gilded Necropolis": "necropolis",
     "Reign of Torment": "astra_torment", "Order of the Eternal Light": "astra_elight", "The Final Revelation": "astra_rev",
+    "Neon Verge": "neon", "The Worldspine": "spine",
 }
 HUES = {
     "Crimson Reach": 355, "Iron Dominion": 30, "Frostmere": 200, "Gearhaven": 45, "Cinderholt": 18, "Hollowfen": 275,
     "Saltspire": 190, "Starweald": 245, "Thornwild": 105, "The Starfall": 170, "The Moonward Isles": 330,
     "Hikari Academy": 300, "The Ashfall Frontier": 25, "The Gaslit Veil": 260, "The Gilded Necropolis": 42,
-    "Reign of Torment": 340, "Order of the Eternal Light": 48, "The Final Revelation": 230, None: 40,
+    "Reign of Torment": 340, "Order of the Eternal Light": 48, "The Final Revelation": 230, "Neon Verge": 290,
+    "The Worldspine": 95, None: 40,
 }
 
 

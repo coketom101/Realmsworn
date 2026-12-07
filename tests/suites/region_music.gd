@@ -5,7 +5,7 @@ const MusicLibrary = preload("res://src/content/music_library.gd")
 const Validator = preload("res://src/content/validator.gd")
 
 const BASE_REGIONS = ["Crimson Reach", "Iron Dominion", "Frostmere", "Gearhaven", "Cinderholt", "Hollowfen", "Saltspire", "Starweald", "Thornwild"]
-const BEYOND_SETS = ["The Starfall", "The Moonward Isles", "Hikari Academy", "The Ashfall Frontier", "The Gaslit Veil", "The Gilded Necropolis"]
+const BEYOND_SETS = ["The Starfall", "The Moonward Isles", "Hikari Academy", "The Ashfall Frontier", "The Gaslit Veil", "The Gilded Necropolis", "Neon Verge", "The Worldspine"]
 
 func test_every_region_has_map_music():
 	var lib = MusicLibrary.new(db)

@@ -1,0 +1,899 @@
+{
+ "schema_version": 1,
+ "relics": [
+  {
+   "id": "beyond:relic_ghost_sim",
+   "name": "Ghost SIM Card",
+   "rarity": "epic",
+   "champion": "beyond:champ_juno",
+   "text": "Juno only. Round Start: Hack the strongest enemy and grant your strongest ally +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_chrome_knuckles",
+   "name": "Chrome Gauntlets",
+   "rarity": "epic",
+   "champion": "beyond:champ_brakka",
+   "text": "Brakka only. Round Start: Heal all allies 1. Your allies with Overclock get +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:overclock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_mirror_chip",
+   "name": "Mirror Chip",
+   "rarity": "epic",
+   "champion": "beyond:champ_nyx",
+   "text": "Nyx-7 only. When you summon an ally, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_bone_saw",
+   "name": "Chrome Bone Saw",
+   "rarity": "epic",
+   "champion": "beyond:champ_ines",
+   "text": "Ines only. When you summon an ally that costs 3 or more, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_golden_keycard",
+   "name": "Golden Keycard",
+   "rarity": "epic",
+   "champion": "beyond:champ_halden",
+   "text": "Halden only. Round Start: Grant your Constructs +1|+0 this round and heal them 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_subtype": "construct"
+      },
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1,
+       "with_subtype": "construct"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_drone_remote",
+   "name": "Drone Remote",
+   "rarity": "epic",
+   "champion": "beyond:champ_ozzie",
+   "text": "Ozzie only. When you summon a Drone, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_neon_keychain",
+   "name": "Neon Keychain",
+   "rarity": "epic",
+   "champion": "beyond:champ_kaz",
+   "text": "Kaz only. When an ally strikes the enemy Nexus, the newest card in your hand costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_holo_mic",
+   "name": "Golden Holo-Mic",
+   "rarity": "epic",
+   "champion": "beyond:champ_lumen",
+   "text": "Lumen only. Round End: Give your weakest ally 2 Hype and +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_ally",
+       "keyword": "beyond:hype",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_override_key",
+   "name": "Security Override Key",
+   "rarity": "epic",
+   "champion": "beyond:champ_warden",
+   "text": "Warden-77 only. When your opponent plays a unit, grant your weakest ally +0|+1.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_thumb_drive",
+   "name": "Cracked Thumb Drive",
+   "rarity": "epic",
+   "champion": "beyond:champ_sev",
+   "text": "Sev only. When you cast a spell, give a random enemy Virus.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "infections",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_neon_sign",
+   "name": "Flickering Neon Sign",
+   "rarity": "common",
+   "archetype": "assault",
+   "universal": true,
+   "text": "Round Start: Grant your strongest ally +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_burner_phone",
+   "name": "Burner Phone",
+   "rarity": "common",
+   "archetype": "lockdown",
+   "universal": true,
+   "text": "Game Start: Create a Zero-Day in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:zero_day"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_spare_chrome",
+   "name": "Spare Chrome",
+   "rarity": "common",
+   "archetype": "empower",
+   "universal": true,
+   "text": "When you summon a champion, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_cyberdeck",
+   "name": "Battered Cyberdeck",
+   "rarity": "rare",
+   "archetype": "lockdown",
+   "universal": true,
+   "text": "Round Start: Hack the weakest enemy and deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:backdoor",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_coolant_flask",
+   "name": "Coolant Flask",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "text": "When an ally with Overclock attacks, heal it 1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "event_unit",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:overclock"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:overclock",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_drone_remote_pro",
+   "name": "Pro Drone Controller",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "Round Start: If you have 2 or more Drones, summon a Scout Drone.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:scout_drone"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "drone"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "drone",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_fan_lightstick",
+   "name": "Fan Lightstick",
+   "rarity": "rare",
+   "archetype": "empower",
+   "universal": true,
+   "text": "Round Start: Give your allies with Hype 1 Hype.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:hype",
+       "amount": 1,
+       "with_keyword": "beyond:hype"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:hype",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_factory_warranty",
+   "name": "Factory Warranty",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "When an ally with Patch dies, summon a Courier Bot Mk I.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:courier_bot_1"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:patch"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:patch",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_quarantine_seal",
+   "name": "Quarantine Seal",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "text": "Round End: Enemies with Virus get -1|-0 for good.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:virus"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:payload",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_corporate_badge",
+   "name": "Corporate Badge",
+   "rarity": "epic",
+   "archetype": "bulwark",
+   "universal": true,
+   "text": "When you summon a Construct, grant it +1|+1 and Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "construct",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_ghost_protocol",
+   "name": "Ghost Protocol",
+   "rarity": "epic",
+   "archetype": "evasion",
+   "universal": true,
+   "text": "When you summon a Netrunner, grant it Elusive and +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "elusive",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "netrunner"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "netrunner",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_vending_token",
+   "name": "Vending Token",
+   "rarity": "common",
+   "archetype": "bulwark",
+   "universal": true,
+   "text": "Game Start: Summon a Patrol Bot.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:patrol_bot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_neon_tattoo",
+   "name": "Neon Tattoo",
+   "rarity": "common",
+   "archetype": "assault",
+   "universal": true,
+   "text": "When you summon a champion, grant it Quick Attack.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_overclock_chip",
+   "name": "Overclock Chip",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "text": "When you summon an ally with Overclock, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:overclock"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:overclock",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_sync_cable",
+   "name": "Sync Cable",
+   "rarity": "rare",
+   "archetype": "empower",
+   "universal": true,
+   "text": "Round Start: Grant your Sync allies +0|+1. Then they copy your strongest Sync ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sync"
+      },
+      {
+       "op": "mirror_strongest",
+       "target": "all_allies",
+       "with_keyword": "beyond:sync"
+      },
+      {
+       "op": "add_counter",
+       "counter": "syncs",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:sync",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_getaway_keys",
+   "name": "Getaway Keys",
+   "rarity": "epic",
+   "archetype": "evasion",
+   "universal": true,
+   "text": "When an ally with Getaway strikes the enemy Nexus, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:getaway"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:getaway",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_heart_of_the_verge",
+   "name": "Heart of the Verge",
+   "rarity": "legendary",
+   "archetype": "empower",
+   "universal": true,
+   "text": "Round Start: Install. When you summon a Cyborg or Synth, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "any",
+       "conditions": [
+        {
+         "type": "event_card_subtype",
+         "subtype": "cyborg"
+        },
+        {
+         "type": "event_card_subtype",
+         "subtype": "synth"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

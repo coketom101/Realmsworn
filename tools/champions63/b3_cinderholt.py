@@ -146,8 +146,8 @@ ch.mark3 = ("Mark of the Burning Library", "Every book she reads is the last cop
             "When you cast a spell that costs 3 or more, grant your champions +1|+0.",
             [ab("spell_cast", perm("ally_champions", 1, 0), cond=cmp({"event_cost": True}, ">=", 3))])
 ch.mark6 = ("Mark of the Final Chapter", "The last chapter is always the hottest.",
-            "Round Start: Reduce the cost of your hand's spells by 1.",
-            [rs(cheaper("hand_spells", 1))])
+            "Round Start: Reduce the cost of your hand's spells by 1 and grant your champions +1|+0.",
+            [rs(cheaper("hand_spells", 1), perm("ally_champions", 1, 0))])
 ch.item = dict(slug="ember_inkwell", name="Ember Inkwell", rarity="rare", slots=["unit"],
                text="When summoned: Create a Cinder Script in hand.", look="a glass inkwell full of glowing orange ink",
                arch="spells", abilities=[ab("on_summon", create(X + "cinder_script"))])

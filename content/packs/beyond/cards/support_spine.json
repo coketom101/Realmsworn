@@ -1,0 +1,2429 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "beyond:hollow_log_bear",
+   "name": "Hollow Log Bear",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "beyond:dormant"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:lullaby_of_stone",
+   "name": "Lullaby of Stone",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "beyond:dormant",
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant an ally +1|+2 and Dormant.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:dream_keeper",
+   "name": "Dream Keeper",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your Dormant allies +1|+1.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "acolyte"
+   ],
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:barrow_sleeper",
+   "name": "Barrow Sleeper",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 6,
+   "keywords": [
+    "beyond:dormant",
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rude_awakening",
+   "name": "Rude Awakening",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 0,
+     "duration": "round",
+     "with_keyword": "beyond:dormant"
+    },
+    {
+     "op": "remove_keyword",
+     "target": "all_allies",
+     "keyword": "beyond:dormant"
+    },
+    {
+     "op": "add_counter",
+     "counter": "wakes",
+     "amount": 2
+    }
+   ],
+   "text": "Grant your Dormant allies +2|+0 this round. They lose Dormant.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:standing_stones",
+   "name": "Standing Stones",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Dormant allies +0|+2.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:deep_root_titan",
+   "name": "Deep Root Titan",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 7,
+   "keywords": [
+    "beyond:dormant"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Titans +0|+2.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:ancient_sleeper",
+   "name": "The Ancient Sleeper",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 12,
+   "keywords": [
+    "beyond:dormant",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I wake, grant all allies +2|+2.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_ommu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:stormhoof_colt",
+   "name": "Stormhoof Colt",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "beyond:footfall"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:earthshake",
+   "name": "Earthshake",
+   "type": "spell",
+   "cost": 1,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 1
+    },
+    {
+     "op": "add_counter",
+     "counter": "footfalls",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 1 to all enemies. Count a Footfall.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:thunder_herald",
+   "name": "Thunder Herald",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:footfall",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant an ally Footfall.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "acolyte"
+   ],
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:cliff_strider",
+   "name": "Cliff Strider",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "beyond:footfall"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to the weakest enemy.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:stampede_of_storms",
+   "name": "Stampede of Storms",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "beyond:footfall",
+     "duration": "permanent"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant your allies Footfall and +1|+0.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:stormfront_ridge",
+   "name": "Stormfront Ridge",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "footfalls",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 2 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rumble_giant",
+   "name": "Rumble Giant",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "beyond:footfall",
+    "tough"
+   ],
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:skyquake_titan",
+   "name": "Skyquake Titan",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "beyond:footfall",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_hrafa",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:gravel_imp",
+   "name": "Gravel Imp",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "beyond:splinter"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:quarry_blast",
+   "name": "Quarry Blast",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "chosen"
+    },
+    {
+     "op": "damage",
+     "target": "strongest_enemy",
+     "amount": 4
+    }
+   ],
+   "text": "Kill an ally. Deal 4 to the strongest enemy.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:shard_mother",
+   "name": "Shard Mother",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, grant your Elementals +1|+0.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:crumbling_sentinel",
+   "name": "Crumbling Sentinel",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:splinter",
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rockfall",
+   "name": "Rockfall",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:stone_shard",
+     "count": 3
+    }
+   ],
+   "text": "Summon three Stone Shards.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:shard_quarry_pit",
+   "name": "Shardstone Pit",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:splinter"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "Round Start: Summon a Stone Shard. When an ally with Splinter dies, draw 1 (once a round).",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:avalanche_titan",
+   "name": "Avalanche Titan",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "beyond:splinter",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your Elementals +1|+1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:broken_mountain",
+   "name": "The Broken Mountain",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "beyond:splinter",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Stone Shards.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_grenna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:herd_runner",
+   "name": "Herd Runner",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1,
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw a Titan.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "acolyte"
+   ],
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:titan_foal",
+   "name": "Titan Foal",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:titanborn"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:herd_song",
+   "name": "Herd Song",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent",
+     "with_subtype": "titan"
+    }
+   ],
+   "text": "Grant your Titans +1|+1.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:bone_flute_elder",
+   "name": "Bone-Flute Elder",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon a Titan, grant it +1|+0.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "acolyte"
+   ],
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:wandering_titan",
+   "name": "Wandering Titan",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "beyond:titanborn"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:herd_camp",
+   "name": "Herd Camp",
+   "type": "landmark",
+   "cost": 1,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:titan",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Your Titans in hand cost 1 less.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:calling_of_the_herd",
+   "name": "Calling of the Herd",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:titan_foal"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent",
+     "with_subtype": "titan"
+    }
+   ],
+   "text": "Summon a Titan Foal. Grant your Titans +1|+1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:herd_matriarch",
+   "name": "Herd Matriarch",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "beyond:titanborn",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1,
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw a Titan.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_kethra",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:cave_eel",
+   "name": "Cave Eel",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: The strongest enemy gets -1|-0 this round.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:swallowed_whole",
+   "name": "Swallowed Whole",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "weakest_enemy"
+    },
+    {
+     "op": "add_counter",
+     "counter": "engulfs",
+     "amount": 1
+    }
+   ],
+   "text": "Kill the weakest enemy. Count an Engulf.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:pit_maw",
+   "name": "Pit Maw",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:engulf"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:dark_water",
+   "name": "Dark Water",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "add_counter",
+     "counter": "engulfs",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 3 to an enemy. Count an Engulf.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:blind_hunter",
+   "name": "Blind Hunter",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the weakest enemy.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:echoing_gullet",
+   "name": "Echoing Gullet",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "max_power": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to all enemies with 2 or less Power.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:lake_leviathan",
+   "name": "Lake Leviathan",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "beyond:engulf",
+    "tough"
+   ],
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:the_deep_feeds",
+   "name": "The Deep Feeds",
+   "type": "spell",
+   "cost": 6,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "weakest_enemy"
+    },
+    {
+     "op": "kill",
+     "target": "weakest_enemy"
+    },
+    {
+     "op": "add_counter",
+     "counter": "engulfs",
+     "amount": 2
+    }
+   ],
+   "text": "Kill the two weakest enemies. Count 2 Engulfs.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_uvvu",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:pebble_slinger",
+   "name": "Pebble Slinger",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Boulder in hand.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:double_throw",
+   "name": "Double Throw",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": 1
+    },
+    {
+     "op": "add_counter",
+     "counter": "hurls",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 3 to an enemy and 1 to the enemy Nexus. Count a Hurl.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rock_hauler",
+   "name": "Rock Hauler",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "beyond:hurl"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:peak_thrower",
+   "name": "Peak Thrower",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "beyond:hurl"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Boulder in hand.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rubble_slope",
+   "name": "Rubble Slope",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "hurls",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 2 to the weakest enemy. Count a Hurl.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:landslide_volley",
+   "name": "Landslide Volley",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    },
+    {
+     "op": "add_counter",
+     "counter": "hurls",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 2 to every enemy. Count a Hurl.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:crag_champion",
+   "name": "Crag Champion",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "beyond:hurl",
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Create a Boulder in hand.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:titan_of_the_quarries",
+   "name": "Titan of the Quarries",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "beyond:hurl",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      },
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create two Boulders in hand.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_ragna",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:dust_runner",
+   "name": "Dust Runner",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "beyond:trample"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:lowered_horns",
+   "name": "Lowered Horns",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "overwhelm",
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally +2|+0 and Overwhelm this round.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:plains_bison",
+   "name": "Plains Bison",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "beyond:trample"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:horn_breaker",
+   "name": "Horn Breaker",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:trample",
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:open_plains",
+   "name": "Open Plains",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 1,
+     "duration": "round",
+     "with_keyword": "beyond:trample"
+    }
+   ],
+   "text": "Grant your allies with Trample +2|+1 this round.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:war_trail",
+   "name": "War Trail",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:trample",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your strongest ally Trample and +1|+0.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:thunder_ox",
+   "name": "Thunder Ox",
+   "type": "unit",
+   "cost": 4,
+   "power": 5,
+   "health": 4,
+   "keywords": [
+    "beyond:trample",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When I strike the enemy Nexus, draw 1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:great_stampede",
+   "name": "Leader of the Stampede",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "beyond:trample",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:trample",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies Trample.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_brunhar",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:cinder_pup",
+   "name": "Cinder Pup",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "beyond:roar"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:volcanic_howl",
+   "name": "Volcanic Howl",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 1,
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "roars",
+     "amount": 1
+    }
+   ],
+   "text": "Grant your allies +2|+1 this round. Count a Roar.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:magma_drummer",
+   "name": "Magma Drummer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:roar"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:lava_brute",
+   "name": "Lava Brute",
+   "type": "unit",
+   "cost": 3,
+   "power": 4,
+   "health": 3,
+   "keywords": [
+    "beyond:roar"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:smoking_vent",
+   "name": "Smoking Vent",
+   "type": "landmark",
+   "cost": 1,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon an ally with Roar, grant it +2|+1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:eruption",
+   "name": "Eruption",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "roars",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 2 to all enemies. Grant your allies +1|+0 this round.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:ember_chorus",
+   "name": "Ember Chorus",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "beyond:roar"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies +0|+1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:caldera_titan",
+   "name": "Caldera Titan",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "beyond:roar",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies +1|+1.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_gaurok",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:seedling_giant",
+   "name": "Seedling Giant",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "beyond:growth_spurt"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:growing_pains",
+   "name": "Growing Pains",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "beyond:growth_spurt",
+     "duration": "permanent"
+    }
+   ],
+   "text": "Grant an ally +1|+1 and Growth Spurt.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:playground_friend",
+   "name": "Playground Friend",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:growth_spurt"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies with Growth Spurt +1|+1.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:cartwheel_titan",
+   "name": "Cartwheel Titan",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:growth_spurt"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:tiko_meadow",
+   "name": "Sunny Meadow",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your weakest ally Growth Spurt.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:snack_time",
+   "name": "Snack Time",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 2,
+     "duration": "permanent",
+     "with_keyword": "beyond:growth_spurt"
+    }
+   ],
+   "text": "Grant your allies with Growth Spurt +2|+2.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:teen_titan",
+   "name": "Gangly Titan",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "beyond:growth_spurt",
+    "tough"
+   ],
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:grown_up_titan",
+   "name": "All Grown Up",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "beyond:growth_spurt",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies Growth Spurt.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "support_of": "beyond:champ_tiko",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:apprentice_mason",
+   "name": "Apprentice Mason",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "beyond:assemble"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:blueprints",
+   "name": "Blueprints",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 1
+    },
+    {
+     "op": "add_counter",
+     "counter": "parts",
+     "amount": 2
+    }
+   ],
+   "text": "Draw 1. Count 2 Parts.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rope_crew",
+   "name": "Rope Crew",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:assemble"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "titan"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1 if you have a Titan.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:forge_golem",
+   "name": "Forge Golem",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "beyond:assemble"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:blueprints"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Blueprints in hand.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:great_workshop",
+   "name": "Great Workshop",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      },
+      {
+       "op": "add_counter",
+       "counter": "parts",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your strongest Titan +1|+1. Count a Part.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:final_rivet",
+   "name": "Final Rivet",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 3,
+     "health": 3,
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "parts",
+     "amount": 2
+    }
+   ],
+   "text": "Grant an ally +3|+3. Count 2 Parts.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:chief_engineer",
+   "name": "Chief Engineer",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "beyond:assemble"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "smith"
+   ],
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:walking_fortress",
+   "name": "Walking Fortress",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "beyond:assemble",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:blueprints"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Blueprints in hand.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_vellka",
+   "art": {
+    "motif": "horns",
+    "hue": 95
+   }
+  }
+ ]
+}

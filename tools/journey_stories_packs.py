@@ -876,6 +876,12 @@ BEYOND = {
          "The night is full of eyes and claws. By dawn, nothing is left to chase."),
     ],
 }
+# Second-wave Worlds Beyond sets keep their stories with the rest of each champion (tools/worlds2/).
+import os  # noqa: E402
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402
+BEYOND.update({cid.split("champ_", 1)[1]: list(s) for cid, s in _worlds2.table("stories").items()})
 
 ASTRA = {
     "astra_elight:champ_elight_aurelian": [

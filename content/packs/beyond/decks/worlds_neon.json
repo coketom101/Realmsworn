@@ -1,0 +1,165 @@
+{
+ "schema_version": 1,
+ "decks": [
+  {
+   "id": "beyond:starter_juno",
+   "name": "the Ghostwire (starter)",
+   "champion": "beyond:juno",
+   "format": "starter",
+   "cards": {
+    "beyond:juno": 2,
+    "beyond:system_crash": 2,
+    "beyond:script_kiddie": 3,
+    "beyond:ghost_proxy": 3,
+    "beyond:zero_day": 3,
+    "beyond:ice_breaker": 3,
+    "beyond:relay_tower": 2,
+    "beyond:chrome_phantom": 2
+   }
+  },
+  {
+   "id": "beyond:starter_brakka",
+   "name": "the Chrome Brawler (starter)",
+   "champion": "beyond:brakka",
+   "format": "starter",
+   "cards": {
+    "beyond:brakka": 2,
+    "beyond:redline_punch": 2,
+    "beyond:pit_fighter": 3,
+    "beyond:chrome_bruiser": 3,
+    "beyond:coolant_shot": 3,
+    "beyond:pain_dampener": 3,
+    "beyond:arena_hydraulics": 2,
+    "beyond:steel_juggernaut": 2
+   }
+  },
+  {
+   "id": "beyond:starter_nyx",
+   "name": "the Mirror Mind (starter)",
+   "champion": "beyond:nyx",
+   "format": "starter",
+   "cards": {
+    "beyond:nyx": 2,
+    "beyond:total_sync": 2,
+    "beyond:sync_node": 3,
+    "beyond:android_courier": 3,
+    "beyond:firmware_push": 3,
+    "beyond:mirror_frame": 3,
+    "beyond:server_farm": 2,
+    "beyond:prime_chassis": 2
+   }
+  },
+  {
+   "id": "beyond:starter_ines",
+   "name": "the Back-Alley Surgeon (starter)",
+   "champion": "beyond:ines",
+   "format": "starter",
+   "cards": {
+    "beyond:ines": 2,
+    "beyond:emergency_surgery": 2,
+    "beyond:street_medic": 3,
+    "beyond:clinic_orderly": 3,
+    "beyond:black_market_ware": 3,
+    "beyond:full_conversion": 2,
+    "beyond:chrome_mercenary": 3,
+    "beyond:back_alley_clinic": 2
+   }
+  },
+  {
+   "id": "beyond:starter_halden",
+   "name": "the Chairman (starter)",
+   "champion": "beyond:halden",
+   "format": "starter",
+   "cards": {
+    "beyond:halden": 2,
+    "beyond:product_launch": 2,
+    "beyond:courier_bot_1": 3,
+    "beyond:guard_unit_1": 3,
+    "beyond:beta_test": 3,
+    "beyond:crane_tower": 2,
+    "beyond:sales_rep": 3,
+    "beyond:mech_prototype": 2
+   }
+  },
+  {
+   "id": "beyond:starter_ozzie",
+   "name": "the Swarm Pilot (starter)",
+   "champion": "beyond:ozzie",
+   "format": "starter",
+   "cards": {
+    "beyond:ozzie": 2,
+    "beyond:launch_codes": 2,
+    "beyond:scout_drone": 3,
+    "beyond:buzzer_drone": 3,
+    "beyond:repair_drone": 3,
+    "beyond:drone_swarm": 3,
+    "beyond:drone_hangar": 2,
+    "beyond:gunship_drone": 2
+   }
+  },
+  {
+   "id": "beyond:starter_kaz",
+   "name": "the Street Racer (starter)",
+   "champion": "beyond:kaz",
+   "format": "starter",
+   "cards": {
+    "beyond:kaz": 2,
+    "beyond:smash_and_dash": 2,
+    "beyond:wheelman": 3,
+    "beyond:bike_courier": 3,
+    "beyond:nitro_boost": 3,
+    "beyond:street_racer": 3,
+    "beyond:neon_raceway": 2,
+    "beyond:armoured_hauler": 2
+   }
+  },
+  {
+   "id": "beyond:starter_lumen",
+   "name": "the Holo-Star (starter)",
+   "champion": "beyond:lumen",
+   "format": "starter",
+   "cards": {
+    "beyond:lumen": 2,
+    "beyond:sold_out_show": 2,
+    "beyond:backup_dancer": 3,
+    "beyond:hologram_fan": 3,
+    "beyond:encore": 3,
+    "beyond:light_show": 2,
+    "beyond:stage_manager": 3,
+    "beyond:superfan_mob": 2
+   }
+  },
+  {
+   "id": "beyond:starter_warden",
+   "name": "the Sentry Mech (starter)",
+   "champion": "beyond:warden",
+   "format": "starter",
+   "cards": {
+    "beyond:warden": 2,
+    "beyond:kill_zone": 2,
+    "beyond:patrol_bot": 3,
+    "beyond:auto_turret": 3,
+    "beyond:lockdown_protocol": 3,
+    "beyond:barricade_drone": 3,
+    "beyond:perimeter_grid": 2,
+    "beyond:heavy_sentinel": 2
+   }
+  },
+  {
+   "id": "beyond:starter_sev",
+   "name": "Patient Zero (starter)",
+   "champion": "beyond:sev",
+   "format": "starter",
+   "cards": {
+    "beyond:sev": 2,
+    "beyond:outbreak": 2,
+    "beyond:malware_kid": 3,
+    "beyond:worm_drone": 3,
+    "beyond:code_injection": 3,
+    "beyond:botnet_farm": 2,
+    "beyond:ransomware": 3,
+    "beyond:black_ice": 2
+   }
+  }
+ ]
+}

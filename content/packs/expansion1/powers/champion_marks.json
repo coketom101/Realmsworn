@@ -2430,7 +2430,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Reduce the cost of your hand's spells by 1.",
+   "text": "Round Start: Reduce the cost of your hand's spells by 1 and grant your champions +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2439,6 +2439,13 @@
        "op": "reduce_cost",
        "cards": "hand_spells",
        "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }

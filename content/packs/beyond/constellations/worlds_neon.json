@@ -1,0 +1,2457 @@
+{
+ "schema_version": 1,
+ "constellations": [
+  {
+   "id": "beyond:const_juno",
+   "name": "the Ghostwire Path",
+   "champion": "beyond:champ_juno",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Open Port",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_juno_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Burner Deck",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_juno_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Open Port III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_juno_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Exploit Chain",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:juno",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_juno_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Crew of Ghosts",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_juno_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:juno",
+        "item": "beyond:sig_juno"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Total Blackout",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_juno_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:system_crash",
+        "item": "base:item_rime_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "power_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_evasion",
+        "item": "base:bonus_item_evasion_unit"
+       },
+       {
+        "bucket": "base:syn_evasion",
+        "item": "base:bonus_item_evasion_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_lockdown"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_tempo"
+      ],
+      "items": [
+       {
+        "card": "beyond:juno",
+        "item": "base:bonus_legend_tempo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_brakka",
+   "name": "the Chrome Brawler Path",
+   "champion": "beyond:champ_brakka",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Hot Start",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_brakka_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Coolant Line",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_brakka_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Hot Start III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_brakka_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Redlined",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:brakka",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_brakka_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Chrome Crew",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_brakka_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:brakka",
+        "item": "beyond:sig_brakka"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Meltdown",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_brakka_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:redline_punch",
+        "item": "base:item_spark_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "power_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_healing",
+        "item": "base:bonus_item_healing_unit"
+       },
+       {
+        "bucket": "base:syn_healing",
+        "item": "base:bonus_item_healing_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_assault"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_aggro"
+      ],
+      "items": [
+       {
+        "card": "beyond:brakka",
+        "item": "base:bonus_legend_aggro"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_nyx",
+   "name": "the Mirror Mind Path",
+   "champion": "beyond:champ_nyx",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Handshake",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_nyx_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Spare Shell",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_nyx_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Handshake III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_nyx_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Mesh Network",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:nyx",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_nyx_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Shared Bodies",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_nyx_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:nyx",
+        "item": "beyond:sig_nyx"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: One Mind",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_nyx_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:total_sync",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "power_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_swarm",
+        "item": "base:bonus_item_swarm_unit"
+       },
+       {
+        "bucket": "base:syn_swarm",
+        "item": "base:bonus_item_swarm_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_empower"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_midrange"
+      ],
+      "items": [
+       {
+        "card": "beyond:nyx",
+        "item": "base:bonus_legend_midrange"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_ines",
+   "name": "the Back-Alley Surgeon Path",
+   "champion": "beyond:champ_ines",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: House Call",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ines_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Spare Organs",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_ines_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: House Call III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ines_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Trauma Team",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:ines",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_ines_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Chrome Kin",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ines_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:ines",
+        "item": "beyond:sig_ines"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Full Conversion Protocol",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ines_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:emergency_surgery",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "power_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_healing",
+        "item": "base:bonus_item_healing_unit"
+       },
+       {
+        "bucket": "base:syn_healing",
+        "item": "base:bonus_item_healing_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_empower"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_midrange"
+      ],
+      "items": [
+       {
+        "card": "beyond:ines",
+        "item": "base:bonus_legend_midrange"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_halden",
+   "name": "the Chairman Path",
+   "champion": "beyond:champ_halden",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Early Access",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_halden_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Signing Bonus",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_halden_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Early Access III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_halden_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Warranty",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:halden",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_halden_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Corporate Security",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_halden_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:halden",
+        "item": "beyond:sig_halden"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Hostile Takeover",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_halden_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:product_launch",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "support_options": 1,
+       "support_item_bonus": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_giants",
+        "item": "base:bonus_item_giants_unit"
+       },
+       {
+        "bucket": "base:syn_giants",
+        "item": "base:bonus_item_giants_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_swarm"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_ramp"
+      ],
+      "items": [
+       {
+        "card": "beyond:halden",
+        "item": "base:bonus_legend_ramp"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_ozzie",
+   "name": "the Swarm Pilot Path",
+   "champion": "beyond:champ_ozzie",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Flight Plan",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ozzie_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Pocket Drone",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_ozzie_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Flight Plan III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ozzie_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Swarm Logic",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:ozzie",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_ozzie_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Linked Rotors",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ozzie_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:ozzie",
+        "item": "beyond:sig_ozzie"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Blackened Sky",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_ozzie_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:launch_codes",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "support_options": 1,
+       "support_item_bonus": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_assault",
+        "item": "base:bonus_item_assault_unit"
+       },
+       {
+        "bucket": "base:syn_assault",
+        "item": "base:bonus_item_assault_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_swarm"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_aggro"
+      ],
+      "items": [
+       {
+        "card": "beyond:ozzie",
+        "item": "base:bonus_legend_aggro"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_kaz",
+   "name": "the Street Racer Path",
+   "champion": "beyond:champ_kaz",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Fast Lane",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_kaz_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Full Tank",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_kaz_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Fast Lane III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_kaz_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Clean Getaway",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:kaz",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_kaz_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Light Feet",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_kaz_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:kaz",
+        "item": "beyond:sig_kaz"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Nobody Catches Me",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_kaz_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:smash_and_dash",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "power_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_assault",
+        "item": "base:bonus_item_assault_unit"
+       },
+       {
+        "bucket": "base:syn_assault",
+        "item": "base:bonus_item_assault_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_evasion"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_tempo"
+      ],
+      "items": [
+       {
+        "card": "beyond:kaz",
+        "item": "base:bonus_legend_tempo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_lumen",
+   "name": "the Holo-Star Path",
+   "champion": "beyond:champ_lumen",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Warm-Up Act",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_lumen_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Merch Table",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_lumen_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Warm-Up Act III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_lumen_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Standing Ovation",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:lumen",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_lumen_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Backing Track",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_lumen_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:lumen",
+        "item": "beyond:sig_lumen"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Showstopper",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_lumen_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:sold_out_show",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "power_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_spells",
+        "item": "base:bonus_item_spells_unit"
+       },
+       {
+        "bucket": "base:syn_spells",
+        "item": "base:bonus_item_spells_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_empower"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_combo"
+      ],
+      "items": [
+       {
+        "card": "beyond:lumen",
+        "item": "base:bonus_legend_combo"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_warden",
+   "name": "the Sentry Mech Path",
+   "champion": "beyond:champ_warden",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Watch Mode",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_warden_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Spare Battery",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_warden_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Watch Mode III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_warden_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Crossfire",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:warden",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_warden_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Security Detail",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_warden_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:warden",
+        "item": "beyond:sig_warden"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Total Surveillance",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_warden_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:kill_zone",
+        "item": "base:item_insight_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "shop_discount": 25
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_removal",
+        "item": "base:bonus_item_removal_unit"
+       },
+       {
+        "bucket": "base:syn_removal",
+        "item": "base:bonus_item_removal_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_bulwark"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_control"
+      ],
+      "items": [
+       {
+        "card": "beyond:warden",
+        "item": "base:bonus_legend_control"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:const_sev",
+   "name": "Patient Zero Path",
+   "champion": "beyond:champ_sev",
+   "default": true,
+   "nodes": [
+    {
+     "id": "s1",
+     "name": "1 Star: Seed File",
+     "kind": "star",
+     "star": 1,
+     "x": 0,
+     "y": 1,
+     "requires": [],
+     "cost": {
+      "fragments": 10
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_sev_1"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "name": "2 Stars: Spam Mail",
+     "kind": "star",
+     "star": 2,
+     "x": 1,
+     "y": 1,
+     "requires": [
+      "s1"
+     ],
+     "cost": {
+      "fragments": 25
+     },
+     "effect": {
+      "max_nexus": 2,
+      "powers": [
+       "beyond:star_sev_2"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "name": "3 Stars: Seed File III",
+     "kind": "star",
+     "star": 3,
+     "x": 2,
+     "y": 1,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "fragments": 50,
+      "star_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_sev_3"
+      ]
+     },
+     "replaces": "s1"
+    },
+    {
+     "id": "s4",
+     "name": "4 Stars: Mutation",
+     "kind": "star",
+     "star": 4,
+     "x": 3,
+     "y": 1,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "fragments": 80,
+      "star_crystals": 2
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:sev",
+        "item": "base:item_padded_vest"
+       }
+      ],
+      "powers": [
+       "beyond:star_sev_4"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "name": "5 Stars: Carrier Code",
+     "kind": "star",
+     "star": 5,
+     "x": 4,
+     "y": 1,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "fragments": 120,
+      "star_crystals": 3
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_sev_5"
+      ],
+      "items": [
+       {
+        "card": "beyond:sev",
+        "item": "beyond:sig_sev"
+       }
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "name": "6 Stars: Pandemic",
+     "kind": "star",
+     "star": 6,
+     "x": 5,
+     "y": 1,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "fragments": 200,
+      "nova_crystals": 1
+     },
+     "effect": {
+      "powers": [
+       "beyond:star_sev_6"
+      ]
+     }
+    },
+    {
+     "id": "b_blessing",
+     "name": "Blessing Star",
+     "kind": "bonus",
+     "x": 1,
+     "y": 0,
+     "requires": [
+      "s2"
+     ],
+     "cost": {
+      "gemstones": 40
+     },
+     "effect": {
+      "items": [
+       {
+        "card": "beyond:outbreak",
+        "item": "base:item_spark_rune"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_bounty",
+     "name": "Bounty Star",
+     "kind": "bonus",
+     "x": 2,
+     "y": 2,
+     "requires": [
+      "s3"
+     ],
+     "cost": {
+      "gemstones": 60
+     },
+     "effect": {
+      "rerolls": 1,
+      "perks": {
+       "card_options": 1
+      }
+     }
+    },
+    {
+     "id": "b_discovery",
+     "name": "Discovery Star",
+     "kind": "bonus",
+     "x": 3,
+     "y": 0,
+     "requires": [
+      "s4"
+     ],
+     "cost": {
+      "gemstones": 80
+     },
+     "effect": {
+      "acquire_items": [
+       {
+        "bucket": "base:syn_lockdown",
+        "item": "base:bonus_item_lockdown_unit"
+       },
+       {
+        "bucket": "base:syn_lockdown",
+        "item": "base:bonus_item_lockdown_spell"
+       }
+      ]
+     }
+    },
+    {
+     "id": "b_wonder",
+     "name": "Wonder Star",
+     "kind": "bonus",
+     "x": 4,
+     "y": 2,
+     "requires": [
+      "s5"
+     ],
+     "cost": {
+      "gemstones": 100
+     },
+     "effect": {
+      "powers": [
+       "base:bonus_wonder_removal"
+      ]
+     }
+    },
+    {
+     "id": "b_legends",
+     "name": "Legend Star",
+     "kind": "bonus",
+     "x": 5,
+     "y": 0,
+     "requires": [
+      "s6"
+     ],
+     "cost": {
+      "gemstones": 150
+     },
+     "effect": {
+      "support_items": [
+       "base:bonus_legend_control"
+      ],
+      "items": [
+       {
+        "card": "beyond:sev",
+        "item": "base:bonus_legend_control"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

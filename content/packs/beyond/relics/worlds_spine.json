@@ -1,0 +1,825 @@
+{
+ "schema_version": 1,
+ "relics": [
+  {
+   "id": "beyond:relic_seed_of_the_range",
+   "name": "Seed of the Range",
+   "rarity": "epic",
+   "champion": "beyond:champ_ommu",
+   "text": "Ommu only. Round Start: Grant your Dormant allies +1|+0 and heal them 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:dormant"
+      },
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1,
+       "with_keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_thunder_bell",
+   "name": "Thunder Bell",
+   "rarity": "epic",
+   "champion": "beyond:champ_hrafa",
+   "text": "Hrafa only. When an ally with Footfall attacks, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:footfall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_amber_seam",
+   "name": "Amber Seam",
+   "rarity": "epic",
+   "champion": "beyond:champ_grenna",
+   "text": "Grenna only. When an ally with Splinter dies, grant your Stone Shards +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:splinter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_bone_horn",
+   "name": "Bone Horn of the Herd",
+   "rarity": "epic",
+   "champion": "beyond:champ_kethra",
+   "text": "Kethra only. When you summon a Titan, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_glowing_lure",
+   "name": "Glowing Lure",
+   "rarity": "epic",
+   "champion": "beyond:champ_uvvu",
+   "text": "Uvvu only. When you summon an ally with Engulf, grant it +1|+1 and Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:engulf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_throwing_stone",
+   "name": "First Throwing Stone",
+   "rarity": "epic",
+   "champion": "beyond:champ_ragna",
+   "text": "Ragna only. When an ally with Hurl attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:hurl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_iron_horseshoe",
+   "name": "Iron Horseshoe",
+   "rarity": "epic",
+   "champion": "beyond:champ_brunhar",
+   "text": "Brunhar only. When an ally with Trample strikes the enemy Nexus, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:trample"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_ember_lung",
+   "name": "Ember Lung",
+   "rarity": "epic",
+   "champion": "beyond:champ_gaurok",
+   "text": "Gaurok only. When you summon an ally with Roar, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_growth_chart",
+   "name": "Growth Chart Stone",
+   "rarity": "epic",
+   "champion": "beyond:champ_tiko",
+   "text": "Tiko only. Round Start: Grant your allies with Growth Spurt +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:growth_spurt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_master_chisel",
+   "name": "Master Chisel",
+   "rarity": "epic",
+   "champion": "beyond:champ_vellka",
+   "text": "Vellka only. When you summon an ally with Assemble, grant your Titans +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:assemble"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_titan_tooth",
+   "name": "Titan's Tooth",
+   "rarity": "common",
+   "archetype": "giants",
+   "universal": true,
+   "text": "Round Start: Grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_pocket_boulder",
+   "name": "Pocket Boulder",
+   "rarity": "common",
+   "archetype": "removal",
+   "universal": true,
+   "text": "Game Start: Create a Boulder in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_moss_blanket",
+   "name": "Moss Blanket",
+   "rarity": "common",
+   "archetype": "bulwark",
+   "universal": true,
+   "text": "When you summon a champion, grant it +0|+3.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 3,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_stone_pillow",
+   "name": "Stone Pillow",
+   "rarity": "rare",
+   "archetype": "bulwark",
+   "universal": true,
+   "text": "Round Start: Grant your Dormant allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:dormant",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_thunder_anklet",
+   "name": "Thunder Anklet",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "text": "When an ally with Footfall attacks, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:footfall"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:footfall",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_shard_pouch",
+   "name": "Shard Pouch",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "When an ally with Splinter dies, grant your Elementals +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:splinter"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:splinter",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_herd_bell",
+   "name": "Herd Bell",
+   "rarity": "rare",
+   "archetype": "giants",
+   "universal": true,
+   "text": "When you summon a Titan, grant your other Titans +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "titan",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_stomach_stone",
+   "name": "Stomach Stone",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "text": "When you summon an ally with Engulf, heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:engulf"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:engulf",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_sling_of_the_peaks",
+   "name": "Sling of the Peaks",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "text": "Round End: Deal 1 to the weakest enemy. Count a Hurl.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "hurls",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:hurl",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_giant_horseshoe",
+   "name": "Giant's Horseshoe",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "text": "When you summon an ally with Trample, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:trample"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:trample",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_lava_horn",
+   "name": "Lava Horn",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "text": "When you summon an ally with Roar, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:roar",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_chalk_height_marks",
+   "name": "Chalk Height Marks",
+   "rarity": "rare",
+   "archetype": "empower",
+   "universal": true,
+   "text": "Round End: Grant your allies with Growth Spurt +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:growth_spurt"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:growth_spurt",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_masons_plumb",
+   "name": "Mason's Plumb",
+   "rarity": "rare",
+   "archetype": "engine",
+   "universal": true,
+   "text": "When you summon an ally with Assemble, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:assemble"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:assemble",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_crown_of_peaks",
+   "name": "Crown of Peaks",
+   "rarity": "epic",
+   "archetype": "giants",
+   "universal": true,
+   "text": "When you summon a Titan, grant it +2|+2 and Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "titan",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_giant_kin_ring",
+   "name": "Giant-Kin Ring",
+   "rarity": "epic",
+   "archetype": "giants",
+   "universal": true,
+   "text": "When you summon a Giant, grant it +1|+1 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "giant"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "giant",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_stone_compass",
+   "name": "Stone Compass",
+   "rarity": "common",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "Game Start: Summon a Stone Shard.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_heart_of_the_worldspine",
+   "name": "Heart of the Worldspine",
+   "rarity": "legendary",
+   "archetype": "giants",
+   "universal": true,
+   "text": "Round Start: Grant all allies +1|+1. When you summon a Titan or Giant, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "any",
+       "conditions": [
+        {
+         "type": "event_card_subtype",
+         "subtype": "titan"
+        },
+        {
+         "type": "event_card_subtype",
+         "subtype": "giant"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

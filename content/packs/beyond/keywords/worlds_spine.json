@@ -1,0 +1,293 @@
+{
+ "schema_version": 1,
+ "keywords": [
+  {
+   "id": "beyond:dormant",
+   "name": "Dormant",
+   "text": "Round Start: I get +1|+1. When I attack, I wake and lose Dormant.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "remove_keyword",
+       "target": "self",
+       "keyword": "beyond:dormant"
+      },
+      {
+       "op": "add_counter",
+       "counter": "wakes",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:footfall",
+   "name": "Footfall",
+   "text": "When I attack, deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "footfalls",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:splinter",
+   "name": "Splinter",
+   "text": "Last Breath: Summon two Stone Shards.",
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard",
+       "count": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "splinters",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:titanborn",
+   "name": "Titanborn",
+   "text": "When summoned: Grant your other Titans +1|+1.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:engulf",
+   "name": "Engulf",
+   "text": "When summoned: I capture the weakest enemy follower (it comes back when I leave).",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "capture",
+       "target": "weakest_enemy_follower",
+       "holder": "self"
+      },
+      {
+       "op": "add_counter",
+       "counter": "engulfs",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:hurl",
+   "name": "Hurl",
+   "text": "When I attack, deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "hurls",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:trample",
+   "name": "Trample",
+   "text": "When I attack, I get +1|+0 this round. When I strike the enemy Nexus, I get +1|+1 for good.",
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "tramples",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:roar",
+   "name": "Roar",
+   "text": "When summoned: Grant your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "roars",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:growth_spurt",
+   "name": "Growth Spurt",
+   "text": "Stacking. Round Start: I gain 1 Growth and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "beyond:growth_spurt",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "spurts",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "stacking": true
+  },
+  {
+   "id": "beyond:assemble",
+   "name": "Assemble",
+   "text": "When summoned: Grant your strongest Titan +1|+1 and count a Part.",
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      },
+      {
+       "op": "add_counter",
+       "counter": "parts",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

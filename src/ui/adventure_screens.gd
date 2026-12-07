@@ -212,7 +212,7 @@ func toggle_drawer():
 	for t in tog:
 		if t.is_visible_in_tree() or not ui.is_inside_tree():
 			t.text = "HIDE DECK" if drawer_open else "DECK & POWERS"
-	ui.sfx("draw")
+	ui.sfx("cloth")
 
 # The guided adventure's coach: a tip for this screen at the top of the run panel, and a way out.
 func _guide_box(side):
@@ -1030,7 +1030,9 @@ func reward_rarity(kind, id):
 	return src.get("rarity", "common") if src != null else "common"
 
 func _on_reroll():
-	ui.message = "" if run().reroll() else "No rerolls left."
+	var ok = run().reroll()
+	ui.message = "" if ok else "No rerolls left."
+	ui.sfx("dice" if ok else "deny")
 	ui.save_run()
 	ui.show_run()
 
@@ -1171,7 +1173,7 @@ func show_draft():
 
 func _on_draft_reroll():
 	if run().draft_reroll():
-		ui.sfx("draw")
+		ui.sfx("dice")
 		ui.save_run()
 	ui.show_run()
 
@@ -1208,6 +1210,7 @@ func show_defeated():
 	ui.render_count += 1
 
 func _on_revive():
+	ui.sfx("level_up")
 	run().use_revive()
 	ui.save_run()
 	ui.show_run()
@@ -1251,7 +1254,7 @@ func _bundle_text(bundle):
 	return ", ".join(PackedStringArray(parts))
 
 func _on_next_chapter():
-	ui.sfx("reward")
+	ui.sfx("fanfare")
 	run().next_chapter()
 	ui.save_run()
 	ui.show_run()
@@ -1634,9 +1637,9 @@ class Coin extends Control:
 func _on_buy(i):
 	var why = run().why_cannot_buy(i)
 	ui.message = why
+	ui.sfx("buy" if why == "" else "deny")
 	if why == "":
 		run().buy(i)
-		ui.sfx("buy")
 		ui.save_run()
 	show_shop()
 
@@ -1644,18 +1647,18 @@ func _on_buy(i):
 func _on_buy_version(v, i):
 	var why = run().why_cannot_buy(i)
 	ui.message = why
+	ui.sfx("buy" if why == "" else "deny")
 	if why == "":
 		run().buy(i, v)
-		ui.sfx("buy")
 		ui.save_run()
 	show_shop()
 
 func _on_remove(i):
 	var why = run().why_cannot_remove(i)
 	ui.message = why
+	ui.sfx("tear" if why == "" else "deny")
 	if why == "":
 		run().remove_card(i)
-		ui.sfx("buy")
 		ui.save_run()
 	show_shop()
 
@@ -1723,9 +1726,9 @@ func show_removal():
 func _on_purge(i):
 	var why = run().why_cannot_purge(i)
 	ui.message = why
+	ui.sfx("tear" if why == "" else "deny")
 	if why == "":
 		run().purge_card(i)
-		ui.sfx("death")
 		ui.save_run()
 	ui.show_run()
 
@@ -1933,9 +1936,9 @@ func _use_service(i, deck_index = -1, power_id = ""):
 	var why = run().wayfarers().why_cannot_use(i, deck_index, power_id)
 	ui.message = why
 	trader_pick = -1
+	ui.sfx("buy" if why == "" else "deny")
 	if why == "":
 		run().wayfarers().use(i, deck_index, power_id)
-		ui.sfx("buy")
 		ui.save_run()
 	ui.show_run()
 
@@ -1950,9 +1953,40 @@ func _on_trader_leave():
 	_on_leave()
 
 func _on_pick(i):
+	var before = run_sound_state(run().state)
 	run().pick_event(i)
+	ui.sfx("page")
+	for name in change_sounds(before, run_sound_state(run().state)):
+		ui.sfx(name)
 	ui.save_run()
 	ui.show_run()
+
+# What an event's outcome changed, for its sounds: gold, the Nexus, the deck, powers, relics and curses.
+static func run_sound_state(st) -> Dictionary:
+	return {"gold": int(st.get("gold", 0)), "nexus": int(st.get("nexus", 0)), "deck": st.get("deck", []).size(),
+		"powers": st.get("powers", []).size(), "relics": st.get("relics", []).size(), "curses": st.get("curses", []).size()}
+
+# The sounds of an event's outcome (pure, tested): coins for gold won, a hit for Nexus lost, a heal, a card, a power
+# or relic gained, a curse taken.
+static func change_sounds(before, after) -> Array:
+	var out = []
+	if after["curses"] > before["curses"]:
+		out.append("curse")
+	if after["gold"] > before["gold"]:
+		out.append("coins")
+	if after["nexus"] < before["nexus"]:
+		out.append("hit")
+	elif after["nexus"] > before["nexus"]:
+		out.append("heal")
+	if after["powers"] > before["powers"]:
+		out.append("rise")
+	if after["relics"] > before["relics"]:
+		out.append("gem")
+	if after["deck"] > before["deck"]:
+		out.append("card_add")
+	elif after["deck"] < before["deck"]:
+		out.append("card_remove")
+	return out.slice(0, 3)
 
 # ---------- end of run ----------
 func show_end():
@@ -2015,6 +2049,8 @@ func show_end():
 		var bar = RewardFeel.XpFill.new()
 		bar.count_label = gained
 		bar.sound = ui.sfx
+		if str(db().champions[champ].get("card", "")) != "":
+			bar.level_sound = "champ_up:" + str(db().champions[champ]["card"])
 		bar.setup(segs, int(result.get("xp", 0)), animate)
 		if animate:
 			gained.text = "+0 XP"

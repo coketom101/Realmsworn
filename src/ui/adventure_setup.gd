@@ -48,6 +48,7 @@ func open(adventure_id, mode_id, champ, second = "", curses = [], from = "champi
 		plan["journey"] = leg_for_adventure(champ, adventure_id)
 	tab = start_tab if start_tab != "" and start_tab != "adventure" else "relics"
 	menus.relic_pick_slot = -1
+	_sting(champ)
 	show()
 	if start_tab == "adventure":
 		open_picker()
@@ -61,7 +62,14 @@ func open_champion(champ, from = "journeys"):
 		"curses": menus.chosen_curses.duplicate(), "journey": int(next.get("index", -1)), "from": from}
 	tab = "relics"
 	menus.relic_pick_slot = -1
+	_sting(champ)
 	show()
+
+# The champion's signature sting as its page opens (SoundMap: every champion has its own).
+func _sting(champ):
+	var card = str(db().champions.get(champ, {}).get("card", ""))
+	if card != "":
+		ui.sfx("champ:" + card)
 
 # The champion's open legs (not done, not locked): the first is the one to play next.
 func open_legs(champ) -> Array:
@@ -392,6 +400,7 @@ func summary() -> String:
 func embark():
 	if why_not_embark() != "":
 		ui.message = why_not_embark()
+		ui.sfx("deny")
 		show()
 		return
 	ui.message = ""
@@ -481,10 +490,12 @@ func set_variant(const_id):
 func unlock_star(const_id, node_id):
 	var why = prog().why_cannot_unlock(const_id, node_id)
 	ui.message = why
+	if why != "":
+		ui.sfx("deny")
 	if why == "":
 		prog().unlock_node(const_id, node_id)
 		ui.saves.save(ui.PROFILE, ui.profile)
-		ui.sfx("buy")
+		ui.sfx("star")
 		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
 	show()
 

@@ -8,11 +8,19 @@ Processing (tools/sfx/build_sfx.py): mono 44.1 kHz, leading silence trimmed, cut
 
 | Pack | Author | Used for | Source |
 |---|---|---|---|
-| 54 Casino sound effects (cards, dice, chips) | Kenney | draw, summon | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
+| 54 Casino sound effects (cards, dice, chips) | Kenney | dice, draw, summon | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
 | Interface Sounds | Kenney | click | https://opengameart.org/content/interface-sounds |
-| 50 RPG sound effects | Kenney | buy, map move, play | https://opengameart.org/content/50-rpg-sound-effects |
-| 80 CC0 RPG SFX | rubberduck | buy, death, reward, spell burst | https://opengameart.org/content/80-cc0-rpg-sfx |
+| 50 RPG sound effects | Kenney | buy, cloth, door, equip, map move, page, play | https://opengameart.org/content/50-rpg-sound-effects |
+| 80 CC0 RPG SFX | rubberduck | book, buy, chains, coins, death, gem, reward, spell burst | https://opengameart.org/content/80-cc0-rpg-sfx |
 | Magic Spell SFX | JaggedStone | spell fast, spell slow | https://opengameart.org/content/magic-spell-sfx |
 | 20 Sword Sound Effects (Attacks and Clashes) | StarNinjas | attack | https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes |
 | 10 Impact/Shield Blocks | StarNinjas | block | https://opengameart.org/content/10-impactshield-blocks |
+| 100 CC0 SFX | rubberduck | chest, gong, shop bell, tear | https://opengameart.org/content/100-cc0-sfx |
+| 100 CC0 SFX #2 | rubberduck | chest | https://opengameart.org/content/100-cc0-sfx-2 |
 | 150 Combat Sound Effects (collection; these files are from Kenney's Impact Sounds and Sci-fi Sounds and lentikula's Healing Spell Impacts) | untamedpixels (collection), Kenney, lentikula | death, hit, level up, nexus | https://opengameart.org/content/150-combat-sound-effects |
+
+## Made in code (no files, no licence needed)
+
+Every keyword's own sound, each region's and Worlds Beyond set's card-play accent, every champion's play and
+level-up sting (src/ui/sound_synth.gd from assets/sfx/sound_map.json, written by tools/sfx/sound_map.py), and the
+interface and moment sounds in src/ui/sound.gd are synthesised by the game itself from sine waves and noise.

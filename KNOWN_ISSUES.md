@@ -439,3 +439,6 @@
   "round 3" can still show the intro).
 - Not seen on real hardware: the new look on a real phone and PC, the main menu's update offer (0.50 is the first
   version that asks on every menu visit), a save file written through Android's file picker.
+- Sound effects everywhere (2026-12-07): the new CC0 files were chosen by name and length, and the code-made
+  keyword, region and champion sounds by recipe; none were heard on real speakers. Some may be too loud, too quiet
+  or not fit their moment; tell us which and they are easy to swap (tools/sfx/build_sfx.py, tools/sfx/sound_map.py).

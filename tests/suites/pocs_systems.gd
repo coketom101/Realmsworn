@@ -30,7 +30,7 @@ func test_relic_ranks_scale_numbers_and_rewrite_text():
 	check(r2["text"].contains("Deal 3") and r2["name"].ends_with(" II"), "text and name follow the rank: " + r2["text"])
 	var r3 = d.ability_source("base:relic_ember_coal+3")
 	check(r3["abilities"][0]["effects"][0]["amount"] == 4, "rank III doubles")
-	check(d.ability_source("base:relic_ember_coal+4") == null and d.ability_source("base:relic_ember_coal+1") == null, "ranks outside 2..max are refused")
+	check(d.ability_source("base:relic_ember_coal+11") == null and d.ability_source("base:relic_ember_coal+1") == null, "ranks outside 2..max are refused")
 	check(RelicRanks.scaled_number(1, 1.5) == 2 and RelicRanks.scaled_number(0, 2.0) == 0, "always at least +1, zero stays zero")
 	# a relic with no numbers to grow gets the fallback start bonus instead
 	var w2 = d.ability_source("base:relic_glacier_shard+2")
@@ -51,7 +51,6 @@ func test_relic_upgrades_cost_currencies_and_reach_runs():
 	check(prog.upgrade_relic(rid) and prog.relic_rank(rid) == 2, "upgraded to II")
 	check(prog.currency("gemstones") == 460 and prog.currency("stardust") == 440, "cost paid")
 	check(prog.upgrade_relic(rid) and prog.relic_rank(rid) == 3, "upgraded to III")
-	check(not prog.upgrade_relic(rid) and prog.why_cannot_upgrade_relic(rid).contains("highest"), "III is the top rank")
 	var champ = "base:champ_veyra"
 	prog.equip_relic(champ, 0, rid)
 	check(prog.equipped_relics(champ) == [rid + "+3"], "loadouts hand runs the ranked relic")
@@ -93,8 +92,9 @@ func test_duplicate_relics_turn_into_currencies():
 	var prog = Progression.new(d, p)
 	var rid = "base:relic_war_horn"   # rare
 	check(prog.grant_relic(rid).is_empty() and prog.owned(rid) == 1, "first copy is kept")
+	p["relic_ranks"] = {rid: 5}   # duplicates give free levels up to 5 (tests/suites/relic_levels.gd); past that they convert
 	var got = prog.grant_relic(rid)
-	check(got == {"wild_fragments": 6, "gemstones": 20} and prog.owned(rid) == 1, "second copy converts: " + str(got))
+	check(got == {"wild_fragments": 6, "gemstones": 20} and prog.owned(rid) == 1, "a copy past the free levels converts: " + str(got))
 	check(prog.currency("wild_fragments") == 6 and prog.currency("gemstones") == 20, "paid")
 	# old saves with extra copies convert once
 	p["relics"]["base:relic_ember_coal"] = 3

@@ -40,7 +40,8 @@ func test_loot_cards_are_legendary_and_boss_only():
 		check(c.get("rarity", "") == "legendary", id + " is legendary")
 		regions[c.get("region", "")] = int(regions.get(c.get("region", ""), 0)) + 1
 		check(ArtFolder.find("cards", id) != "", id + " has a picture")
-	check(regions.size() == 9 and regions.values().all(func(n): return n >= 2), "two per base region: %s" % regions)
+	# Treasures batch 2: six per base region and eight regionless ones ("").
+	check(regions.size() == 10 and regions.values().all(func(n): return n >= 6), "six per base region: %s" % regions)
 	# never in adventure card pools, decks, conjure or drafts
 	for aid in db.adventures:
 		for cid in db.adventures[aid].get("pools", {}).get("cards", []):
@@ -82,21 +83,19 @@ func test_boss_fights_with_its_treasure_and_drops_it():
 	check(offer["options"].all(func(id): return db.cards[id].get("loot", false)), "only loot cards")
 	var deck = run.state["deck"].size()
 	run.choose_reward(1)
-	check(run.state["deck"].size() == deck + 1 and run.state["deck"].has(offer["options"][1]), "one copy joins the deck")
+	check(run.state["deck"].size() == deck and not run.state["deck"].has(offer["options"][1]), "treasures are only collected: none joins the deck")
 	check(run.state["loot_claimed"] == [offer["options"][1]], "and is claimed")
 	check(run.state["status"] == "won", "the adventure ends after the last boss")
-	# the Treasury keeps it, and it can show up in a later run's card offer
+	# the Treasure Vault keeps it; it never shows up as a card offer (carry it from the Relics tab instead)
 	var prog = _prog()
 	var res = prog.apply_run(run.state)
-	check(prog.treasury() == [offer["options"][1]] and res.get("treasury", []) == [offer["options"][1]], "the Treasury keeps it")
+	check(prog.treasury() == [offer["options"][1]] and res.get("treasury", []) == [offer["options"][1]], "the Treasure Vault keeps it")
 	check(not prog.add_to_treasury(offer["options"][1]) and not prog.add_to_treasury("base:recruit"), "once, and only loot")
 	var later = AdventureRun.new(db)
 	later.start(ADV, "base:champ_kael", 9)
 	later.state["treasury"] = prog.treasury()
-	db.adventures[ADV]["treasury_chance"] = 100
-	var opts = later._roll_choices("card", 3, "")
-	db.adventures[ADV].erase("treasury_chance")
-	check(opts.size() == 3 and opts[2] == offer["options"][1], "a Treasury card takes the last card-offer slot")
+	for i in range(20):
+		check(not later._roll_choices("card", 3, "").has(offer["options"][1]), "treasures are never card offers")
 	completed = true
 
 func test_stolen_loot_is_kept():
@@ -116,7 +115,7 @@ func test_stolen_loot_is_kept():
 	var run = _at_boss(6)
 	var persist = {"counters": {}, "uses": {}, "loot_stolen": [loot]}
 	run.finish_combat(0, 12, persist)
-	check(run.state["deck"].has(loot) and run.state["loot_claimed"].has(loot), "the stolen treasure stays in the deck and is claimed")
+	check(not run.state["deck"].has(loot) and run.state["loot_claimed"].has(loot), "the stolen treasure is claimed for the Vault, not added to the deck")
 	run.choose_reward(0)
 	check(not run.state["offer"].get("options", []).has(loot), "it is not offered again")
 	# the universal Treasure Hunter's Hook power steals it from round 3

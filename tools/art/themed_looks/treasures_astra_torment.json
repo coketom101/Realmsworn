@@ -1,0 +1,16 @@
+{
+ "region": "Reign of Torment",
+ "prefix": "astra_torment:",
+ "style": "paint",
+ "theme": "dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm, legendary treasure glow",
+ "object_theme": "dark fantasy tyrant's court theme, black iron, violet and crimson glow",
+ "champions": {},
+ "cards": {
+  "loot_iron_maiden": "a spiked black iron torture cabinet in a violet-lit dungeon court, chains hanging, eerie purple glow",
+  "loot_altar_of_sacrifice": "a black stone altar under violet torchlight with a curved ritual dagger and red candles in a tyrant's chapel",
+  "loot_plague_cart": "a rotting wooden cart overflowing with glowing-eyed rats rolling through a dark violet-lit city gate",
+  "loot_flaying_whip": "a barbed black leather whip coiled on a velvet cushion, violet sparks running along its hooks",
+  "loot_throne_colossus": "a gigantic armoured tyrant made of black iron and violet fire rising from a throne of chains, crushing banners underfoot",
+  "loot_chains_of_dominion": "heavy black iron chains with violet glowing runes on each link, coiled around a throne's armrest"
+ }
+}

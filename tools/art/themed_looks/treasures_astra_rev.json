@@ -1,0 +1,16 @@
+{
+ "region": "The Final Revelation",
+ "prefix": "astra_rev:",
+ "style": "paint",
+ "theme": "cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars, legendary treasure glow",
+ "object_theme": "cosmic apocalypse theme, gold ornament, magenta and violet starlight",
+ "champions": {},
+ "cards": {
+  "loot_prophecy_of_stars": "a scroll of prophecy unfurling across a swirling magenta galaxy, golden constellations forming words",
+  "loot_last_herald": "a colossal cosmic herald with a gold halo and a trumpet of starlight, galaxies swirling behind its wings",
+  "loot_collapsing_star": "a dying star collapsing into a violet black hole, pulling planets and light into its swirling heart",
+  "loot_star_seed_nursery": "a cosmic nursery of glowing star seeds floating in a magenta nebula, tiny void creatures hatching",
+  "loot_doomsday_clock": "a giant golden clock of the end of days floating in space, its hands made of comets, cracks of light in its face",
+  "loot_event_horizon_ward": "a shimmering ring of bent starlight around a kneeling pilgrim, a black hole glowing behind like a halo"
+ }
+}

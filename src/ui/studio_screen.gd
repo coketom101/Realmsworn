@@ -2804,8 +2804,10 @@ func _economy_extras(form, d):
 		d["relic_upgrades"] = RelicRanksScript.DEFAULT_RULES.duplicate(true)
 	var ru = d["relic_upgrades"]
 	_section(form, "RELIC UPGRADES")
-	ui._add_label(form, "Each rank multiplies the relic's damage, heal, stat and stack numbers (at least +1). Relics with no numbers give the start bonus instead.", 12, UITheme.DIM)
-	_int(form, "Highest rank", ru, "max_rank", 1, 5)
+	ui._add_label(form, "Each level multiplies the relic's damage, heal, stat and stack numbers (at least +1). Relics with no numbers give the start bonus instead. At the Ascended level every effect happens twice.", 12, UITheme.DIM)
+	_int(form, "Highest level", ru, "max_rank", 1, 10)
+	_int(form, "Ascended at level (0 = never)", ru, "ascend_rank", 0, 10)
+	_int(form, "Duplicates give free levels up to", ru, "free_levels_to", 0, 10)
 	var costs = ru.get("costs", {})
 	ru["costs"] = costs
 	for rarity in ECO_RARITIES:
@@ -2814,7 +2816,7 @@ func _economy_extras(form, d):
 		for i in range(max(0, int(ru.get("max_rank", 3)) - 1)):
 			while list.size() <= i:
 				list.append(list[-1].duplicate() if not list.is_empty() else {"gemstones": 50})
-			ui._add_label(form, "%s relic, rank %d" % [rarity.capitalize(), i + 2], 13, UITheme.GOLD)
+			ui._add_label(form, "%s relic, level %d" % [rarity.capitalize(), i + 2], 13, UITheme.GOLD)
 			_bundle_editor(form, {"b": list[i]}, "b", false)
 	_relic_rank_numbers(form, ru)
 	if typeof(d.get("duplicates")) != TYPE_DICTIONARY:
@@ -2882,12 +2884,12 @@ func _relic_rank_numbers(form, ru):
 	ru["scale"] = scale
 	ru["fallback"] = fallback
 	for i in range(1, top):
-		ui._add_label(form, "Rank %d" % (i + 1), 13, UITheme.GOLD)
+		ui._add_label(form, "Level %d" % (i + 1), 13, UITheme.GOLD)
 		var row = _row(form, "Numbers x")
 		var spin = SpinBox.new()
 		spin.name = "RankScale%d" % (i + 1)
 		spin.min_value = 1.0
-		spin.max_value = 5.0
+		spin.max_value = 10.0
 		spin.step = 0.1
 		spin.value = float(scale[i])
 		spin.value_changed.connect(func(v): scale[i] = snappedf(v, 0.1); commit())

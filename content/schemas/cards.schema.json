@@ -1375,7 +1375,20 @@
         },
         "loot": {
           "type": "boolean",
-          "description": "Boss loot: only offered after a boss victory (or stolen from a boss deck); never in card pools, Conjure or drafts"
+          "description": "A treasure (boss loot): won from bosses into the Treasure Vault for good, carried one per adventure, levels 1-10 (src/progression/treasure_levels.gd); never in card pools, Conjure or drafts"
+        },
+        "treasure_style": {
+          "enum": [
+            "aggro",
+            "swarm",
+            "giants",
+            "spells",
+            "control",
+            "defence",
+            "gear",
+            "schemes"
+          ],
+          "description": "A treasure's playstyle (loot cards): the Treasure Vault filters by it and it fits champions whose synergy buckets it covers"
         },
         "text": {
           "type": "string"

@@ -67,7 +67,7 @@ func test_home_list_is_short_and_grouped():
 	for e in plan:
 		for k in e.get("kids", []):
 			kids.append(k["key"])
-	check(kids == ["cards", "codex", "cache", "studio", "sandbox", "packs"], "every old entry is still one tap inside a group")
+	check(kids == ["cards", "treasures", "codex", "cache", "studio", "sandbox", "packs"], "every old entry is still one tap inside a group (and the Treasure Vault): %s" % str(kids))
 	ui.menus.show_menu()
 	check(_newest(ui, "Menu_collection") != null and _newest(ui, "Menu_exit") != null, "groups and EXIT are on the list")
 	check(_newest(ui, "Menu_codex") == null or not _newest(ui, "Menu_codex").is_visible_in_tree(), "groups start closed")

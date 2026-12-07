@@ -417,7 +417,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "all_copies"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
-	run.state["treasury"] = progression.treasury()   # boss loot claimed before can show up in card offers
+	run.state["treasury"] = progression.treasury()   # treasures you own: boss rewards offer new ones first
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
@@ -516,7 +516,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "all_copies"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
-	run.state["treasury"] = progression.treasury()   # boss loot claimed before can show up in card offers
+	run.state["treasury"] = progression.treasury()   # treasures you own: boss rewards offer new ones first
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()

@@ -1,0 +1,16 @@
+{
+ "region": "The Worldspine",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "mythic land of sleeping titans theme, mountains that are giants' backs, colossal stone faces in cliffs, storm clouds around peaks, mossy ruins, tiny villages for scale, warm dawn and storm light, legendary treasure glow",
+ "object_theme": "mythic titan theme, carved stone, moss, bronze and storm light",
+ "champions": {},
+ "cards": {
+  "loot_sleeping_titan": "a mountain range that is the back of a sleeping stone titan, one great eye opening in the cliff face at dawn",
+  "loot_rockslide": "a rockslide tumbling down a titan's mossy shoulder, the boulders waking into small stone creatures",
+  "loot_mountain_heart": "a glowing green gemstone heart wrapped in carved stone and moss, beating slowly on a cliffside shrine",
+  "loot_storm_eagle_rider": "a hill-folk warrior riding a giant storm eagle through lightning above colossal stone faces in the clouds",
+  "loot_avalanche_of_stone": "a titan's fist smashing down on a mountain pass, a wave of stone and dust crashing over an army",
+  "loot_runestone_of_ancients": "a tall standing runestone carved with glowing bronze runes on a windswept titan's ridge, storm clouds swirling"
+ }
+}

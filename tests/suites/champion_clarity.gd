@@ -85,10 +85,12 @@ func test_relic_picker_shows_effects_before_equipping():
 	check(picker != null and ui.menus.relic_pick_slot == 0, "choosing a slot opens the picker")
 	var tile = _find(ui, "RelicChoice_base_relic_ember_coal")
 	check(tile != null and tile.find_child("RelicIcon", true, false) != null, "relics are picture tiles")
-	check(tile.tooltip_text.contains(ui.db.relics["base:relic_ember_coal"]["text"]), "hover shows the full effect")
+	# (the shared test profile may already own a copy: a duplicate is a free level, so read the owned level's text)
+	var shown = ui.db.relics[ui.progression.ranked_relic("base:relic_ember_coal")]["text"]
+	check(tile.tooltip_text.contains(shown), "hover shows the full effect")
 	tile.pressed.emit()
 	var text = _find(ui, "RelicDetailText")
-	check(ui.menus.relic_pick_focus == "base:relic_ember_coal" and text != null and text.text == ui.db.relics["base:relic_ember_coal"]["text"],
+	check(ui.menus.relic_pick_focus == "base:relic_ember_coal" and text != null and text.text == shown,
 		"tapping a relic shows what it does")
 	check(ui.progression.loadout(CHAMP)[0] == "", "looking does not equip")
 	var eq = _find(ui, "EquipRelic")

@@ -972,11 +972,14 @@ def validate_economy_extras(economy):
                     errs.append(f"{eid}: prestige unknown field {k}")
         ru = eco.get("relic_upgrades", {})
         if ru:
-            if not 1 <= int(ru.get("max_rank", 3)) <= 5:
-                errs.append(f"{eid}: relic_upgrades max_rank must be 1 to 5")
+            if not 1 <= int(ru.get("max_rank", 10)) <= 10:
+                errs.append(f"{eid}: relic_upgrades max_rank must be 1 to 10")
+            for k in ("ascend_rank", "free_levels_to"):
+                if k in ru and (not isinstance(ru[k], int) or isinstance(ru[k], bool) or not 0 <= ru[k] <= 10):
+                    errs.append(f"{eid}: relic_upgrades {k} must be 0 to 10")
             scale = ru.get("scale", [1.0])
-            if not isinstance(scale, list) or not scale or any(not isinstance(x, (int, float)) or not 1 <= x <= 5 for x in scale):
-                errs.append(f"{eid}: relic_upgrades scale must be a list of numbers from 1 to 5")
+            if not isinstance(scale, list) or not scale or any(not isinstance(x, (int, float)) or not 1 <= x <= 10 for x in scale):
+                errs.append(f"{eid}: relic_upgrades scale must be a list of numbers from 1 to 10")
             for rarity, costs in ru.get("costs", {}).items():
                 if rarity not in RARITIES:
                     errs.append(f"{eid}: relic_upgrades unknown rarity {rarity}")
@@ -984,6 +987,15 @@ def validate_economy_extras(economy):
                     errs += _bundle_errs(f"{eid} relic_upgrades {rarity} rank {i + 2}", c)
             for i, b in enumerate(ru.get("fallback", [])):
                 errs += [f"{eid}: relic_upgrades fallback {i + 1} unknown field {k}" for k in b if k not in ("max_nexus", "gold")]
+        tu = eco.get("treasure_upgrades", {})
+        if tu:
+            errs += [f"{eid}: treasure_upgrades unknown field {k}" for k in tu if k not in
+                     ("max_level", "stat_per_level", "scale", "cost_cut", "echo_level", "free_levels_to", "duplicate", "costs")]
+            for k in ("max_level", "echo_level", "free_levels_to"):
+                if k in tu and (not isinstance(tu[k], int) or isinstance(tu[k], bool) or not 0 <= tu[k] <= 10):
+                    errs.append(f"{eid}: treasure_upgrades {k} must be 0 to 10")
+            for i, c in enumerate(tu.get("costs", [])):
+                errs += _bundle_errs(f"{eid} treasure_upgrades level {i + 2}", c)
         du = eco.get("duplicates", {})
         if du:
             for rarity, b in du.get("relic", {}).items():

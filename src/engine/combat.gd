@@ -115,7 +115,7 @@ func setup(config):
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
-			"kw_rules": {"allies": {}, "enemies": {}},
+			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")),
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -2877,6 +2877,24 @@ func _check_winner():
 	_log("Game over: draw" if winner == 2 else "P%d: won the game" % winner)
 
 # ---------- rounds ----------
+# A carried treasure (config side "treasure", AdventureRun state "treasure"; src/progression/treasure_levels.gd) is
+# drawn at the Round Start of round TREASURE_CALL_ROUND if it is still in the deck, once a game.
+const TREASURE_CALL_ROUND = 3
+func _call_treasure():
+	if round_num < TREASURE_CALL_ROUND:
+		return
+	for p in range(2):
+		var tr = str(players[p].get("treasure", ""))
+		if tr == "" or players[p].get("treasure_called", false):
+			continue
+		players[p]["treasure_called"] = true
+		var base = db.base_of(tr)
+		if players[p]["hand"].any(func(id): return db.base_of(id) == base):
+			continue
+		if players[p]["deck"].any(func(id): return db.base_of(id) == base):
+			_log("P%d calls their treasure" % p)
+			draw_card(p, false, base)
+
 func _start_round():
 	round_num += 1
 	var attacker = (round_num - 1 + first_attacker) % 2
@@ -2927,6 +2945,7 @@ func _start_round():
 	if season >= 0:
 		turn_season(1)
 	_check_deaths()
+	_call_treasure()
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
 		for u in players[p]["board"]:

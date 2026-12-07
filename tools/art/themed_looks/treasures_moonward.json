@@ -1,0 +1,16 @@
+{
+ "region": "The Moonward Isles",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents, legendary treasure glow",
+ "object_theme": "",
+ "champions": {},
+ "cards": {
+  "loot_moonlit_katana": "a katana with a pale moonlight blade resting on a lacquered stand in a quiet shrine, cherry petals drifting",
+  "loot_lantern_festival": "a night festival of floating paper lanterns over a moonlit harbour, mischievous fox spirits dancing among them",
+  "loot_shrine_of_still_water": "a small island shrine on a mirror-still lake under the full moon, a torii gate reflected perfectly in the water",
+  "loot_ink_of_the_moon": "a calligraphy brush painting a glowing crescent moon in silver ink that lifts off the paper",
+  "loot_shadow_of_the_isles": "a masked shinobi crouched on a pagoda roof against the moon, a chain blade unfurling from her hand",
+  "loot_mist_veil_gate": "a weathered red torii gate half lost in thick moonlit mist on a pine-covered island, figures fading into the fog"
+ }
+}

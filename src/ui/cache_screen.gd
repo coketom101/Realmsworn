@@ -106,5 +106,5 @@ func _on_pick(i):
 static func _bundle(b):
 	var parts = []
 	for k in b:
-		parts.append("%d %s" % [int(b[k]), str(k).replace("_", " ")])
+		parts.append("%d %s%s" % [int(b[k]), str(k).replace("_", " "), "s" if k == "free_level" and int(b[k]) > 1 else ""])
 	return ", ".join(PackedStringArray(parts)) if not parts.is_empty() else "nothing"

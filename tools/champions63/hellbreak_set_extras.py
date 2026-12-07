@@ -278,9 +278,9 @@ def looks():
     return out
 
 
-# subtype items go through tools/items_batch2/new63.py (kit.item arguments) into hellbreak's items_batch2.json
+# Arm items (equipment items: the loader takes subtypes on unit/champion items only, so the deck rule asks for Arms) go through tools/items_batch2/new63.py (kit.item arguments) into hellbreak's items_batch2.json
 items = [dict(pack=PACK, slug=iid[len("item_"):], name=name, rarity=rarity, slots=["equipment"], text=text, look=look,
-              arch="subtype", abilities=abilities, subtypes=[sub], requires=[{"deck": sub, "at_least": need}],
+              arch="subtype", abilities=abilities, requires=[{"deck": sub, "at_least": need}],
               **({"power": 1, "health": 1} if text == "+1|+1." else {}))
          for iid, name, rarity, sub, text, abilities, need, look in ITEMS]
 

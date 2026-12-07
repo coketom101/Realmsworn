@@ -240,9 +240,6 @@
           ]
         }
       ],
-      "subtypes": [
-        "arm"
-      ],
       "requires": [
         {
           "deck": "arm",
@@ -261,9 +258,6 @@
       "text": "+1|+1.",
       "power": 1,
       "health": 1,
-      "subtypes": [
-        "arm"
-      ],
       "requires": [
         {
           "deck": "arm",
@@ -291,9 +285,6 @@
             }
           ]
         }
-      ],
-      "subtypes": [
-        "arm"
       ],
       "requires": [
         {

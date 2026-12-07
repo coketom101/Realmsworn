@@ -6,13 +6,19 @@ extends RefCounted
 
 const MAX_MOMENTS = 3   # at most this many extra sounds for one change, most telling first
 const FLEX_AT = 3       # a single unit gaining this much Power or Health at once is a big boost
+const OVERKILL_BY = 3   # a strike that leaves its target this far below 0 Health throws it off the table
 
 # The extra sounds for the change from `before` to `after` (BattleFx.snapshot dictionaries).
-# stack_before/stack_after: how many spells were waiting on the stack at each point.
-static func moments(before, after, stack_before = 0, stack_after = 0) -> Array:
+# stack_before/stack_after: how many spells were waiting on the stack at each point. events: the new Combat.fx
+# entries of the change (strikes carry the target's Health after the hit, so an overkill can be heard).
+static func moments(before, after, stack_before = 0, stack_after = 0, events = []) -> Array:
 	var out = []
 	if before == null or after == null or before.is_empty() or after.is_empty():
 		return out
+	for e in events:
+		if e is Dictionary and str(e.get("t", "")) == "strike" and e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
+			out.append("overkill")
+			break
 	var bn = before.get("nexus", [0, 0])
 	var an = after.get("nexus", [0, 0])
 	for p in range(2):

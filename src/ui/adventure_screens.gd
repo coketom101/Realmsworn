@@ -1811,9 +1811,12 @@ func show_event():
 	for i in range(options.size()):
 		var why = run().why_cannot_pick(i)
 		var b = ui._add_button(box, options[i]["label"] + ("" if why == "" else "   (" + why + ")"), _on_pick.bind(i))
-		b.custom_minimum_size = Vector2(0, 46)
+		b.name = "EventOption%d" % i
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.disabled = why != ""
+		# Realmsworn 2.0: astralab's choice box, the choice over a smaller line of what it does
+		var said = UITheme.split_option(options[i]["label"])
+		UITheme.option_box(b, said[0], said[1] if why == "" else why, UITheme.GOLD if why == "" else UITheme.BAD)
 		# Chance outcomes show their odds under the option (src/adventure/wayfarers.gd).
 		var chances = Wayfarers.odds(options[i])
 		if not chances.is_empty():
@@ -1848,9 +1851,12 @@ func show_trader():
 			label = "%s: %s" % [label, db().cards[sv["card"]]["name"]]
 		var price = _cost_text(sv["cost"])
 		var b = ui._add_button(box, "%s  -  %s%s" % [label, price, "" if why == "" else "   (" + why + ")"], _on_service.bind(i))
-		b.custom_minimum_size = Vector2(0, 42)
+		b.name = "TraderService%d" % i
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.disabled = why != ""
+		var said = UITheme.split_option(label)
+		var line = price.substr(0, 1).to_upper() + price.substr(1) + ("" if said[1] == "" else "  -  " + said[1])
+		UITheme.option_box(b, said[0], line if why == "" else "%s  -  %s" % [line, why], UITheme.GOLD if why == "" else UITheme.BAD)
 		if sv["service"] == "burden_ware":
 			_hover(b, CardView.card_info(db(), sv["card"]))
 	if trader_pick >= 0 and trader_pick < list.size():

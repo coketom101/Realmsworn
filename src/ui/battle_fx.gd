@@ -15,6 +15,8 @@ const HIT_STOP_MIN = 4      # a hit this big on a unit freezes the action for a 
 const NEXUS_STOP_MIN = 3    # the same for Nexus damage
 const HIT_STOP = 0.07       # seconds the action freezes
 const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
+const OVERKILL_BY = 3      # a strike leaving its target this far below 0 Health is an overkill (the unit is thrown)
+const THROWN_TIME = 0.6    # an overkilled unit spinning off the table
 const ROUND_BANNER = 1.7    # seconds the round banner stays up (astralab's 1.7 s)
 const DRAW_FLIGHT = 0.52   # a drawn card flying from the deck to the hand (astralab's 0.52 s)
 const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target
@@ -118,6 +120,7 @@ static func plan(before, after, events, level):
 	var n = 0
 	var prev = {}
 	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
+	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
 	# damage from abilities and spells (op damage/drain, the Wyrm's bite): a bolt flies from its source to what it
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
@@ -162,6 +165,8 @@ static func plan(before, after, events, level):
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):
 			impact[key] = at + (LUNGE_IN if full else 0.0)
+		if e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
+			overkill[key] = true
 		if e.has("hp") or e.has("nx"):
 			if not landed.has(key):
 				landed[key] = []
@@ -241,6 +246,8 @@ static func plan(before, after, events, level):
 			if gone.has(uid):
 				# recalled to hand, captured by a unit, obliterated: it leaves its own way, not as a death
 				death.merge(gone[uid], true)
+			elif full and overkill.has(uid):
+				death["thrown"] = true   # astralab's overkill: hit far past its Health, it is flung off the table
 			out.append(death)
 	# survivors stay where they were until the dead have faded, then slide to their new places
 	var settle = 0.0
@@ -478,7 +485,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if how == "obliterate" and flashes:
 					Juice.shatter(layer, r, col, float(s["at"]) + 0.06, int(s["uid"]), 1.5)
 				continue
-			if ghost != null:
+			if ghost != null and s.get("thrown", false):
+				_thrown(layer, ghost, r, float(s["at"]), int(s["uid"]))
+				ghosts[s["uid"]] = ghost
+			elif ghost != null:
 				_fall(layer, ghost, r, s.get("fall", false), float(s["at"]), int(s.get("side", 0)))
 				ghosts[s["uid"]] = ghost
 			if s.get("fall", false):
@@ -1049,6 +1059,25 @@ static func _fall(layer, ghost, rect, fall, at, side = 0):
 		t.tween_property(ghost, "modulate", Color(0.4, 0.3, 0.35, 0.0), DEATH_TIME).set_delay(0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	else:
 		t.tween_property(ghost, "modulate", Color(0.4, 0.3, 0.35, 0.0), 0.45).set_delay(0.08)
+	t.chain().tween_callback(ghost.queue_free)
+
+# An overkilled unit: a red flash, then it spins up and off to one side, shrinking and fading (THROWN_TIME).
+static func _thrown(layer, ghost, rect, at, uid):
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(ghost)
+	ghost.global_position = rect.position
+	ghost.size = rect.size
+	ghost.pivot_offset = rect.size / 2
+	var dir = 1.0 if uid % 2 == 0 else -1.0
+	var to = ghost.position + Vector2(dir * (260.0 + float(uid % 5) * 30.0), -230.0)
+	var t = _tween(ghost)
+	t.tween_interval(at)
+	t.tween_property(ghost, "modulate", Color(2.0, 0.6, 0.5, 1.0), 0.06)
+	t.set_parallel(true)
+	Motion.prop(t, ghost, "position", ghost.position, to, THROWN_TIME, Motion.FLIGHT, 0.06)
+	t.tween_property(ghost, "rotation_degrees", dir * 400.0, THROWN_TIME).set_delay(0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(ghost, "scale", Vector2.ONE * 0.45, THROWN_TIME).set_delay(0.06)
+	t.tween_property(ghost, "modulate", Color(1.0, 0.8, 0.8, 0.0), THROWN_TIME * 0.45).set_delay(0.06 + THROWN_TIME * 0.55)
 	t.chain().tween_callback(ghost.queue_free)
 
 static func _show_cast(layer, card, side, at, center, start = Rect2()):

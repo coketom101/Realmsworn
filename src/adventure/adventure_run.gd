@@ -141,6 +141,11 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"powers_gained": 0, "damage_taken": 0}}
 	if treasure != "":
 		state["treasure"] = treasure
+	# The pet you wore when the run started (src/progression/pets.gd) and its small perk, frozen for the whole run.
+	var pet_power = str(bonuses.get("pet_power", ""))
+	if pet_power != "" and db.powers.has(pet_power) and db.powers[pet_power].get("pet", false):
+		state["pet"] = str(bonuses.get("pet", ""))
+		state["pet_power"] = pet_power
 	if generated != null:
 		state["generated"] = generated
 	else:
@@ -248,11 +253,16 @@ func run_rule(key):
 	var n = curse_run(key)
 	if state.get("girlfriend", false):   # Girlfriend mode: half-price shops, double gold, bigger heals
 		n += int(GirlfriendMode.RUN_BONUS.get(key, 0))
-	for pw in state.get("powers", []):
+	for pw in state.get("powers", []) + pet_powers():
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
 			n += int(r.get(key, 0))
 	return n
+
+# The run's pet perk (src/progression/pets.gd): a power held beside the others, never offered, never lost.
+func pet_powers() -> Array:
+	var pw = str(state.get("pet_power", ""))
+	return [pw] if pw != "" and db.powers.has(pw) else []
 
 # Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
 func set_girlfriend(on):
@@ -826,7 +836,7 @@ func encounter_config():
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
 		if not player_powers.has(pw):
 			player_powers.append(pw)
-	for pw in mut.get("player_powers", []):
+	for pw in mut.get("player_powers", []) + pet_powers():
 		if not player_powers.has(pw):
 			player_powers.append(pw)
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
@@ -1159,7 +1169,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
 	var won_type = won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else ""
-	for pw in state["powers"]:
+	for pw in state["powers"] + pet_powers():
 		if db.powers.has(pw):
 			_power_bonus(db.powers[pw].get("after_win", {}))
 			# after_elite / after_boss: paid only for those wins (powers batch 3)

@@ -1,10 +1,12 @@
 extends RefCounted
-# The Cosmetics screen (Quests > Cosmetics): card backs, board themes and Nexus styles, each with a preview drawn
+# The Cosmetics screen (Quests > Cosmetics): card backs, board themes, Nexus styles and pets (src/progression/pets.gd), each with a preview drawn
 # in code, how to unlock it, and Wear. The rules live in src/progression/cosmetics.gd; main.equip_cosmetic wears one.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const PetScript = preload("res://src/ui/pet.gd")
+const Pets = preload("res://src/progression/pets.gd")
 
 var ui
 var fresh = []     # cosmetics unlocked since you last opened the screen (shown as NEW; tests read it)
@@ -69,6 +71,11 @@ func _tile(flow, cos, id):
 	var t = ui._add_label(v, str(item.get("text", "")), 12, UITheme.DIM)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.custom_minimum_size.x = 180
+	var perk = Pets.perk_line(ui.db, str(item.get("look", {}).get("perk", ""))) if item["slot"] == "pet" else ""
+	if perk != "":   # a pet's small adventure perk
+		var pl = ui._add_label(v, "In adventures: " + perk, 12, UITheme.GOLD)
+		pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		pl.custom_minimum_size.x = 180
 	var u = ui._add_label(v, cos.unlock_text(id), 11, UITheme.GOOD if owned else UITheme.FAINT)
 	u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	u.custom_minimum_size.x = 180
@@ -89,6 +96,16 @@ func preview(item) -> Control:
 			w.setup({"back": true})
 			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			return w
+		"pet":   # the pet itself, moving (tap it to pet it)
+			if str(look.get("kind", "")) == "":
+				var none = Label.new()
+				none.text = "No pet"
+				none.add_theme_color_override("font_color", UITheme.FAINT)
+				return none
+			var pet = PetScript.new(str(look.get("kind", "")), 120.0)
+			pet.can_sleep = false
+			pet.on_pat = ui.pet_patted
+			return pet
 		"nexus":
 			var orb = HudWidgets.nexus(20, 20, false)
 			orb.tint = Color(str(look.get("tint", "#ffd27a")))

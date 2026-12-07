@@ -60,6 +60,8 @@ const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
+const Pets = preload("res://src/progression/pets.gd")
+const BattlePet = preload("res://src/ui/battle_pet.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -412,7 +414,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		var extras = _run_extras(second, curses)
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
-		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who), "", extras)
+		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who)), progression.equipped_relics(who), "", extras)
 		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
 	else:
 		run.start(adventure_id, who, seed_value)
@@ -511,7 +513,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
 		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
-		run.start(built["adventure"], who, built["seed"], progression.start_bonuses(who, modes.fixed_progress(mode_id)), relics, kind, built["opts"])
+		run.start(built["adventure"], who, built["seed"], pet_bonus(progression.start_bonuses(who, modes.fixed_progress(mode_id))), relics, kind, built["opts"])
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
@@ -925,6 +927,33 @@ func _sync_cheerleader():
 		remove_child(cheerleader)
 		cheerleader = null
 
+# Pets (src/progression/pets.gd): the pet you wear joins a new run with its perk; it lives on main like Posy.
+func pet_bonus(bonuses: Dictionary) -> Dictionary:
+	var out = bonuses.duplicate()
+	if ai_enabled:
+		out.merge(Pets.run_bonus(cosmetics()), true)
+	return out
+
+# The pet drawn now: in an adventure the one it started with, else the one you wear ("" for none).
+func pet_kind() -> String:
+	if cosmetics() == null or not ai_enabled:
+		return ""
+	if run != null and run.state.has("pet"):
+		return str(run.state["pet"])
+	return Pets.kind_of(cosmetics())
+
+# Tapping a pet anywhere: a chime and one towards "Best Friends" (Pets.STAT_PATS).
+func pet_patted():
+	sfx("gem")
+	if goals != null:
+		goals.record_event({Pets.STAT_PATS: 1}, local_now())
+
+var battle_pet = null
+func _sync_pet():
+	if battle_pet == null:
+		battle_pet = BattlePet.new(self)
+		add_child(battle_pet)
+
 # Puts the card back you wear on every card back (CardWidget.back_style).
 func apply_cosmetics():
 	CardWidget.back_style = cosmetics().look("card_back") if cosmetics() != null else {}
@@ -986,6 +1015,7 @@ func apply_settings():
 	apply_edges()
 	apply_cosmetics()
 	_sync_cheerleader()
+	_sync_pet()
 
 var _window_size_applied = "-"   # the window size last applied ("-": none yet)
 var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
@@ -5923,16 +5953,24 @@ func screenshot_setup(scenario):
 			else:
 				saves.delete_run(PROFILE)
 				start_mode("base:mode_weekly", "base:champ_veyra", 5)
-		"cosmetics", "cosmetics_battle":
+		"cosmetics", "cosmetics_battle", "cosmetics_pets":
 			profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
 			goals = Goals.new(db, profile, progression)
-			if scenario == "cosmetics":
+			if scenario == "cosmetics_pets":   # the Pets row (src/progression/pets.gd), scrolled into view
+				equip_cosmetic("pet_cinder")
+				menus.show_cosmetics()
+				var tile = screen_root.find_child("Cosmetic_pet_pebble", true, false)
+				var scroll = screen_root.find_children("*", "ScrollContainer", true, false)
+				if tile != null and not scroll.is_empty():
+					get_tree().create_timer(0.1).timeout.connect(func(): scroll[0].ensure_control_visible(tile); scroll[0].scroll_vertical += 400)
+			elif scenario == "cosmetics":
 				equip_cosmetic("back_ember")
 				menus.show_cosmetics()
 			else:
 				equip_cosmetic("back_frost")
 				equip_cosmetic("board_ember")
 				equip_cosmetic("nexus_ember")
+				equip_cosmetic("pet_cinder")
 				start_game("base:enc_hours", 7)
 				game.apply({"type": "mulligan", "player": ME, "indices": []})
 				_advance()

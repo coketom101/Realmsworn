@@ -2,14 +2,15 @@ extends RefCounted
 # Cosmetics (no UI, tested): card backs, board themes and Nexus styles that achievements unlock.
 # The list is assets/cosmetics/cosmetics.json ({"cosmetics": [...]}); every look is drawn in code (CardWidget
 # back_style, main._board_zone, HudWidgets nexus shape), so no picture files are needed.
-# An entry: id, slot (card_back, board, nexus), name, text, unlock and look. unlock is one of
+# An entry: id, slot (card_back, board, nexus, pet), name, text, unlock and look. A pet's look is {kind, perk}: kind is
+# how src/ui/pet_art.gd draws it ("" for No pet) and perk the power it brings into adventures (src/progression/pets.gd). unlock is one of
 #   {"default": true}                    always owned
 #   {"achievement": "<quest id>"}         owned once that achievement is done (claimed or not)
 #   {"legend_level": n}                  owned from that Legend level
 # What you wear lives in profile["cosmetics"] = {"equipped": {slot: id}, "seen": [ids shown as owned]}.
 const FILE = "res://assets/cosmetics/cosmetics.json"
-const SLOTS = ["card_back", "board", "nexus"]
-const SLOT_NAMES = {"card_back": "Card backs", "board": "Board themes", "nexus": "Nexus styles"}
+const SLOTS = ["card_back", "board", "nexus", "pet"]
+const SLOT_NAMES = {"card_back": "Card backs", "board": "Board themes", "nexus": "Nexus styles", "pet": "Pets"}
 
 var items = {}       # id -> entry
 var order = []       # ids in file order

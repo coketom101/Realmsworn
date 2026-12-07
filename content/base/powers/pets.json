@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {"id": "base:pet_pebble", "name": "Pebble's Belly Flop", "rarity": "common", "pet": true, "text": "The first time you summon an ally each battle, grant it +1|+1.", "abilities": [{"trigger": "ally_summoned", "effects": [{"op": "buff", "target": "event_unit", "power": 1, "health": 1, "duration": "permanent"}], "restriction": {"per_game": 1}}]},
+    {"id": "base:pet_ripple", "name": "Ripple's Shiny Stones", "rarity": "common", "pet": true, "text": "After each battle you win, gain 6 gold.", "abilities": [], "after_win": {"gold": 6}},
+    {"id": "base:pet_cinder", "name": "Cinder's Ember Puff", "rarity": "common", "pet": true, "text": "Round Start in round 3: Deal 2 to the strongest enemy.", "abilities": [{"trigger": "round_start", "effects": [{"op": "damage", "target": "strongest_enemy", "amount": 2}], "conditions": [{"type": "compare", "left": {"round": true}, "op": "==", "right": 3}]}]},
+    {"id": "base:pet_hoot", "name": "Hoot's Night Watch", "rarity": "common", "pet": true, "text": "Round Start in round 2: Draw 1.", "abilities": [{"trigger": "round_start", "effects": [{"op": "draw", "amount": 1}], "conditions": [{"type": "compare", "left": {"round": true}, "op": "==", "right": 2}]}]},
+    {"id": "base:pet_bramble", "name": "Bramble's Prickles", "rarity": "common", "pet": true, "text": "When your Nexus first falls to half health in a battle, grant all allies +0|+2.", "abilities": [{"trigger": "nexus_half", "effects": [{"op": "buff", "target": "all_allies", "power": 0, "health": 2, "duration": "permanent"}]}]},
+    {"id": "base:pet_mochi", "name": "Mochi's Soft Paws", "rarity": "common", "pet": true, "text": "Healers heal 25% more.", "abilities": [], "run": {"heal_percent": 25}},
+    {"id": "base:pet_wisp", "name": "Wisp's Starlight", "rarity": "common", "pet": true, "text": "Round End: Heal your Nexus 1.", "abilities": [{"trigger": "round_end", "effects": [{"op": "heal", "target": "own_nexus", "amount": 1}]}]},
+    {"id": "base:pet_clank", "name": "Clank's Wind-Up", "rarity": "common", "pet": true, "text": "When your champion levels up, grant it +1|+1.", "abilities": [{"trigger": "champion_levels_up", "effects": [{"op": "buff", "target": "event_unit", "power": 1, "health": 1, "duration": "permanent"}]}]},
+    {"id": "base:pet_fen", "name": "Fen's Haggling", "rarity": "common", "pet": true, "text": "Shop prices are 10% lower.", "abilities": [], "run": {"price_percent": -10}},
+    {"id": "base:pet_bloop", "name": "Bloop's Wobble", "rarity": "common", "pet": true, "text": "The first time an ally dies each battle, draw 1.", "abilities": [{"trigger": "ally_dies", "effects": [{"op": "draw", "amount": 1}], "restriction": {"per_game": 1}}]},
+    {"id": "base:pet_harry", "name": "Harry's Cheek Pouches", "rarity": "common", "pet": true, "text": "After each battle you win, heal your Nexus 2.", "abilities": [], "after_win": {"heal": 2}}
+  ]
+}

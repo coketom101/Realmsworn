@@ -19,6 +19,7 @@ const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
+const PetScript = preload("res://src/ui/pet.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
@@ -646,6 +647,14 @@ func show_map():
 		token.moving = not UITheme.reduced_motion and ui.effects_level() != "off"
 		token.position = AdventureFeel.token_spot(centers[at], token.size, NODE_SIZE)
 		view.add_child(token)
+		# your pet walks beside the champion (src/progression/pets.gd); it moves with the token
+		if ui.pet_kind() != "":
+			var pet = PetScript.new(ui.pet_kind(), 52.0)
+			pet.name = "MapPet"
+			pet.can_sleep = false
+			pet.position = Vector2(-40, token.size.y - 50)
+			pet.on_pat = ui.pet_patted
+			token.add_child(pet)
 		map_token = token
 		map_centers = centers
 	view.queue_redraw()

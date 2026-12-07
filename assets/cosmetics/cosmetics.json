@@ -46,6 +46,31 @@
     {"id": "nexus_void", "slot": "nexus", "name": "Void Pearl", "text": "A violet pearl with a ring of dark matter.", "unlock": {"achievement": "base:q_a_destroy500"},
      "look": {"tint": "#c080ff", "shape": "ring"}},
     {"id": "nexus_heart", "slot": "nexus", "name": "Heartlight", "text": "A rosy orb circled by little hearts.", "unlock": {"achievement": "base:q_gf_hearts"},
-     "look": {"tint": "#ff8fc8", "shape": "heart"}}
+     "look": {"tint": "#ff8fc8", "shape": "heart"}},
+
+    {"id": "pet_pebble", "slot": "pet", "name": "Pebble", "text": "A penguin chick in a frost-blue scarf. Waddles about, and belly-slides when it gets bored.", "unlock": {"default": true},
+     "look": {"kind": "pebble", "perk": "base:pet_pebble"}},
+    {"id": "pet_ripple", "slot": "pet", "name": "Ripple", "text": "A river otter with a rune-lit stone it never lets go of. Tosses it up to show off.", "unlock": {"default": true},
+     "look": {"kind": "ripple", "perk": "base:pet_ripple"}},
+    {"id": "pet_fen", "slot": "pet", "name": "Fen", "text": "A fox kit with a tail bigger than itself, and a nose for a bargain.", "unlock": {"achievement": "base:q_a_first"},
+     "look": {"kind": "fen", "perk": "base:pet_fen"}},
+    {"id": "pet_mochi", "slot": "pet", "name": "Mochi", "text": "A moon-grey bunny with a silver crescent on its brow. One ear never stays up.", "unlock": {"achievement": "base:q_pet_pats"},
+     "look": {"kind": "mochi", "perk": "base:pet_mochi"}},
+    {"id": "pet_bramble", "slot": "pet", "name": "Bramble", "text": "A hedgehog who carries a berry on its spines and curls into a ball to roll about.", "unlock": {"achievement": "base:q_a_blocks300"},
+     "look": {"kind": "bramble", "perk": "base:pet_bramble"}},
+    {"id": "pet_hoot", "slot": "pet", "name": "Hoot", "text": "A dusk owl with gold-ringed eyes. It can turn its head nearly all the way round.", "unlock": {"achievement": "base:q_a_spells250"},
+     "look": {"kind": "hoot", "perk": "base:pet_hoot"}},
+    {"id": "pet_clank", "slot": "pet", "name": "Clank", "text": "A clockwork pup of brass and gears. Its key turns, its tail springs, and it puffs steam.", "unlock": {"achievement": "base:q_a_levelups25"},
+     "look": {"kind": "clank", "perk": "base:pet_clank"}},
+    {"id": "pet_bloop", "slot": "pet", "name": "Bloop", "text": "A jelly slime full of drifting bubbles. Wobbles constantly, bounces when happy.", "unlock": {"achievement": "base:q_a_single10"},
+     "look": {"kind": "bloop", "perk": "base:pet_bloop"}},
+    {"id": "pet_wisp", "slot": "pet", "name": "Wisp", "text": "A little star that fell and decided to stay. Floats in a ring of motes.", "unlock": {"achievement": "base:q_a_stars12"},
+     "look": {"kind": "wisp", "perk": "base:pet_wisp"}},
+    {"id": "pet_cinder", "slot": "pet", "name": "Cinder", "text": "A dragon hatchling with an ember-lit belly. Puffs smoke rings and sparks.", "unlock": {"achievement": "base:q_a_nm1"},
+     "look": {"kind": "cinder", "perk": "base:pet_cinder"}},
+    {"id": "pet_harry", "slot": "pet", "name": "Harry", "text": "A golden hamster with cheeks full of seeds. Runs laps in his little wheel when nobody is looking.", "unlock": {"achievement": "base:q_a_cards500"},
+     "look": {"kind": "harry", "perk": "base:pet_harry"}},
+    {"id": "pet_none", "slot": "pet", "name": "No pet", "text": "Play without a pet (and without a pet's perk).", "unlock": {"default": true},
+     "look": {"kind": ""}}
   ]
 }

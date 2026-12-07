@@ -939,10 +939,11 @@
           "power": 0,
           "health": 2,
           "duration": "permanent",
-          "with_keyword": "expansion1:thaw"
+          "with_keyword": "expansion1:thaw",
+          "everywhere": true
         }
       ],
-      "text": "Melt 1. Grant your allies with Thaw +0|+2.",
+      "text": "Melt 1. Grant your allies with Thaw Everywhere +0|+2.",
       "rarity": "common",
       "region": "Frostmere",
       "support_of": "expansion1:champ_thyra",

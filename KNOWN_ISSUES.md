@@ -503,3 +503,11 @@
   pictures in VRAM not counted: about 186 MB of textures in a battle with the caches full).
 - Nothing in this pass was timed on a real phone. One-core runs (taskset) stand in for a weak phone; there, pictures
   decoding on worker threads share the one core with the main thread.
+
+## 2.3 release (2026-12-07)
+- Phone layout: the card upgrade page with three choices (scroll_check heavy_upgrade) is up to 300 px taller than
+  the 600 px page and scrolls as a whole.
+- Phone layout: most battle buttons are still under 44 dp (phone_audit: combat median text 8.9 sp, smallest tap
+  27 dp); the phone board has no height to spare.
+- tools/monkey.gd and tools/playtest.gd have no phone-layout option yet; the 2.3 sweep used scratch copies (see
+  PROGRESS.md "2.3 release sweep").

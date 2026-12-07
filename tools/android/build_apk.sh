@@ -100,4 +100,10 @@ if [ "$ART" = split ]; then
 		exit 1
 	fi
 	echo "Built $PCK ($(du -h "$PCK" | cut -f1), $ART_PICS pictures): publish it beside the APK"
+	# Phones download the whole pack again whenever the art changes: keep it under 100 MB (Thomas). Past the line
+	# the build goes on, but says so (as a warning on the GitHub run too); see MOBILE_WIDTH in stage_project.py.
+	PCK_MB=$(( $(stat -c %s "$PCK") / 1000000 ))
+	if [ "$PCK_MB" -ge "${ART_PACK_WARN_MB:-100}" ]; then
+		echo "::warning::The phone art pack is $PCK_MB MB (line: ${ART_PACK_WARN_MB:-100} MB). Shrink phone pictures in tools/android/stage_project.py before the next release."
+	fi
 fi

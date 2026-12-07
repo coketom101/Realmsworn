@@ -86,10 +86,11 @@ func test_landing_plays():
 		completed = true
 		return
 	var BattleFx = load("res://src/ui/battle_fx.gd")
+	var page: Node = ui
 	var layer = Control.new()
-	ui.add_child(layer)
+	page.add_child(layer)
 	var row = Control.new()
-	ui.add_child(row)
+	page.add_child(row)
 	var ws = []
 	for i in range(3):
 		var slot = Control.new()

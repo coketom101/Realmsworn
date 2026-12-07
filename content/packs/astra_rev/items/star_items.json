@@ -34,6 +34,22 @@
       ]
     },
     {
+      "id": "astra_rev:sig_kethra",
+      "name": "Kethra's Blindfold",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_kethra",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "astra_rev:sig_morvath",
       "name": "Still Heart",
       "rarity": "legendary",
@@ -45,6 +61,38 @@
       "text": "+1|+2 and Tough.",
       "power": 1,
       "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_null",
+      "name": "Null's Black Mirror",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_null",
+      "archetype": "star_signature",
+      "text": "+1|+2 and SpellShield.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_orvanne",
+      "name": "Orvanne's Silver Ring",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_orvanne",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
       "keywords": [
         "tough"
       ]
@@ -73,6 +121,22 @@
         "champion"
       ],
       "champion": "astra_rev:champ_thessilune",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "astra_rev:sig_unburdened",
+      "name": "The Discarded Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "astra_rev:champ_unburdened",
       "archetype": "star_signature",
       "text": "+1|+1 and SpellShield.",
       "power": 1,

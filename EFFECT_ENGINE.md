@@ -309,3 +309,17 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   `{"region_count": region, "in": "board"|"hand"|"deck"|"dead"}`, and counter `played_<region>` (lower case, spaces
   as underscores, e.g. `played_iron_dominion`; Combat.region_counter) for every card played that prints a region.
 - Counter `nexus_strikes_round`: allies' Nexus strikes this round (resets at Round Start; Bloodrush).
+
+## Words for the new Astralab champions (2026-12-07, tools/champions63/astra_*.py)
+- Trigger `on_damaged` now carries `event_amount`: the damage the unit really took (up to its Health). Shackle
+  (astra_torment) uses it to hurt the Shackled unit's own Nexus by the same amount.
+- Last Breath echoes: `echo {"trigger": "on_death"}` repeats a dying unit's Last Breath like any other echo
+  (Combat.MAX_ECHO caps it); Last Breath abilities get `event_equip` (the equipment the unit carried).
+- Op `pass_equipment {target (default strongest_ally), power, health}` (Reliquary): in a Last Breath, the equipment
+  the dying unit carried leaves its owner's hand again and is equipped to the target, which also gets +power|+health.
+  Counter `equipment_passed` (level-ups).
+- Keyword field `"recur": true` (Recur): a follower (never a champion) with that keyword goes on top of its owner's
+  deck when it dies instead of the graveyard (players[p].recurring remembers it); when that card is drawn (not in the
+  opening hand) it is summoned at once if there is room. Trigger `ally_recurs` (event_unit, event_card), counter
+  `recurs`. Never put Recur on a champion: the engine ignores it there.
+- `obliterate` takes `max_power` like kill/stun (only targets with at most that much Power).

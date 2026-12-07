@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "astra_rev:starter_unburdened",
+      "name": "Unburdened (starter)",
+      "champion": "astra_rev:unburdened",
+      "format": "starter",
+      "cards": {
+        "astra_rev:unburdened": 2,
+        "astra_rev:let_it_fall": 2,
+        "astra_rev:ash_pilgrim": 2,
+        "astra_rev:weightless_monk": 2,
+        "astra_rev:laid_down": 2,
+        "astra_rev:featherfall": 2,
+        "astra_rev:empty_vessel": 2,
+        "astra_rev:open_hands": 2,
+        "astra_rev:unbound_novice": 2,
+        "astra_rev:shed_the_weight": 2
+      }
+    },
+    {
+      "id": "astra_rev:starter_null",
+      "name": "Unmaker (starter)",
+      "champion": "astra_rev:null",
+      "format": "starter",
+      "cards": {
+        "astra_rev:null": 2,
+        "astra_rev:unmaking_word": 2,
+        "astra_rev:void_mote": 2,
+        "astra_rev:into_nothing": 2,
+        "astra_rev:voidspawn": 2,
+        "astra_rev:unwrite": 2,
+        "astra_rev:hollow_star": 2,
+        "astra_rev:edge_of_creation": 2,
+        "astra_rev:silence_acolyte": 2,
+        "astra_rev:fade": 2
+      }
+    },
+    {
+      "id": "astra_rev:starter_orvanne",
+      "name": "Last Echo (starter)",
+      "champion": "astra_rev:orvanne",
+      "format": "starter",
+      "cards": {
+        "astra_rev:orvanne": 2,
+        "astra_rev:call_the_echoes": 2,
+        "astra_rev:echo_sentinel": 2,
+        "astra_rev:returning_pilgrim": 2,
+        "astra_rev:unending_choir": 2,
+        "astra_rev:last_light": 2,
+        "astra_rev:echo_of_the_vanguard": 2,
+        "astra_rev:twice_fallen_giant": 2,
+        "astra_rev:echo_squire": 2,
+        "astra_rev:remember_me": 2
+      }
+    },
+    {
+      "id": "astra_rev:starter_kethra",
+      "name": "Final Scale (starter)",
+      "champion": "astra_rev:kethra",
+      "format": "starter",
+      "cards": {
+        "astra_rev:kethra": 2,
+        "astra_rev:equal_measure": 2,
+        "astra_rev:scalebearer": 2,
+        "astra_rev:counterweight": 2,
+        "astra_rev:tip_the_scale": 2,
+        "astra_rev:silent_arbiter": 2,
+        "astra_rev:star_warden": 2,
+        "astra_rev:weigh_the_soul": 2,
+        "astra_rev:herald_of_balance": 2,
+        "astra_rev:even_footing": 2
+      }
+    }
+  ]
+}

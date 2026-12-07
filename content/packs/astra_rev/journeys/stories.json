@@ -162,6 +162,114 @@
           "outro": "Nothing moves. Then, slowly, the things that endured begin again."
         }
       ]
+    },
+    {
+      "id": "astra_rev:journey_unburdened",
+      "name": "The Journey of The Unburdened",
+      "champion": "astra_rev:champ_unburdened",
+      "story": [
+        {
+          "name": "The Heavy Crown",
+          "intro": "The crown the Unburdened set down was picked up by a warlord in {adventure}.",
+          "outro": "The warlord set it down too, after a while. It was heavier than he expected."
+        },
+        {
+          "name": "A Burdened Village",
+          "intro": "A village in {adventure} carries a debt so heavy it cannot stand up straight.",
+          "outro": "The debt is gone. Nobody can quite remember who it was owed to."
+        },
+        {
+          "name": "The Grudge",
+          "intro": "The last thing the Unburdened ever carried was a grudge. Its owner waits in {adventure}.",
+          "outro": "He forgave. The other king did not, and is still carrying it."
+        },
+        {
+          "name": "The Last Stair",
+          "intro": "The Weightless Stair rises from {adventure} to the end of the world.",
+          "outro": "At the top there was nothing at all. The Unburdened says it was perfect."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_null",
+      "name": "The Journey of Null",
+      "champion": "astra_rev:champ_null",
+      "story": [
+        {
+          "name": "A Missing Star",
+          "intro": "A star has gone out over {adventure}. Null knows exactly where it went.",
+          "outro": "The star is still gone. Null keeps the empty place it left, and visits."
+        },
+        {
+          "name": "The Unwritten Name",
+          "intro": "A prophet in {adventure} keeps writing a name that Null unmade.",
+          "outro": "The prophet has forgotten the name now. So has everyone else."
+        },
+        {
+          "name": "Something Remains",
+          "intro": "In {adventure}, something Null unmade has come back.",
+          "outro": "It is gone again, more thoroughly this time."
+        },
+        {
+          "name": "The Last Word",
+          "intro": "The final prophecy will be read aloud in {adventure}. Null intends to be the silence after.",
+          "outro": "The prophecy was read. Then there was silence, and the silence was very large."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_orvanne",
+      "name": "The Journey of Orvanne",
+      "champion": "astra_rev:champ_orvanne",
+      "story": [
+        {
+          "name": "A Silent Hall",
+          "intro": "The Hall of Echoes has gone quiet. The last sound it heard came from {adventure}.",
+          "outro": "The hall echoes again. Orvanne brought home the sound in a jar."
+        },
+        {
+          "name": "The Forgotten Soldier",
+          "intro": "A soldier no one remembers is said to haunt {adventure}.",
+          "outro": "Orvanne remembered him. He marches with her echoes now and seems happier."
+        },
+        {
+          "name": "Echo Thieves",
+          "intro": "Someone in {adventure} steals echoes and sells them as ghosts.",
+          "outro": "The thief's own echo now follows him everywhere, repeating everything he says."
+        },
+        {
+          "name": "After the End",
+          "intro": "The prophecy says nothing survives the end. Orvanne goes to {adventure} to argue.",
+          "outro": "Something survived. It was an echo, and it was singing."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_kethra",
+      "name": "The Journey of Kethra",
+      "champion": "astra_rev:champ_kethra",
+      "story": [
+        {
+          "name": "An Uneven Fight",
+          "intro": "An army in {adventure} outnumbers its enemy ten to one. Kethra does not approve.",
+          "outro": "The fight was even by sundown. Neither side thanked her."
+        },
+        {
+          "name": "The Crooked Scale",
+          "intro": "Someone in {adventure} has been selling weights that lie.",
+          "outro": "The merchant has been weighed. He was found wanting."
+        },
+        {
+          "name": "A Fair Trial",
+          "intro": "A prisoner in {adventure} was condemned without a trial.",
+          "outro": "Kethra held the trial herself. It was fair, which surprised everyone, including the prisoner."
+        },
+        {
+          "name": "The Last Weighing",
+          "intro": "At the end of the world every soul must be weighed. The court gathers in {adventure}.",
+          "outro": "Everything was weighed. Everything came out even. Kethra put down her scale, and rested."
+        }
+      ]
     }
   ]
 }

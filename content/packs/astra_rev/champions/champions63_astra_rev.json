@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "astra_rev:champ_unburdened",
+      "name": "The Unburdened",
+      "card": "astra_rev:unburdened",
+      "region": "The Final Revelation",
+      "homeland": "the Weightless Stair",
+      "description": "The Unburdened was once a king who carried a crown, a kingdom and a grudge. At the end of the world he set them down one by one, and found he could fly.",
+      "playstyle": "combo",
+      "themes": [
+        "engine",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_rev:starter_unburdened",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_crown_laid_down",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:weightless_titan",
+        "astra_rev:shed_the_weight"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:ash_pilgrim",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ash Pilgrims start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:star_shedder"
+            ]
+          },
+          "text": "Add a Star Shedder to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:featherfall",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Featherfalls start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_crown_laid_down"
+            ]
+          },
+          "text": "Unlock the Crown Laid Down relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:weightless_monk",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Weightless Monks start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:unburdened",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:laid_down",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Laid Downs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:empty_vessel",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Empty Vessels start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "astra_rev:star_shedder",
+        "astra_rev:hollow_ascetic",
+        "astra_rev:final_penitent"
+      ]
+    },
+    {
+      "id": "astra_rev:champ_null",
+      "name": "Null, the Unmaker",
+      "card": "astra_rev:null",
+      "region": "The Final Revelation",
+      "homeland": "the Space Between Stars",
+      "description": "Null is the silence after the last word of the last prophecy. It does not destroy things. It makes it so they never were, and keeps the empty places they leave behind.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "alt_win"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_rev:starter_null",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_shard_of_nothing",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:abyssal_maw",
+        "astra_rev:void_well"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:void_mote",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Void Motes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:erasure"
+            ]
+          },
+          "text": "Add a Erasure to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:unwrite",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Unwrites start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_shard_of_nothing"
+            ]
+          },
+          "text": "Unlock the Shard of Nothing relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:voidspawn",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Voidspawns start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:null",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:into_nothing",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Into Nothings start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:hollow_star",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hollow Stars start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "astra_rev:erasure",
+        "astra_rev:event_horizon",
+        "astra_rev:abyssal_maw"
+      ]
+    },
+    {
+      "id": "astra_rev:champ_orvanne",
+      "name": "Orvanne, the Last Echo",
+      "card": "astra_rev:orvanne",
+      "region": "The Final Revelation",
+      "homeland": "the Hall of Echoes",
+      "description": "When the world ends, something has to remember it. Orvanne is that memory: every soldier who falls beside her echoes back, and the echo marches again.",
+      "playstyle": "midrange",
+      "themes": [
+        "death",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_rev:starter_orvanne",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_bell_of_return",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:final_echo",
+        "astra_rev:echoing_charge"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:echo_sentinel",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Echo Sentinels start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:hall_of_echoes"
+            ]
+          },
+          "text": "Add a Hall of Echoes to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:last_light",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Last Lights start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_bell_of_return"
+            ]
+          },
+          "text": "Unlock the Bell of Return relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:returning_pilgrim",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Returning Pilgrims start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:orvanne",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:call_the_echoes",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Call the Echoes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:unending_choir",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Unending Choirs start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "astra_rev:hall_of_echoes",
+        "astra_rev:memory_keeper",
+        "astra_rev:final_echo"
+      ]
+    },
+    {
+      "id": "astra_rev:champ_kethra",
+      "name": "Kethra, the Final Scale",
+      "card": "astra_rev:kethra",
+      "region": "The Final Revelation",
+      "homeland": "the Court of Last Weighing",
+      "description": "At the end of all things, every side gets the same. Kethra holds the scale, and she does not cheat, even for her friends. The army with fewer soldiers simply never stays smaller for long.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_rev:starter_kethra",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_golden_pan",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:bronze_colossus",
+        "astra_rev:verdict_of_stars"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:scalebearer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Scalebearers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:final_scale"
+            ]
+          },
+          "text": "Add a The Final Scale to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:tip_the_scale",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Tip the Scales start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_golden_pan"
+            ]
+          },
+          "text": "Unlock the Golden Pan relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:counterweight",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Counterweights start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:kethra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:weigh_the_soul",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Weigh the Souls start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:silent_arbiter",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Silent Arbiters start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "astra_rev:final_scale",
+        "astra_rev:lone_judge",
+        "astra_rev:verdict_of_stars"
+      ]
+    }
+  ]
+}

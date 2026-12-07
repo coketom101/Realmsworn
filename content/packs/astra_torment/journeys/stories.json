@@ -162,6 +162,114 @@
           "outro": "The scaffold is quiet. The tyrant gives Brask the day off."
         }
       ]
+    },
+    {
+      "id": "astra_torment:journey_vexis",
+      "name": "The Journey of Warden Vexis of the Chains",
+      "champion": "astra_torment:champ_vexis",
+      "story": [
+        {
+          "name": "The Empty Cell",
+          "intro": "A prisoner has slipped the chains and fled into {adventure}. Vexis goes to fetch him.",
+          "outro": "The prisoner came back in heavier chains. He says the road was worse than the cell."
+        },
+        {
+          "name": "Keys of the Court",
+          "intro": "Someone has copied the keys of the throne's dungeon. The copies were sold in {adventure}.",
+          "outro": "Vexis melted every copy into one more link of her chain."
+        },
+        {
+          "name": "The Rebel Lord",
+          "intro": "A lord who would not kneel holds out in {adventure}. The throne wants him in irons.",
+          "outro": "The lord kneels now. The chain does not give him a choice."
+        },
+        {
+          "name": "The Last Prisoner",
+          "intro": "The oldest prisoner in the Oubliette was taken in {adventure}, long ago. Vexis wants to know why.",
+          "outro": "The answer was a name. Vexis has written it on an empty cell, and is waiting."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_hollowmaw",
+      "name": "The Journey of Hollowmaw",
+      "champion": "astra_torment:champ_hollowmaw",
+      "story": [
+        {
+          "name": "The Cold Altar",
+          "intro": "The altar has gone cold, and the court is restless. Hollowmaw seeks fresh offerings in {adventure}.",
+          "outro": "The altar burns again. Hollowmaw did not say what he put on it."
+        },
+        {
+          "name": "A God's Appetite",
+          "intro": "Something in {adventure} has been eating the offerings meant for the throne.",
+          "outro": "It was a hungry god, and now it is a hungry ghost. Hollowmaw keeps it in a jar."
+        },
+        {
+          "name": "The Unwilling",
+          "intro": "The offerings have started running away. They hide in {adventure}.",
+          "outro": "They came back of their own accord. Hollowmaw says the altar called them."
+        },
+        {
+          "name": "The Great Rite",
+          "intro": "The court asks for one great offering to bless its reign. It must be made in {adventure}.",
+          "outro": "The rite is done. The throne is stronger, and the chapel is very quiet."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_seratha",
+      "name": "The Journey of Seratha",
+      "champion": "astra_torment:champ_seratha",
+      "story": [
+        {
+          "name": "The Healthy Town",
+          "intro": "A town in {adventure} has never once been sick. The tyrant finds that suspicious.",
+          "outro": "It has been sick once now. Seratha says it will build character."
+        },
+        {
+          "name": "The Cure",
+          "intro": "A healer in {adventure} claims to have a cure for every fever. Seratha would like to meet her.",
+          "outro": "The cure worked on everything except Seratha's newest fever. She has named it after the healer."
+        },
+        {
+          "name": "Lost Children",
+          "intro": "Seratha's rats have stopped coming home. The last ones were seen in {adventure}.",
+          "outro": "A rival had been feeding them. They came home fatter, and the rival did not come home at all."
+        },
+        {
+          "name": "The Pale Season",
+          "intro": "The tyrant asks for a plague season to break the rebels hiding in {adventure}.",
+          "outro": "The season passed. The rebels remember it, and Seratha remembers each of them."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_dreadmaw",
+      "name": "The Journey of Dreadmaw",
+      "champion": "astra_torment:champ_dreadmaw",
+      "story": [
+        {
+          "name": "Sweet Dreams",
+          "intro": "The people of {adventure} have stopped having nightmares. Dreadmaw is hungry.",
+          "outro": "They dream of Dreadmaw now. It is very well fed."
+        },
+        {
+          "name": "The Dream Hunter",
+          "intro": "A hunter of nightmares has come to {adventure} with silver nets.",
+          "outro": "The hunter has nightmares of his own now. One of them is very large."
+        },
+        {
+          "name": "The Brave Child",
+          "intro": "In {adventure} lives a child who is afraid of nothing at all.",
+          "outro": "The child is still afraid of nothing. Dreadmaw has decided it likes her, and visits."
+        },
+        {
+          "name": "The Long Night",
+          "intro": "The tyrant asks Dreadmaw to make one night in {adventure} last forever.",
+          "outro": "The night ended in the end. Nobody in that land sleeps with the lamp off now."
+        }
+      ]
     }
   ]
 }

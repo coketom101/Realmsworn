@@ -140,6 +140,120 @@
    ]
   },
   {
+   "id": "astra_rev:power_mark_unburdened",
+   "name": "Mark of the Open Hand",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally that costs 0, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": "==",
+       "right": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_null",
+   "name": "Mark of the Space Between",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally, add 1 Void.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "void",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_orvanne",
+   "name": "Mark of the Hall of Echoes",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Recur dies, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "astra_rev:recur"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_kethra",
+   "name": "Mark of the Last Weighing",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally while you have fewer units than the enemy, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "<=",
+       "right": {
+        "count": "enemies"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "astra_rev:power_mark_rev_eternus_6",
    "name": "Mark of the Final Seal",
    "rarity": "legendary",
@@ -336,6 +450,127 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_unburdened_6",
+   "name": "Mark of the Weightless Stair",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: The two costliest cards in your hand cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 1
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_null_6",
+   "name": "Mark of the Unmaker",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Deal damage equal to Void divided by 3 to the strongest enemy follower.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy_follower",
+       "amount": {
+        "div": [
+         {
+          "counter": "void"
+         },
+         3
+        ]
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "void",
+       "value": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_orvanne_6",
+   "name": "Mark of the Last Echo",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally Recurs, grant it Barrier this round and +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_recurs",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_kethra_6",
+   "name": "Mark of the Final Scale",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have fewer units than the enemy, grant all allies +2|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "<",
+       "right": {
+        "count": "enemies"
+       }
       }
      ]
     }

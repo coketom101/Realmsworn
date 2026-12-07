@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "astra_elight:champ_odile",
+      "name": "Saint Odile the Bellwarden",
+      "card": "astra_elight:odile",
+      "region": "Order of the Eternal Light",
+      "homeland": "the Dawnspire Belfry",
+      "description": "Odile rings the great bell of the Dawnspire for every knight of the order who falls. The bell has never rung for nothing: each toll calls the fallen one's courage down onto everyone still standing.",
+      "playstyle": "midrange",
+      "themes": [
+        "death",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "astra_elight:starter_odile",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_bronze_clapper",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:knight_of_the_long_vigil",
+        "astra_elight:hymn_of_the_fallen"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:bell_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Bell Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:dawnspire_belfry"
+            ]
+          },
+          "text": "Add a Dawnspire Belfry to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:last_rites",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Last Rites start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_bronze_clapper"
+            ]
+          },
+          "text": "Unlock the Bronze Clapper relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:vigil_templar",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Vigil Templars start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:odile",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:death_knell",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Death Knells start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:knight_of_the_knell",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Knights of the Knell start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "astra_elight:dawnspire_belfry",
+        "astra_elight:mourning_sister",
+        "astra_elight:knight_of_the_long_vigil"
+      ]
+    },
+    {
+      "id": "astra_elight:champ_benedikt",
+      "name": "Brother Benedikt of the Lightforge",
+      "card": "astra_elight:benedikt",
+      "region": "Order of the Eternal Light",
+      "homeland": "the Lightforge Abbey",
+      "description": "Benedikt forges the order's arms, and he forges them to last longer than the knights who carry them. When a templar falls, Benedikt's blade is already in the next one's hands, a little heavier with the memory.",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment",
+        "death"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_elight:starter_benedikt",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_anvil_of_the_saints",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:knight_of_the_inheritance",
+        "astra_elight:heirloom_blade"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:forge_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Forge Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:lightforge_abbey"
+            ]
+          },
+          "text": "Add a Lightforge Abbey to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:blessing_of_the_anvil",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Blessings of the Anvil start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_anvil_of_the_saints"
+            ]
+          },
+          "text": "Unlock the Anvil of the Saints relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:lightforge_templar",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lightforge Templars start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:benedikt",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:saints_hammer",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Saint's Hammers start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:lightforge_templar",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Lightforge Templars start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "astra_elight:lightforge_abbey",
+        "astra_elight:armourer_of_the_order",
+        "astra_elight:heirloom_blade"
+      ]
+    },
+    {
+      "id": "astra_elight:champ_ysmeine",
+      "name": "Lady Ysmeine, the Choir-Mistress",
+      "card": "astra_elight:ysmeine",
+      "region": "Order of the Eternal Light",
+      "homeland": "the Cathedral of Dawn",
+      "description": "Ysmeine leads the great choir of the order. She teaches one rule above all others: begin softly, and rise. A battle line that sings in order fights like one voice.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_elight:starter_ysmeine",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_golden_tuning_fork",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:soaring_seraph",
+        "astra_elight:choir_loft"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:choir_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Choir Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:gloria"
+            ]
+          },
+          "text": "Add a Gloria to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:rising_note",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rising Notes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_golden_tuning_fork"
+            ]
+          },
+          "text": "Unlock the Golden Tuning Fork relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:cantor_of_the_order",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Cantors of the Order start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:ysmeine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:antiphon",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Antiphons start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:organ_master",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Organ Masters start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "astra_elight:gloria",
+        "astra_elight:precentor",
+        "astra_elight:choir_loft"
+      ]
+    },
+    {
+      "id": "astra_elight:champ_lumen",
+      "name": "Sir Lumen, the Lantern Knight",
+      "card": "astra_elight:lumen",
+      "region": "Order of the Eternal Light",
+      "homeland": "the Lantern Road",
+      "description": "Lumen walks the long road between the order's chapels at night, lighting the beacons as he goes. Where a beacon burns, the order's soldiers march under a shield of light.",
+      "playstyle": "midrange",
+      "themes": [
+        "engine",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_elight:starter_lumen",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_everburning_wick",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:knight_of_the_long_road",
+        "astra_elight:waystation"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:lantern_bearer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Lantern Bearers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:watchfire_tower"
+            ]
+          },
+          "text": "Add a Watchfire Tower to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:kindle",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Kindles start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_everburning_wick"
+            ]
+          },
+          "text": "Unlock the Everburning Wick relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:beacon_squire",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Beacon Squires start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:lumen",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:light_the_way",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Light the Ways start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:night_patrol",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Night Patrols start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_landmarks",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "astra_elight:watchfire_tower",
+        "astra_elight:lamplighter",
+        "astra_elight:warden_of_the_road"
+      ]
+    }
+  ]
+}

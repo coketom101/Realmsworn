@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_rev:relic_crown_laid_down",
+      "name": "Crown Laid Down",
+      "rarity": "epic",
+      "text": "Unburdened only. When you play a card that costs 0, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_unburdened"
+    },
+    {
+      "id": "astra_rev:relic_shard_of_nothing",
+      "name": "Shard of Nothing",
+      "rarity": "epic",
+      "text": "Null only. Round Start: Grant your champions +1|+1 for each 6 Void.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": {
+                "div": [
+                  {
+                    "counter": "void"
+                  },
+                  6
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "void"
+                  },
+                  6
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "void",
+              "value": 6
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_null"
+    },
+    {
+      "id": "astra_rev:relic_bell_of_return",
+      "name": "Bell of Return",
+      "rarity": "epic",
+      "text": "Orvanne only. When an ally Recurs, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_orvanne"
+    },
+    {
+      "id": "astra_rev:relic_golden_pan",
+      "name": "Golden Pan",
+      "rarity": "epic",
+      "text": "Kethra only. When an enemy dies, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_kethra"
+    }
+  ]
+}

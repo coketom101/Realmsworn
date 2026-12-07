@@ -7,7 +7,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "champion": true,
       "keywords": [
         "hellbreak:flourish"
@@ -24,10 +24,10 @@
           ]
         }
       ],
-      "text": "When summoned: Conjure a Hellforged Arm. Level up: You have 4 Flair.",
+      "text": "When summoned: Conjure a Hellforged Arm. Level up: You have 3 Flair.",
       "level_up": {
         "counter": "flair",
-        "at_least": 4,
+        "at_least": 3,
         "into": "hellbreak:sol_2"
       },
       "subtypes": [
@@ -44,8 +44,8 @@
       "name": "Sol, Brimstone Grin",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -94,8 +94,8 @@
       "name": "Sol, the Hellbloom",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -152,7 +152,7 @@
       "type": "equipment",
       "cost": 2,
       "power": 2,
-      "health": 0,
+      "health": 1,
       "keywords": [
         "hellbreak:hellforged",
         "quick_attack"
@@ -240,7 +240,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "hellbreak:flourish"
       ],
@@ -286,7 +286,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "hellbreak:flourish"
       ],
@@ -1284,7 +1284,7 @@
       "name": "Teo Brannick",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -1302,10 +1302,10 @@
           ]
         }
       ],
-      "text": "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 3 times.",
+      "text": "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 2 times.",
       "level_up": {
         "counter": "equip_swaps",
-        "at_least": 3,
+        "at_least": 2,
         "into": "hellbreak:teo_2"
       },
       "subtypes": [
@@ -1322,7 +1322,7 @@
       "name": "Teo, Wraith-Arm",
       "type": "unit",
       "cost": 3,
-      "power": 4,
+      "power": 5,
       "health": 5,
       "champion": true,
       "token": true,
@@ -1357,10 +1357,10 @@
           ]
         }
       ],
-      "text": "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. Level up: You've swapped equipment 7 times.",
+      "text": "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. Level up: You've swapped equipment 5 times.",
       "level_up": {
         "counter": "equip_swaps",
-        "at_least": 7,
+        "at_least": 5,
         "into": "hellbreak:teo_3"
       },
       "subtypes": [
@@ -1377,8 +1377,8 @@
       "name": "Teo, Four-Armed Fury",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1618,7 +1618,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "hellbreak:hotblood"
       ],
@@ -1650,7 +1650,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "hellbreak:hotblood"
       ],

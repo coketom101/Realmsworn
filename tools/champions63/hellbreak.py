@@ -99,26 +99,26 @@ ch = B.champion("sol", "Sol Gallagher", "Grinning Hunter", HB, "a fold-out bed a
                 "most of them, and walks out of each one with something new to swing. Every demon he drops leaves a "
                 "weapon behind, and Sol never says no to a new toy.",
                 "aggro", ["equipment", "growth"], "beginner", ["equipment", "assault"], "hunter", "blade")
-B.form("sol", "Sol Gallagher", 3, 3, 3, [FL],
-       "When summoned: Conjure a Hellforged Arm. Level up: You have 4 Flair.",
+B.form("sol", "Sol Gallagher", 3, 3, 4, [FL],
+       "When summoned: Conjure a Hellforged Arm. Level up: You have 3 Flair.",
        [ab("on_summon", conjure_arm())],
        "a lanky grinning young demon hunter with messy dark-brown curls and a cropped olive bomber jacket with orange "
        "lining, a heavy machete on his shoulder and a pump shotgun on his back, winking",
-       level_up=lu("flair", 4, "sol_2"))
-B.form("sol_2", "Sol, Brimstone Grin", 3, 4, 4, [FL, "quick_attack"],
+       level_up=lu("flair", 3, "sol_2"))
+B.form("sol_2", "Sol, Brimstone Grin", 3, 5, 5, [FL, "quick_attack"],
        "When I kill a unit: Conjure a Hellforged Arm. Round Start: Your Arms in hand cost 1 less. Level up: You have 10 "
        "Flair.",
        [ab("on_kill", conjure_arm()), rs(ARMS_CHEAPER)],
        "the young hunter half-turned demon: molten seams cracking across his skin, curled black-iron ram horns, eyes "
        "like furnace coals, his machete glowing white-hot",
        level_up=lu("flair", 10, "sol_3"))
-B.form("sol_3", "Sol, the Hellbloom", 3, 6, 6, [FL, "quick_attack", "overwhelm"],
+B.form("sol_3", "Sol, the Hellbloom", 3, 7, 7, [FL, "quick_attack", "overwhelm"],
        "When I kill a unit: Conjure a Hellforged Arm and Rally (once a round). Round Start: Your Arms in hand cost 1 "
        "less.",
        [ab("on_kill", conjure_arm()), ab("on_kill", rally(), per_round=1), rs(ARMS_CHEAPER)],
        "a towering jackal-headed demon of black iron and brass with a furnace in its ribcage, a tattered olive bomber "
        "jacket, a white-hot machete and a glowing shotgun, grinning")
-B.equipment("grin_machete", "Grin Machete", 2, 2, 0, [HF, "quick_attack"], "", [], "common",
+B.equipment("grin_machete", "Grin Machete", 2, 2, 1, [HF, "quick_attack"], "", [], "common",
             "a heavy machete with a chipped edge glowing orange along the cut", subtypes=ARM)
 B.equipment("hellmouth_shotgun", "Hellmouth Shotgun", 3, 2, 1, [HF],
             "When equipped: Deal 2 to the strongest enemy.", [ab("on_equip", dmg("strongest_enemy", 2), cond=HAS_ENEMY)],
@@ -126,11 +126,11 @@ B.equipment("hellmouth_shotgun", "Hellmouth Shotgun", 3, 2, 1, [HF],
             subtypes=GUN)
 B.equipment("chainbreaker_crowbar", "Chainbreaker Crowbar", 1, 1, 1, [HF, "challenger"], "", [], "common",
             "a long iron crowbar wrapped in a broken chain, embers along its hook", subtypes=ARM)
-B.unit("back_alley_hunter", "Back-Alley Hunter", 2, 2, 2, [FL],
+B.unit("back_alley_hunter", "Back-Alley Hunter", 2, 2, 3, [FL],
        "When summoned: If you have an Arm in hand, grant me +1|+1.",
        [ab("on_summon", perm("self", 1, 1), cond=cmp({"subtype_count": "arm", "in": "hand"}, ">=", 1))], "common",
        "a young hunter in a hooded raincoat checking a blade in a neon-lit alley", subtypes=HUNTER)
-B.unit("hunter_for_hire", "Hunter for Hire", 3, 3, 3, [FL], "When summoned: Conjure a Hellforged Arm.",
+B.unit("hunter_for_hire", "Hunter for Hire", 3, 3, 4, [FL], "When summoned: Conjure a Hellforged Arm.",
        [ab("on_summon", conjure_arm())], "rare",
        "a hunter leaning on a payphone with a weapon bag at her feet, a job flyer in her hand", subtypes=HUNTER)
 B.spell("dazzle_em", "Dazzle 'Em", 2, "fast", "Grant an equipped ally +2|+0 and Quick Attack this round. Gain 1 Flair.",
@@ -358,19 +358,19 @@ ch = B.champion("teo", "Teo Brannick", "Rig-Arm Kid", HB, "a borrowed garage und
                 "in the middle of every fight, shouts at everything, and refuses to lose. Something under the metal "
                 "has started to burn.",
                 "tempo", ["equipment", "removal"], "intermediate", ["equipment", "removal"], "hunter", "gear")
-B.form("teo", "Teo Brannick", 3, 2, 4, [HT],
-       "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 3 times.",
+B.form("teo", "Teo Brannick", 3, 3, 4, [HT],
+       "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 2 times.",
        [ab("on_equip", flair())],
        "a lean young mechanic with messy black hair and one dark-blue streak, a navy work jacket with reflective "
        "stripes, a sleek silver robotic arm with glowing cyan seams",
-       level_up=lu("equip_swaps", 3, "teo_2"))
-B.form("teo_2", "Teo, Wraith-Arm", 3, 4, 5, [HT],
+       level_up=lu("equip_swaps", 2, "teo_2"))
+B.form("teo_2", "Teo, Wraith-Arm", 3, 5, 5, [HT],
        "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. "
-       "Level up: You've swapped equipment 7 times.",
+       "Level up: You've swapped equipment 5 times.",
        [ab("on_equip", flair()), ab("on_attack", op("execute", amount={"min": [FLAIR, 3]}))],
        "the young mechanic's silver arm cracked open as a living arm of black bone and violet flame bursts out",
-       level_up=lu("equip_swaps", 7, "teo_3"))
-B.form("teo_3", "Teo, Four-Armed Fury", 3, 6, 6, [HT, "quick_attack"],
+       level_up=lu("equip_swaps", 5, "teo_3"))
+B.form("teo_3", "Teo, Four-Armed Fury", 3, 7, 7, [HT, "quick_attack"],
        "When I'm equipped, gain 1 Flair and draw 1 (once a round). When I attack: Kill each enemy with Health at most "
        "your Flair.",
        [ab("on_equip", flair()), ab("on_equip", draw(1), per_round=1), ab("on_attack", op("execute", amount=FLAIR))],
@@ -391,10 +391,10 @@ B.spell("hot_swap", "Hot Swap", 1, "burst",
         [op("equip_from_hand", target="chosen", subtype="rig"), flair()], "common",
         "a robotic arm ejecting one tool attachment and snapping in another in a burst of sparks",
         target="ally_equipped_unit")
-B.unit("garage_tinkerer", "Garage Tinkerer", 2, 2, 2, [HT], "When summoned: Create a Hook Rig in hand.",
+B.unit("garage_tinkerer", "Garage Tinkerer", 2, 2, 3, [HT], "When summoned: Create a Hook Rig in hand.",
        [ab("on_summon", create(X + "hook_rig"))], "common",
        "a teenage girl with a soldering iron and a headlamp, wires everywhere", subtypes=HUNTER)
-B.unit("scrap_brawler", "Scrap Brawler", 3, 3, 3, [HT], "When I'm equipped: Grant me +1|+1.",
+B.unit("scrap_brawler", "Scrap Brawler", 3, 3, 4, [HT], "When I'm equipped: Grant me +1|+1.",
        [ab("on_equip", perm("self", 1, 1))], "common",
        "a young brawler with a scrap-metal gauntlet raising his fists", subtypes=HUNTER)
 B.champion_spell("wraith_grip", "Wraith Grip", 2, "fast",

@@ -1418,8 +1418,8 @@
       "name": "Harrow Crane",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "keywords": [
         "challenger"
@@ -1467,8 +1467,8 @@
       "name": "Harrow, Antlered",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1535,8 +1535,8 @@
       "name": "Harrow, the Wild Hunt",
       "type": "unit",
       "cost": 4,
-      "power": 8,
-      "health": 8,
+      "power": 9,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1623,7 +1623,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "challenger"
       ],
@@ -1672,7 +1672,7 @@
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "grant_keyword",
@@ -1681,7 +1681,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Deal 2 to an enemy and make it Quarry.",
+      "text": "Deal 3 to an enemy and make it Quarry.",
       "rarity": "common",
       "region": "The Hellbreak",
       "art": {
@@ -1796,7 +1796,7 @@
       "type": "unit",
       "cost": 4,
       "power": 4,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "challenger"
       ],
@@ -1917,7 +1917,7 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",

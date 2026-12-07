@@ -314,20 +314,20 @@ ch = B.champion("harrow", "Harrow Crane", "The Hunter Who Turned", HB, "a burnt-
                 "him, and now the antlers are growing back every morning. He still hunts. He just doesn't care what "
                 "he hunts any more.",
                 "midrange", ["removal", "growth"], "intermediate", ["assault", "removal"], "fiend", "horns")
-B.form("harrow", "Harrow Crane", 4, 4, 4, ["challenger"],
+B.form("harrow", "Harrow Crane", 4, 5, 5, ["challenger"],
        "When summoned: Make the strongest enemy Quarry. Level up: You have 2 Trophies.",
        [ab("on_summon", grant("strongest_enemy", QR), cond=HAS_ENEMY)],
        "a weathered old hunter with a grey beard and long grey hair, a long brown oilskin coat, a revolver and a "
        "wood-axe, a scar across one eye",
        level_up=lu("trophies", 2, "harrow_2"))
-B.form("harrow_2", "Harrow, Antlered", 4, 6, 6, ["challenger"],
+B.form("harrow_2", "Harrow, Antlered", 4, 7, 7, ["challenger"],
        "Round Start: Make the strongest enemy Quarry. When a Quarry dies, grant me +1|+1. Level up: You have 5 "
        "Trophies.",
        [rs(grant("strongest_enemy", QR), cond=HAS_ENEMY), ab("enemy_dies", perm("self", 1, 1), cond=QUARRY_DIES)],
        "the old hunter half-turned demon: bone antlers bursting from his head, bark growing over one arm, eyes "
        "glowing green",
        level_up=lu("trophies", 5, "harrow_3"))
-B.form("harrow_3", "Harrow, the Wild Hunt", 4, 8, 8, ["challenger", "overwhelm"],
+B.form("harrow_3", "Harrow, the Wild Hunt", 4, 9, 9, ["challenger", "overwhelm"],
        "Round Start: Make the strongest and the weakest enemy Quarry. When a Quarry dies, summon a Hunting Stag.",
        [rs(grant("strongest_enemy", QR), grant("weakest_enemy", QR), cond=HAS_ENEMY),
         ab("enemy_dies", summon(X + "hunting_stag"), cond=QUARRY_DIES)],
@@ -335,11 +335,11 @@ B.form("harrow_3", "Harrow, the Wild Hunt", 4, 8, 8, ["challenger", "overwhelm"]
        "coat of moss and a great axe")
 B.unit("hunting_stag", "Hunting Stag", 2, 2, 2, ["challenger"], "", [], None,
        "a black stag with burning green eyes and thorned antlers", subtypes=FIEND, token=True)
-B.unit("bloodhound", "Bloodhound Fiend", 2, 2, 2, ["challenger"], "When summoned: Make the weakest enemy Quarry.",
+B.unit("bloodhound", "Bloodhound Fiend", 2, 2, 3, ["challenger"], "When summoned: Make the weakest enemy Quarry.",
        [ab("on_summon", grant("weakest_enemy", QR), cond=HAS_ENEMY)], "common",
        "a gaunt demon hound with its nose to the wet pavement", subtypes=FIEND)
-B.spell("bone_arrow", "Bone Arrow", 2, "fast", "Deal 2 to an enemy and make it Quarry.",
-        [dmg("chosen", 2), grant("chosen", QR)], "common", "a carved bone arrow trailing green fire",
+B.spell("bone_arrow", "Bone Arrow", 2, "fast", "Deal 3 to an enemy and make it Quarry.",
+        [dmg("chosen", 3), grant("chosen", QR)], "common", "a carved bone arrow trailing green fire",
         target="enemy_unit")
 B.spell("old_snare", "Old Snare", 1, "burst", "Make an enemy Quarry and Stun it.", [grant("chosen", QR), stun("chosen")],
         "common", "a rusted wire snare tightening around a demon's leg", target="enemy_unit")
@@ -349,7 +349,7 @@ B.unit("taxidermist", "Taxidermist", 3, 2, 4, [], "When a Quarry dies, draw 1 (o
 B.landmark("trap_line", "Trap Line", 2, "Round Start: Make the weakest enemy Quarry.",
            [rs(grant("weakest_enemy", QR), cond=HAS_ENEMY)], "common",
            "a line of rusted bear traps across a park path at night")
-B.unit("thorn_stalker", "Thorn Stalker", 4, 4, 3, ["challenger"], "When a Quarry dies, grant me +2|+0.",
+B.unit("thorn_stalker", "Thorn Stalker", 4, 4, 4, ["challenger"], "When a Quarry dies, grant me +2|+0.",
        [ab("enemy_dies", perm("self", 2, 0), cond=QUARRY_DIES)], "rare",
        "a lean demon of thorns and bark crouched on a park statue", subtypes=FIEND)
 B.landmark("trophy_wall", "Lodge of Antlers", 2,
@@ -360,7 +360,7 @@ B.champion_spell("call_the_hunt", "Call the Hunt", 3, "fast", "Make an enemy Qua
                  [grant("chosen", QR), temp("all_allies", 1, 1)],
                  "an old hunter blowing a bone horn as green-eyed beasts pour out of the trees", target="enemy_unit")
 # support (8)
-B.unit("park_ranger", "Fallen Ranger", 2, 3, 2, [], "When summoned: Make the strongest enemy Quarry.",
+B.unit("park_ranger", "Fallen Ranger", 2, 3, 3, [], "When summoned: Make the strongest enemy Quarry.",
        [ab("on_summon", grant("strongest_enemy", QR), cond=HAS_ENEMY)], "common",
        "a park ranger with moss growing over her uniform and a rifle", subtypes=FIEND, support=True)
 B.spell("tracking", "Tracking", 1, "burst", "Make an enemy Quarry. Draw 1.", [grant("chosen", QR), draw(1)], "common",

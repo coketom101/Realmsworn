@@ -82,11 +82,25 @@
       ],
       "champion": "astra_torment:champ_dreadmaw",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm.",
+      "text": "+2|+1 and Overwhelm. When I attack: Enemies with 2 Power or less can't block this round.",
       "power": 2,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "max_power": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -128,7 +142,7 @@
       ],
       "champion": "astra_torment:champ_hollowmaw",
       "archetype": "star_signature",
-      "text": "+1|+1. Last Breath: Draw 1.",
+      "text": "+1|+1. Last Breath: Draw 1. When I attack: Grant your allies with Last Breath +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -143,6 +157,19 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "last_breath"
+            }
+          ]
         }
       ]
     },
@@ -155,11 +182,39 @@
       ],
       "champion": "astra_torment:champ_seratha",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I strike: Give the strongest enemy Contagion.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "astra_torment:contagion",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "contagion",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -231,11 +286,45 @@
       ],
       "champion": "astra_torment:champ_vexis",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Shackle the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "cant_block",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "astra_torment:shackle",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shackled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {

@@ -38,11 +38,26 @@
       ],
       "champion": "astra_elight:champ_benedikt",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I attack: Grant your Smith allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "smith"
+            }
+          ]
+        }
       ]
     },
     {
@@ -159,11 +174,23 @@
       ],
       "champion": "astra_elight:champ_lumen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Barrier.",
+      "text": "+1|+1 and Barrier. When I attack: Advance your Beacons 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -206,11 +233,26 @@
       ],
       "champion": "astra_elight:champ_odile",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: Grant your Templar allies +0|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "templar"
+            }
+          ]
+        }
       ]
     },
     {
@@ -250,11 +292,30 @@
       ],
       "champion": "astra_elight:champ_ysmeine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Barrier.",
+      "text": "+1|+1 and Barrier. When summoned: Add a Verse and grant your allies +0|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     }
   ]

@@ -76,11 +76,37 @@
       ],
       "champion": "astra_rev:champ_kethra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: If you have fewer units than the enemy, grant me +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -122,11 +148,23 @@
       ],
       "champion": "astra_rev:champ_null",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield.",
+      "text": "+1|+2 and SpellShield. When I kill a unit: Add 2 Void.",
       "power": 1,
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -138,11 +176,24 @@
       ],
       "champion": "astra_rev:champ_orvanne",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When summoned: Grant your other allies Recur.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "astra_rev:recur",
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -232,11 +283,23 @@
       ],
       "champion": "astra_rev:champ_unburdened",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: The costliest card in your hand costs 2 less.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {

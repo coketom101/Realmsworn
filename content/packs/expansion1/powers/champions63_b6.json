@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Game Start: Add 1 mana gem toward my level-up. Create a World-Root Shoot in hand.",
+      "text": "Game Start: Add 2 mana gems toward my level-up. Create 2 World-Root Shoots in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,11 +15,12 @@
             {
               "op": "add_counter",
               "counter": "gems_gained",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
-              "card": "expansion1:world_root_shoot"
+              "card": "expansion1:world_root_shoot",
+              "count": 2
             }
           ]
         }
@@ -50,24 +51,22 @@
     },
     {
       "id": "expansion1:star_grenna_3",
-      "name": "Ancient Growth",
+      "name": "Deep Roots",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Game Start: Add 2 mana gems toward my level-up. Create 2 World-Root Shoots in hand.",
+      "text": "Round End: Grant your Treant allies +2|+2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "gems_gained",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "expansion1:world_root_shoot",
-              "count": 2
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "treant"
             }
           ]
         }
@@ -188,7 +187,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Add 1 feeding toward my level-up. Create a Badger Treat in hand.",
+      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -196,11 +195,12 @@
             {
               "op": "add_counter",
               "counter": "bramble_fed",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
-              "card": "expansion1:badger_treat"
+              "card": "expansion1:badger_treat",
+              "count": 2
             }
           ]
         }
@@ -231,24 +231,24 @@
     },
     {
       "id": "expansion1:star_fen_3",
-      "name": "Picnic Basket",
+      "name": "Shared Snack",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand.",
+      "text": "When you play a Badger Treat, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "bramble_fed",
-              "amount": 2
-            },
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "expansion1:badger_treat",
-              "count": 2
+              "type": "event_card_is",
+              "card": "expansion1:badger_treat"
             }
           ]
         }
@@ -378,7 +378,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Add 2 Spores toward my level-up. Create a Spore Cloud in hand.",
+      "text": "Game Start: Add 3 Spores toward my level-up. Create 2 Spore Clouds in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -386,11 +386,12 @@
             {
               "op": "add_counter",
               "counter": "spores",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
-              "card": "expansion1:spore_cloud"
+              "card": "expansion1:spore_cloud",
+              "count": 2
             }
           ]
         }
@@ -421,24 +422,27 @@
     },
     {
       "id": "expansion1:star_morel_3",
-      "name": "Fairy Ring",
+      "name": "Mushroom Ring",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Add 3 Spores toward my level-up. Create 2 Spore Clouds in hand.",
+      "text": "When a Spore dies, grant your weakest ally +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "spores",
-              "amount": 3
-            },
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "expansion1:spore_cloud",
-              "count": 2
+              "type": "event_card_is",
+              "card": "expansion1:spore"
             }
           ]
         }

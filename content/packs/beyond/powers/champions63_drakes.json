@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Game Start: Add 1 hatched Egg toward my level-up and lay a Drake Egg. When you summon a drake, grant it +0|+1.",
+      "text": "Game Start: Add 2 hatched Eggs toward my level-up and lay a Drake Egg. When you summon a drake, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "eggs_hatched",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "summon",
@@ -29,7 +29,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -68,34 +68,19 @@
     },
     {
       "id": "beyond:star_vashka_3",
-      "name": "Brood of Plenty",
+      "name": "Egg Tooth",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Game Start: Add 2 hatched Eggs toward my level-up and lay a Drake Egg. When you summon a drake, grant it +1|+1.",
+      "text": "When you summon a drake, give your weakest ally Eggbound.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "eggs_hatched",
-              "amount": 2
-            },
-            {
-              "op": "summon",
-              "card": "beyond:drake_egg"
-            }
-          ]
-        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:eggbound",
               "duration": "permanent"
             }
           ],
@@ -103,6 +88,9 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            },
+            {
+              "type": "event_is_other"
             }
           ]
         }
@@ -188,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Game Start: Add 1 mount toward my level-up. When you mount an ally, grant it +1|+0.",
+      "text": "Game Start: Add 2 mounts toward my level-up. When you mount an ally, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -196,7 +184,7 @@
             {
               "op": "add_counter",
               "counter": "grafts",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -207,7 +195,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -239,33 +227,23 @@
     },
     {
       "id": "beyond:star_kestrel_3",
-      "name": "Sky Bond",
+      "name": "Wingman",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Game Start: Add 2 mounts toward my level-up. When you mount an ally, grant it +1|+1.",
+      "text": "When you mount an ally, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "grafts",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_grafted",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -364,7 +342,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Game Start: Add 1 Wyrmcall toward my level-up. The costliest unit in your hand costs 1 less.",
+      "text": "Game Start: Add 2 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -372,12 +350,12 @@
             {
               "op": "add_counter",
               "counter": "wyrmcalls",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "reduce_cost",
               "cards": "costliest_hand_unit",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -408,24 +386,41 @@
     },
     {
       "id": "beyond:star_thorvaxis_3",
-      "name": "The Peaks Tremble",
+      "name": "Ancient Fury",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Game Start: Add 2 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less.",
+      "text": "When you summon a drake costing 5 or more, deal 2 to the strongest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "wyrmcalls",
+              "op": "damage",
+              "target": "strongest_enemy",
               "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
             },
             {
-              "op": "reduce_cost",
-              "cards": "costliest_hand_unit",
-              "amount": 2
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -549,7 +544,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Game Start: Add 1 drake toward my level-up. When you summon a drake, grant it +0|+1.",
+      "text": "Game Start: Add 2 drakes toward my level-up. When you summon a drake, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -557,7 +552,7 @@
             {
               "op": "add_counter",
               "counter": "drakes_summoned",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -567,7 +562,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -606,39 +601,36 @@
     },
     {
       "id": "beyond:star_rangva_3",
-      "name": "Kin United",
+      "name": "Clan Moot",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Game Start: Add 2 drakes toward my level-up. When you summon a drake, grant it +1|+1.",
+      "text": "When you summon a drake with Clanbond, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "drakes_summoned",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            },
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:clanbond"
+            },
+            {
+              "type": "event_is_other"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -776,7 +768,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Game Start: Add 1 spent coin toward my level-up and create a Hoard Coin in hand. When you spend a Hoard Coin, grant your strongest ally +1|+0.",
+      "text": "Game Start: Add 2 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -784,11 +776,12 @@
             {
               "op": "add_counter",
               "counter": "coins_spent",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
-              "card": "beyond:hoard_coin"
+              "card": "beyond:hoard_coin",
+              "count": 2
             }
           ]
         },
@@ -799,7 +792,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -837,44 +830,29 @@
     },
     {
       "id": "beyond:star_glimmerscale_3",
-      "name": "Hoard of Ages",
+      "name": "Dragon's Tithe",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Game Start: Add 2 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +1|+1.",
+      "text": "When you spend a Hoard Coin, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "coins_spent",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "beyond:hoard_coin",
-              "count": 2
-            }
-          ]
-        },
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "event_card_subtype",
-              "subtype": "hoard"
+              "type": "event_card_is",
+              "card": "beyond:hoard_coin"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -986,7 +964,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Game Start: Add 1 Breath toward my level-up. When an ally with Breath attacks, grant it +1|+0 this round.",
+      "text": "Game Start: Add 2 Breaths toward my level-up. When an ally with Breath attacks, grant it +2|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -994,7 +972,7 @@
             {
               "op": "add_counter",
               "counter": "breaths",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1004,8 +982,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
+              "power": 2,
+              "health": 1,
               "duration": "round"
             }
           ],
@@ -1043,37 +1021,36 @@
     },
     {
       "id": "beyond:star_ysra_3",
-      "name": "Burning Bright",
+      "name": "Saddle Fire",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Game Start: Add 2 Breaths toward my level-up. When an ally with Breath attacks, grant it +2|+1 this round.",
+      "text": "When you summon a Rider ally, grant it Breath and +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "breaths",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:breath",
+              "duration": "permanent"
+            },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
-              "duration": "round"
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:breath"
+              "type": "event_card_subtype",
+              "subtype": "rider"
+            },
+            {
+              "type": "event_is_other"
             }
           ]
         }
@@ -1158,7 +1135,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Add 1 Wingborne toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+0.",
+      "text": "Game Start: Add 2 Wingbornes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1166,7 +1143,7 @@
             {
               "op": "add_counter",
               "counter": "wingborne",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1177,7 +1154,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -1209,31 +1186,36 @@
     },
     {
       "id": "beyond:star_tavi_3",
-      "name": "Second Wind",
+      "name": "Updraft",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Add 2 Wingbornes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "text": "When you summon a drake, grant it Elusive this round and +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "wingborne",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_strikes_nexus",
-          "effects": [
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "round"
+            },
             {
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "event_is_other"
             }
           ]
         }
@@ -1333,7 +1315,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Add 1 equip toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +1|+0.",
+      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1341,7 +1323,7 @@
             {
               "op": "add_counter",
               "counter": "allies_equipped",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
@@ -1356,7 +1338,7 @@
               "op": "buff",
               "target": "all_equipped_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -1394,41 +1376,27 @@
     },
     {
       "id": "beyond:star_durga_3",
-      "name": "Hot Forge",
+      "name": "Scale Wall",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +1|+1.",
+      "text": "When an ally with Scaled blocks, grant it +2|+2 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "allies_equipped",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "beyond:drakescale_mail"
-            }
-          ]
-        },
-        {
-          "trigger": "ally_dies",
+          "trigger": "ally_blocks",
           "effects": [
             {
               "op": "buff",
-              "target": "all_equipped_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
             }
           ],
           "conditions": [
             {
-              "type": "event_card_subtype",
-              "subtype": "drake"
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:scaled"
             }
           ]
         }
@@ -1510,7 +1478,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Game Start: Add 1 Imprint toward my level-up. Round End: Grant your weakest ally +1|+0.",
+      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1518,7 +1486,7 @@
             {
               "op": "add_counter",
               "counter": "imprints",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1529,7 +1497,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -1561,31 +1529,27 @@
     },
     {
       "id": "beyond:star_pip_and_cinder_3",
-      "name": "Growing Fast",
+      "name": "Play Fight",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your weakest ally +1|+1.",
+      "text": "When an ally with Imprint attacks, grant it +2|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "imprints",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
+          "trigger": "ally_attacks",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:imprint"
             }
           ]
         }
@@ -1681,7 +1645,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 1 Molt toward my level-up. When you summon a drake, grant it +1|+1.",
+      "text": "Game Start: Add 2 Molts toward my level-up. When you summon a drake, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1689,7 +1653,7 @@
             {
               "op": "add_counter",
               "counter": "molts",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1699,8 +1663,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1738,31 +1702,27 @@
     },
     {
       "id": "beyond:star_vyrrith_3",
-      "name": "New Skin",
+      "name": "Old Skin",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 2 Molts toward my level-up. When you summon a drake, grant it +2|+2.",
+      "text": "When an allied drake dies, heal your Nexus 2 and grant your Molt allies +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "molts",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
+            },
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "beyond:molt"
             }
           ],
           "conditions": [

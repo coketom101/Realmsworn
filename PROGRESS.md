@@ -3311,7 +3311,7 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
 
-## Unique 3-stars and signature item rules, Expansion 1 and Worlds Beyond (2026-12-07, same thread, step 4 part 2)
+## Unique 3-stars and signature item rules, Expansion 1, Worlds Beyond, Astralab and the 2.1 champions (2026-12-07, same thread, step 4 part 2)
 - tools/star_unique_exp1.py (27 champions, e.g. Nim's Lesson Learned: an enemy's keywords pass to your strongest ally;
   Gilda's Shop Window outfits an epic item each round) and tools/star_unique_beyond.py (60 champions, e.g. Vel-Orrun's
   Tidal Pull, Ayame's Hall Monitor, Tomoe's Open Challenge duels, Silas's Quick Reload, Oxx's Gorged).
@@ -3322,5 +3322,9 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   packs.
 - tools/star_unique_astra.py: the 18 Astralab champions (game only, no .astrapack export), e.g. Malachar's Iron Grip
   (their second card each round Stuns their strongest unit), Grizelda's Hex Harvest, Thessilune's Mirror Strike.
-- Uniqueness baseline 1,140 -> 282 pairs.
-- Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
+- tools/star_unique_new63.py: the 63 champions added in 2.1 (Expansion 1 regional, Drake Clans, Hollow Carnival, new
+  Astralab court), e.g. Hulda's Melt Down, Ragna's Rockslide, Benedikt's Mace Rack (equip: refill 1 mana, draw 1).
+- tools/star_unique_worlds2.py: Neon Verge and The Worldspine (20), e.g. Hrafa's Thunderhead (Footfall attacks hit all
+  enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
+- Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
+- Next: Hellbreak (10) and the Frostmere pair Thyra and Odran once their PRs are in main.

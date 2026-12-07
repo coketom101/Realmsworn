@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Inferno Notes",
+          "name": "3 Stars: Cinder Margin",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_ignatia_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Kiln Fire",
+          "name": "3 Stars: Kiln Glow",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_hadda_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Restless Mountain",
+          "name": "3 Stars: Lava Flow",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "expansion1:star_caldera_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -782,7 +779,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Seasoned Quench",
+          "name": "3 Stars: Quench Steam",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -798,8 +795,7 @@
             "powers": [
               "expansion1:star_garn_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1027,7 +1023,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Full Crucible",
+          "name": "3 Stars: Melt Down",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1043,8 +1039,7 @@
             "powers": [
               "expansion1:star_hulda_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

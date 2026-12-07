@@ -46,7 +46,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Deep Slumber III",
+     "name": "3 Stars: Stone Sleep",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -62,8 +62,7 @@
       "powers": [
        "beyond:star_ommu_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -291,7 +290,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Rolling Thunder III",
+     "name": "3 Stars: Thunderhead",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -307,8 +306,7 @@
       "powers": [
        "beyond:star_hrafa_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -536,7 +534,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Fault Lines III",
+     "name": "3 Stars: Rubble Wall",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -552,8 +550,7 @@
       "powers": [
        "beyond:star_grenna_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -782,7 +779,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: First Call III",
+     "name": "3 Stars: Herd Call",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -798,8 +795,7 @@
       "powers": [
        "beyond:star_kethra_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -1027,7 +1023,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Patient Hunger III",
+     "name": "3 Stars: Gorge",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -1043,8 +1039,7 @@
       "powers": [
        "beyond:star_uvvu_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -1272,7 +1267,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Warm-Up Throw III",
+     "name": "3 Stars: Rockslide",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -1288,8 +1283,7 @@
       "powers": [
        "beyond:star_ragna_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -1517,7 +1511,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Head Down III",
+     "name": "3 Stars: Dust Cloud",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -1533,8 +1527,7 @@
       "powers": [
        "beyond:star_brunhar_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -1762,7 +1755,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: First Rumble III",
+     "name": "3 Stars: Answering Roar",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -1778,8 +1771,7 @@
       "powers": [
        "beyond:star_gaurok_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -2007,7 +1999,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Little Steps III",
+     "name": "3 Stars: Late Bloomer",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -2023,8 +2015,7 @@
       "powers": [
        "beyond:star_tiko_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",
@@ -2252,7 +2243,7 @@
     },
     {
      "id": "s3",
-     "name": "3 Stars: Blueprints III",
+     "name": "3 Stars: Spare Bolts",
      "kind": "star",
      "star": 3,
      "x": 2,
@@ -2268,8 +2259,7 @@
       "powers": [
        "beyond:star_vellka_3"
       ]
-     },
-     "replaces": "s1"
+     }
     },
     {
      "id": "s4",

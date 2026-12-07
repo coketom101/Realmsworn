@@ -143,3 +143,17 @@ func test_hall_monitor_gives_detention():
 	check(g.has_kw(small, "beyond:detention") or small.get("stunned", false), "Ayame's 3-star: a 1-Power enemy gets Detention at Round End")
 	check(not g.has_kw(big, "beyond:detention") and not big.get("stunned", false), "a bigger enemy does not")
 	completed = true
+
+func test_stone_throw_hits_weakest_enemy():
+	var d = bundled_db()
+	var g = _game(d, ["beyond:star_ragna_1"])
+	var small = g.summon(1, "base:recruit")
+	small["health"] = 9
+	small["power"] = 1
+	var big = g.summon(1, "base:recruit")
+	big["health"] = 9
+	big["power"] = 6
+	g._start_round()
+	check(small["damage"] == 2, "Ragna's 1-star: a stone for 2 at the weakest enemy each Round Start (%d)" % small["damage"])
+	check(big["damage"] == 0, "the strongest enemy is left alone (%d)" % big["damage"])
+	completed = true

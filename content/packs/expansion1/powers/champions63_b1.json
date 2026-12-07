@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+0.",
+      "text": "Game Start: Add 4 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "nexus_strikes",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -26,7 +26,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -58,31 +58,29 @@
     },
     {
       "id": "expansion1:star_ruska_3",
-      "name": "Red Tide Rising",
+      "name": "Blood Trail",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Game Start: Add 4 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "nexus_strikes",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "ally_strikes_nexus",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
+              "target": "all_allies",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "with_subtype": "bloodsworn"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "nexus_strikes_round",
+              "value": 1
             }
           ]
         }
@@ -163,7 +161,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "Game Start: Add 1 Crowd. When an ally with Challenger attacks, grant it +1|+0 this round.",
+      "text": "Game Start: Add 2 Crowd. When an ally with Challenger attacks, grant it +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -171,7 +169,7 @@
             {
               "op": "add_counter",
               "counter": "crowd",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -182,7 +180,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ],
@@ -220,31 +218,23 @@
     },
     {
       "id": "expansion1:star_vexa_3",
-      "name": "Main Event",
+      "name": "Bloodsport",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "Game Start: Add 2 Crowd. When an ally with Challenger attacks, grant it +1|+1 this round.",
+      "text": "When an ally with Challenger kills an enemy, add 2 Crowd and draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_kills",
           "effects": [
             {
               "op": "add_counter",
               "counter": "crowd",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
+            },
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "round"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -252,7 +242,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "challenger"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -352,7 +345,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Game Start: Add 2 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+0.",
+      "text": "Game Start: Add 4 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -360,7 +353,7 @@
             {
               "op": "add_counter",
               "counter": "rampage_damage",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -371,7 +364,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -403,31 +396,25 @@
     },
     {
       "id": "expansion1:star_hrodna_3",
-      "name": "Unstoppable",
+      "name": "Wreckage",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Game Start: Add 4 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1.",
+      "text": "When an ally with Rampage kills an enemy, deal 1 to all enemies.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "rampage_damage",
-              "amount": 4
-            }
-          ]
-        },
         {
           "trigger": "ally_kills",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "rampage"
             }
           ]
         }
@@ -541,7 +528,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Game Start: Add 2 Flank. Round Start: Grant the centre ally +0|+1.",
+      "text": "Game Start: Add 4 Flank. Round Start: Grant the centre ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -549,7 +536,7 @@
             {
               "op": "add_counter",
               "counter": "flanks",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -559,7 +546,7 @@
             {
               "op": "buff",
               "target": "centre_ally",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -592,31 +579,27 @@
     },
     {
       "id": "expansion1:star_ottavia_3",
-      "name": "Shoulder to Shoulder",
+      "name": "Close Ranks",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Game Start: Add 4 Flank. Round Start: Grant the centre ally +1|+1.",
+      "text": "When you summon an ally with Flank, grant your allies +0|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "flanks",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
-              "target": "centre_ally",
-              "power": 1,
+              "target": "all_allies",
+              "power": 0,
               "health": 1,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:flank"
             }
           ]
         }
@@ -723,7 +706,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Game Start: Add 2 Iron Dominion cards played. When you play an Iron Dominion unit, grant it +1|+0.",
+      "text": "Game Start: Add 4 Iron Dominion cards played. When you play an Iron Dominion unit, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -731,7 +714,7 @@
             {
               "op": "add_counter",
               "counter": "played_iron_dominion",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -742,7 +725,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -780,37 +763,18 @@
     },
     {
       "id": "expansion1:star_aldric_3",
-      "name": "Sworn Brothers",
+      "name": "Muster Roll",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Game Start: Add 4 Iron Dominion cards played. When you play an Iron Dominion unit, grant it +1|+1.",
+      "text": "Round Start: Summon a Line Recruit.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "played_iron_dominion",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_region",
-              "region": "Iron Dominion"
+              "op": "summon",
+              "card": "expansion1:line_recruit"
             }
           ]
         }
@@ -925,7 +889,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Game Start: Add 2 to the Treasury and 2 banked mana. Round End: Heal your Nexus 1 if you banked mana.",
+      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 2 if you banked mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -933,12 +897,12 @@
             {
               "op": "add_counter",
               "counter": "treasury",
-              "amount": 2
+              "amount": 4
             },
             {
               "op": "add_counter",
               "counter": "banked",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -948,7 +912,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -989,44 +953,25 @@
     },
     {
       "id": "expansion1:star_livia_3",
-      "name": "Healthy Reserves",
+      "name": "Dividends",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 2 if you banked mana.",
+      "text": "Round Start: If the Treasury holds 6 or more, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "treasury",
-              "amount": 4
-            },
-            {
-              "op": "add_counter",
-              "counter": "banked",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "mana"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "counter_at_least",
+              "counter": "treasury",
+              "value": 6
             }
           ]
         }
@@ -1129,7 +1074,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hask",
-      "text": "Game Start: Add 1 Drill. When you summon a Yard Recruit, grant it +1|+0.",
+      "text": "Game Start: Add 1 Drill. When you summon a Yard Recruit, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1148,7 +1093,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -1186,30 +1131,19 @@
     },
     {
       "id": "expansion1:star_hask_3",
-      "name": "Square Bashing",
+      "name": "Drill Sergeant",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hask",
-      "text": "Game Start: Add 1 Drill. When you summon a Yard Recruit, grant it +1|+1.",
+      "text": "When you summon a Yard Recruit, grant it Drill. Draw 1 the first time each round.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "drills",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "keyword": "expansion1:drill",
               "duration": "permanent"
             }
           ],
@@ -1219,6 +1153,24 @@
               "card": "expansion1:yard_recruit"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:yard_recruit"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -1331,7 +1283,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Game Start: Add 2 Might. Round Start: Grant your strongest ally +1|+0.",
+      "text": "Game Start: Add 4 Might. Round Start: Grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1339,7 +1291,7 @@
             {
               "op": "add_counter",
               "counter": "might",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -1350,7 +1302,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -1382,31 +1334,25 @@
     },
     {
       "id": "expansion1:star_ulfra_3",
-      "name": "Iron Training",
+      "name": "Heavy Swing",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Game Start: Add 4 Might. Round Start: Grant your strongest ally +1|+1.",
+      "text": "When an ally with Mighty attacks, deal 1 to all enemies.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "might",
-              "amount": 4
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:mighty"
             }
           ]
         }

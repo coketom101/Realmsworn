@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Game Start: Add 2 pops toward my level-up. Round Start: Summon a Balloon.",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "pops",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -23,7 +23,8 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "balloon"
+              "op": "balloon",
+              "target": "strongest_ally"
             }
           ]
         }
@@ -54,28 +55,29 @@
     },
     {
       "id": "beyond:star_moxie_3",
-      "name": "Tangled Strings",
+      "name": "Big Top",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally.",
+      "text": "When a Balloon pops, deal 1 to the strongest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "balloon_pops",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "pops",
-              "amount": 4
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "balloon",
-              "target": "strongest_ally"
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -155,7 +157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Game Start: Add 2 pops toward my level-up. Round Start: Grant the centre ally +1|+0.",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Grant the centre ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -163,7 +165,7 @@
             {
               "op": "add_counter",
               "counter": "pops",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -174,7 +176,7 @@
               "op": "buff",
               "target": "centre_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -206,31 +208,22 @@
     },
     {
       "id": "beyond:star_corvo_3",
-      "name": "Second Night",
+      "name": "Curtain Call",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Grant the centre ally +1|+1.",
+      "text": "When a Balloon pops, grant your Performer allies +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "pops",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "balloon_pops",
           "effects": [
             {
               "op": "buff",
-              "target": "centre_ally",
+              "target": "all_allies",
               "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "performer"
             }
           ]
         }
@@ -306,78 +299,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Game Start: Add 1 Fortune toward my level-up and plant a random Fortune in the top 5 of the enemy deck.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hexes_burst",
-              "amount": 1
-            },
-            {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "shuffle_into_deck",
-                    "side": "enemy",
-                    "card": "beyond:fortune_falling_tent",
-                    "within": 5
-                  }
-                ],
-                [
-                  {
-                    "op": "shuffle_into_deck",
-                    "side": "enemy",
-                    "card": "beyond:fortune_empty_chair",
-                    "within": 5
-                  }
-                ],
-                [
-                  {
-                    "op": "shuffle_into_deck",
-                    "side": "enemy",
-                    "card": "beyond:fortune_cracked_mirror",
-                    "within": 5
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_zell_2",
-      "name": "A Coin for the Reading",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_zell",
-      "text": "Game Start: Gain 1 mana gem and create a Cross My Palm in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:cross_my_palm"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_zell_3",
-      "name": "Marked Deck",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_zell",
       "text": "Game Start: Add 2 Fortunes toward my level-up and plant 2 random Fortunes in the top 5 of the enemy deck.",
       "abilities": [
         {
@@ -424,6 +345,51 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_2",
+      "name": "A Coin for the Reading",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "Game Start: Gain 1 mana gem and create a Cross My Palm in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:cross_my_palm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_3",
+      "name": "Reading the Cards",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "When a Fortune comes true, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -543,7 +509,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Game Start: Add 2 lifts toward my level-up. Round Start: Grant your weakest ally +0|+1.",
+      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -551,7 +517,7 @@
             {
               "op": "add_counter",
               "counter": "lifts",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -562,7 +528,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -594,31 +560,27 @@
     },
     {
       "id": "beyond:star_otto_3",
-      "name": "Heavier Weights",
+      "name": "Spotter",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+2.",
+      "text": "When an ally with Strongman survives damage, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "lifts",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_survives_damage",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 0,
-              "health": 2,
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:strongman"
             }
           ]
         }
@@ -707,7 +669,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Game Start: Add 1 knife toward my level-up and create a Thrown Knife in hand.",
+      "text": "Game Start: Add 2 knives toward my level-up and create 2 Thrown Knives in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -715,11 +677,12 @@
             {
               "op": "add_counter",
               "counter": "knives",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
-              "card": "beyond:thrown_knife"
+              "card": "beyond:thrown_knife",
+              "count": 2
             }
           ]
         }
@@ -750,24 +713,27 @@
     },
     {
       "id": "beyond:star_vesper_3",
-      "name": "Bandolier",
+      "name": "Knife Trick",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Game Start: Add 2 knives toward my level-up and create 2 Thrown Knives in hand.",
+      "text": "When you play a Thrown Knife, grant your weakest ally +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "knives",
-              "amount": 2
-            },
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "beyond:thrown_knife",
-              "count": 2
+              "type": "event_card_is",
+              "card": "beyond:thrown_knife"
             }
           ]
         }
@@ -872,7 +838,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Add 1 Toy toward my level-up. Round Start: Give the weakest enemy -1|-0 this round.",
+      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -880,7 +846,7 @@
             {
               "op": "add_counter",
               "counter": "toys",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -890,7 +856,7 @@
             {
               "op": "buff",
               "target": "weakest_enemy",
-              "power": -1,
+              "power": -2,
               "health": 0,
               "duration": "round"
             }
@@ -933,41 +899,22 @@
     },
     {
       "id": "beyond:star_mirthmaker_3",
-      "name": "A Drawer of Keys",
+      "name": "Wind-Up",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round.",
+      "text": "Round End: Grant your Toy allies +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "toys",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_enemy",
-              "power": -2,
-              "health": 0,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "toy"
             }
           ]
         }
@@ -1082,7 +1029,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Game Start: Add 2 Leaps toward my level-up. When an ally Leaps, grant it +1|+0 this round.",
+      "text": "Game Start: Add 4 Leaps toward my level-up. When an ally Leaps, grant it +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1090,7 +1037,7 @@
             {
               "op": "add_counter",
               "counter": "leaps",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -1101,7 +1048,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ],
@@ -1139,31 +1086,26 @@
     },
     {
       "id": "beyond:star_tilda_3",
-      "name": "Steady Hands",
+      "name": "Safety Net",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Game Start: Add 4 Leaps toward my level-up. When an ally Leaps, grant it +1|+1 this round.",
+      "text": "When an ally with Leap attacks, heal it fully and grant it +0|+1.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "leaps",
-              "amount": 4
-            }
-          ]
-        },
         {
           "trigger": "ally_attacks",
           "effects": [
             {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 99
+            },
+            {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 0,
               "health": 1,
-              "duration": "round"
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -1266,7 +1208,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Add 1 freed beast toward my level-up. Round Start: Advance your cages by 1.",
+      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1274,7 +1216,7 @@
             {
               "op": "add_counter",
               "counter": "countdowns_completed",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1285,6 +1227,14 @@
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "beast"
             }
           ]
         }
@@ -1315,36 +1265,21 @@
     },
     {
       "id": "beyond:star_barnaby_3",
-      "name": "Hungry Beasts",
+      "name": "Feeding Time",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts +1|+0.",
+      "text": "When an allied countdown ends, grant your Beast allies +2|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_countdown_completes",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "countdowns_completed",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "advance_countdown",
-              "target": "all_ally_landmarks",
-              "amount": 1
-            },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
-              "duration": "permanent",
+              "duration": "round",
               "with_subtype": "beast"
             }
           ]
@@ -1441,7 +1376,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Game Start: Add 1 Sleep toward my level-up. Round Start: Stunned enemies get -1|-0 this round.",
+      "text": "Game Start: Add 2 Sleeps toward my level-up. Round Start: Stunned enemies get -2|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1449,7 +1384,7 @@
             {
               "op": "add_counter",
               "counter": "lulled",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1459,7 +1394,7 @@
             {
               "op": "buff",
               "target": "stunned_enemies",
-              "power": -1,
+              "power": -2,
               "health": 0,
               "duration": "round"
             }
@@ -1492,33 +1427,29 @@
     },
     {
       "id": "beyond:star_calliope_3",
-      "name": "Second Verse",
+      "name": "Sweet Dreams",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Game Start: Add 2 Sleeps toward my level-up. Round Start: Stunned enemies get -2|-0 this round.",
+      "text": "When a Sleeping enemy dies, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "lulled",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "stunned_enemies",
-              "power": -2,
-              "health": 0,
-              "duration": "round"
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:asleep"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -1632,7 +1563,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Game Start: Add 2 Swallow damage toward my level-up. Round Start: Grant your strongest ally 1 Swallow.",
+      "text": "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Grant your strongest ally 2 Swallow.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1640,7 +1571,7 @@
             {
               "op": "add_counter",
               "counter": "swallowed",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -1651,7 +1582,7 @@
               "op": "add_stacks",
               "target": "strongest_ally",
               "keyword": "beyond:swallow",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -1682,30 +1613,25 @@
     },
     {
       "id": "beyond:star_gutterlamp_3",
-      "name": "Bellows",
+      "name": "Fire Eater",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Grant your strongest ally 2 Swallow.",
+      "text": "When an ally with Swallow attacks, deal 1 to all enemies.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "swallowed",
-              "amount": 4
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "add_stacks",
-              "target": "strongest_ally",
-              "keyword": "beyond:swallow",
-              "amount": 2
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:swallow"
             }
           ]
         }

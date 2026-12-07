@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hard Frost",
+          "name": "3 Stars: Rime Bite",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_isveig_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Full Voice",
+          "name": "3 Stars: Saga's End",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_brynja_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Master Carver",
+          "name": "3 Stars: Rune Echo",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "expansion1:star_tharald_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -781,7 +778,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Long Dreams",
+          "name": "3 Stars: Bear Hug",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -797,8 +794,7 @@
             "powers": [
               "expansion1:star_ulla_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1026,7 +1022,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Long Sight",
+          "name": "3 Stars: Omen of Plenty",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1042,8 +1038,7 @@
             "powers": [
               "expansion1:star_sigrun_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

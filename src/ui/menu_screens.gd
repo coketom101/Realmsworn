@@ -361,6 +361,12 @@ func _phone_home(page, left, col, go, tile_go, saved):
 		_update_offer(page)
 	elif wants_art_offer():
 		_art_offer(page)
+	var fan = page.get_node_or_null("CardFan")
+	if fan != null:
+		# the notices sit above the pill row: the fan floats higher, so they never cover a card
+		fan.centre_y = PHONE_FAN_Y
+		fan.tall = PHONE_FAN_TALL
+		fan.lay_out()
 	var corner = page.get_node_or_null("CornerOffers")
 	if corner != null:
 		corner.offset_top = -PHONE_PILL_H - 20
@@ -370,6 +376,8 @@ func _phone_home(page, left, col, go, tile_go, saved):
 		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
 
 const PHONE_HOME_LEFT = 56
+const PHONE_FAN_Y = 0.34
+const PHONE_FAN_TALL = 0.40
 func _phone_pill(row, text, callback, tip = "") -> Button:
 	var b = Button.new()
 	b.text = text
@@ -576,6 +584,8 @@ func _card_fan(page):
 class CardFan extends Control:
 	const DRIFT_S = 9.0
 	var drift = false
+	var centre_y = 0.50   # the fan's middle, as a share of its height (the phone home lifts it above the notices)
+	var tall = 0.46       # card height as a share of the fan's height
 	var _t = 0.0
 	func _ready():
 		resized.connect(lay_out)
@@ -585,9 +595,9 @@ class CardFan extends Control:
 		var n = cards.size()
 		if n == 0 or size.y <= 0:
 			return
-		var h = min(size.y * 0.46, size.x * 0.20 * 1.4)
+		var h = min(size.y * tall, size.x * 0.20 * 1.4)
 		var w = h / 1.4
-		var centre = Vector2(size.x * 0.68, size.y * 0.50)
+		var centre = Vector2(size.x * 0.68, size.y * centre_y)
 		for i in range(n):
 			var c = cards[i]
 			var side = float(c.get_meta("fan_slot", 0.0))

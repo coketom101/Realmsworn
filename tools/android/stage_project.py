@@ -165,6 +165,38 @@ def shrink_music(stage_dir):
     return count, before, after
 
 
+# AI sound effects (assets/sfx/ai, 2026-12-07): mono 70 kbps at 44.1 kHz in the repository (8.3 MB). Phones get
+# 40 kbps at 32 kHz (about 5.5 MB; 24 kbps at 22 kHz would save only 0.6 MB more and dulls the highs).
+PHONE_SFX_KBPS = 40
+PHONE_SFX_RATE = 32000
+
+
+def shrink_sfx(stage_dir):
+    """Re-encodes the AI sound effects (assets/sfx/ai/*.ogg) for phones, same names so the .import files and
+    ai_sfx.json still match. The small CC0 files are left alone. Returns (files, bytes before, bytes after)."""
+    sfx = os.path.join(stage_dir, "assets", "sfx", "ai")
+    if os.environ.get("PHONE_MUSIC", "") == "keep" or not os.path.isdir(sfx):
+        return 0, 0, 0
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        sys.exit("stage_project.py: ffmpeg is needed to make the phone copies of the sound effects "
+                 "(install it, or set PHONE_MUSIC=keep for a bigger APK)")
+    import subprocess
+    count, before, after = 0, 0, 0
+    for f in sorted(os.listdir(sfx)):
+        if not f.endswith(".ogg"):
+            continue
+        path = os.path.join(sfx, f)
+        tmp = path + ".phone.ogg"
+        subprocess.run([ffmpeg, "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", str(PHONE_SFX_RATE),
+                        "-c:a", "libvorbis", "-b:a", "%dk" % PHONE_SFX_KBPS, tmp], check=True)
+        before += os.path.getsize(path)
+        after += os.path.getsize(tmp)
+        os.replace(tmp, path)
+        count += 1
+    return count, before, after
+
+
 def art_id(project_dir):
     """A name for the phone pictures: changes when an art file, the phone sizes or the import settings change
     (the same art built twice gets the same id, so phones don't download it again after an update)."""
@@ -253,6 +285,9 @@ def stage(stage_dir, project_dir, shrink=False):
         n, before, after = shrink_music(stage_dir)
         if n:
             print("Phone music: %d tracks, %.1f MB -> %.1f MB" % (n, before / 1e6, after / 1e6))
+        n, before, after = shrink_sfx(stage_dir)
+        if n:
+            print("Phone sound effects: %d files, %.1f MB -> %.1f MB" % (n, before / 1e6, after / 1e6))
     return pictures
 
 

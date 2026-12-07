@@ -1,0 +1,1780 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:odran",
+      "name": "Odran Rimeborn",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:spirit_walker"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Call a Spirit. Round Start: Call a Spirit. Level up: Take 3 different Spirits.",
+      "level_up": {
+        "counter": "odran_kinship",
+        "at_least": 3,
+        "into": "expansion1:odran_2"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:odran_2",
+      "name": "Odran, Spirit-Walker",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:spirit_walker"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Call a Spirit. Round Start: Call a Spirit. When you Call a Spirit: I get a random keyword. Level up: Unleash a Spirit.",
+      "level_up": {
+        "counter": "odran_unleashed",
+        "at_least": 1,
+        "into": "expansion1:odran_3"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:odran_3",
+      "name": "Odran, Host of Four Spirits",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:spirit_walker",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Call a Spirit. Round Start: Call a Spirit. I keep every Spirit I take. When you Call a Spirit: Deal 1 to all enemies and grant me +1|+1.",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:call_boar",
+      "name": "Call of the Boar",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "keywords": [
+        "fleeting"
+      ],
+      "effects": [
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:wolf_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:elk_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:owl_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:boar_spirit",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 0,
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "overwhelm",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_boar",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_kinship",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_boar"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_taken_boar",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_boar"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:old_tusk",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_boar"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_boar"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_boar"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_boar"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed_boar",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_boar"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_boar"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Odran takes the Boar Spirit and gets +2|+0 and Overwhelm.",
+      "subtypes": [
+        "spirit_call"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:call_wolf",
+      "name": "Call of the Wolf",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "keywords": [
+        "fleeting"
+      ],
+      "effects": [
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:boar_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:elk_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:owl_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:wolf_spirit",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_wolf",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_kinship",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_wolf"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_taken_wolf",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_wolf"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:greyfang",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_wolf"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_wolf"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_wolf"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_wolf"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed_wolf",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_wolf"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_wolf"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Odran takes the Wolf Spirit and gets +1|+1 and Quick Attack.",
+      "subtypes": [
+        "spirit_call"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:call_elk",
+      "name": "Call of the Elk",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "keywords": [
+        "fleeting"
+      ],
+      "effects": [
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:boar_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:wolf_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:owl_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:elk_spirit",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "regeneration",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_elk",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_kinship",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_elk"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_taken_elk",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_elk"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:whitehorn",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_elk"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_elk"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_elk"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_elk"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed_elk",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_elk"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_elk"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Odran takes the Elk Spirit and gets +0|+2 and Regeneration.",
+      "subtypes": [
+        "spirit_call"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:call_owl",
+      "name": "Call of the Owl",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "keywords": [
+        "fleeting"
+      ],
+      "effects": [
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:boar_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:wolf_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:elk_spirit",
+          "with_keyword": "expansion1:spirit_walker",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "champion_on_board",
+                "card": "expansion1:odran_3"
+              }
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:owl_spirit",
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:spirit_walker"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_owl",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_kinship",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_owl"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_taken_owl",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_taken_owl"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:hushwing",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_owl"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_owl"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_owl"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_owl"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_unleashed_owl",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_bond_owl"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "odran_unleashed_owl"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Odran takes the Owl Spirit and gets +0|+1. Draw 1. Stun the strongest enemy.",
+      "subtypes": [
+        "spirit_call"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:old_tusk",
+      "name": "Old Tusk",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 4,
+      "keywords": [
+        "expansion1:boar_spirit",
+        "overwhelm"
+      ],
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:greyfang",
+      "name": "Greyfang",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "expansion1:wolf_spirit",
+        "quick_attack"
+      ],
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:whitehorn",
+      "name": "Whitehorn",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 7,
+      "keywords": [
+        "expansion1:elk_spirit",
+        "tough",
+        "regeneration"
+      ],
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hushwing",
+      "name": "Hushwing",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:owl_spirit",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the strongest enemy.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:pelt_trader",
+      "name": "Pelt Trader",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Call a Spirit.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:totem_carver",
+      "name": "Totem Carver",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
+        }
+      ],
+      "text": "When you Call a Spirit: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:spirit_echo",
+      "name": "Spirit Echo",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_boar",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_wolf",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_elk",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_owl",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Every Spirit gains 1 Bond. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tusk_charge",
+      "name": "Tusk Charge",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:boar_spirit",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally the Boar Spirit and +2|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:elk_ward",
+      "name": "Elk Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:elk_spirit",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally the Elk Spirit and Barrier.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:grey_runner",
+      "name": "Grey Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:wolf_spirit"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snowy_owl",
+      "name": "Snowy Owl",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:owl_spirit",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:moot_of_spirits",
+      "name": "Moot of Spirits",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "subtype": "spirit_call",
+          "tokens": true
+        },
+        {
+          "op": "conjure",
+          "subtype": "spirit_call",
+          "tokens": true
+        },
+        {
+          "op": "conjure",
+          "subtype": "spirit_call",
+          "tokens": true
+        }
+      ],
+      "text": "Call a Spirit 3 times.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ancestor_elk",
+      "name": "Ancestor Elk",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "expansion1:elk_spirit",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_boar",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_wolf",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_elk",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_owl",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Every Spirit gains 1 Bond.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:spirit_drum",
+      "name": "Spirit Drum",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "conjure",
+          "subtype": "spirit_call",
+          "tokens": true
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "overwhelm",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "regeneration",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "quick_attack",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "challenger",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "lifesteal",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Call a Spirit. Grant an ally a random keyword.",
+      "champion_spell_of": "expansion1:odran",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:drum_keeper",
+      "name": "Drum Keeper",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
+        }
+      ],
+      "text": "When you Call a Spirit: Grant a random ally +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snow_feast",
+      "name": "Snow Feast",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_boar",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_wolf",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_elk",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "odran_bond_owl",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +1|+2. Every Spirit gains 1 Bond.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rime_hunter",
+      "name": "Rime Hunter",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:wolf_spirit",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tusked_sow",
+      "name": "Tusked Sow",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:boar_spirit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Call a Spirit.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:owl_feather",
+      "name": "Owl Feather",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:owl_spirit",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally the Owl Spirit. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:spirit_lodge",
+      "name": "Spirit Lodge",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Call a Spirit.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:howl_of_the_pack",
+      "name": "Howl of the Pack",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:wolf_spirit",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies the Wolf Spirit and +1|+1.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:elk_calf",
+      "name": "Elk Calf",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "expansion1:elk_spirit"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_odran",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:spirit_bead",
+      "name": "Spirit Bead",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:elk_spirit",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally the Elk Spirit and +0|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:wild_totem",
+      "name": "Wild Totem",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "expansion1:boar_spirit",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally the Boar Spirit.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    }
+  ]
+}

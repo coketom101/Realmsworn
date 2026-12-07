@@ -918,6 +918,42 @@
       ]
     },
     {
+      "id": "expansion1:sig_odran",
+      "name": "Pelt of Four Spirits",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_odran",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration. When you Call a Spirit: I get +1|+0.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_oriel",
       "name": "Acorn Locket",
       "rarity": "legendary",

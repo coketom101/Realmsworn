@@ -883,7 +883,7 @@ static func run(c, effect, ctx, depth = 0):
 			# Rolls a rarity and blesses an ally (count allies) with its stats and keywords. luck: extra Luck for this roll.
 			ItemRarity.use_talisman(c, p, max(1, value(c, effect.get("count", 1), ctx)), value(c, effect.get("luck", 0), ctx))
 		"conjure":
-			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
+			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1, effect.get("tokens", false))
 		_:
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)

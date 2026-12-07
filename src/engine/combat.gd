@@ -1747,11 +1747,12 @@ func foresee(p, amount):
 		_ask(p, "top", deck.slice(0, n))
 
 # Conjure: choose one of three different cards (optionally of a type, subtype or at most a cost) to create.
-func conjure(p, card_type, subtype, max_cost):
+func conjure(p, card_type, subtype, max_cost, tokens = false):
 	var pool = []
 	for id in db.content_card_ids():
 		var c = card(id)
-		if c.get("token", false) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
+		# tokens: true lets a subtype's tokens in (Odran's Spirit Calls); only with a subtype, never for a plain Conjure
+		if (c.get("token", false) and not (tokens and subtype != "")) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
 			continue
 		if card_type != "" and c["type"] != card_type:
 			continue

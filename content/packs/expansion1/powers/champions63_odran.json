@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_odran_1",
+      "name": "Hermit's Pelt",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_odran",
+      "text": "Game Start: Add 1 Spirit toward my level-up. Create a Spirit Drum in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "odran_kinship",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:spirit_drum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_odran_2",
+      "name": "Furs and Fire",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_odran",
+      "text": "Game Start: Gain 1 mana gem and create an Elk Ward in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:elk_ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_odran_3",
+      "name": "Old Friends",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_odran",
+      "text": "Game Start: Add 2 Spirits toward my level-up. Create 2 Spirit Drums in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "odran_kinship",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:spirit_drum",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_odran_4",
+      "name": "The Spirits Come First",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_odran",
+      "text": "Round Start: If Odran isn't on the board, Call a Spirit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "expansion1:odran"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "expansion1:odran_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "expansion1:odran_3"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_odran_5",
+      "name": "Pack of Spirits",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_odran",
+      "text": "Odran carries Pelt of Four Spirits (+1|+2, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too (stats and keyword).",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:call_boar"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:call_wolf"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "regeneration",
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:call_elk"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "without_keyword": "expansion1:spirit_walker"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:call_owl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_odran_6",
+      "name": "Four Winds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_odran",
+      "text": "Round Start: Odran takes every Spirit this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:boar_spirit",
+              "duration": "round",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:wolf_spirit",
+              "duration": "round",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:elk_spirit",
+              "duration": "round",
+              "with_keyword": "expansion1:spirit_walker"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:owl_spirit",
+              "duration": "round",
+              "with_keyword": "expansion1:spirit_walker"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

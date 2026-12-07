@@ -258,6 +258,23 @@ if os.path.exists(_OVERHAUL_LOOKS):
     CARD_LOOKS.update({k: v for k, v in json.load(open(_OVERHAUL_LOOKS, encoding="utf-8")).items() if not k.startswith("_")})
 
 OBJECT_LOOKS = {
+    # Shop upgrade versions and trader burdens (2026-12-07: the last card items without an icon).
+    "base:item_burden_rust": "a once-fine dagger blade eaten by orange rust, flakes falling onto a wooden table",
+    "base:item_burden_lead_boots": "a pair of heavy grey lead boots chained to an iron ball, dull and dented",
+    "base:item_burden_cracked_vial": "a glass potion vial with a long crack, cloudy green liquid seeping out",
+    "base:item_burden_bent_nail": "a single crooked iron nail bent nearly double, lying in sawdust",
+    "base:upgrade_keen": "a whetstone drawing a bright silver spark along a razor-sharp blade edge",
+    "base:upgrade_stalwart": "a thick iron-banded tower shield planted upright, rivets gleaming",
+    "base:upgrade_swift": "a pair of feathered silver spurs trailing streaks of wind",
+    "base:upgrade_enduring": "a green glass heart-shaped amulet wrapped in living vines, softly glowing",
+    "base:upgrade_streamlined": "a sleek silver feather quill balanced on a small brass scale tipped toward lightness",
+    "base:upgrade_resonant": "a small brass tuning fork humming over an open book, glowing ripples rising",
+    "base:upgrade_searing": "a branding iron with a glowing white-hot rune tip, sparks drifting",
+    "base:upgrade_soothing": "a small clay bowl of warm golden salve with steam curling upward",
+    "base:upgrade_balanced": "a pair of golden balance scales in perfect level, a small gem on each pan",
+    "base:upgrade_fortified": "a stone battlement merlon carved with a glowing protective rune",
+    "base:upgrade_honed": "a craftsman's leather-wrapped hammer resting on a perfectly polished anvil",
+    "base:upgrade_refined": "a jeweller's loupe over a cut gem that sparkles with clean light",
     "base:relic_duelists_tally": "a small leather-bound tally book with rows of knife-scratched marks on its cover, a red ribbon bookmark",
     "base:relic_brood_jar": "a stoppered glass jar holding amber eggs, a tiny hatchling pressing against the glass",
     "base:relic_order_charter": "a rolled parchment charter tied with an oak-leaf seal of green wax",

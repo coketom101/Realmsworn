@@ -23,6 +23,7 @@ const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const StudioChampion = preload("res://src/ui/studio_champion.gd")
 const RuleFit = preload("res://src/studio/rule_fit.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
+const StudioOverview = preload("res://src/ui/studio_overview.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
@@ -48,6 +49,7 @@ var canvas = null       # the graph editor on screen (tests drive it)
 var champ = null        # the champion workshop page (src/ui/studio_champion.gd)
 var return_to = []      # [kind, id] to go back to after opening a champion's part in its own editor
 var id_moves = {}       # id -> id for renames that moved an entry (both ways), so undo/redo keep it selected
+var overview = null     # the CONTENT tab (src/ui/studio_overview.gd), kind "overview"
 var fit_hint = {}       # after a trigger change: {"key": the ability as JSON, "notes": [...]} (RuleFit)
 
 func _init(main_ui):
@@ -81,8 +83,21 @@ func show():
 	var tabs = HFlowContainer.new()   # wraps instead of pushing the page wider than the window
 	tabs.add_theme_constant_override("h_separation", 2)
 	page.add_child(tabs)
+	_tab(tabs, "Content", "overview")
 	for k in StudioModel.KINDS:
-		UITheme.tab(_btn(tabs, KIND_LABELS[k], select_kind.bind(k)), k == kind).custom_minimum_size = Vector2(0, 38)
+		_tab(tabs, KIND_LABELS[k], k)
+	if kind == "overview":   # astralab's workshop home: panels of everything, a detail panel on the right
+		var rule = ColorRect.new()
+		rule.color = Color(UITheme.GOLD, 0.25)
+		rule.custom_minimum_size.y = 1
+		page.add_child(rule)
+		if note != "":
+			ui._add_label(page, note, 13, UITheme.GOLD)
+		if overview == null:
+			overview = StudioOverview.new(self)
+		overview.build(page)
+		ui.render_count += 1
+		return
 	# Export/import sit on their own row so the tabs never push the page wider than the window.
 	var io = HFlowContainer.new()   # wraps on narrow windows instead of widening the page
 	io.alignment = FlowContainer.ALIGNMENT_END
@@ -123,6 +138,20 @@ func show():
 	_editor_panel(cols)
 	_preview_panel(cols)
 	ui.render_count += 1
+
+# A studio tab: astralab's underlined tab with closer spacing, so all fifteen fit one row on a 16:9 screen.
+const TAB_PAD = 9
+func _tab(tabs, text, k):
+	var b = UITheme.tab(_btn(tabs, text, select_kind.bind(k)), k == kind)
+	b.name = "Tab_" + k
+	b.custom_minimum_size = Vector2(0, 38)
+	for state in ["normal", "pressed", "disabled", "focus", "hover", "hover_pressed"]:
+		var sb = b.get_theme_stylebox(state).duplicate()
+		sb.content_margin_left = TAB_PAD
+		sb.content_margin_right = TAB_PAD
+		b.add_theme_stylebox_override(state, sb)
+	b.add_theme_font_size_override("font_size", UITheme.fs(14))
+	return b
 
 func _bar(parent, text, callback):
 	var b = _btn(parent, text, callback)
@@ -423,6 +452,8 @@ func select_entry(id):
 	show()
 
 func on_new():
+	if kind == "overview":
+		return
 	graph_node = ""
 	if kind == "champions":
 		champ.tab = "overview"   # a new champion starts on its first tab, whatever tab was open before
@@ -432,7 +463,7 @@ func on_new():
 	show()
 
 func on_duplicate():
-	if selected == "":
+	if selected == "" or kind == "overview":
 		return
 	if kind == "champions":
 		var from = selected
@@ -447,6 +478,8 @@ func on_duplicate():
 	show()
 
 func on_delete():
+	if kind == "overview":
+		return
 	if kind == "champions" and model.is_custom(kind, selected):
 		var n = champ.kit.delete(selected)
 		note = "Deleted %s and %d of its parts (Undo brings them back)." % [selected, n - 1]

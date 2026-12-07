@@ -326,6 +326,13 @@ func show_studio():
 		studio = load(STUDIO_SCREEN).new(self)
 	studio.show()
 
+# From the home menu: the first visit opens on the CONTENT tab (astralab's workshop home), later visits where you left off.
+func open_studio():
+	if studio == null:
+		studio = load(STUDIO_SCREEN).new(self)
+		studio.kind = "overview"
+	studio.show()
+
 # ---------- menu ----------
 func show_menu():
 	menus.show_menu()
@@ -5524,6 +5531,12 @@ func screenshot_setup(scenario):
 		"roster3":
 			progression.add_xp("base:champ_mirela", 1200)
 			menus.show_champions("base:champ_mirela")
+		"studio_overview", "studio_overview_pick":
+			packs_root = "user://shot_packs"
+			reload_content()
+			open_studio()
+			if scenario == "studio_overview_pick":
+				studio.overview.pick("keyword", "overwhelm")
 		"studio_stars", "studio_map":
 			packs_root = "user://shot_packs"
 			reload_content()
@@ -5578,6 +5591,7 @@ func screenshot_setup(scenario):
 			reload_content()
 			show_studio()
 			if scenario == "studio":
+				studio.kind = "cards"
 				studio.selected = "base:frost_colossus"
 				studio.on_duplicate()
 			else:

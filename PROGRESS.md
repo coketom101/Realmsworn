@@ -2745,6 +2745,12 @@ come with an item, items on every copy), which merged while the release was prep
 - Bigger resting hand: looked at and left as it is (it costs table height; the whole hand rises on hover since batch 3). Hand, card and battle motion code belongs to the thread "Make cards feel weighty and alive" from 2026-12-07.
 - Tests: tests/suites/sandbox_lab.gd, tutorial_coach.gd.
 
+## Realmsworn 2.0 polish, batch 6: Studio home like astralab's workshop, astralab form controls (2026-12-07)
+- Studio CONTENT tab (src/ui/studio_overview.gd, kind "overview"): astralab's workshop home in our style. Panels with a spaced caption, a thin rule and a count: REGIONS (region badges), PACKS (round medallions with initials), SUBTYPES (trapezoid tiles), YOUR PACK (entries you made per kind; each opens its tab), KEYWORDS (icon tiles, a + tile makes a new keyword) and EFFECT WORDS (chips, most used first), plus a detail panel on the right ("Pick an item, or + to make one"; a pick shows its name, text, pack and counts; keywords have Open in editor). StudioOverview.data(db, pack_names, your_pack) is pure. The home menu opens the studio with main.open_studio (first visit on CONTENT, later visits on the tab you left); show_studio() is unchanged for tools and tests. New, Duplicate and Delete do nothing on the CONTENT tab.
+- Studio tabs (StudioScreen._tab, buttons Tab_<kind>) are a little closer so all fifteen fit one row at 1422x800 and on phones; the editors gain about 40 px of height.
+- Drop-downs, number fields and scroll bars in astralab's look everywhere (src/ui/ui_theme.gd): drop-downs have a pale rim on navy (select_box), room on the left and a gold chevron (chevron_icon, theme icon "arrow"); SpinBox up/down use the same chevrons; scroll bars are slim rails (rail_box: 8 px on PC, 12 on touch screens; they were about 24).
+- Screenshot scenarios studio_overview, studio_overview_pick (also in tools/scroll_check.gd). Tests: tests/suites/studio_overview.gd, astral_controls.gd.
+
 ## The 63 new champions, batch 1: Crimson Reach and Iron Dominion (2026-12-07, thread "Build the 63 new champions")
 - Thomas approved 63 new champions on 2026-12-06 (every base region and Astralab pack to 10, plus two Worlds Beyond
   sets: The Drake Clans and The Hollow Carnival). Designs: /mnt/project-files/designs/champions63/designs.md.

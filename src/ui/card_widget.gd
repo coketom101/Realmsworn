@@ -151,7 +151,7 @@ func _tilt_step(delta):
 		art_pan = Vector2.ZERO
 		art_zoom = 1.0
 		_tilt_now = Vector2(0.5, 0.5)
-		set_process(KeywordFx.animated(fx_styles))
+		set_process(_wants_process())
 		queue_redraw()
 
 func stop_lift():
@@ -205,12 +205,12 @@ func setup(card_info, card_mark = "none", is_compact = false):
 func _update_fx():
 	fx_styles = KeywordFx.styles_for(info.get("keyword_ids", []), info.get("fx_status", [])) if tile else []
 	_fx_seed = hash(str(info.get("uid", info.get("id", ""))))
-	set_process(KeywordFx.animated(fx_styles))
+	set_process(_wants_process())
 
 # Godot turns processing on when the card enters the tree (because of _process below), which made every card
 # (backs, hand cards, still tiles) redraw 30 times a second for nothing: only moving keyword looks need it.
 func _ready():
-	set_process(KeywordFx.animated(fx_styles))
+	set_process(_wants_process())
 	update_shine()
 
 # Adds, changes or removes the light layer to suit the card's info and the "card_motion" setting.
@@ -238,9 +238,11 @@ func _fit_shine():
 		shine.fit(size, 10.0 * k(), (panel_top - _banner_h() * 0.5) / max(1.0, size.y))
 
 func _process(delta):
+	if _item_roll:
+		_roll_t += delta
 	if _tilting or _tilt_back:
 		_tilt_step(delta)
-		if not KeywordFx.animated(fx_styles):
+		if not _wants_process():
 			return
 	fx_time += delta
 	_fx_wait -= delta
@@ -2053,6 +2055,10 @@ func _draw_astral(rect: Rect2):
 const ITEM_R = 0.092       # an icon's radius, times the card's width
 const ITEM_R_MIN = 0.062
 const ITEM_GAP = 0.018
+const ITEM_R_MIN_HERO = 0.042   # the full card view's big card shows every item at once, smaller, before it scrolls
+
+func item_r_min() -> float:
+	return ITEM_R_MIN_HERO if hero else ITEM_R_MIN
 
 func item_entries() -> Array:
 	return ItemIcons.group(info.get("items", []))
@@ -2077,13 +2083,40 @@ func item_column() -> Dictionary:
 		bottom = plate.position.y - 0.02 * w
 	return {"x": ORB_AT.x * w, "top": top, "room": max(0.0, bottom - top)}
 
+var _item_roll = false     # the item column is scrolling by itself (too many items to show at once)
+var _roll_t = 0.0
+
+# Whether the column should scroll: more items than fit, and moving things are allowed (else it shows "+n").
+func item_column_rolls() -> bool:
+	var n = item_entries().size()
+	if n < 2 or UITheme.reduced_motion or KeywordFx.level == "off":
+		return false
+	var col = item_column()
+	return ItemIcons.column_plan(n, col["room"], ITEM_R * size.x, item_r_min() * size.x, ITEM_GAP * size.x)["more"] > 0
+
 func _draw_item_column():
 	var entries = item_entries()
 	if entries.is_empty():
 		return
 	var col = item_column()
 	var w = size.x
-	ItemIcons.draw_column(self, col["x"], col["top"], col["room"], entries, ITEM_R * w, ITEM_R_MIN * w, ITEM_GAP * w)
+	if is_inside_tree() and item_column_rolls():
+		var r = item_r_min() * w
+		var gap = ITEM_GAP * w
+		var pad = r * 0.55   # room for the more-above/more-below arrows inside the column
+		var room = max(2.0 * r, col["room"] - 2.0 * pad)
+		var off = ItemIcons.roll_offset(_roll_t, ItemIcons.overflow(entries.size(), room, r, gap), 2.0 * r + gap)
+		ItemIcons.draw_rolling_column(self, col["x"], col["top"] + pad, room, entries, r, gap, off)
+		if not _item_roll:
+			_item_roll = true
+			set_process(true)
+		return
+	_item_roll = false
+	ItemIcons.draw_column(self, col["x"], col["top"], col["room"], entries, ITEM_R * w, item_r_min() * w, ITEM_GAP * w)
+
+# Processing is on only while something on the card moves: keyword looks, the tilt, a scrolling item column.
+func _wants_process() -> bool:
+	return KeywordFx.animated(fx_styles) or _item_roll
 
 func _diamond(c: Vector2, rx: float, ry: float, col: Color):
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -ry), c + Vector2(rx, 0), c + Vector2(0, ry), c + Vector2(-rx, 0)]), col)

@@ -347,6 +347,19 @@ func _fill_details():
 	var text = str(data.get("text", ""))
 	if text != "":
 		_label(details, text, 19 if big else 15, UITheme.TEXT).name = "RulesText"
+	# The items the card wears (they ride on every form), right under its rules text so both read together: each
+	# in a box with its picture, as in the hover panel.
+	var item_list = ItemIcons.group(live.get("items", []), db.items)
+	if not item_list.is_empty():
+		var icap = _label(details, "ITEMS (%d)" % live.get("items", []).size(), 12, UITheme.GOLD_DIM)
+		UITheme.caption(icap)
+		var iflow = HFlowContainer.new()
+		iflow.name = "ZoomItems"
+		iflow.add_theme_constant_override("h_separation", 8)
+		iflow.add_theme_constant_override("v_separation", 8)
+		details.add_child(iflow)
+		for e in item_list:
+			iflow.add_child(ui._item_box(e))
 	var status = info.get("status", [])
 	if typeof(status) == TYPE_ARRAY and not status.is_empty():
 		_label(details, "Now: " + ", ".join(PackedStringArray(status.map(func(s): return str(s)))), 13, UITheme.good())
@@ -366,16 +379,6 @@ func _fill_details():
 			var box = ui._keyword_box(kw)
 			box.name = "Keyword_" + str(kw.get("id", kw.get("name", ""))).validate_node_name()
 			flow.add_child(box)
-	# The items the card wears (they ride on every form): each in a box with its picture, as in the hover panel.
-	var item_list = ItemIcons.group(live.get("items", []), db.items)
-	if not item_list.is_empty():
-		var iflow = HFlowContainer.new()
-		iflow.name = "ZoomItems"
-		iflow.add_theme_constant_override("h_separation", 8)
-		iflow.add_theme_constant_override("v_separation", 8)
-		details.add_child(iflow)
-		for e in item_list:
-			iflow.add_child(ui._item_box(e))
 	for note in notes(db, id):
 		if item_list.is_empty() or not str(note).begins_with("Item: "):
 			_label(details, note, 15 if big else 13, UITheme.TEXT)

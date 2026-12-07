@@ -101,6 +101,8 @@ func _process(_d):
 			var w = _card(row1, _with(unit if n != 3 else "base:brute", list), hand)
 			if n == 4:
 				hover_w = w
+			if n == 7:
+				set_meta("many_w", w)
 		var row2 = HBoxContainer.new()
 		row2.add_theme_constant_override("separation", 14)
 		page.add_child(row2)
@@ -119,8 +121,25 @@ func _process(_d):
 	if frame == 4 and has_meta("hover_w"):
 		var w = get_meta("hover_w")
 		ui._show_inspect(ui.CardView.face(ui.db, "base:knight_errant") + "\n\n" + "\n".join(PackedStringArray(ui.CardView.item_lines(ui.db, {"items": _items(4)}))), w, w.info)
+	if frame == 6 and zoom and has_meta("many_w"):
+		var many = get_meta("many_w").info.duplicate(true)
+		if "kael" in OS.get_cmdline_user_args():   # a card with rules text and the same seven items
+			var k = ui._card_info("base:kael")
+			k["items"] = many["items"]
+			many = k
+		ui.open_card_zoom(many)
 	if frame == 8:
 		load("res://src/ui/card_widget.gd").finish_art()
+	if frame >= 10 and "roll" in OS.get_cmdline_user_args():
+		# frames of the scrolling item column, 0.25 s of its clock apart
+		var w = get_meta("many_w")
+		w._roll_t = (frame - 10) * 0.25
+		w.queue_redraw()
+		if frame > 10:
+			root.get_texture().get_image().save_png(out.get_basename() + "_%02d.png" % (frame - 11))
+		if frame >= 11 + 48:
+			quit()
+		return false
 	if frame == 10:
 		root.get_texture().get_image().save_png(out)
 		print("saved ", out)

@@ -3028,3 +3028,8 @@ Champions does (small item icons on the card, details on hover). Pattern only: o
 - Deck rows in the run panel drawer and the battle deck view show item pips instead of names.
 - Tests tests/suites/item_icons.gd; shots tools/item_icons_shot.gd (gallery, scene=shop|battle|map, hover, zoom,
   drawer, deckview, touch).
+- Thomas's follow-up (same day): icons are hexagons (ItemIcons.hexagon), and a column with more items than it holds
+  scrolls down and back up by itself, resting at each end, fading icons at its ends with small arrows
+  (ItemIcons.roll_offset/draw_rolling_column; CardWidget.item_column_rolls turns processing on only for those
+  cards; still "+n" with Reduce motion or effects off). The full card view's big card shows every item at once
+  (ITEM_R_MIN_HERO) and lists the item boxes right under the rules text. Shots: item_icons_shot.gd roll, zoom kael.

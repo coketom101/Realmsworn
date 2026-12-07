@@ -4,6 +4,7 @@ extends "res://tests/suite.gd"
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const UITheme = preload("res://src/ui/ui_theme.gd")
 
 func _unit_with(card_db, items: Array) -> String:
 	var id = "base:knight_errant"
@@ -137,5 +138,53 @@ func test_deck_rows_show_item_pips():
 	check(pips.entries.size() == 2 and pips.custom_minimum_size.x > 32.0, "a row of pips, one per item: %s" % str(pips.entries))
 	check(pips.tooltip_text.contains(db.items[its[0]]["name"] + " x2"), "its tooltip names them: " + pips.tooltip_text)
 	pips.free()
+	ui.free()
+	completed = true
+
+func test_icons_are_hexagons():
+	var pts = ItemIcons.hexagon(Vector2(10, 10), 8.0)
+	check(pts.size() == 6, "six corners")
+	check(pts[0].is_equal_approx(Vector2(10, 2)), "pointy top: %s" % str(pts[0]))
+	check(Array(pts).all(func(p): return is_equal_approx(p.distance_to(Vector2(10, 10)), 8.0)), "every corner on the radius")
+	completed = true
+
+func test_a_long_column_scrolls_down_and_back_up():
+	check(ItemIcons.overflow(3, 100.0, 10.0, 2.0) == 0.0, "three small icons fit: no scrolling")
+	var over = ItemIcons.overflow(8, 100.0, 10.0, 2.0)
+	check(is_equal_approx(over, 8 * 22.0 - 2.0 - 100.0), "eight do not: %s px more" % over)
+	check(ItemIcons.roll_offset(0.0, over, 22.0) == 0.0, "it rests at the top first")
+	check(ItemIcons.roll_offset(ItemIcons.ROLL_HOLD * 0.5, over, 22.0) == 0.0, "still resting")
+	var move = max(0.4, over / (22.0 * ItemIcons.ROLL_SPEED))
+	var bottom = ItemIcons.roll_offset(ItemIcons.ROLL_HOLD + move + 0.1, over, 22.0)
+	check(is_equal_approx(bottom, over), "then rests at the bottom: %s" % bottom)
+	var mid = ItemIcons.roll_offset(ItemIcons.ROLL_HOLD + move * 0.5, over, 22.0)
+	check(mid > 0.0 and mid < over, "gliding in between: %s" % mid)
+	var back = ItemIcons.roll_offset(2.0 * (move + ItemIcons.ROLL_HOLD) - 0.01, over, 22.0)
+	check(back < 1.0, "and comes back up: %s" % back)
+	check(ItemIcons.roll_offset(5.0, 0.0, 22.0) == 0.0, "a list that fits never moves")
+	completed = true
+
+func test_card_with_many_items_rolls_unless_motion_is_off():
+	var ui = make_ui(9)
+	var info = ui._card_info("base:knight_errant")
+	var many = []
+	for id in ui.db.items.keys():
+		if many.size() < 9:
+			many.append(id)
+	info["items"] = ui._item_marks(many)
+	var w = CardWidget.new()
+	w.size = Vector2(150, 210)
+	w.setup(info, "none", false)
+	check(w.item_column_rolls(), "nine items on a hand card scroll")
+	var was = UITheme.reduced_motion
+	UITheme.reduced_motion = true
+	check(not w.item_column_rolls(), "with Reduce motion the column stays still (+n)")
+	UITheme.reduced_motion = was
+	w.hero = true
+	var few = info.duplicate()
+	few["items"] = ui._item_marks(many.slice(0, 2))
+	w.setup(few, "none", false)
+	check(not w.item_column_rolls(), "two items never scroll")
+	w.free()
 	ui.free()
 	completed = true

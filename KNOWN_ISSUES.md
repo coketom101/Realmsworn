@@ -484,6 +484,4 @@
 ## Phone layout (2026-12-07)
 - The battle still uses the PC table on phones (800 canvas, PC letter and button sizes); a phone battle layout is
   the next step.
-- A few cards with long rules text overflow their text box by a few pixels at library size 200 even at the
-  smallest card letter size (PC too; seen by tools/scroll_check.gd on cards3/library).
 - The studio, sandbox and packs pages keep the PC layout on phones (dense making tools).

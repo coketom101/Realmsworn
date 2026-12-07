@@ -244,16 +244,16 @@ ch.relic_look = "a dented brass ringmaster's whistle on a red cord"
 # =====================================================================================================================
 B.current = None
 FALL = B.spell("fortune_falling_tent", "The Falling Tent", 0, "burst",
-               "Fortune. When your opponent draws me: Deal 2 to their strongest unit.",
-               [dmg("strongest_enemy", 2)], None, "a tarot-style card showing a big top collapsing in the wind",
+               "Fortune. When your opponent draws me: Deal 3 to their strongest unit.",
+               [dmg("strongest_enemy", 3)], None, "a tarot-style card showing a big top collapsing in the wind",
                token=True, hex=True)
 CHAIR = B.spell("fortune_empty_chair", "The Empty Chair", 0, "burst",
                 "Fortune. When your opponent draws me: Stun their strongest unit. You draw 1.",
                 [stun("strongest_enemy"), draw(1)], None,
                 "a tarot-style card showing an empty ringside chair under a spotlight", token=True, hex=True)
 MIRROR = B.spell("fortune_cracked_mirror", "The Cracked Mirror", 0, "burst",
-                 "Fortune. When your opponent draws me: Deal 1 to each of their units.",
-                 [dmg("all_enemies", 1)], None,
+                 "Fortune. When your opponent draws me: Deal 1 to each of their units and their Nexus.",
+                 [dmg("all_enemies", 1), dmg("enemy_nexus", 1)], None,
                  "a tarot-style card showing a cracked hall-of-mirrors glass", token=True, hex=True)
 FINAL = B.spell("fortune_final_card", "The Final Card", 0, "burst",
                 "Fortune. When your opponent draws me: Kill their strongest unit.",
@@ -273,18 +273,18 @@ def plant(within=None, n=1):
     return out if n == 1 else op("repeat", times=n, effects=[out])
 
 
-B.keyword("tarot", "Tarot", "When summoned: Plant a random Fortune in the enemy deck. It comes true when they draw it.",
-          [ab("on_summon", plant(within=8))], glyph="a fanned hand of three tarot-style cards", look="runes", ai_value=0.6)
+B.keyword("tarot", "Tarot", "When summoned: Plant a random Fortune in the top 3 of the enemy deck. It comes true when they draw it.",
+          [ab("on_summon", plant(within=3))], glyph="a fanned hand of three tarot-style cards", look="runes", ai_value=0.6)
 TAROT = X + "tarot"
 BURST = C("hexes_burst")
 ch = B.champion("zell", "Madame Zell", "the Fortune Teller", HC, "the Fortune Wagon",
                 "Madame Zell reads cards in a wagon hung with beads and old silk. She has never told a happy fortune, "
                 "and every one she has told has come true. Now she deals them out to the carnival's enemies.",
                 "control", ["removal", "engine"], "intermediate", ["removal", "engine"], "performer", "eye")
-B.form("zell", "Madame Zell", 3, 2, 4, [TAROT], "Level up: 3 of your Fortunes have come true.", [],
+B.form("zell", "Madame Zell", 3, 3, 4, [TAROT], "Level up: 3 of your Fortunes have come true.", [],
        "an old fortune teller in a beaded shawl and silk headscarf turning over a tarot-style card by candlelight",
        level_up=lu("hexes_burst", 3, "zell_2"))
-B.form("zell_2", "Zell, Reader of Ruin", 3, 3, 5, [TAROT],
+B.form("zell_2", "Zell, Reader of Ruin", 3, 4, 5, [TAROT],
        "Round Start: Plant a random Fortune in the top 3 of the enemy deck. Level up: 8 of your Fortunes have come true.",
        [rs(plant(within=3))],
        "the fortune teller with a spread of glowing cards floating in the air before her",
@@ -294,7 +294,7 @@ B.form("zell_3", "Zell, the Last Fortune", 3, 5, 6, [TAROT],
        "enemy Nexus.",
        [rs(plant(within=3, n=2)), ab("hex_bursts", dmg("enemy_nexus", 1))],
        "the fortune teller's eyes white as the cards circle her like moths around a flame")
-B.unit("palm_reader", "Palm Reader", 1, 1, 2, [TAROT], "", [], "common",
+B.unit("palm_reader", "Palm Reader", 1, 1, 3, [TAROT], "", [], "common",
        "a young palm reader holding a stranger's hand up to a lantern")
 B.unit("crystal_gazer", "Crystal Gazer", 2, 2, 3, [TAROT], "When a Fortune comes true, draw 1 (once a round).",
        [ab("hex_bursts", draw(1), per_round=1)], "rare", "a veiled woman peering into a clouded crystal ball")
@@ -314,7 +314,7 @@ B.champion_spell("the_last_card", "The Last Card", 4, "slow",
                  "Plant The Final Card in the top 2 of the enemy deck. Draw 1.",
                  [op("shuffle_into_deck", side="enemy", card=FINAL, within=2), draw(1)],
                  "the fortune teller laying down a single black card with a candle snuffed beside it")
-B.unit("bead_curtain_lurker", "Bead-Curtain Lurker", 2, 2, 2, [TAROT], "", [], "common",
+B.unit("bead_curtain_lurker", "Bead-Curtain Lurker", 2, 3, 2, [TAROT], "", [], "common",
        "a pale face peering through a curtain of glass beads", support=True)
 B.spell("ill_omen", "Ill Omen", 2, "fast", "Deal 1 to an enemy. Plant a random Fortune in the top 3 of the enemy deck.",
         [dmg("chosen", 1), plant(within=3)], "common", "a black moth landing on a lit candle", target="enemy_unit",

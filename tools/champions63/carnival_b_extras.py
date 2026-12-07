@@ -24,49 +24,50 @@ def toyify(target="weakest_enemy", n=2, count=True):
 
 
 B.keyword("clockwork", "Clockwork",
-          "When summoned: Turn the weakest enemy with 2 or less Power into a Wind-up Toy (1|1, no abilities) for good.",
-          [ab("on_summon", *toyify())], glyph="a brass wind-up key turning in a tin heart", look="runes", ai_value=0.9)
+          "When summoned: Turn the weakest enemy with 3 or less Power into a Wind-up Toy (1|1, no abilities) for good.",
+          [ab("on_summon", *toyify(n=3))], glyph="a brass wind-up key turning in a tin heart", look="runes", ai_value=0.9)
 CLOCK = X + "clockwork"
 ch = B.champion("mirthmaker", "The Mirthmaker", "Maker of Toys", HC, "the Toy Tent",
                 "Nobody has seen the Mirthmaker's face, only the white gloves and the brass key. Children who wander "
                 "into the Toy Tent come out with a new toy. Grown-ups who wander in come out as one.",
                 "control", ["removal"], "expert", ["removal", "lockdown"], "toy", "gear")
 ch.short = "Mirthmaker"
-B.form("mirthmaker", "The Mirthmaker", 3, 2, 4, [CLOCK], "Level up: 3 enemies have become Wind-up Toys.", [],
+B.form("mirthmaker", "The Mirthmaker", 3, 3, 4, [CLOCK], "Level up: 3 enemies have become Wind-up Toys.", [],
        "a tall thin toymaker in a long coat and porcelain smiling mask, white gloves turning a big brass key",
        level_up=lu("toys", 3, "mirthmaker_2"))
-B.form("mirthmaker_2", "The Mirthmaker, Winding Up", 3, 3, 5, [CLOCK],
-       "Round Start: Turn the weakest enemy with 2 or less Power into a Wind-up Toy. Level up: 8 enemies have become Toys.",
-       [rs(*toyify())], "the masked toymaker at a cluttered workbench, tin soldiers marching off the edge",
+B.form("mirthmaker_2", "The Mirthmaker, Winding Up", 3, 4, 5, [CLOCK],
+       "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. "
+       "Level up: 8 enemies have become Toys.",
+       [rs(*toyify(n=3), with_sub(grant("all_enemies", "cant_block", "round"), "toy"))], "the masked toymaker at a cluttered workbench, tin soldiers marching off the edge",
        level_up=lu("toys", 8, "mirthmaker_3"))
-B.form("mirthmaker_3", "The Mirthmaker, All Wound Up", 3, 4, 6, [CLOCK],
-       "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy "
+B.form("mirthmaker_3", "The Mirthmaker, All Wound Up", 3, 5, 6, [CLOCK],
+       "Round Start: Turn the weakest enemy with 4 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy "
        "Toy dies, draw 1 (once a round).",
-       [rs(*toyify(n=3), with_sub(grant("all_enemies", "cant_block", "round"), "toy")),
+       [rs(*toyify(n=4), with_sub(grant("all_enemies", "cant_block", "round"), "toy")),
         ab("enemy_dies", draw(1), cond=cond("event_card_subtype", subtype="toy"), per_round=1)],
        "the masked toymaker conducting a marching army of tin wind-up toys with a brass key like a baton")
 B.unit("tin_drummer", "Tin Drummer", 1, 2, 2, [], "When summoned: Give the weakest enemy -1|-0 this round.",
        [ab("on_summon", temp("weakest_enemy", -1, 0), cond=HAS_ENEMY)], "common",
        "a tin toy drummer with a painted grin beating a tiny drum", subtypes=["toy"])
-B.unit("key_turner", "Key-Turner", 2, 2, 2, [CLOCK], "", [], "common",
+B.unit("key_turner", "Key-Turner", 2, 3, 2, [CLOCK], "", [], "common",
        "a small hunched helper in a cap carrying a ring of brass wind-up keys")
 B.spell("wind_down", "Wind Down", 1, "burst", "Give an enemy -2|-0 this round. Draw 1.", [temp("chosen", -2, 0), draw(1)], "common",
         "a wind-up key slowly unwinding, the toy slumping", target="enemy_unit")
-B.unit("jack_in_the_box", "Jack-in-the-Box", 3, 3, 3, [CLOCK], "", [], "rare",
+B.unit("jack_in_the_box", "Jack-in-the-Box", 3, 4, 3, [CLOCK], "", [], "rare",
        "a faded jack-in-the-box springing open with a grinning painted face", subtypes=["toy"])
-B.unit("music_box_dancer", "Music Box Dancer", 4, 3, 5, [CLOCK], "When summoned: Grant me +1|+1 for each enemy Toy.",
+B.unit("music_box_dancer", "Music Box Dancer", 4, 4, 5, [CLOCK], "When summoned: Grant me +1|+1 for each enemy Toy.",
        [ab("on_summon", perm("self", sub_count("toy", "enemies"), sub_count("toy", "enemies")))], "rare",
        "a porcelain ballerina turning on a music box, her painted eyes following you")
 B.spell("toy_box", "Toy Box", 4, "slow", "Turn an enemy with 4 or less Power into a Wind-up Toy.",
         [max_p(op("transform", target="chosen", card=TOY), 4), when(ctr("toys"), cmp({"stat": "power", "of": "chosen"}, "<=", 4))],
         "rare", "a painted toy box with its lid creaking open and something peering out", target="enemy_unit")
 B.landmark("toy_tent", "The Toy Tent", 3,
-           "When played: Turn the weakest enemy with 2 or less Power into a Wind-up Toy. Round Start: Deal 1 to the weakest enemy.",
-           [ab("on_play", *toyify()), rs(dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "epic",
+           "When played: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Round Start: Deal 1 to the weakest enemy.",
+           [ab("on_play", *toyify(n=3)), rs(dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "epic",
            "a small striped tent spilling tin toys, its flap tied back with ribbon")
 B.champion_spell("wind_them_all_up", "Wind Them All Up", 5, "slow",
-                 "Turn every enemy with 2 or less Power into a Wind-up Toy.",
-                 [max_p(op("transform", target="all_enemies", card=TOY), 2), ctr("toys")],
+                 "Turn every enemy with 3 or less Power into a Wind-up Toy.",
+                 [max_p(op("transform", target="all_enemies", card=TOY), 3), ctr("toys")],
                  "the masked toymaker turning a giant key in the ground as every small thing around becomes tin")
 B.unit("porcelain_twins", "Porcelain Twins", 2, 1, 3, [], "When summoned: Give all enemies -1|-0 this round.",
        [ab("on_summon", temp("all_enemies", -1, 0))], "common",
@@ -79,9 +80,9 @@ B.unit("clockwork_mouse", "Clockwork Mouse", 1, 1, 1, ["elusive"], "When summone
 B.unit("toy_soldier_captain", "Toy Soldier Captain", 3, 3, 3, [], "When summoned: Grant your other Toys +1|+1.",
        [ab("on_summon", with_sub(perm("other_allies", 1, 1), "toy"))], "common",
        "a tall tin toy officer with a painted moustache and a sabre", support=True, subtypes=["toy"])
-B.spell("broken_spring", "Broken Spring", 3, "fast", "Kill an enemy Toy. Draw 2.",
-        [op("kill", target="chosen"), draw(2)], "rare", "a tin toy falling over with its spring bursting out",
-        target="enemy_unit", target_subtype="toy", support=True)
+B.spell("broken_spring", "Broken Spring", 3, "fast", "Deal 2 to an enemy. If it's a Toy, kill it instead. Draw 1.",
+        [dmg("chosen", 2), with_sub(op("kill", target="chosen"), "toy"), draw(1)], "rare",
+        "a tin toy falling over with its spring bursting out", target="enemy_unit", support=True)
 B.unit("rocking_horse", "Rocking Horse", 4, 3, 6, [CLOCK], "", [], "rare",
        "a painted rocking horse with real glass eyes, rocking by itself", support=True, subtypes=["toy"])
 B.unit("puppet_cutter", "Puppet Cutter", 3, 2, 3, ["quick_attack"], "When I kill an enemy Toy: Draw 1.",

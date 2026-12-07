@@ -306,7 +306,7 @@ ITEMS = [
     ("item_ticket_roll", "Ticket Roll", "rare", "performer", "When summoned: Draw a Performer.",
      [dict(_a("on_summon", _eff("draw", amount=1, subtype="performer")), restriction={"per_round": 1})], 5,
      "a roll of red carnival admission tickets unspooling"),
-    ("item_extra_string", "Extra String", "rare", "balloon", "When summoned: Summon a Balloon.",
+    ("item_extra_string", "Extra String", "rare", "performer", "When summoned: Summon a Balloon.",
      [_a("on_summon", _eff("balloon"))], 3, "a spool of thin balloon string with a brass weight"),
     ("item_spare_key", "Spare Key", "rare", "toy", "When summoned: Grant your Toys +1|+1.",
      [_a("on_summon", dict(_perm("all_allies", 1, 1), with_subtype="toy"))], 3, "a small brass wind-up key on a ribbon"),

@@ -842,6 +842,246 @@
    "text": "Every fall leaves something behind."
   },
   {
+   "id": "beyond:mark_juno",
+   "name": "Mark of the Ghostwire",
+   "champion": "beyond:champ_juno",
+   "power": "beyond:power_mark_juno",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "No lock she can't walk through."
+  },
+  {
+   "id": "beyond:mark_brakka",
+   "name": "Mark of the Chrome Pit",
+   "champion": "beyond:champ_brakka",
+   "power": "beyond:power_mark_brakka",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every scar is a part she paid for."
+  },
+  {
+   "id": "beyond:mark_nyx",
+   "name": "Mark of the Mirror Mind",
+   "champion": "beyond:champ_nyx",
+   "power": "beyond:power_mark_nyx",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every body she wears remembers the last."
+  },
+  {
+   "id": "beyond:mark_ines",
+   "name": "Mark of the Back Alley",
+   "champion": "beyond:champ_ines",
+   "power": "beyond:power_mark_ines",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "No questions, no receipts."
+  },
+  {
+   "id": "beyond:mark_halden",
+   "name": "Mark of the Boardroom",
+   "champion": "beyond:champ_halden",
+   "power": "beyond:power_mark_halden",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every product ships on time. Every time."
+  },
+  {
+   "id": "beyond:mark_ozzie",
+   "name": "Mark of the Swarm Pilot",
+   "champion": "beyond:champ_ozzie",
+   "power": "beyond:power_mark_ozzie",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Twelve sets of eyes, one pair of hands."
+  },
+  {
+   "id": "beyond:mark_kaz",
+   "name": "Mark of the Night Roads",
+   "champion": "beyond:champ_kaz",
+   "power": "beyond:power_mark_kaz",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody's ever seen her brake lights."
+  },
+  {
+   "id": "beyond:mark_lumen",
+   "name": "Mark of the Holo-Star",
+   "champion": "beyond:champ_lumen",
+   "power": "beyond:power_mark_lumen",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Ten million fans, every one of them real enough."
+  },
+  {
+   "id": "beyond:mark_warden",
+   "name": "Mark of the Sentry",
+   "champion": "beyond:champ_warden",
+   "power": "beyond:power_mark_warden",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It never sleeps. It never blinks."
+  },
+  {
+   "id": "beyond:mark_sev",
+   "name": "Mark of Patient Zero",
+   "champion": "beyond:champ_sev",
+   "power": "beyond:power_mark_sev",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It started with one bad file."
+  },
+  {
+   "id": "beyond:mark_ommu",
+   "name": "Mark of the Long Sleep",
+   "champion": "beyond:champ_ommu",
+   "power": "beyond:power_mark_ommu",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every year asleep is a year of growing."
+  },
+  {
+   "id": "beyond:mark_hrafa",
+   "name": "Mark of the Stormstride",
+   "champion": "beyond:champ_hrafa",
+   "power": "beyond:power_mark_hrafa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every step a thunderclap."
+  },
+  {
+   "id": "beyond:mark_grenna",
+   "name": "Mark of the Split Stone",
+   "champion": "beyond:champ_grenna",
+   "power": "beyond:power_mark_grenna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every piece keeps fighting."
+  },
+  {
+   "id": "beyond:mark_kethra",
+   "name": "Mark of the Titan-Caller",
+   "champion": "beyond:champ_kethra",
+   "power": "beyond:power_mark_kethra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The smallest voice the mountains listen to."
+  },
+  {
+   "id": "beyond:mark_uvvu",
+   "name": "Mark of the Deep Maw",
+   "champion": "beyond:champ_uvvu",
+   "power": "beyond:power_mark_uvvu",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Always, always hungry."
+  },
+  {
+   "id": "beyond:mark_ragna",
+   "name": "Mark of the Hornbreaker",
+   "champion": "beyond:champ_ragna",
+   "power": "beyond:power_mark_ragna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Very good aim, and plenty of mountains."
+  },
+  {
+   "id": "beyond:mark_brunhar",
+   "name": "Mark of the Ironhoof",
+   "champion": "beyond:champ_brunhar",
+   "power": "beyond:power_mark_brunhar",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He goes through."
+  },
+  {
+   "id": "beyond:mark_gaurok",
+   "name": "Mark of the Roaring Peak",
+   "champion": "beyond:champ_gaurok",
+   "power": "beyond:power_mark_gaurok",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everyone runs faster after the roar."
+  },
+  {
+   "id": "beyond:mark_tiko",
+   "name": "Mark of the Titan-Child",
+   "champion": "beyond:champ_tiko",
+   "power": "beyond:power_mark_tiko",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A little taller every single day."
+  },
+  {
+   "id": "beyond:mark_vellka",
+   "name": "Mark of the Stonewright",
+   "champion": "beyond:champ_vellka",
+   "power": "beyond:power_mark_vellka",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Built from quarry stone, and good manners."
+  },
+  {
    "id": "beyond:mark_ixa_6",
    "name": "Mark of the Singing Spires",
    "champion": "beyond:champ_ixa",
@@ -1680,6 +1920,246 @@
     "gemstones": 150
    },
    "text": "What climbs out is always bigger."
+  },
+  {
+   "id": "beyond:mark_juno_6",
+   "name": "Mark of the Dead Grid",
+   "champion": "beyond:champ_juno",
+   "power": "beyond:power_mark_juno_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The whole city goes dark, one district at a time."
+  },
+  {
+   "id": "beyond:mark_brakka_6",
+   "name": "Mark of the Meltdown",
+   "champion": "beyond:champ_brakka",
+   "power": "beyond:power_mark_brakka_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Run it hot. Run it until it melts."
+  },
+  {
+   "id": "beyond:mark_nyx_6",
+   "name": "Mark of the Thousand Shells",
+   "champion": "beyond:champ_nyx",
+   "power": "beyond:power_mark_nyx_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Delete one and nine more wake up."
+  },
+  {
+   "id": "beyond:mark_ines_6",
+   "name": "Mark of the Chrome Saint",
+   "champion": "beyond:champ_ines",
+   "power": "beyond:power_mark_ines_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She can rebuild anyone. Some of them even ask her to."
+  },
+  {
+   "id": "beyond:mark_halden_6",
+   "name": "Mark of the Megacorp",
+   "champion": "beyond:champ_halden",
+   "power": "beyond:power_mark_halden_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The city is a product too."
+  },
+  {
+   "id": "beyond:mark_ozzie_6",
+   "name": "Mark of the Blackened Sky",
+   "champion": "beyond:champ_ozzie",
+   "power": "beyond:power_mark_ozzie_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the swarm rises, the streetlights go out."
+  },
+  {
+   "id": "beyond:mark_kaz_6",
+   "name": "Mark of the Redline",
+   "champion": "beyond:champ_kaz",
+   "power": "beyond:power_mark_kaz_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The faster you go, the less they can touch you."
+  },
+  {
+   "id": "beyond:mark_lumen_6",
+   "name": "Mark of the Sold-Out Arena",
+   "champion": "beyond:champ_lumen",
+   "power": "beyond:power_mark_lumen_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The city sings the chorus back."
+  },
+  {
+   "id": "beyond:mark_warden_6",
+   "name": "Mark of the Lockdown",
+   "champion": "beyond:champ_warden",
+   "power": "beyond:power_mark_warden_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every door in the district closes at once."
+  },
+  {
+   "id": "beyond:mark_sev_6",
+   "name": "Mark of the Pandemic",
+   "champion": "beyond:champ_sev",
+   "power": "beyond:power_mark_sev_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every screen in the city shows the same face."
+  },
+  {
+   "id": "beyond:mark_ommu_6",
+   "name": "Mark of the Waking Range",
+   "champion": "beyond:champ_ommu",
+   "power": "beyond:power_mark_ommu_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the mountain stands, the sky moves aside."
+  },
+  {
+   "id": "beyond:mark_hrafa_6",
+   "name": "Mark of the Hurricane",
+   "champion": "beyond:champ_hrafa",
+   "power": "beyond:power_mark_hrafa_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The plains learn to look up."
+  },
+  {
+   "id": "beyond:mark_grenna_6",
+   "name": "Mark of the Shattered Colossus",
+   "champion": "beyond:champ_grenna",
+   "power": "beyond:power_mark_grenna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She was never whole, and never weaker for it."
+  },
+  {
+   "id": "beyond:mark_kethra_6",
+   "name": "Mark of the Great Herd",
+   "champion": "beyond:champ_kethra",
+   "power": "beyond:power_mark_kethra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When she calls, the horizon answers."
+  },
+  {
+   "id": "beyond:mark_uvvu_6",
+   "name": "Mark of the Mouth Below",
+   "champion": "beyond:champ_uvvu",
+   "power": "beyond:power_mark_uvvu_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The deepest cave has teeth."
+  },
+  {
+   "id": "beyond:mark_ragna_6",
+   "name": "Mark of the Broken Peaks",
+   "champion": "beyond:champ_ragna",
+   "power": "beyond:power_mark_ragna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every peak is a weapon."
+  },
+  {
+   "id": "beyond:mark_brunhar_6",
+   "name": "Mark of the Endless Stampede",
+   "champion": "beyond:champ_brunhar",
+   "power": "beyond:power_mark_brunhar_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing stands between the herd and the horizon."
+  },
+  {
+   "id": "beyond:mark_gaurok_6",
+   "name": "Mark of the Burning Range",
+   "champion": "beyond:champ_gaurok",
+   "power": "beyond:power_mark_gaurok_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nobody wants to hear the third roar."
+  },
+  {
+   "id": "beyond:mark_tiko_6",
+   "name": "Mark of the Growing World",
+   "champion": "beyond:champ_tiko",
+   "power": "beyond:power_mark_tiko_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything grows when she laughs."
+  },
+  {
+   "id": "beyond:mark_vellka_6",
+   "name": "Mark of the Colossus-Maker",
+   "champion": "beyond:champ_vellka",
+   "power": "beyond:power_mark_vellka_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The only titans who say thank you."
   }
  ]
 }

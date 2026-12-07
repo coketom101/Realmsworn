@@ -128,8 +128,8 @@
    }
   },
   {
-   "id": "beyond:ember_whelp",
-   "name": "Ember Whelp",
+   "id": "beyond:magma_whelp",
+   "name": "Magma Whelp",
    "type": "unit",
    "cost": 1,
    "power": 1,

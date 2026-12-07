@@ -28,7 +28,7 @@ W.g_unit("living_rockpile", "Living Rockpile", 2, 2, 2, [SPLINTER], "", [], "com
          "a pile of mossy rocks that has stood up on stubby legs, two glowing pebbles for eyes")
 W.g_unit("thunder_yak", "Thunder Yak", 3, 3, 3, [FOOTFALL], "", [], "common", ["beast"],
          "a shaggy yak the size of a house stamping on a mountain path, lightning sparking in its fur")
-W.g_unit("ember_whelp", "Ember Whelp", 1, 1, 2, [ROAR], "When summoned: Deal 1 to the weakest enemy.",
+W.g_unit("magma_whelp", "Magma Whelp", 1, 1, 2, [ROAR], "When summoned: Deal 1 to the weakest enemy.",
          [ab("on_summon", [dmg("weakest_enemy", 1)], cond=ENEMY_UP)], "common", ["elemental"],
          "a little lava creature like a dog of glowing rock barking smoke at a much bigger enemy")
 W.g_unit("young_sprout_giant", "Sapling Giant", 2, 2, 2, [GROWTH], "When summoned: Grant your other allies with "

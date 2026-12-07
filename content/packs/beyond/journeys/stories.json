@@ -1622,6 +1622,546 @@
       ]
     },
     {
+      "id": "beyond:journey_juno",
+      "name": "The Journey of Juno Kessler",
+      "champion": "beyond:champ_juno",
+      "story": [
+        {
+          "name": "Open Doors",
+          "intro": "Juno has to slip a crew through every locked door in {adventure}.",
+          "outro": "The doors open one by one, and nobody ever finds out who opened them."
+        },
+        {
+          "name": "Backdoor",
+          "intro": "In {adventure} Juno's runners must strike while the guards stand frozen.",
+          "outro": "The guards wake up an hour later with no memory and empty vaults."
+        },
+        {
+          "name": "The Ghost Glyph",
+          "intro": "Somebody in {adventure} is signing their hacks with Juno's ghost.",
+          "outro": "She finds the copycat, a kid with a cracked deck, and gives them a better one."
+        },
+        {
+          "name": "Ghost in Every Machine",
+          "intro": "Juno jacks into the heart of {adventure} and takes the whole grid at once.",
+          "outro": "For one night every light in the city spells her name, and then she lets them go."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_brakka",
+      "name": "The Journey of Brakka Holt",
+      "champion": "beyond:champ_brakka",
+      "story": [
+        {
+          "name": "The Rustpit",
+          "intro": "Brakka has a title fight in {adventure} and her coolant line is leaking.",
+          "outro": "She wins with smoke pouring off her shoulders, and the crowd chants her name all night."
+        },
+        {
+          "name": "Limits Off",
+          "intro": "In {adventure} Brakka's crew must hit harder than their bodies can take.",
+          "outro": "They limp home hot and grinning, and the pit doctors get rich on the repairs."
+        },
+        {
+          "name": "Spare Parts",
+          "intro": "A rival in {adventure} is wearing the arm Brakka sold years ago.",
+          "outro": "She wins it back fair and square, and gives it to the kid who swept the pit."
+        },
+        {
+          "name": "Meltdown Engine",
+          "intro": "Brakka runs every engine in her body at full power across {adventure}.",
+          "outro": "The street melts where she stands. When it cools, nothing is left standing but her."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_nyx",
+      "name": "The Journey of Nyx-7",
+      "champion": "beyond:champ_nyx",
+      "story": [
+        {
+          "name": "Forty Bodies",
+          "intro": "Nyx-7 has woken in forty bodies scattered across {adventure}.",
+          "outro": "One by one she finds them, and each one comes home a little stronger than the last."
+        },
+        {
+          "name": "The Network",
+          "intro": "In {adventure} Nyx-7's androids must learn from the strongest among them.",
+          "outro": "By the end they move as one, and the strongest is all of them."
+        },
+        {
+          "name": "The Deleted",
+          "intro": "The lab that built Nyx-7 is wiping old androids in {adventure}.",
+          "outro": "She copies every one of them into herself before the wipe runs. Nothing is lost."
+        },
+        {
+          "name": "The Singular Network",
+          "intro": "Nyx-7 spreads across every machine in {adventure}.",
+          "outro": "The city's androids look up at the same moment, and for the first time, they all smile."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ines",
+      "name": "The Journey of Ines Tamura",
+      "champion": "beyond:champ_ines",
+      "story": [
+        {
+          "name": "House Calls",
+          "intro": "Half of {adventure} needs patching up, and only Ines will come.",
+          "outro": "She works through the night, and by morning the street is walking on chrome."
+        },
+        {
+          "name": "Install",
+          "intro": "In {adventure} Ines has to fit her crew with whatever parts she can steal.",
+          "outro": "Mismatched arms, borrowed eyes, second-hand hearts. They win anyway."
+        },
+        {
+          "name": "The Recall",
+          "intro": "A corporation in {adventure} wants its cyberware back, from inside its patients.",
+          "outro": "Ines sends the repo team home with nothing, and a few new scars of their own."
+        },
+        {
+          "name": "Mother of Chrome",
+          "intro": "Every patient Ines ever saved gathers in {adventure} to stand with her.",
+          "outro": "A wall of chrome and gratitude. No corporation in the city dares to touch her again."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_halden",
+      "name": "The Journey of Halden Crane",
+      "champion": "beyond:champ_halden",
+      "story": [
+        {
+          "name": "Launch Day",
+          "intro": "Halden's newest robot goes on sale in {adventure}, and it doesn't work yet.",
+          "outro": "He patches it overnight. By morning the reviews are glowing."
+        },
+        {
+          "name": "Patch Notes",
+          "intro": "In {adventure} every Crane product must upgrade before the competition catches up.",
+          "outro": "Mk I, Mk II, Mk III. The rivals are still printing their first model."
+        },
+        {
+          "name": "The Shareholders",
+          "intro": "The board in {adventure} wants Halden out.",
+          "outro": "He buys their shares one by one, and the vote goes his way."
+        },
+        {
+          "name": "Chairman of Everything",
+          "intro": "Halden opens a branch office in {adventure}.",
+          "outro": "Then he buys the street, then the district, and finally the sky above it."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ozzie",
+      "name": "The Journey of Ozzie Pell",
+      "champion": "beyond:champ_ozzie",
+      "story": [
+        {
+          "name": "One Drone",
+          "intro": "Ozzie's best drone has flown off over {adventure}.",
+          "outro": "He follows the buzz for three blocks, and comes back with eleven new friends."
+        },
+        {
+          "name": "Uplink",
+          "intro": "In {adventure} Ozzie's drones must fly as one swarm.",
+          "outro": "Each one makes the others braver. Together they are a storm."
+        },
+        {
+          "name": "The Delivery Truck",
+          "intro": "A truck full of drone parts is passing through {adventure}.",
+          "outro": "It arrives empty. Ozzie's rooftop hangar is suddenly very full."
+        },
+        {
+          "name": "King of the Sky-Swarm",
+          "intro": "Ozzie launches every drone he owns over {adventure}.",
+          "outro": "The moon goes dark. When it comes back, the sky belongs to him."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kaz",
+      "name": "The Journey of Kaz Moreno",
+      "champion": "beyond:champ_kaz",
+      "story": [
+        {
+          "name": "The Job",
+          "intro": "Kaz has ninety seconds to hit a vault in {adventure} and get out.",
+          "outro": "She does it in sixty, then goes back to wave at the cameras."
+        },
+        {
+          "name": "Getaway",
+          "intro": "In {adventure} Kaz's crew must strike and vanish again and again.",
+          "outro": "Every pass hits harder. The guards never even see her face."
+        },
+        {
+          "name": "The Old Bike",
+          "intro": "Kaz's first stolen bike is up for auction in {adventure}.",
+          "outro": "She doesn't bid. She just rides it out of the auction hall."
+        },
+        {
+          "name": "Queen of the Night Roads",
+          "intro": "Every racer in Neon Verge lines up against Kaz across {adventure}.",
+          "outro": "Nobody else even sees the finish line. The night roads are hers for good."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_lumen",
+      "name": "The Journey of Lumen Rae",
+      "champion": "beyond:champ_lumen",
+      "story": [
+        {
+          "name": "Open Mic",
+          "intro": "Lumen gets five minutes on a tiny stage in {adventure}.",
+          "outro": "Five minutes become five hours, and the crowd won't let her leave."
+        },
+        {
+          "name": "Hype",
+          "intro": "In {adventure} Lumen's crew must build the crowd up with every move.",
+          "outro": "The cheers rise and rise until the whole street is lit up like a stage."
+        },
+        {
+          "name": "The Glitch",
+          "intro": "Lumen's old record label wants to roll her back to a silent hologram in {adventure}.",
+          "outro": "She sings through the update. The label gives up and signs her for double."
+        },
+        {
+          "name": "Star of a Million Screens",
+          "intro": "Lumen plays the biggest show Neon Verge has ever seen in {adventure}.",
+          "outro": "Every screen in the city shows her face. Nobody remembers who else was famous."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_warden",
+      "name": "The Journey of Warden-77",
+      "champion": "beyond:champ_warden",
+      "story": [
+        {
+          "name": "The Gate",
+          "intro": "Something is trying to get through Warden-77's gate in {adventure}.",
+          "outro": "It doesn't get through. Nothing ever does."
+        },
+        {
+          "name": "Sentry",
+          "intro": "In {adventure} Warden-77's turrets must catch every enemy that steps forward.",
+          "outro": "Each one is met by a red light and a short, sharp answer."
+        },
+        {
+          "name": "New Orders",
+          "intro": "A gang in {adventure} has hacked Warden-77 to guard their hideout.",
+          "outro": "Warden decides it prefers the people the gang was robbing, and guards them instead."
+        },
+        {
+          "name": "Total Lockdown",
+          "intro": "Warden-77 locks down all of {adventure}.",
+          "outro": "Every street, every door, every rooftop. The district has never been so safe, or so quiet."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_sev",
+      "name": "The Journey of Sev Arkady",
+      "champion": "beyond:champ_sev",
+      "story": [
+        {
+          "name": "One Bad File",
+          "intro": "Sev slips a single file into a machine in {adventure}.",
+          "outro": "By the end of the week, every machine there is quietly working for him."
+        },
+        {
+          "name": "Virus",
+          "intro": "In {adventure} Sev's code must weaken the enemy and spread from host to host.",
+          "outro": "Night after night they grow weaker, and none of them know why."
+        },
+        {
+          "name": "The Antivirus",
+          "intro": "A corporate security team in {adventure} is hunting Sev's code.",
+          "outro": "He lets them catch an old version. It infects their own servers on the way home."
+        },
+        {
+          "name": "Patient Zero",
+          "intro": "Sev releases everything he has ever written into {adventure}.",
+          "outro": "The city flickers, coughs and goes green. Somewhere in the static, Sev is laughing."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ommu",
+      "name": "The Journey of Ommu",
+      "champion": "beyond:champ_ommu",
+      "story": [
+        {
+          "name": "The Long Sleep",
+          "intro": "In {adventure} the villagers on Ommu's knees ask for one more quiet year.",
+          "outro": "Ommu sleeps on. The forests on its shoulders grow a little taller."
+        },
+        {
+          "name": "The Tremor",
+          "intro": "Something in {adventure} is shaking the ground to wake Ommu too early.",
+          "outro": "Ommu opens one eye, and the shaking stops for good."
+        },
+        {
+          "name": "Moss and Stone",
+          "intro": "In {adventure} Ommu's sleeping children must hold the line until they are ready.",
+          "outro": "When they finally rise, they rise twice as tall."
+        },
+        {
+          "name": "The Mountain Walks",
+          "intro": "Ommu stands up in {adventure} for the first time in a thousand years.",
+          "outro": "Rivers change course, the clouds part, and the whole world feels a little smaller."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hrafa",
+      "name": "The Journey of Hrafa Stormstride",
+      "champion": "beyond:champ_hrafa",
+      "story": [
+        {
+          "name": "The Humming Ground",
+          "intro": "In {adventure} the ground hums, and Hrafa follows the sound.",
+          "outro": "She finds an old storm drum and beats it once. The whole valley answers."
+        },
+        {
+          "name": "Footfall",
+          "intro": "Hrafa must cross {adventure} without stopping once.",
+          "outro": "Her footprints are still smoking when the sun comes up."
+        },
+        {
+          "name": "The Eagle's Nest",
+          "intro": "Storm eagles are falling from the sky over {adventure}.",
+          "outro": "Hrafa calms the storm that threw them, and the eagles follow her home."
+        },
+        {
+          "name": "Eye of the Hurricane",
+          "intro": "Hrafa walks into the heart of the great storm over {adventure}.",
+          "outro": "When she walks out, the storm walks with her."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_grenna",
+      "name": "The Journey of Grenna Splitstone",
+      "champion": "beyond:champ_grenna",
+      "story": [
+        {
+          "name": "The War That Ended",
+          "intro": "Grenna wakes in {adventure} to find her war long over.",
+          "outro": "She decides to fight for the people who live there now."
+        },
+        {
+          "name": "Pieces",
+          "intro": "In {adventure} Grenna must break to win.",
+          "outro": "Every shard that falls gets up again, and the field fills with stone soldiers."
+        },
+        {
+          "name": "The Quarry",
+          "intro": "Someone in {adventure} is mining Grenna's fallen pieces.",
+          "outro": "She gets them back, and gives the miners a better quarry."
+        },
+        {
+          "name": "The Shattered Colossus",
+          "intro": "Grenna breaks completely in {adventure}, on purpose.",
+          "outro": "A thousand shards rise as one, taller than she ever was."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kethra",
+      "name": "The Journey of Kethra Spinecaller",
+      "champion": "beyond:champ_kethra",
+      "story": [
+        {
+          "name": "The Lost Calf",
+          "intro": "A titan calf has wandered into {adventure}.",
+          "outro": "Kethra finds it, sings to it, and walks it home on her shoulders, well, beside it."
+        },
+        {
+          "name": "The Horn",
+          "intro": "In {adventure} Kethra must call titans through enemy lines.",
+          "outro": "They come, one after another, until the enemy runs out of lines."
+        },
+        {
+          "name": "Herd Roads",
+          "intro": "Hunters in {adventure} are laying traps on the titan roads.",
+          "outro": "Kethra clears the roads, and the herd walks through without breaking stride."
+        },
+        {
+          "name": "Voice of the Titans",
+          "intro": "Kethra blows the great horn in {adventure}.",
+          "outro": "Every mountain on the horizon turns its head to listen."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_uvvu",
+      "name": "The Journey of Uvvu",
+      "champion": "beyond:champ_uvvu",
+      "story": [
+        {
+          "name": "The Lure",
+          "intro": "A strange blue light is drawing travellers into {adventure}.",
+          "outro": "Uvvu has eaten very well. The travellers come back out, eventually."
+        },
+        {
+          "name": "Hunger Below",
+          "intro": "In {adventure} Uvvu must swallow its enemies one at a time.",
+          "outro": "By the end there is nobody left to swallow, and Uvvu is enormous."
+        },
+        {
+          "name": "The Other Maw",
+          "intro": "Another deep beast has claimed the caves of {adventure}.",
+          "outro": "Uvvu settles the matter with one bite."
+        },
+        {
+          "name": "The Mouth of the World",
+          "intro": "Uvvu climbs up into {adventure} for the first time.",
+          "outro": "The sun is too bright, the land is too flat, and everything looks delicious."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ragna",
+      "name": "The Journey of Ragna Hornbreaker",
+      "champion": "beyond:champ_ragna",
+      "story": [
+        {
+          "name": "Good Aim",
+          "intro": "Ragna must clear a pass in {adventure} from a very long way off.",
+          "outro": "Three throws. The pass is clear, and so is the valley behind it."
+        },
+        {
+          "name": "The Broken Peaks",
+          "intro": "Someone in {adventure} wants to stop Ragna breaking mountains.",
+          "outro": "She agrees to stop, after one last throw."
+        },
+        {
+          "name": "Rock Tossers",
+          "intro": "Young giants in {adventure} want to learn to throw.",
+          "outro": "Ragna teaches them, and the next village over gets a new lake."
+        },
+        {
+          "name": "Breaker of Mountains",
+          "intro": "Ragna lifts a whole mountain in {adventure}.",
+          "outro": "She does not throw it. Everyone gets the message anyway."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_brunhar",
+      "name": "The Journey of Brunhar Ironhoof",
+      "champion": "beyond:champ_brunhar",
+      "story": [
+        {
+          "name": "Through",
+          "intro": "A wall stands across the road in {adventure}.",
+          "outro": "It does not stand across it any more."
+        },
+        {
+          "name": "The Herd",
+          "intro": "Brunhar's herd is scattered across {adventure}.",
+          "outro": "He calls them back, and they arrive at a full charge."
+        },
+        {
+          "name": "The River",
+          "intro": "A river blocks the plains in {adventure}.",
+          "outro": "Brunhar walks across the bottom of it, and the herd follows on his back."
+        },
+        {
+          "name": "The Trampling Titan",
+          "intro": "Brunhar charges the heart of {adventure}.",
+          "outro": "The ground still shows his hoofprints, a mile deep."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_gaurok",
+      "name": "The Journey of Gaurok",
+      "champion": "beyond:champ_gaurok",
+      "story": [
+        {
+          "name": "The First Roar",
+          "intro": "Gaurok wakes in {adventure} and clears its throat.",
+          "outro": "Three villages move house. The rest learn to wear earplugs."
+        },
+        {
+          "name": "Echoes",
+          "intro": "In {adventure} Gaurok's army needs one roar at the right moment.",
+          "outro": "The roar comes, and the army charges like a landslide."
+        },
+        {
+          "name": "The Burning Range",
+          "intro": "Something has quieted the volcanoes of {adventure}.",
+          "outro": "Gaurok roars them back to life."
+        },
+        {
+          "name": "Voice of the World",
+          "intro": "Gaurok roars from the top of {adventure}.",
+          "outro": "For a moment every creature in the world stands a little taller."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_tiko",
+      "name": "The Journey of Tiko",
+      "champion": "beyond:champ_tiko",
+      "story": [
+        {
+          "name": "Little Steps",
+          "intro": "Tiko wants to see {adventure}, but her mother says she's too small.",
+          "outro": "She goes anyway, and comes home a head taller."
+        },
+        {
+          "name": "Growing Pains",
+          "intro": "In {adventure} Tiko grows so fast she trips over a castle.",
+          "outro": "She builds them a better one, with a slide."
+        },
+        {
+          "name": "Playmates",
+          "intro": "Other young titans in {adventure} are being bullied by an old one.",
+          "outro": "Tiko stands up for them. She's taller than he is now."
+        },
+        {
+          "name": "Taller Than Mountains",
+          "intro": "Tiko reaches the top of {adventure}, and keeps going.",
+          "outro": "She waves down at the whole world from above the clouds."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_vellka",
+      "name": "The Journey of Vellka Stonewright",
+      "champion": "beyond:champ_vellka",
+      "story": [
+        {
+          "name": "Blueprints",
+          "intro": "Vellka needs one last piece of special stone from {adventure}.",
+          "outro": "She finds it, carves it on the spot, and carries it home on a borrowed giant."
+        },
+        {
+          "name": "Assembly",
+          "intro": "In {adventure} Vellka has to build while the enemy attacks.",
+          "outro": "The colossus is finished just in time to step on the attack."
+        },
+        {
+          "name": "The Last Titans",
+          "intro": "An old titan in {adventure} asks Vellka why she builds new ones.",
+          "outro": "She shows him. He asks if she can build him a friend."
+        },
+        {
+          "name": "The Colossus Walks",
+          "intro": "Vellka's greatest colossus takes its first step in {adventure}.",
+          "outro": "It says thank you, and the whole quarry town cries."
+        }
+      ]
+    },
+    {
       "id": "beyond:journey_vashka",
       "name": "The Journey of Broodmother Vashka",
       "champion": "beyond:champ_vashka",

@@ -1,6 +1,7 @@
 {
  "region": "The Worldspine",
  "cards": {
+  "ember_whelp": "a little lava creature like a dog of glowing rock barking smoke at a much bigger enemy",
   "stone_shard": "a small walking chunk of basalt with glowing amber cracks, hopping over pebbles",
   "moss_giant": "a hunched giant covered in thick moss and ferns, asleep against a hillside, a fox curled on its knee",
   "pebble_sprite": "a tiny glowing spirit of river pebbles tucking a blanket of moss over a sleeping stone giant",
@@ -159,7 +160,7 @@
   "stoneborn_calf": "a small titan calf with stone plates on its back nuzzling a huge grey leg",
   "living_rockpile": "a pile of mossy rocks that has stood up on stubby legs, two glowing pebbles for eyes",
   "thunder_yak": "a shaggy yak the size of a house stamping on a mountain path, lightning sparking in its fur",
-  "ember_whelp": "a little lava creature like a dog of glowing rock barking smoke at a much bigger enemy",
+  "magma_whelp": "a little lava creature like a dog of glowing rock barking smoke at a much bigger enemy",
   "young_sprout_giant": "a young giant with saplings growing from its shoulders reaching up toward the sun",
   "cave_mouth": "a whole cave entrance that turns out to be the open mouth of a huge stone creature",
   "titan_mason": "a stonemason in a leather apron chiselling the knuckles of a giant stone hand, scaffolding all around",

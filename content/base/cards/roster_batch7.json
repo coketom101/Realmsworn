@@ -242,6 +242,11 @@
               "op": "add_counter",
               "counter": "vigil",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -283,7 +288,7 @@
           ]
         }
       ],
-      "text": "Round Start: If I'm your only ally, grant me +1|+1 and add 1 Vigil. When I block while I'm your only ally, grant me +2|+0 this round and add 1 Vigil. Level up: 3 Vigil.",
+      "text": "Round Start: If I'm your only ally, grant me +1|+1, add 1 Vigil and deal 1 to all enemies. When I block while alone, grant me +2|+0 this round and add 1 Vigil. Level up: 3 Vigil.",
       "champion": true,
       "level_up": {
         "counter": "vigil",
@@ -325,6 +330,11 @@
               "target": "self",
               "keyword": "barrier",
               "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -420,7 +430,7 @@
           ]
         }
       ],
-      "text": "While I'm your only ally: Round Start: +2|+0 and Barrier this round, 1 Vigil. When I attack: Draw 1. When I block: +2|+0 this round, 1 Vigil. Level up: 6 Vigil.",
+      "text": "While I'm your only ally: Round Start: +2|+0 and Barrier this round, 1 Vigil, deal 2 to all enemies. When I attack: Draw 1. When I block: +2|+0 this round, 1 Vigil. Level up: 6 Vigil.",
       "champion": true,
       "token": true,
       "art": {

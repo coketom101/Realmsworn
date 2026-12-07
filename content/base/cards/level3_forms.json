@@ -1687,6 +1687,16 @@
               "op": "add_counter",
               "counter": "vigil",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1752,7 +1762,7 @@
           ]
         }
       ],
-      "text": "While I'm your only ally: Round Start: I get +2|+2 and Barrier this round. When I attack: Draw 1 and deal 2 to the enemy Nexus. When I block: I get +3|+0 this round.",
+      "text": "While I'm your only ally: Round Start: +2|+2 and Barrier this round, deal 2 to all enemies and the enemy Nexus. When I attack: Draw 1, deal 2 to the enemy Nexus. When I block: +3|+0 this round.",
       "champion": true,
       "token": true,
       "art": {

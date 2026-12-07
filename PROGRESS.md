@@ -2993,6 +2993,7 @@ docs/designs/card_feel_gap_list.md).
   - Fixes for stars that decked them out or fed the enemy.
   - Level-18 deck units for champions that deck out.
 - Same 47 champions: Nightmare Ashen Road at max stars went from 35% to 45%, and fresh Ashen Road from 38% to 49%. Report: docs/balance/champion_buffs_2026-12-07.md. Tests: tests/test_champion_buffs.py.
+- Reworks (same day, Thomas): Dorrit's Reflections are glass (they can't attack or block and shatter at Round End). Garrow's Avalanche deals damage to all enemies at Round Start while he is alone. Ottilie's Seances call Weeping Wisps before anything has died, and her ghosts hit the enemy Nexus. Sigrun's lake refills a low deck, and a spell on top Frostbites the strongest enemy. Tessaly's Knot units get Tough, and her Knots hit the enemy Nexus. Nightmare wins over 16 runs: Dorrit 1 -> 10, Ottilie 5 -> 8, Sigrun 2 -> 6, Garrow 2 -> 5, Tessaly 5 -> 6.
 
 ## 2.2 release sweep (2026-12-07, polish thread)
 - Release checks on main 0a6372b8 (champion buffs, ElevenLabs music and sounds, card weight, constellation and map

@@ -170,19 +170,25 @@ func test_dorrit_levels():
 	check(on_side(gm, 1, "base:reflection").size() >= 1, "levelled Dorrit: the weakest ally casts a Reflection at Round Start")
 	completed = true
 
-func test_dorrit_final_form_small_reflections():
+func test_dorrit_glass_reflections():
+	# Rework (2026-12-07): Reflections are glass on the enemy's side: they can't attack or block and shatter at Round End.
 	var d = runner.bundled_db()
 	var gm = game(d)
 	var dorrit = runner.put(gm, 0, "expansion1:dorrit_2")
 	gm._level_up(dorrit, "expansion1:dorrit_3")
 	gm._resolve_events()
+	check(d.base_of(dorrit["card"]) == "expansion1:dorrit_3", "Dorrit reached her final form: " + dorrit["card"])
 	var big = runner.put(gm, 0, "base:troll")
-	if d.base_of(dorrit["card"]) == "expansion1:dorrit_3":
-		var r = gm.reflect(big)
-		check(gm.power_of(r) == 1 and gm.health_of(r) == 1, "final form: Reflections are 1|1")
-		check(r["pays"] == [gm.power_of(big), gm.health_of(big)], "but still pay out full stats")
-	else:
-		check(false, "Dorrit reached her final form: " + dorrit["card"])
+	var before = [gm.power_of(big), gm.health_of(big)]
+	var r = gm.reflect(big)
+	check(r != null and r["owner"] == 1, "the Reflection stands on the enemy's side")
+	check(gm.has_kw(r, "immobile"), "it can't attack or block")
+	check(r["pays"] == before, "it pays out full stats")
+	var shattered = int(gm.players[0]["counters"].get("reflections_shattered", 0))
+	runner.end_round(gm)
+	check(gm.find_unit(r["uid"]) == null, "it shatters at Round End")
+	check(int(gm.players[0]["counters"].get("reflections_shattered", 0)) > shattered, "the shatter counts for Dorrit")
+	check(gm.power_of(big) >= before[0] * 2, "the original gains its Power again: %d" % gm.power_of(big))
 	completed = true
 
 func test_ai_plays_both_starters():

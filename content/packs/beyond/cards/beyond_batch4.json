@@ -549,9 +549,29 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:weeping_wisp",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
         }
       ],
-      "text": "Round Start: Hold a Seance: the last ally that died returns as an Ephemeral ghost (it stays dead, so it can come back again). Level up: 4 ghosts have come back.",
+      "text": "Round Start: Hold a Seance: the last ally that died returns as an Ephemeral ghost (a Weeping Wisp if none has died). Level up: 4 ghosts have come back.",
       "champion": true,
       "level_up": {
         "counter": "ghosts",
@@ -602,9 +622,45 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:weeping_wisp",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
         }
       ],
-      "text": "Round Start: Hold two Seances. Level up: 10 ghosts have come back.",
+      "text": "Round Start: Hold two Seances (a Weeping Wisp if no ally has died). When an Ephemeral ally dies, deal 1 to the enemy Nexus. Level up: 10 ghosts have come back.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -658,6 +714,26 @@
           ]
         },
         {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:weeping_wisp",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
           "trigger": "ally_dies",
           "effects": [
             {
@@ -668,9 +744,25 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
         }
       ],
-      "text": "Round Start: Hold three Seances. When an ally dies, draw 1 (once a round).",
+      "text": "Round Start: Hold three Seances (two Weeping Wisps if no ally has died). When an ally dies, draw 1 (once a round). When an Ephemeral ally dies, deal 2 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {

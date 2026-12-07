@@ -519,7 +519,7 @@ B.unit("rooftop_spotter", "Rooftop Spotter", 2, 2, 2, [SS], "", [], "common",
        "a young hunter with binoculars lying flat on a rooftop in the rain", subtypes=HUNTER)
 B.unit("shell_caster", "Shell Caster", 3, 2, 4, [], "When summoned: Create a Twinbore Pistols in hand.",
        [ab("on_summon", create(X + "twinbore_pistols"))], "common",
-       "a gunsmith pouring molten demon-blood metal into bullet moulds", subtypes=HUNTER)
+       "a gunsmith at a cluttered workbench forging glowing violet metal under a hanging lamp", subtypes=HUNTER)
 B.spell("covering_fire", "Covering Fire", 2, "fast", "Deal 1 to all enemies. Grant an ally +0|+2 this round.",
         [dmg("all_enemies", 1), temp("chosen", 0, 2)], "common",
         "a hail of glowing tracer fire raking across a street", target="ally_unit")
@@ -603,7 +603,7 @@ ch.look = ("a tough young woman gunsmith with auburn hair in a short ponytail an
            "a rooftop water tower in the rain over a city at night, violet hellfire below")
 ch.final_look = "a gunsmith in demon-chitin armour with a horned skull helmet and a huge hellfire launcher"
 ch.star_motif = "a rifle crosshair over a horned skull"
-ch.relic_look = "a cast-iron bullet mould glowing red-hot, a fresh round inside"
+ch.relic_look = "a cast-iron casting mould glowing red-hot on a workbench, a small violet charm cooling inside"
 ch.portraits = ("bri_c_modern", "bri_c2_modern", "bri_c3_modern")
 
 # =====================================================================================================================

@@ -157,3 +157,30 @@ func test_stone_throw_hits_weakest_enemy():
 	check(small["damage"] == 2, "Ragna's 1-star: a stone for 2 at the weakest enemy each Round Start (%d)" % small["damage"])
 	check(big["damage"] == 0, "the strongest enemy is left alone (%d)" % big["damage"])
 	completed = true
+
+func test_compound_interest_grows_debt():
+	var d = bundled_db()
+	var g = _game(d, ["hellbreak:star_vaultmaw_3"])
+	var owing = g.summon(1, "base:recruit")
+	owing["health"] = 9
+	g.add_stacks(owing, "hellbreak:debt", 1)
+	var clear = g.summon(1, "base:recruit")
+	clear["health"] = 9
+	g._end_round()
+	check(g.stacks_of(owing, "hellbreak:debt") == 2, "Vaultmaw's 3-star: an enemy with Debt owes 1 more at Round End (%d)" % g.stacks_of(owing, "hellbreak:debt"))
+	check(g.stacks_of(clear, "hellbreak:debt") == 0, "an enemy without Debt is left alone (%d)" % g.stacks_of(clear, "hellbreak:debt"))
+	completed = true
+
+func test_thunder_front_pins_strongest_enemy():
+	var d = bundled_db()
+	var g = _game(d, ["hellbreak:star_rhea_3"])
+	var small = g.summon(1, "base:recruit")
+	small["power"] = 1
+	var big = g.summon(1, "base:recruit")
+	big["power"] = 6
+	big["health"] = 9
+	g._end_round()
+	# the next Round Start may already have spent the Pin (1 damage and a Stun)
+	check(g.has_kw(big, "hellbreak:pinned") or big.get("stunned", false), "Rhea's 3-star: the strongest enemy is Pinned at Round End")
+	check(not g.has_kw(small, "hellbreak:pinned") and not small.get("stunned", false), "a weaker enemy is not")
+	completed = true

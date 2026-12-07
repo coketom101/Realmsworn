@@ -3327,7 +3327,9 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
 - tools/star_unique_worlds2.py: Neon Verge and The Worldspine (20), e.g. Hrafa's Thunderhead (Footfall attacks hit all
   enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
 - Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
-- Next: Hellbreak (10) and the Frostmere pair Thyra and Odran once their PRs are in main.
+- tools/star_unique_hellbreak.py: the 10 Hellbreak champions, e.g. Vaultmaw's Compound Interest (Debt grows at Round
+  End), Rhea's Thunder Front (Round End Pin on the strongest enemy), Velvetine's Stage Presence, Gorrow's Coupling Crew.
+- Next: the Frostmere pair Thyra and Odran once their PRs are in main.
 
 ## No round-only powers, items keep no once-a-round caps (2026-12-07, uniqueness thread)
 - Thomas: no player power, relic, star, Mark or item works only on some rounds, and once-a-round limits stay only on

@@ -43,7 +43,7 @@ CONTENT = os.path.join(ROOT, "content")
 MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra", "star_rewrite_new63", "star_rewrite_worlds2"]
 # Step 4 of the uniqueness work: standalone 3-stars, signature item rules and star fixes per pack (see unique()).
 UNIQUE_MODULES = ["star_unique_base", "star_unique_exp1", "star_unique_beyond", "star_unique_astra", "star_unique_new63",
-                  "star_unique_worlds2"]
+                  "star_unique_worlds2", "star_unique_hellbreak"]
 ITEM_FILE = "items/star_items.json"
 ARCHETYPE = "star_signature"
 

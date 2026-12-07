@@ -5162,13 +5162,14 @@ func test_relic_batch1_in_battle():
 	var board = g.players[0]["board"]
 	check(board.size() == 4 and board.any(func(u): return db.base_of(u["card"]) == "base:wisp"), "Drowned Bell summoned a Wisp")
 	check(g.power_of(board[0]) == db.cards["base:recruit"]["power"] + 2, "Warren Lantern: 4 allies get +2|+0")
-	# Tinderbox: discards burn the enemy Nexus, twice per round.
+	# Tinderbox (uniqueness pass, 2026-12-07): each discard deals 1 to all enemies.
 	g = make_game(["base:relic_tinderbox"])
+	var tinder_foe = put(g, 1, "base:troll")
+	var tinder_hp = g.health_of(tinder_foe)
 	g.players[0]["hand"] = ["base:recruit", "base:recruit", "base:recruit"]
-	nx = g.players[1]["nexus"]
 	g.discard(0, 3)
 	g._settle()
-	check(g.players[1]["nexus"] == nx - 6, "Tinderbox dealt 2 for each of 3 discards: %d" % (nx - g.players[1]["nexus"]))
+	check(g.find_unit(tinder_foe["uid"]) == null or g.health_of(tinder_foe) == tinder_hp - 3, "Tinderbox dealt 1 to all enemies for each of 3 discards: %d" % (tinder_hp - g.health_of(tinder_foe)))
 	# Skyroad Map only counts Elusive allies.
 	g = make_game(["base:relic_skyroad_map"])
 	var plain = put(g, 0, "base:recruit")

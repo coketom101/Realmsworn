@@ -105,7 +105,7 @@ func test_level_mark_on_relic_pictures():
 	holder.free()
 	completed = true
 
-# Ascended doubles damage and buffs but never draws or made cards (the prestige tiers' rule, RelicRanks.ASCEND_ONCE).
+# Ascended doubles damage and buffs but never draws or made cards (the prestige tiers' rule, Prestige.repeatable).
 func test_ascended_keeps_draws_single():
 	var rules = RelicRanks.DEFAULT_RULES
 	var drawer = {"id": "test:drawer", "name": "Drawer", "rarity": "common", "text": "Round Start: Draw 1.",

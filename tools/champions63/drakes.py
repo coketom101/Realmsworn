@@ -141,9 +141,9 @@ B.unit("clutch_sentinel", "Clutch Sentinel", 4, 3, 5, ["tough"], "When summoned:
 B.unit("hungry_whelpling", "Hungry Whelpling", 2, 3, 2, [], "Last Breath: Advance your landmarks 1.",
        [ab("on_death", ADV_LANDMARKS)], "common", "a skinny squawking whelp snapping at a thrown chunk of meat",
        subtypes=DRAKE, support=True)
-B.spell("hot_coals", "Hot Coals", 1, "burst", "Advance an allied landmark 2. Draw 1.",
-        [op("advance_countdown", target="chosen", amount=2), draw(1)], "common",
-        "a heap of glowing coals raked over a single egg", target="ally_countdown", support=True)
+B.spell("hot_coals", "Hot Coals", 1, "burst", "Advance your landmarks 2. Draw 1.",
+        [op("advance_countdown", target="all_ally_landmarks", amount=2), draw(1)], "common",
+        "a heap of glowing coals raked over a single egg", support=True)
 B.unit("mother_of_flames", "Mother of Flames", 6, 5, 6, [], "When summoned: Lay 2 Drake Eggs.",
        [ab("on_summon", summon(EGG, 2))], "epic",
        "a huge flame-maned drake landing on a nest, two eggs glowing between her claws", subtypes=DRAKE, support=True)
@@ -576,12 +576,12 @@ ch = B.champion("glimmerscale", "Glimmerscale", "the Hoard-Keeper", DC, "the Gil
                 "shine brighter the richer she is, and she is very, very rich. She lends coins to the clans, and "
                 "always, always gets them back.",
                 "midrange", ["engine", "growth"], "intermediate", ["engine", "empower"], "drake", "crown")
-B.form("glimmerscale", "Glimmerscale", 4, 3, 5, [GL],
+B.form("glimmerscale", "Glimmerscale", 4, 4, 6, [GL],
        "When summoned: Create 2 Hoard Coins in hand. Level up: You've spent 4 Hoard Coins.",
        [ab("on_summon", create(COIN, 2))],
        "a gleaming gold-scaled dragon curled on a mountain of coins and goblets, one eye open",
        level_up=lu("coins_spent", 4, "glimmerscale_2"))
-B.form("glimmerscale_2", "Glimmerscale, Hoard-Warden", 4, 5, 6, [GL, "tough"],
+B.form("glimmerscale_2", "Glimmerscale, Hoard-Warden", 4, 6, 6, [GL, "tough"],
        "Round Start: Create a Hoard Coin in hand. Level up: You've spent 10 Hoard Coins.",
        [rs(create(COIN))],
        "the gold-scaled dragon rising from her hoard, coins sliding off her back in a glittering stream",
@@ -597,9 +597,9 @@ B.spell("hoard_coin", "Hoard Coin", 0, "burst", "Refill 1 mana. If you win this 
 B.unit("coin_snatcher", "Coin Snatcher", 1, 1, 2, [], "When summoned: Create a Hoard Coin in hand.",
        [ab("on_summon", create(COIN))], "common", "a grinning young clan thief with a pouch full of gold coins",
        subtypes=RIDER)
-B.unit("gilded_drakeling", "Gilded Drakeling", 2, 2, 3, [GL], "", [], "common",
+B.unit("gilded_drakeling", "Gilded Drakeling", 2, 3, 3, [GL], "", [], "common",
        "a small drake with gold leaf flaking from its scales, clutching one coin", subtypes=DRAKE)
-B.unit("hoard_sentry", "Hoard Sentry", 3, 3, 4, [GL], "When summoned: Create a Hoard Coin in hand.",
+B.unit("hoard_sentry", "Hoard Sentry", 3, 3, 5, [GL], "When summoned: Create a Hoard Coin in hand.",
        [ab("on_summon", create(COIN))], "common", "a suspicious drake sitting on a chest of gold, glaring",
        subtypes=DRAKE)
 B.spell("count_the_hoard", "Count the Hoard", 2, "slow", "Draw 1, and 1 more for each 3 Hoard Coins in your hand.",
@@ -638,10 +638,10 @@ B.unit("ancient_hoardwyrm", "Ancient Hoardwyrm", 7, 6, 8, [GL, "overwhelm"], "Wh
        [ab("on_summon", create(COIN, 3))], "epic",
        "an ancient wyrm buried to its shoulders in treasure, coins raining from its wings", subtypes=DRAKE,
        support=True)
-ch.deck = {X + "glimmerscale": 2, X + "glittering_breath": 2, X + "coin_snatcher": 2, X + "gilded_drakeling": 2,
-           X + "hoard_sentry": 2, X + "count_the_hoard": 2, X + "gold_rush": 2, X + "treasure_drake": 2,
+ch.deck = {X + "glimmerscale": 2, X + "glittering_breath": 2, X + "gilded_drakeling": 2,
+           X + "hoard_sentry": 3, X + "gold_rush": 2, X + "treasure_drake": 2, X + "coin_snatcher": 3,
            X + "clan_merchant": 2, X + "coinscale_drake": 2}
-ch.reward_cards = [X + "vault_of_glimmer", X + "big_spender", X + "ancient_hoardwyrm"]
+ch.reward_cards = [X + "vault_of_glimmer", X + "count_the_hoard", X + "big_spender", X + "ancient_hoardwyrm"]
 ch.stars = {
     1: S("Nest Egg", "Game Start: Add 1 spent coin toward my level-up and create a Hoard Coin in hand. When you spend a "
          "Hoard Coin, grant your strongest ally +1|+0.", gs(ctr("coins_spent"), create(COIN)),
@@ -699,24 +699,24 @@ ch = B.champion("ysra", "Ysra Flamecaller", "Flamecaller", DC, "the Burning Step
                 "Ysra is the flamecaller of the clans: she sings to drakes and they breathe fire on her word. In battle "
                 "she rides in the middle of the wing, calling the flames down on whoever stands below.",
                 "control", ["removal", "growth"], "intermediate", ["removal", "assault"], "rider", "flame")
-B.form("ysra", "Ysra Flamecaller", 3, 2, 4, [BR],
+B.form("ysra", "Ysra Flamecaller", 3, 3, 4, [BR],
        "When summoned: Grant your strongest other ally Breath. Level up: Breath has gone off 5 times.",
        [ab("on_summon", grant("strongest_other_ally", BR))],
        "a tall drake-rider priestess in red robes raising a burning staff as a drake breathes fire behind her",
        level_up=lu("breaths", 5, "ysra_2"))
-B.form("ysra_2", "Ysra, Voice of Fire", 3, 3, 5, [BR],
+B.form("ysra_2", "Ysra, Voice of Fire", 3, 4, 5, [BR],
        "Round Start: Grant your strongest ally Breath. Level up: Breath has gone off 12 times.",
        [rs(grant("strongest_ally", BR))],
        "the flamecaller singing on a burning stair while three drakes breathe fire in a spiral around her",
        level_up=lu("breaths", 12, "ysra_3"))
-B.form("ysra_3", "Ysra, the Firestorm", 3, 5, 6, [BR, "spellshield"],
+B.form("ysra_3", "Ysra, the Firestorm", 3, 6, 6, [BR, "spellshield"],
        "Round Start: Grant your drakes Breath. When an ally with Breath attacks, deal 1 to the enemy Nexus.",
        [rs(ws(grant("all_allies", BR))), ab("ally_attacks", dmg("enemy_nexus", 1), cond=HAS_BR)],
        "the flamecaller floating above a sea of fire with a whole wing of drakes breathing flame below her")
 B.unit("ember_acolyte", "Ember Acolyte", 1, 2, 2, [], "When summoned: Deal 1 to the weakest enemy.",
        [ab("on_summon", dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "common",
        "a young acolyte in singed red robes flicking a spark from her fingers", subtypes=RIDER)
-B.unit("smoke_drake", "Smoke Drake", 2, 2, 2, [BR], "", [], "common",
+B.unit("smoke_drake", "Smoke Drake", 2, 2, 3, [BR], "", [], "common",
        "a soot-black drake trailing smoke from its nostrils", subtypes=DRAKE)
 B.unit("firebreath_drake", "Firebreath Drake", 4, 4, 4, [BR], "", [], "common",
        "a red drake rearing back, fire building in its throat", subtypes=DRAKE)
@@ -845,7 +845,7 @@ B.spell("sky_lift", "Sky Lift", 1, "burst", "Grant an ally +1|+0 and Elusive thi
         "a drake lifted high by a sudden rush of warm wind", target="ally_unit")
 B.spell("fly_home", "Fly Home", 2, "fast", "Return an ally to hand. It costs 2 less.",
         [op("recall", target="chosen"), op("reduce_cost", cards="newest_hand_card", amount=2)], "common",
-        "a drake wheeling away from a fight back toward a distant mountain nest", target="ally_unit")
+        "a small drake gliding home toward a distant mountain nest at sunset", target="ally_unit")
 B.landmark("eyrie_perch", "Eyrie Perch", 1, "When an ally strikes the enemy Nexus, draw 1 (once a round).",
            [ab("ally_strikes_nexus", draw(1), per_round=1)], "epic",
            "a jagged stone perch high above the clouds, feathers caught on its edges")
@@ -974,8 +974,9 @@ B.unit("bellows_hand", "Forge Bellower", 1, 2, 1, [SC], "", [], "common",
        "a burly young smith working a huge leather bellows", subtypes=SMITH, support=True)
 B.equipment("scale_buckler", "Scale Buckler", 2, 1, 3, [], "", [], "common",
             "a round buckler covered with one huge dragon scale", support=True)
-B.spell("hissing_quench", "Hissing Quench", 1, "burst", "Grant an equipped ally +2|+2 this round.", [temp("chosen", 2, 2)], "common",
-        "red-hot scale armour plunged hissing into a water barrel", target="ally_equipped_unit", support=True)
+B.spell("hissing_quench", "Hissing Quench", 1, "burst", "Grant your equipped allies +2|+2 this round. Create a Drakescale Mail in hand.",
+        [temp("all_equipped_allies", 2, 2), create(MAIL)], "common",
+        "red-hot scale armour plunged hissing into a water barrel", support=True)
 B.unit("smithy_drake", "Smithy Drake", 3, 3, 3, [], "When you equip an ally, grant me +1|+1.",
        [ab("ally_equipped", perm("self", 1, 1))], "common",
        "a drake curled around a forge, breathing into the coals to keep them hot", subtypes=DRAKE, support=True)
@@ -1207,8 +1208,8 @@ B.landmark("molting_grounds", "Molting Grounds", 2, "When an allied drake dies, 
            [ab("ally_dies", draw(1), cond=IS_DRAKE, per_round=1)], "epic",
            "a warm cave floor carpeted with shed dragon skins, glowing faintly")
 B.champion_spell("the_long_molt", "The Long Molt", 4, "slow",
-                 "Summon a drake costing 5 or less from your deck. Grant your drakes +1|+1.",
-                 [op("recruit", max_cost=5, subtype="drake"), ws(perm("all_allies", 1, 1))],
+                 "Summon a drake costing 3 or less from your deck. Grant your drakes +2|+1.",
+                 [op("recruit", max_cost=3, subtype="drake"), ws(perm("all_allies", 2, 1))],
                  "the pale drake shedding her whole skin in one long piece as a larger drake climbs out beside her")
 B.unit("carrion_whelp", "Carrion Whelp", 1, 2, 2, [], "Last Breath: Grant your strongest ally +1|+0.",
        [ab("on_death", perm("strongest_ally", 1, 0))], "common", "a scrawny whelp nibbling on an old shed skin",

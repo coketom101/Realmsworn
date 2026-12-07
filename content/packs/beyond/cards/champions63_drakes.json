@@ -595,11 +595,10 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "target": "ally_countdown",
       "effects": [
         {
           "op": "advance_countdown",
-          "target": "chosen",
+          "target": "all_ally_landmarks",
           "amount": 2
         },
         {
@@ -607,7 +606,7 @@
           "amount": 1
         }
       ],
-      "text": "Advance an allied landmark 2. Draw 1.",
+      "text": "Advance your landmarks 2. Draw 1.",
       "rarity": "common",
       "support_of": "beyond:champ_vashka",
       "art": {
@@ -2480,8 +2479,8 @@
       "name": "Glimmerscale",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "beyond:glint"
@@ -2517,7 +2516,7 @@
       "name": "Glimmerscale, Hoard-Warden",
       "type": "unit",
       "cost": 4,
-      "power": 5,
+      "power": 6,
       "health": 6,
       "champion": true,
       "token": true,
@@ -2662,7 +2661,7 @@
       "name": "Gilded Drakeling",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [
         "beyond:glint"
@@ -2682,7 +2681,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "beyond:glint"
       ],
@@ -3098,7 +3097,7 @@
       "name": "Ysra Flamecaller",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -3136,7 +3135,7 @@
       "name": "Ysra, Voice of Fire",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 5,
       "champion": true,
       "token": true,
@@ -3175,7 +3174,7 @@
       "name": "Ysra, the Firestorm",
       "type": "unit",
       "cost": 3,
-      "power": 5,
+      "power": 6,
       "health": 6,
       "champion": true,
       "token": true,
@@ -3267,7 +3266,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "beyond:breath"
       ],
@@ -4676,17 +4675,20 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "target": "ally_equipped_unit",
       "effects": [
         {
           "op": "buff",
-          "target": "chosen",
+          "target": "all_equipped_allies",
           "power": 2,
           "health": 2,
           "duration": "round"
+        },
+        {
+          "op": "create",
+          "card": "beyond:drakescale_mail"
         }
       ],
-      "text": "Grant an equipped ally +2|+2 this round.",
+      "text": "Grant your equipped allies +2|+2 this round. Create a Drakescale Mail in hand.",
       "rarity": "common",
       "support_of": "beyond:champ_durga",
       "art": {
@@ -5758,19 +5760,19 @@
       "effects": [
         {
           "op": "recruit",
-          "max_cost": 5,
+          "max_cost": 3,
           "subtype": "drake"
         },
         {
           "op": "buff",
           "target": "all_allies",
-          "power": 1,
+          "power": 2,
           "health": 1,
           "duration": "permanent",
           "with_subtype": "drake"
         }
       ],
-      "text": "Summon a drake costing 5 or less from your deck. Grant your drakes +1|+1.",
+      "text": "Summon a drake costing 3 or less from your deck. Grant your drakes +2|+1.",
       "champion_spell_of": "beyond:vyrrith",
       "rarity": "epic",
       "art": {

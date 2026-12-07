@@ -75,6 +75,9 @@ def items():
         if not c.item:
             continue
         out.setdefault(c.pack, []).append(dict(c.item) | {"champion_id": c.cid})
+    for m in extras_modules():   # a set's subtype items (no champion), e.g. drakes_extras.SET_ITEMS
+        for d in (m.SET_ITEMS() if hasattr(m, "SET_ITEMS") else []):
+            out.setdefault(getattr(m, "PACK", "beyond"), []).append(dict(d))
     return out
 
 

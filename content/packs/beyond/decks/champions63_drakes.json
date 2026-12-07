@@ -81,12 +81,11 @@
       "cards": {
         "beyond:glimmerscale": 2,
         "beyond:glittering_breath": 2,
-        "beyond:coin_snatcher": 2,
         "beyond:gilded_drakeling": 2,
-        "beyond:hoard_sentry": 2,
-        "beyond:count_the_hoard": 2,
+        "beyond:hoard_sentry": 3,
         "beyond:gold_rush": 2,
         "beyond:treasure_drake": 2,
+        "beyond:coin_snatcher": 3,
         "beyond:clan_merchant": 2,
         "beyond:coinscale_drake": 2
       }

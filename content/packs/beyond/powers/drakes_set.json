@@ -1,0 +1,583 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:power_broodfire",
+   "name": "Broodfire",
+   "rarity": "rare",
+   "archetype": "eggbound",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "When an allied countdown ends, summon an Ember Whelp.",
+   "abilities": [
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:ember_whelp"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:eggbound",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_saddle_drill",
+   "name": "Saddle Drill",
+   "rarity": "common",
+   "archetype": "mount",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon a Rider, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "rider"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "rider",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_wyrmsong",
+   "name": "Wyrmsong",
+   "rarity": "rare",
+   "archetype": "wyrmcall",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants"
+   ],
+   "text": "Round Start: Reduce the cost of your costliest unit in hand by 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:wyrmcall",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_clan_oath",
+   "name": "Clan Oath",
+   "rarity": "rare",
+   "archetype": "clanbond",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Round Start: If you have 3 or more Drakes, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "drake"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:clanbond",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_dragons_hoard",
+   "name": "Dragon's Hoard",
+   "rarity": "common",
+   "archetype": "glint",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Game Start: Create two Hoard Coins in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:hoard_coin",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:glint",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_flame_tongue",
+   "name": "Flame Tongue",
+   "rarity": "rare",
+   "archetype": "breath",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When you summon a Drake that costs 4 or more, grant it Breath.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:breath",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:breath",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_sky_raid",
+   "name": "Sky Raid",
+   "rarity": "common",
+   "archetype": "wingborne",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion"
+   ],
+   "text": "When an ally strikes the enemy Nexus, draw 1. Once a round.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:wingborne",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_scale_harvest",
+   "name": "Scale Harvest",
+   "rarity": "rare",
+   "archetype": "scaled",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "When an allied Drake dies, create a Drakescale Mail in hand.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:drakescale_mail"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:scaled",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_copycat_clutch",
+   "name": "Copycat Clutch",
+   "rarity": "rare",
+   "archetype": "imprint",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally with Imprint, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:imprint"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:imprint",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_second_skin",
+   "name": "Second Skin",
+   "rarity": "rare",
+   "archetype": "molt",
+   "universal": true,
+   "synergies": [
+    "base:syn_death"
+   ],
+   "text": "When an allied Drake dies, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:molt",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_ember_eggs",
+   "name": "Ember Eggs",
+   "rarity": "epic",
+   "archetype": "eggbound",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Round Start: If you have no landmarks, lay a Drake Egg.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:drake_egg"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "landmarks"
+       },
+       "op": "<",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:eggbound",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_wing_and_claw",
+   "name": "Wing and Claw",
+   "rarity": "common",
+   "archetype": "drake",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When a Drake attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "drake",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_thick_scales",
+   "name": "Thick Scales",
+   "rarity": "common",
+   "archetype": "drake",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a Drake, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "drake",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_mountain_feast",
+   "name": "Mountain Feast",
+   "rarity": "epic",
+   "archetype": "drake",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round End: Grant your Drakes +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "drake",
+     "at_least": 4
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_roar_of_the_aerie",
+   "name": "Roar of the Aerie",
+   "rarity": "epic",
+   "archetype": "drake",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a champion, grant your Drakes +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "drake"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "drake",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_dragonlords_pact",
+   "name": "Dragonlord's Pact",
+   "rarity": "legendary",
+   "archetype": "drake",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants"
+   ],
+   "text": "Round Start: Reduce the cost of the Drakes in your hand by 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:drake",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "boss_offer": true,
+   "requires": [
+    {
+     "deck": "drake",
+     "at_least": 4
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_sky_of_fire",
+   "name": "Sky of Fire",
+   "rarity": "legendary",
+   "archetype": "breath",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Grant all allies Breath.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:breath",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  }
+ ]
+}

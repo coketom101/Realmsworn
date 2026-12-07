@@ -4739,7 +4739,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -4777,7 +4777,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -4816,7 +4816,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -4917,7 +4917,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -5024,7 +5024,7 @@
       "effects": [
         {
           "op": "advance_countdown",
-          "target": "ally_countdown",
+          "target": "all_ally_landmarks",
           "amount": 1
         },
         {
@@ -5062,7 +5062,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -5119,7 +5119,7 @@
       "effects": [
         {
           "op": "advance_countdown",
-          "target": "ally_countdown",
+          "target": "all_ally_landmarks",
           "amount": 3
         },
         {
@@ -5235,7 +5235,7 @@
         },
         {
           "op": "advance_countdown",
-          "target": "ally_countdown",
+          "target": "all_ally_landmarks",
           "amount": 1
         }
       ],
@@ -5260,7 +5260,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -5322,7 +5322,7 @@
       "effects": [
         {
           "op": "advance_countdown",
-          "target": "ally_countdown",
+          "target": "all_ally_landmarks",
           "amount": 2
         },
         {
@@ -6041,6 +6041,13 @@
           "trigger": "on_summon",
           "effects": [
             {
+              "op": "buff",
+              "target": "stunned_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
               "op": "grant_keyword",
               "target": "stunned_enemies",
               "keyword": "vulnerable",
@@ -6049,7 +6056,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant a Stunned enemy Vulnerable.",
+      "text": "When summoned: Stunned enemies get -1|-0 and Vulnerable this round.",
       "rarity": "common",
       "subtypes": [
         "performer"

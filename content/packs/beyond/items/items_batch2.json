@@ -3183,7 +3183,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]

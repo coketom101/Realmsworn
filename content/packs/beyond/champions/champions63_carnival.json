@@ -97,11 +97,11 @@
             "items": [
               {
                 "card": "beyond:helium_hawker",
-                "item": "base:item_thrift_rune"
+                "item": "base:item_lean_build"
               }
             ]
           },
-          "text": "Your Helium Hawkers start with Thrift Rune (cost 1 less)"
+          "text": "Your Helium Hawkers start with Lean Build (cost 1 less)"
         },
         {
           "level": 24,
@@ -234,11 +234,11 @@
             "items": [
               {
                 "card": "beyond:brass_band",
-                "item": "base:item_masterwork"
+                "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Ringside Brass Bands start with Masterwork (+2|+2)"
+          "text": "Your Ringside Brass Bands start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [
@@ -359,11 +359,11 @@
             "items": [
               {
                 "card": "beyond:lantern_medium",
-                "item": "base:item_masterwork"
+                "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Lantern-Eyed Mediums start with Masterwork (+2|+2)"
+          "text": "Your Lantern-Eyed Mediums start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [
@@ -448,11 +448,11 @@
             "items": [
               {
                 "card": "beyond:chain_breaker",
-                "item": "base:item_riveted_plate"
+                "item": "base:item_regrowth_moss"
               }
             ]
           },
-          "text": "Your Chain-Breakers start with Riveted Plate (+0|+2)"
+          "text": "Your Chain-Breakers start with Regrowth Moss (+0|+2 and Regeneration)"
         },
         {
           "level": 13,
@@ -609,11 +609,11 @@
             "items": [
               {
                 "card": "beyond:masked_knife_master",
-                "item": "base:item_masterwork"
+                "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Masked Knife Masters start with Masterwork (+2|+2)"
+          "text": "Your Masked Knife Masters start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [
@@ -733,11 +733,11 @@
             "items": [
               {
                 "card": "beyond:music_box_dancer",
-                "item": "base:item_masterwork"
+                "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Music Box Dancers start with Masterwork (+2|+2)"
+          "text": "Your Music Box Dancers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [
@@ -858,11 +858,11 @@
             "items": [
               {
                 "card": "beyond:cannon_act",
-                "item": "base:item_masterwork"
+                "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Human Cannonballs start with Masterwork (+2|+2)"
+          "text": "Your Human Cannonballs start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [
@@ -1233,11 +1233,11 @@
             "items": [
               {
                 "card": "beyond:brimstone_barker",
-                "item": "base:item_masterwork"
+                "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Brimstone Barkers start with Masterwork (+2|+2)"
+          "text": "Your Brimstone Barkers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [

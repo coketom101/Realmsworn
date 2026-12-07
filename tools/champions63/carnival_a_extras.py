@@ -107,7 +107,7 @@ ch.item = dict(slug="helium_charm", name="Helium Charm", rarity="rare", slots=["
 ch.level_items = [(X + "squeaky_twister", "base:item_padded_vest", "Your Squeaky Twisters start with Padded Vest (+0|+3)"),
                   (X + "pin_prick", "base:item_insight_rune", "Your Pin Pricks start with Insight Rune (also draw 1)"),
                   (X + "tent_peg_urchin", "base:item_whetstone", "Your Tent-Peg Urchins start with Whetstone (+2|+0)"),
-                  (X + "helium_hawker", "base:item_thrift_rune", "Your Helium Hawkers start with Thrift Rune (cost 1 less)"),
+                  (X + "helium_hawker", "base:item_lean_build", "Your Helium Hawkers start with Lean Build (cost 1 less)"),
                   (X + "big_top_strongarm", "base:item_giants_pulse", "Your Big Top Strongarms start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("The First Balloon", "A crowd gathers at the wagon in {adventure}, and none of them have faces Moxie knows.",
              "By the end of the night every stranger had a balloon, and every balloon knew a name."),
@@ -224,7 +224,7 @@ ch.level_items = [(X + "balloon_seller", "base:item_padded_vest", "Your Balloon 
                   (X + "encore", "base:item_thrift_rune", "Your Encores start with Thrift Rune (cost 1 less)"),
                   (X + "stilt_walker", "base:item_lean_build", "Your Stilt Walkers start with Lean Build (cost 1 less)"),
                   (X + "grand_finale", "base:item_insight_rune", "Your Grand Finales start with Insight Rune (also draw 1)"),
-                  (X + "brass_band", "base:item_masterwork", "Your Ringside Brass Bands start with Masterwork (+2|+2)")]
+                  (X + "brass_band", "base:item_giants_pulse", "Your Ringside Brass Bands start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("Roll Up", "The posters have appeared in {adventure} overnight. Corvo has a show to fill.",
              "Every seat in {adventure} was taken, and nobody remembers buying a ticket."),
             ("The Missing Act", "One of Corvo's acts has run off to {adventure}. The show cannot go on without it.",
@@ -369,7 +369,7 @@ ch.level_items = [(X + "palm_reader", "base:item_padded_vest", "Your Palm Reader
                   (X + "cross_my_palm", "base:item_insight_rune", "Your Cross My Palms start with Insight Rune (also draw 1)"),
                   (X + "crystal_gazer", "base:item_whetstone", "Your Crystal Gazers start with Whetstone (+2|+0)"),
                   (X + "read_the_cards", "base:item_thrift_rune", "Your Read the Cards start with Thrift Rune (cost 1 less)"),
-                  (X + "lantern_medium", "base:item_masterwork", "Your Lantern-Eyed Mediums start with Masterwork (+2|+2)")]
+                  (X + "lantern_medium", "base:item_giants_pulse", "Your Lantern-Eyed Mediums start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("A Reading", "A stranger in {adventure} asks Zell for a reading. She already knows how it ends.",
              "The stranger's fortune came true before the candle burned down."),
             ("The Torn Card", "One card is missing from Zell's deck. She saw it last in {adventure}.",
@@ -480,7 +480,7 @@ ch.item = dict(slug="iron_belt_buckle", name="Iron Belt Buckle", rarity="rare", 
                abilities=[ab("on_attack", LIFT[0]), ab("on_block", LIFT[0])])
 ch.level_items = [(X + "barbell_boy", "base:item_padded_vest", "Your Barbell Boys start with Padded Vest (+0|+3)"),
                   (X + "iron_grip", "base:item_insight_rune", "Your Iron Grips start with Insight Rune (also draw 1)"),
-                  (X + "chain_breaker", "base:item_riveted_plate", "Your Chain-Breakers start with Riveted Plate (+0|+2)"),
+                  (X + "chain_breaker", "base:item_regrowth_moss", "Your Chain-Breakers start with Regrowth Moss (+0|+2 and Regeneration)"),
                   (X + "feat_of_iron", "base:item_thrift_rune", "Your Feats of Iron start with Thrift Rune (cost 1 less)"),
                   (X + "plate_bender", "base:item_giants_pulse", "Your Plate Benders start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("The Sinking Wagon", "The carnival's wagons are sinking in the mud of {adventure}.",
@@ -595,7 +595,7 @@ ch.level_items = [(X + "knife_assistant", "base:item_padded_vest", "Your Knife T
                   (X + "flick", "base:item_spark_rune", "Your Flicks start with Spark Rune (also deal 2 to the enemy Nexus)"),
                   (X + "knife_juggler", "base:item_whetstone", "Your Knife Jugglers start with Whetstone (+2|+0)"),
                   (X + "spin_the_wheel", "base:item_insight_rune", "Your Spin the Wheels start with Insight Rune (also draw 1)"),
-                  (X + "masked_knife_master", "base:item_masterwork", "Your Masked Knife Masters start with Masterwork (+2|+2)")]
+                  (X + "masked_knife_master", "base:item_giants_pulse", "Your Masked Knife Masters start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("A New Volunteer", "Vesper needs someone new for the wheel. The crowd in {adventure} looks promising.",
              "The volunteer survived. They always do. They just never volunteer again."),
             ("The Bent Blade", "One of Vesper's knives flew wide last night and landed somewhere in {adventure}.",

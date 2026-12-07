@@ -121,7 +121,7 @@ ch.level_items = [(X + "tin_drummer", "base:item_padded_vest", "Your Tin Drummer
                   (X + "wind_down", "base:item_insight_rune", "Your Wind Downs start with Insight Rune (also draw 1)"),
                   (X + "key_turner", "base:item_whetstone", "Your Key-Turners start with Whetstone (+2|+0)"),
                   (X + "toy_box", "base:item_thrift_rune", "Your Toy Boxes start with Thrift Rune (cost 1 less)"),
-                  (X + "music_box_dancer", "base:item_masterwork", "Your Music Box Dancers start with Masterwork (+2|+2)")]
+                  (X + "music_box_dancer", "base:item_giants_pulse", "Your Music Box Dancers start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("A New Toy", "The Mirthmaker needs tin and paint, and {adventure} has plenty of both.",
              "There are more toys on the shelves of the Toy Tent tonight. Some of them still blink."),
             ("The Broken Key", "The Mirthmaker's golden key has snapped. The only smith who could mend it is in {adventure}.",
@@ -234,7 +234,7 @@ ch.level_items = [(X + "tumbling_twin", "base:item_whetstone", "Your Tumbling Tw
                   (X + "hup", "base:item_insight_rune", "Your Hup!s start with Insight Rune (also draw 1)"),
                   (X + "trapeze_flyer", "base:item_padded_vest", "Your Trapeze Flyers start with Padded Vest (+0|+3)"),
                   (X + "human_pyramid", "base:item_lean_build", "Your Human Pyramids start with Lean Build (cost 1 less)"),
-                  (X + "cannon_act", "base:item_masterwork", "Your Human Cannonballs start with Masterwork (+2|+2)")]
+                  (X + "cannon_act", "base:item_giants_pulse", "Your Human Cannonballs start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("No Net", "The carnival's safety net was left behind in {adventure}. Tilda says she doesn't need it.",
              "She didn't. The net stayed where it was, and nobody has dared to fetch it."),
             ("The Fall", "Someone cut a trapeze rope in {adventure}. Tilda wants to know who.",
@@ -259,7 +259,7 @@ B.keyword("tamer", "Tamer", "When you summon a beast, grant it +1|+1.",
           [ab("ally_summoned", perm("event_unit", 1, 1), cond=cond("event_card_subtype", subtype="beast"))],
           glyph="a lion tamer's stool and a coiled rope", look="gilded_thin", ai_value=0.5)
 TAMER = X + "tamer"
-ADV = op("advance_countdown", target="ally_countdown", amount=1)
+ADV = op("advance_countdown", target="all_ally_landmarks", amount=1)
 BEASTS = with_sub(perm("all_allies", 1, 1), "beast")
 ch = B.champion("barnaby", "Barnaby Cage", "Menagerie Keeper", HC, "the Menagerie Wagons",
                 "Barnaby keeps the carnival's menagerie in a row of iron-barred wagons. He feeds them at midnight and "
@@ -304,7 +304,7 @@ B.unit("old_bear_hugo", "Old Bear Hugo", 6, 6, 6, [], "When summoned: Grant your
        [ab("on_summon", with_sub(perm("other_allies", 2, 2), "beast"))], "epic",
        "an ancient circus bear in a tiny fez, scarred and gentle")
 B.champion_spell("open_the_cages", "Open the Cages", 5, "slow", "Advance your cages by 3. Grant all allies +1|+1.",
-                 [op("advance_countdown", target="ally_countdown", amount=3), perm("all_allies", 1, 1)],
+                 [op("advance_countdown", target="all_ally_landmarks", amount=3), perm("all_allies", 1, 1)],
                  "the menagerie keeper throwing every cage door open at once as beasts pour out")
 B.unit("performing_seal", "Performing Seal", 1, 1, 2, [], "When summoned: Grant your beasts +1|+0.",
        [ab("on_summon", with_sub(perm("all_allies", 1, 0), "beast"))], "common",
@@ -323,7 +323,7 @@ B.unit("great_maned_lion", "Great Maned Lion", 7, 8, 7, ["overwhelm"], "When sum
        [ab("on_summon", with_sub(perm("other_allies", 1, 1), "beast"))], "epic",
        "a giant black-maned lion standing on a painted drum", support=True)
 B.spell("key_ring", "Ring of Keys", 1, "burst", "Advance your cages by 2. Draw 1.",
-        [op("advance_countdown", target="ally_countdown", amount=2), draw(1)], "common",
+        [op("advance_countdown", target="all_ally_landmarks", amount=2), draw(1)], "common",
         "a big iron ring of rusty cage keys", support=True)
 B.unit("lion_tamer", "Lion Tamer", 3, 3, 3, [TAMER], "When a beast breaks free, grant all beasts +1|+1.",
        [ab("ally_countdown_completes", BEASTS)], "rare",
@@ -590,8 +590,8 @@ ch.stars = {
     2: S("A Penny a Show", "Game Start: Gain 1 mana gem and create a Lamp Oil in hand.", gs(gem(), create(X + "lamp_oil"))),
     3: S("Bellows", "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Grant your strongest ally 2 Swallow.",
          gs(ctr("swallowed", 4)), rs(swallow("strongest_ally", 2))),
-    4: S("Cheap Tricks", "Round Start: Your cheapest spell in hand costs 1 less.",
-         rs(op("reduce_cost", target="cheapest_hand_spell", amount=1))),
+    4: S("Cheap Tricks", "Round Start: The spells in your hand cost 1 less.",
+         rs(op("reduce_cost", cards="hand_spells", amount=1))),
     5: S("Warm Bellies", "When you cast a spell, grant your Swallow allies +1|+1.",
          ab("spell_cast", with_kw(perm("all_allies", 1, 1), SWALLOW))),
     6: S("The Whole Alley Burns", "Your allies have Swallow.",
@@ -614,7 +614,7 @@ ch.level_items = [(X + "spark_swallower", "base:item_padded_vest", "Your Spark S
                   (X + "lamp_oil", "base:item_spark_rune", "Your Lamp Oils start with Spark Rune (also deal 2 to the enemy Nexus)"),
                   (X + "sword_swallower", "base:item_whetstone", "Your Sword Swallowers start with Whetstone (+2|+0)"),
                   (X + "breathe_fire", "base:item_thrift_rune", "Your Breathe Fires start with Thrift Rune (cost 1 less)"),
-                  (X + "brimstone_barker", "base:item_masterwork", "Your Brimstone Barkers start with Masterwork (+2|+2)")]
+                  (X + "brimstone_barker", "base:item_giants_pulse", "Your Brimstone Barkers start with Giant's Pulse (+3|+3 and Regeneration)")]
 ch.story = [("A Penny a Show", "The sideshow alley in {adventure} has no fire-eater. Gutterlamp has come to fix that.",
              "He swallowed every torch in {adventure} and handed back the sticks."),
             ("Damp Coals", "Rain has put out every fire in the carnival. Dry coal is stored in {adventure}.",

@@ -1120,6 +1120,17 @@
    "len": 0.7,
    "gain": 0.4
   },
+  "beyond:asleep": {
+   "v": "chime",
+   "root": 76,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "beyond:blossom": {
    "v": "pluck",
    "root": 56,
@@ -1167,6 +1178,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "beyond:caged": {
+   "v": "growl",
+   "root": 54,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
   "beyond:canopic": {
    "v": "dark",
    "root": 44,
@@ -1188,6 +1210,17 @@
    ],
    "gap": 0.09,
    "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:clockwork": {
+   "v": "wood",
+   "root": 77,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.15,
    "gain": 0.4
   },
   "beyond:clone": {
@@ -1429,6 +1462,29 @@
    "len": 0.5,
    "gain": 0.4
   },
+  "beyond:knives": {
+   "v": "glass",
+   "root": 77,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:leap": {
+   "v": "ice",
+   "root": 72,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "beyond:lockup": {
    "v": "metal",
    "root": 58,
@@ -1436,6 +1492,17 @@
     0,
     4,
     7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:lullaby": {
+   "v": "chime",
+   "root": 65,
+   "notes": [
+    0,
+    10
    ],
    "gap": 0.09,
    "len": 0.45,
@@ -1480,6 +1547,17 @@
    "notes": [
     0,
     12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:pop": {
+   "v": "chime",
+   "root": 66,
+   "notes": [
+    0,
+    10
    ],
    "gap": 0.09,
    "len": 0.45,
@@ -1713,6 +1791,18 @@
    "len": 0.5,
    "gain": 0.4
   },
+  "beyond:spotlight": {
+   "v": "choir",
+   "root": 72,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
   "beyond:stampede": {
    "v": "growl",
    "root": 57,
@@ -1724,6 +1814,17 @@
    "len": 0.55,
    "gain": 0.4
   },
+  "beyond:strongman": {
+   "v": "chime",
+   "root": 68,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "beyond:study": {
    "v": "glass",
    "root": 82,
@@ -1732,6 +1833,40 @@
     6
    ],
    "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:swallow": {
+   "v": "glass",
+   "root": 76,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:tamer": {
+   "v": "growl",
+   "root": 51,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "beyond:tarot": {
+   "v": "bubble",
+   "root": 68,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
    "len": 0.45,
    "gain": 0.4
   },
@@ -3098,6 +3233,24 @@
     16
    ]
   },
+  "beyond:barnaby": {
+   "theme": "the hollow carnival",
+   "notes": [
+    5,
+    15,
+    23,
+    28
+   ]
+  },
+  "beyond:calliope": {
+   "theme": "the hollow carnival",
+   "notes": [
+    0,
+    7,
+    11,
+    12
+   ]
+  },
   "beyond:chiyo": {
    "theme": "the moonward isles",
    "notes": [
@@ -3105,6 +3258,15 @@
     0,
     1,
     12
+   ]
+  },
+  "beyond:corvo": {
+   "theme": "the hollow carnival",
+   "notes": [
+    0,
+    7,
+    15,
+    15
    ]
   },
   "beyond:daigo": {
@@ -3150,6 +3312,15 @@
     3,
     20,
     25
+   ]
+  },
+  "beyond:gutterlamp": {
+   "theme": "the hollow carnival",
+   "notes": [
+    2,
+    8,
+    23,
+    30
    ]
   },
   "beyond:hanae": {
@@ -3332,6 +3503,15 @@
     25
    ]
   },
+  "beyond:mirthmaker": {
+   "theme": "the hollow carnival",
+   "notes": [
+    7,
+    17,
+    14,
+    21
+   ]
+  },
   "beyond:morwen": {
    "theme": "the gaslit veil",
    "notes": [
@@ -3339,6 +3519,15 @@
     0,
     21,
     26
+   ]
+  },
+  "beyond:moxie": {
+   "theme": "the hollow carnival",
+   "notes": [
+    8,
+    8,
+    17,
+    22
    ]
   },
   "beyond:nebkhet": {
@@ -3393,6 +3582,15 @@
     9,
     17,
     24
+   ]
+  },
+  "beyond:otto": {
+   "theme": "the hollow carnival",
+   "notes": [
+    0,
+    8,
+    8,
+    15
    ]
   },
   "beyond:ourin": {
@@ -3521,6 +3719,15 @@
     21
    ]
   },
+  "beyond:tilda": {
+   "theme": "the hollow carnival",
+   "notes": [
+    0,
+    5,
+    8,
+    19
+   ]
+  },
   "beyond:tokiko": {
    "theme": "hikari academy",
    "notes": [
@@ -3566,6 +3773,15 @@
     14
    ]
   },
+  "beyond:vesper": {
+   "theme": "the hollow carnival",
+   "notes": [
+    0,
+    0,
+    14,
+    19
+   ]
+  },
   "beyond:vrell": {
    "theme": "the starfall",
    "notes": [
@@ -3581,6 +3797,15 @@
     10,
     19,
     15,
+    20
+   ]
+  },
+  "beyond:zell": {
+   "theme": "the hollow carnival",
+   "notes": [
+    0,
+    2,
+    7,
     20
    ]
   },
@@ -4033,8 +4258,14 @@
   "beyond:aunee_3": "beyond:aunee",
   "beyond:ayame_2": "beyond:ayame",
   "beyond:ayame_3": "beyond:ayame",
+  "beyond:barnaby_2": "beyond:barnaby",
+  "beyond:barnaby_3": "beyond:barnaby",
+  "beyond:calliope_2": "beyond:calliope",
+  "beyond:calliope_3": "beyond:calliope",
   "beyond:chiyo_2": "beyond:chiyo",
   "beyond:chiyo_3": "beyond:chiyo",
+  "beyond:corvo_2": "beyond:corvo",
+  "beyond:corvo_3": "beyond:corvo",
   "beyond:daigo_2": "beyond:daigo",
   "beyond:daigo_3": "beyond:daigo",
   "beyond:edmund_2": "beyond:edmund",
@@ -4045,6 +4276,8 @@
   "beyond:grady_3": "beyond:grady",
   "beyond:grimwald_2": "beyond:grimwald",
   "beyond:grimwald_3": "beyond:grimwald",
+  "beyond:gutterlamp_2": "beyond:gutterlamp",
+  "beyond:gutterlamp_3": "beyond:gutterlamp",
   "beyond:hanae_2": "beyond:hanae",
   "beyond:hanae_3": "beyond:hanae",
   "beyond:haru_2": "beyond:haru",
@@ -4085,8 +4318,12 @@
   "beyond:mae_3": "beyond:mae",
   "beyond:mereku_2": "beyond:mereku",
   "beyond:mereku_3": "beyond:mereku",
+  "beyond:mirthmaker_2": "beyond:mirthmaker",
+  "beyond:mirthmaker_3": "beyond:mirthmaker",
   "beyond:morwen_2": "beyond:morwen",
   "beyond:morwen_3": "beyond:morwen",
+  "beyond:moxie_2": "beyond:moxie",
+  "beyond:moxie_3": "beyond:moxie",
   "beyond:nebkhet_2": "beyond:nebkhet",
   "beyond:nebkhet_3": "beyond:nebkhet",
   "beyond:nefrekka_2": "beyond:nefrekka",
@@ -4099,6 +4336,8 @@
   "beyond:odessa_3": "beyond:odessa",
   "beyond:ottilie_2": "beyond:ottilie",
   "beyond:ottilie_3": "beyond:ottilie",
+  "beyond:otto_2": "beyond:otto",
+  "beyond:otto_3": "beyond:otto",
   "beyond:ourin_2": "beyond:ourin",
   "beyond:ourin_3": "beyond:ourin",
   "beyond:oxx_2": "beyond:oxx",
@@ -4127,6 +4366,8 @@
   "beyond:teremun_3": "beyond:teremun",
   "beyond:thale_2": "beyond:thale",
   "beyond:thale_3": "beyond:thale",
+  "beyond:tilda_2": "beyond:tilda",
+  "beyond:tilda_3": "beyond:tilda",
   "beyond:tokiko_2": "beyond:tokiko",
   "beyond:tokiko_3": "beyond:tokiko",
   "beyond:tomoe_2": "beyond:tomoe",
@@ -4137,10 +4378,14 @@
   "beyond:ulshen_3": "beyond:ulshen",
   "beyond:velorrun_2": "beyond:velorrun",
   "beyond:velorrun_3": "beyond:velorrun",
+  "beyond:vesper_2": "beyond:vesper",
+  "beyond:vesper_3": "beyond:vesper",
   "beyond:vrell_2": "beyond:vrell",
   "beyond:vrell_3": "beyond:vrell",
   "beyond:wren_2": "beyond:wren",
   "beyond:wren_3": "beyond:wren",
+  "beyond:zell_2": "beyond:zell",
+  "beyond:zell_3": "beyond:zell",
   "expansion1:agathe_2": "expansion1:agathe",
   "expansion1:agathe_3": "expansion1:agathe",
   "expansion1:aldric_2": "expansion1:aldric",

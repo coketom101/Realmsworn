@@ -70,20 +70,12 @@ func test_pop_keyword_and_plain_balloons():
 	check(str(g.error) == "", "no engine errors: %s" % g.error)
 	completed = true
 
-func test_balloon_pops_trigger_reaches_the_side():
+func test_plain_balloon_counts_a_pop():
 	var g = _game()
-	var watcher = runner.put(g, 0, "base:recruit")
-	watcher["abilities_extra"] = []
 	var b = g.make_balloon(0, "", "beyond:balloon")
-	check(b != null, "made a Balloon")
-	var seen = [0]
-	g.players[0]["powers"] = g.players[0].get("powers", [])
+	check(b != null and str(b.get("pop_of", "")) == "", "made a plain Balloon")
 	g.damage_unit(b, 3, true)
 	g._check_deaths()
-	var popped = false
-	for e in g.events:
-		if str(e.get("key", "")).find("balloon_pops") >= 0 or e.get("ability", {}).get("trigger", "") == "balloon_pops":
-			popped = true
 	g._resolve_events()
 	check(int(g.players[0]["counters"].get("pops", 0)) == 1, "the pop counted")
 	check(str(g.error) == "", "no engine errors: %s" % g.error)
@@ -96,8 +88,10 @@ func test_asleep_stuns_at_round_start_and_wakes_on_damage():
 	g.players[0]["hand"] = ["beyond:hush"]
 	g.priority = 0
 	check(g.apply({"type": "play", "player": 0, "index": 0, "target": e["uid"]}), "cast Hush")
-	if g.phase != "main":
-		g.apply({"type": "pass", "player": 1})
+	for i in range(4):
+		if g.stack.is_empty():
+			break
+		g.apply({"type": "pass", "player": g.priority})
 	check(e["keywords"].has("beyond:asleep") or e.get("keywords_temp", []).has("beyond:asleep"), "the enemy is Asleep")
 	check(int(g.players[0]["counters"].get("lulled", 0)) == 1, "lulled counted")
 	g.damage_unit(e, 1, true)

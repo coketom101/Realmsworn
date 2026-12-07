@@ -1283,7 +1283,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -1336,7 +1336,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             },
             {
@@ -1364,7 +1364,7 @@
           "effects": [
             {
               "op": "advance_countdown",
-              "target": "ally_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ],
@@ -1717,14 +1717,14 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Round Start: Your cheapest spell in hand costs 1 less.",
+      "text": "Round Start: The spells in your hand cost 1 less.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "reduce_cost",
-              "target": "cheapest_hand_spell",
+              "cards": "hand_spells",
               "amount": 1
             }
           ]

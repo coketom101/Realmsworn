@@ -3209,3 +3209,27 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Releases: release.yml and the CI "android-apk" artifact carry the music .pck; SHA256SUMS covers it.
 - Tests: tests/suites/music_pack.gd (fallback, install, outdated pack, menu order, core covers every slot),
   tests/test_android.py (preset exclude, music_id, release files).
+## Enemy AI reads the 2.1 champions' mechanics (2026-12-07, thread "Teach the AI new champions' tricks")
+- Goal (Thomas): enemies running the 83 champions added in 2.1 (Expansion 1 regional, Drake Clans, Hollow Carnival,
+  Neon Verge, The Worldspine, new Astralab) play their cards well. src/ai only; the AI still reads public state only.
+- Blind spots fixed: 26 Neon Verge/Worldspine keywords had no ai_value, so curses (Hacked, Virus, Rime, Asleep) counted
+  as +0.5 and the AI thought giving enemies Rime hurt itself (CMath.derived_worth: harmful -1.0, ability keywords
+  0.5-1.2); position picks (centre, leftmost/rightmost, neighbours, attacking allies, other-ally picks, status picks)
+  were not read and scored -1; keyword When summoned effects (Engulf, Kiln, Clanbond, Imprint, Lullaby, Clockwork...)
+  were not scored at all; a unit's own "grant me" summon effects scored -1 (now a stand-in unit, uid STAND_IN, sits on
+  the board while its card is scored); effects were scored without what earlier effects of the card did (Caldera's
+  Eruption hit its own Fireproof allies, Call the Debts dealt the old Treasury); ops balloon, iterate, mirror_strongest,
+  swell, echo, saga, pass_equipment had no score; capture/steal on picked targets scored -5 (Engulf).
+- New reads: Last Breath, pops and Recur lower what a death costs in attacks, blocks and Offerings (_loss); the trade
+  predictor adds an attacker's own When I attack buff (Overclock, Trample, Strongman, Bloodrush) and its attack
+  effects (Footfall, Breath, Hurl, Backdoor); Dormant units wait while they grow unless waking levels a champion;
+  Slumber allies welcome Frostbite/Stun; Isveig counts Frostbites; Fortunes planted near the top count part of their
+  effect and the enemy draw after them pays; wash_up mill, Swell overheal, Rally makes this-round buffs pay now.
+- Measure: tools/ai/new_champions_ai.gd (new decks vs base decks, or field=new for new vs new; ai=/vs= AI scripts,
+  shard=i/n), tools/ai/card_scores.gd (new deck cards the AI scores 0 or less on a mid-game board). Frozen copy of
+  the old src/ai with rewritten preloads as the control. Results (normal, auto style, vs the frozen old AI):
+  new decks head to head 51.7% / 51.6% vs control 48.4% / 48.2% (two seeds, 1,992 games each); against base decks
+  54.6% vs 53.4% (3,984 games; Hollow Carnival +5, Gearhaven +6, Astralab Revelation +2); base decks on their own
+  unchanged (ai_versus 99-100 vs control 96-102); speed the same (about 1.1 ms a decision). Cards scored 0 or less
+  46 -> 34 of 789; the rest are combat tricks (used as reactions) or need a board (drakes, Dormant allies).
+- Tests: tests/suites/ai_new_champions.gd.

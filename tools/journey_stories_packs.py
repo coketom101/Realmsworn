@@ -1060,3 +1060,17 @@ ASTRA = {
          "Nothing moves. Then, slowly, the things that endured begin again."),
     ],
 }
+
+
+# The 63 new champions (2026-12-07): their stories live with each kit in tools/champions63/ (full ids as keys).
+def _new63():
+    import os
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import champions63
+    for cid, legs in champions63.stories().items():
+        table = {"expansion1": EXPANSION1, "beyond": BEYOND}.get(cid.split(":")[0], ASTRA)
+        table[cid] = legs
+
+
+_new63()

@@ -1639,7 +1639,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -1669,6 +1669,11 @@ func _value(v, depth):
 				_err("subtype_count needs a subtype (a lowercase word)")
 			if v.has("in") and not v["in"] in ["board", "enemies", "hand", "deck", "dead"]:
 				_err("subtype_count in must be board, enemies, hand, deck or dead")
+		"region_count":
+			if typeof(v["region_count"]) != TYPE_STRING or str(v["region_count"]) == "":
+				_err("region_count needs a region name")
+			if v.has("in") and not v["in"] in ["board", "hand", "deck", "dead"]:
+				_err("region_count in must be board, hand, deck or dead")
 		"nexus", "nexus_max":
 			if not v[key] in ["own", "enemy"]:
 				_err("%s must be own or enemy" % key)

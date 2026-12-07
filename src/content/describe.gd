@@ -15,6 +15,8 @@ static func value(db, v) -> String:
 		return "[%s of %s]" % [v["stat"], Vocab.TARGETS.get(v.get("of", "event_unit"), "?")]
 	if v.has("subtype_count"):
 		return "[number of %s %s]" % [_subtype_name(db, v["subtype_count"]), SUBTYPE_PLACES.get(str(v.get("in", "board")), "allies")]
+	if v.has("region_count"):
+		return "[number of %s cards %s]" % [str(v["region_count"]), SUBTYPE_PLACES.get(str(v.get("in", "board")), "allies")]
 	if v.has("round"):
 		return "[round number]"
 	if v.has("stacks"):

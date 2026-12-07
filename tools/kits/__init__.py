@@ -18,7 +18,7 @@ from .fx import kit  # noqa: F401
 def all_kits():
     from . import base
     out = list(base.KITS)
-    for name in ("expansion1", "beyond", "astra"):
+    for name in ("expansion1", "beyond", "astra", "new63"):
         try:
             mod = __import__(f"kits.{name}", fromlist=["KITS"])
         except ImportError:

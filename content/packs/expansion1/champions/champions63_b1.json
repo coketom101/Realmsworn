@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_ruska",
+      "name": "Ruska Redmane",
+      "card": "expansion1:ruska",
+      "region": "Crimson Reach",
+      "homeland": "the Red Shore",
+      "description": "Ruska leads the longships of the Red Shore. Her raiders land, strike the enemy's gate and are gone before the bells ring, and every raid that lands makes the next one bolder.",
+      "playstyle": "aggro",
+      "themes": [
+        "evasion",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_ruska",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_red_mane_torc",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:red_mane_huscarl",
+        "expansion1:sack_the_town"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:reaver_whelp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Reaver Whelps start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:raider_longship"
+            ]
+          },
+          "text": "Add a Raider Longship to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:plunder_the_coast",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Plunder the Coasts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_red_mane_torc"
+            ]
+          },
+          "text": "Unlock the Red Mane Torc relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:reaver_outrider",
+                "item": "base:item_swift_greaves"
+              }
+            ]
+          },
+          "text": "Your Reaver Outriders start with Swift Greaves (Quick Attack)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ruska",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:raid_again",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Raid Agains start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bloodied_axemaster",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bloodied Axemasters start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "expansion1:raider_longship",
+        "expansion1:longship_captain",
+        "expansion1:red_harvest"
+      ]
+    },
+    {
+      "id": "expansion1:champ_vexa",
+      "name": "Domina Vexa Pitcaller",
+      "card": "expansion1:vexa",
+      "region": "Crimson Reach",
+      "homeland": "the Bloodsand Arena",
+      "description": "Vexa runs the Bloodsand Arena. She picks who fights whom, and the crowd loves her for it. Every kill in a fight she called makes the crowd louder, and a loud crowd makes her fighters fearless.",
+      "playstyle": "aggro",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_vexa",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_bloodsand_laurel",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:lion_tamer",
+        "expansion1:grand_melee"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pit_novice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Pit Novices start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:roar_of_the_stands"
+            ]
+          },
+          "text": "Add a Roar of the Stands to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:call_the_bout",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Call the Bouts start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_bloodsand_laurel"
+            ]
+          },
+          "text": "Unlock the Bloodsand Laurel relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:net_and_trident",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Netcasters start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:vexa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:thumbs_down",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Thumbs Downs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:arena_brute",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Arena Brutes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:roar_of_the_stands",
+        "expansion1:arena_lanista",
+        "expansion1:bloodsand_pit"
+      ]
+    },
+    {
+      "id": "expansion1:champ_hrodna",
+      "name": "Hrodna Skullbreaker",
+      "card": "expansion1:hrodna",
+      "region": "Crimson Reach",
+      "homeland": "the Bonepit Hills",
+      "description": "Hrodna fights with a maul as tall as she is. When she breaks a shield wall she does not stop: the swing goes on into whoever stands behind it.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth",
+        "removal"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_hrodna",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_shieldbreaker_torque",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:bonepit_titan",
+        "expansion1:trophy_wall"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bonepit_brawler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Bonepit Brawlers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:skull_trophy"
+            ]
+          },
+          "text": "Add a Skull Trophy to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:heavy_swing",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Heavy Swings start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_shieldbreaker_torque"
+            ]
+          },
+          "text": "Unlock the Shieldbreaker Torque relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tusked_charger",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Tusked Chargers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hrodna",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:break_the_line",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Break the Lines start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bonepit_ogre",
+                "item": "base:item_ram_plating"
+              }
+            ]
+          },
+          "text": "Your Bonepit Ogres start with Ram Plating (Overwhelm)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "expansion1:skull_trophy",
+        "expansion1:bonepit_matron",
+        "expansion1:trophy_wall"
+      ]
+    },
+    {
+      "id": "expansion1:champ_ottavia",
+      "name": "Marshal Ottavia Linewright",
+      "card": "expansion1:ottavia",
+      "region": "Iron Dominion",
+      "homeland": "the Ninth Legion",
+      "description": "Ottavia has drilled the Ninth Legion for thirty years. She knows that a soldier alone is just a soldier, but a soldier with a friend on each side is a wall.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_ottavia",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_ninth_legion_eagle",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:eagle_tribune",
+        "expansion1:unbreakable"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:line_recruit",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Line Recruits start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:hold_the_line"
+            ]
+          },
+          "text": "Add a Hold the Line to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:close_ranks",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Close Ranks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_ninth_legion_eagle"
+            ]
+          },
+          "text": "Unlock the Ninth Legion Eagle relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:shieldwall_veteran",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shieldwall Veterans start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ottavia",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:testudo",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Testudos start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:anchor_of_the_line",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Anchors of the Line start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "expansion1:hold_the_line",
+        "expansion1:flanking_cavalry",
+        "expansion1:legion_fort"
+      ]
+    },
+    {
+      "id": "expansion1:champ_aldric",
+      "name": "Ensign Aldric Banneret",
+      "card": "expansion1:aldric",
+      "region": "Iron Dominion",
+      "homeland": "the Iron Citadel",
+      "description": "Aldric carries the banner of the Iron Dominion into every fight. He is young and not much of a swordsman, but every soldier who sees the banner fights twice as hard to keep it high.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_aldric",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_iron_fist_pennant",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:dominion_marshal",
+        "expansion1:iron_citadel"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:citadel_squire",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Citadel Squires start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:iron_discipline"
+            ]
+          },
+          "text": "Add a Iron Discipline to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rally_to_the_banner",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rally to the Banners start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_iron_fist_pennant"
+            ]
+          },
+          "text": "Unlock the Iron Fist Pennant relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:iron_pikeman",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Iron Pikemen start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:aldric",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dominion_herald",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Dominion Heralds start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:iron_colossus",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Iron Colossi start with Lean Build (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "expansion1:iron_discipline",
+        "expansion1:citadel_marshal",
+        "expansion1:iron_citadel"
+      ]
+    },
+    {
+      "id": "expansion1:champ_livia",
+      "name": "Treasurer Livia Coinwright",
+      "card": "expansion1:livia",
+      "region": "Iron Dominion",
+      "homeland": "the Dominion Treasury",
+      "description": "Livia keeps the Dominion's books, and she wastes nothing. Mana you do not spend today goes into her Treasury, and when the Treasury pays out, it pays out all at once.",
+      "playstyle": "control",
+      "themes": [
+        "engine",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_livia",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_treasury_key",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:mint_warden",
+        "expansion1:royal_mint"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tax_collector",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Tax Collectors start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:payday"
+            ]
+          },
+          "text": "Add a Payday to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:savings",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Savings start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_treasury_key"
+            ]
+          },
+          "text": "Unlock the Treasury Key relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:vault_guard",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Vault Guards start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:livia",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:audit",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Audits start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hired_iron",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hired Irons start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:payday",
+        "expansion1:mint_warden",
+        "expansion1:dominion_bank"
+      ]
+    },
+    {
+      "id": "expansion1:champ_hask",
+      "name": "Sergeant Hask Drummond",
+      "card": "expansion1:hask",
+      "region": "Iron Dominion",
+      "homeland": "the Drill Yards",
+      "description": "Hask has the loudest voice in the Iron Dominion. His squads attack together, wheel around and attack again before the enemy has worked out what happened.",
+      "playstyle": "aggro",
+      "themes": [
+        "swarm",
+        "evasion"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_hask",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_drill_book",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:veteran_sergeant",
+        "expansion1:full_muster"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:drill_cadet",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Drill Cadets start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:forced_march"
+            ]
+          },
+          "text": "Add a Forced March to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fall_in",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Fall In!s start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_drill_book"
+            ]
+          },
+          "text": "Unlock the Drill Book relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:double_time_runner",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Double-Time Runners start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hask",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:again_again",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Again! Again!s start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:shock_trooper",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Shock Troopers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "expansion1:forced_march",
+        "expansion1:veteran_sergeant",
+        "expansion1:drill_yard"
+      ]
+    },
+    {
+      "id": "expansion1:champ_ulfra",
+      "name": "Warlord Ulfra Gorehelm",
+      "card": "expansion1:ulfra",
+      "region": "Iron Dominion",
+      "homeland": "the Iron Marches",
+      "description": "Ulfra leads only the strongest. In her warband every soldier is a giant, and every giant makes the next one bigger. She says strength is the only argument that never needs repeating.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_ulfra",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_giants_bracer",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:warband_smith",
+        "expansion1:giants_banquet"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:iron_whelp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Iron Whelps start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:might_makes_right"
+            ]
+          },
+          "text": "Add a Might Makes Right to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:test_of_strength",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Tests of Strength start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_giants_bracer"
+            ]
+          },
+          "text": "Unlock the Giant's Bracer relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:strength_trainer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Strength Trainers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ulfra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:marches_ogre",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Marches Ogres start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:iron_giant",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Iron Giants start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "expansion1:might_makes_right",
+        "expansion1:crushing_blow",
+        "expansion1:warband_smith"
+      ]
+    }
+  ]
+}

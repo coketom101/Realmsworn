@@ -729,6 +729,222 @@
           "outro": "Greywall's market still rings its bell at noon. Every time, a few people stand up, half expecting to march."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_ruska",
+      "name": "The Journey of Ruska Redmane",
+      "champion": "expansion1:champ_ruska",
+      "story": [
+        {
+          "name": "Red Sails",
+          "intro": "Strange sails were seen off {adventure}. Ruska takes the longships out to look.",
+          "outro": "The sails belonged to raiders who raid raiders. Ruska burned them to the waterline."
+        },
+        {
+          "name": "The Gate",
+          "intro": "In {adventure} the enemy holds a gate no raid has broken. Ruska wants it.",
+          "outro": "The gate broke on the third raid. The raiders carved her name into what was left."
+        },
+        {
+          "name": "The Rival Fleet",
+          "intro": "A rival raider claims the Red Shore. Her black sails wait in {adventure}.",
+          "outro": "Ruska rammed the black flagship and took its figurehead home for her own prow."
+        },
+        {
+          "name": "Queen of the Shore",
+          "intro": "The longships gather for one last raid on {adventure}.",
+          "outro": "Every shore of the Reach sends Ruska a share of its silver now. She sends back nothing but her thanks."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_vexa",
+      "name": "The Journey of Domina Vexa Pitcaller",
+      "champion": "expansion1:champ_vexa",
+      "story": [
+        {
+          "name": "Empty Stands",
+          "intro": "Nobody comes to the Bloodsand any more. Vexa hears the fighters went to {adventure}.",
+          "outro": "The fighters had been bought by a rival pit. Vexa bought them back, with interest."
+        },
+        {
+          "name": "The Grand Bout",
+          "intro": "Vexa calls the grandest bout in years, to be fought in {adventure}.",
+          "outro": "The bout ran three days. The crowd has never been louder."
+        },
+        {
+          "name": "The Undefeated",
+          "intro": "An undefeated fighter from the east challenges the Bloodsand in {adventure}.",
+          "outro": "Vexa matched the fighter against her best. The crowd still argues about who won, which is exactly how she likes it."
+        },
+        {
+          "name": "Laurels",
+          "intro": "The city wants to crown its champion in {adventure}. Vexa intends to choose who.",
+          "outro": "Vexa crowned herself. The crowd cheered so loudly the city gates shook."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hrodna",
+      "name": "The Journey of Hrodna Skullbreaker",
+      "champion": "expansion1:champ_hrodna",
+      "story": [
+        {
+          "name": "The Shield Wall",
+          "intro": "A shield wall has stood across the road to {adventure} for a hundred years.",
+          "outro": "It stood for a hundred years and one morning. Hrodna had a late breakfast."
+        },
+        {
+          "name": "Bigger Walls",
+          "intro": "Word comes of a fortress in {adventure} that no army has broken.",
+          "outro": "Hrodna broke the gate, then the wall behind it, then the keep. She kept the gate's hinge as a souvenir."
+        },
+        {
+          "name": "Iron Skin",
+          "intro": "A champion in {adventure} wears armour that has never been dented.",
+          "outro": "Hrodna dented it. Then she dented the champion. She kept the armour as a cooking pot."
+        },
+        {
+          "name": "The Last Wall",
+          "intro": "The Bonepit Hills hold a contest: who can break the oldest wall, in {adventure}.",
+          "outro": "Hrodna won. The judges asked her to stop breaking things now. She did, mostly."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ottavia",
+      "name": "The Journey of Marshal Ottavia Linewright",
+      "champion": "expansion1:champ_ottavia",
+      "story": [
+        {
+          "name": "A Gap in the Line",
+          "intro": "The border line has a gap at {adventure}, and raiders are pouring through.",
+          "outro": "Ottavia closed the gap with nine soldiers and one long afternoon."
+        },
+        {
+          "name": "The Drill",
+          "intro": "New recruits must learn the line. Ottavia marches them to {adventure}.",
+          "outro": "They came back as a line. The ones who didn't learn came back carried by it."
+        },
+        {
+          "name": "The Broken Legion",
+          "intro": "A rival legion in {adventure} fights in loose ranks and laughs at the Ninth.",
+          "outro": "The Ninth held while the rival legion broke on its shields. They stopped laughing."
+        },
+        {
+          "name": "The Last Parade",
+          "intro": "The Ninth Legion parades through {adventure} for its old marshal.",
+          "outro": "Ottavia was offered a quiet villa. She asked for a new legion to drill instead."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_aldric",
+      "name": "The Journey of Ensign Aldric Banneret",
+      "champion": "expansion1:champ_aldric",
+      "story": [
+        {
+          "name": "The Lost Banner",
+          "intro": "The Ninth's old banner was lost at {adventure}. Aldric wants it back.",
+          "outro": "Aldric found it under a dead raider's bed. He carried it home himself, and the legion stood a little taller."
+        },
+        {
+          "name": "Banner Duty",
+          "intro": "Aldric is to carry the banner at the head of the march to {adventure}.",
+          "outro": "The banner never dipped once. The soldiers say it was the proudest day of their lives. It was his too."
+        },
+        {
+          "name": "The Enemy Standard",
+          "intro": "The enemy carries a banner that frightens soldiers, and it flies over {adventure}.",
+          "outro": "Aldric took the enemy banner and folded it neatly. The soldiers say he was more polite than they would have been."
+        },
+        {
+          "name": "Lord Banneret",
+          "intro": "The Dominion wants to give Aldric lands in {adventure}, if he can hold them.",
+          "outro": "He held them, and the first thing he built there was a flagpole."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_livia",
+      "name": "The Journey of Treasurer Livia Coinwright",
+      "champion": "expansion1:champ_livia",
+      "story": [
+        {
+          "name": "Missing Coin",
+          "intro": "The Treasury is three coins short. The trail leads to {adventure}.",
+          "outro": "Livia recovered the three coins and the forty thousand the thief had stolen before them."
+        },
+        {
+          "name": "Tax Season",
+          "intro": "{adventure} has not paid its levy in nine years. Livia goes to collect.",
+          "outro": "They paid, with interest. Livia wrote them a very polite receipt."
+        },
+        {
+          "name": "The Forger",
+          "intro": "Someone is minting false coin with the Dominion stamp in {adventure}.",
+          "outro": "Livia found the forger and the false mint. She melted the coins down and paid him for the metal."
+        },
+        {
+          "name": "The Golden Vault",
+          "intro": "The Dominion's great vault in {adventure} must be opened for a war.",
+          "outro": "Livia opened the vault, paid for the war, and closed the books with one coin to spare."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hask",
+      "name": "The Journey of Sergeant Hask Drummond",
+      "champion": "expansion1:champ_hask",
+      "story": [
+        {
+          "name": "New Recruits",
+          "intro": "A fresh batch of recruits arrives, and the nearest enemy is in {adventure}.",
+          "outro": "The recruits came home as soldiers. Hask says they are still a disgrace, which means he is proud."
+        },
+        {
+          "name": "The Long March",
+          "intro": "Hask must march his squads across {adventure} in three days.",
+          "outro": "They did it in two and a half. Hask made them march the last half day again, for practice."
+        },
+        {
+          "name": "The Lazy Squad",
+          "intro": "A squad in {adventure} has not drilled in a month. Hask has heard.",
+          "outro": "The squad drilled for a week without stopping. Now they are the fastest in the Dominion, and the most tired."
+        },
+        {
+          "name": "Inspection",
+          "intro": "The Iron Dominion's generals will inspect Hask's yard in {adventure}.",
+          "outro": "The generals were so impressed they asked Hask to drill them. He did. They have not recovered."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ulfra",
+      "name": "The Journey of Warlord Ulfra Gorehelm",
+      "champion": "expansion1:champ_ulfra",
+      "story": [
+        {
+          "name": "The Weakest Link",
+          "intro": "Ulfra hears her warband has a weak spot. The test is in {adventure}.",
+          "outro": "There was no weak spot by the end. There were only bigger soldiers."
+        },
+        {
+          "name": "Giants' Muster",
+          "intro": "Every giant of the Iron Marches is called to {adventure}.",
+          "outro": "Ulfra arm-wrestled every one of them. She lost to none and won their loyalty."
+        },
+        {
+          "name": "The Bigger Giant",
+          "intro": "A giant in {adventure} claims to be the strongest in the Marches.",
+          "outro": "The giant was strong. Ulfra was stronger. The giant now carries her banner."
+        },
+        {
+          "name": "The Iron Mountain",
+          "intro": "An army has come to {adventure} to end the warband for good.",
+          "outro": "The army broke on Ulfra's line like water on a mountain. Its general asked to join."
+        }
+      ]
     }
   ]
 }

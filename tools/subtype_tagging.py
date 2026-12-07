@@ -144,6 +144,12 @@ CHAMPION_SUBTYPE = {
     "beyond:champ_takharu": ["vermin"],
 }
 
+# The 63 new champions (2026-12-07): their subtypes live with each kit in tools/champions63/.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import champions63  # noqa: E402
+
+CHAMPION_SUBTYPE.update(champions63.subtype_rows())
+
 # Words in a card's id or name -> subtype. Checked in order; the first two different hits are kept.
 SHARED_WORDS = [
     (r"thistling|shrew|burrow_scout|seedling_sprite|dew_sprite|hedge_wisp", "thistling"),

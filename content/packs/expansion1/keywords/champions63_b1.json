@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:bloodrush",
+      "name": "Bloodrush",
+      "text": "My Bloodrush clause works only once an ally has struck the enemy Nexus this round.",
+      "ai_value": 0.6,
+      "board_fx": "bloodglow"
+    },
+    {
+      "id": "expansion1:spectacle",
+      "name": "Spectacle",
+      "text": "When I kill an enemy, add 1 Crowd and grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.7,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "expansion1:flank",
+      "name": "Flank",
+      "text": "Round Start: Grant the allies beside me +1|+1 this round and add 1 Flank.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "neighbours",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "flanks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "gilded_thin"
+    },
+    {
+      "id": "expansion1:allegiance",
+      "name": "Allegiance",
+      "text": "My Allegiance clause works if you have 3 or more Iron Dominion allies.",
+      "ai_value": 0.5,
+      "board_fx": "gilded"
+    },
+    {
+      "id": "expansion1:levy",
+      "name": "Levy",
+      "text": "Levy cards use the Treasury. While Livia is on your side, the mana you leave unspent goes into it at Round End.",
+      "ai_value": 0.5,
+      "board_fx": "gilded_thin"
+    },
+    {
+      "id": "expansion1:drill",
+      "name": "Drill",
+      "text": "When 3 or more allies attack together, Rally and add 1 Drill (once a round).",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "add_counter",
+              "counter": "drills",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "ai_value": 0.7,
+      "board_fx": "streaks"
+    },
+    {
+      "id": "expansion1:mighty",
+      "name": "Mighty",
+      "text": "Round End: If I have 5 or more Power, add 1 Might.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "might",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "self"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "heat"
+    }
+  ]
+}

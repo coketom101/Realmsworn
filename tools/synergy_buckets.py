@@ -187,6 +187,13 @@ TABLE = {
 }
 
 
+# The 63 new champions (2026-12-07): their rows live with each kit in tools/champions63/.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import champions63  # noqa: E402
+
+TABLE.update(champions63.synergy_rows())
+
+
 # ---------- content loading ----------
 def pack_dirs():
     return [os.path.join(ROOT, "content/base")] + sorted(glob.glob(os.path.join(ROOT, "content/packs/*")))

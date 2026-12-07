@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ruska",
+      "name": "Reaver (starter)",
+      "champion": "expansion1:ruska",
+      "format": "starter",
+      "cards": {
+        "expansion1:ruska": 2,
+        "expansion1:raiders_howl": 2,
+        "expansion1:reaver_whelp": 2,
+        "expansion1:reaver_outrider": 2,
+        "expansion1:bloodied_axemaster": 2,
+        "expansion1:reaver_skald": 2,
+        "expansion1:raid_again": 2,
+        "expansion1:plunder_the_coast": 2,
+        "expansion1:red_tide_scout": 2,
+        "expansion1:blood_oar": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_vexa",
+      "name": "Pitcaller (starter)",
+      "champion": "expansion1:vexa",
+      "format": "starter",
+      "cards": {
+        "expansion1:vexa": 2,
+        "expansion1:pitcallers_verdict": 2,
+        "expansion1:pit_novice": 2,
+        "expansion1:net_and_trident": 2,
+        "expansion1:crowd_favourite": 2,
+        "expansion1:arena_brute": 2,
+        "expansion1:thumbs_down": 2,
+        "expansion1:call_the_bout": 2,
+        "expansion1:sand_runner": 2,
+        "expansion1:blood_and_sand": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_hrodna",
+      "name": "Skullbreaker (starter)",
+      "champion": "expansion1:hrodna",
+      "format": "starter",
+      "cards": {
+        "expansion1:hrodna": 2,
+        "expansion1:skullbreakers_fury": 2,
+        "expansion1:bonepit_brawler": 2,
+        "expansion1:tusked_charger": 2,
+        "expansion1:shield_cracker": 2,
+        "expansion1:bonepit_ogre": 2,
+        "expansion1:heavy_swing": 2,
+        "expansion1:break_the_line": 2,
+        "expansion1:hill_berserker": 2,
+        "expansion1:iron_knuckles": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_ottavia",
+      "name": "Linewright (starter)",
+      "champion": "expansion1:ottavia",
+      "format": "starter",
+      "cards": {
+        "expansion1:ottavia": 2,
+        "expansion1:marshals_order": 2,
+        "expansion1:line_recruit": 2,
+        "expansion1:shieldwall_veteran": 2,
+        "expansion1:standard_bearer": 2,
+        "expansion1:phalanx_captain": 2,
+        "expansion1:anchor_of_the_line": 2,
+        "expansion1:close_ranks": 2,
+        "expansion1:legion_drummer": 2,
+        "expansion1:testudo": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_aldric",
+      "name": "Banneret (starter)",
+      "champion": "expansion1:aldric",
+      "format": "starter",
+      "cards": {
+        "expansion1:aldric": 2,
+        "expansion1:banner_of_the_dominion": 2,
+        "expansion1:citadel_squire": 2,
+        "expansion1:iron_pikeman": 2,
+        "expansion1:dominion_sergeant": 2,
+        "expansion1:loyal_guard": 2,
+        "expansion1:iron_colossus": 2,
+        "expansion1:rally_to_the_banner": 2,
+        "expansion1:dominion_herald": 2,
+        "expansion1:for_the_dominion": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_livia",
+      "name": "Coinwright (starter)",
+      "champion": "expansion1:livia",
+      "format": "starter",
+      "cards": {
+        "expansion1:livia": 2,
+        "expansion1:call_the_debts": 2,
+        "expansion1:tax_collector": 2,
+        "expansion1:vault_guard": 2,
+        "expansion1:dominion_paymaster": 2,
+        "expansion1:hired_iron": 2,
+        "expansion1:audit": 2,
+        "expansion1:savings": 2,
+        "expansion1:counting_clerk": 2,
+        "expansion1:strongbox": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_hask",
+      "name": "Drill Sergeant (starter)",
+      "champion": "expansion1:hask",
+      "format": "starter",
+      "cards": {
+        "expansion1:hask": 2,
+        "expansion1:sergeants_bellow": 2,
+        "expansion1:drill_cadet": 2,
+        "expansion1:double_time_runner": 2,
+        "expansion1:squad_leader": 2,
+        "expansion1:shock_trooper": 2,
+        "expansion1:fall_in": 2,
+        "expansion1:again_again": 2,
+        "expansion1:yard_drummer": 2,
+        "expansion1:at_the_double": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_ulfra",
+      "name": "Gorehelm (starter)",
+      "champion": "expansion1:ulfra",
+      "format": "starter",
+      "cards": {
+        "expansion1:ulfra": 2,
+        "expansion1:gorehelm_roar": 2,
+        "expansion1:iron_whelp": 2,
+        "expansion1:gorehelm_bruiser": 2,
+        "expansion1:strength_trainer": 2,
+        "expansion1:iron_giant": 2,
+        "expansion1:warband_champion": 2,
+        "expansion1:test_of_strength": 2,
+        "expansion1:marches_ogre": 2,
+        "expansion1:iron_feast": 2
+      }
+    }
+  ]
+}

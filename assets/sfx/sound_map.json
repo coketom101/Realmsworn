@@ -1964,6 +1964,85 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:allegiance": {
+   "v": "glass",
+   "root": 82,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:bloodrush": {
+   "v": "drain",
+   "root": 69,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:drill": {
+   "v": "drum",
+   "root": 43,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "expansion1:flank": {
+   "v": "glass",
+   "root": 72,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:levy": {
+   "v": "chime",
+   "root": 68,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:mighty": {
+   "v": "chime",
+   "root": 69,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:spectacle": {
+   "v": "pluck",
+   "root": 81,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "fated": {
    "v": "choir",
    "root": 58,
@@ -2251,6 +2330,17 @@
   },
   "quick_attack": {
    "clip": "kw_whoosh"
+  },
+  "rampage": {
+   "v": "pluck",
+   "root": 70,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
   },
   "reflect": {
    "v": "metal",
@@ -3503,6 +3593,15 @@
     12
    ]
   },
+  "expansion1:aldric": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    2,
+    8,
+    20
+   ]
+  },
   "expansion1:almer": {
    "theme": "thornwild",
    "notes": [
@@ -3584,6 +3683,24 @@
     19
    ]
   },
+  "expansion1:hask": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    8,
+    19,
+    22
+   ]
+  },
+  "expansion1:hrodna": {
+   "theme": "crimson reach",
+   "notes": [
+    8,
+    15,
+    12,
+    17
+   ]
+  },
   "expansion1:juniper": {
    "theme": "gearhaven",
    "notes": [
@@ -3600,6 +3717,15 @@
     12,
     14,
     19
+   ]
+  },
+  "expansion1:livia": {
+   "theme": "iron dominion",
+   "notes": [
+    8,
+    8,
+    15,
+    22
    ]
   },
   "expansion1:nim": {
@@ -3629,6 +3755,15 @@
     12
    ]
   },
+  "expansion1:ottavia": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    7,
+    10,
+    22
+   ]
+  },
   "expansion1:peregrine": {
    "theme": "hollowfen",
    "notes": [
@@ -3645,6 +3780,15 @@
     15,
     21,
     28
+   ]
+  },
+  "expansion1:ruska": {
+   "theme": "crimson reach",
+   "notes": [
+    8,
+    19,
+    17,
+    22
    ]
   },
   "expansion1:sabine": {
@@ -3710,6 +3854,15 @@
     15
    ]
   },
+  "expansion1:ulfra": {
+   "theme": "iron dominion",
+   "notes": [
+    3,
+    12,
+    19,
+    24
+   ]
+  },
   "expansion1:vessa": {
    "theme": "mirelight fens",
    "notes": [
@@ -3717,6 +3870,15 @@
     15,
     15,
     22
+   ]
+  },
+  "expansion1:vexa": {
+   "theme": "crimson reach",
+   "notes": [
+    7,
+    15,
+    14,
+    21
    ]
   },
   "expansion1:wenna": {
@@ -3981,6 +4143,8 @@
   "beyond:wren_3": "beyond:wren",
   "expansion1:agathe_2": "expansion1:agathe",
   "expansion1:agathe_3": "expansion1:agathe",
+  "expansion1:aldric_2": "expansion1:aldric",
+  "expansion1:aldric_3": "expansion1:aldric",
   "expansion1:almer_2": "expansion1:almer",
   "expansion1:almer_3": "expansion1:almer",
   "expansion1:brannoc_2": "expansion1:brannoc",
@@ -4001,20 +4165,30 @@
   "expansion1:gilda_3": "expansion1:gilda",
   "expansion1:hallam_2": "expansion1:hallam",
   "expansion1:hallam_3": "expansion1:hallam",
+  "expansion1:hask_2": "expansion1:hask",
+  "expansion1:hask_3": "expansion1:hask",
+  "expansion1:hrodna_2": "expansion1:hrodna",
+  "expansion1:hrodna_3": "expansion1:hrodna",
   "expansion1:juniper_2": "expansion1:juniper",
   "expansion1:juniper_3": "expansion1:juniper",
   "expansion1:kesh_2": "expansion1:kesh",
   "expansion1:kesh_3": "expansion1:kesh",
+  "expansion1:livia_2": "expansion1:livia",
+  "expansion1:livia_3": "expansion1:livia",
   "expansion1:nim_2": "expansion1:nim",
   "expansion1:nim_3": "expansion1:nim",
   "expansion1:oriel_2": "expansion1:oriel",
   "expansion1:oriel_3": "expansion1:oriel",
   "expansion1:orrin_2": "expansion1:orrin",
   "expansion1:orrin_3": "expansion1:orrin",
+  "expansion1:ottavia_2": "expansion1:ottavia",
+  "expansion1:ottavia_3": "expansion1:ottavia",
   "expansion1:peregrine_2": "expansion1:peregrine",
   "expansion1:peregrine_3": "expansion1:peregrine",
   "expansion1:quenna_2": "expansion1:quenna",
   "expansion1:quenna_3": "expansion1:quenna",
+  "expansion1:ruska_2": "expansion1:ruska",
+  "expansion1:ruska_3": "expansion1:ruska",
   "expansion1:sabine_2": "expansion1:sabine",
   "expansion1:sabine_3": "expansion1:sabine",
   "expansion1:seren_2": "expansion1:seren",
@@ -4027,8 +4201,12 @@
   "expansion1:tansy_3": "expansion1:tansy",
   "expansion1:tessaly_2": "expansion1:tessaly",
   "expansion1:tessaly_3": "expansion1:tessaly",
+  "expansion1:ulfra_2": "expansion1:ulfra",
+  "expansion1:ulfra_3": "expansion1:ulfra",
   "expansion1:vessa_2": "expansion1:vessa",
   "expansion1:vessa_3": "expansion1:vessa",
+  "expansion1:vexa_2": "expansion1:vexa",
+  "expansion1:vexa_3": "expansion1:vexa",
   "expansion1:wenna_2": "expansion1:wenna",
   "expansion1:wenna_3": "expansion1:wenna",
   "expansion1:wynn_2": "expansion1:wynn",

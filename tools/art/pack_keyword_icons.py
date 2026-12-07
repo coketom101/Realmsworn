@@ -115,6 +115,12 @@ PACK_GLYPHS = {
     "beyond:clone": "two identical silhouettes, the second dotted",
 }
 
+# The 63 new champions (2026-12-07): their keyword symbols live with each kit in tools/champions63/.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import champions63  # noqa: E402
+
+PACK_GLYPHS.update(champions63.keyword_glyphs())
+
 
 def pack_keywords():
     """Every keyword of the bundled packs: [(full id, name, pack)] in file order."""

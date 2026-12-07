@@ -1583,6 +1583,258 @@
           "at_least": 4
         }
       ]
+    },
+    {
+      "id": "expansion1:item_raiders_horn",
+      "name": "Raider's Horn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I strike the enemy Nexus: Grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ruska"
+      ]
+    },
+    {
+      "id": "expansion1:item_crowd_ribbon",
+      "name": "Crowd Ribbon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "Challenger. When I kill an enemy: Add 1 Crowd.",
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_vexa"
+      ]
+    },
+    {
+      "id": "expansion1:item_cracked_skull_helm",
+      "name": "Cracked Skull Helm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0 and Rampage.",
+      "power": 1,
+      "keywords": [
+        "rampage"
+      ],
+      "champions": [
+        "expansion1:champ_hrodna"
+      ]
+    },
+    {
+      "id": "expansion1:item_locked_shield",
+      "name": "Locked Shield",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Grant the allies beside me +0|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "neighbours",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ottavia"
+      ]
+    },
+    {
+      "id": "expansion1:item_ensigns_pennant",
+      "name": "Ensign's Pennant",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: If you have 3+ Iron Dominion allies, grant your other allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "region_count": "Iron Dominion"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_aldric"
+      ]
+    },
+    {
+      "id": "expansion1:item_coin_purse",
+      "name": "Coin Purse",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Add 2 to the Treasury.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "banked",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_livia"
+      ]
+    },
+    {
+      "id": "expansion1:item_marching_boots",
+      "name": "Marching Boots",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: If 3 or more allies attack, grant me +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_hask"
+      ]
+    },
+    {
+      "id": "expansion1:item_iron_bracer",
+      "name": "Iron Bracer",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+0. When summoned: Add 1 Might. If I have 5+ Power, grant me +0|+2.",
+      "power": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "might",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "self"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ulfra"
+      ]
     }
   ]
 }

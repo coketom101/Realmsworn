@@ -6,7 +6,7 @@
       "name": "Sol Gallagher",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -423,7 +423,7 @@
       "name": "Wisecrack Bouncer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [
         "hellbreak:flourish"

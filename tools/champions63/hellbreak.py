@@ -99,7 +99,7 @@ ch = B.champion("sol", "Sol Gallagher", "Grinning Hunter", HB, "a fold-out bed a
                 "most of them, and walks out of each one with something new to swing. Every demon he drops leaves a "
                 "weapon behind, and Sol never says no to a new toy.",
                 "aggro", ["equipment", "growth"], "beginner", ["equipment", "assault"], "hunter", "blade")
-B.form("sol", "Sol Gallagher", 3, 3, 4, [FL],
+B.form("sol", "Sol Gallagher", 3, 4, 4, [FL],
        "When summoned: Conjure a Hellforged Arm. Level up: You have 3 Flair.",
        [ab("on_summon", conjure_arm())],
        "a lanky grinning young demon hunter with messy dark-brown curls and a cropped olive bomber jacket with orange "
@@ -145,7 +145,7 @@ B.champion_spell("hell_of_a_show", "Hell of a Show", 3, "slow",
                  [conjure_arm(), op("equip_from_hand", target="strongest_ally", subtype="arm")],
                  "the grinning hunter catching a glowing weapon tossed from nowhere mid-leap")
 # support (8)
-B.unit("wisecrack_bouncer", "Wisecrack Bouncer", 2, 2, 3, [FL], "When summoned: Gain 1 Flair.",
+B.unit("wisecrack_bouncer", "Wisecrack Bouncer", 2, 3, 3, [FL], "When summoned: Gain 1 Flair.",
        [ab("on_summon", flair())], "common", "a huge bouncer in a tight suit cracking a joke at a club door",
        subtypes=HUNTER, support=True)
 B.unit("pawnshop_keeper", "Pawnshop Keeper", 3, 2, 4, [], "When summoned: Conjure a Hellforged Arm.",
@@ -168,9 +168,9 @@ B.spell("one_more_round", "One More Round", 4, "slow", "Rally. Grant your equipp
         [rally(), perm("all_equipped_allies", 1, 1)], "rare",
         "three hunters walking back out of a bar into the rain, weapons over their shoulders", support=True)
 ch.deck = {X + "sol": 2, X + "hell_of_a_show": 2, X + "grin_machete": 2, X + "chainbreaker_crowbar": 2,
-           X + "back_alley_hunter": 2, X + "hunter_for_hire": 2, X + "dazzle_em": 2, X + "pick_of_the_pile": 2,
+           X + "back_alley_hunter": 2, X + "hunter_for_hire": 2, X + "dazzle_em": 2, X + "night_shift_hunter": 2,
            X + "wisecrack_bouncer": 2, X + "pawnshop_keeper": 2}
-ch.reward_cards = [X + "hellmouth_shotgun", X + "blackfire_axe"]
+ch.reward_cards = [X + "hellmouth_shotgun", X + "blackfire_axe", X + "pick_of_the_pile"]
 ch.stars = {
     1: S("Opening Act", "Game Start: Gain 1 Flair. When an ally kills a unit, gain 1 Flair.",
          gs(flair()), ab("ally_kills", flair())),

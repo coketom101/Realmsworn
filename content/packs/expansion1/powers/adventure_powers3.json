@@ -776,24 +776,26 @@
     "base:syn_removal",
     "base:syn_empower"
    ],
-   "text": "Round Start: Your strongest ally casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
+   "text": "Round Start: Your strongest ally casts a Reflection onto the enemy's board. When one shatters, grant your allies +1|+1.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "small_reflections",
-       "amount": 1
-      }
-     ]
-    },
     {
      "trigger": "round_start",
      "effects": [
       {
        "op": "reflect",
        "target": "strongest_ally"
+      }
+     ]
+    },
+    {
+     "trigger": "reflection_shatters",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -1486,18 +1488,8 @@
     "base:syn_removal",
     "base:syn_empower"
    ],
-   "text": "When you summon an ally, it casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
+   "text": "When you summon an ally, it casts a Reflection onto the enemy's board.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "small_reflections",
-       "amount": 1
-      }
-     ]
-    },
     {
      "trigger": "ally_summoned",
      "effects": [

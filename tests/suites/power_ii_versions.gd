@@ -21,7 +21,13 @@ func test_ii_version_is_stronger_and_named():
 
 func test_held_power_is_offered_as_ii_and_replaces_it():
 	var run = _run()
-	var base = "base:power_thousand_banners"
+	# A power this run is offered, whose II changes something (legendaries are rare outside boss rewards).
+	var base = ""
+	for i in range(50):
+		for id in run._roll_choices("power", 3, ""):
+			if base == "" and run.power_ii(id) != "" and str(db.powers[id].get("rarity", "")) != "legendary":
+				base = id
+	check(base != "", "an offered power with a II version")
 	run.state["powers"].append(base)
 	var ii = run.power_ii(base)
 	check(run.why_no_power(base) == "already held", "the base power is held")

@@ -7396,13 +7396,14 @@ func test_powers2_after_win_and_stacked_combat_copies():
 	run.finish_combat(0, run.state["nexus"])
 	check(run.state["gold"] == gold + 10 + 16, "two Coin Purses: +8 gold each after a win (plus the node's 10)")
 	# Two copies of a power fire twice (each copy keeps its own use limits).
-	var one = make_game(["base:power_leaking_satchel"])
-	var two = make_game(["base:power_leaking_satchel", "base:power_leaking_satchel"])
-	var d1 = one.players[1]["deck"].size()
-	var d2 = two.players[1]["deck"].size()
+	var one = make_game(["base:power_sundial_of_ruin"])
+	var two = make_game(["base:power_sundial_of_ruin", "base:power_sundial_of_ruin"])
+	var n1 = one.players[1]["nexus"]
+	var n2 = two.players[1]["nexus"]
 	end_round(one)
 	end_round(two)
-	check(d1 - one.players[1]["deck"].size() + 1 == d2 - two.players[1]["deck"].size(), "a stacked power fires once per copy")
+	var lost1 = n1 - one.players[1]["nexus"]
+	check(lost1 > 0 and n2 - two.players[1]["nexus"] == 2 * lost1, "a stacked power fires once per copy")
 	completed = true
 
 func test_powers2_every_power_plays_a_battle():

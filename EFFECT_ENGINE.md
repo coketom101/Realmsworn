@@ -292,7 +292,7 @@ the other side's "enemies" rule. Rules (vocabulary.gd KEYWORD_RULES): impact.dam
 gloom.power / threshold / spell_damage, tough.amount, fury.power / health, lifesteal.extra, regeneration.grow,
 overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage, ephemeral.power, barrier.power,
 `<any stacking keyword>.stacks` (each time stacks are added, n more), and spells.damage (your spells' damage and
-drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.
+drain; spells run with ctx "spell"), spells.double (your spell damage x2 after spells.damage), buffs.stay (your allies' round buffs and non-harmful round keywords become permanent), nexus.shield (adds n Heart Shield to the Nexus, players[p].heart_shield) and nexus.tough (the Nexus takes n less from every hit, Combat.damage_nexus). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.
 
 ## Star power words (overhaul Phase 2, 2026-12-06, tools/star_rewrite.py)
 - Keyword rules `frostbite.shatter` (a Frostbitten unit that is dealt any damage dies; Combat.damage_unit) and

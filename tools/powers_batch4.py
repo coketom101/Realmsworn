@@ -68,68 +68,68 @@ def chance(pct):
 # DIRECTION 3: STANDING RULES (29)
 # =====================================================================================================================
 add("keen_edges", "Keen Edges", "epic", "assault", ["assault", "bulwark"],
-    "Your units have +1|+1.",
+    "Your units have Everywhere +1|+1.",
     gs(every(1, 1)), "a whetstone and a fan of freshly honed blades on a leather roll")
 add("vanguard_drill", "Vanguard Drill", "rare", "swarm", ["swarm", "assault"],
     "Your allies that cost 2 or less arrive with Quick Attack.",
     [arrive([kw(EV, "quick_attack")], [cost_at_most(2)])], "a young recruit's spear lunging forward, motion trails")
 add("overrun_doctrine", "Overrun Doctrine", "rare", "giants", ["giants", "assault"],
-    "Your Overwhelm units have +2|+0.",
+    "Your Overwhelm units have Everywhere +2|+0.",
     gs(every(2, 0, with_keyword="overwhelm")), "a battering ram crashing through a splintered palisade",
     **needs("overwhelm"))
 add("mist_mantle", "Mist Mantle", "rare", "evasion", ["evasion"],
-    "Your Elusive units have +1|+1.",
+    "Your Elusive units have Everywhere +1|+1.",
     gs(every(1, 1, with_keyword="elusive")), "a grey hooded cloak dissolving into fog at its hem", **needs("elusive"))
 add("stone_skin", "Stone Skin", "rare", "bulwark", ["bulwark"],
-    "Your Tough units have +0|+2.",
+    "Your Tough units have Everywhere +0|+2.",
     gs(every(0, 2, with_keyword="tough")), "a forearm turning to granite, cracks glowing faintly", **needs("tough"))
 add("duelists_code", "Duelist's Code", "rare", "assault", ["assault", "removal"],
-    "Your Challenger units have +2|+0.",
+    "Your Challenger units have Everywhere +2|+0.",
     gs(every(2, 0, with_keyword="challenger")), "a thrown gauntlet lying in a dueling circle of chalk",
     **needs("challenger"))
 add("crimson_thirst", "Crimson Thirst", "rare", "healing", ["healing", "assault"],
-    "Your Lifesteal units have +1|+1.",
+    "Your Lifesteal units have Everywhere +1|+1.",
     gs(every(1, 1, with_keyword="lifesteal")), "a goblet of dark red wine glowing from within", **needs("lifesteal"))
 add("dread_banner", "Dread Banner", "rare", "assault", ["assault"],
-    "Your Fearsome units have +1|+1.",
+    "Your Fearsome units have Everywhere +1|+1.",
     gs(every(1, 1, with_keyword="fearsome")), "a tattered black banner with a screaming skull sigil",
     **needs("fearsome"))
 add("evergreen_law", "Evergreen Law", "rare", "healing", ["healing", "bulwark"],
-    "Your Regeneration units have +0|+3.",
+    "Your Regeneration units have Everywhere +0|+3.",
     gs(every(0, 3, with_keyword="regeneration")), "a living oak shield sprouting fresh green leaves",
     **needs("regeneration"))
 add("runic_lattice", "Runic Lattice", "rare", "spells", ["spells", "evasion"],
-    "Your SpellShield units have +2|+0.",
+    "Your SpellShield units have Everywhere +2|+0.",
     gs(every(2, 0, with_keyword="spellshield")), "a lattice of floating blue runes around an empty space",
     **needs("spellshield"))
 add("first_blood_drill", "First-Blood Drill", "rare", "assault", ["assault"],
-    "Your Quick Attack units have +1|+1.",
+    "Your Quick Attack units have Everywhere +1|+1.",
     gs(every(1, 1, with_keyword="quick_attack")), "a sprinter's sandal kicking up sand at a starting line",
     **needs("quick_attack"))
 add("pathfinders_law", "Pathfinder's Law", "common", "assault", ["assault", "swarm"],
-    "Your Scout units have +1|+1.",
+    "Your Scout units have Everywhere +1|+1.",
     gs(every(1, 1, with_keyword="scout")), "a ranger's compass and a trail map pinned with arrows", **needs("scout"))
 add("royal_bodyguard", "Royal Bodyguard", "epic", "bulwark", ["bulwark", "empower"],
-    "Your champions have Tough.",
+    "Your champions have Everywhere Tough.",
     gs(every_kw("tough", CHAMPS)), "a heavy tower shield bearing a crown, set before a throne")
 add("iron_tide", "Iron Tide", "epic", "assault", ["assault", "giants"],
-    "Your Overwhelm units also have Quick Attack.",
+    "Your Overwhelm units also have Everywhere Quick Attack.",
     gs(every_kw("quick_attack", with_keyword="overwhelm")), "a wave of armoured cavalry breaking over a hill",
     **needs("overwhelm"))
 add("shadow_feast", "Shadow Feast", "epic", "evasion", ["evasion", "healing"],
-    "Your Elusive units also have Lifesteal.",
+    "Your Elusive units also have Everywhere Lifesteal.",
     gs(every_kw("lifesteal", with_keyword="elusive")), "a shadowy hand drawing a red thread from a candle flame",
     **needs("elusive"))
 add("living_bastion", "Living Bastion", "epic", "bulwark", ["bulwark", "healing"],
-    "Your Tough units also have Regeneration.",
+    "Your Tough units also have Everywhere Regeneration.",
     gs(every_kw("regeneration", with_keyword="tough")), "a mossy stone wall knitting its own cracks with vines",
     **needs("tough"))
 add("hunters_creed", "Hunter's Creed", "epic", "assault", ["assault", "removal"],
-    "Your Challenger units also have Overwhelm.",
+    "Your Challenger units also have Everywhere Overwhelm.",
     gs(every_kw("overwhelm", with_keyword="challenger")), "a hunting horn hung on a stag's antler",
     **needs("challenger"))
 add("terror_charge", "Terror Charge", "epic", "assault", ["assault"],
-    "Your Fearsome units also have Overwhelm.",
+    "Your Fearsome units also have Everywhere Overwhelm.",
     gs(every_kw("overwhelm", with_keyword="fearsome")), "a nightmare horse rearing with smoke for a mane",
     **needs("fearsome"))
 add("glass_winter", "Glass Winter", "epic", "frostbite", ["lockdown", "removal"],
@@ -149,7 +149,7 @@ add("small_wonders", "Small Wonders", "rare", "swarm", ["swarm"],
     "Your allies that cost 1 arrive with +2|+2.",
     [arrive([perm(EV, 2, 2)], [cost_at_most(1)])], "a tiny squire holding a huge glowing sword")
 add("chosen_ones", "Chosen Ones", "epic", "empower", ["empower"],
-    "Your champions have +2|+2.",
+    "Your champions have Everywhere +2|+2.",
     gs(perm(CHAMPS, 2, 2, everywhere=True)), "a laurel crown floating above a pedestal in a beam of light")
 add("underdog_spirit", "Underdog Spirit", "rare", "swarm", ["swarm", "empower"],
     "Your allies with 1 or less Power arrive with +2|+0.",
@@ -158,14 +158,14 @@ add("titans_footing", "Titan's Footing", "epic", "giants", ["giants", "bulwark"]
     "Your allies that cost 5 or more arrive with Tough and +1|+1.",
     [arrive([kw(EV, "tough"), perm(EV, 1, 1)], [cost_at_least(5)])], "a giant's stone sandal planted on a mountain")
 add("aegis_and_anvil", "Aegis and Anvil", "epic", "bulwark", ["bulwark"],
-    "Your Barrier units also have Tough.",
+    "Your Barrier units also have Everywhere Tough.",
     gs(every_kw("tough", with_keyword="barrier")), "a shining shield resting against a blacksmith's anvil",
     **needs("barrier"))
 add("shepherds_law", "Shepherd's Law", "rare", "bulwark", ["bulwark", "swarm"],
-    "Your Support units have +1|+2.",
+    "Your Support units have Everywhere +1|+2.",
     gs(every(1, 2, with_keyword="support")), "a shepherd's crook leaning on a mossy gate", **needs("support"))
 add("final_words", "Final Words", "rare", "death", ["death"],
-    "Your Last Breath units have +1|+1.",
+    "Your Last Breath units have Everywhere +1|+1.",
     gs(every(1, 1, with_keyword="last_breath")), "a quill writing a last letter by a guttering candle",
     **needs("last_breath"))
 

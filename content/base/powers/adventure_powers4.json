@@ -11,7 +11,7 @@
     "base:syn_assault",
     "base:syn_bulwark"
    ],
-   "text": "Your units have +1|+1.",
+   "text": "Your units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -74,7 +74,7 @@
     "base:syn_giants",
     "base:syn_assault"
    ],
-   "text": "Your Overwhelm units have +2|+0.",
+   "text": "Your Overwhelm units have Everywhere +2|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -112,7 +112,7 @@
    "synergies": [
     "base:syn_evasion"
    ],
-   "text": "Your Elusive units have +1|+1.",
+   "text": "Your Elusive units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -150,7 +150,7 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "Your Tough units have +0|+2.",
+   "text": "Your Tough units have Everywhere +0|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -189,7 +189,7 @@
     "base:syn_assault",
     "base:syn_removal"
    ],
-   "text": "Your Challenger units have +2|+0.",
+   "text": "Your Challenger units have Everywhere +2|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -228,7 +228,7 @@
     "base:syn_healing",
     "base:syn_assault"
    ],
-   "text": "Your Lifesteal units have +1|+1.",
+   "text": "Your Lifesteal units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -266,7 +266,7 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Your Fearsome units have +1|+1.",
+   "text": "Your Fearsome units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -305,7 +305,7 @@
     "base:syn_healing",
     "base:syn_bulwark"
    ],
-   "text": "Your Regeneration units have +0|+3.",
+   "text": "Your Regeneration units have Everywhere +0|+3.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -344,7 +344,7 @@
     "base:syn_spells",
     "base:syn_evasion"
    ],
-   "text": "Your SpellShield units have +2|+0.",
+   "text": "Your SpellShield units have Everywhere +2|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -382,7 +382,7 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Your Quick Attack units have +1|+1.",
+   "text": "Your Quick Attack units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -421,7 +421,7 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "Your Scout units have +1|+1.",
+   "text": "Your Scout units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -460,7 +460,7 @@
     "base:syn_bulwark",
     "base:syn_empower"
    ],
-   "text": "Your champions have Tough.",
+   "text": "Your champions have Everywhere Tough.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -486,7 +486,7 @@
     "base:syn_assault",
     "base:syn_giants"
    ],
-   "text": "Your Overwhelm units also have Quick Attack.",
+   "text": "Your Overwhelm units also have Everywhere Quick Attack.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -524,7 +524,7 @@
     "base:syn_evasion",
     "base:syn_healing"
    ],
-   "text": "Your Elusive units also have Lifesteal.",
+   "text": "Your Elusive units also have Everywhere Lifesteal.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -562,7 +562,7 @@
     "base:syn_bulwark",
     "base:syn_healing"
    ],
-   "text": "Your Tough units also have Regeneration.",
+   "text": "Your Tough units also have Everywhere Regeneration.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -600,7 +600,7 @@
     "base:syn_assault",
     "base:syn_removal"
    ],
-   "text": "Your Challenger units also have Overwhelm.",
+   "text": "Your Challenger units also have Everywhere Overwhelm.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -637,7 +637,7 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Your Fearsome units also have Overwhelm.",
+   "text": "Your Fearsome units also have Everywhere Overwhelm.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -871,7 +871,7 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Your champions have +2|+2.",
+   "text": "Your champions have Everywhere +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -977,7 +977,7 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "Your Barrier units also have Tough.",
+   "text": "Your Barrier units also have Everywhere Tough.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1015,7 +1015,7 @@
     "base:syn_bulwark",
     "base:syn_swarm"
    ],
-   "text": "Your Support units have +1|+2.",
+   "text": "Your Support units have Everywhere +1|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1053,7 +1053,7 @@
    "synergies": [
     "base:syn_death"
    ],
-   "text": "Your Last Breath units have +1|+1.",
+   "text": "Your Last Breath units have Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",

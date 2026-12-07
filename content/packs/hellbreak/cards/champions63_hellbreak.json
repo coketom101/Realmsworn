@@ -1,0 +1,3563 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "hellbreak:sol",
+      "name": "Sol Gallagher",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "equipment",
+              "subtype": "arm"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a Hellforged Arm. Level up: You have 4 Flair.",
+      "level_up": {
+        "counter": "flair",
+        "at_least": 4,
+        "into": "hellbreak:sol_2"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:sol_2",
+      "name": "Sol, Brimstone Grin",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:flourish",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "equipment",
+              "subtype": "arm"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:arm",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I kill a unit: Conjure a Hellforged Arm. Round Start: Your Arms in hand cost 1 less. Level up: You have 10 Flair.",
+      "level_up": {
+        "counter": "flair",
+        "at_least": 10,
+        "into": "hellbreak:sol_3"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:sol_3",
+      "name": "Sol, the Hellbloom",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:flourish",
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "equipment",
+              "subtype": "arm"
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:arm",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I kill a unit: Conjure a Hellforged Arm and Rally (once a round). Round Start: Your Arms in hand cost 1 less.",
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:grin_machete",
+      "name": "Grin Machete",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged",
+        "quick_attack"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hellmouth_shotgun",
+      "name": "Hellmouth Shotgun",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 2 to the strongest enemy.",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:chainbreaker_crowbar",
+      "name": "Chainbreaker Crowbar",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged",
+        "challenger"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:back_alley_hunter",
+      "name": "Back-Alley Hunter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "arm",
+                "in": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have an Arm in hand, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hunter_for_hire",
+      "name": "Hunter for Hire",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "equipment",
+              "subtype": "arm"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a Hellforged Arm.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:dazzle_em",
+      "name": "Dazzle 'Em",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "flair",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an equipped ally +2|+0 and Quick Attack this round. Gain 1 Flair.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:pick_of_the_pile",
+      "name": "Pick of the Pile",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "equipment",
+          "subtype": "arm"
+        }
+      ],
+      "text": "Conjure a Hellforged Arm.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:blackfire_axe",
+      "name": "Blackfire Axe",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged",
+        "overwhelm"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hell_of_a_show",
+      "name": "Hell of a Show",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "equipment",
+          "subtype": "arm"
+        },
+        {
+          "op": "equip_from_hand",
+          "target": "strongest_ally",
+          "subtype": "arm"
+        }
+      ],
+      "text": "Conjure a Hellforged Arm, then equip your strongest ally with the costliest Arm in your hand for free.",
+      "champion_spell_of": "hellbreak:sol",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:wisecrack_bouncer",
+      "name": "Wisecrack Bouncer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 Flair.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:pawnshop_keeper",
+      "name": "Pawnshop Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "equipment",
+              "subtype": "arm"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a Hellforged Arm.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:lucky_break",
+      "name": "Lucky Break",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "flair",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an equipped ally +1|+1. Gain 1 Flair.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:night_shift_hunter",
+      "name": "Night Shift Hunter",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "hellbreak:flourish",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:late_rent",
+      "name": "Late Rent",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "flair",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy. Gain 1 Flair.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:tyre_iron",
+      "name": "Hellforged Tyre Iron",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Gain 1 Flair.",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:diner_regular",
+      "name": "Diner Regular",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:one_more_round",
+      "name": "One More Round",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "rally"
+        },
+        {
+          "op": "buff",
+          "target": "all_equipped_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Rally. Grant your equipped allies +1|+1.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_sol",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ambrose",
+      "name": "Ambrose Holt",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you Foresee, gain 1 Hour. Level up: You have 5 Hour.",
+      "level_up": {
+        "counter": "hour",
+        "at_least": 5,
+        "into": "hellbreak:ambrose_2"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ambrose_2",
+      "name": "Ambrose, Glass Halo",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:foretold",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:severance",
+              "fleeting": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hour"
+              },
+              "op": ">=",
+              "right": 10
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 1. If you have 10+ Hour, create a Fleeting Severance. When you Foresee, gain 1 Hour. Level up: You have 12 Hour.",
+      "level_up": {
+        "counter": "hour",
+        "at_least": 12,
+        "into": "hellbreak:ambrose_3"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ambrose_3",
+      "name": "Ambrose, the Last Hour",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:foretold",
+        "challenger",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:severance",
+              "fleeting": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hour"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 2. If you have 8+ Hour, create a Fleeting Severance. When you Foresee, gain 1 Hour.",
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:severance",
+      "name": "Severance",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "counter": "hour"
+          }
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": {
+            "counter": "hour"
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "hour",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hour"
+              },
+              -1
+            ]
+          }
+        }
+      ],
+      "text": "Deal damage equal to your Hour to every enemy and the enemy Nexus. Your Hour goes back to 0.",
+      "region": "The Hellbreak",
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ink_moth_swarm",
+      "name": "Ink Moth Swarm",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:foretold",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:chainbound_hound",
+      "name": "Chainbound Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hellbreak:foretold",
+        "challenger"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bell_iron_sentinel",
+      "name": "Bell-Iron Sentinel",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 1 Hour.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:patient_duelist",
+      "name": "Patient Duelist",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:read_the_clockwork",
+      "name": "Read the Clockwork",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Foresee 2. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:measured_cut",
+      "name": "Measured Cut",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "hour",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy. Gain 1 Hour.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:stopped_clock",
+      "name": "Stopped Clock",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 1. Gain 1 Hour.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:counting_the_seconds",
+      "name": "Counting the Seconds",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "hour",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "hellbreak:ink_moth_swarm"
+        }
+      ],
+      "text": "Foresee 2. Gain 2 Hour. Summon an Ink Moth Swarm.",
+      "champion_spell_of": "hellbreak:ambrose",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:grave_moth",
+      "name": "Grave Moth",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:foretold",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:leash_hound",
+      "name": "Leash Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:plan_ahead",
+      "name": "Plan Ahead",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hour",
+          "amount": 1
+        }
+      ],
+      "text": "Foresee 3. Draw 1. Gain 1 Hour.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:tolling_warden",
+      "name": "Tolling Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 2 Hour.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:cold_precision",
+      "name": "Cold Precision",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "foresee",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy. Foresee 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:clockwork_shade",
+      "name": "Clockwork Shade",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 Hour.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:final_reckoning",
+      "name": "Final Reckoning",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "hour",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to all enemies. Gain 2 Hour.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:silent_second",
+      "name": "Silent Second",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_ambrose",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:teo",
+      "name": "Teo Brannick",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 3 times.",
+      "level_up": {
+        "counter": "equip_swaps",
+        "at_least": 3,
+        "into": "hellbreak:teo_2"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:teo_2",
+      "name": "Teo, Wraith-Arm",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": {
+                "min": [
+                  {
+                    "counter": "flair"
+                  },
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. Level up: You've swapped equipment 7 times.",
+      "level_up": {
+        "counter": "equip_swaps",
+        "at_least": 7,
+        "into": "hellbreak:teo_3"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:teo_3",
+      "name": "Teo, Four-Armed Fury",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:hotblood",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": {
+                "counter": "flair"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I'm equipped, gain 1 Flair and draw 1 (once a round). When I attack: Kill each enemy with Health at most your Flair.",
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hook_rig",
+      "name": "Hook Rig",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Stun the weakest enemy.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:spark_rig",
+      "name": "Spark Rig",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 2 to the strongest enemy.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ward_rig",
+      "name": "Ward Rig",
+      "type": "equipment",
+      "cost": 1,
+      "power": 0,
+      "health": 2,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Grant my wielder Barrier this round.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:piston_rig",
+      "name": "Piston Rig",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Draw 1.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hot_swap",
+      "name": "Hot Swap",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "equip_from_hand",
+          "target": "chosen",
+          "subtype": "rig"
+        },
+        {
+          "op": "add_counter",
+          "counter": "flair",
+          "amount": 1
+        }
+      ],
+      "text": "An equipped ally swaps its Rig for the costliest other Rig in your hand, for free. Gain 1 Flair.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:garage_tinkerer",
+      "name": "Garage Tinkerer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:hook_rig"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hook Rig in hand.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:scrap_brawler",
+      "name": "Scrap Brawler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I'm equipped: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:wraith_grip",
+      "name": "Wraith Grip",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              2,
+              {
+                "counter": "flair"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "flair",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 plus your Flair to an enemy. Gain 1 Flair.",
+      "champion_spell_of": "hellbreak:teo",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:parts_runner",
+      "name": "Parts Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "rig"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Rig.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:drill_rig",
+      "name": "Drill Rig",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 1 to the weakest enemy.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:quick_release",
+      "name": "Quick Release",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "unequip",
+          "target": "chosen",
+          "into": "hand"
+        },
+        {
+          "op": "add_counter",
+          "counter": "flair",
+          "amount": 1
+        }
+      ],
+      "text": "Return an ally's equipment to your hand. Gain 1 Flair.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:junkyard_mechanic",
+      "name": "Junkyard Mechanic",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it +1|+0.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:torch_rig",
+      "name": "Torch Rig",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 1 to all enemies.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hotheaded_rookie",
+      "name": "Hotheaded Rookie",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:spare_parts_bin",
+      "name": "Spare Parts Bin",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "create",
+          "card": "hellbreak:spark_rig"
+        },
+        {
+          "op": "create",
+          "card": "hellbreak:ward_rig"
+        }
+      ],
+      "text": "Create a Spark Rig and a Ward Rig in hand.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rig_crew_boss",
+      "name": "Rig Crew Boss",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I'm equipped, draw 1.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_teo",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bridget",
+      "name": "Bridget Kane",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "guns_equipped",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gun"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip a gun, deal 1 to the strongest enemy. Level up: You've equipped 3 guns.",
+      "level_up": {
+        "counter": "guns_equipped",
+        "at_least": 3,
+        "into": "hellbreak:bridget_2"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bridget_2",
+      "name": "Bridget, Fully Loaded",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "guns_equipped",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gun"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:twinbore_pistols",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "When you equip a gun, deal 2 to the strongest enemy. Round Start: Create a Fleeting Twinbore Pistols in hand. Level up: You've equipped 7 guns.",
+      "level_up": {
+        "counter": "guns_equipped",
+        "at_least": 7,
+        "into": "hellbreak:bridget_3"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bridget_3",
+      "name": "Bridget, Hellbound Arsenal",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:sharpshot",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "guns_equipped",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gun"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:twinbore_pistols",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "When you equip a gun, deal 2 to the strongest enemy and 1 to all other enemies. Round Start: Create a Fleeting Twinbore Pistols in hand.",
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:twinbore_pistols",
+      "name": "Twinbore Pistols",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:sharpshot"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rattle_gun",
+      "name": "Rattle Gun",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 3,
+              "effects": [
+                {
+                  "op": "damage",
+                  "target": "random_enemy",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When my wielder attacks, deal 1 to 3 random enemies.",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:scattergun",
+      "name": "Scattergun",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 2 to the weakest enemy and 1 to all others.",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:grudge_launcher",
+      "name": "Grudge Launcher",
+      "type": "equipment",
+      "cost": 5,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 5
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 5 to the strongest enemy and 2 to the enemy Nexus.",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rooftop_spotter",
+      "name": "Rooftop Spotter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:shell_caster",
+      "name": "Shell Caster",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:twinbore_pistols"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Twinbore Pistols in hand.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:covering_fire",
+      "name": "Covering Fire",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "text": "Deal 1 to all enemies. Grant an ally +0|+2 this round.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:lock_and_load",
+      "name": "Lock and Load",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "equip_from_hand",
+          "target": "strongest_ally",
+          "subtype": "gun"
+        },
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 2
+        }
+      ],
+      "text": "Equip your strongest ally with the costliest gun in your hand for free. Deal 2 to the strongest enemy.",
+      "champion_spell_of": "hellbreak:bridget",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:range_officer",
+      "name": "Range Officer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:snub_revolver",
+      "name": "Snub Revolver",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 1 to the weakest enemy.",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:double_tap",
+      "name": "Double Tap",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy twice.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ammo_runner",
+      "name": "Ammo Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "gun"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a gun.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:suppressing_fire",
+      "name": "Suppressing Fire",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "text": "Deal 2 to an enemy and Stun it.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:veteran_sniper",
+      "name": "Veteran Sniper",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:sawn_off_special",
+      "name": "Sawn-Off Special",
+      "type": "equipment",
+      "cost": 2,
+      "power": 3,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:gun_rack",
+      "name": "Gun Rack",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "create",
+          "card": "hellbreak:scattergun"
+        },
+        {
+          "op": "create",
+          "card": "hellbreak:twinbore_pistols"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create a Scattergun and a Twinbore Pistols in hand. Draw 1.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_bridget",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rhea",
+      "name": "Rhea Brandt",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "throw_equipment",
+              "then": [
+                {
+                  "op": "stun",
+                  "target": "event_unit"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Throw my equipment at the strongest enemy. It's Stunned. Level up: You've thrown 3 times.",
+      "level_up": {
+        "counter": "throws",
+        "at_least": 3,
+        "into": "hellbreak:rhea_2"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rhea_2",
+      "name": "Rhea, Shades Off",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "throw_equipment",
+              "then": [
+                {
+                  "op": "stun",
+                  "target": "event_unit"
+                },
+                {
+                  "op": "grant_keyword",
+                  "target": "event_unit",
+                  "keyword": "hellbreak:pinned",
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Throw my equipment at the strongest enemy. It's Stunned and Pinned. Level up: You've thrown 7 times.",
+      "level_up": {
+        "counter": "throws",
+        "at_least": 7,
+        "into": "hellbreak:rhea_3"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rhea_3",
+      "name": "Rhea, Eye of the Storm",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "throw_equipment",
+              "target": "all_enemies",
+              "keep": true,
+              "then": [
+                {
+                  "op": "stun",
+                  "target": "event_unit"
+                },
+                {
+                  "op": "grant_keyword",
+                  "target": "event_unit",
+                  "keyword": "hellbreak:pinned",
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Throw my equipment at every enemy. Each is Stunned and Pinned. My thrown equipment comes back.",
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:stormbrand",
+      "name": "Stormbrand",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:homing"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:thunder_knives",
+      "name": "Thunder Knives",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:homing"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:chain_javelin",
+      "name": "Chain Javelin",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "throw_equipment",
+              "target": "weakest_enemy",
+              "then": [
+                {
+                  "op": "grant_keyword",
+                  "target": "event_unit",
+                  "keyword": "hellbreak:pinned",
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Throw me at the weakest enemy. It's Pinned.",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:lightning_toss",
+      "name": "Lightning Toss",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_equipped_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "throw_equipment",
+          "thrower": "chosen",
+          "target": "chosen2",
+          "then": [
+            {
+              "op": "stun",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "text": "An equipped ally throws its equipment at an enemy. It's Stunned.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:storm_runner",
+      "name": "Storm Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:thunder_knives"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Thunder Knives in hand.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:dock_bruiser",
+      "name": "Dock Bruiser",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_throws",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally throws, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:pin_down",
+      "name": "Pin Down",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:pinned",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Pin an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bolt_from_the_blue",
+      "name": "Bolt from the Blue",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "throw_equipment",
+          "thrower": "all_equipped_allies",
+          "then": [
+            {
+              "op": "stun",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "text": "Each of your equipped allies throws its equipment at the strongest enemy. Each hit is Stunned.",
+      "champion_spell_of": "hellbreak:rhea",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:blade_busker",
+      "name": "Blade Busker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:thunder_knives"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Thunder Knives in hand.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:harpoon_gun",
+      "name": "Harpoon Gun",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:homing"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:live_wire",
+      "name": "Live Wire",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an equipped ally +2|+0 this round. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:thunderhead_hunter",
+      "name": "Thunderhead Hunter",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_throws",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an ally throws, draw 1.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:nail_them",
+      "name": "Nail Them",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:pinned",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Deal 2 to an enemy and Pin it.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:puddle_vaulter",
+      "name": "Puddle Vaulter",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:pinned",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Pin the weakest enemy.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:storm_hook",
+      "name": "Storm Hook",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:homing"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:skysplitter",
+      "name": "Skysplitter",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "all_enemies"
+        }
+      ],
+      "text": "Stun all enemies.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_rhea",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:street_slayer",
+      "name": "Street Slayer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "hellbreak:flourish",
+        "quick_attack"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rusted_cleaver",
+      "name": "Rusted Cleaver",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "general": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "blade",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hourglass_moth",
+      "name": "Hourglass Moth",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hellbreak:foretold",
+        "elusive"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "familiar"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:second_sight",
+      "name": "Second Sight",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Foresee 2. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:socket_wrench_rig",
+      "name": "Socket Wrench Rig",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Gain 1 Flair.",
+      "subtypes": [
+        "arm",
+        "rig"
+      ],
+      "general": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:motorway_scrapper",
+      "name": "Motorway Scrapper",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hunting_rifle",
+      "name": "Hunting Rifle",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:sharpshot"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm",
+        "gun"
+      ],
+      "general": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rooftop_gunner",
+      "name": "Rooftop Gunner",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bolas_of_static",
+      "name": "Static Bolas",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "hellbreak:hellforged",
+        "hellbreak:homing"
+      ],
+      "text": "",
+      "subtypes": [
+        "arm"
+      ],
+      "general": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:throw_and_catch",
+      "name": "Throw and Catch",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_equipped_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "throw_equipment",
+          "thrower": "chosen",
+          "target": "chosen2",
+          "keep": true
+        }
+      ],
+      "text": "An equipped ally throws its equipment at an enemy, and it comes back.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "claw",
+        "hue": 285
+      }
+    }
+  ]
+}

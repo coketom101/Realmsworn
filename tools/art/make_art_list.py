@@ -639,7 +639,7 @@ def _new63():
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import champions63
     for c in champions63.champions():
-        if c.pack == "beyond":
+        if c.pack in ("beyond", "hellbreak"):
             continue        # the themed sets use themed_looks/<set>.json
         looks = champions63.card_looks()
         CHAMPION_LOOKS[c.cid] = (c.look[0] + ", " + c.look[1], looks.get(c.forms[1], c.final_look))

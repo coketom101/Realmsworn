@@ -1374,6 +1374,13 @@ func transform(u, into):
 	u["silenced"] = false
 	_log("%s transforms into %s" % [old["name"], next_card["name"]])
 
+
+# Hellbreak: an ally threw its equipment (op throw_equipment). Counts "throws" and fires ally_throws.
+func note_throw(p, u, gear):
+	_count(p, "throws", 1)
+	_broadcast(p, "ally_throws", {"event_unit": u["uid"], "event_card": gear})
+
+
 # A unit carries one equipment; a replaced one goes back to its owner's hand.
 func equip(u, equip_id):
 	if u == null:

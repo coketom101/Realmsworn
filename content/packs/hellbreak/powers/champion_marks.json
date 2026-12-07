@@ -1,0 +1,291 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "hellbreak:power_mark_sol",
+   "name": "Mark of the Grin",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with an Arm kills a unit, gain 1 Flair.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "flair",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "equipped_allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_ambrose",
+   "name": "Mark of the Hour",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have 6+ Hour, Foresee 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "hour"
+       },
+       "op": ">=",
+       "right": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_teo",
+   "name": "Mark of the Rig",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you equip a Rig, grant its wielder +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "rig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_bridget",
+   "name": "Mark of the Gunsmith",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have a gun in hand, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "gun",
+        "in": "hand"
+       },
+       "op": ">=",
+       "right": 1
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_rhea",
+   "name": "Mark of the Storm",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally throws, grant it Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "ally_throws",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_sol_6",
+   "name": "Mark of the Hellbloom",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Conjure an Arm, it costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "card_created",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "arm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_ambrose_6",
+   "name": "Mark of the Final Stroke",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast Severance, grant your allies +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "hellbreak:severance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_teo_6",
+   "name": "Mark of the Four Arms",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you equip a Rig, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "rig"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_bridget_6",
+   "name": "Mark of the Arsenal",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you equip a gun, Forge it 1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "event_unit",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gun"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_rhea_6",
+   "name": "Mark of the Thunderhead",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Pinned enemy dies, draw 1.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "hellbreak:pinned"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

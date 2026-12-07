@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "hellbreak:champ_sol",
+      "name": "Sol Gallagher",
+      "card": "hellbreak:sol",
+      "region": "The Hellbreak",
+      "homeland": "a fold-out bed above a closed-down diner",
+      "description": "Sol takes any demon job that pays and most that don't. He grins through every fight, talks through most of them, and walks out of each one with something new to swing. Every demon he drops leaves a weapon behind, and Sol never says no to a new toy.",
+      "playstyle": "aggro",
+      "themes": [
+        "equipment",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "hellbreak:starter_sol",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_lucky_bottle_cap",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:wisecrack_bouncer",
+        "hellbreak:one_more_round"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:back_alley_hunter",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Back-Alley Hunters start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:hellmouth_shotgun"
+            ]
+          },
+          "text": "Add a Hellmouth Shotgun to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:pick_of_the_pile",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Picks of the Pile start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_lucky_bottle_cap"
+            ]
+          },
+          "text": "Unlock the Lucky Bottle Cap relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:hunter_for_hire",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hunters for Hire start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:sol",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:dazzle_em",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Dazzle 'Ems start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:wisecrack_bouncer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Wisecrack Bouncers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "hellbreak:hellmouth_shotgun",
+        "hellbreak:blackfire_axe"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_ambrose",
+      "name": "Ambrose Holt",
+      "card": "hellbreak:ambrose",
+      "region": "The Hellbreak",
+      "homeland": "a silent penthouse full of stopped clocks",
+      "description": "Ambrose never takes a step he hasn't planned three moves ahead. He hunts alone with three bound familiars and a longsword he has drawn exactly as often as he meant to. When the hour is right, he ends the fight with a single cut.",
+      "playstyle": "control",
+      "themes": [
+        "engine",
+        "alt_win"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "hellbreak:starter_ambrose",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_silver_hourglass",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:tolling_warden",
+        "hellbreak:final_reckoning"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:patient_duelist",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Patient Duelists start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:stopped_clock"
+            ]
+          },
+          "text": "Add a Stopped Clock to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:read_the_clockwork",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Read the Clockworks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_silver_hourglass"
+            ]
+          },
+          "text": "Unlock the Silver Hourglass relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:chainbound_hound",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Chainbound Hounds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:ambrose",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:measured_cut",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Measured Cuts start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bell_iron_sentinel",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bell-Iron Sentinels start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "hellbreak:stopped_clock"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_teo",
+      "name": "Teo Brannick",
+      "card": "hellbreak:teo",
+      "region": "The Hellbreak",
+      "homeland": "a borrowed garage under the motorway",
+      "description": "Teo lost his right arm to a demon at fourteen and built a better one. Now he bolts a new tool onto it in the middle of every fight, shouts at everything, and refuses to lose. Something under the metal has started to burn.",
+      "playstyle": "tempo",
+      "themes": [
+        "equipment",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "hellbreak:starter_teo",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_grease_stained_toolbelt",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:rig_crew_boss",
+        "hellbreak:torch_rig"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:garage_tinkerer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Garage Tinkerers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:piston_rig"
+            ]
+          },
+          "text": "Add a Piston Rig to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:hot_swap",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Hot Swaps start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_grease_stained_toolbelt"
+            ]
+          },
+          "text": "Unlock the Grease-Stained Toolbelt relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:scrap_brawler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Scrap Brawlers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:teo",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:wraith_grip",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Wraith Grips start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:parts_runner",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Parts Runners start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "hellbreak:piston_rig"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_bridget",
+      "name": "Bridget Kane",
+      "card": "hellbreak:bridget",
+      "region": "The Hellbreak",
+      "homeland": "a rooftop gun shop with no sign",
+      "description": "Bridget is human, and she's fine with that. She builds her own guns, loads them with rounds cast in demon blood, and never needs to get close. Every gun she picks up changes the fight, and she carries a lot of them.",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "hellbreak:starter_bridget",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_cast_iron_bullet_mould",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:veteran_sniper",
+        "hellbreak:gun_rack"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:rooftop_spotter",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Rooftop Spotters start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:grudge_launcher"
+            ]
+          },
+          "text": "Add a Grudge Launcher to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:covering_fire",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Covering Fires start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_cast_iron_bullet_mould"
+            ]
+          },
+          "text": "Unlock the Cast-Iron Bullet Mould relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:shell_caster",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shell Casters start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bridget",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:lock_and_load",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lock and Loads start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:range_officer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Range Officers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "hellbreak:grudge_launcher"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_rhea",
+      "name": "Rhea Brandt",
+      "card": "hellbreak:rhea",
+      "region": "The Hellbreak",
+      "homeland": "a rooftop above the docks where the storms come in",
+      "description": "Rhea doesn't hold on to her weapons for long. She throws them, they come back, and whatever they hit stays down. She's fast, she's loud, and she always seems to know where the lightning will land.",
+      "playstyle": "tempo",
+      "themes": [
+        "equipment",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "hellbreak:starter_rhea",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_copper_lightning_rod",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:thunderhead_hunter",
+        "hellbreak:skysplitter"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:storm_runner",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Storm Runners start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:pin_down"
+            ]
+          },
+          "text": "Add a Pin Down to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:lightning_toss",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Lightning Tosses start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_copper_lightning_rod"
+            ]
+          },
+          "text": "Unlock the Copper Lightning Rod relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:dock_bruiser",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Dock Bruisers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:rhea",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:live_wire",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Live Wires start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:blade_busker",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Blade Buskers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_equipment"
+      ],
+      "reward_cards": [
+        "hellbreak:pin_down"
+      ]
+    }
+  ]
+}

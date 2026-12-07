@@ -144,7 +144,7 @@ HARMFUL = {"damage", "kill", "stun", "frostbite", "silence", "capture", "toss"}
 UNRATED_OPS = {"win_game", "gain_power", "gambit", "masquerade", "knot", "din", "set_stats", "talisman", "outfit"}
 
 # ---------------------------------------------------------------- content
-ID_RE = re.compile(r'"((?:base|expansion1|beyond|custom|astra_\w+):[A-Za-z0-9_\-]+)"')
+ID_RE = re.compile(r'"((?:base|expansion1|beyond|hellbreak|custom|astra_\w+):[A-Za-z0-9_\-]+)"')
 
 
 def files(root, kind):

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "hellbreak:sig_ambrose",
+      "name": "Hourglass Pin",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_ambrose",
+      "archetype": "star_signature",
+      "text": "+1|+2, Challenger and Fated.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "challenger",
+        "fated"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_bridget",
+      "name": "Tally Marks",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_bridget",
+      "archetype": "star_signature",
+      "text": "+2|+1, Scout and Impact.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "scout",
+        "impact"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_rhea",
+      "name": "Mirrored Shades",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_rhea",
+      "archetype": "star_signature",
+      "text": "+1|+1, Elusive and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_sol",
+      "name": "Lopsided Grin",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_sol",
+      "archetype": "star_signature",
+      "text": "+2|+0, Fury and Impact.",
+      "power": 2,
+      "keywords": [
+        "fury",
+        "impact"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_teo",
+      "name": "Cyan Seam",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_teo",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Double Attack.",
+      "power": 2,
+      "keywords": [
+        "double_attack"
+      ]
+    }
+  ]
+}

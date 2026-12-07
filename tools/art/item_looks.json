@@ -501,5 +501,10 @@
   "expansion1:item_wanted_poster": "a torn wanted poster pinned with a knife",
   "expansion1:item_wheelwrights_spoke": "a carved wooden wheel spoke painted with the four seasons",
   "expansion1:item_whetted_quiver": "a quiver of ghostly arrows humming with blue light",
-  "expansion1:item_wyrmscale_charm": "a single huge iridescent dragon scale on a cord"
+  "expansion1:item_wyrmscale_charm": "a single huge iridescent dragon scale on a cord",
+  "hellbreak:item_cracked_monocle": "a cracked silver monocle on a chain, a tiny clock face in its lens",
+  "hellbreak:item_dented_lighter": "a battered brass lighter with a grinning demon engraved on it",
+  "hellbreak:item_quick_coupler": "a chunky steel quick-release coupler glowing cyan at its seams",
+  "hellbreak:item_static_ring": "a silver ring crackling with violet static",
+  "hellbreak:item_tracer_round": "a single glowing red rifle round with a demon rune etched on its casing"
 }

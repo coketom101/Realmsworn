@@ -1,0 +1,125 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "hellbreak:mark_sol",
+   "name": "Mark of the Grin",
+   "champion": "hellbreak:champ_sol",
+   "power": "hellbreak:power_mark_sol",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He's smiling. That's never good news for the demon."
+  },
+  {
+   "id": "hellbreak:mark_ambrose",
+   "name": "Mark of the Hour",
+   "champion": "hellbreak:champ_ambrose",
+   "power": "hellbreak:power_mark_ambrose",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He counted. He is never wrong."
+  },
+  {
+   "id": "hellbreak:mark_teo",
+   "name": "Mark of the Rig",
+   "champion": "hellbreak:champ_teo",
+   "power": "hellbreak:power_mark_teo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He's never finished building it."
+  },
+  {
+   "id": "hellbreak:mark_bridget",
+   "name": "Mark of the Gunsmith",
+   "champion": "hellbreak:champ_bridget",
+   "power": "hellbreak:power_mark_bridget",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She makes every round herself."
+  },
+  {
+   "id": "hellbreak:mark_rhea",
+   "name": "Mark of the Storm",
+   "champion": "hellbreak:champ_rhea",
+   "power": "hellbreak:power_mark_rhea",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Duck."
+  },
+  {
+   "id": "hellbreak:mark_sol_6",
+   "name": "Mark of the Hellbloom",
+   "champion": "hellbreak:champ_sol",
+   "power": "hellbreak:power_mark_sol_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every scar is a story he will not shut up about."
+  },
+  {
+   "id": "hellbreak:mark_ambrose_6",
+   "name": "Mark of the Final Stroke",
+   "champion": "hellbreak:champ_ambrose",
+   "power": "hellbreak:power_mark_ambrose_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One cut. That was always the plan."
+  },
+  {
+   "id": "hellbreak:mark_teo_6",
+   "name": "Mark of the Four Arms",
+   "champion": "hellbreak:champ_teo",
+   "power": "hellbreak:power_mark_teo_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Four hands. Four tools. One very angry kid."
+  },
+  {
+   "id": "hellbreak:mark_bridget_6",
+   "name": "Mark of the Arsenal",
+   "champion": "hellbreak:champ_bridget",
+   "power": "hellbreak:power_mark_bridget_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She ran out of places to holster them."
+  },
+  {
+   "id": "hellbreak:mark_rhea_6",
+   "name": "Mark of the Thunderhead",
+   "champion": "hellbreak:champ_rhea",
+   "power": "hellbreak:power_mark_rhea_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The storm always lands where she points."
+  }
+ ]
+}

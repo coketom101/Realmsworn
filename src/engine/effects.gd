@@ -813,8 +813,7 @@ static func run(c, effect, ctx, depth = 0):
 					then["event_unit"] = hu["uid"]
 					then["event_card"] = gear
 					run_list(c, effect.get("then", []), then, depth + 1)
-				c._count(p, "throws", 1)
-				c._broadcast(p, "ally_throws", {"event_unit": tu["uid"], "event_card": gear})
+				c.note_throw(p, tu, gear)
 				var keep = effect.get("keep", false)
 				for kw in c.card(gear).get("keywords", []):
 					if c.db.keywords.get(kw, {}).get("return_on_throw", false):

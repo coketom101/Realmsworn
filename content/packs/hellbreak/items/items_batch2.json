@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "hellbreak:item_dented_lighter",
+      "name": "Dented Lighter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "Flourish.",
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "champions": [
+        "hellbreak:champ_sol"
+      ]
+    },
+    {
+      "id": "hellbreak:item_cracked_monocle",
+      "name": "Cracked Monocle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "Foretold.",
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "champions": [
+        "hellbreak:champ_ambrose"
+      ]
+    },
+    {
+      "id": "hellbreak:item_quick_coupler",
+      "name": "Quick Coupler",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "Hotblood.",
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "champions": [
+        "hellbreak:champ_teo"
+      ]
+    },
+    {
+      "id": "hellbreak:item_tracer_round",
+      "name": "Tracer Round",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Sharpshot.",
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "champions": [
+        "hellbreak:champ_bridget"
+      ]
+    },
+    {
+      "id": "hellbreak:item_static_ring",
+      "name": "Static Ring",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "Homing.",
+      "keywords": [
+        "hellbreak:homing"
+      ],
+      "champions": [
+        "hellbreak:champ_rhea"
+      ]
+    }
+  ]
+}

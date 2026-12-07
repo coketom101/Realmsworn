@@ -3423,5 +3423,7 @@ Thomas asked for an Everywhere buff keyword and for the places that fit it to us
   for your champions or a subtype/keyword group, fired once or once a round (spells, When played/summoned, Game Start,
   Round Start/End, level-ups, Countdowns, Last Breath); treasures also for plain "your allies". Enemy powers and
   enemy-only cards are untouched (buffs only, enemies not stronger).
+- Sims: the 64 most-affected champions on Nightmare Ashen Road (level 30, every star, 8 runs) went from 56.2% to 60.5%
+  wins; none lost more than noise. Enemies unchanged.
 - Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
 

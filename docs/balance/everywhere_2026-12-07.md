@@ -6,6 +6,14 @@ later (buffs only). Made by `python tools/everywhere_pass.py`; the rules are in 
 
 Totals: 297 entries. By kind: cards 169, treasures 7, star powers 35, Champion Marks 23, relics 28, items 27, adventure powers 8. By pack: astra_elight 6, astra_rev 8, astra_torment 6, base 53, beyond 171, expansion1 53.
 
+## Sims
+
+The 64 champions whose own kit pieces (stars, Marks, signature relics, support cards) changed most played Nightmare:
+The Ashen Road at level 30 with every star, Story, weaker enemies, 8 runs each (`tools/balance_sweep.py`), on main
+before this change and after it: 288/512 (56.2%) before, 310/512 (60.5%) after. Biggest gains: Ommu and Halden
+(+3 of 8), Grady, Mirthmaker, Nebkhet, Tavi, Vashka, Warden (+2). No champion lost more than 1 of 8 (noise). Enemies
+were not changed.
+
 ## Cards (169)
 
 | Id | Name | New text |

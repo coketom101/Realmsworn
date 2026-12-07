@@ -3478,3 +3478,17 @@ Thomas asked for an Everywhere buff keyword and for the places that fit it to us
   wins; none lost more than noise. Enemies unchanged.
 - Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
 
+## Odran Rimeborn, the Spirit-Walker (2026-12-07, thread "Build an original spirit-stance champion")
+Thomas asked for a spirit-stance champion of our own (playstyle only: own name, spirits, cards and numbers; no tiger,
+turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 framework: tools/champions63/odran.py.
+- Spirit Calls: "Call a Spirit" (conjure subtype spirit_call, `tokens: true`) offers 3 of 4 free Burst Fleeting Calls:
+  Boar (+2|+0, Overwhelm), Wolf (+1|+1, Quick Attack), Elk (+0|+2, Regeneration), Owl (+0|+1, draw 1, Stun the
+  strongest enemy). Odran (keyword Spirit-Walker) takes that Spirit keyword and drops the other three (his last form
+  keeps them all). Spirit keywords: Boar (on attack +2|+0 and Overwhelm), Wolf (on attack: attackers +1|+0), Elk
+  (Round Start Barrier), Owl (Round End Foresee 1); other cards hand them to any ally.
+- Bond (counters odran_bond_<spirit>): a Call with 3 Bond Unleashes that Spirit's beast once (Old Tusk, Greyfang,
+  Whitehorn, Hushwing). Level ups: 3 different Spirits taken (odran_kinship), then 1 Unleashed (odran_unleashed).
+  Form 2 gets a random keyword per Call (choose_random); the last form deals 1 to all enemies and grows per Call.
+- Engine: conjure `tokens: true` (only with a subtype), remove_keyword takes with_keyword/without_keyword. New pack
+  subtype expansion1:spirit_call (Batch.pack_subtypes). Tests tests/suites/odran_spirits.gd.
+- Sim (champion_matchups games=4 vs the 40 base champions): 86%.

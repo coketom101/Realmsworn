@@ -198,7 +198,7 @@ func show_menu():
 		_tutorial_offer(page)
 	# A short list beside the tiles (Thomas, 2026-12-06: "main menu does look cluttered"): play, champions and
 	# quests are the tiles; the rest sits in a few groups that open in place; EXIT closes the game.
-	var go = {"cards": ui.show_cards, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.show_studio,
+	var go = {"cards": ui.show_cards, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
 		"exit": open_exit_confirm, "adventures": show_champion_first}
 	# Adventure (or Continue), Champions and Quests head the list: the way into adventures stays the same

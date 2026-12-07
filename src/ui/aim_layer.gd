@@ -10,6 +10,8 @@ extends Control
 # hand_top() -> global y of the hand; drag_plan(i) -> {"targeted": bool, "valid": Callable(uid)} or {};
 # drop_zone() -> global Rect2 of your board.
 
+const UITheme = preload("res://src/ui/ui_theme.gd")
+const CardWeight = preload("res://src/ui/card_weight.gd")
 const DRAG_START = 12.0          # pixels the pointer must move before a press becomes a drag
 const COL_AIM = Color(0.55, 0.80, 1.0)
 const COL_HOT = Color("#f3d48a")
@@ -34,6 +36,7 @@ func _init():
 
 func _process(delta):
 	_phase = fmod(_phase + delta * 1.6, 1.0)
+	_swing(delta)
 	if host != null:
 		host.check_restored_hover()
 	if dragging or not _arrow_source().is_empty() or (host != null and (not host.preview.is_empty() or (host.game != null and not host.game.stack.is_empty()))):
@@ -62,6 +65,8 @@ func motion(pos):
 		drag_targeted = plan["targeted"]
 		drag_valid = plan["valid"]
 		drag_w.stop_lift()
+		if drag_w.has_method("_tilt_end"):
+			drag_w._tilt_end()   # the drag's own swing and shadow take over from the hover tilt
 		drag_w.held = true
 		drag_w.z_index = 30
 		drag_w.pivot_offset = drag_w.size / 2
@@ -79,9 +84,22 @@ func motion(pos):
 					tw.mark = "target"
 					tw.queue_redraw()
 		else:
-			t.tween_property(drag_w, "scale", Vector2(0.92, 0.92), 0.08)
+			# picked up off the hand: a little bigger, with its shadow far below it on the table
+			t.tween_property(drag_w, "scale", Vector2(1.06, 1.06), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_lean_target = 0.0
+			_last_x = pos.x
+			if not UITheme.reduced_motion:
+				_drag_shadow = CardWeight.Shadow.new()
+				_drag_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				_drag_shadow.show_behind_parent = true
+				_drag_shadow.size = drag_w.size
+				_drag_shadow.height = 1.0
+				drag_w.add_child(_drag_shadow)
 	if dragging and not drag_targeted:
 		drag_w.global_position = pos - grab
+		# the card swings with the motion like a held card with weight: it leans the way it is pulled
+		_lean_target = clamp(_lean_target + (pos.x - _last_x) * SWING_PER_PX, -SWING_MAX, SWING_MAX)
+	_last_x = pos.x
 	queue_redraw()
 
 # Ends a drag. Returns the action to run, or {} when the card goes back.
@@ -90,6 +108,7 @@ func release(pos):
 	if not dragging:
 		return {}
 	dragging = false
+	_drop_shadow()
 	var act = {}
 	if drag_targeted:
 		var uid = _target_at(pos)
@@ -101,6 +120,30 @@ func release(pos):
 		_put_back()
 	queue_redraw()
 	return act
+
+const SWING_PER_PX = 0.35   # degrees of lean for each pixel the card is pulled sideways
+const SWING_MAX = 16.0      # the most it leans
+const SWING_SETTLE = 9.0    # how fast the lean dies away once the pointer stops (per second)
+var _lean_target = 0.0
+var _last_x = 0.0
+var _drag_shadow = null
+
+# Each frame of a drag: the lean fades as the pointer slows, and the card turns smoothly towards it.
+func _swing(delta):
+	if not dragging or drag_targeted or not is_instance_valid(drag_w):
+		return
+	if UITheme.reduced_motion:
+		drag_w.rotation_degrees = 0.0
+		return
+	_lean_target *= exp(-delta * SWING_SETTLE)
+	drag_w.rotation_degrees = lerp(drag_w.rotation_degrees, _lean_target, min(1.0, delta * 16.0))
+	if is_instance_valid(_drag_shadow):
+		_drag_shadow.lean = clamp(-_lean_target / SWING_MAX, -1.0, 1.0)
+
+func _drop_shadow():
+	if is_instance_valid(_drag_shadow):
+		_drag_shadow.queue_free()
+	_drag_shadow = null
 
 func over_board(pos):
 	return host != null and pos.y < host.hand_top()

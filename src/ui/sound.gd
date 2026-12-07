@@ -25,7 +25,10 @@ const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "re
 # Sound effects everywhere (2026-12-07), made in code: deny (not allowed or not enough gold), fanfare (a quest,
 # chapter or support champion won), fanfare_soft, star (a constellation star unlocked), heal_arrive (a healer's
 # glow), defeat_drum (a run's champion falls), curse (a curse or bad omen), xp_tick (experience filling).
-const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick"]
+const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick",
+	"land_0", "land_1", "land_2", "land_3"]
+# land_0..land_3 (card weight, card_weight.gd): a played unit hitting the table, from a light tap for a cheap card
+# to a deep boom with a rumble and falling grit for a 7+ mana card.
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
 	"heal": "level_up", "buy": "click", "map_move": "click",
@@ -436,6 +439,20 @@ static func samples(name) -> PackedFloat32Array:
 			out = _tone(0.9, func(t): return (sin(TAU * (220.0 - 40.0 * t) * t) * 0.22 + sin(TAU * (311.13 - 55.0 * t) * t) * 0.16) * sin(PI * min(1.0, t / 0.9)) * (0.8 + 0.2 * sin(TAU * 9.0 * t)))
 		"xp_tick":    # experience filling: a tiny bright tick
 			out = _tone(0.05, func(t): return sin(TAU * 2637.0 * t) * exp(-t * 90.0) * 0.18)
+		# card weight: the heavier the card, the lower, longer and grittier its landing
+		"land_0":     # a light card: a soft tap on the table
+			out = _tone(0.14, func(t): return sin(TAU * (190.0 - 160.0 * t) * t) * exp(-t * 38.0) * 0.45 + rng.randf_range(-1, 1) * exp(-t * 110.0) * 0.2)
+		"land_1":     # a solid thump
+			out = _tone(0.24, func(t): return sin(TAU * (128.0 - 110.0 * t) * t) * exp(-t * 20.0) * 0.65 + rng.randf_range(-1, 1) * exp(-t * 70.0) * 0.28)
+		"land_2":     # a heavy thud with a crunch of stone under it
+			out = _tone(0.5, func(t): return sin(TAU * (88.0 - 60.0 * t) * t) * exp(-t * 9.0) * 0.8 + rng.randf_range(-1, 1) * (exp(-t * 45.0) * 0.35 + exp(-t * 9.0) * 0.06))
+		"land_3":     # a colossal slam: a deep boom, a rolling rumble and grit falling after it
+			out = _tone(1.1, func(t):
+				var boom = sin(TAU * (60.0 - 26.0 * t) * t) * exp(-t * 4.2) * 0.62
+				var rumble = sin(TAU * 38.0 * t + sin(TAU * 7.0 * t) * 2.0) * exp(-t * 2.6) * 0.22
+				var crack = rng.randf_range(-1, 1) * exp(-t * 55.0) * 0.3
+				var grit = rng.randf_range(-1, 1) * exp(-pow((t - 0.35) * 5.0, 2.0)) * 0.07
+				return boom + rumble + crack + grit)
 		# keyword moments
 		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
 			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)

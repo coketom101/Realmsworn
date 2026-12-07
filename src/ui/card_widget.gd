@@ -31,6 +31,7 @@ const ArtPack = preload("res://src/content/art_pack.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
+const CardWeight = preload("res://src/ui/card_weight.gd")
 const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
 const HAND_HOVER_TIME = 0.24
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
@@ -83,6 +84,73 @@ var hero = false       # the big card of the full card view: shines whatever its
 var art_pan = Vector2.ZERO   # -1..1: the picture slides inside its frame (the full card view's parallax)
 var art_zoom = 1.0           # the picture is drawn this much bigger than its frame (room for art_pan)
 
+# ---------- 3D feel of a lifted hand card (tilt toward the pointer, picture parallax, foil, shadow) ----------
+const TILT_LEAN = 3.0       # degrees the card leans as the pointer moves to its edge
+const TILT_SQUEEZE = 0.05   # how much narrower it looks as it turns (a card turning about its upright axis)
+const TILT_ZOOM = 1.1       # the picture is drawn this much bigger so it can slide inside the frame
+const TILT_SHADOW = 0.55    # how high the lifted card's shadow says it is (0 on the table, 1 high up)
+var _tilting = false
+var _tilt_back = false      # easing back to flat after the pointer left
+var _tilt_at = Vector2(0.5, 0.5)    # the pointer on the card, 0..1
+var _tilt_now = Vector2(0.5, 0.5)   # where the tilt has got to (it follows the pointer smoothly)
+var _tilt_shadow = null
+
+func _tilt_begin():
+	if UITheme.reduced_motion or info.get("back", false):
+		return
+	_tilting = true
+	_tilt_back = false
+	art_zoom = TILT_ZOOM
+	if _tilt_shadow == null or not is_instance_valid(_tilt_shadow):
+		_tilt_shadow = CardWeight.Shadow.new()
+		_tilt_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tilt_shadow.show_behind_parent = true
+		add_child(_tilt_shadow)
+	_tilt_shadow.size = size
+	_tilt_shadow.height = TILT_SHADOW
+	set_process(true)
+
+func _tilt_end():
+	if not _tilting:
+		return
+	_tilting = false
+	_tilt_back = true
+	_tilt_at = Vector2(0.5, 0.5)
+	if _tilt_shadow != null and is_instance_valid(_tilt_shadow):
+		_tilt_shadow.queue_free()
+	_tilt_shadow = null
+	if shine != null and is_instance_valid(shine):
+		shine.follow(Vector2(-1, -1))
+
+func _tilt_input(event):
+	if _tilting and event is InputEventMouseMotion and size.x > 0 and size.y > 0:
+		_tilt_at = (event.position / size).clamp(Vector2.ZERO, Vector2.ONE)
+
+# One frame of the tilt: it eases towards the pointer, or back to flat once the pointer has left.
+func _tilt_step(delta):
+	var k = min(1.0, delta * 14.0)
+	_tilt_now = _tilt_now.lerp(_tilt_at, k)
+	var d = (_tilt_now - Vector2(0.5, 0.5)) * 2.0   # -1..1 from the card's centre
+	art_pan = -d
+	if shine != null and is_instance_valid(shine) and _tilting:
+		shine.follow(_tilt_now)
+	if _tilt_shadow != null and is_instance_valid(_tilt_shadow):
+		_tilt_shadow.size = size
+		_tilt_shadow.lean = -d.x
+	var lifting = _lift_tween != null and _lift_tween.is_valid() and _lift_tween.is_running()
+	if _tilting and not lifting and not held and lift_home != null:
+		# the side under the pointer dips away from you: the card leans and looks a little narrower
+		rotation_degrees = d.x * TILT_LEAN
+		scale = Vector2(hover_scale() * (1.0 - abs(d.x) * TILT_SQUEEZE), hover_scale()) if _tilting else scale
+	queue_redraw()
+	if _tilt_back and d.length() < 0.02:
+		_tilt_back = false
+		art_pan = Vector2.ZERO
+		art_zoom = 1.0
+		_tilt_now = Vector2(0.5, 0.5)
+		set_process(KeywordFx.animated(fx_styles))
+		queue_redraw()
+
 func stop_lift():
 	if _lift_tween != null and _lift_tween.is_valid():
 		_lift_tween.kill()
@@ -125,6 +193,7 @@ func setup(card_info, card_mark = "none", is_compact = false):
 		ready.connect(_layout, CONNECT_ONE_SHOT)
 	mouse_entered.connect(func(): _hover(true))
 	mouse_exited.connect(func(): _hover(false))
+	gui_input.connect(_tilt_input)
 	_layout()
 	_update_fx()
 	return self
@@ -166,6 +235,10 @@ func _fit_shine():
 		shine.fit(size, 10.0 * k(), (panel_top - _banner_h() * 0.5) / max(1.0, size.y))
 
 func _process(delta):
+	if _tilting or _tilt_back:
+		_tilt_step(delta)
+		if not KeywordFx.animated(fx_styles):
+			return
 	fx_time += delta
 	_fx_wait -= delta
 	if _fx_wait <= 0.0:
@@ -326,6 +399,12 @@ func _hover(on):
 			rotation_degrees = 0.0 if on else lift_rot
 			scale = Vector2.ONE * (hover_scale() if on else 1.0)
 			return
+		# a lifted hand card feels like a real card held up: it leans towards the pointer, its picture slides inside
+		# the frame, the foil follows the pointer and a soft shadow falls on the table below it
+		if on and not small_lift:
+			_tilt_begin()
+		elif not on:
+			_tilt_end()
 		# astralab's hand hover: 0.24 s on a quick-out curve, the card lifting and growing as one
 		var lt = create_tween().set_parallel(true)
 		_lift_tween = lt

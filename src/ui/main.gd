@@ -4825,6 +4825,18 @@ func fx_demo_step(n):
 			game.priority = FOE
 			game.apply({"type": "play", "player": FOE, "index": 0})
 			_refresh()
+		20, 21, 22, 23:
+			# card weight: a 1-mana, a 5-mana and a 9-mana unit, then the enemy's 8-mana unit (card_weight.gd)
+			var ids = {20: "base:wisp", 21: "base:gorebull", 22: "base:barrowback_titan", 23: "base:frost_colossus"}
+			var p = FOE if n == 23 else ME
+			game.players[p]["hand"] = [ids[n]]
+			game.players[p]["mana"] = 10
+			game.priority = p
+			if p == ME:
+				_do({"type": "play", "player": ME, "index": 0})
+			else:
+				game.apply({"type": "play", "player": FOE, "index": 0})
+				_refresh()
 		19:
 			# "fx_combat" with a huge first attacker: its blocker is overkilled and thrown off the table
 			var att = game.players[ME]["board"][0]

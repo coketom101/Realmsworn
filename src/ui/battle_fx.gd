@@ -29,6 +29,7 @@ const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const Moments = preload("res://src/ui/keyword_moments.gd")
+const Weight = preload("res://src/ui/card_weight.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 
 # Settings (main.apply_settings, settings_model.gd): animation speed (2.0 = twice as fast), screen shakes and
@@ -64,8 +65,10 @@ static func snapshot(game):
 				status.append("stun")
 			if u.get("silenced", false):
 				status.append("silence")
+			var data = game.card(u["card"])
 			units[u["uid"]] = {"side": p, "card": u["card"], "health": hp, "power": game.power_of(u), "slot": i,
-				"max": hp + int(u.get("damage", 0)), "kw": game.keywords_of(u), "status": status}
+				"max": hp + int(u.get("damage", 0)), "kw": game.keywords_of(u), "status": status,
+				"cost": int(data.get("cost", 0)), "champ": bool(data.get("champion", false))}
 			i += 1
 	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
 		"round": game.round_num, "over": game.phase == "over", "winner": game.winner,
@@ -173,8 +176,9 @@ static func plan(before, after, events, level):
 			landed[key].append({"at": at + (LUNGE_IN if full else 0.0), "to": int(e.get("hp", e.get("nx", 0)))})
 		if full:
 			# blade: a Volley's Spectral Blade flies all the way into its target as a sword of light
+			var src_u = before["units"].get(e["src"], after["units"].get(e["src"], {}))
 			var step = {"anim": "lunge", "at": at, "uid": e["src"], "trail": true, "card": str(e.get("card", "")), "blade": e.get("blade", false),
-				"side": int(before["units"].get(e["src"], after["units"].get(e["src"], {})).get("side", 0))}
+				"side": int(src_u.get("side", 0)), "power": int(src_u.get("power", 0))}
 			if e.has("nexus"):
 				step["nexus"] = e["nexus"]
 			else:
@@ -237,7 +241,9 @@ static func plan(before, after, events, level):
 			elif now["health"] > was and wound < 0:
 				out.append({"anim": "heal", "at": after_cast, "uid": uid, "amount": now["health"] - was, "from": was, "to": now["health"]})
 		else:
-			out.append({"anim": "summon", "at": 0.0, "uid": uid, "side": now["side"], "fly": full, "card": now["card"]})
+			# card weight: the dearer the card, the heavier it lands (card_weight.gd)
+			out.append({"anim": "summon", "at": 0.0, "uid": uid, "side": now["side"], "fly": full, "card": now["card"],
+				"weight": Weight.tier(now.get("cost", 0), now.get("champ", false)), "champ": bool(now.get("champ", false))})
 	for uid in before["units"]:
 		if not after["units"].has(uid):
 			var was = before["units"][uid]
@@ -380,7 +386,7 @@ const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (REVEAL_LEAD + REVEAL_FLY if s["anim"] == "reveal" else Juice.duration_of(s["anim"]))))))
+		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (REVEAL_LEAD + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"])))))))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
@@ -520,9 +526,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					elif is_instance_valid(w):
 						_lunge(w, to, at)
 				elif is_instance_valid(w):
-					_lunge(w, to, at, ghost)
+					_lunge(w, to, at, ghost, int(s.get("power", 0)))
 					if s.get("trail", false):
 						Juice.streak(layer, _center_of(w), to, at, col)
+					if int(s.get("power", 0)) >= HEAVY_BLOW:
+						# a big hitter's blow lands with a jolt through the whole table
+						_quake(layer.get_parent(), min(9.0, 1.5 + float(s["power"]) * 0.6), at + LUNGE_IN)
 			"tag":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -568,9 +577,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var from_hand = not origin_used and s.get("fly", false) and s["side"] == 0 and origin.get("card", "") == s.get("card", "~") and origin.has("rect")
 					if from_hand:
 						origin_used = true
-						_arrive_from(layer, w, origin["rect"], at)
+					if s.get("fly", false):
+						# it lands as heavily as it costs: a light drop for cheap cards, a slam for the dear ones
+						Weight.land(load("res://src/ui/battle_fx.gd"), layer, w, s["side"], int(s.get("weight", 0)), at,
+							origin["rect"] if from_hand else Rect2(), _row_of(w, widgets), s.get("champ", false))
 					else:
-						_arrive(w, s["side"], s.get("fly", false), at, layer)
+						_arrive(w, s["side"], false, at, layer)
 			"nexus_hit", "nexus_heal":
 				var orb = orbs[s["side"]] if s["side"] < orbs.size() else null
 				if is_instance_valid(orb):
@@ -705,6 +717,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							origin_used = true
 							start = origin["rect"]
 						_show_cast(layer, c, s["side"], at, center, start)
+						# card weight: a dear spell is shown bigger, the table darkens under it and the big ones shake it
+						var wt = Weight.tier(int(c.info.get("cost", 0)) if "info" in c and typeof(c.info) == TYPE_DICTIONARY else 0)
+						if wt >= 2:
+							Weight.heavy_cast(load("res://src/ui/battle_fx.gd"), layer, c, wt, at, more.get("sfx", Callable()))
 
 # A damage or healing number rising from a widget, when the hit lands.
 static func _number(w, text, color, at, font_size = 28):
@@ -882,18 +898,27 @@ static func _center_of(n):
 	return n.get_global_rect().get_center()
 
 # stay: a ghost of a unit that dies in this move charges in and fades where it struck (it does not go back).
-static func _lunge(w, to, at, stay = false):
+# power: the attacker's Power; a big hitter (HEAVY_BLOW or more) swells as it charges and drives in further and
+# harder, so its blow reads as heavy (the table jolts as it lands, see the "lunge" step).
+const HEAVY_BLOW = 6
+static func _lunge(w, to, at, stay = false, power = 0):
 	var home = w.position
-	var reach = (to - _center_of(w)) * 0.6
-	if reach.length() > 150:
-		reach = reach.normalized() * 150
+	var heavy = clamp(float(power - HEAVY_BLOW + 1) / 6.0, 0.0, 1.0) if power >= HEAVY_BLOW else 0.0
+	var reach = (to - _center_of(w)) * (0.6 + 0.12 * heavy)
+	if reach.length() > 150 + 40 * heavy:
+		reach = reach.normalized() * (150 + 40 * heavy)
 	w.z_index = 5
 	var t = _tween(w)
 	t.tween_interval(at)
-	t.tween_property(w, "position", home + reach, LUNGE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(w, "position", home + reach, LUNGE_IN).set_trans(Tween.TRANS_EXPO if heavy > 0.0 else Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if heavy > 0.0:
+		w.pivot_offset = w.size / 2
+		t.parallel().tween_property(w, "scale", Vector2.ONE * (1.0 + 0.1 * heavy), LUNGE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if stay:
 		return
 	t.tween_property(w, "position", home, LUNGE_OUT).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if heavy > 0.0:
+		t.parallel().tween_property(w, "scale", Vector2.ONE, LUNGE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func(): w.z_index = 0)
 
 # A unit leaving without dying: recalled (it slides back towards its owner's hand), captured (it is pulled into its
@@ -1244,6 +1269,18 @@ static func _arrive_from(layer, w, from_rect, at):
 			_quake(layer.get_parent(), 3.0, 0.0))
 	t.tween_property(w, "scale", Vector2(1.04, 0.96), 0.06)
 	t.tween_property(w, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+# The other unit widgets in the same row as w (each unit sits in its own slot, the slots in the row).
+static func _row_of(w, widgets) -> Array:
+	var out = []
+	var slot = w.get_parent()
+	if slot == null or slot.get_parent() == null:
+		return out
+	for uid in widgets:
+		var o = widgets[uid]
+		if is_instance_valid(o) and o != w and o.get_parent() != null and o.get_parent().get_parent() == slot.get_parent():
+			out.append(o)
+	return out
 
 # Shakes the whole battle screen. A new shake replaces one still running, and the screen always ends where it started.
 static func _quake(target, strength, at):

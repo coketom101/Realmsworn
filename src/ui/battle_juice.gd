@@ -20,6 +20,7 @@ const BOLT_COLOURS = {"hurt": Color(1.0, 0.5, 0.2), "heal": Color(0.45, 1.0, 0.5
 const STATUS_TEXT = {"frostbite": ["FROSTBITTEN", Color(0.6, 0.88, 1.0)], "stun": ["STUNNED", Color(1.0, 0.92, 0.4)],
 	"silence": ["SILENCED", Color(0.78, 0.8, 0.88)]}
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const Weight = preload("res://src/ui/card_weight.gd")
 
 static var speed = 1.0
 static var shake = true
@@ -644,6 +645,10 @@ static func sound_times(steps) -> Array:
 	for st in steps:
 		var name = names.get(st["anim"], "")
 		var at = float(st.get("at", 0.0))
+		if st["anim"] == "summon" and st.get("fly", false):
+			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
+			out.append([at + Weight.impact_time(st.get("weight", 0)), Weight.sound_of(st.get("weight", 0))])
+			continue
 		if name == "" or (at < 0.2 and not st["anim"] in ["finisher", "flawless", "round", "draw"]):
 			continue
 		var dup = false

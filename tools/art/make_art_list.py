@@ -688,6 +688,13 @@ if os.path.exists(_FOE_LOOKS_FILE):
         for _k, _v in json.load(_f).items():
             OBJECT_LOOKS.setdefault(_k, _v)
 
+# Enemy effects, boss powers, curses, duo and relic set bonuses that had no icon (tools/art/missing_icon_looks.py writes it).
+_EXTRA_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_power_looks.json")
+if os.path.exists(_EXTRA_LOOKS_FILE):
+    with open(_EXTRA_LOOKS_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
+
 # Card items of items batch 2 (tools/make_items_batch2.py writes item_looks.json).
 _ITEM_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "item_looks.json")
 if os.path.exists(_ITEM_LOOKS_FILE):
@@ -808,6 +815,32 @@ def star_prompt(power, object_theme, style):
 
 
 
+# Champion Mark icons (2026-12-07 art audit): a round seal pressed with the champion's emblem motif (the same motif
+# as its star icons, in its set's style); the 3-star Mark has a silver rim, the 6-star Mark a blazing gold one.
+MARK_KEYS = {"elight_aurelian": "aurelian", "rev_eternus": "eternus", "torment_king": "malachar"}
+
+
+def mark_prompt(power):
+    """The prompt for a champion's Mark icon (<pack>:power_mark_<champion>[_6]), or "" when it has no emblem motif."""
+    pid = power["id"]
+    if ":power_mark_" not in pid:
+        return ""
+    key = pid.split(":power_mark_")[1]
+    six = key.endswith("_6")
+    key = MARK_KEYS.get(key[:-2] if six else key, key[:-2] if six else key)
+    if key not in STAR_MOTIFS:
+        return ""
+    object_theme, style = THEMED_STYLES.get(key, ("", STYLE))
+    object_style = style.replace("expressive anime faces, richly painted detailed background, ", "")
+    ops = [op for op in ops_of(power.get("abilities", []), []) if op in STAR_CUES]
+    cue = STAR_CUES[ops[0]] if ops else ""
+    rim = ("a blazing legendary gold seal rim with rays, two crossed ribbons beneath" if six
+           else "a polished silver seal rim, one ribbon beneath")
+    subject = "fantasy object illustration of a champion's wax seal medallion called %s, its face pressed with %s" % (
+        power["name"].lower(), STAR_MOTIFS[key])
+    return join(subject, cue, rim, "centered on a dark background, object only, no people", object_theme, object_style)
+
+
 def load(dir_path, kind):
     """<kind>.json, then every <kind>/*.json fragment in name order (the same files the game loads)."""
     paths = [os.path.join(dir_path, kind + ".json")]
@@ -906,6 +939,11 @@ def rows_for(pack_dir, prefix_note):
                     star = star_prompt(r, *THEMED_STYLES[skey])
                 elif skey in PLAIN_STAR_MOTIFS:
                     star = star_prompt(r, "", STYLE)
+            mark = mark_prompt(r) if kind == "powers" else ""
+            if mark:
+                rows.append({"category": kind, "what": "mark", "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),
+                             "size": SIZES[kind], "shown_as": SHOWN[kind], "prompt": mark, "negative": NEGATIVE, "pack": prefix_note})
+                continue
             if star:
                 rows.append({"category": kind, "what": "star power", "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),
                              "size": SIZES[kind], "shown_as": SHOWN[kind], "prompt": star, "negative": NEGATIVE, "pack": prefix_note})

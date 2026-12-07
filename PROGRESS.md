@@ -3311,6 +3311,18 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
+
+
+## Missing art filled (2026-12-07, art audit)
+- Audit of every picture make_art_list.py lists (8,717): 514 were missing, all of them power icons except one card.
+  Painted at low quality ($0.0255 each, ledger /mnt/project-files/art/openai_run/missing_art_ledger.jsonl):
+  392 Champion Mark icons (a wax seal pressed with the champion's star emblem motif, in its set's style; silver rim
+  for the 3-star Mark, gold for the 6-star; make_art_list.mark_prompt), 28 enemy map effects (node_effects,
+  node_effects2), 21 base boss/elite powers (encounters_batch3), 10 pack adventure final-boss powers, 8 curses,
+  26 duo bonuses, 28 relic set bonuses (looks from tools/art/missing_icon_looks.py -> extra_power_looks.json) and
+  the Champion's Echo card.
+- tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
+- Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
 ## Thyra Glasswinter, the ice witch (2026-12-07, thread "Build an original ice-witch champion")
 Thomas asked for a champion in the playstyle of Frostbite control, cheap frozen giants, a colossus and a deck attack that
 wins (inspired by a LoR champion; every card, number, name and picture is our own, no flat copy of any card effect).

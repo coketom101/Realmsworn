@@ -584,7 +584,8 @@ func run_stats(run_state, levels_gained):
 		"battles_won": int(st.get("wins", 0)), "elites_won": elites, "bosses_won": bosses, "gold_earned": int(st.get("gold_earned", 0)),
 		"cards_added": int(st.get("cards_added", 0)), "items_added": int(st.get("items_added", 0)), "powers_gained": int(st.get("powers_gained", 0)),
 		"supports_recruited": run_state.get("supports", []).size(), "relics_found": run_state.get("relics_found", []).size(),
-		"champion_levels": levels_gained, "modes_won": 1 if won and run_state.get("mode_id", "") != "" else 0}
+		"champion_levels": levels_gained, "modes_won": 1 if won and run_state.get("mode_id", "") != "" else 0,
+		"gf_adventures_won": 1 if won and run_state.get("girlfriend", false) else 0}
 
 func _ids_to_watch():
 	var out = []

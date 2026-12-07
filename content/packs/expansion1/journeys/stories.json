@@ -1647,6 +1647,33 @@
           "outro": "He let them all in. It was crowded, but they won."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_ottoline",
+      "name": "The Journey of Ottoline Tickwell",
+      "champion": "expansion1:champ_ottoline",
+      "story": [
+        {
+          "name": "The Stuck Clock",
+          "intro": "The great clock of {adventure} has stopped, and nobody can find the jammed cog.",
+          "outro": "Ottoline found it with a very small bomb. The clock is running again, a little faster than before."
+        },
+        {
+          "name": "The Rubble Road",
+          "intro": "A rockfall has closed the only road through {adventure}.",
+          "outro": "Ottoline cleared it in one afternoon and nine neat bangs. The road is wider now."
+        },
+        {
+          "name": "The Rival Sapper",
+          "intro": "A rival tinker in {adventure} says his bombs go off louder than Ottoline's.",
+          "outro": "They do. Hers go off on time. He has gone home to work on that."
+        },
+        {
+          "name": "The Last Tick",
+          "intro": "An iron fortress blocks the way through {adventure}, and its walls have never fallen.",
+          "outro": "Ottoline planted one charge, then another, then all of them. The walls fell in perfect order."
+        }
+      ]
     }
   ]
 }

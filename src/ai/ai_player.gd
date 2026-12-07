@@ -1235,6 +1235,10 @@ func _score_op(c, p, e, target, depth, source):
 				return amt * 0.5 if spec != "chosen" and spec != "self" else -1.0
 			var total = 0.0
 			for h in hits:
+				# spare_allies (Hailfall): own units take none of it; a survival payoff is still worth a little.
+				if e.get("spare_allies", false) and h["u"]["owner"] == p:
+					total += 0.5 * h["share"]
+					continue
 				total += h["share"] * _damage_delta(c, p, h["u"], amt, spec == "chosen")
 			return total + (0.4 * amt if op == "drain" else 0.0)
 		"kill", "obliterate":

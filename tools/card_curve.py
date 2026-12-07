@@ -277,6 +277,8 @@ class Scorer:
             notes.add("unrated op " + op)
         if op == "damage":
             a = self.amount(e.get("amount", 0), notes)
+            if e.get("spare_allies") and t == "all_units":
+                t = "all_enemies"     # Hailfall: your own units are spared (and count as surviving it)
             if t in OWN:
                 return 0.0           # self-damage is a cost the card's other text pays for
             if t == "enemy_nexus":

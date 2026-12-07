@@ -1,6 +1,6 @@
 # Art list
 
-8954 pictures: 4613 cards, 654 relics, 2808 powers, 841 items, 38 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+8956 pictures: 4615 cards, 654 relics, 2808 powers, 841 items, 38 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -14908,6 +14908,8 @@
   a whole army reflected in a giant silver mirror, shimmering mirrors, deep blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grove Awakening** (spell) - `art/cards/expansion1--grove_awakening.png`
   a whole grove of trees opening their eyes at dawn, radiant sunlight, emerald green colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hailfall** (spell) - `art/cards/expansion1--hailfall.png`
+  hailstones the size of fists hammering a battlefield, a witch standing calm in the middle, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hailstorm** (spell) - `art/cards/expansion1--hailstorm.png`
   a storm of huge hailstones over a battlefield, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Half-Crown Vow** (spell) - `art/cards/expansion1--half_crown_vow.png`
@@ -15244,6 +15246,8 @@
   spell illustration evoking 'Settle Accounts', warm healing light washing over a wounded warrior, imperial regalia, golden amber colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Settle the Feud** (spell) - `art/cards/expansion1--settle_the_feud.png`
   two old enemies crossing swords at sunset, war banners, crimson red colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Shardstorm** (spell) - `art/cards/expansion1--shardstorm.png`
+  a whirling storm of ice shards tearing across a battlefield under a white sky, ice and snow, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shatterpoint** (spell) - `art/cards/expansion1--shatterpoint.png`
   a tall mirror on a battlefield exploding into a burst of glittering shards, a reflected warrior breaking apart, shimmering mirrors, icy blue colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sheepshank Snare** (spell) - `art/cards/expansion1--sheepshank_snare.png`

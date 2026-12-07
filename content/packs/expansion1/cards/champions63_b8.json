@@ -9,6 +9,9 @@
       "power": 2,
       "health": 5,
       "champion": true,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -47,6 +50,9 @@
       "health": 6,
       "champion": true,
       "token": true,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -115,6 +121,7 @@
       "champion": true,
       "token": true,
       "keywords": [
+        "expansion1:rimehide",
         "tough"
       ],
       "abilities": [
@@ -334,6 +341,9 @@
       "cost": 2,
       "power": 8,
       "health": 8,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -405,6 +415,7 @@
       "power": 5,
       "health": 5,
       "keywords": [
+        "expansion1:rimehide",
         "tough"
       ],
       "rarity": "common",
@@ -482,6 +493,7 @@
       "power": 9,
       "health": 7,
       "keywords": [
+        "expansion1:rimehide",
         "overwhelm"
       ],
       "rarity": "rare",
@@ -555,6 +567,7 @@
       "power": 6,
       "health": 6,
       "keywords": [
+        "expansion1:rimehide",
         "regeneration"
       ],
       "rarity": "rare",
@@ -589,6 +602,61 @@
       ],
       "text": "Melt 1. Draw 1.",
       "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hailfall",
+      "name": "Hailfall",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 1,
+          "spare_allies": true
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -1,
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Deal 1 to all units. Your allies take no damage from it but still count as surviving it. Melt 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shardstorm",
+      "name": "Shardstorm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 1,
+          "spare_allies": true
+        },
+        {
+          "op": "frostbite",
+          "target": "all_enemies"
+        }
+      ],
+      "text": "Deal 1 to all units. Your allies take no damage from it but still count as surviving it. Frostbite all enemies.",
+      "rarity": "rare",
       "region": "Frostmere",
       "art": {
         "motif": "snowflake",
@@ -655,6 +723,9 @@
       "cost": 3,
       "power": 2,
       "health": 4,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -819,6 +890,9 @@
       "cost": 1,
       "power": 1,
       "health": 2,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -884,6 +958,9 @@
       "cost": 2,
       "power": 3,
       "health": 2,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -974,6 +1051,9 @@
       "cost": 2,
       "power": 6,
       "health": 5,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1022,6 +1102,9 @@
       "cost": 5,
       "power": 3,
       "health": 6,
+      "keywords": [
+        "expansion1:rimehide"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",

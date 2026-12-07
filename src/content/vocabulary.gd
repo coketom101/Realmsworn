@@ -100,7 +100,7 @@ const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at 
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
-	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
+	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "spare_allies": "bool"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
 	"heal": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
 	"buff": {"params": {"target": "target", "max_power": "value", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},

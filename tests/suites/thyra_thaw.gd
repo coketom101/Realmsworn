@@ -173,3 +173,23 @@ func test_thyra_levels_from_her_sleepers_and_then_from_hrimgard():
 	check(t["card"] == X + "thyra_3", "Hrimgard woke: Thyra reached her final form (%s)" % t["card"])
 	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
 	completed = true
+
+func test_hailfall_spares_your_side_and_rimehide_grows_from_it():
+	var gm = game()
+	var t = runner.put(gm, 0, X + "thyra")
+	var s = runner.put(gm, 0, X + "glacier_sleeper")
+	var foe = runner.put(gm, 1, "base:recruit")
+	var foe_hp = gm.health_of(foe)
+	run(gm, [{"op": "damage", "target": "all_units", "amount": 1, "spare_allies": true}])
+	check(t["damage"] == 0 and s["damage"] == 0, "your own units took no damage")
+	check(gm.power_of(t) == 4 and gm.health_of(t) == 7, "Rimehide: Thyra still counts as hit and grew +2|+2 (%d|%d)" % [gm.power_of(t), gm.health_of(t)])
+	check(gm.health_of(foe) == foe_hp - 1 or foe["doomed"], "the enemy took 1")
+	completed = true
+
+func test_rimehide_grows_from_enemy_damage_too():
+	var gm = game()
+	var c = runner.put(gm, 0, X + "deep_ice_chorister")
+	Effects.run_list(gm, [{"op": "damage", "target": "all_enemies", "amount": 2}], {"player": 1, "source": -1})
+	gm._resolve_events()
+	check(gm.power_of(c) == 4 and gm.health_of(c) == 4, "took 2, grew +2|+2: 4|6 with 2 damage = 4|4 (%d|%d)" % [gm.power_of(c), gm.health_of(c)])
+	completed = true

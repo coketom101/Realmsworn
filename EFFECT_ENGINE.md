@@ -336,6 +336,9 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
     `meltwater`). Melt = `add_stacks` with a negative amount on `all_allies` `with_keyword` Thaw.
   - Op `mill` takes `bottom: true` (Bury: cards leave from the bottom of the deck, fx "cards" how "bury", counter
     `cards_buried`) and `leave` (a value: never takes the deck below that many cards; the AI counts only what goes).
+  - Op `damage` takes `spare_allies: true`: units of the caster's own side take none of it but still count as surviving
+    damage (Combat.spared_hit: on_survive_damage, ally_survives_damage, counter allies_survived_damage). Tough and
+    Barrier do not stop that.
   - Storm needs no op: a Storm spell's effects are followed by `repeat {times: min(spells_cast_round, 3)}` of the
     same effects (the spell's own cast is counted after its effects, so spells_cast_round is the other spells).
 

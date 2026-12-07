@@ -2829,6 +2829,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:rimehide": {
+   "v": "glass",
+   "root": 75,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "expansion1:rings": {
    "v": "bell",
    "root": 69,

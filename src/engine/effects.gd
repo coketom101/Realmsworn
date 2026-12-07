@@ -923,7 +923,11 @@ static func _on_target(c, effect, t, ctx, amount):
 		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount, "kind": ZAP_KINDS.get(effect["op"], "hurt")})
 	match effect["op"]:
 		"damage":
-			c.damage_unit(u, amount, true)
+			# spare_allies (Thyra's Hailfall): your own units take none of it but still count as surviving damage.
+			if effect.get("spare_allies", false) and u["owner"] == p:
+				c.spared_hit(u)
+			else:
+				c.damage_unit(u, amount, true)
 		"heal":
 			var healed = min(u["damage"], max(0, amount))
 			u["damage"] -= healed

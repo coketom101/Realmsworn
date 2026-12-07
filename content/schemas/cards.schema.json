@@ -906,6 +906,9 @@
         "bottom": {
           "type": "boolean"
         },
+        "spare_allies": {
+          "type": "boolean"
+        },
         "leave": {
           "$ref": "#/$defs/value"
         },

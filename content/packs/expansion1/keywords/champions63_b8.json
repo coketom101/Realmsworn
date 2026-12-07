@@ -22,6 +22,27 @@
       "ai_value": -0.4,
       "board_fx": "mist",
       "loss_counter": "meltwater"
+    },
+    {
+      "id": "expansion1:rimehide",
+      "name": "Rimehide",
+      "text": "When I survive damage: Grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.5,
+      "board_fx": "mist"
     }
   ]
 }

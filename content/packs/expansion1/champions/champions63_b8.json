@@ -122,6 +122,8 @@
       ],
       "reward_cards": [
         "expansion1:hollow_glacier",
+        "expansion1:shardstorm",
+        "expansion1:hoarfrost_lance",
         "expansion1:icebound_troll",
         "expansion1:call_of_the_deep_ice",
         "expansion1:the_long_burial"

@@ -2395,6 +2395,16 @@ func damage_unit(u, amount, noncombat):
 		_broadcast(p, "ally_survives_damage", info)
 	return dealt
 
+# A hit that does no damage but counts as surviving damage (op damage with spare_allies on your own units).
+func spared_hit(u):
+	if u == null or u["doomed"] or health_of(u) <= 0:
+		return
+	var p = u["owner"]
+	_count(p, "allies_survived_damage", 1)
+	var info = {"event_unit": u["uid"], "noncombat": true}
+	_queue_unit(u, "on_survive_damage", info)
+	_broadcast(p, "ally_survives_damage", info)
+
 func damage_nexus(p, amount):
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	players[p]["nexus"] -= dealt

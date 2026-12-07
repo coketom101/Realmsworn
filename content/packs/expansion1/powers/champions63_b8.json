@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Game Start: Add 3 Meltwater. Round Start: Melt 1.",
+      "text": "Game Start: Add 6 Meltwater. Round Start: Melt 1 and Frostbite the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "meltwater",
-              "amount": 3
+              "amount": 6
             }
           ]
         },
@@ -28,6 +28,10 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
             }
           ]
         }
@@ -58,35 +62,28 @@
     },
     {
       "id": "expansion1:star_thyra_3",
-      "name": "Deep Thaw",
+      "name": "Tomb of Glass",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Game Start: Add 6 Meltwater. Round Start: Melt 1 and Frostbite the weakest enemy.",
+      "text": "When you Frostbite an enemy: Bury 1 card from the bottom of the enemy deck and grant your Thaw allies +0|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_frostbitten",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "meltwater",
-              "amount": 6
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "all_allies",
-              "keyword": "expansion1:thaw",
-              "amount": -1,
-              "with_keyword": "expansion1:thaw"
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "bottom": true
             },
             {
-              "op": "frostbite",
-              "target": "weakest_enemy"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:thaw"
             }
           ]
         }

@@ -354,4 +354,12 @@ UNIQUE = {
           A("ally_dies", heal("own_nexus", 2), buff("all_allies", 1, 0, with_keyword=B + "molt"), cond=card_sub("drake"))),
         "When I survive damage: Grant me +2|+2.",
         A("on_survive_damage", buff("self", 2, 2))),
+    # ------------------------------------------------------------------ Expansion 1 additions (after 2.1)
+    X + "champ_thyra": U(
+        S("Tomb of Glass", "When you Frostbite an enemy: Bury 1 card from the bottom of the enemy deck and grant your "
+          "Thaw allies +0|+1.",
+          A("enemy_frostbitten", op("mill", amount=1, side="enemy", bottom=True),
+            buff("all_allies", 0, 1, with_keyword=X + "thaw"))),
+        "When summoned: Frostbite every enemy with 3 or less Power.",
+        A("on_summon", frost("all_enemies", max_power=3))),
 }

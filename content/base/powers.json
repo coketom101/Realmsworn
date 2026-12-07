@@ -873,7 +873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Round Start: Kill your weakest follower and grant your champions +2|+2.",
+      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -887,7 +887,8 @@
               "target": "ally_champions",
               "power": 2,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
@@ -1004,7 +1005,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Round End: If an ally struck the enemy Nexus this round, draw 1 and grant your Elusive allies +1|+1.",
+      "text": "Round End: If an ally struck the enemy Nexus this round, draw 1 and grant your Elusive allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1019,7 +1020,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "elusive"
+              "with_keyword": "elusive",
+              "everywhere": true
             }
           ],
           "conditions": [

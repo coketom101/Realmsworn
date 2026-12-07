@@ -4,7 +4,7 @@ Thomas asked for an Everywhere buff keyword and for the effects that fit it to u
 everything it did on the board and now also reaches the matching cards in hand, in the deck and summoned or created
 later (buffs only). Made by `python tools/everywhere_pass.py`; the rules are in its docstring.
 
-Totals: 297 entries. By kind: cards 169, treasures 7, star powers 35, Champion Marks 23, relics 28, items 27, adventure powers 8. By pack: astra_elight 6, astra_rev 8, astra_torment 6, base 53, beyond 171, expansion1 53.
+Totals: 301 entries. By kind: cards 169, treasures 7, star powers 37, Champion Marks 24, relics 28, items 28, adventure powers 8. By pack: astra_elight 6, astra_rev 8, astra_torment 6, base 56, beyond 171, expansion1 53, hellbreak 1.
 
 ## Sims
 
@@ -200,11 +200,13 @@ were not changed.
 | beyond:loot_big_top_strongman | The Big Top Strongman | When summoned: Grant my other allies Everywhere +1\|+1 and Tough. |
 | beyond:loot_rockslide | The Rockslide | Summon 3 Stone Shards and grant your allies Everywhere +1\|+1. |
 
-## Star powers (35)
+## Star powers (37)
 
 | Id | Name | New text |
 |---|---|---|
 | astra_rev:star_vaeth_4 | Time Is Short | Doom ticks every round: Round Start: On odd rounds, your allies with Doom get +1\|+0 Everywhere. |
+| base:star_corvin_3 | Pale Ferry | Round Start: Kill your weakest follower and grant your champions Everywhere +2\|+2. |
+| base:star_nerra_3 | Riptide Haul | Round End: If an ally struck the enemy Nexus this round, draw 1 and grant your Elusive allies Everywhere +1\|+1. |
 | beyond:star_aunee_5 | Choir of Stars | Aunee carries Star-Woven Halo (+1\|+1, SpellShield). Round Start: Your Ascended allies get +1\|+1 Everywhere. |
 | beyond:star_barnaby_3 | Hungry Beasts | Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts Everywhere +1\|+0. |
 | beyond:star_edmund_1 | Full Moon | Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Feral Everywhere +0\|+1, then deal 1 to them. |
@@ -240,7 +242,7 @@ were not changed.
 | expansion1:star_vosk_4 | Burn It Hot | Round End: Grant your allies with Redline Everywhere +1\|+1. |
 | expansion1:star_wrack_5 | Crew of the Drowned | Wrack carries Drowned Bell Clapper (+2\|+1, Tough). Round End: Grant your Ephemeral allies Everywhere +1\|+0. |
 
-## Champion Marks (23)
+## Champion Marks (24)
 
 | Id | Name | New text |
 |---|---|---|
@@ -267,6 +269,7 @@ were not changed.
 | expansion1:power_mark_selka_6 | Mark of the Star Loom | Round End: Grant your Celestial allies Everywhere +2\|+2. |
 | expansion1:power_mark_teodric | Mark of the Mirror Gate | Round Start: If you Rebuked 2 or more times, grant your champions Everywhere Spellshield. |
 | expansion1:power_mark_wrack | Mark of the Drowned Captain | Round End: If 3 or more units washed up, grant your champions Everywhere +1\|+1. |
+| hellbreak:power_mark_velvetine_6 | Mark of the Red Smoke | Round End: Grant your Elusive allies Everywhere +1\|+0. |
 
 ## Relics (28)
 
@@ -301,7 +304,7 @@ were not changed.
 | expansion1:relic_wax_sealed_contract | Wax-Sealed Contract | Severine only. Round Start: Grant your champions Everywhere +1\|+1 for each Debt you owe. |
 | expansion1:relic_wyrmscale_charm | Wyrmscale Charm | Wenna only. Round Start: Grant your Hushed allies Everywhere +1\|+1. |
 
-## Items (27)
+## Items (28)
 
 | Id | Name | New text |
 |---|---|---|
@@ -316,6 +319,7 @@ were not changed.
 | base:item_spare_coil | Spare Coil | Last Breath: Add 1 Assimilated and grant your champions Everywhere +1\|+1. |
 | base:item_still_mind_beads | Still-Mind Beads | Round End: If I didn't attack this round, grant your Monks Everywhere +1\|+1. |
 | base:item_titans_belt | Titan's Belt | +2\|+2. When summoned: Grant your other Giants Everywhere +1\|+1. |
+| base:sig_sorvane | Iron Diadem | +1\|+1 and Overwhelm. Round Start: Grant your Soldiers Everywhere +1\|+1. |
 | beyond:item_club_badge | Club Badge | When summoned: Grant your other Students Everywhere +0\|+1. |
 | beyond:item_colossus_core | Colossus Core | Round Start: Grant your Sentinels Everywhere +0\|+2. |
 | beyond:item_dojo_seal | Dojo Seal | When summoned: Grant your Samurai Everywhere Challenger. |

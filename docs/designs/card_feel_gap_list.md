@@ -37,6 +37,9 @@ they are dragged, expensive units hit the board much harder than cheap ones, cha
 | Cast spells just fade | Done (batch 3): after it has been seen, the spell's card swells 1 -> 1.35 -> 1.8 and brightens away in 0.65 s (astralab's release) | BattleFx._release, RELEASE |
 | Taking a reward is a page change | Done (batch 3): the chosen card or medallion lifts off the page and flies to the next page's DECK & POWERS button | RewardFeel.take_away/fly_home |
 | Only hand cards feel 3D | Done (batch 3): big cards on reward, library and choice screens grow from their middle with picture parallax, foil following the pointer and a shadow | CardWidget._hover (TILT_MIN_W) |
+| Every unit dies the same whatever it cost | Done (batch 4): heavy and colossal units (and champions) flare, shudder as they crack, then slump over the edge nearest their owner and crash in dust, stone chips and a thud a tier lighter than their landing; colossal ones shake the table and send a shockwave along the row. Overkilled units are still thrown; recalls, captures and obliterations keep their own exits | CardWeight.collapse, BattleFx._collapses |
+| Drawn cards fly flat | Done (batch 4): a soft shadow follows the drawn card through the air, furthest below it at the top of the arc | BattleFx._draw_in |
+| A levelling champion turns on the spot | Done (batch 4): a shadow opens under it as it lifts and turns with it, and a gold ring of force runs along the row as it settles back | BattleFx._flip_lift |
 | Level-up rays appeared before their moment | Fixed (set_parallel right after tween_interval) | BattleFx._rays |
 
 ## Still open

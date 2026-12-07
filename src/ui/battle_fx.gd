@@ -248,7 +248,7 @@ static func plan(before, after, events, level):
 		if not after["units"].has(uid):
 			var was = before["units"][uid]
 			var death = {"anim": "death", "at": impact.get(uid, zap_land.get(uid, struck if n > 0 else after_cast)) + 0.08, "uid": uid,
-				"side": was["side"], "card": was["card"], "fall": full}
+				"side": was["side"], "card": was["card"], "fall": full, "weight": Weight.tier(was.get("cost", 0), was.get("champ", false))}
 			if gone.has(uid):
 				# recalled to hand, captured by a unit, obliterated: it leaves its own way, not as a death
 				death.merge(gone[uid], true)
@@ -259,7 +259,8 @@ static func plan(before, after, events, level):
 	var settle = 0.0
 	for st in out:
 		if st["anim"] == "death":
-			settle = max(settle, float(st["at"]) + 0.35)
+			var slump = Weight.collapse_hit(st.get("weight", 0)) - 0.08 if _collapses(st) else 0.0
+			settle = max(settle, float(st["at"]) + 0.35 + slump)
 		elif st["anim"] == "tag" and st.get("moves", false):
 			settle = max(settle, float(st["at"]) + 0.3)   # a seized unit is hit where it stood, then crosses over
 	out.append({"anim": "settle", "at": settle})
@@ -398,7 +399,13 @@ static func duration(steps):
 	var end = 0.0
 	for s in steps:
 		end = max(end, float(s["at"]) + ((0.72 + RELEASE if s.get("full", false) else 1.0) if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"])))))))
+		if s["anim"] == "death" and _collapses(s):
+			end = max(end, float(s["at"]) + Weight.collapse_time(s.get("weight", 0)) + 0.3)   # the dust settling
 	return end
+
+# A death step that plays as a heavy collapse (card_weight.gd) rather than the usual fall.
+static func _collapses(s) -> bool:
+	return s.get("fall", false) and not s.get("thrown", false) and not s.has("how") and Weight.heavy_death(s.get("weight", 0))
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
 # Health and Nexus numbers keep their old values until each hit lands, so nothing is spoiled in advance.
@@ -505,11 +512,16 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			if ghost != null and s.get("thrown", false):
 				_thrown(layer, ghost, r, float(s["at"]), int(s["uid"]))
 				ghosts[s["uid"]] = ghost
+			elif ghost != null and _collapses(s):
+				# a dear unit shudders, slumps onto the table and breaks up in dust (card_weight.gd)
+				Weight.collapse(load("res://src/ui/battle_fx.gd"), layer, ghost, r, int(s.get("side", 0)), int(s["weight"]), float(s["at"]))
+				ghosts[s["uid"]] = ghost
 			elif ghost != null:
 				_fall(layer, ghost, r, s.get("fall", false), float(s["at"]), int(s.get("side", 0)))
 				ghosts[s["uid"]] = ghost
 			if s.get("fall", false):
-				Juice.shatter(layer, r, Color(1.0, 0.6, 0.3) if s["side"] == 1 else Color(0.55, 0.75, 1.0), float(s["at"]) + 0.06, int(s["uid"]))
+				var crack = Weight.collapse_hit(s.get("weight", 0)) - 0.02 if _collapses(s) else 0.06
+				Juice.shatter(layer, r, Color(1.0, 0.6, 0.3) if s["side"] == 1 else Color(0.55, 0.75, 1.0), float(s["at"]) + crack, int(s["uid"]))
 	var origin_used = false
 	for s in steps:
 		var a = s["anim"]
@@ -864,6 +876,31 @@ static func _level_flip(layer, w, s, at):
 		_rays(layer, _center_of(w), w.size.y * 1.5, at, lift + 2.0 * FLIP_HALF + 0.35, w.get_parent())
 		_burst(layer, _center_of(w), Color(1.0, 0.85, 0.35), reveal, 2.4)
 		_burst(layer, _center_of(w), Color(1.0, 0.95, 0.7), reveal + 0.18, 3.2)
+	if big and w.is_inside_tree():
+		_flip_lift(layer, w, at, lift, reveal + FLIP_HALF + 0.12)
+
+# The levelling card is lifted off the table: a shadow opens under it as it rises (and turns with it, being its
+# child), and when it settles back down a ring of force runs out along the row.
+static func _flip_lift(layer, w, at, lift, settle):
+	var sh = Weight.Shadow.new()
+	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sh.show_behind_parent = true
+	sh.size = w.size
+	sh.height = 0.0
+	sh.modulate.a = 0.0
+	w.add_child(sh)
+	var t = _tween(sh)
+	t.tween_interval(at)
+	t.tween_property(sh, "modulate:a", 1.0, lift * 0.5)
+	t.parallel().tween_property(sh, "height", 0.75, lift).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_interval(max(0.0, settle - at - lift))
+	t.tween_property(sh, "height", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_callback(func():
+		if flashes and is_instance_valid(layer) and is_instance_valid(w):
+			var r = w.get_global_rect()
+			Weight._wave(load("res://src/ui/battle_fx.gd"), layer, r.get_center(), r.size.x * 2.0, Color(1.0, 0.85, 0.45)))
+	t.tween_property(sh, "modulate:a", 0.0, 0.15)
+	t.tween_callback(sh.queue_free)
 
 # Slowly turning golden light rays behind a levelling card.
 static func _rays(layer, at_pos, reach, at, length, w_parent = null):
@@ -1270,9 +1307,18 @@ static func _draw_in(w, from_rect, at, fly):
 	# property tweens read their start when their step begins, so the start values are given with from()
 	var start = w.position + (from_rect.get_center() - w.size / 2 - w.global_position)
 	w.pivot_offset = w.size / 2
+	# a soft shadow follows it through the air, furthest below it at the top of the arc (CardWeight.Shadow)
+	var sh = Weight.Shadow.new()
+	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sh.show_behind_parent = true
+	sh.size = w.size
+	sh.modulate.a = 0.0
+	w.add_child(sh)
 	t.tween_callback(func():
 		w.z_index = 8
-		w.modulate.a = 1.0)
+		w.modulate.a = 1.0
+		if is_instance_valid(sh):
+			sh.modulate.a = 1.0)
 	# astralab's draw: 0.52 s on its flight curve, the card turning over on the way (its back shows until it is
 	# edge-on, then its face)
 	var face_down = "info" in w and typeof(w.info) == TYPE_DICTIONARY and not w.info.get("back", false)
@@ -1285,6 +1331,8 @@ static func _draw_in(w, from_rect, at, fly):
 		var grow = lerp(0.35, 1.0, e)
 		var turn = abs(cos(PI * clamp(k * 1.6, 0.0, 1.0)))   # edge-on at about a third of the way
 		w.scale = Vector2(grow * max(turn, 0.02), grow)
+		if is_instance_valid(sh):
+			sh.height = sin(PI * e) * 0.9
 		if face_down:
 			var back = k < 0.31
 			if bool(w.info.get("back", false)) != back:
@@ -1294,6 +1342,8 @@ static func _draw_in(w, from_rect, at, fly):
 					w.info.erase("back")
 				w.queue_redraw(), 0.0, 1.0, DRAW_FLIGHT)
 	t.tween_callback(func():
+		if is_instance_valid(sh):
+			sh.queue_free()
 		if is_instance_valid(w):
 			w.z_index = 0
 			w.scale = Vector2.ONE

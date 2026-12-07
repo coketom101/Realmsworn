@@ -219,3 +219,31 @@ func test_reward_take_away_outside_tree():
 	check(RewardFeel.take_away(null, w) == null, "nothing to fly outside the tree")
 	w.free()
 	completed = true
+
+func test_heavy_deaths_collapse():
+	var BattleFx = load("res://src/ui/battle_fx.gd")
+	var empty = {"units": {}, "nexus": [20, 20], "round": 1, "token": [true, false]}
+	var deaths = func(cost, champ = false, level = "full"):
+		return BattleFx.plan(_after(cost, champ), empty, [], level).filter(func(s): return s["anim"] == "death")
+	var light = deaths.call(1)
+	var big = deaths.call(8)
+	var champ = deaths.call(2, true)
+	check(light.size() == 1 and int(light[0]["weight"]) == 0 and not BattleFx._collapses(light[0]), "a cheap unit dies the usual way")
+	check(big.size() == 1 and int(big[0]["weight"]) == 3 and BattleFx._collapses(big[0]), "an 8-mana unit collapses")
+	check(champ.size() == 1 and BattleFx._collapses(champ[0]), "a champion collapses like a heavy unit")
+	var reduced = deaths.call(8, false, "reduced")
+	check(reduced.size() == 1 and not BattleFx._collapses(reduced[0]), "reduced effects keep the plain fade")
+	check(BattleFx.duration(big) > BattleFx.duration(light), "a collapse takes longer than a light death")
+	check(Weight.collapse_hit(3) > Weight.collapse_hit(2) and Weight.collapse_time(3) > Weight.collapse_hit(3),
+		"colossal units shudder longer before they hit the table")
+	check(Weight.collapse_sound(2) == "land_1" and Weight.collapse_sound(3) == "land_2", "the crash is a tier lighter than the landing")
+	var sounds = Juice.sound_times(big).map(func(x): return x[1])
+	check("land_2" in sounds, "a colossal death crashes as it hits the table")
+	check(not ("land_0" in Juice.sound_times(light).map(func(x): return x[1])), "a light death has no crash")
+	var gone = big[0].duplicate()
+	gone["how"] = "recall"
+	check(not BattleFx._collapses(gone), "a recalled unit leaves its own way, not as a collapse")
+	var thrown = big[0].duplicate()
+	thrown["thrown"] = true
+	check(not BattleFx._collapses(thrown), "an overkilled unit is still thrown")
+	completed = true

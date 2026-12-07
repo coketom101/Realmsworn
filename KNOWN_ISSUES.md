@@ -452,6 +452,10 @@
   softer. The PC build keeps the full pictures (its zip grows with every art batch).
 - Still open from 2.0: on a phone with Settings > Display > Screen edge space at Medium or Large the battle page is
   10 to 26 px taller than the screen (the default fits).
+- Main menu update offer (found 2026-12-07 after the release): in 2.0 and 2.1 the UPDATE AVAILABLE panel sits under
+  the menu list and runs off the bottom of the screen at PC and phone sizes, so its Update now button cannot be
+  reached there (the phone CARD ART panel the same way). Fixed for the versions after 2.1 (the notices now sit in
+  the bottom right corner and grow upwards). Until then: Settings > Updates > Update now, which works.
 
 ## ElevenLabs music terms (2026-12-07)
 

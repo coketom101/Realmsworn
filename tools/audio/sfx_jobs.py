@@ -143,6 +143,7 @@ SOUND_OF = {
     "neon verge": "a cyberpunk glitch, a neon buzz and a digital synth hit",
     "the titanfall steppe": "earth-shaking footsteps, a rumble and a distant thunder",
     "the worldspine": "huge grinding stone, an earthquake rumble and a titanic horn",
+    "the hellbreak": "a distorted electric guitar chug, a shotgun pump and a burst of hellfire",
     "reign of torment": "rattling chains, a cruel dark organ hit and a whip",
     "order of the eternal light": "a radiant choir, church bells and a holy shimmer",
     "the final revelation": "a cosmic hum, a reversed swell and a deep otherworldly boom",
@@ -176,6 +177,22 @@ FAMILY_WORDS = {
     "drain": "a draining life-force whoosh",
 }
 
+# Keywords whose sound should say what they do, not just their sound family (Hellbreak, 2026-12-07).
+KW_WORDS = {
+    "hellbreak:hellforged": "a hammer ringing on white-hot steel with a hiss of hellfire",
+    "hellbreak:flourish": "a quick blade twirl whoosh ending in a bright sparkle",
+    "hellbreak:pinned": "a throwing knife thudding into wood with an electric crackle",
+    "hellbreak:homing": "a spinning blade whirring away and snapping back into a hand",
+    "hellbreak:foretold": "a single clock tick and a soft glassy chime",
+    "hellbreak:sharpshot": "a suppressed rifle shot and a shell casing tinkling on concrete",
+    "hellbreak:hotblood": "a heartbeat thump into a roaring flame",
+    "hellbreak:debt": "gold coins clinking into a heavy iron vault",
+    "hellbreak:infused": "a syringe plunger and a thick bubbling liquid",
+    "hellbreak:quarry": "a hunting horn note and an arrow thunk",
+    "hellbreak:bewitched": "a sultry red-smoke whoosh and fluttering moth wings",
+    "hellbreak:carriage": "a heavy train coupling clank and a hiss of brakes",
+}
+
 
 def jobs():
     out = []
@@ -191,7 +208,7 @@ def jobs():
         kw = kws.get(kid, {})
         name = kw.get("name", kid.split(":")[-1].replace("_", " ").title())
         out.append({"id": "kw_" + slug(kid), "kind": "sfx", "sound": "kw:" + kid, "seconds": 1.0, "model": M,
-                    "prompt": f"Short fantasy card game ability sound for a power called {name}: {FAMILY_WORDS.get(r['v'], 'a magical chime')}, "
+                    "prompt": f"Short fantasy card game ability sound for a power called {name}: {KW_WORDS.get(kid) or FAMILY_WORDS.get(r['v'], 'a magical chime')}, "
                               f"punchy and distinct, under one second.{TAIL}", "note": f"keyword {kid}"})
     for theme in sorted(smap["themes"]):
         desc = SOUND_OF.get(theme, "a short magical accent")

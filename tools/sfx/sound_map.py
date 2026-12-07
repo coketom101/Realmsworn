@@ -68,6 +68,7 @@ THEMES = {
     "Neon Verge": ("synth", "minor", 52, {"v": "zap", "root": 76, "notes": [0, 7], "gap": 0.05, "len": 0.2}),
     "The Titanfall Steppe": ("drum", "pent_minor", 40, {"v": "thunder", "root": 36, "notes": [0], "len": 0.6}),
     "The Worldspine": ("drum", "pent_minor", 38, {"v": "thunder", "root": 34, "notes": [0], "len": 0.6}),
+    "The Hellbreak": ("metal", "harmonic", 45, {"v": "crackle", "root": 41, "notes": [0, 6], "gap": 0.06, "len": 0.35}),
     # Thomas's Astralab packs
     "Reign of Torment": ("dark", "harmonic", 44, {"v": "dark", "root": 38, "notes": [0, 1], "gap": 0.1, "len": 0.4}),
     "Order of the Eternal Light": ("choir", "major", 60, {"v": "chime", "root": 79, "notes": [0, 4, 7], "gap": 0.06, "len": 0.4}),

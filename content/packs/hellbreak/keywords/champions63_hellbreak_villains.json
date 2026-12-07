@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "hellbreak:debt",
+      "name": "Debt",
+      "text": "I have -1|-0 for each Debt. When I die, my creditor gains a Soul for each Debt.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "souls",
+              "amount": {
+                "stacks": "hellbreak:debt",
+                "of": "self"
+              },
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true,
+      "ai_value": -0.8,
+      "board_fx": "gilded",
+      "stat_per_stack": {
+        "power": -1,
+        "health": 0
+      }
+    },
+    {
+      "id": "hellbreak:infused",
+      "name": "Infused",
+      "text": "I have +1|+1 for each Infused. Round End: I take 1 damage.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 0.7,
+      "board_fx": "veins",
+      "stat_per_stack": {
+        "power": 1,
+        "health": 1
+      }
+    },
+    {
+      "id": "hellbreak:quarry",
+      "name": "Quarry",
+      "text": "Round Start: I'm Vulnerable this round. When I die, my hunter gains a Trophy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "trophies",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -0.7,
+      "board_fx": "exposed"
+    },
+    {
+      "id": "hellbreak:bewitched",
+      "name": "Bewitched",
+      "text": "Borrowed by a spell of red smoke. I go home at Round End.",
+      "ai_value": 0.0,
+      "board_fx": "mist"
+    },
+    {
+      "id": "hellbreak:carriage",
+      "name": "Carriage",
+      "text": "When summoned: If you have another ally, graft me into your strongest other ally.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "self",
+              "into": "strongest_other_ally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.4,
+      "board_fx": "stone"
+    }
+  ]
+}

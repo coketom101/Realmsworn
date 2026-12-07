@@ -543,7 +543,9 @@
             "unequip",
             "saga",
             "swell",
-            "iterate"
+            "iterate",
+            "throw_equipment",
+            "equip_from_hand"
           ]
         },
         "target": {
@@ -919,6 +921,18 @@
         "trigger": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "thrower": {
+          "type": "string"
+        },
+        "bonus": {
+          "$ref": "#/$defs/value"
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
         }
       },
       "allOf": [
@@ -1222,7 +1236,8 @@
             "ally_barrier_breaks",
             "nexus_damaged",
             "nexus_overheals",
-            "you_invert"
+            "you_invert",
+            "ally_throws"
           ]
         },
         "conditions": {

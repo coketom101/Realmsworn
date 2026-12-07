@@ -10,12 +10,23 @@
       ],
       "champion": "hellbreak:champ_ambrose",
       "archetype": "star_signature",
-      "text": "+1|+2, Challenger and Fated.",
+      "text": "+1|+2, Challenger and Fated. When I attack: Foresee 2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "challenger",
         "fated"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -27,12 +38,27 @@
       ],
       "champion": "hellbreak:champ_bridget",
       "archetype": "star_signature",
-      "text": "+2|+1, Scout and Impact.",
+      "text": "+2|+1, Scout and Impact. When I attack: Grant your allies with Sharpshot +1|+0 this round.",
       "power": 2,
       "health": 1,
       "keywords": [
         "scout",
         "impact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "hellbreak:sharpshot"
+            }
+          ]
+        }
       ]
     },
     {
@@ -44,12 +70,27 @@
       ],
       "champion": "hellbreak:champ_cressida",
       "archetype": "star_signature",
-      "text": "+1|+1, Regeneration and Lifesteal.",
+      "text": "+1|+1, Regeneration and Lifesteal. When I attack: Grant your Infused allies +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration",
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_keyword": "hellbreak:infused"
+            }
+          ]
+        }
       ]
     },
     {
@@ -61,12 +102,28 @@
       ],
       "champion": "hellbreak:champ_gorrow",
       "archetype": "star_signature",
-      "text": "+2|+3, Overwhelm and Tough.",
+      "text": "+2|+3, Overwhelm and Tough. When I attack: Grant me +1|+0 this round for each Graft you've made.",
       "power": 2,
       "health": 3,
       "keywords": [
         "overwhelm",
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "counter": "grafts"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -78,12 +135,25 @@
       ],
       "champion": "hellbreak:champ_harrow",
       "archetype": "star_signature",
-      "text": "+2|+1, Challenger and Overwhelm.",
+      "text": "+2|+1, Challenger and Overwhelm. When I attack: Deal 2 to every Quarry.",
       "power": 2,
       "health": 1,
       "keywords": [
         "challenger",
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "with_keyword": "hellbreak:quarry"
+            }
+          ]
+        }
       ]
     },
     {
@@ -95,12 +165,35 @@
       ],
       "champion": "hellbreak:champ_rhea",
       "archetype": "star_signature",
-      "text": "+1|+1, Elusive and Quick Attack.",
+      "text": "+1|+1, Elusive and Quick Attack. When I attack: Pin the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive",
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:pinned",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -112,11 +205,23 @@
       ],
       "champion": "hellbreak:champ_sol",
       "archetype": "star_signature",
-      "text": "+2|+0, Fury and Impact.",
+      "text": "+2|+0, Fury and Impact. When I strike: Gain 2 Flair.",
       "power": 2,
       "keywords": [
         "fury",
         "impact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -128,10 +233,22 @@
       ],
       "champion": "hellbreak:champ_teo",
       "archetype": "star_signature",
-      "text": "+2|+0 and Double Attack.",
+      "text": "+2|+0 and Double Attack. When I attack: Gain 2 Flair.",
       "power": 2,
       "keywords": [
         "double_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -143,11 +260,23 @@
       ],
       "champion": "hellbreak:champ_vaultmaw",
       "archetype": "star_signature",
-      "text": "+0|+3, SpellShield and Tough.",
+      "text": "+0|+3, SpellShield and Tough. When I kill a unit: Gain 2 Souls.",
       "health": 3,
       "keywords": [
         "spellshield",
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "souls",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -159,12 +288,35 @@
       ],
       "champion": "hellbreak:champ_velvetine",
       "archetype": "star_signature",
-      "text": "+1|+2, Elusive and Lifesteal.",
+      "text": "+1|+2, Elusive and Lifesteal. When I attack: Borrow the weakest enemy follower until Round End.",
       "power": 1,
       "health": 2,
       "keywords": [
         "elusive",
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "hellbreak:bewitched"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     }
   ]

@@ -608,9 +608,9 @@ ch.mark6 = ("Mark of the Dragon's Breath", "The sky goes orange.",
             "Round End: Deal 1 to all enemies for each spell you cast this round (up to 3).",
             [re_(dmg("all_enemies", {"min": [C("spells_cast_round"), 3]}))])
 ch.item = dict(slug="fire_eaters_torch", name="Fire-Eater's Torch", rarity="rare", slots=["unit"],
-               text="When you cast a spell, grant me +1|+0 this round and deal 1 to the enemy Nexus (once a round).",
+               text="When you cast a spell, grant me +1|+0 this round and deal 1 to the enemy Nexus.",
                look="a short black torch with a burning rag head", arch="spells",
-               abilities=[ab("spell_cast", temp("self", 1, 0), dmg("enemy_nexus", 1), per_round=1)])
+               abilities=[ab("spell_cast", temp("self", 1, 0), dmg("enemy_nexus", 1))])
 ch.level_items = [(X + "spark_swallower", "base:item_padded_vest", "Your Spark Swallowers start with Padded Vest (+0|+3)"),
                   (X + "lamp_oil", "base:item_spark_rune", "Your Lamp Oils start with Spark Rune (also deal 2 to the enemy Nexus)"),
                   (X + "sword_swallower", "base:item_whetstone", "Your Sword Swallowers start with Whetstone (+2|+0)"),

@@ -3313,6 +3313,40 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   Liesl's), Corvin 2 (enemy deaths grow your weakest ally, was Gorm's text).
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
+
+## Unique 3-stars and signature item rules, Expansion 1, Worlds Beyond, Astralab and the 2.1 champions (2026-12-07, same thread, step 4 part 2)
+- tools/star_unique_exp1.py (27 champions, e.g. Nim's Lesson Learned: an enemy's keywords pass to your strongest ally;
+  Gilda's Shop Window outfits an epic item each round) and tools/star_unique_beyond.py (60 champions, e.g. Vel-Orrun's
+  Tidal Pull, Ayame's Hall Monitor, Tomoe's Open Challenge duels, Silas's Quick Reload, Oxx's Gorged).
+- Where the old "III" text (now on the 1-star) was one template shared by several champions, `reword1` / `fix={1: ...}`
+  gives it words of its own with the same abilities (Abaket, Aisling, Chiyo, Mereku, Morwen, Ottilie, Ada).
+- tools/star_rewrite.py now writes tests/star_unique_done.json (every champion with a standalone 3-star); the Godot suite
+  tests/suites/star_unique.gd reads it instead of a pack list, because the 2.1 champions share the expansion1/beyond
+  packs.
+- tools/star_unique_astra.py: the 18 Astralab champions (game only, no .astrapack export), e.g. Malachar's Iron Grip
+  (their second card each round Stuns their strongest unit), Grizelda's Hex Harvest, Thessilune's Mirror Strike.
+- tools/star_unique_new63.py: the 63 champions added in 2.1 (Expansion 1 regional, Drake Clans, Hollow Carnival, new
+  Astralab court), e.g. Hulda's Melt Down, Ragna's Rockslide, Benedikt's Mace Rack (equip: refill 1 mana, draw 1).
+- tools/star_unique_worlds2.py: Neon Verge and The Worldspine (20), e.g. Hrafa's Thunderhead (Footfall attacks hit all
+  enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
+- Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
+- tools/star_unique_hellbreak.py: the 10 Hellbreak champions, e.g. Vaultmaw's Compound Interest (Debt grows at Round
+  End), Rhea's Thunder Front (Round End Pin on the strongest enemy), Velvetine's Stage Presence, Gorrow's Coupling Crew.
+- Next: the Frostmere pair Thyra and Odran once their PRs are in main.
+
+## No round-only powers, items keep no once-a-round caps (2026-12-07, uniqueness thread)
+- Thomas: no player power, relic, star, Mark or item works only on some rounds, and once-a-round limits stay only on
+  card draw. tools/uncap_pass.py now also removes round-number gates written as a compare on the round ("in round 4",
+  "rounds 3 and 5", "on even rounds", `any` of those; `is_round_gate`) and covers card items. 16 base adventure powers
+  (Late Bloom, Legion Muster, Fog Cloak, Royal Summons...), Rival's Mark, Apocalypse Scroll and Vaeth's Mark now work
+  every Round Start from round 1; texts in TEXT_FIXES. Vaeth's stars lost their odd/even and "from round 5" gates in
+  star_rewrite_astra.py / star_unique_astra.py. Four items lost their caps (Star Atlas, Hangar Key, Fire-Eater's
+  Torch, Slag Gauntlet; also in their sources). Kept: 126 draw caps and 23 caps on effects that would fire
+  themselves again (uncap_pass.LOOP). Round-number scaling ("+1|+0 for every 3 rounds") is not a gate and stays.
+  Vaeth's support cards Sand Seer, Dusk Bell and The Long Night lost theirs too (astralab_court.py + GATED_CARDS). Left on
+  purpose: Vaeth's own level-up clock (counts rounds from 6) and three imported Revelation cards (Revelation Scribe,
+  Hourless Monk, the Doom keyword), which are built around the round number. Tests tests/suites/no_round_gates.gd.
+
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
 
 

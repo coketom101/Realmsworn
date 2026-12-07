@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "Game Start: Add 3 spells cast toward my level-up. Create a Storm Spark in hand.",
+      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,11 +15,12 @@
             {
               "op": "add_counter",
               "counter": "spells_cast",
-              "amount": 3
+              "amount": 6
             },
             {
               "op": "create",
-              "card": "expansion1:storm_spark"
+              "card": "expansion1:storm_spark",
+              "count": 2
             }
           ]
         }
@@ -50,24 +51,28 @@
     },
     {
       "id": "expansion1:star_ilvane_3",
-      "name": "Gathering Clouds",
+      "name": "Static Charge",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand.",
+      "text": "When you cast your first spell in a round, gain 1 spell mana.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "spells_cast",
-              "amount": 6
-            },
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "expansion1:storm_spark",
-              "count": 2
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 1
             }
           ]
         }
@@ -169,7 +174,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Game Start: Add 1 Celestial toward my level-up. Conjure a Celestial.",
+      "text": "Game Start: Add 2 Celestials toward my level-up. Conjure 2 Celestials.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -177,7 +182,12 @@
             {
               "op": "add_counter",
               "counter": "celestials",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
             },
             {
               "op": "conjure",
@@ -214,29 +224,29 @@
     },
     {
       "id": "expansion1:star_selka_3",
-      "name": "Woven Herd",
+      "name": "Night Sky",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Game Start: Add 2 Celestials toward my level-up. Conjure 2 Celestials.",
+      "text": "Round Start: If you have 2 or more Celestial allies, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "celestials",
-              "amount": 2
-            },
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
             {
-              "op": "conjure",
-              "card_type": "unit",
-              "subtype": "celestial"
-            },
-            {
-              "op": "conjure",
-              "card_type": "unit",
-              "subtype": "celestial"
+              "type": "compare",
+              "left": {
+                "subtype_count": "celestial",
+                "in": "board"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -321,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 2 Rebukes toward my level-up. Create a Mirror Novice in hand. When you cast a spell, grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -329,11 +339,12 @@
             {
               "op": "add_counter",
               "counter": "rebukes",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
-              "card": "expansion1:mirror_novice"
+              "card": "expansion1:mirror_novice",
+              "count": 2
             }
           ]
         },
@@ -342,9 +353,9 @@
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
+              "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -376,36 +387,25 @@
     },
     {
       "id": "expansion1:star_teodric_3",
-      "name": "Hall of Mirrors",
+      "name": "Mirror Shield",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +1|+0.",
+      "text": "When the enemy casts a spell, heal your allies 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_plays",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "rebukes",
-              "amount": 3
-            },
-            {
-              "op": "create",
-              "card": "expansion1:mirror_novice",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "trigger": "spell_cast",
-          "effects": [
-            {
-              "op": "buff",
+              "op": "heal",
               "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
             }
           ]
         }

@@ -3071,10 +3071,7 @@
               "subtype": "mecha",
               "max_cost": 5
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "subtypes": [
@@ -3977,7 +3974,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When you cast a spell, grant me +1|+0 this round and deal 1 to the enemy Nexus (once a round).",
+      "text": "When you cast a spell, grant me +1|+0 this round and deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -3994,10 +3991,7 @@
               "target": "enemy_nexus",
               "amount": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champions": [

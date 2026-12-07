@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Roll Call III",
+          "name": "3 Stars: Hall Monitor",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_ayame_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Mind Reader III",
+          "name": "3 Stars: Mind Blank",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "beyond:star_kyo_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Campaign Trail III",
+          "name": "3 Stars: Recess Vote",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "beyond:star_reiko_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

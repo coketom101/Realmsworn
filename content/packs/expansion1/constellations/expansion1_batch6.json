@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Light Feet III",
+          "name": "3 Stars: Rumbling Below",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_wenna_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sharp Eyes III",
+          "name": "3 Stars: Measured Gains",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_corisande_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

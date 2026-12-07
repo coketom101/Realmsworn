@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bandolier III",
+          "name": "3 Stars: Quick Reload",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_silas_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Manhunt III",
+          "name": "3 Stars: Collect the Reward",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "beyond:star_ada_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: House Special III",
+          "name": "3 Stars: Tonic Tab",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "beyond:star_hettie_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

@@ -148,7 +148,7 @@
       "universal": true,
       "champion": "base:champ_tamsin",
       "weight": 3,
-      "text": "Game Start and Round Start in round 3: Create a Spark in hand.",
+      "text": "Game Start and Round Start: Create a Spark in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -165,16 +165,6 @@
             {
               "op": "create",
               "card": "base:spark"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 3
             }
           ]
         }
@@ -373,7 +363,7 @@
       "universal": true,
       "champion": "base:champ_sorvane",
       "weight": 3,
-      "text": "Round Start in round 2: Summon 2 Legion Soldiers.",
+      "text": "Round Start: Summon 2 Legion Soldiers.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -382,16 +372,6 @@
               "op": "summon",
               "card": "base:legion_soldier",
               "count": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 2
             }
           ]
         }
@@ -405,7 +385,7 @@
       "universal": true,
       "champion": "base:champ_specimen_v",
       "weight": 3,
-      "text": "Round Start in rounds 2 and 4: Summon a Lab Drone.",
+      "text": "Round Start: Summon a Lab Drone.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -413,29 +393,6 @@
             {
               "op": "summon",
               "card": "base:lab_drone"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "round": true
-                  },
-                  "op": "==",
-                  "right": 2
-                },
-                {
-                  "type": "compare",
-                  "left": {
-                    "round": true
-                  },
-                  "op": "==",
-                  "right": 4
-                }
-              ]
             }
           ]
         }
@@ -889,7 +846,7 @@
       "universal": true,
       "champion": "base:champ_tibbet",
       "weight": 3,
-      "text": "Round Start in round 2: Summon a Thistling and add 1 Thistling called.",
+      "text": "Round Start: Summon a Thistling and add 1 Thistling called.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -902,16 +859,6 @@
               "op": "add_counter",
               "counter": "thistlings_called",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 2
             }
           ]
         }
@@ -1006,7 +953,7 @@
       "universal": true,
       "champion": "base:champ_kettu",
       "weight": 3,
-      "text": "Round Start in round 3: Gain 1 mana gem.",
+      "text": "Round Start: Gain 1 mana gem.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1014,16 +961,6 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 3
             }
           ]
         }
@@ -1108,7 +1045,7 @@
       "universal": true,
       "champion": "base:champ_corra",
       "weight": 3,
-      "text": "Game Start: Add 1 Hoard. Round Start in round 2: Draw 1.",
+      "text": "Game Start: Add 1 Hoard. Round Start: Draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1126,16 +1063,6 @@
             {
               "op": "draw",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 2
             }
           ]
         }

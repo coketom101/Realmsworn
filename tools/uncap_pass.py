@@ -24,7 +24,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KINDS = ("cards", "keywords", "relics", "powers")
+KINDS = ("cards", "keywords", "relics", "powers", "items")
 ENEMY_PREFIXES = ("boss_", "elite_", "fx_", "nightmare_", "curse_", "miniboss_", "foe_")
 ENEMY_TEXT = ("Boss power", "Miniboss power", "Elite power", "Enemy effect", "Nightmare", "Curse.")
 
@@ -68,6 +68,28 @@ TEXT_FIXES = {
     "beyond:kessa": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
     "beyond:embrace": "When an enemy follower dies, raise it on your side as an Ephemeral thrall.",
     "beyond:power_mark_nnel": "When you summon an ally, it mutates: Quick Attack, Tough, Overwhelm or Lifesteal.",
+    # "in round N" gates (2026-12-07, Thomas: no powers that only work on some rounds)
+    "base:power_late_letters": "Round Start: Draw 1.",
+    "base:power_roll_call_bell": "Round Start: Recruit 1 (summon the first unit in your deck that costs 2 or less).",
+    "base:power_late_bloom": "Round Start: Gain 1 mana gem.",
+    "base:power_fog_cloak": "Round Start: Grant your weakest ally Elusive.",
+    "base:power_royal_summons": "Round Start: Reduce the cost of the champions in your hand by 1.",
+    "base:power_rivals_mark": "Round Start: Grant your strongest ally Rivalry and +2|+2.",
+    "base:power_gilded_glove": "Round Start: Filch 1 from the enemy hand (steal a random card).",
+    "base:power_muster_horn": "Round Start: Recruit 1 (summon the first unit in your deck that costs 3 or less).",
+    "base:power_carrion_feast": "Round Start: Grant your weakest ally Scavenger.",
+    "base:power_martyrs_candle": "Round Start: Grant your weakest ally Martyr.",
+    "base:power_battle_hymn": "Round Start: Grant your strongest ally Warcry.",
+    "base:power_spring_wound_hands": "Game Start and Round Start: Create a Spark in hand.",
+    "base:power_legion_muster": "Round Start: Summon 2 Legion Soldiers.",
+    "base:power_spare_parts": "Round Start: Summon a Lab Drone.",
+    "base:power_thistle_horn": "Round Start: Summon a Thistling and add 1 Thistling called.",
+    "base:power_steppe_wells": "Round Start: Gain 1 mana gem.",
+    "base:power_magpies_nest": "Game Start: Add 1 Hoard. Round Start: Draw 1.",
+    "astra_rev:relic_apocalypse_scroll": "Round Start: The prophecy burns every enemy for 2.",
+    "astra_rev:sand_seer": "When summoned: Draw 1.",
+    "astra_rev:dusk_bell": "Round Start: Heal your Nexus 1 and deal 1 to all enemies.",
+    "expansion1:item_slag_gauntlet": "+1|+0. When an enemy dies, the slag hardens: grant me +1|+1.",
 }
 
 
@@ -197,6 +219,33 @@ def fix_text(text, caps, gates):
 WORDS_LEFT = re.compile(r"(" + NUM + r" " + PER + r"|each round,|first time|from round \d|round \d+ or later)", re.I)
 
 
+# Cards whose round gate goes too (2026-12-07). Vaeth's own forms keep theirs: his level-up counts rounds from 6.
+GATED_CARDS = {"astra_rev:sand_seer", "astra_rev:dusk_bell"}
+
+
+def _names_round(x):
+    if isinstance(x, dict):
+        return x.get("round") is True or any(_names_round(v) for v in x.values())
+    if isinstance(x, list):
+        return any(_names_round(v) for v in x)
+    return False
+
+
+def is_round_gate(c):
+    """A condition that lets an ability work only on some rounds: "from round 3" (round_at_least), "in round 4",
+    "in rounds 3 and 6", "on even rounds" (a compare on the round number, or an `any` made only of those)."""
+    if not isinstance(c, dict):
+        return False
+    if c.get("type") == "round_at_least":
+        return True
+    if c.get("type") == "compare":
+        return _names_round(c.get("left")) or _names_round(c.get("right"))
+    if c.get("type") == "any":
+        subs = c.get("conditions") or []
+        return bool(subs) and all(is_round_gate(x) for x in subs)
+    return False
+
+
 def process(e, kind):
     """Returns (changed, notes)."""
     changed = False
@@ -214,8 +263,8 @@ def process(e, kind):
                     del a["restriction"]
                 caps += 1
                 changed = True
-        if kind in ("relics", "powers") and isinstance(a.get("conditions"), list):
-            keep = [c for c in a["conditions"] if not (isinstance(c, dict) and c.get("type") == "round_at_least")]
+        if (kind in ("relics", "powers", "items") or e["id"] in GATED_CARDS) and isinstance(a.get("conditions"), list):
+            keep = [c for c in a["conditions"] if not is_round_gate(c)]
             if len(keep) != len(a["conditions"]):
                 gates += 1
                 changed = True

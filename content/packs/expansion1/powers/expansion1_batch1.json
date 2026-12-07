@@ -162,36 +162,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Add 5 Fortune. When you cast a spell, add 1 Fortune.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "fortune",
-              "amount": 5
-            }
-          ]
-        },
-        {
-          "trigger": "spell_cast",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "fortune",
-              "amount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_wynn_3",
-      "name": "Lucky Start III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_wynn",
       "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your allies +1|+0 this round.",
       "abilities": [
         {
@@ -216,6 +186,35 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wynn_3",
+      "name": "Riding the Odds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn",
+      "text": "Round Start: Grant your allies +1|+0 this round for every 5 Fortune you have.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "counter": "fortune"
+                  },
+                  5
+                ]
+              },
               "health": 0,
               "duration": "round"
             }
@@ -264,43 +263,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Game Start: Add 1 Guard and 1 Hunt. When an ally blocks, grant your champions +0|+1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "guard",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "hunt",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_blocks",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_twins_3",
-      "name": "Twin Bond III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_twins",
       "text": "Game Start: Add 2 Guard and 2 Hunt. When an ally blocks, grant your champions +1|+1.",
       "abilities": [
         {
@@ -327,6 +289,34 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_twins_3",
+      "name": "Twin Vigil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins",
+      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
@@ -587,265 +577,6 @@
     {
       "id": "expansion1:star_orrin_1",
       "name": "Open Door",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_orrin",
-      "text": "Game Start: Begin the Door and mark a random sigil. When you cast a spell, heal your Nexus 1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_power",
-              "power_id": "expansion1:power_the_door",
-              "unique": true
-            },
-            {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_blood"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_blood",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_blood"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_ward"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_ward",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_ward"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_ember"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_ember",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_ember"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_tide"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_tide",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_tide"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_crown"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_crown",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_crown"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_star"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_star",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_star"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ],
-                [
-                  {
-                    "op": "add_counter",
-                    "counter": "marks",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_ash"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "sigil_ash",
-                    "amount": 1,
-                    "conditions": [
-                      {
-                        "type": "compare",
-                        "left": {
-                          "counter": "sigil_ash"
-                        },
-                        "op": "<=",
-                        "right": 1
-                      }
-                    ]
-                  }
-                ]
-              ]
-            }
-          ]
-        },
-        {
-          "trigger": "spell_cast",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_orrin_3",
-      "name": "Open Door III",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_orrin",
@@ -1333,6 +1064,40 @@
               "power": 1,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_orrin_3",
+      "name": "Inked Wards",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin",
+      "text": "Round Start: Deal 1 to all enemies for every 3 marks you have set.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "marks"
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "marks",
+              "value": 3
             }
           ]
         }

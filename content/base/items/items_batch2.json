@@ -4572,10 +4572,7 @@
               "subtype": "celestial",
               "max_cost": 4
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "subtypes": [

@@ -56,7 +56,7 @@ func test_two_star_gives_a_mana_gem():
 func test_head_starts_count_toward_level_ups():
 	var d = bundled_db()
 	# Veyra's and Varek's 1-stars carry the bigger head start since their 3-stars became powers of their own (2026-12-07).
-	var g = _game(d, ["base:star_veyra_1", "base:star_varek_1", "expansion1:star_dain_3"])
+	var g = _game(d, ["base:star_veyra_1", "base:star_varek_1", "expansion1:star_dain_1"])
 	var c = g.players[0]["counters"]
 	check(int(c.get("allies_survived_damage", 0)) == 2, "Veyra: 2 survivals counted")
 	check(int(c.get("pride", 0)) == 2, "Varek: 2 Pride")

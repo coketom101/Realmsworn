@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Showstopper Grin",
+          "name": "3 Stars: Crowd Pleaser",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "hellbreak:star_sol_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Every Second Counted",
+          "name": "3 Stars: Borrowed Time",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "hellbreak:star_ambrose_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Full Toolbox",
+          "name": "3 Stars: Pit Crew",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "hellbreak:star_teo_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -781,7 +778,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Dialled In",
+          "name": "3 Stars: Ricochet",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -797,8 +794,7 @@
             "powers": [
               "hellbreak:star_bridget_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1026,7 +1022,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Practised Arm",
+          "name": "3 Stars: Thunder Front",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1042,8 +1038,7 @@
             "powers": [
               "hellbreak:star_rhea_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

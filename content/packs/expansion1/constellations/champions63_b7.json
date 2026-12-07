@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Three Candles Lit",
+          "name": "3 Stars: Candle Vigil",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_sabeth_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Full Inkwell",
+          "name": "3 Stars: Margins",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_mordecai_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Flood Tide",
+          "name": "3 Stars: Spring Tide",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "expansion1:star_marisol_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -782,7 +779,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Shipwreck Coast",
+          "name": "3 Stars: Wreckers' Haul",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -798,8 +795,7 @@
             "powers": [
               "expansion1:star_wrack_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

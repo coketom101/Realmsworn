@@ -46,7 +46,7 @@ CONTENT = os.path.join(ROOT, "content")
 MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra", "star_rewrite_new63", "star_rewrite_worlds2"]
 # Step 4 of the uniqueness work: standalone 3-stars, signature item rules and star fixes per pack (see unique()).
 UNIQUE_MODULES = ["star_unique_base", "star_unique_exp1", "star_unique_beyond", "star_unique_astra", "star_unique_new63",
-                  "star_unique_worlds2"]
+                  "star_unique_worlds2", "star_unique_hellbreak"]
 ITEM_FILE = "items/star_items.json"
 ARCHETYPE = "star_signature"
 
@@ -329,6 +329,9 @@ def keyword_names():
     return names
 
 
+DONE_FILE = os.path.join(ROOT, "tests", "star_unique_done.json")
+
+
 def designs():
     out = {}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -502,6 +505,13 @@ def apply(check=False):
             if not check:
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 _write(path, data)
+    # the champions with a standalone 3-star, for tests/suites/star_unique.gd
+    done = {"schema_version": 1, "champions": sorted(cid for cid, c in todo.items() if c.alone3)}
+    old = json.load(open(DONE_FILE, encoding="utf-8")) if os.path.exists(DONE_FILE) else None
+    if old != done:
+        differ.append(os.path.relpath(DONE_FILE, ROOT))
+        if not check:
+            _write(DONE_FILE, done)
     for p in problems:
         print("PROBLEM:", p)
     if check:

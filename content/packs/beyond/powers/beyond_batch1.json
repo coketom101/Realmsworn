@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Count 1 toward my level-up. When you play a landmark, advance your landmarks 1.",
+      "text": "Game Start: Count 1 toward my level-up. When you play a landmark, advance your landmarks 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -25,7 +25,7 @@
             {
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -62,37 +62,23 @@
     },
     {
       "id": "beyond:star_ixa_3",
-      "name": "Beacon III",
+      "name": "Signal Received",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Count 1 toward my level-up. When you play a landmark, advance your landmarks 2.",
+      "text": "When an allied countdown ends, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_countdown_completes",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "countdowns_completed",
+              "op": "draw",
               "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "advance_countdown",
-              "target": "all_ally_landmarks",
-              "amount": 2
-            }
           ],
-          "conditions": [
-            {
-              "type": "event_card_type",
-              "card_type": "landmark"
-            }
-          ]
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -195,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Game Start: Count 1 toward my level-up. When you capture an enemy, heal your Nexus 2.",
+      "text": "Game Start: Count 2 toward my level-up. When you capture an enemy, heal your Nexus 3 and grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -203,7 +189,7 @@
             {
               "op": "add_counter",
               "counter": "units_captured",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -213,7 +199,14 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -244,38 +237,23 @@
     },
     {
       "id": "beyond:star_quorra_3",
-      "name": "Tractor Beam III",
+      "name": "Specimen Tank",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Game Start: Count 2 toward my level-up. When you capture an enemy, heal your Nexus 3 and grant your weakest ally +1|+1.",
+      "text": "When you capture an enemy, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "units_captured",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "you_capture",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 3
-            },
-            {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -376,159 +354,6 @@
     {
       "id": "beyond:star_nnel_1",
       "name": "Spore Bloom",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_nnel",
-      "text": "Game Start: Count 1 toward my level-up. When you summon an Alien ally, it mutates.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "mutations",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "tough",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "quick_attack",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "overwhelm",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "lifesteal",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "regeneration",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "spellshield",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "event_unit",
-                    "keyword": "challenger",
-                    "duration": "permanent"
-                  },
-                  {
-                    "op": "add_counter",
-                    "counter": "mutations",
-                    "amount": 1
-                  }
-                ]
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "alien"
-            },
-            {
-              "type": "event_is_other"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_nnel_2",
-      "name": "Rapid Evolution",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_nnel",
-      "text": "Game Start: Gain 1 mana gem and create a Rapid Evolution in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:rapid_evolution"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_nnel_3",
-      "name": "Spore Bloom III",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
@@ -747,6 +572,236 @@
             },
             {
               "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_nnel_2",
+      "name": "Rapid Evolution",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel",
+      "text": "Game Start: Gain 1 mana gem and create a Rapid Evolution in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:rapid_evolution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_nnel_3",
+      "name": "Spore Cloud",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel",
+      "text": "Round Start: Your weakest ally mutates twice.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -1103,7 +1158,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest other ally Iai this round.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally Iai and Tough this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1111,7 +1166,7 @@
             {
               "op": "add_counter",
               "counter": "blocks",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1122,6 +1177,12 @@
               "op": "grant_keyword",
               "target": "strongest_other_ally",
               "keyword": "beyond:iai",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "tough",
               "duration": "round"
             }
           ]
@@ -1153,35 +1214,26 @@
     },
     {
       "id": "beyond:star_hayato_3",
-      "name": "Sheathed Blade III",
+      "name": "Counterstroke",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally Iai and Tough this round.",
+      "text": "When an ally blocks, grant it +1|+1 and Quick Attack this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_blocks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "blocks",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "strongest_other_ally",
-              "keyword": "beyond:iai",
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "round"
             },
             {
               "op": "grant_keyword",
-              "target": "strongest_other_ally",
-              "keyword": "tough",
+              "target": "event_unit",
+              "keyword": "quick_attack",
               "duration": "round"
             }
           ]
@@ -1269,7 +1321,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally Blossom.",
+      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant Blossom to your weakest ally and to one random ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1277,7 +1329,7 @@
             {
               "op": "add_counter",
               "counter": "petals",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -1287,6 +1339,12 @@
             {
               "op": "grant_keyword",
               "target": "weakest_ally",
+              "keyword": "beyond:blossom",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_ally",
               "keyword": "beyond:blossom",
               "duration": "permanent"
             }
@@ -1319,38 +1377,29 @@
     },
     {
       "id": "beyond:star_chiyo_3",
-      "name": "Spring Breeze III",
+      "name": "Falling Petals",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant your weakest ally and a random ally Blossom.",
+      "text": "When an ally with Blossom dies, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "petals",
-              "amount": 3
+              "op": "draw",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "beyond:blossom",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "random_ally",
-              "keyword": "beyond:blossom",
-              "duration": "permanent"
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -1440,7 +1489,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant the units in your hand +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant the units in your hand +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1448,7 +1497,7 @@
             {
               "op": "add_counter",
               "counter": "ambushes",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1459,7 +1508,7 @@
               "op": "buff_hand",
               "cards": "hand_units",
               "power": 1,
-              "health": 0
+              "health": 1
             }
           ]
         }
@@ -1490,30 +1539,25 @@
     },
     {
       "id": "beyond:star_kuroha_3",
-      "name": "Shadow Step III",
+      "name": "Smoke Bomb",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant the units in your hand +1|+1.",
+      "text": "When an ally with Lurk attacks, deal 1 to all enemies.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "ambushes",
-              "amount": 2
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff_hand",
-              "cards": "hand_units",
-              "power": 1,
-              "health": 1
+              "type": "event_unit_has_keyword",
+              "keyword": "lurk"
             }
           ]
         }
@@ -1621,7 +1665,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Count 1 toward my level-up. When an ally kills a unit, the newest card in your hand costs 1 less.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally kills a unit, grant it +1|+0 and the newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1629,13 +1673,20 @@
             {
               "op": "add_counter",
               "counter": "seals",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
         {
           "trigger": "ally_kills",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
@@ -1670,35 +1721,18 @@
     },
     {
       "id": "beyond:star_hoshi_3",
-      "name": "Talisman Practice III",
+      "name": "Sealed Away",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Count 2 toward my level-up. When an ally kills a unit, grant it +1|+0 and the newest card in your hand costs 1 less.",
+      "text": "When an enemy dies, the costliest card in your hand costs 1 less.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "seals",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_kills",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            },
             {
               "op": "reduce_cost",
-              "cards": "newest_hand_card",
+              "cards": "costliest_hand_card",
               "amount": 1
             }
           ]
@@ -1786,7 +1820,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Count 1 toward my level-up. When you summon another ally while you have a champion on board, grant it +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. When you summon another ally while you have a champion on board, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1794,7 +1828,7 @@
             {
               "op": "add_counter",
               "counter": "bonds",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1805,7 +1839,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -1845,41 +1879,32 @@
     },
     {
       "id": "beyond:star_haru_3",
-      "name": "Study Group III",
+      "name": "Fast Friends",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Count 2 toward my level-up. When you summon another ally while you have a champion on board, grant it +1|+1.",
+      "text": "When you summon an ally with Bonded, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "bonds",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "champion_on_board"
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bonded"
             },
             {
               "type": "event_is_other"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -1996,7 +2021,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Game Start: Gain 2 Light. When you cast a spell, gain 1 more Light.",
+      "text": "Game Start: Gain 3 Light and count 1 toward my level-up. When you cast a spell or an ally dies, gain 1 more Light.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2004,12 +2029,27 @@
             {
               "op": "add_counter",
               "counter": "light",
-              "amount": 2
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "giant_forms",
+              "amount": 1
             }
           ]
         },
         {
           "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "add_counter",
@@ -2045,44 +2085,28 @@
     },
     {
       "id": "beyond:star_kaiden_3",
-      "name": "Signal Flare III",
+      "name": "Night Shift",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Game Start: Gain 3 Light and count 1 toward my level-up. When you cast a spell or an ally dies, gain 1 more Light.",
+      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "add_counter",
               "counter": "light",
-              "amount": 3
+              "amount": 1
             },
             {
-              "op": "add_counter",
-              "counter": "giant_forms",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "spell_cast",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "light",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_dies",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "light",
-              "amount": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         }

@@ -10,11 +10,32 @@
       ],
       "champion": "astra_rev:champ_azrakel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome.",
+      "text": "+1|+1 and Fearsome. When I attack: Stun the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -26,11 +47,24 @@
       ],
       "champion": "astra_rev:champ_ilyth",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I attack: Grant the units in your hand +1|+0.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
       ]
     },
     {
@@ -42,11 +76,37 @@
       ],
       "champion": "astra_rev:champ_kethra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: If you have fewer units than the enemy, grant me +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -58,11 +118,25 @@
       ],
       "champion": "astra_rev:champ_morvath",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: The attacker gets -2|-2 for good.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -74,11 +148,23 @@
       ],
       "champion": "astra_rev:champ_null",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield.",
+      "text": "+1|+2 and SpellShield. When I kill a unit: Add 2 Void.",
       "power": 1,
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -90,11 +176,24 @@
       ],
       "champion": "astra_rev:champ_orvanne",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When summoned: Grant your other allies Recur.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "astra_rev:recur",
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -106,11 +205,32 @@
       ],
       "champion": "astra_rev:champ_rev_eternus",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When summoned: Heal your Nexus 5 and grant your Herald allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "herald",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -122,11 +242,37 @@
       ],
       "champion": "astra_rev:champ_thessilune",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Swap the Power and Health of the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "swap_stats",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "inverts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -138,11 +284,23 @@
       ],
       "champion": "astra_rev:champ_unburdened",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: The costliest card in your hand costs 2 less.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -154,10 +312,29 @@
       ],
       "champion": "astra_rev:champ_vaeth",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough.",
+      "text": "+0|+2 and Tough. When I attack: Deal 1 to all enemies for every 4 rounds played.",
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "round": true
+                  },
+                  4
+                ]
+              }
+            }
+          ]
+        }
       ]
     }
   ]

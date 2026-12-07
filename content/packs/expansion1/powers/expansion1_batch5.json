@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Count 1 crossing toward my level-up. When a unit crosses over to you, grant your allies +1|+0.",
+      "text": "Game Start: Count 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,11 @@
             {
               "op": "add_counter",
               "counter": "units_joined",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:marsh_lantern"
             }
           ]
         },
@@ -26,7 +30,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -58,23 +62,19 @@
     },
     {
       "id": "expansion1:star_agathe_3",
-      "name": "Open Door III",
+      "name": "Turncoat's Price",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Count 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +1|+1.",
+      "text": "When a unit crosses over to you, deal 2 to the enemy Nexus. The first time each round, also draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_joins",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "units_joined",
+              "op": "damage",
+              "target": "enemy_nexus",
               "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "expansion1:marsh_lantern"
             }
           ]
         },
@@ -82,13 +82,13 @@
           "trigger": "ally_joins",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -202,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Create a Silvered Footman in hand and count 1 shattered Reflection toward my level-up. When one of your Reflections shatters, grant your allies +1|+0.",
+      "text": "Game Start: Create a Silvered Footman in hand and count 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -214,7 +214,7 @@
             {
               "op": "add_counter",
               "counter": "reflections_shattered",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -225,7 +225,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -257,22 +257,18 @@
     },
     {
       "id": "expansion1:star_dorrit_3",
-      "name": "First Glint III",
+      "name": "Shatterpoint",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Create a Silvered Footman in hand and count 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +1|+1.",
+      "text": "When one of your Reflections shatters, heal your Nexus 2. The first time each round, also draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "reflection_shatters",
           "effects": [
             {
-              "op": "create",
-              "card": "expansion1:silvered_footman"
-            },
-            {
-              "op": "add_counter",
-              "counter": "reflections_shattered",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
             }
           ]
@@ -281,13 +277,13 @@
           "trigger": "reflection_shatters",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },

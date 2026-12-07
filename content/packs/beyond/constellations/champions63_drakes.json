@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Brood of Plenty",
+          "name": "3 Stars: Egg Tooth",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_vashka_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -296,7 +295,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sky Bond",
+          "name": "3 Stars: Wingman",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -312,8 +311,7 @@
             "powers": [
               "beyond:star_kestrel_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -541,7 +539,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: The Peaks Tremble",
+          "name": "3 Stars: Ancient Fury",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -557,8 +555,7 @@
             "powers": [
               "beyond:star_thorvaxis_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -786,7 +783,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Kin United",
+          "name": "3 Stars: Clan Moot",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -802,8 +799,7 @@
             "powers": [
               "beyond:star_rangva_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1032,7 +1028,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hoard of Ages",
+          "name": "3 Stars: Dragon's Tithe",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1048,8 +1044,7 @@
             "powers": [
               "beyond:star_glimmerscale_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1277,7 +1272,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Burning Bright",
+          "name": "3 Stars: Saddle Fire",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1293,8 +1288,7 @@
             "powers": [
               "beyond:star_ysra_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1522,7 +1516,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Second Wind",
+          "name": "3 Stars: Updraft",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1538,8 +1532,7 @@
             "powers": [
               "beyond:star_tavi_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1767,7 +1760,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hot Forge",
+          "name": "3 Stars: Scale Wall",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1783,8 +1776,7 @@
             "powers": [
               "beyond:star_durga_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2012,7 +2004,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Growing Fast",
+          "name": "3 Stars: Play Fight",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2028,8 +2020,7 @@
             "powers": [
               "beyond:star_pip_and_cinder_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2257,7 +2248,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: New Skin",
+          "name": "3 Stars: Old Skin",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2273,8 +2264,7 @@
             "powers": [
               "beyond:star_vyrrith_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

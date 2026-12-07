@@ -7,14 +7,18 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Game Start: The Wyrm stirs (the Din is at least 6). When the Wyrm wakes on the enemy, grant your allies +1|+1.",
+      "text": "Game Start: The Wyrm stirs (the Din is at least 9) and create a Tiptoe Courier in hand. When the Wyrm wakes on the enemy, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "din",
-              "at_least": 6
+              "at_least": 9
+            },
+            {
+              "op": "create",
+              "card": "expansion1:tiptoe_courier"
             }
           ]
         },
@@ -24,8 +28,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -57,34 +61,18 @@
     },
     {
       "id": "expansion1:star_wenna_3",
-      "name": "Light Feet III",
+      "name": "Rumbling Below",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Game Start: The Wyrm stirs (the Din is at least 9) and create a Tiptoe Courier in hand. When the Wyrm wakes on the enemy, grant your allies +2|+2.",
+      "text": "Round Start: The Wyrm stirs: the Din rises by 2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "din",
-              "at_least": 9
-            },
-            {
-              "op": "create",
-              "card": "expansion1:tiptoe_courier"
-            }
-          ]
-        },
-        {
-          "trigger": "wyrm_wakes_on_enemy",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "amount": 2
             }
           ]
         }
@@ -178,7 +166,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Game Start: Create a Read the Field in hand and count 1 Insight toward my level-up. When one of your Gambits comes true, grant your champions +1|+1.",
+      "text": "Game Start: Create a Read the Field in hand and count 2 Insight toward my level-up. When one of your Gambits comes true, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -190,7 +178,7 @@
             {
               "op": "add_counter",
               "counter": "insight",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -200,8 +188,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -233,35 +221,18 @@
     },
     {
       "id": "expansion1:star_corisande_3",
-      "name": "Sharp Eyes III",
+      "name": "Measured Gains",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Game Start: Create a Read the Field in hand and count 2 Insight toward my level-up. When one of your Gambits comes true, grant your champions +2|+2.",
+      "text": "When one of your Gambits comes true, gain 1 mana gem.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:read_the_field"
-            },
-            {
-              "op": "add_counter",
-              "counter": "insight",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "gambit_pays",
           "effects": [
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "gain_gem",
+              "amount": 1
             }
           ]
         }

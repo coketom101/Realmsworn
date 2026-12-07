@@ -7,81 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Game Start: Add 1 Shackle toward my level-up. Round Start: Shackle the weakest enemy.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "shackled",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "weakest_enemy",
-              "keyword": "cant_block",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "weakest_enemy",
-              "keyword": "astra_torment:shackle",
-              "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "shackled",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "astra_torment:star_vexis_2",
-      "name": "Cell Rounds",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "astra_torment:champ_vexis",
-      "text": "Game Start: Gain 1 mana gem and create a Rusted Fetters in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "astra_torment:rusted_fetters"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "astra_torment:star_vexis_3",
-      "name": "Iron Collar III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "astra_torment:champ_vexis",
       "text": "Game Start: Add 2 Shackles toward my level-up. Round Start: Shackle the weakest and the strongest enemy.",
       "abilities": [
         {
@@ -142,6 +67,57 @@
               "right": 1
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:star_vexis_2",
+      "name": "Cell Rounds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_torment:champ_vexis",
+      "text": "Game Start: Gain 1 mana gem and create a Rusted Fetters in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_torment:rusted_fetters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:star_vexis_3",
+      "name": "Iron Cell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_torment:champ_vexis",
+      "text": "When a Shackled enemy dies, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:shackle"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -262,7 +238,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Game Start: Add 1 Offering toward my level-up. Last Breath allies you summon get +1|+0.",
+      "text": "Game Start: Add 2 Offerings toward my level-up. Last Breath allies you summon get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -270,7 +246,7 @@
             {
               "op": "add_counter",
               "counter": "offerings",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -281,7 +257,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -319,31 +295,27 @@
     },
     {
       "id": "astra_torment:star_hollowmaw_3",
-      "name": "First Candle III",
+      "name": "Blood Altar",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Game Start: Add 2 Offerings toward my level-up. Last Breath allies you summon get +1|+1.",
+      "text": "When an ally with Last Breath dies, add 1 Offering and grant your Acolyte allies +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "add_counter",
               "counter": "offerings",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
+              "amount": 1
+            },
             {
               "op": "buff",
-              "target": "event_unit",
+              "target": "all_allies",
               "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "acolyte"
             }
           ],
           "conditions": [
@@ -439,75 +411,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_seratha",
-      "text": "Game Start: Add 2 Contagion toward my level-up. Round Start: Give the weakest enemy Contagion.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "contagion",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "weakest_enemy",
-              "keyword": "astra_torment:contagion",
-              "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "contagion",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "astra_torment:star_seratha_2",
-      "name": "Sick Wind",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "astra_torment:champ_seratha",
-      "text": "Game Start: Gain 1 mana gem and create a Miasma in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "astra_torment:miasma"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "astra_torment:star_seratha_3",
-      "name": "First Fever III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "astra_torment:champ_seratha",
       "text": "Game Start: Add 4 Contagion toward my level-up. Round Start: Give the weakest enemy and a random enemy Contagion.",
       "abilities": [
         {
@@ -556,6 +459,62 @@
               "right": 1
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:star_seratha_2",
+      "name": "Sick Wind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_torment:champ_seratha",
+      "text": "Game Start: Gain 1 mana gem and create a Miasma in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_torment:miasma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:star_seratha_3",
+      "name": "Fever Breaks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_torment:champ_seratha",
+      "text": "When an enemy with Contagion dies, heal your Nexus 2 and draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:contagion"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -658,7 +617,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Add 1 Nexus strike toward my level-up. When an ally with Terror attacks, grant it +1|+0 this round.",
+      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally with Terror attacks, grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -666,7 +625,7 @@
             {
               "op": "add_counter",
               "counter": "nexus_strikes",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -676,7 +635,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -715,31 +674,18 @@
     },
     {
       "id": "astra_torment:star_dreadmaw_3",
-      "name": "Things Under the Bed III",
+      "name": "Dread Howl",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally with Terror attacks, grant it +2|+0 this round.",
+      "text": "When an ally with Terror strikes the enemy Nexus, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "nexus_strikes",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 0,
-              "duration": "round"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -747,7 +693,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "astra_torment:terror"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },

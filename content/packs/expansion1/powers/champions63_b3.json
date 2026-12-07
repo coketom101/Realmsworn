@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Game Start: Add 2 spells cast toward my level-up. Create a Cinder Script in hand.",
+      "text": "Game Start: Add 3 spells cast toward my level-up. Create 2 Cinder Scripts in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,11 +15,12 @@
             {
               "op": "add_counter",
               "counter": "spells_cast",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
-              "card": "expansion1:cinder_script"
+              "card": "expansion1:cinder_script",
+              "count": 2
             }
           ]
         }
@@ -50,24 +51,33 @@
     },
     {
       "id": "expansion1:star_ignatia_3",
-      "name": "Inferno Notes",
+      "name": "Cinder Margin",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Game Start: Add 3 spells cast toward my level-up. Create 2 Cinder Scripts in hand.",
+      "text": "When you cast a Cinder Script, deal 2 to the strongest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "spells_cast",
-              "amount": 3
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:cinder_script"
             },
             {
-              "op": "create",
-              "card": "expansion1:cinder_script",
-              "count": 2
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -169,7 +179,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Add 1 Golem and create a Clay Golem in hand.",
+      "text": "Game Start: Add 2 Golems and create a Clay Golem and a Brick Golem in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -177,11 +187,15 @@
             {
               "op": "add_counter",
               "counter": "golems",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
               "card": "expansion1:clay_golem"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:brick_golem"
             }
           ]
         }
@@ -212,27 +226,23 @@
     },
     {
       "id": "expansion1:star_hadda_3",
-      "name": "Kiln Fire",
+      "name": "Kiln Glow",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Add 2 Golems and create a Clay Golem and a Brick Golem in hand.",
+      "text": "Round End: Grant your Construct allies Everywhere +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "golems",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "expansion1:clay_golem"
-            },
-            {
-              "op": "create",
-              "card": "expansion1:brick_golem"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
             }
           ]
         }
@@ -336,7 +346,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Game Start: Add 1 eruption. Round Start: Grant your weakest ally Fireproof.",
+      "text": "Game Start: Add 2 eruptions. Round Start: Grant your two weakest allies Fireproof.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -344,7 +354,7 @@
             {
               "op": "add_counter",
               "counter": "eruption",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -354,6 +364,12 @@
             {
               "op": "grant_keyword",
               "target": "weakest_ally",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
               "keyword": "expansion1:fireproof",
               "duration": "permanent"
             }
@@ -386,36 +402,25 @@
     },
     {
       "id": "expansion1:star_caldera_3",
-      "name": "Restless Mountain",
+      "name": "Lava Flow",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Game Start: Add 2 eruptions. Round Start: Grant your two weakest allies Fireproof.",
+      "text": "When an ally with Fireproof attacks, deal 1 to all enemies.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "eruption",
-              "amount": 2
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "expansion1:fireproof",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "weakest_other_ally",
-              "keyword": "expansion1:fireproof",
-              "duration": "permanent"
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:fireproof"
             }
           ]
         }
@@ -497,7 +502,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Add 1 quench. Create a Rough Blade in hand.",
+      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -505,11 +510,15 @@
             {
               "op": "add_counter",
               "counter": "quenches",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
               "card": "expansion1:rough_blade"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:quench"
             }
           ]
         }
@@ -540,27 +549,19 @@
     },
     {
       "id": "expansion1:star_garn_3",
-      "name": "Seasoned Quench",
+      "name": "Quench Steam",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand.",
+      "text": "When you cast a spell, Forge your strongest ally 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "quenches",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "expansion1:rough_blade"
-            },
-            {
-              "op": "create",
-              "card": "expansion1:quench"
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
             }
           ]
         }
@@ -662,7 +663,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Add 1 Ingot smelted and create an Ingot in hand.",
+      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -670,11 +671,12 @@
             {
               "op": "add_counter",
               "counter": "ingots",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
-              "card": "expansion1:ingot"
+              "card": "expansion1:ingot",
+              "count": 2
             }
           ]
         }
@@ -705,24 +707,26 @@
     },
     {
       "id": "expansion1:star_hulda_3",
-      "name": "Full Crucible",
+      "name": "Melt Down",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand.",
+      "text": "When an enemy dies, smelt 1 Ingot and your strongest ally gets +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
               "op": "add_counter",
               "counter": "ingots",
-              "amount": 2
+              "amount": 1
             },
             {
-              "op": "create",
-              "card": "expansion1:ingot",
-              "count": 2
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }

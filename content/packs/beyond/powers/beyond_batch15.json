@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally Wail.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Your weakest ally gets Wail, and so does one ally at random.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "wails",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,6 +25,12 @@
             {
               "op": "grant_keyword",
               "target": "weakest_ally",
+              "keyword": "beyond:wail",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_ally",
               "keyword": "beyond:wail",
               "duration": "permanent"
             }
@@ -57,36 +63,36 @@
     },
     {
       "id": "beyond:star_aisling_3",
-      "name": "Keening III",
+      "name": "Mourning Bell",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally and a random ally Wail.",
+      "text": "Round End: Heal your Nexus 1 for each ally that has died (up to 4).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "wails",
-              "amount": 2
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  {
+                    "count": "dead_allies"
+                  },
+                  4
+                ]
+              }
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "beyond:wail",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "random_ally",
-              "keyword": "beyond:wail",
-              "duration": "permanent"
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -179,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Silence the weakest enemy.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Silence the weakest enemy and give it -1|-0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -187,7 +193,7 @@
             {
               "op": "add_counter",
               "counter": "sanctified",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -197,6 +203,13 @@
             {
               "op": "silence",
               "target": "weakest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
             },
             {
               "op": "add_counter",
@@ -242,50 +255,35 @@
     },
     {
       "id": "beyond:star_lucan_3",
-      "name": "Vespers III",
+      "name": "Holy Ground",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Silence the weakest enemy and give it -1|-0.",
+      "text": "When you summon a Hunter ally, heal your allies 2 and grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "sanctified",
+              "op": "heal",
+              "target": "all_allies",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "silence",
-              "target": "weakest_enemy"
             },
             {
               "op": "buff",
-              "target": "weakest_enemy",
-              "power": -1,
-              "health": 0,
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "sanctified",
-              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_card_subtype",
+              "subtype": "hunter"
+            },
+            {
+              "type": "event_is_other"
             }
           ]
         }
@@ -396,7 +394,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant a random ally Carrion.",
+      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant your weakest ally Carrion and +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -404,7 +402,7 @@
             {
               "op": "add_counter",
               "counter": "feasts",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -413,8 +411,15 @@
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "random_ally",
+              "target": "weakest_ally",
               "keyword": "beyond:carrion",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -446,37 +451,21 @@
     },
     {
       "id": "beyond:star_nell_3",
-      "name": "Murder of Crows III",
+      "name": "Crow's Cover",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant your weakest ally Carrion and +1|+0.",
+      "text": "Round Start: Your allies with Carrion get Elusive this round.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "feasts",
-              "amount": 3
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "beyond:carrion",
-              "duration": "permanent"
-            },
-            {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round",
+              "with_keyword": "beyond:carrion"
             }
           ]
         }
@@ -558,7 +547,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Count 1 toward my level-up. When an ally blocks, grant it +1|+0 this round.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally blocks, grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -566,7 +555,7 @@
             {
               "op": "add_counter",
               "counter": "vigils",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -576,7 +565,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -609,31 +598,31 @@
     },
     {
       "id": "beyond:star_grimwald_3",
-      "name": "Night Watch III",
+      "name": "Long Watch",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Count 2 toward my level-up. When an ally blocks, grant it +2|+0 this round.",
+      "text": "Round Start: If you don't have the attack token, grant your allies +0|+2 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "vigils",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_blocks",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 0,
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
               "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": "==",
+              "right": 0
             }
           ]
         }

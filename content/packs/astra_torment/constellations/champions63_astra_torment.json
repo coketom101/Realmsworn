@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Iron Collar III",
+          "name": "3 Stars: Iron Cell",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "astra_torment:star_vexis_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Candle III",
+          "name": "3 Stars: Blood Altar",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "astra_torment:star_hollowmaw_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Fever III",
+          "name": "3 Stars: Fever Breaks",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "astra_torment:star_seratha_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -782,7 +779,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Things Under the Bed III",
+          "name": "3 Stars: Dread Howl",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -798,8 +795,7 @@
             "powers": [
               "astra_torment:star_dreadmaw_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

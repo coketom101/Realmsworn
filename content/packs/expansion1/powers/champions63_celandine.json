@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_celandine_1",
+      "name": "Pocket Chimes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Game Start: Shuffle 4 Chimes into your top 10 cards. When you summon an ally: Shuffle 1 more Chime into your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 4,
+              "within": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_2",
+      "name": "Mountain Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Game Start: Gain 1 mana gem and create a Toll the Hour in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:toll_the_hour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_3",
+      "name": "Gathered Wind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Game Start: Shuffle 6 Chimes into your top 10 cards. When you summon an ally: Shuffle 1 more Chime. Your Chimes double after 5 ring, not 8.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 6,
+              "within": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": {
+                "add": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "add": [
+                          {
+                            "stat": "power",
+                            "of": "event_unit"
+                          },
+                          {
+                            "stat": "health",
+                            "of": "event_unit"
+                          }
+                        ]
+                      },
+                      6
+                    ]
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "chimes_rung"
+                  },
+                  "op": ">=",
+                  "right": 5
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "chimes_rung"
+                  },
+                  "op": "<",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_4",
+      "name": "Double Peal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Every Chime gives a second blessing at random.",
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "strongest_ally",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "choose_random",
+                    "options": [
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "overwhelm",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "quick_attack",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "tough",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "lifesteal",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "challenger",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "regeneration",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "elusive",
+                          "duration": "permanent"
+                        }
+                      ],
+                      [
+                        {
+                          "op": "grant_keyword",
+                          "target": "random_ally",
+                          "keyword": "spellshield",
+                          "duration": "permanent"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 2
+                  },
+                  {
+                    "op": "refill_mana",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "random_enemy",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "reduce_cost",
+                    "cards": "random_hand_card",
+                    "amount": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_5",
+      "name": "A Song for Everyone",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Celandine carries Starglass Pendant (+1|+2, Elusive). When a Chime rings: Grant all other allies +1|+0 and Celandine +0|+1.",
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_6",
+      "name": "The Endless Peal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Your Chimes triple instead of doubling. Round Start: If 8 Chimes have rung, ring every Chime in your deck.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": {
+                "add": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "add": [
+                          {
+                            "stat": "power",
+                            "of": "event_unit"
+                          },
+                          {
+                            "stat": "health",
+                            "of": "event_unit"
+                          }
+                        ]
+                      },
+                      6
+                    ]
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "chimes_rung"
+                  },
+                  "op": ">=",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "ring",
+              "all": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chimes_rung"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:power_wind_through_the_chimes",
+      "name": "Wind Through the Chimes",
+      "rarity": "rare",
+      "text": "When you summon an ally: Shuffle 1 Chime, +1 per 6 Power and Health, into your deck. Doubled after 8 ring.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": {
+                "add": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "add": [
+                          {
+                            "stat": "power",
+                            "of": "event_unit"
+                          },
+                          {
+                            "stat": "health",
+                            "of": "event_unit"
+                          }
+                        ]
+                      },
+                      6
+                    ]
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "compare",
+                    "left": {
+                      "counter": "chimes_rung"
+                    },
+                    "op": ">=",
+                    "right": 8
+                  }
+                }
+              ]
+            },
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": {
+                "mul": [
+                  {
+                    "add": [
+                      1,
+                      {
+                        "div": [
+                          {
+                            "add": [
+                              {
+                                "stat": "power",
+                                "of": "event_unit"
+                              },
+                              {
+                                "stat": "health",
+                                "of": "event_unit"
+                              }
+                            ]
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  2
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "chimes_rung"
+                  },
+                  "op": ">=",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

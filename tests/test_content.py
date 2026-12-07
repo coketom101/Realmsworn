@@ -142,7 +142,7 @@ def test_rejects_bad_relic_and_champion():
     d[6][0]["level_rewards"].append({"level": 60, "reward": {"teleport": 1}})
     errs = validate(*d)
     assert any("rarity" in e for e in errs) and any("starter deck" in e for e in errs)
-    assert any("level from 2" in e for e in errs) and any("teleport" in e for e in errs)
+    assert any("level from 1" in e for e in errs) and any("teleport" in e for e in errs)
 
 def test_progression_needs_every_level():
     d = adv_docs(); d[7][0]["xp_to_next"] = d[7][0]["xp_to_next"][:10]

@@ -1571,7 +1571,19 @@ func _score_op(c, p, e, target, depth, source):
 			return -1.0
 		"shuffle_into_deck":
 			if e.get("side", "own") != "enemy":
+				# Chimes ring for you when drawn (a blessing, and the draw is replaced), so each one is worth more.
+				var own_id = str(e.get("card", ""))
+				if c.db.cards.has(own_id) and c.card(own_id).get("chime", false):
+					return 0.7 * max(1, _amount(c, p, e, target, "count"))
 				return 0.3
+		"ring":
+			# Rings Chimes from your own deck now: each is a blessing (scored as about one small buff).
+			var chimes = 0
+			for d in c.players[p]["deck"]:
+				if c.card(d).get("chime", false):
+					chimes += 1
+			var rung = chimes if e.get("all", false) else min(chimes, max(1, _amount(c, p, e, target, "count")))
+			return 1.2 * rung
 			var planted = 0.8
 			# Fortunes (hex cards): their effect goes off for you when the enemy draws them, sooner from near the top.
 			var hex_id = str(e.get("card", ""))

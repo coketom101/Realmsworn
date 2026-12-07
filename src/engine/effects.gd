@@ -509,15 +509,33 @@ static func run(c, effect, ctx, depth = 0):
 			# fleeting: the copies arrive Fleeting (they leave the hand at Round End if not played).
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"], effect.get("fleeting", false))
+		"ring":
+			# Ring Chimes straight from your deck (the top-most first; no replacement draw). all: every Chime there.
+			var deck = c.players[p]["deck"]
+			var left = 9999 if effect.get("all", false) else value(c, effect.get("count", 1), ctx)
+			while left > 0:
+				var at = -1
+				for i in range(deck.size()):
+					if c.card(deck[i]).get("chime", false):
+						at = i
+						break
+				if at == -1:
+					break
+				c.ring_chime(p, deck.pop_at(at))
+				left -= 1
 		"shuffle_into_deck":
 			# side "enemy": into the opponent's deck (Hexes and other curse cards). within N: among the top N cards.
 			var into_side = 1 - p if effect.get("side", "own") == "enemy" else p
+			# together: the copies go in as one stack at one place (Celandine's Chimes: draw one, the rest ring too).
+			var spot = -1
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				var deck = c.players[into_side]["deck"]
 				var span = deck.size() + 1
 				if effect.has("within"):
 					span = clamp(value(c, effect["within"], ctx), 1, deck.size() + 1)
-				deck.insert(c.rng.next_int(span), effect["card"])
+				if spot == -1 or not effect.get("together", false):
+					spot = c.rng.next_int(span)
+				deck.insert(spot, effect["card"])
 				if into_side != p:
 					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
 		"rally":

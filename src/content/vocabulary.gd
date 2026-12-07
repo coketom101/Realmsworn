@@ -35,7 +35,7 @@ const TRIGGERS = {
 	"season_turns": "When the Wheel of seasons starts or turns",
 	"mask_shatters": "When one of your Masks shatters (that unit is its real unit)", "knot_played": "When you play a Knot",
 	"wyrm_wakes_on_enemy": "When the Wyrm wakes on your opponent (the Din reached 20 on their card)", "gambit_pays": "When one of your Gambits comes true (at Round End)",
-	"enemy_discards": "When your opponent discards a card", "hex_bursts": "When a Hex you planted goes off", "balloon_pops": "When one of your Balloons pops (the event card is the card it copied)",
+	"enemy_discards": "When your opponent discards a card", "hex_bursts": "When a Hex you planted goes off", "chime_rung": "When one of your Chimes rings", "balloon_pops": "When one of your Balloons pops (the event card is the card it copied)",
 	"on_barrier_break": "When my Barrier breaks", "ally_barrier_breaks": "When an ally's Barrier breaks (that unit)",
 	"nexus_damaged": "When your Nexus takes damage", "nexus_overheals": "When you heal your Nexus past full",
 	"you_invert": "When you Invert a unit (swap its Power and Health; that unit)",
@@ -68,7 +68,7 @@ const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
-	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
+	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "chimes_rung", "chimes_rung_round", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
 	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
@@ -122,7 +122,8 @@ const OPS = {
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "board_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
 	"create": {"params": {"card": "card", "count": "value", "fleeting": "bool"}, "required": ["card"], "text": "Create {count} {card} in hand"},
-	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
+	"ring": {"params": {"count": "value", "all": "bool"}, "required": [], "text": "Ring {count} Chimes from your deck"},
+	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value", "together": "bool"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
 	"mill": {"params": {"amount": "value", "side": "side", "wash_up": "bool", "bottom": "bool", "leave": "value"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
 	"keyword_rule": {"params": {"keyword": "rule_keyword", "rule": "string", "amount": "value", "on": "rule_side"}, "required": ["keyword", "rule", "amount"], "text": "{on}: {keyword} {rule} +{amount} for the rest of the battle"},

@@ -204,6 +204,7 @@ class Champion:
         words = name.split(" ")
         self.short = words[1] if words[0] in TITLES and len(words) > 1 else words[0]
         self.level_items = []   # (card, item, text) for level rewards 3/7/11/20/24
+        self.innate = []        # power entries the champion has from level 1 (its core engine, e.g. Celandine's Chimes)
 
     # ids
     def id(self, key):
@@ -375,7 +376,7 @@ class Batch:
             out["decks"].append(deck_entry(ch))
             out["constellations"].append(constellation_entry(ch))
             out["relics"].append(relic_entry(ch))
-            out["powers"] += star_stub_entries(ch)
+            out["powers"] += star_stub_entries(ch) + list(ch.innate)
         return out
 
 
@@ -395,6 +396,8 @@ def level_rewards(ch):
         (20, {"items": [{"card": items[3][0], "item": items[3][1]}]}, items[3][2]),
         (24, {"items": [{"card": items[4][0], "item": items[4][1]}]}, items[4][2]),
     ]
+    if ch.innate:
+        rows.insert(0, (1, {"powers": [p["id"] for p in ch.innate]}, " ".join(p["text"] for p in ch.innate)))
     return [{"level": lv, "reward": r, "text": t} for lv, r, t in rows]
 
 

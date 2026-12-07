@@ -493,6 +493,7 @@
             "revive",
             "add_counter",
             "shuffle_into_deck",
+            "ring",
             "gain_spell_mana",
             "repeat",
             "sequence",
@@ -892,6 +893,10 @@
         "within": {
           "$ref": "#/$defs/value"
         },
+        "together": {
+          "type": "boolean",
+          "description": "shuffle_into_deck: every copy goes in as one stack at one place"
+        },
         "with_subtype": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
@@ -1248,6 +1253,7 @@
             "season_turns",
             "enemy_discards",
             "hex_bursts",
+            "chime_rung",
             "balloon_pops",
             "on_barrier_break",
             "ally_barrier_breaks",
@@ -1613,6 +1619,10 @@
         },
         "hex": {
           "type": "boolean"
+        },
+        "chime": {
+          "type": "boolean",
+          "description": "A Chime (Celandine): rings the moment it is drawn (its effects run for the drawer, counters chimes_rung/chimes_rung_round, trigger chime_rung), then the drawer draws again; op ring takes Chimes from the deck"
         },
         "balloon": {
           "type": "boolean",

@@ -348,6 +348,12 @@ class Scorer:
         if op == "shuffle_into_deck" and e.get("side") == "enemy" and str(e.get("card", "")).startswith("beyond:fortune_"):
             sub = self.db.cards[e["card"]]
             return max(1.2, 0.8 * self.effects(sub.get("effects", []), notes, depth + 1)) * self.amount(e.get("count", 1), notes) * cond
+        # Celandine's Chimes (card field chime): each one rings later for a random blessing and replaces its own draw;
+        # op ring rings them now (a blessing is worth about a +1|+1 on a good ally, give or take).
+        if op == "shuffle_into_deck" and e.get("side", "own") != "enemy" and self.db.cards.get(e.get("card"), {}).get("chime"):
+            return 1.0 * self.amount(e.get("count", 1), notes) * cond
+        if op == "ring":
+            return 2.0 * (4 if e.get("all") else self.amount(e.get("count", 1), notes)) * cond
         if op == "shuffle_into_deck" and e.get("side") == "enemy":
             return 1.2 * self.amount(e.get("count", 1), notes) * cond     # a Hex: 2 to their Nexus, some time later
         if op == "steal_unit" and e.get("until"):

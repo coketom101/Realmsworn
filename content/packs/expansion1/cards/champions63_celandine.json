@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:celandine",
+      "name": "Celandine Galefair",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Chime rings: I get +1|+1. Level up: 8 Chimes have rung.",
+      "level_up": {
+        "counter": "chimes_rung",
+        "at_least": 8,
+        "into": "expansion1:celandine_2"
+      },
+      "subtypes": [
+        "monk"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:celandine_2",
+      "name": "Celandine, Wind-Singer",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Ring a Chime. Round Start: Ring a Chime. When a Chime rings: I get +1|+1. Level up: 20 Chimes have rung.",
+      "level_up": {
+        "counter": "chimes_rung",
+        "at_least": 20,
+        "into": "expansion1:celandine_3"
+      },
+      "subtypes": [
+        "monk"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:celandine_3",
+      "name": "Celandine, Voice of the High Wind",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:resonant",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Ring a Chime. Round Start: Ring 2 Chimes. When a Chime rings: I get +1|+1 and deal 1 to the enemy Nexus.",
+      "subtypes": [
+        "monk"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:chime",
+      "name": "Chime",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "strongest_ally",
+                "power": 2,
+                "health": 2,
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 0,
+                "health": 1,
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "choose_random",
+                "options": [
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "overwhelm",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "quick_attack",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "tough",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "lifesteal",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "challenger",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "regeneration",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "elusive",
+                      "duration": "permanent"
+                    }
+                  ],
+                  [
+                    {
+                      "op": "grant_keyword",
+                      "target": "random_ally",
+                      "keyword": "spellshield",
+                      "duration": "permanent"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "op": "heal",
+                "target": "own_nexus",
+                "amount": 2
+              },
+              {
+                "op": "refill_mana",
+                "amount": 1
+              }
+            ],
+            [
+              {
+                "op": "damage",
+                "target": "random_enemy",
+                "amount": 2
+              }
+            ],
+            [
+              {
+                "op": "reduce_cost",
+                "cards": "random_hand_card",
+                "amount": 1
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Rings when drawn, then you draw again. One at random: strongest ally +2|+2; all allies +0|+1; a random ally gets a random keyword; heal your Nexus 2 and refill 1 mana; deal 2 to a random enemy; or a card in hand costs 1 less.",
+      "chime": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:choir_novice",
+      "name": "Choir Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:chime_hanger",
+      "name": "Chime-Hanger",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Chimes into your deck.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:toll_the_hour",
+      "name": "Toll the Hour",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "ring",
+          "count": 1
+        },
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:chime",
+          "count": 1
+        }
+      ],
+      "text": "Ring a Chime. Shuffle a Chime into your deck.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:stair_pilgrim",
+      "name": "Stair Pilgrim",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Ring a Chime.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:gust_ward",
+      "name": "Gust Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:resonant",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+2 and Resonant.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:glasswind_sentinel",
+      "name": "Glasswind Sentinel",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:resonant",
+        "tough"
+      ],
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:updraft",
+      "name": "Updraft",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:chime",
+          "count": 4,
+          "within": 6
+        },
+        {
+          "op": "ring",
+          "count": 1
+        }
+      ],
+      "text": "Shuffle 4 Chimes into the top 6 cards of your deck. Ring a Chime.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:wind_tower",
+      "name": "Wind Tower",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Ring a Chime.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:starglass_colossus",
+      "name": "Starglass Colossus",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Ring 3 Chimes.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:catch_the_wind",
+      "name": "Catch the Wind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "ring",
+          "count": 2
+        },
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:chime",
+          "count": 2
+        }
+      ],
+      "text": "Ring 2 Chimes. Shuffle 2 Chimes into your deck.",
+      "champion_spell_of": "expansion1:celandine",
+      "rarity": "epic",
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:glassblower",
+      "name": "Glassblower",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Chime rings: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:mountain_hymn",
+      "name": "Mountain Hymn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "ring",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Ring a Chime. Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:bellrope_porter",
+      "name": "Wind-Pole Porter",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 3 Chimes into your deck.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:echo_listener",
+      "name": "Echo Listener",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:still_air",
+      "name": "Still Air",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "ring",
+          "count": 1
+        }
+      ],
+      "text": "Grant an ally Barrier this round. Ring a Chime.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:chime_garden",
+      "name": "Chime Garden",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Shuffle 2 Chimes into your deck.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:peak_warden",
+      "name": "Peak Warden",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:resonant"
+      ],
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Chime rings: Grant your other allies +0|+1.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:chorus_of_glass",
+      "name": "Chorus of Glass",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "ring",
+          "count": 4
+        }
+      ],
+      "text": "Ring 4 Chimes.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_celandine",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:windchime_seller",
+      "name": "Wind-Chime Seller",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:ringing_gale",
+      "name": "Ringing Gale",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant all allies +1|+0 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Starweald",
+      "art": {
+        "motif": "lantern",
+        "hue": 245
+      }
+    }
+  ]
+}

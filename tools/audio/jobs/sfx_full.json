@@ -2566,6 +2566,15 @@
    "note": "keyword expansion1:redline"
   },
   {
+   "id": "kw_expansion1_resonant",
+   "kind": "sfx",
+   "sound": "kw:expansion1:resonant",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Resonant: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:resonant"
+  },
+  {
    "id": "kw_expansion1_rime",
    "kind": "sfx",
    "sound": "kw:expansion1:rime",
@@ -5012,6 +5021,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Mother Caldera. Character: Caldera lives in the crater of a mountain that never stops smoking. Sound palette: a hammer on an anvil, roaring forge fire and embers. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:caldera"
+  },
+  {
+   "id": "champ_expansion1_celandine",
+   "kind": "sfx",
+   "sound": "champ:expansion1:celandine",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Celandine Galefair. Character: Celandine hangs starglass wind chimes along the cliff stairs of the Starweald, one for every pilgrim who climbs them. Sound palette: celestial harp shimmer, starlight chimes and a soft choir. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:celandine"
   },
   {
    "id": "champ_expansion1_corisande",

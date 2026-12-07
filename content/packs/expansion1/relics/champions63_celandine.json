@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_wind_pole_of_the_stair",
+      "name": "Wind-Pole of the Stair",
+      "rarity": "epic",
+      "text": "Celandine only. Game Start: Shuffle 3 Chimes into your deck. 2 Chimes count as rung.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "chimes_rung",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_celandine"
+    }
+  ]
+}

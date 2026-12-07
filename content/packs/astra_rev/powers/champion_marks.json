@@ -29,16 +29,15 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant the units in your hand +1|+0.",
+   "text": "Round Start: The costliest unit in your hand costs 1 less.",
    "abilities": [
     {
      "trigger": "round_start",
      "effects": [
       {
-       "op": "buff_hand",
-       "cards": "hand_units",
-       "power": 1,
-       "health": 0
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 1
       }
      ]
     }
@@ -50,24 +49,22 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an enemy dies, grant your strongest ally +1|+1.",
+   "text": "When an enemy dies, deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "enemy_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
       }
      ],
      "conditions": [
       {
        "type": "compare",
        "left": {
-        "count": "allies"
+        "count": "enemies"
        },
        "op": ">=",
        "right": 1

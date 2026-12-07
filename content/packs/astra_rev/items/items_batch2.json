@@ -52,13 +52,14 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "Petrify.",
+      "text": "+0|+2 and Petrify.",
       "keywords": [
         "astra_rev:petrify"
       ],
       "champions": [
         "astra_rev:champ_azrakel"
-      ]
+      ],
+      "health": 2
     },
     {
       "id": "astra_rev:item_hourglass_of_doom",
@@ -155,10 +156,12 @@
         "unit"
       ],
       "archetype": "giants",
-      "text": "Gestate.",
+      "text": "+1|+1 and Gestate.",
       "keywords": [
         "astra_rev:gestate"
-      ]
+      ],
+      "power": 1,
+      "health": 1
     },
     {
       "id": "astra_rev:item_doomsday_bell",
@@ -213,11 +216,17 @@
         "landmark"
       ],
       "archetype": "empower",
-      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "text": "Round Start: Grant your strongest ally Elusive this round and +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            },
             {
               "op": "buff",
               "target": "strongest_ally",
@@ -237,7 +246,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "text": "When summoned: Deal 2 to the strongest enemy and 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -246,6 +255,11 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
@@ -435,7 +449,7 @@
         "unit"
       ],
       "archetype": "death",
-      "text": "Last Breath: Draw 1.",
+      "text": "Last Breath: Draw 1 and grant the units in your hand +1|+0.",
       "keywords": [
         "last_breath"
       ],
@@ -446,6 +460,12 @@
             {
               "op": "draw",
               "amount": 1
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
             }
           ]
         }
@@ -462,8 +482,8 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "Tough. +0|+2.",
-      "health": 2,
+      "text": "+0|+4 and Tough.",
+      "health": 4,
       "keywords": [
         "tough"
       ],

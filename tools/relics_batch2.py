@@ -26,6 +26,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from relic_designs import astra, base, beyond, exp1, upgrades  # noqa: E402
+import uniqueness_pass  # noqa: E402
+UNIQUE_TEXT = {k: w["text"] for k, w in uniqueness_pass.REWRITES.items()}
 
 FRAGMENT = "relics_batch2.json"
 MAX_TEXT = 120
@@ -141,6 +143,8 @@ def apply_upgrades():
             old, new, abilities = left.pop(r["id"])
             if r.get("text") == new and r.get("abilities") == abilities:
                 continue
+            if r.get("text") != old and r.get("text") == UNIQUE_TEXT.get(r["id"]):
+                continue  # rewritten again by tools/uniqueness_pass.py
             if r.get("text") != old:
                 report.append(f"{r['id']}: text changed since the design ({r.get('text')!r}); left alone")
                 continue
@@ -196,6 +200,8 @@ def main():
     write_fragments(groups)
     for line in apply_upgrades():
         print("UPGRADE", line)
+    # near-copies of other relics, items, Marks or stars get their rewrite (tools/uniqueness_pass.py)
+    uniqueness_pass.apply_all(quiet=True)
     write_looks(groups)
     print("written")
 

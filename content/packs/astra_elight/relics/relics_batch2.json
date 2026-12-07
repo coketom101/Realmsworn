@@ -161,16 +161,32 @@
       "rarity": "rare",
       "archetype": "anoint",
       "universal": true,
-      "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
+      "text": "When you summon an ally that costs 4 or more, grant it Barrier this round and heal your Nexus 2.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff_hand",
-              "cards": "costliest_hand_unit",
-              "power": 1,
-              "health": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 4
             }
           ]
         }

@@ -9,6 +9,7 @@ python3 tools/support_cards_pick.py
 python3 tools/bonus_stars_pass.py > /dev/null
 python3 tools/journey_stories.py > /dev/null
 python3 tools/make_items_batch2.py > /dev/null
+python3 tools/uniqueness_pass.py > /dev/null
 python3 tools/signature_relics.py
 python3 tools/champion_marks.py > /dev/null
 python3 tools/uncap_pass.py

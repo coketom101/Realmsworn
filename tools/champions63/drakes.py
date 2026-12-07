@@ -172,8 +172,8 @@ ch.mark3 = ("Mark of the Clutch", "There is always another egg.",
             "Round End: If you have no landmarks, lay a Drake Egg.",
             [re_(LAY, cond=cmp(N("landmarks"), "<", 1))])
 ch.mark6 = ("Mark of the Brood Sky", "Look up. All of them are hers.",
-            "Round Start: If you have 3 or more drakes, grant them +1|+1.",
-            [rs(ws(perm("all_allies", 1, 1)), cond=cmp(DRAKES, ">=", 3))])
+            "When a Drake ally attacks, grant your other Drakes +1|+0 this round.",
+            [{'trigger': 'ally_attacks', 'effects': [{'op': 'buff', 'target': 'other_allies', 'power': 1, 'health': 0, 'duration': 'round', 'with_subtype': 'drake'}], 'conditions': [{'type': 'event_card_subtype', 'subtype': 'drake'}]}])
 ch.item = dict(slug="nest_warmstone", name="Nest Warmstone", rarity="rare", slots=["unit"],
                text="Last Breath: Lay a Drake Egg.", look="a smooth red stone that glows like a coal", arch="swarm",
                abilities=[ab("on_death", LAY)])

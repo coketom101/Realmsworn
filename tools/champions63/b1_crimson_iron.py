@@ -344,9 +344,8 @@ ch.sig = ("Skull Maul", 2, 1, ["overwhelm"])
 ch.relic = ("Shieldbreaker Torque", "When an ally with Rampage attacks, grant it +2|+0 this round.",
             [ab("ally_attacks", temp("event_unit", 2, 0), cond=cond("event_unit_has_keyword", keyword="rampage"))])
 ch.mark3 = ("Mark of the Bonepit", "Break one wall and the next one falls easier.",
-            "When you summon a follower with 4 or more Power, grant it Rampage.",
-            [ab("ally_summoned", grant("event_unit", "rampage"),
-                cond=[NOT(cond("event_unit_is_champion")), cmp({"stat": "power", "of": "event_unit"}, ">=", 4)])])
+            "Round Start: Grant your strongest ally Rampage.",
+            [{'trigger': 'round_start', 'effects': [{'op': 'grant_keyword', 'target': 'strongest_ally', 'keyword': 'rampage', 'duration': 'permanent'}], 'conditions': [{'type': 'compare', 'left': {'count': 'allies'}, 'op': '>=', 'right': 1}]}])
 ch.mark6 = ("Mark of the Falling Walls", "No wall was ever built that she could not break.",
             "When an ally attacks, grant it +2|+0 and Rampage this round.",
             [ab("ally_attacks", temp("event_unit", 2, 0), grant("event_unit", "rampage", "round"))])

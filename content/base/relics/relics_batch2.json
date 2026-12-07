@@ -1244,10 +1244,10 @@
       "rarity": "epic",
       "archetype": "lurk",
       "universal": true,
-      "text": "Round Start: Grant the units in your hand +1|+0.",
+      "text": "When you summon an ally, grant the units in your hand +1|+0.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff_hand",
@@ -1270,18 +1270,30 @@
       "rarity": "epic",
       "archetype": "giants",
       "universal": true,
-      "text": "Round Start: Grant the costliest unit in your hand +2|+2.",
+      "text": "When you summon an ally that costs 5 or more, draw 1. Once a round.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff_hand",
-              "cards": "costliest_hand_unit",
-              "power": 2,
-              "health": 2
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "synergy": {
@@ -1539,17 +1551,16 @@
       "rarity": "rare",
       "archetype": "foresee",
       "universal": true,
-      "text": "When you Foresee, grant your strongest ally +1|+1.",
+      "text": "When you Foresee, grant the units in your hand +1|+0.",
       "abilities": [
         {
           "trigger": "foreseen",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
+              "op": "buff_hand",
+              "cards": "hand_units",
               "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "health": 0
             }
           ]
         }
@@ -1661,15 +1672,25 @@
       "rarity": "rare",
       "archetype": "spells",
       "universal": true,
-      "text": "Round Start: Create a Fleeting Spark in hand.",
+      "text": "When you cast your second spell each round, create a Fleeting Spark in hand.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "spell_cast",
           "effects": [
             {
               "op": "create",
               "card": "base:spark",
               "fleeting": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
             }
           ]
         }
@@ -1716,11 +1737,16 @@
       "rarity": "rare",
       "archetype": "empower",
       "universal": true,
-      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "text": "Round End: Heal your strongest ally 3 and grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
+            {
+              "op": "heal",
+              "target": "strongest_ally",
+              "amount": 3
+            },
             {
               "op": "buff",
               "target": "strongest_ally",

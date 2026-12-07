@@ -296,15 +296,16 @@
       "rarity": "epic",
       "archetype": "strings",
       "universal": true,
-      "text": "Round Start: Take the weakest enemy follower until Round End.",
+      "text": "Round Start: Take a random enemy follower with 3 or less Power until Round End.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "steal_unit",
-              "target": "weakest_enemy_follower",
-              "until": "round_end"
+              "target": "random_enemy_follower",
+              "until": "round_end",
+              "max_power": 3
             }
           ]
         }

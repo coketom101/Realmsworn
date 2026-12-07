@@ -149,18 +149,21 @@
    "rarity": "rare",
    "archetype": "eggbound",
    "universal": true,
-   "text": "When an allied countdown ends, grant your Drakes +1|+0.",
+   "text": "When you summon a Drake, advance your landmarks 1.",
    "abilities": [
     {
-     "trigger": "ally_countdown_completes",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent",
-       "with_subtype": "drake"
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
       }
      ]
     }

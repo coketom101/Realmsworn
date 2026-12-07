@@ -261,8 +261,8 @@ ch.relic = ("Red Clay Pot", "When you summon a Construct, grant the units in you
             [ab("ally_summoned", op("buff_hand", cards="hand_units", power=1, health=0),
                 cond=cond("event_card_subtype", subtype="construct"))])
 ch.mark3 = ("Mark of the Potter", "Every golem starts as a lump of clay.",
-            "Game Start: Grant the units in your hand +1|+1.",
-            [gs(op("buff_hand", cards="hand_units", power=1, health=1))])
+            "When you draw a Construct, grant it +2|+1.",
+            [{'trigger': 'card_drawn', 'effects': [{'op': 'buff_hand', 'cards': 'newest_hand_card', 'power': 2, 'health': 1}], 'conditions': [{'type': 'event_card_subtype', 'subtype': 'construct'}]}])
 ch.mark6 = ("Mark of the Great Kiln", "The great kiln never cools.",
             "When you summon a Construct, summon a Clay Golem (once a round).",
             [ab("ally_summoned", summon(X + "clay_golem"), cond=cond("event_card_subtype", subtype="construct"), per_round=1)])

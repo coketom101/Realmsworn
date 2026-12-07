@@ -9,10 +9,10 @@
         "unit"
       ],
       "archetype": "landmarks",
-      "text": "When summoned: Advance your landmarks 1.",
+      "text": "When I attack: Advance your landmarks 1.",
       "abilities": [
         {
-          "trigger": "on_summon",
+          "trigger": "on_attack",
           "effects": [
             {
               "op": "advance_countdown",
@@ -271,10 +271,11 @@
         "unit"
       ],
       "archetype": "thievery",
-      "text": "Abduct.",
+      "text": "+1|+0 and Abduct.",
       "keywords": [
         "beyond:abduct"
-      ]
+      ],
+      "power": 1
     },
     {
       "id": "beyond:item_mutation_serum",
@@ -971,7 +972,7 @@
         "champion"
       ],
       "archetype": "empower",
-      "text": "When I level up: Grant your allies +2|+2.",
+      "text": "When I level up: Grant your allies +2|+2 and Barrier this round.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -982,6 +983,12 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -1311,15 +1318,20 @@
         "spell"
       ],
       "archetype": "siege",
-      "text": "Siege. Also deal 2 to the strongest enemy.",
+      "text": "Siege. Also deal 1 to all enemies and 1 to the enemy Nexus.",
       "keywords": [
         "siege"
       ],
       "effects": [
         {
           "op": "damage",
-          "target": "strongest_enemy",
-          "amount": 2
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
         }
       ],
       "fits": [
@@ -1336,7 +1348,7 @@
         "champion"
       ],
       "archetype": "removal",
-      "text": "When summoned: Give me Rounds 6.",
+      "text": "When summoned: Give me Rounds 4. When I kill a unit: Give me Rounds 2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1345,7 +1357,18 @@
               "op": "add_stacks",
               "target": "self",
               "keyword": "beyond:rounds",
-              "amount": 6
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 2
             }
           ]
         }
@@ -1692,13 +1715,15 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "Solar.",
+      "text": "+1|+1 and Solar.",
       "keywords": [
         "beyond:solar"
       ],
       "champions": [
         "beyond:champ_saphiri"
-      ]
+      ],
+      "power": 1,
+      "health": 1
     },
     {
       "id": "beyond:item_sphinx_riddle",
@@ -1931,11 +1956,12 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "+0|+2 and Tough.",
+      "text": "+1|+2 and Tough.",
       "health": 2,
       "keywords": [
         "tough"
-      ]
+      ],
+      "power": 1
     },
     {
       "id": "beyond:item_reflex_wiring",
@@ -3905,14 +3931,15 @@
         "unit"
       ],
       "archetype": "lockdown",
-      "text": "When summoned: Stun the strongest enemy.",
+      "text": "When summoned: Stun every enemy with 2 or less Power.",
       "abilities": [
         {
           "trigger": "on_summon",
           "effects": [
             {
               "op": "stun",
-              "target": "strongest_enemy"
+              "target": "all_enemies",
+              "max_power": 2
             }
           ],
           "conditions": [
@@ -4213,31 +4240,18 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Grant me +1|+1 for each other allied Drake.",
+      "text": "When summoned: Each other allied Drake gets +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
           "effects": [
             {
               "op": "buff",
-              "target": "self",
-              "power": {
-                "sub": [
-                  {
-                    "subtype_count": "drake"
-                  },
-                  1
-                ]
-              },
-              "health": {
-                "sub": [
-                  {
-                    "subtype_count": "drake"
-                  },
-                  1
-                ]
-              },
-              "duration": "permanent"
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
             }
           ]
         }

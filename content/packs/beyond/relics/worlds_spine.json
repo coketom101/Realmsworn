@@ -87,17 +87,15 @@
    "name": "Bone Horn of the Herd",
    "rarity": "epic",
    "champion": "beyond:champ_kethra",
-   "text": "Kethra only. When you summon a Titan, grant it +1|+0.",
+   "text": "Kethra only. When you summon a Titan, heal your Nexus 2.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
       }
      ],
      "conditions": [
@@ -277,17 +275,26 @@
    "rarity": "common",
    "archetype": "giants",
    "universal": true,
-   "text": "Round Start: Grant your strongest ally +1|+1.",
+   "text": "When an ally with 6 or more Power attacks, deal 1 to all enemies.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 6
       }
      ]
     }
@@ -318,22 +325,15 @@
    "rarity": "common",
    "archetype": "bulwark",
    "universal": true,
-   "text": "When you summon a champion, grant it +0|+3.",
+   "text": "Round End: Heal all your allies 2.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 0,
-       "health": 3,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_card_is_champion"
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
       }
      ]
     }
@@ -584,17 +584,15 @@
    "rarity": "rare",
    "archetype": "assault",
    "universal": true,
-   "text": "When you summon an ally with Roar, grant it +1|+0.",
+   "text": "When an ally with Roar attacks, deal 1 to the enemy Nexus.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
       }
      ],
      "conditions": [

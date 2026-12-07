@@ -927,11 +927,16 @@
       "rarity": "rare",
       "archetype": "bulwark",
       "universal": true,
-      "text": "When an ally blocks, grant it +0|+2.",
+      "text": "When an ally blocks, heal it 3 and grant it +0|+2.",
       "abilities": [
         {
           "trigger": "ally_blocks",
           "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 3
+            },
             {
               "op": "buff",
               "target": "event_unit",
@@ -1001,23 +1006,21 @@
       "rarity": "rare",
       "archetype": "elusive",
       "universal": true,
-      "text": "Round Start: Grant your weakest ally Elusive this round and +1|+0.",
+      "text": "When an Elusive ally strikes the enemy Nexus, heal your Nexus 2.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "elusive",
-              "duration": "round"
-            },
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "type": "event_unit_has_keyword",
+              "keyword": "elusive"
             }
           ]
         }

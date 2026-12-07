@@ -143,7 +143,7 @@
    "synergies": [
     "base:syn_lockdown"
    ],
-   "text": "Round Start: Invert the strongest enemy (swap its Power and Health).",
+   "text": "Round Start: Invert the strongest enemy (swap its Power and Health), then deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -151,6 +151,11 @@
       {
        "op": "swap_stats",
        "target": "strongest_enemy"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
       }
      ]
     }

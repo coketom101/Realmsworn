@@ -607,8 +607,18 @@
     "base:syn_healing",
     "base:syn_removal"
    ],
-   "text": "When you heal your Nexus past full, deal 2 to all enemies.",
+   "text": "Round Start: Heal your Nexus 2. When you heal your Nexus past full, deal 2 to all enemies.",
    "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    },
     {
      "trigger": "nexus_overheals",
      "effects": [

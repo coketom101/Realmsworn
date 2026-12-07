@@ -532,7 +532,7 @@
         "champion"
       ],
       "archetype": "swarm",
-      "text": "When summoned: Grant your other allies +2|+2.",
+      "text": "When summoned: Grant your other allies +2|+2 and Challenger this round.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -543,6 +543,12 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "challenger",
+              "duration": "round"
             }
           ]
         }

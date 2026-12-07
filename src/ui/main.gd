@@ -358,6 +358,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		menus.show_adventures()
 		return
 	run = AdventureRun.new(db)
+	run.offer_style = power_offer_style()
 	if db.champions.has(who):
 		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who), "", _run_extras(second, curses))
 		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
@@ -453,6 +454,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if extras.has("curses"):
 		built["opts"]["curses"] = extras["curses"]
 	run = AdventureRun.new(db)
+	run.offer_style = power_offer_style()
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
 		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
@@ -481,6 +483,7 @@ func resume_adventure():
 		show_menu()
 		return
 	run = AdventureRun.new(db, saved)
+	run.offer_style = power_offer_style()
 	show_run()
 
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
@@ -518,6 +521,7 @@ func save_run():
 var _arrived = ""   # the run status (and stop) whose arrival sound has played
 func show_run():
 	message = ""
+	run.offer_style = power_offer_style()
 	screen = "adventure"
 	_arrival_sound()
 	match run.state["status"]:
@@ -852,6 +856,8 @@ func vault():
 # and touch layout. Called at start and after every change on the Settings screen.
 func apply_settings():
 	var settings = SettingsModel.migrate(profile.get("settings", {}))
+	if run != null:
+		run.offer_style = power_offer_style()
 	if progression != null:
 		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
@@ -1406,6 +1412,10 @@ func power_fantasy():
 	return PowerFantasy.DEFAULT if db.power_levels.has(PowerFantasy.DEFAULT) else PowerFantasy.NORMAL
 
 # The enemy strength modifier from the settings (0.85 = enemy stats and effects at 85%; power_fantasy.gd).
+# How power offers lean towards the champion (setting power_offers; AdventureRun.OFFER_STYLES).
+func power_offer_style() -> String:
+	return str(SettingsModel.value(profile.get("settings", {}), "power_offers"))
+
 func enemy_strength() -> float:
 	return PowerFantasy.enemy_strength(SettingsModel.value(profile.get("settings", {}), "enemy_strength"))
 
@@ -3151,6 +3161,7 @@ func start_guided_tutorial():
 		show_menu()
 		return
 	run = AdventureRun.new(db)
+	run.offer_style = power_offer_style()
 	run.start(guide["adventure"].duplicate(true), guide["champion"], int(guide.get("seed", 1)))
 	run.state["guided"] = str(guide.get("id", "guided"))
 	save_run()

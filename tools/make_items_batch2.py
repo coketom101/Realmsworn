@@ -17,6 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import uniqueness_pass  # noqa: E402
 # pack module -> content folder
 PACKS = {"base": "content/base"}
 for mod, folder in (("expansion1", "content/packs/expansion1"), ("astra", None), ("beyond", "content/packs/beyond"),
@@ -37,6 +38,9 @@ def build():
             for it in its:
                 looks[it["id"]] = it.pop("_look")
                 by_folder.setdefault(folder, []).append(it)
+    # near-copies of other items, relics, Marks or stars get their rewrite (tools/uniqueness_pass.py)
+    for its in by_folder.values():
+        uniqueness_pass.fix_entries(its)
     return by_folder, looks
 
 

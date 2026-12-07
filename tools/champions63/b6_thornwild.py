@@ -347,8 +347,8 @@ ch.sig = ("Mushroom Cap Hat", 1, 2, ["regeneration"])
 ch.relic = ("Spore Lantern", "When an ally with Sporeburst is summoned, summon a Spore.",
             [ab("ally_summoned", summon(SPORE), ctr("spores"), cond=has_kw(SB))])
 ch.mark3 = ("Mark of the Rotwood", "Nothing in the Rotwood stays dead.",
-            "When an ally dies, grant your champions +1|+0.",
-            [ab("ally_dies", perm("ally_champions", 1, 0))])
+            "When an ally dies, summon a Spore.",
+            [{'trigger': 'ally_dies', 'effects': [{'op': 'summon', 'card': 'expansion1:spore', 'count': 1}]}])
 ch.mark6 = ("Mark of the Fairy Ring", "The ring grows wider every night.",
             "Round End: Summon 2 Spores.", [re_(summon(SPORE, 2), ctr("spores", 2))])
 ch.item = dict(slug="spore_pouch", name="Spore Pouch", rarity="rare", slots=["unit"],

@@ -9,6 +9,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 const StudioModel = preload("res://src/studio/studio_model.gd")
 const Validator = preload("res://src/content/validator.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 
 const POOL_MAX = 150
 const POOL_CARD = Vector2(118, 165)
@@ -18,7 +19,7 @@ var ui
 var editing = ""            # deck id being edited ("" = the deck list); a new deck has no id until saved
 var is_new = false
 var rules = null            # DeckRules for the deck being edited
-var filters = {"text": "", "costs": [], "kinds": []}
+var filters = {"text": "", "costs": [], "kinds": [], "regions": []}
 var note = ""
 var code = ""               # last exported deck code (shown so it can be copied)
 var import_text = ""
@@ -285,6 +286,7 @@ func _pool(body):
 	UITheme.caption(ui._add_label(costs, "COST", 12))
 	for i in range(8):
 		_chip(costs, "7+" if i == 7 else str(i), filters["costs"].has(i), toggle.bind("costs", i))
+	_region_chips(left)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -334,8 +336,39 @@ func _set_badge(id):
 
 func pool_filtered():
 	var lib = CardLibrary.new(ui.db)
-	var f = {"text": filters["text"], "costs": filters["costs"], "kinds": filters["kinds"], "collectible": "collectible"}
+	var f = {"text": filters["text"], "costs": filters["costs"], "kinds": filters["kinds"],
+		"regions": filters.get("regions", []), "collectible": "collectible"}
 	return lib.filtered(f).filter(func(id): return rules.in_pool(id))
+
+# The regions of the cards this deck may hold, in name order (the region chips).
+func pool_regions() -> Array:
+	var lib = CardLibrary.new(ui.db)
+	var seen = {}
+	for id in lib.filtered({"collectible": "collectible"}):
+		if rules.in_pool(id):
+			seen[lib.region_of(id)] = true
+	var out = seen.keys().filter(func(r): return RegionIcon.has_icon(r))
+	out.sort()
+	return out
+
+# A row of crest chips, one per region in the pool: tap to show only those regions' cards (tap again to clear).
+func _region_chips(parent):
+	var regions = pool_regions()
+	if regions.size() < 2:
+		return
+	var flow = HFlowContainer.new()
+	flow.name = "RegionChips"
+	flow.add_theme_constant_override("h_separation", 4)
+	flow.add_theme_constant_override("v_separation", 4)
+	parent.add_child(flow)
+	UITheme.caption(ui._add_label(flow, "REGION", 12))
+	for r in regions:
+		var b = _chip(flow, "", filters.get("regions", []).has(r), toggle.bind("regions", r))
+		b.name = "Region_" + RegionIcon.slug_of(r)
+		b.icon = RegionIcon.texture(r)
+		b.tooltip_text = r
+		b.custom_minimum_size = Vector2(34, 30)
+		RegionIcon.size_icons(b, 22)
 
 # astralab's deck column: CARDS n/40 on top, the list as picture strips, then the deck's numbers
 # (count of each card type, regions, and the cost curve) and the buttons.
@@ -540,6 +573,8 @@ func refresh():
 	ui.cards_ui.show()
 
 func toggle(key, value):
+	if not filters.has(key):
+		filters[key] = []
 	if filters[key].has(value):
 		filters[key].erase(value)
 	else:

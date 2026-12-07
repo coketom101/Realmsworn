@@ -5,6 +5,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Codex = preload("res://src/content/codex.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 
 const MAX_ROWS = 150
 const RARITY_NAMES = {"common": "Common", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "champion": "Champion",
@@ -114,8 +115,13 @@ func _left(body):
 		pick.name = "RegionPick"
 		pick.add_theme_font_override("font", ThemeDB.fallback_font)
 		pick.add_item("Every region")
+		RegionIcon.size_icons(pick, UITheme.fs(20))
 		for i in range(f["regions"].size()):
-			pick.add_item(f["regions"][i])
+			var crest = RegionIcon.texture(f["regions"][i])
+			if crest != null:
+				pick.add_icon_item(crest, f["regions"][i])
+			else:
+				pick.add_item(f["regions"][i])
 			if filters["regions"].has(f["regions"][i]):
 				pick.select(i + 1)
 		pick.item_selected.connect(func(i): set_region("" if i == 0 else f["regions"][i - 1]))
@@ -162,6 +168,10 @@ func _fill_list():
 		b.add_theme_font_override("font", ThemeDB.fallback_font)
 		b.add_theme_font_size_override("font_size", UITheme.fs(13))
 		_row_style(b, e["id"] == selected[kind])
+		var reg = e["name"] if kind == "regions" else str(e.get("region", ""))
+		if RegionIcon.has_icon(reg):
+			b.icon = RegionIcon.texture(reg)
+			RegionIcon.size_icons(b, 26 if kind == "regions" else 20)
 		b.pressed.connect(open.bind(kind, e["id"]))
 		b.set_meta("entry", e["id"])
 		_list.add_child(b)
@@ -298,6 +308,11 @@ func _picture(parent, e):
 					parent.add_child(r)
 			return
 		"regions":
+			# the region's painted crest (its code-drawn crest where there is no painting)
+			if RegionIcon.has_icon(e["name"]):
+				var crest = RegionIcon.make(e["name"], 150, true)
+				crest.name = "CodexPicture"
+				parent.add_child(crest)
 			return
 	if info.is_empty():
 		return

@@ -33,6 +33,7 @@ const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const CardWeight = preload("res://src/ui/card_weight.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
 const HAND_HOVER_TIME = 0.24
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
@@ -2028,8 +2029,8 @@ func _draw_astral(rect: Rect2):
 			draw_line(cc + Vector2(cos(ang), sin(ang)) * cr * 0.72, cc + Vector2(cos(ang), sin(ang)) * cr * 0.88, Color(UITheme.GOLD, 0.6), 1)
 		_center_text(str(info["countdown"]), cc, int(round(cr * 1.05)), UITheme.GOLD_BRIGHT, true)
 	elif str(info.get("region", "")) != "":
-		var rc = Vector2(w - 0.105 * w, 0.105 * w) if not windowed() else Vector2(w - 0.085 * w, 0.13 * w)
-		region_badge(self, rc, 0.07 * w, str(info["region"]))
+		var rc = Vector2(w - 0.112 * w, 0.112 * w) if not windowed() else Vector2(w - 0.09 * w, 0.13 * w)
+		region_badge(self, rc, 0.082 * w, str(info["region"]))
 	# Power and Health
 	if info.has("power"):
 		var plate = stat_plate(true)
@@ -2426,33 +2427,10 @@ func _speed_glyph(g: Vector2, gr: float, col: Color):
 			draw_colored_polygon(PackedVector2Array([g + Vector2(-gr * 0.7, -gr * 0.8), g + Vector2(gr * 0.7, -gr * 0.8), g]), col)
 			draw_colored_polygon(PackedVector2Array([g, g + Vector2(gr * 0.7, gr * 0.8), g + Vector2(-gr * 0.7, gr * 0.8)]), Color(col, 0.7))
 
-# A region's badge: a dark hexagon with a coloured rim and the region's first letter (also on deck banners).
+# A region's badge: its crest (src/ui/region_icon.gd; the old lettered hexagon for a region without one). Also on
+# deck banners and the versus splash.
 static func region_badge(canvas: CanvasItem, c: Vector2, r: float, region: String):
-	var col = region_colour(region)
-	var pts = PackedVector2Array()
-	for i in range(7):
-		var a = PI / 6.0 + i * PI / 3.0
-		pts.append(c + Vector2(cos(a), sin(a)) * r)
-	canvas.draw_colored_polygon(pts.slice(0, 6), Color("#0b1030"))
-	canvas.draw_polyline(pts, Color(col, 0.95), max(1.2, r * 0.12), true)
-	var inner = PackedVector2Array()
-	for p in pts:
-		inner.append(c + (p - c) * 0.62)
-	canvas.draw_colored_polygon(inner.slice(0, 6), Color(col, 0.35))
-	var f = UITheme.display(700, 0)
-	if f == null:
-		f = ThemeDB.fallback_font
-	var letter = region.strip_edges().trim_prefix("The ").substr(0, 1).to_upper()
-	var fs = int(r * 1.05)
-	var sz = f.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-	canvas.draw_string(f, c + Vector2(-sz.x / 2.0, fs * 0.36), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f6ecd0"))
+	RegionIcon.draw_crest(canvas, c, r, region)
 
-const REGION_HUES = {"crimson reach": Color("#e0504a"), "iron dominion": Color("#a8b4c8"), "frostmere": Color("#7fd0ff"),
-	"gearhaven": Color("#f0a040"), "cinderholt": Color("#ff7a3a"), "hollowfen": Color("#4fd18b"), "saltspire": Color("#3fb8c8"),
-	"starweald": Color("#c7a6ff"), "thornwild": Color("#8bc34a")}
 static func region_colour(region: String) -> Color:
-	var key = region.strip_edges().to_lower()
-	if REGION_HUES.has(key):
-		return REGION_HUES[key]
-	var hue = float(abs(hash(key)) % 360) / 360.0
-	return Color.from_hsv(hue, 0.55, 0.95)
+	return RegionIcon.colour(region)

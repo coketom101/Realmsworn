@@ -5,6 +5,7 @@ extends Button
 # full card opens with the card view (meta zoom_card).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 const SIZE = Vector2(132, 184)
 const STAR_MAX = 6
 
@@ -14,6 +15,7 @@ var level = 1
 var stars = 0
 var locked = false
 var region_colour = UITheme.GOLD
+var region = ""   # the champion's region: its crest sits top right and its colour edges the frame
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
 func setup(name_text, picture, level_value, star_count, is_locked, colour = UITheme.GOLD) -> Button:
@@ -31,6 +33,13 @@ func setup(name_text, picture, level_value, star_count, is_locked, colour = UITh
 	clip_contents = true
 	mouse_entered.connect(queue_redraw)
 	mouse_exited.connect(queue_redraw)
+	return self
+
+# Shows the champion's region (crest top right, frame in the region's colour).
+func with_region(region_name) -> Button:
+	region = str(region_name)
+	if region != "":
+		region_colour = RegionIcon.colour(region)
 	return self
 
 # The part of a picture that holds a face: a square from the upper middle (pictures are portrait-shaped cards).
@@ -81,6 +90,9 @@ func _draw():
 	for i in range(STAR_MAX):
 		var c = Vector2(x0 + i * step, pip_y)
 		_star(c, 5.2, UITheme.GOLD_BRIGHT if i < stars else Color(1, 1, 1, 0.18))
+	# the region's crest, under the star pips on the right
+	if region != "":
+		RegionIcon.draw_crest(self, Vector2(inner.end.x - 13, inner.position.y + 32), 10.5, region)
 	# level badge, or a lock
 	var bc = Vector2(inner.position.x + 17, inner.end.y - 46)
 	draw_circle(bc, 15, Color("#070a1a"))

@@ -37,6 +37,7 @@ const ChampionGuide = preload("res://src/content/champion_guide.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const ChampionStats = preload("res://src/progression/champion_stats.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -1007,7 +1008,7 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	elif double:
 		go = open_setup.bind(adv_id, mode_id, first, champ)
 	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
-	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
 	w.name = "Portrait_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])
 	w.pressed.connect(go)
@@ -1289,8 +1290,11 @@ func _filter_pick(bar, narrow, width):
 	bar.add_child(pick)
 	return pick
 
-func _pick_item(pick, label, value, tip = "", disabled = false):
-	pick.add_item(label)
+func _pick_item(pick, label, value, tip = "", disabled = false, icon = null):
+	if icon != null:
+		pick.add_icon_item(icon, label)
+	else:
+		pick.add_item(label)
 	pick.set_item_metadata(pick.item_count - 1, value)
 	if tip != "":
 		pick.set_item_tooltip(pick.item_count - 1, tip)
@@ -1333,10 +1337,12 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 		tog.name = "FiltersToggle"
 		tog.tooltip_text = "Region, playstyle and skill level"
 		bar.add_child(picks_box)
-	var region = _filter_pick(picks_box, narrow, 190)
+	var region = _filter_pick(picks_box, narrow, 210)
+	region.name = "RegionFilter"
+	RegionIcon.size_icons(region, UITheme.fs(20))
 	_pick_item(region, "All regions", "")
 	for r in ChampionFilters.regions(db(), ids):
-		_pick_item(region, r, r)
+		_pick_item(region, r, r, "", false, RegionIcon.texture(r))
 	var style = _filter_pick(picks_box, narrow, 210)
 	_pick_item(style, "All playstyles", "")
 	for ch in ChampionFilters.style_choices(db(), ids):

@@ -1,0 +1,125 @@
+{
+ "schema_version": 1,
+ "regions": {
+  "Crimson Reach": {
+   "icon": "crimson_reach",
+   "colour": "#e0504a"
+  },
+  "Iron Dominion": {
+   "icon": "iron_dominion",
+   "colour": "#a8b4c8"
+  },
+  "Frostmere": {
+   "icon": "frostmere",
+   "colour": "#7fd0ff"
+  },
+  "Gearhaven": {
+   "icon": "gearhaven",
+   "colour": "#f0a040"
+  },
+  "Cinderholt": {
+   "icon": "cinderholt",
+   "colour": "#ff7a3a"
+  },
+  "Hollowfen": {
+   "icon": "hollowfen",
+   "colour": "#4fd18b"
+  },
+  "Saltspire": {
+   "icon": "saltspire",
+   "colour": "#3fb8c8"
+  },
+  "Starweald": {
+   "icon": "starweald",
+   "colour": "#c7a6ff"
+  },
+  "Thornwild": {
+   "icon": "thornwild",
+   "colour": "#8bc34a"
+  },
+  "Gallowmere": {
+   "icon": "gallowmere",
+   "colour": "#d4b04a"
+  },
+  "Veilspire": {
+   "icon": "veilspire",
+   "colour": "#9fd8ff"
+  },
+  "Cinderforge": {
+   "icon": "cinderforge",
+   "colour": "#e8743a"
+  },
+  "Thornhollow": {
+   "icon": "thornhollow",
+   "colour": "#7fbf5a"
+  },
+  "Varrow Marches": {
+   "icon": "varrow_marches",
+   "colour": "#b89a6a"
+  },
+  "Mirelight Fens": {
+   "icon": "mirelight_fens",
+   "colour": "#c8d860"
+  },
+  "Oakhallow": {
+   "icon": "oakhallow",
+   "colour": "#a87c48"
+  },
+  "Greywall": {
+   "icon": "greywall",
+   "colour": "#9aa3ad"
+  },
+  "The Starfall": {
+   "icon": "starfall",
+   "colour": "#4fe0d0"
+  },
+  "The Moonward Isles": {
+   "icon": "moonward_isles",
+   "colour": "#e06080"
+  },
+  "Hikari Academy": {
+   "icon": "hikari_academy",
+   "colour": "#ff8fc8"
+  },
+  "The Ashfall Frontier": {
+   "icon": "ashfall_frontier",
+   "colour": "#e0a050"
+  },
+  "The Gaslit Veil": {
+   "icon": "gaslit_veil",
+   "colour": "#9be070"
+  },
+  "The Gilded Necropolis": {
+   "icon": "gilded_necropolis",
+   "colour": "#f0c850"
+  },
+  "The Drake Clans": {
+   "icon": "drake_clans",
+   "colour": "#e04a30"
+  },
+  "The Hollow Carnival": {
+   "icon": "hollow_carnival",
+   "colour": "#c060e0"
+  },
+  "Neon Verge": {
+   "icon": "neon_verge",
+   "colour": "#30e8ff"
+  },
+  "The Worldspine": {
+   "icon": "worldspine",
+   "colour": "#b0a080"
+  },
+  "Reign of Torment": {
+   "icon": "reign_of_torment",
+   "colour": "#b02838"
+  },
+  "Order of the Eternal Light": {
+   "icon": "order_of_the_eternal_light",
+   "colour": "#ffe08a"
+  },
+  "The Final Revelation": {
+   "icon": "final_revelation",
+   "colour": "#b080ff"
+  }
+ }
+}

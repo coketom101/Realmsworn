@@ -5,6 +5,7 @@ extends Button
 # dimmed and shows why. Drawn in code over our own pictures.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 
 var title = ""
 var lines = []          # small lines under the title (description, counts)
@@ -14,6 +15,7 @@ var stars = 0           # filled stars shown at the top left (0 = none)
 var star_total = 0
 var tag = ""            # short text at the top right (region, NIGHTMARE)
 var tag_color = Color("#e2b85a")
+var crest = ""          # a region: its painted crest sits in the top right corner, the tag moves left of it
 var locked_reason = ""  # non-empty: dimmed, with this under a lock
 var selected = false
 var title_color = Color("#f3d48a")
@@ -101,10 +103,20 @@ func _draw():
 				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
 			draw_colored_polygon(pts, Color(0, 0, 0, 0.45) if i >= stars else Color("#e2b85a"))
 			draw_polyline(pts, Color("#e2b85a") if i < stars else Color(0.8, 0.8, 0.9, 0.6), 1.1, true)
+	var tag_right = art.end.x - 10
+	if crest != "":
+		var ct = RegionIcon.painted_texture(crest)
+		var side = clamp(art.size.y * 0.3, 34.0, 64.0)
+		var cr = Rect2(art.end.x - side - 6, art.position.y + 4, side, side)
+		if ct != null:
+			draw_texture_rect(ct, cr, false, Color(1, 1, 1) if locked_reason == "" else Color(0.5, 0.5, 0.6))
+		else:
+			RegionIcon.draw_crest(self, cr.get_center(), side / 2.3, crest)
+		tag_right = cr.position.x - 4
 	if tag != "":
 		var tf = UITheme.fs(11)
 		var w = body_font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, tf).x + 16
-		var chip = Rect2(art.end.x - w - 10, art.position.y + 9, w, 20)
+		var chip = Rect2(tag_right - w, art.position.y + 9, w, 20)
 		var cs = StyleBoxFlat.new()
 		cs.bg_color = Color(0.02, 0.03, 0.10, 0.85)
 		cs.border_color = Color(tag_color, 0.8)

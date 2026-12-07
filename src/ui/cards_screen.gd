@@ -9,6 +9,7 @@ const CardView = preload("res://src/ui/card_view.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const DeckbuilderScreen = preload("res://src/ui/deckbuilder_screen.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 
 const SIZES = [160, 200, 240, 300]
 const GROUPS = [["kind", "Frame"], ["region", "Region"], ["cost", "Cost"], ["none", "None"]]
@@ -117,6 +118,9 @@ func _chips(v, title, key, options):
 		var b = ui._add_button(flow, str(opt[1]), toggle.bind(key, opt[0]))
 		_small(b)
 		UITheme.chip(b, filters[key].has(opt[0]))
+		if key == "regions" and RegionIcon.has_icon(opt[0]):
+			b.icon = RegionIcon.texture(opt[0])
+			RegionIcon.size_icons(b, 18)
 
 func _small(b):
 	b.custom_minimum_size = Vector2(0, 26)
@@ -196,7 +200,10 @@ func _results(body):
 			break
 		var head = HBoxContainer.new()
 		list.add_child(head)
+		if group_by == "region" and RegionIcon.has_icon(grp[0]):
+			head.add_child(RegionIcon.make(grp[0], 40, true))
 		var t = ui._add_label(head, str(grp[0]).to_upper(), 20)
+		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		UITheme.heading(t, 20, UITheme.GOLD, 3, 700)
 		var cnt = ui._add_label(head, "  %d" % grp[1].size(), 15, UITheme.DIM)
 		cnt.size_flags_vertical = Control.SIZE_SHRINK_END

@@ -3105,3 +3105,22 @@ layout exists. The PC layout is unchanged.
 - Long card rules text: the text panel climbs higher on the card (CardWidget LONG_TEXT_TOP/_WIN) instead of cutting
   the last line (the library at size 200 showed this on PC too).
 - Tests: tests/suites/phone_layout.gd.
+## Region crests on cards, filters and big screens (2026-12-07, thread "Add region icons to filters and cards")
+Thomas asked whether regions had icons (cards only had a hexagon with the region's first letter) and to add them to
+filters and cards. Every region, Worlds Beyond set and Astralab pack (30) now has an original crest:
+- Code crests: tools/art/region_icons.py draws each glyph in SVG from the region's lore (a shield in the region's
+  colour; nothing taken from another game's region symbols) and writes assets/region_icons/<slug>.png (64 px, normal
+  imports, so the phone APK has them) plus assets/region_icons/regions.json (icon + colour). src/ui/region_icon.gd
+  loads them: texture(), colour(), draw_crest() (old lettered hexagon for a region without one), make() as a Control.
+- Painted crests ($1.33, Thomas approved): one OpenAI picture per crest, prompted from the code glyph
+  (tools/art/art_list/region_crests.csv, `--paint-csv`), cut from their backdrop by `--cut` into
+  art/region_crests/<slug>.png (ArtFolder kind "region_crests", phone width 256). Big places only.
+- Where: card badge top right (CardWidget.region_badge, a little bigger), deck banners and the versus splash (through
+  region_badge), champion portraits (ChampionPortrait.with_region: crest + frame colour), roster/adventure champion
+  region picker (menus "RegionFilter", icons on items), library region chips and painted crests on region group
+  headers, deckbuilder REGION crest chips (filters "regions", pool_regions), Codex region picker, list rows and the
+  painted crest on region pages, adventure and Journey picker tiles (ArtTile.crest, painted, top right).
+- A new region or set needs a REGIONS + PAINT row in tools/art/region_icons.py, then the script, `godot --import`,
+  openai_batch.py for the painting and `--cut` (tests/test_region_icons.py, tests/suites/region_icons.gd).
+- Screenshots: tools/screenshot.gd scenarios library_regions, codex_region (and roster2, deckbuilder_edit,
+  setup_adventures, journey_pick); sheets in /mnt/project-files/screenshots/region-icons/.

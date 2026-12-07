@@ -5129,12 +5129,15 @@ func _guided_codex_shot(scenario):
 				run.state["combat"] = {"seed": 1, "history": []}
 				run.finish_combat(0, run.state["nexus"])
 				show_run()
-		"codex", "codex_boss", "codex_keyword", "codex_beyond":
+		"codex", "codex_boss", "codex_keyword", "codex_beyond", "codex_region":
 			menus.show_codex()
 			var cs = menus.codex_screen
 			match scenario:
 				"codex":
 					cs.open("cards", "base:kael")
+				"codex_region":   # a region's page: its painted crest (src/ui/region_icon.gd)
+					cs.set_kind("regions")
+					cs.open("regions", "The Gaslit Veil")
 				"codex_boss":
 					cs.set_kind("bosses")
 					cs.open("bosses", "base:adv_ashen_road/f1")
@@ -5616,6 +5619,12 @@ func screenshot_setup(scenario):
 			show_cards()
 			cards_ui.filters["kinds"] = ["unit"]
 			cards_ui.set_board_frames(true)
+		"library_regions":   # the library grouped by region: crest headers and region chips with crests
+			if cards_ui == null:
+				cards_ui = load(CARDS_SCREEN).new(self)
+			cards_ui.filters["kinds"] = ["champion"]
+			cards_ui.group_by = "region"
+			show_cards()
 		"library_detail":
 			show_cards()
 			cards_ui.filters["kinds"] = ["champion"]

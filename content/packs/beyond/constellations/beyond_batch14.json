@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Dollmaker III",
+          "name": "3 Stars: Snipped Strings",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_linnet_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hunch III",
+          "name": "3 Stars: Following Leads",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "beyond:star_thale_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Full Moon III",
+          "name": "3 Stars: Thick Hide",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "beyond:star_edmund_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

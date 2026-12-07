@@ -115,7 +115,7 @@ func setup(config):
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
-			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")),
+			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -169,6 +169,8 @@ func _persist(src):
 	for key in ["counters", "uses", "legacy", "outfit"]:
 		if typeof(out.get(key)) != TYPE_DICTIONARY:
 			out[key] = {}
+	if out.has("everywhere") and typeof(out["everywhere"]) != TYPE_ARRAY:
+		out.erase("everywhere")
 	return out
 
 # ---------- queries ----------
@@ -282,11 +284,20 @@ func add_stacks(u, kw, n):
 		u["stacks"] = {}
 	if n > 0:
 		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
-	var v = max(0, int(u["stacks"].get(kw, 0)) + n)
+	var before = int(u["stacks"].get(kw, 0))
+	var v = max(0, before + n)
 	if v == 0:
 		u["stacks"].erase(kw)
 	else:
 		u["stacks"][kw] = v
+	if v < before:
+		# keywords.json "loss_counter": every stack lost counts for the unit's owner (Thaw melting adds Meltwater).
+		var kd = db.keywords.get(kw)
+		if kd != null and kd.get("loss_counter", "") != "":
+			_count(u["owner"], str(kd["loss_counter"]), before - v)
+		# The unit's last stack of a keyword is gone (a Sleeper's last Thaw melts and it wakes).
+		if v == 0:
+			_queue_unit(u, "on_stacks_gone", {"keyword": kw})
 	if n > 0:
 		_count(u["owner"], "stacks_added", n)
 		_broadcast(u["owner"], "ally_gains_stacks", {"event_unit": u["uid"]})
@@ -1314,6 +1325,7 @@ func summon(p, card_id) -> Variant:
 		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0, "rival": -1,
 		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false, "forge": 0}
 	_card_keywords(u, c)
+	_apply_everywhere(p, u)
 	next_uid += 1
 	players[p]["board"].append(u)
 	# Legacy: copies start with the stats this card kept from earlier battles of the adventure.
@@ -1735,11 +1747,12 @@ func foresee(p, amount):
 		_ask(p, "top", deck.slice(0, n))
 
 # Conjure: choose one of three different cards (optionally of a type, subtype or at most a cost) to create.
-func conjure(p, card_type, subtype, max_cost):
+func conjure(p, card_type, subtype, max_cost, tokens = false):
 	var pool = []
 	for id in db.content_card_ids():
 		var c = card(id)
-		if c.get("token", false) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
+		# tokens: true lets a subtype's tokens in (Odran's Spirit Calls); only with a subtype, never for a plain Conjure
+		if (c.get("token", false) and not (tokens and subtype != "")) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
 			continue
 		if card_type != "" and c["type"] != card_type:
 			continue
@@ -2424,6 +2437,16 @@ func damage_unit(u, amount, noncombat):
 		_broadcast(p, "ally_survives_damage", info)
 	return dealt
 
+# A hit that does no damage but counts as surviving damage (op damage with spare_allies on your own units).
+func spared_hit(u):
+	if u == null or u["doomed"] or health_of(u) <= 0:
+		return
+	var p = u["owner"]
+	_count(p, "allies_survived_damage", 1)
+	var info = {"event_unit": u["uid"], "noncombat": true}
+	_queue_unit(u, "on_survive_damage", info)
+	_broadcast(p, "ally_survives_damage", info)
+
 func damage_nexus(p, amount):
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
@@ -2825,11 +2848,106 @@ func effect_amount(p, n, ctx = {}):
 	var mult = s["effects"] * (s["power_effects"] if ctx.get("power", "") != "" else 1.0)
 	return PowerFantasy.scale(n, mult)
 
-# The Power and Health a unit card in this side's hand would be summoned with (for the hand display).
+# The Power and Health a unit card in this side's hand would be summoned with (for the hand display and the AI),
+# Everywhere buffs included.
 func shown_stats(p, card_id):
 	var c = card(card_id)
 	var mult = stat_mult(p, db.strip_mods(card_id))
-	return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult)), max(1, PowerFantasy.scale(int(c.get("health", 0)), mult))]
+	var ew = everywhere_bonus(p, card_id)
+	return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult) + ew["power"]),
+		max(1, PowerFantasy.scale(int(c.get("health", 0)), mult) + ew["health"])]
+
+# ---------- Everywhere ----------
+# An Everywhere buff (buff / grant_keyword / add_stacks with "everywhere": true) reaches the matching units on your
+# board now and every matching unit card of yours wherever it is: in hand, in the deck, created or summoned later.
+# Cards in hand and deck are not rewritten: each entry is kept in players[p]["everywhere"] (this battle) or
+# persist["everywhere"] (scope "adventure": the rest of the adventure) and added when the unit is summoned.
+# Entry: {power, health, keyword, stacks, only: {with_subtype, without_subtype, with_keyword, without_keyword,
+# champion (true: champions only, false: followers only), card (a base card id: that card's copies)}}.
+const EVERYWHERE_OPS = ["buff", "grant_keyword", "add_stacks"]
+const EVERYWHERE_MAX = 64   # entries kept per side and scope; equal filters are merged, so this is rarely reached
+
+func everywhere_list(p) -> Array:
+	return players[p].get("everywhere", []) + players[p]["persist"].get("everywhere", [])
+
+# Records an Everywhere entry. Entries with the same filter and keyword add up, so repeated buffs stay one entry.
+func add_everywhere(p, entry, scope = "game"):
+	var store
+	if scope == "adventure":
+		if typeof(players[p]["persist"].get("everywhere")) != TYPE_ARRAY:
+			players[p]["persist"]["everywhere"] = []
+		store = players[p]["persist"]["everywhere"]
+	else:
+		if not players[p].has("everywhere"):
+			players[p]["everywhere"] = []
+		store = players[p]["everywhere"]
+	for e in store:
+		if e.get("only", {}) == entry.get("only", {}) and str(e.get("keyword", "")) == str(entry.get("keyword", "")):
+			e["power"] = int(e.get("power", 0)) + int(entry.get("power", 0))
+			e["health"] = int(e.get("health", 0)) + int(entry.get("health", 0))
+			e["stacks"] = int(e.get("stacks", 0)) + int(entry.get("stacks", 0))
+			_count(p, "everywhere_buffs", 1)
+			return
+	if store.size() < EVERYWHERE_MAX:
+		store.append(entry)
+		_count(p, "everywhere_buffs", 1)
+
+# Whether an Everywhere entry reaches a unit card. extra_kw: keywords the card already gains from earlier entries.
+func everywhere_fits(entry, card_id, extra_kw = []) -> bool:
+	if not db.cards.has(card_id) and not db.materialize(card_id):
+		return false
+	var c = card(card_id)
+	if c.get("type", "") != "unit":
+		return false
+	var only = entry.get("only", {})
+	if only.has("card") and db.base_of(db.strip_mods(card_id)) != str(only["card"]):
+		return false
+	if only.has("champion") and bool(c.get("champion", false)) != bool(only["champion"]):
+		return false
+	var subs = c.get("subtypes", [])
+	if only.has("with_subtype") and not subs.has(only["with_subtype"]):
+		return false
+	if only.has("without_subtype") and subs.has(only["without_subtype"]):
+		return false
+	var kws = c.get("keywords", []) + extra_kw + c.get("stacks", {}).keys()
+	if only.has("with_keyword") and not kws.has(only["with_keyword"]):
+		return false
+	if only.has("without_keyword") and kws.has(only["without_keyword"]):
+		return false
+	return true
+
+# What this side's Everywhere buffs give a unit card: {power, health, keywords: [], stacks: {kw: n}, count}.
+func everywhere_bonus(p, card_id) -> Dictionary:
+	var out = {"power": 0, "health": 0, "keywords": [], "stacks": {}, "count": 0}
+	if p < 0 or p >= players.size():
+		return out
+	for e in everywhere_list(p):
+		if not everywhere_fits(e, card_id, out["keywords"]):
+			continue
+		out["count"] += 1
+		out["power"] += int(e.get("power", 0))
+		out["health"] += int(e.get("health", 0))
+		var kw = str(e.get("keyword", ""))
+		if kw != "":
+			if is_stacking(kw):
+				out["stacks"][kw] = int(out["stacks"].get(kw, 0)) + max(1, int(e.get("stacks", 1)))
+			elif not out["keywords"].has(kw):
+				out["keywords"].append(kw)
+	return out
+
+# A unit entering the board takes its side's Everywhere buffs (Combat.summon).
+func _apply_everywhere(p, u):
+	var ew = everywhere_bonus(p, u["card"])
+	if ew["count"] == 0:
+		return
+	u["power"] = max(0, u["power"] + ew["power"])
+	u["health"] = max(1, u["health"] + ew["health"])
+	for kw in ew["keywords"]:
+		if not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	for kw in ew["stacks"]:
+		u["stacks"][kw] = int(u["stacks"].get(kw, 0)) + int(ew["stacks"][kw])
+	u["everywhere"] = ew["count"]
 
 # A side's Nexus without the Power Fantasy multiplier (what an adventure keeps after the battle).
 func base_nexus(p):

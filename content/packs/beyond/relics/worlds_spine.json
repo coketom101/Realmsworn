@@ -6,7 +6,7 @@
    "name": "Seed of the Range",
    "rarity": "epic",
    "champion": "beyond:champ_ommu",
-   "text": "Ommu only. Round Start: Grant your Dormant allies +1|+0 and heal them 1.",
+   "text": "Ommu only. Round Start: Grant your Dormant allies Everywhere +1|+0 and heal them 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -17,7 +17,8 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       },
       {
        "op": "heal",
@@ -224,7 +225,7 @@
    "name": "Growth Chart Stone",
    "rarity": "epic",
    "champion": "beyond:champ_tiko",
-   "text": "Tiko only. Round Start: Grant your allies with Growth Spurt +1|+0.",
+   "text": "Tiko only. Round Start: Grant your allies with Growth Spurt Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -235,7 +236,8 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "with_keyword": "beyond:growth_spurt",
+       "everywhere": true
       }
      ]
     }
@@ -345,7 +347,7 @@
    "rarity": "rare",
    "archetype": "bulwark",
    "universal": true,
-   "text": "Round Start: Grant your Dormant allies +1|+0.",
+   "text": "Round Start: Grant your Dormant allies Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -356,7 +358,8 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       }
      ]
     }
@@ -616,7 +619,7 @@
    "rarity": "rare",
    "archetype": "empower",
    "universal": true,
-   "text": "Round End: Grant your allies with Growth Spurt +0|+1.",
+   "text": "Round End: Grant your allies with Growth Spurt Everywhere +0|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -627,7 +630,8 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "with_keyword": "beyond:growth_spurt",
+       "everywhere": true
       }
      ]
     }

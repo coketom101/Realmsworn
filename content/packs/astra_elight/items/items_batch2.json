@@ -377,7 +377,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Grant your other Templars +0|+1.",
+      "text": "When summoned: Grant your other Templars Everywhere +0|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -388,7 +388,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "templar"
+              "with_subtype": "templar",
+              "everywhere": true
             }
           ]
         }

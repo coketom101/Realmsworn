@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_spirit_bone_rattle",
+      "name": "Spirit-Bone Rattle",
+      "rarity": "epic",
+      "text": "Odran only. Game Start: Every Spirit gains 1 Bond. Create a Call of the Owl in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_boar",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_wolf",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_elk",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "odran_bond_owl",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:call_owl"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_odran"
+    }
+  ]
+}

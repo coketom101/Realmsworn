@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Warrant III",
+          "name": "3 Stars: Chain Gang",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_ezra_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Short Fuse III",
+          "name": "3 Stars: Chain Reaction",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "beyond:star_grady_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Claim Staked III",
+          "name": "3 Stars: Assay Office",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "beyond:star_jed_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

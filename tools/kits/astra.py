@@ -94,7 +94,7 @@ KITS = [
            ab("ally_summoned", kw("event_unit", V + "doom"))),
         M6("Mark of the Final Hour", "The longer the night, the stronger the dawn that ends it.",
            "Round Start: Grant all allies +1|+0 for every 3 rounds played.",
-           ab("round_start", buff("all_allies", {"div": [{"round": True}, 3]}, 0), cond=cmp({"round": True}, ">=", 3)))),
+           ab("round_start", buff("all_allies", {"div": [{"round": True}, 3]}, 0)))),
     kit(V + "champ_thessilune",
         R("When you Invert a unit, grant it +1|+1.",
           ab("you_invert", buff("event_unit", 1, 1))),

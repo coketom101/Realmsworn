@@ -893,16 +893,10 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 5
-            }
           ]
         }
       ],
-      "text": "When summoned: If it is round 5 or later, draw 1.",
+      "text": "When summoned: Draw 1.",
       "art": {
         "motif": "moon",
         "hue": 225
@@ -937,7 +931,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
-      "text": "Stun an enemy unit. If it is round 5 or later, draw 1.",
+      "text": "Stun an enemy unit and draw 1.",
       "effects": [
         {
           "op": "stun",
@@ -945,13 +939,7 @@
         },
         {
           "op": "draw",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 5
-            }
-          ]
+          "amount": 1
         }
       ],
       "target": "enemy_unit",
@@ -985,7 +973,7 @@
       "name": "Dusk Bell",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Heal your Nexus 1. From round 6, also deal 1 to all enemies.",
+      "text": "Round Start: Heal your Nexus 1 and deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1004,12 +992,6 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 6
             }
           ]
         }
@@ -1610,12 +1592,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "astra_rev:endure"
+              "with_keyword": "astra_rev:endure",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Entropy: Round End: Every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy and grant your Endure allies +1|+1.",
+      "text": "Entropy: Round End: Every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy and grant your Endure allies Everywhere +1|+1.",
       "champion": true,
       "token": true,
       "art": {

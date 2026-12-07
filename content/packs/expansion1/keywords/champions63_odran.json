@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:spirit_walker",
+      "name": "Spirit-Walker",
+      "text": "I take the Spirit you Call, one at a time. Each Call adds 1 Bond to its Spirit, and a Call with 3 Bond Unleashes that Spirit's beast (once each).",
+      "ai_value": 0.6,
+      "board_fx": "runes"
+    },
+    {
+      "id": "expansion1:boar_spirit",
+      "name": "Boar Spirit",
+      "text": "When I attack: I get +2|+0 and Overwhelm this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "embers"
+    },
+    {
+      "id": "expansion1:wolf_spirit",
+      "name": "Wolf Spirit",
+      "text": "When I attack: Attacking allies get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "runes"
+    },
+    {
+      "id": "expansion1:elk_spirit",
+      "name": "Elk Spirit",
+      "text": "Round Start: I get Barrier.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "frost"
+    },
+    {
+      "id": "expansion1:owl_spirit",
+      "name": "Owl Spirit",
+      "text": "Round End: Foresee 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "runes"
+    }
+  ]
+}

@@ -1555,7 +1555,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:godspark"
+              "with_keyword": "beyond:godspark",
+              "everywhere": true
             },
             {
               "op": "add_counter",
@@ -1592,7 +1593,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant Hinako +1|+1.",
+      "text": "When summoned: Grant Hinako Everywhere +1|+1.",
       "rarity": "common",
       "subtypes": [
         "student",
@@ -1620,7 +1621,8 @@
               "power": 1,
               "health": 2,
               "duration": "permanent",
-              "with_keyword": "beyond:godspark"
+              "with_keyword": "beyond:godspark",
+              "everywhere": true
             },
             {
               "op": "damage",
@@ -1663,7 +1665,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant Hinako +1|+2, then deal 2 to her.",
+      "text": "When summoned: Grant Hinako Everywhere +1|+2, then deal 2 to her.",
       "rarity": "common",
       "subtypes": [
         "student",
@@ -1687,7 +1689,8 @@
           "power": 2,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "beyond:godspark"
+          "with_keyword": "beyond:godspark",
+          "everywhere": true
         },
         {
           "op": "add_counter",
@@ -1722,7 +1725,7 @@
           ]
         }
       ],
-      "text": "Grant Hinako +2|+1.",
+      "text": "Grant Hinako Everywhere +2|+1.",
       "subtypes": [
         "devotion"
       ],
@@ -2089,7 +2092,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:godspark"
+              "with_keyword": "beyond:godspark",
+              "everywhere": true
             },
             {
               "op": "add_counter",
@@ -2162,7 +2166,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant Hinako +1|+1. If she isn't on the board and no champion is in hand, draw her.",
+      "text": "Round Start: Grant Hinako Everywhere +1|+1. If she isn't on the board and no champion is in hand, draw her.",
       "rarity": "rare",
       "art": {
         "motif": "sun",
@@ -2951,7 +2955,8 @@
           "power": 0,
           "health": 2,
           "duration": "permanent",
-          "with_keyword": "beyond:godspark"
+          "with_keyword": "beyond:godspark",
+          "everywhere": true
         },
         {
           "op": "add_counter",
@@ -2986,7 +2991,7 @@
           ]
         }
       ],
-      "text": "Heal Hinako fully and grant her +0|+2.",
+      "text": "Heal Hinako fully and grant her Everywhere +0|+2.",
       "subtypes": [
         "devotion"
       ],
@@ -3048,14 +3053,16 @@
           "target": "all_allies",
           "keyword": "spellshield",
           "duration": "permanent",
-          "with_keyword": "beyond:godspark"
+          "with_keyword": "beyond:godspark",
+          "everywhere": true
         },
         {
           "op": "grant_keyword",
           "target": "all_allies",
           "keyword": "tough",
           "duration": "permanent",
-          "with_keyword": "beyond:godspark"
+          "with_keyword": "beyond:godspark",
+          "everywhere": true
         },
         {
           "op": "add_counter",
@@ -3090,7 +3097,7 @@
           ]
         }
       ],
-      "text": "Grant Hinako SpellShield and Tough.",
+      "text": "Grant Hinako Everywhere SpellShield and Tough.",
       "subtypes": [
         "devotion"
       ],
@@ -3460,7 +3467,8 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "beyond:godspark"
+          "with_keyword": "beyond:godspark",
+          "everywhere": true
         },
         {
           "op": "add_counter",
@@ -3495,7 +3503,7 @@
           ]
         }
       ],
-      "text": "Hinako and your other allies share their keywords. Grant Hinako +1|+1.",
+      "text": "Hinako and your other allies share their keywords. Grant Hinako Everywhere +1|+1.",
       "subtypes": [
         "devotion"
       ],
@@ -3523,7 +3531,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:godspark"
+              "with_keyword": "beyond:godspark",
+              "everywhere": true
             },
             {
               "op": "add_counter",
@@ -3560,7 +3569,7 @@
           ]
         }
       ],
-      "text": "Round End: Grant Hinako +1|+1.",
+      "text": "Round End: Grant Hinako Everywhere +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "student",
@@ -3618,12 +3627,13 @@
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your champions +1|+1.",
+      "text": "When summoned: Grant your champions Everywhere +1|+1.",
       "reward_pool": true,
       "rarity": "common",
       "subtypes": [

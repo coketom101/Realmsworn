@@ -30,6 +30,8 @@ const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "s
 const COLUMN_GAP = 156
 const ROW_GAP = 124
 const MapLayout = preload("res://src/adventure/map_layout.gd")
+const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
+const Prestige = preload("res://src/progression/prestige.gd")
 const MAP_PAD = Vector2(24, 34)
 var map_direction = "across"   # "across" (left to right) or "up" (bottom to top)
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
@@ -117,11 +119,16 @@ func _layout(title, drawer = false):
 		done.text = "<  ADVENTURES"
 		done.custom_minimum_size.x = 150
 		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_title_prestige(top)
 	var titles = VBoxContainer.new()
 	titles.add_theme_constant_override("separation", -4)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(titles)
-	var bar_name = UITheme.caption(ui._add_label(titles, run().adventure()["name"].to_upper(), 12))
+	var adv_name = run().adventure()["name"].to_upper()
+	if run().prestige_tier() > 0:
+		# tier first: a full bar trims the end of this line
+		adv_name = "%s PRESTIGE  \u00b7  %s" % [Prestige.tier_name(run().prestige_tier()).to_upper(), adv_name]
+	var bar_name = UITheme.caption(ui._add_label(titles, adv_name, 12))
 	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
 	var pills = []
 	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
@@ -298,6 +305,18 @@ func _pill(parent, name, value, color):
 # Each step: [gap between the bar's parts, slim chips, how many of the two title lines are cut short (widest first)].
 const BAR_STEPS = [[12, false, 0], [8, false, 0], [5, false, 0], [5, true, 0], [5, true, 1], [5, true, 2]]
 const BAR_SLIM = 12   # what a slim chip gives back: 4 px of padding on each side and 4 px between its name and number
+# The prestige badge beside Back (src/ui/prestige_badge.gd): the run's prestige difficulty, else the champion's tier.
+func _title_prestige(top):
+	var cid = str(run().state.get("champion_id", ""))
+	if not db().champions.has(cid):
+		return
+	var badge = PrestigeBadge.for_run(run().prestige_tier(), ui.progression.prestige_tier(cid),
+		str(db().champions[cid].get("region", "")), 34.0)
+	if badge != null:
+		badge.name = "TitlePrestige"
+		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(badge)
+
 var bar_fit = 0       # the step the last title bar stopped at (0 = it fitted as designed); for tests
 
 # The first step at which the bar fits `room`. name_w and head_w are the two title lines, rest is the width of

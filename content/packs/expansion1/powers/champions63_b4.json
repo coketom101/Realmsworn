@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "Game Start: Add 2 different cards toward my level-up. Conjure a card that costs 2 or less.",
+      "text": "Game Start: Add 4 different cards toward my level-up. Conjure 2 cards that cost 2 or less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,11 @@
             {
               "op": "add_counter",
               "counter": "different_cards",
-              "amount": 2
+              "amount": 4
+            },
+            {
+              "op": "conjure",
+              "max_cost": 2
             },
             {
               "op": "conjure",
@@ -51,27 +55,25 @@
     },
     {
       "id": "expansion1:star_ambrel_3",
-      "name": "Founding Donors",
+      "name": "Grand Catalogue",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "Game Start: Add 4 different cards toward my level-up. Conjure 2 cards that cost 2 or less.",
+      "text": "Round End: If you have played 8 or more different cards, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
               "counter": "different_cards",
-              "amount": 4
-            },
-            {
-              "op": "conjure",
-              "max_cost": 2
-            },
-            {
-              "op": "conjure",
-              "max_cost": 2
+              "value": 8
             }
           ]
         }
@@ -172,7 +174,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Game Start: Add 2 Iterations toward my level-up. Iterate.",
+      "text": "Game Start: Add 3 Iterations toward my level-up. Iterate twice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -180,7 +182,13 @@
             {
               "op": "add_counter",
               "counter": "iterations",
-              "amount": 2
+              "amount": 3
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
             },
             {
               "op": "iterate",
@@ -219,31 +227,31 @@
     },
     {
       "id": "expansion1:star_pell_3",
-      "name": "Production Line",
+      "name": "Beta Testers",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Game Start: Add 3 Iterations toward my level-up. Iterate twice.",
+      "text": "When you summon a Prototype ally, Iterate.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
             {
               "op": "add_counter",
               "counter": "iterations",
-              "amount": 3
-            },
+              "amount": 1
+            }
+          ],
+          "conditions": [
             {
-              "op": "iterate",
-              "keyword": "expansion1:prototype",
-              "power": 1,
-              "health": 1
-            },
-            {
-              "op": "iterate",
-              "keyword": "expansion1:prototype",
-              "power": 1,
-              "health": 1
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
             }
           ]
         }
@@ -310,7 +318,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Round Start: Iterate twice. Grant your Prototype allies Overwhelm.",
+      "text": "Round Start: Iterate twice. Grant your Prototype allies Everywhere Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -332,7 +340,8 @@
               "target": "all_allies",
               "keyword": "overwhelm",
               "duration": "permanent",
-              "with_keyword": "expansion1:prototype"
+              "with_keyword": "expansion1:prototype",
+              "everywhere": true
             }
           ]
         }
@@ -344,7 +353,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Game Start: Add 2 Overclocks toward my level-up. Create a Redline Lever in hand.",
+      "text": "Game Start: Add 3 Overclocks toward my level-up. Create 2 Redline Levers in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -352,11 +361,12 @@
             {
               "op": "add_counter",
               "counter": "overclocks",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
-              "card": "expansion1:overclock_lever"
+              "card": "expansion1:overclock_lever",
+              "count": 2
             }
           ]
         }
@@ -387,24 +397,27 @@
     },
     {
       "id": "expansion1:star_vosk_3",
-      "name": "Tied-Down Safety",
+      "name": "Pressure Valve",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Game Start: Add 3 Overclocks toward my level-up. Create 2 Redline Levers in hand.",
+      "text": "When an ally with Redline survives damage, grant it +2|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_survives_damage",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "overclocks",
-              "amount": 3
-            },
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "expansion1:overclock_lever",
-              "count": 2
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:redline"
             }
           ]
         }
@@ -416,7 +429,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round End: Grant your allies with Redline +1|+1.",
+      "text": "Round End: Grant your allies with Redline Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -427,7 +440,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "expansion1:redline"
+              "with_keyword": "expansion1:redline",
+              "everywhere": true
             }
           ]
         }

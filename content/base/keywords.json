@@ -1046,6 +1046,12 @@
       "name": "Rampage",
       "ai_value": 0.9,
       "text": "When I kill my blocker, the damage left over hits the strongest other enemy."
+    },
+    {
+      "id": "everywhere",
+      "name": "Everywhere",
+      "ai_value": 0.0,
+      "text": "A buff that follows your cards wherever they are: units on the board, in your hand and in your deck, and every one you create or summon later. Cards carrying one show this mark."
     }
   ]
 }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Game Start: Count 2 toward my level-up. When an enemy with Foxfire dies, light 1 Foxfire on the strongest enemy.",
+      "text": "Game Start: Count 3 toward my level-up. When an enemy with Foxfire dies, light 2 Foxfire on the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "foxfire_lit",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -26,12 +26,12 @@
               "op": "add_stacks",
               "target": "strongest_enemy",
               "keyword": "beyond:foxfire",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
               "counter": "foxfire_lit",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -76,49 +76,22 @@
     },
     {
       "id": "beyond:star_tsubaki_3",
-      "name": "Will-o'-Wisp III",
+      "name": "Burning Tails",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Game Start: Count 3 toward my level-up. When an enemy with Foxfire dies, light 2 Foxfire on the strongest enemy.",
+      "text": "Round Start: Enemies with Foxfire get -1|-0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "foxfire_lit",
-              "amount": 3
-            }
-          ]
-        },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "strongest_enemy",
-              "keyword": "beyond:foxfire",
-              "amount": 2
-            },
-            {
-              "op": "add_counter",
-              "counter": "foxfire_lit",
-              "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:foxfire"
-            },
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:foxfire"
             }
           ]
         }
@@ -230,7 +203,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Game Start: Count 2 toward my level-up. Round End: If you didn't attack this round, heal your Nexus 2 and grant your strongest ally +1|+0.",
+      "text": "Game Start: Count 4 toward my level-up. Round End: If you didn't attack this round, heal your Nexus 3 and grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -238,7 +211,7 @@
             {
               "op": "add_counter",
               "counter": "serene",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -248,13 +221,13 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -296,46 +269,27 @@
     },
     {
       "id": "beyond:star_hanae_3",
-      "name": "Still Water III",
+      "name": "Guarded Calm",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Game Start: Count 4 toward my level-up. Round End: If you didn't attack this round, heal your Nexus 3 and grant your strongest ally +1|+1.",
+      "text": "When an ally with Serenity blocks, grant it +2|+2 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_blocks",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "serene",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 3
-            },
             {
               "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
             }
           ],
           "conditions": [
             {
-              "type": "not",
-              "condition": {
-                "type": "counter_at_least",
-                "counter": "attacks_round",
-                "value": 1
-              }
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:serenity"
             }
           ]
         }
@@ -432,7 +386,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest other ally +1|+2, then deal 1 to it.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally +2|+2, then deal 1 to it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -440,7 +394,7 @@
             {
               "op": "add_counter",
               "counter": "pruned",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -450,7 +404,7 @@
             {
               "op": "buff",
               "target": "strongest_other_ally",
-              "power": 1,
+              "power": 2,
               "health": 2,
               "duration": "permanent"
             },
@@ -503,51 +457,27 @@
     },
     {
       "id": "beyond:star_kenzo_3",
-      "name": "Garden Shears III",
+      "name": "Pruned Strength",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally +2|+2, then deal 1 to it.",
+      "text": "When an ally with Regeneration attacks, grant it +2|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "pruned",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_other_ally",
+              "target": "event_unit",
               "power": 2,
-              "health": 2,
-              "duration": "permanent"
-            },
-            {
-              "op": "damage",
-              "target": "strongest_other_ally",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "pruned",
-              "amount": 1
+              "health": 0,
+              "duration": "round"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 2
+              "type": "event_unit_has_keyword",
+              "keyword": "regeneration"
             }
           ]
         }

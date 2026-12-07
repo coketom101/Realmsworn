@@ -91,7 +91,7 @@ def base():
         I("star_atlas", "Star Atlas", "rare", U, "When summoned: Create a random Celestial in hand that costs 4 or less.",
           "a rolled star chart glowing with constellations", "subtype", subtypes=["celestial"],
           requires=needs("celestial", 4),
-          abilities=[ab("on_summon", op("conjure", card_type="unit", subtype="celestial", max_cost=4), per_round=1)]),
+          abilities=[ab("on_summon", op("conjure", card_type="unit", subtype="celestial", max_cost=4))]),
         I("prayer_censer", "Prayer Censer", "rare", U, "When summoned: Heal your Acolytes 2 and grant them +0|+1.",
           "a swinging brass censer with white smoke", "subtype", subtypes=["acolyte"], requires=needs("acolyte", 4),
           abilities=[ab("on_summon", dict(heal("all_allies", 2), with_subtype="acolyte"), buff("all_allies", 0, 1, with_subtype="acolyte"))]),
@@ -247,7 +247,7 @@ def beyond():
           power=1, health=2, abilities=[ab("on_attack", kw("self", "overwhelm", "round"))]),
         I("hangar_key", "Hangar Key", "rare", U, "When summoned: Create a random Mecha in hand that costs 5 or less.",
           "a big keycard with a robot hangar logo", "subtype", subtypes=["student"], requires=needs("mecha", 3),
-          abilities=[ab("on_summon", op("conjure", card_type="unit", subtype="mecha", max_cost=5), per_round=1)]),
+          abilities=[ab("on_summon", op("conjure", card_type="unit", subtype="mecha", max_cost=5))]),
         # The Ashfall Frontier
         I("wanted_gang", "Gang Bandana", "rare", U, "When I strike the enemy Nexus: Grant your other Outlaws +1|+0.",
           "a dusty red bandana knotted at the corner", "subtype", subtypes=["outlaw"], requires=needs("outlaw", 4),

@@ -43,7 +43,7 @@ Six-star rework: frostbitten_enemies, stunned_enemies (each enemy with that stat
 - Forge (0.15): forge {target, amount}: the unit's equipment gets +amount|+0 (it stays with that equipment while equipped); a unit with no equipment gets +amount|+0 itself.
 - Spell copies (0.15): copy_spell, used on a spell_cast trigger: casts the same spell again on the same target. A copy is not a cast (no spell_cast, no spells_cast count) and can't copy itself, so copies never chain.
 - Copies in hand (expansion batch 2): copy_to_hand {count?, amount?}, used on a trigger with an event card (spell_cast, card_played, card_discarded, ...): creates copies of that card in your hand, with its items but without its hand changes; amount makes the copies cost that much less. on_kill carries the killed unit's card as its event card (Worlds Beyond's Seal keyword: on_kill -> copy_to_hand).
-- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick. See "Choices" below.
+- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick; with a subtype, `tokens: true` lets that subtype's tokens in (Odran's Spirit Calls, `expansion1:spirit_call`). remove_keyword takes with_keyword/without_keyword filters like grant_keyword. See "Choices" below.
 - 0.23: draw {amount, side "enemy" (your opponent draws), card (draw that card from your deck, nothing if there is none)}; reduce_cost {card (only that card), deck true (copies still in your deck change too, for this battle)}; gain_power {power_id, unique} gives your side a power or relic for the rest of the battle; lose_power {power_id?} removes one copy (default: the power whose ability is running).
 - Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
 
@@ -168,8 +168,24 @@ A pack keyword can carry abilities. Every unit with that keyword runs them like 
 More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
-## Not yet
-"Everywhere" effects. (Cost changes for cards in the deck arrived in 0.23 for named cards.)
+## Everywhere (2026-12-07)
+`buff`, `grant_keyword` and `add_stacks` take `"everywhere": true`: the effect reaches the matching units on your board
+now (as before) and every matching unit card of yours wherever it is: in hand, in the deck, created or summoned
+later, recalled and played again. Only permanent effects are kept (a `buff` needs `"duration": "permanent"`).
+- Who it reaches comes from the target and the effect's filters: `all_allies` / `other_allies` (every unit of yours),
+  `ally_champions` (your champions), or a single unit (`self`, `event_unit`, `chosen`, ...: that card and every copy
+  of it), narrowed by `with_subtype`, `without_subtype`, `with_keyword`, `without_keyword` (cards in hand and deck are
+  matched by their printed subtypes and keywords).
+- `"scope": "adventure"` keeps it for the rest of the adventure (persist `everywhere`, carried by AdventureRun like
+  the other persist parts); the default keeps it for this battle.
+- Cards in hand and deck are never rewritten. Each buff is an entry in `players[p]["everywhere"]` (or
+  persist `everywhere`), entries with the same filter and keyword add up (Combat.add_everywhere, at most 64), and
+  Combat.summon adds them when a unit enters the board (Combat._apply_everywhere, after Power Fantasy scaling; the
+  unit keeps `everywhere` = how many it took). Combat.everywhere_bonus(p, card) is what a card gets;
+  Combat.shown_stats includes it, so the hand display and the AI see the bigger stats.
+- Counter `everywhere_buffs` (each Everywhere buff given). Keyword `everywhere` (content/base/keywords.json) is the
+  word cards use in their text and the mark that hand cards and board units carrying a buff show; no unit prints it.
+- Content: `tools/everywhere_pass.py` turned ~290 player effects into Everywhere effects (see CONTENT_SCHEMA.md).
 
 ## Graft (expansion 1, Sola)
 Op `graft {target, into}`: fuses one of your units into another. `target` is the donor (default `chosen`); `into` is the receiver (default `strongest_other_ally`). The donor is obliterated (no Last Breath, no death triggers; its equipment goes back to hand). The receiver keeps the donor's current Power and Health (damage taken off) as a permanent buff, and its keywords and stacks for good, except Ephemeral and equipment keywords. With no receiver nothing happens. Each graft adds 1 to the built-in counter `grafts` and fires `ally_grafted` (event_unit = the receiver).
@@ -328,6 +344,17 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   - Op `mill` takes `wash_up: true`: each milled unit is summoned on your side as an Ephemeral copy (Flotsam).
     Counter `washed_up`. card_curve values it at 1.6 per card; `side` defaults to "enemy" in the engine, but write it
     out, because card_curve reads a mill without `side: enemy` as milling yourself.
+- Thyra (2026-12-07, tools/champions63/b8_thyra.py, tests/suites/thyra_thaw.gd):
+  - Trigger `on_stacks_gone` (ctx `keyword`): a unit's last stack of a keyword is gone (Combat.add_stacks). A Sleeper's
+    wake ability uses it with the condition `{"stacks": "expansion1:thaw"} <= 0`, so losing another keyword's last stack
+    never wakes it, then transforms itself into its giant.
+  - keywords.json `loss_counter`: every stack of that keyword a unit loses adds to its owner's counter (Thaw ->
+    `meltwater`). Melt = `add_stacks` with a negative amount on `all_allies` `with_keyword` Thaw.
+  - Op `mill` takes `bottom: true` (Bury: cards leave from the bottom of the deck, fx "cards" how "bury", counter
+    `cards_buried`) and `leave` (a value: never takes the deck below that many cards; the AI counts only what goes).
+  - Op `damage` takes `spare_allies: true`: units of the caster's own side take none of it but still count as surviving
+    damage (Combat.spared_hit: on_survive_damage, ally_survives_damage, counter allies_survived_damage). Tough and
+    Barrier do not stop that.
   - Storm needs no op: a Storm spell's effects are followed by `repeat {times: min(spells_cast_round, 3)}` of the
     same effects (the spell's own cast is counted after its effects, so spells_cast_round is the other spells).
 

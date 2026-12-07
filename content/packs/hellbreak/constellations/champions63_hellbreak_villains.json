@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Standing Order",
+          "name": "3 Stars: Compound Interest",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "hellbreak:star_vaultmaw_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Mass Trial",
+          "name": "3 Stars: Booster Shot",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "hellbreak:star_cressida_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Forty Years",
+          "name": "3 Stars: Blood Trail",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "hellbreak:star_harrow_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -781,7 +778,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Packed Dance Floor",
+          "name": "3 Stars: Stage Presence",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -797,8 +794,7 @@
             "powers": [
               "hellbreak:star_velvetine_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1026,7 +1022,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Express Service",
+          "name": "3 Stars: Coupling Crew",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1042,8 +1038,7 @@
             "powers": [
               "hellbreak:star_gorrow_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

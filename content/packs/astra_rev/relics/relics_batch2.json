@@ -438,7 +438,7 @@
       "rarity": "epic",
       "archetype": "doom",
       "universal": true,
-      "text": "Round Start: If it is round 5 or later, deal 2 to all enemies.",
+      "text": "Round Start: The prophecy burns every enemy for 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -447,16 +447,6 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": ">=",
-              "right": 5
             }
           ]
         }

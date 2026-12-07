@@ -1162,10 +1162,11 @@
           "power": 2,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "construct"
+          "with_subtype": "construct",
+          "everywhere": true
         }
       ],
-      "text": "Grant all Constructs +2|+1.",
+      "text": "Grant all Constructs Everywhere +2|+1.",
       "rarity": "rare",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_hadda",
@@ -1270,12 +1271,13 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "expansion1:fireproof"
+              "with_keyword": "expansion1:fireproof",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 3. Grant your Fireproof allies +1|+0. Level up: Erupt 6 times.",
+      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 3. Grant your Fireproof allies Everywhere +1|+0. Level up: Erupt 6 times.",
       "level_up": {
         "counter": "eruption",
         "at_least": 6,
@@ -1335,12 +1337,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "expansion1:fireproof"
+              "with_keyword": "expansion1:fireproof",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 4. Grant your Fireproof allies +1|+1.",
+      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 4. Grant your Fireproof allies Everywhere +1|+1.",
       "subtypes": [
         "elemental"
       ],
@@ -3455,10 +3458,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "construct"
+          "with_subtype": "construct",
+          "everywhere": true
         }
       ],
-      "text": "Summon a Clay Golem. Grant all Constructs +1|+1.",
+      "text": "Summon a Clay Golem. Grant all Constructs Everywhere +1|+1.",
       "rarity": "rare",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_hadda",
@@ -3513,10 +3517,11 @@
           "power": 0,
           "health": 2,
           "duration": "permanent",
-          "with_keyword": "expansion1:fireproof"
+          "with_keyword": "expansion1:fireproof",
+          "everywhere": true
         }
       ],
-      "text": "Grant all allies with Fireproof +0|+2.",
+      "text": "Grant all allies with Fireproof Everywhere +0|+2.",
       "rarity": "common",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_caldera",

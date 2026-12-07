@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Field Notes III",
+          "name": "3 Stars: Specimen Log",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_ulshen_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Drone Link III",
+          "name": "3 Stars: Recycled Drones",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "beyond:star_vrell_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Guiding Star III",
+          "name": "3 Stars: Starward",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "beyond:star_aunee_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

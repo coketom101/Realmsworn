@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Infest the strongest enemy.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "hatchings",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,6 +25,12 @@
             {
               "op": "grant_keyword",
               "target": "strongest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
               "keyword": "beyond:infest",
               "duration": "permanent"
             }
@@ -67,46 +73,28 @@
     },
     {
       "id": "beyond:star_seskra_3",
-      "name": "Seed Spitter III",
+      "name": "Brood Mother",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
+      "text": "When an infested enemy dies, grant your Alien allies +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "hatchings",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "strongest_enemy",
-              "keyword": "beyond:infest",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "weakest_enemy",
-              "keyword": "beyond:infest",
-              "duration": "permanent"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "alien"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
             }
           ]
         }
@@ -178,7 +166,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Round Start: Deal 1 to every infested enemy and grant your Broodling allies +1|+1.",
+      "text": "Round Start: Deal 1 to every infested enemy and grant your Broodling allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -195,7 +183,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "broodling"
+              "with_subtype": "broodling",
+              "everywhere": true
             }
           ]
         }
@@ -207,7 +196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Count 1 toward my level-up. When an ally wins a duel, heal it and grant it +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally wins a duel, heal it and grant it +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -215,7 +204,7 @@
             {
               "op": "add_counter",
               "counter": "duels_won",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -230,7 +219,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -263,36 +252,36 @@
     },
     {
       "id": "beyond:star_tomoe_3",
-      "name": "Crane Stance III",
+      "name": "Open Challenge",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Count 2 toward my level-up. When an ally wins a duel, heal it and grant it +2|+0.",
+      "text": "When you summon a Samurai ally, it duels the weakest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "duels_won",
-              "amount": 2
+              "op": "duel",
+              "target": "weakest_enemy",
+              "fighter": "event_unit"
             }
-          ]
-        },
-        {
-          "trigger": "ally_wins_duel",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "heal",
-              "target": "event_unit",
-              "amount": 99
+              "type": "event_card_subtype",
+              "subtype": "samurai"
             },
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 0,
-              "duration": "permanent"
+              "type": "event_is_other"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -386,66 +375,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest other ally Promote, and Elusive this round.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "promotions",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "strongest_other_ally",
-              "keyword": "beyond:promote",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "strongest_other_ally",
-              "keyword": "elusive",
-              "duration": "round"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_rin_2",
-      "name": "Knight's Leap",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_rin",
-      "text": "Game Start: Gain 1 mana gem and create a Knight's Leap in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:knights_leap"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_rin_3",
-      "name": "Opening Move III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_rin",
       "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest and weakest other allies Promote, and Elusive this round.",
       "abilities": [
         {
@@ -484,6 +413,50 @@
               "target": "weakest_other_ally",
               "keyword": "elusive",
               "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rin_2",
+      "name": "Knight's Leap",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "Game Start: Gain 1 mana gem and create a Knight's Leap in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:knights_leap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rin_3",
+      "name": "Advance the Pawns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rin",
+      "text": "When an ally strikes the enemy Nexus, grant your weakest ally Promote.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
             }
           ]
         }

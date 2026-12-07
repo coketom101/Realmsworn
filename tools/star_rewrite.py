@@ -38,12 +38,15 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import everywhere_pass  # noqa: E402  (Everywhere buffs: star texts and effects stay converted)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONTENT = os.path.join(ROOT, "content")
 MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra", "star_rewrite_new63", "star_rewrite_worlds2"]
 # Step 4 of the uniqueness work: standalone 3-stars, signature item rules and star fixes per pack (see unique()).
 UNIQUE_MODULES = ["star_unique_base", "star_unique_exp1", "star_unique_beyond", "star_unique_astra", "star_unique_new63",
-                  "star_unique_worlds2"]
+                  "star_unique_worlds2", "star_unique_hellbreak"]
 ITEM_FILE = "items/star_items.json"
 ARCHETYPE = "star_signature"
 
@@ -326,6 +329,9 @@ def keyword_names():
     return names
 
 
+DONE_FILE = os.path.join(ROOT, "tests", "star_unique_done.json")
+
+
 def designs():
     out = {}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -440,12 +446,12 @@ def apply(check=False):
             elif n not in ids:
                 problems.append("%s has no %d-star node" % (cid, n))
             else:
-                want_powers[ids[n]] = power_entry(c, n, ids[n], champs, names)
+                want_powers[ids[n]] = everywhere_pass.convert(power_entry(c, n, ids[n], champs, names), "powers")
                 want_nodes[ids[n]] = (n, c.stars[n].name, c if n == 5 else None, c.alone3)
         for k in c.item["keywords"]:
             if ":" in k:
                 problems.append("%s: signature item keyword %s must be a base keyword (packs refuse pack keywords on items)" % (cid, k))
-        want_items.setdefault(pack_of(cid), []).append(item_entry(c, champs, names))
+        want_items.setdefault(pack_of(cid), []).append(everywhere_pass.convert(item_entry(c, champs, names), "items"))
     # star powers, in place
     for path in _files("powers"):
         raw = open(path, encoding="utf-8").read()
@@ -499,6 +505,13 @@ def apply(check=False):
             if not check:
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 _write(path, data)
+    # the champions with a standalone 3-star, for tests/suites/star_unique.gd
+    done = {"schema_version": 1, "champions": sorted(cid for cid, c in todo.items() if c.alone3)}
+    old = json.load(open(DONE_FILE, encoding="utf-8")) if os.path.exists(DONE_FILE) else None
+    if old != done:
+        differ.append(os.path.relpath(DONE_FILE, ROOT))
+        if not check:
+            _write(DONE_FILE, done)
     for p in problems:
         print("PROBLEM:", p)
     if check:

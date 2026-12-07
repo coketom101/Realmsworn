@@ -55,8 +55,7 @@
           },
           "id": "s3",
           "kind": "star",
-          "name": "3 Stars: Dawn Vow III",
-          "replaces": "s1",
+          "name": "3 Stars: Dawn Tribunal",
           "requires": [
             "s2"
           ],

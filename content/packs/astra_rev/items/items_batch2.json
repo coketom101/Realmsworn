@@ -297,7 +297,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Grant your other Heralds +1|+0.",
+      "text": "When summoned: Grant your other Heralds Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -308,7 +308,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "herald"
+              "with_subtype": "herald",
+              "everywhere": true
             }
           ]
         }

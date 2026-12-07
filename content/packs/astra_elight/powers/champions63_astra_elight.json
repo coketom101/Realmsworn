@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Add 1 toll toward my level-up. Hallowed allies you summon get +0|+1.",
+      "text": "Game Start: Add 2 tolls toward my level-up. Hallowed allies you summon get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "tolls",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,7 +25,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -64,31 +64,19 @@
     },
     {
       "id": "astra_elight:star_odile_3",
-      "name": "First Toll III",
+      "name": "Bell Tower",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Add 2 tolls toward my level-up. Hallowed allies you summon get +1|+1.",
+      "text": "When a Hallowed ally dies, heal your Nexus 2. Draw 1 the first time each round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "tolls",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -97,6 +85,24 @@
               "keyword": "hallowed"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -195,7 +201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 1 pass toward my level-up. When you equip an ally, grant it +1|+1.",
+      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -203,7 +209,7 @@
             {
               "op": "add_counter",
               "counter": "equipment_passed",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -213,8 +219,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -246,33 +252,27 @@
     },
     {
       "id": "astra_elight:star_benedikt_3",
-      "name": "Old Iron III",
+      "name": "Mace Rack",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +2|+2.",
+      "text": "When you equip an ally, refill 1 mana and draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "equipment_passed",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_equipped",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "refill_mana",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -365,7 +365,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +1|+0.",
+      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +2|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -383,8 +383,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -422,37 +422,23 @@
     },
     {
       "id": "astra_elight:star_ysmeine_3",
-      "name": "Tuning Fork III",
+      "name": "Choir Practice",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +2|+1.",
+      "text": "Round End: Grant your Pilgrim allies Everywhere +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "crescendos",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
+              "target": "all_allies",
+              "power": 1,
               "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "astra_elight:hymn"
+              "duration": "permanent",
+              "with_subtype": "pilgrim",
+              "everywhere": true
             }
           ]
         }
@@ -567,11 +553,15 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Game Start: Add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 1.",
+      "text": "Game Start: Play an Unlit Beacon and add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:unlit_beacon"
+            },
             {
               "op": "add_counter",
               "counter": "countdowns_completed",
@@ -616,33 +606,23 @@
     },
     {
       "id": "astra_elight:star_lumen_3",
-      "name": "First Light III",
+      "name": "Lantern Watch",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Game Start: Play an Unlit Beacon and add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 1.",
+      "text": "Round End: Grant your Knight allies Everywhere +0|+2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "summon",
-              "card": "astra_elight:unlit_beacon"
-            },
-            {
-              "op": "add_counter",
-              "counter": "countdowns_completed",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "advance_countdown",
-              "target": "all_ally_landmarks",
-              "amount": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "knight",
+              "everywhere": true
             }
           ]
         }

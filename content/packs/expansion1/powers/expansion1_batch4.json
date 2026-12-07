@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Game Start: Count 1 Hone toward my level-up. When you summon a Soldier ally, Outfit it with a common item.",
+      "text": "Game Start: Count 2 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "hones",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,7 +25,7 @@
             {
               "op": "outfit",
               "target": "event_unit",
-              "rarity": "common"
+              "rarity": "rare"
             }
           ],
           "conditions": [
@@ -68,35 +68,19 @@
     },
     {
       "id": "expansion1:star_gilda_3",
-      "name": "Fresh Stock III",
+      "name": "Shop Window",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Game Start: Count 2 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
+      "text": "Round Start: Outfit your weakest ally with an epic item.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hones",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "outfit",
-              "target": "event_unit",
-              "rarity": "rare"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "soldier"
+              "target": "weakest_ally",
+              "rarity": "epic"
             }
           ]
         }
@@ -191,7 +175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Game Start: Gain 1 Luck and count 1 Fortune Thread toward my level-up.",
+      "text": "Game Start: Gain 3 Luck and count 2 Fortune Threads toward my level-up. When you use a Talisman, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -199,12 +183,12 @@
             {
               "op": "add_counter",
               "counter": "luck",
-              "amount": 1
+              "amount": 3
             },
             {
               "op": "add_counter",
               "counter": "fortune_threads",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -215,7 +199,7 @@
               "op": "buff",
               "target": "ally_champions",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -247,36 +231,18 @@
     },
     {
       "id": "expansion1:star_peregrine_3",
-      "name": "Lucky Stitch III",
+      "name": "Four-Leaf Morning",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Game Start: Gain 3 Luck and count 2 Fortune Threads toward my level-up. When you use a Talisman, grant your champions +1|+1.",
+      "text": "Round Start: Roll a Talisman for one ally.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "luck",
-              "amount": 3
-            },
-            {
-              "op": "add_counter",
-              "counter": "fortune_threads",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "talisman_rolled",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "talisman",
+              "count": 1
             }
           ]
         }

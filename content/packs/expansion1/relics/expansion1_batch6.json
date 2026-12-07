@@ -5,7 +5,7 @@
       "id": "expansion1:relic_wyrmscale_charm",
       "name": "Wyrmscale Charm",
       "rarity": "epic",
-      "text": "Wenna only. Round Start: Grant your Hushed allies +1|+1.",
+      "text": "Wenna only. Round Start: Grant your Hushed allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -16,7 +16,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "hushed"
+              "with_keyword": "hushed",
+              "everywhere": true
             }
           ]
         }

@@ -2330,12 +2330,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "vermin"
+              "with_subtype": "vermin",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your Spores +1|+1.",
+      "text": "When summoned: Grant your Spores Everywhere +1|+1.",
       "rarity": "common",
       "region": "Thornwild",
       "subtypes": [
@@ -2427,10 +2428,11 @@
           "power": 1,
           "health": 0,
           "duration": "permanent",
-          "with_subtype": "vermin"
+          "with_subtype": "vermin",
+          "everywhere": true
         }
       ],
-      "text": "Summon 3 Spores. Grant them +1|+0.",
+      "text": "Summon 3 Spores. Grant them Everywhere +1|+0.",
       "rarity": "rare",
       "region": "Thornwild",
       "support_of": "expansion1:champ_morel",

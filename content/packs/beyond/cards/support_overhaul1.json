@@ -1225,12 +1225,13 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drone"
+       "with_subtype": "drone",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Drones +0|+1.",
+   "text": "When summoned: Grant your Drones Everywhere +0|+1.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
@@ -1255,14 +1256,15 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "drone"
+     "with_subtype": "drone",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Drones +1|+1. Draw 1.",
+   "text": "Grant your Drones Everywhere +1|+1. Draw 1.",
    "rarity": "common",
    "region": "The Starfall",
    "support_of": "beyond:champ_vrell",
@@ -2897,12 +2899,13 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your champions +1|+1.",
+   "text": "When summoned: Grant your champions Everywhere +1|+1.",
    "rarity": "common",
    "region": "Hikari Academy",
    "subtypes": [
@@ -2932,10 +2935,11 @@
      "target": "ally_champions",
      "power": 1,
      "health": 0,
-     "duration": "permanent"
+     "duration": "permanent",
+     "everywhere": true
     }
    ],
-   "text": "Deal 2 to an enemy. Grant your champions +1|+0.",
+   "text": "Deal 2 to an enemy. Grant your champions Everywhere +1|+0.",
    "rarity": "common",
    "region": "Hikari Academy",
    "support_of": "beyond:champ_kaiden",
@@ -3658,12 +3662,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:council"
+       "with_keyword": "beyond:council",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Council allies +1|+1.",
+   "text": "When summoned: Grant your other Council allies Everywhere +1|+1.",
    "rarity": "common",
    "region": "Hikari Academy",
    "subtypes": [
@@ -3733,12 +3738,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_keyword": "beyond:council"
+       "with_keyword": "beyond:council",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your Council allies +1|+0.",
+   "text": "Round Start: Grant your Council allies Everywhere +1|+0.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "subtypes": [
@@ -3887,14 +3893,15 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "lawman"
+     "with_subtype": "lawman",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Lawmen +1|+1. Draw 1.",
+   "text": "Grant your Lawmen Everywhere +1|+1. Draw 1.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "support_of": "beyond:champ_ezra",
@@ -4349,14 +4356,15 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "beast"
+     "with_subtype": "beast",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Beasts +1|+1. Draw 1.",
+   "text": "Grant your Beasts Everywhere +1|+1. Draw 1.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "support_of": "beyond:champ_wren",
@@ -5474,12 +5482,13 @@
        "target": "all_allies",
        "keyword": "beyond:feral",
        "duration": "permanent",
-       "with_subtype": "beast"
+       "with_subtype": "beast",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Beasts Feral.",
+   "text": "When summoned: Grant your Beasts Everywhere Feral.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -5875,10 +5884,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_keyword": "beyond:carrion"
+     "with_keyword": "beyond:carrion",
+     "everywhere": true
     }
    ],
-   "text": "Deal 3 to an enemy. Grant your Carrion allies +1|+1.",
+   "text": "Deal 3 to an enemy. Grant your Carrion allies Everywhere +1|+1.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "support_of": "beyond:champ_nell",
@@ -7145,7 +7155,8 @@
      "target": "all_allies",
      "keyword": "beyond:pounce",
      "duration": "permanent",
-     "with_subtype": "beast"
+     "with_subtype": "beast",
+     "everywhere": true
     },
     {
      "op": "buff",
@@ -7153,10 +7164,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "beast"
+     "with_subtype": "beast",
+     "everywhere": true
     }
    ],
-   "text": "Grant your Beasts Pounce and +1|+1.",
+   "text": "Grant your Beasts Everywhere Pounce and +1|+1.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "support_of": "beyond:champ_abaket",
@@ -7519,10 +7531,11 @@
      "power": 2,
      "health": 2,
      "duration": "permanent",
-     "with_subtype": "vermin"
+     "with_subtype": "vermin",
+     "everywhere": true
     }
    ],
-   "text": "Grant your Vermin +2|+2.",
+   "text": "Grant your Vermin Everywhere +2|+2.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "support_of": "beyond:champ_takharu",

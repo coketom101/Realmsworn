@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_thyra_1",
+      "name": "First Thaw",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_thyra",
+      "text": "Game Start: Add 3 Meltwater. Round Start: Melt 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "meltwater",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_thyra_2",
+      "name": "Winter's Patience",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_thyra",
+      "text": "Game Start: Gain 1 mana gem and create a Thaw Song in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:thaw_song"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_thyra_3",
+      "name": "Deep Thaw",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_thyra",
+      "text": "Game Start: Add 6 Meltwater. Round Start: Melt 1 and Frostbite the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "meltwater",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_thyra_4",
+      "name": "Cold Sleep",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_thyra",
+      "text": "When you summon an ally with Thaw, it loses 1 Thaw.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "expansion1:thaw",
+              "amount": -1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_thyra_5",
+      "name": "Choir of the Deep",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_thyra",
+      "text": "Thyra carries Hoarfrost Circlet (+1|+2, Tough). When you summon an ally with Thaw, Frostbite the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_thyra_6",
+      "name": "The Glacier Remembers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_thyra",
+      "text": "Game Start: Raise Hrimgard on your board. Round End: Bury the bottom card of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:hrimgard"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "bottom": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

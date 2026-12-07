@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Embalmer's Kit III",
+          "name": "3 Stars: Organ Offering",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_mereku_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -292,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Linen Wrap III",
+          "name": "3 Stars: Wrapped Tight",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -308,8 +307,7 @@
             "powers": [
               "beyond:star_ashenti_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Foundation Stone III",
+          "name": "3 Stars: Restoration",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "beyond:star_nebkhet_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -782,7 +779,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Dawn Hymn III",
+          "name": "3 Stars: Morning Light",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -798,8 +795,7 @@
             "powers": [
               "beyond:star_saphiri_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

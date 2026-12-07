@@ -150,6 +150,8 @@ static func effect(db, e) -> String:
 			text = "Reduce the cost of %s in your hand by %s" % [_card_name(db, e["card"]), value(db, e.get("amount", 1))]
 		if e.get("deck", false):
 			text += " (and in your deck)"
+	if e.get("everywhere", false) and e["op"] in ["buff", "grant_keyword", "add_stacks"]:
+		text += " Everywhere" + (" for the rest of the adventure" if e.get("scope", "game") == "adventure" else "")
 	if e["op"] == "conjure" and e.has("max_cost"):
 		text = text.replace(" cards to", " cards costing %s or less to" % value(db, e["max_cost"]))
 	while text.contains("  "):

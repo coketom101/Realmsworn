@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fresh Stock III",
+          "name": "3 Stars: Shop Window",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_gilda_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Lucky Stitch III",
+          "name": "3 Stars: Four-Leaf Morning",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_peregrine_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

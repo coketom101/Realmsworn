@@ -3245,6 +3245,9 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
   constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
   frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).
+- Badges (follow-up PR): the adventure title bar shows the run's prestige difficulty (else the champion's tier) beside
+  Back and names it first in the adventure line; battle name plates show YOU (champion tier) and ENEMY (difficulty,
+  no crest). PrestigeBadge.for_run, AdventureScreens._title_prestige, main._plate_prestige; prestige_shot map/battle.
 ## Treasures you carry and levels to 10 (2026-12-07, thread "Redesign treasure rewards like relics")
 Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
 categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.
@@ -3310,6 +3313,40 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   Liesl's), Corvin 2 (enemy deaths grow your weakest ally, was Gorm's text).
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
+
+## Unique 3-stars and signature item rules, Expansion 1, Worlds Beyond, Astralab and the 2.1 champions (2026-12-07, same thread, step 4 part 2)
+- tools/star_unique_exp1.py (27 champions, e.g. Nim's Lesson Learned: an enemy's keywords pass to your strongest ally;
+  Gilda's Shop Window outfits an epic item each round) and tools/star_unique_beyond.py (60 champions, e.g. Vel-Orrun's
+  Tidal Pull, Ayame's Hall Monitor, Tomoe's Open Challenge duels, Silas's Quick Reload, Oxx's Gorged).
+- Where the old "III" text (now on the 1-star) was one template shared by several champions, `reword1` / `fix={1: ...}`
+  gives it words of its own with the same abilities (Abaket, Aisling, Chiyo, Mereku, Morwen, Ottilie, Ada).
+- tools/star_rewrite.py now writes tests/star_unique_done.json (every champion with a standalone 3-star); the Godot suite
+  tests/suites/star_unique.gd reads it instead of a pack list, because the 2.1 champions share the expansion1/beyond
+  packs.
+- tools/star_unique_astra.py: the 18 Astralab champions (game only, no .astrapack export), e.g. Malachar's Iron Grip
+  (their second card each round Stuns their strongest unit), Grizelda's Hex Harvest, Thessilune's Mirror Strike.
+- tools/star_unique_new63.py: the 63 champions added in 2.1 (Expansion 1 regional, Drake Clans, Hollow Carnival, new
+  Astralab court), e.g. Hulda's Melt Down, Ragna's Rockslide, Benedikt's Mace Rack (equip: refill 1 mana, draw 1).
+- tools/star_unique_worlds2.py: Neon Verge and The Worldspine (20), e.g. Hrafa's Thunderhead (Footfall attacks hit all
+  enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
+- Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
+- tools/star_unique_hellbreak.py: the 10 Hellbreak champions, e.g. Vaultmaw's Compound Interest (Debt grows at Round
+  End), Rhea's Thunder Front (Round End Pin on the strongest enemy), Velvetine's Stage Presence, Gorrow's Coupling Crew.
+- Next: the Frostmere pair Thyra and Odran once their PRs are in main.
+
+## No round-only powers, items keep no once-a-round caps (2026-12-07, uniqueness thread)
+- Thomas: no player power, relic, star, Mark or item works only on some rounds, and once-a-round limits stay only on
+  card draw. tools/uncap_pass.py now also removes round-number gates written as a compare on the round ("in round 4",
+  "rounds 3 and 5", "on even rounds", `any` of those; `is_round_gate`) and covers card items. 16 base adventure powers
+  (Late Bloom, Legion Muster, Fog Cloak, Royal Summons...), Rival's Mark, Apocalypse Scroll and Vaeth's Mark now work
+  every Round Start from round 1; texts in TEXT_FIXES. Vaeth's stars lost their odd/even and "from round 5" gates in
+  star_rewrite_astra.py / star_unique_astra.py. Four items lost their caps (Star Atlas, Hangar Key, Fire-Eater's
+  Torch, Slag Gauntlet; also in their sources). Kept: 126 draw caps and 23 caps on effects that would fire
+  themselves again (uncap_pass.LOOP). Round-number scaling ("+1|+0 for every 3 rounds") is not a gate and stays.
+  Vaeth's support cards Sand Seer, Dusk Bell and The Long Night lost theirs too (astralab_court.py + GATED_CARDS). Left on
+  purpose: Vaeth's own level-up clock (counts rounds from 6) and three imported Revelation cards (Revelation Scribe,
+  Hourless Monk, the Doom keyword), which are built around the round number. Tests tests/suites/no_round_gates.gd.
+
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
 
 
@@ -3323,6 +3360,23 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   the Champion's Echo card.
 - tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
 - Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
+## Thyra Glasswinter, the ice witch (2026-12-07, thread "Build an original ice-witch champion")
+Thomas asked for a champion in the playstyle of Frostbite control, cheap frozen giants, a colossus and a deck attack that
+wins (inspired by a LoR champion; every card, number, name and picture is our own, no flat copy of any card effect).
+- Expansion 1, Frostmere, tools/champions63/b8_thyra.py (the usual champions63 kit: 3 forms, champion spell Glacier
+  Hymn, 20-card deck, 8 support cards, 2 general cards, stars, signature item, relic Meltwater Phial, both Marks,
+  Sleeper's Cradle item, Journey story). Build with tools/champions63/run_chain.sh.
+- Sleepers: units with Immobile and the stacking pack keyword Thaw (1 melts each Round Start); at the last one they
+  transform into a giant (Glacier Sleeper 2 mana -> 8|8). Melt removes Thaw (Thyra: on every Frostbite). Melted Thaw is
+  Meltwater. Thyra levels when 2 Sleepers wake and raises Hrimgard (Thaw 6) on the board; Hrimgard wakes as a 12|12
+  Overwhelm that buries 1 card from the bottom of the enemy deck per Meltwater, never below 3, and 1 more each Round
+  Start. That levels Thyra to her final form; with both on the board, Round End with 3 or fewer enemy deck cards wins.
+- Thomas's additions (20:57): Rimehide (pack keyword: When I survive damage, +2|+2) on Thyra's forms, her units and the
+  awake giants; Hailfall and Shardstorm deal 1 to all units with op damage `spare_allies` (your own units take none of
+  it but still count as surviving damage, Combat.spared_hit), so they feed Rimehide. Star powers unchanged.
+- Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
+  Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
+  /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.
 
 
 
@@ -3419,3 +3473,40 @@ Worlds Beyond (tools/champions63/hinako.py, pack beyond, tag "hinako"; art looks
   Charm (When summoned: Grant Hinako +1|+1, counts as a Devotion).
 - Tests: tests/suites/hinako_ascent.gd. Sim (tools/champion_matchups.gd games=4, no stars): 74% vs the 40 base
   champions (41% before the Trials were made quicker and she got Tough). Art: 37 OpenAI pictures plus 8 repaints of her forms, $1.17.
+
+
+
+## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")
+Thomas asked for an Everywhere buff keyword and for the places that fit it to use it.
+- Engine: `buff`, `grant_keyword` and `add_stacks` take `"everywhere": true` (and `"scope": "adventure"` to keep it for
+  the whole adventure). The buff lands on the matching units on the board at once and on every matching unit card of
+  yours wherever it is: hand, deck, created or summoned later, recalled and replayed. Who it reaches: your units, your
+  champions, a subtype or keyword group, or one card and its copies. Equal buffs merge, counter `everywhere_buffs`.
+  EFFECT_ENGINE.md "Everywhere", CONTENT_SCHEMA.md "Everywhere buffs".
+- Look: keyword Everywhere (tooltip, icon art/keywords/base--everywhere.png, $0.02 low), shown in card text and as a
+  mark on hand cards and board units that carry one; hand cards show the bigger stats and the keywords given (the AI
+  reads the same numbers through Combat.shown_stats). Studio: the rule builder offers the two new fields.
+- Content: tools/everywhere_pass.py turned 297 player effects into Everywhere effects: 169 cards, 7 treasures, 35 star
+  powers, 23 Champion Marks, 28 relics, 27 card items, 8 adventure powers, across base, Expansion 1, Worlds Beyond and
+  the three Astralab packs. Change list: docs/balance/everywhere_2026-12-07.md. Rule: permanent buffs/keywords/stacks
+  for your champions or a subtype/keyword group, fired once or once a round (spells, When played/summoned, Game Start,
+  Round Start/End, level-ups, Countdowns, Last Breath); treasures also for plain "your allies". Enemy powers and
+  enemy-only cards are untouched (buffs only, enemies not stronger).
+- Sims: the 64 most-affected champions on Nightmare Ashen Road (level 30, every star, 8 runs) went from 56.2% to 60.5%
+  wins; none lost more than noise. Enemies unchanged.
+- Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
+
+## Odran Rimeborn, the Spirit-Walker (2026-12-07, thread "Build an original spirit-stance champion")
+Thomas asked for a spirit-stance champion of our own (playstyle only: own name, spirits, cards and numbers; no tiger,
+turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 framework: tools/champions63/odran.py.
+- Spirit Calls: "Call a Spirit" (conjure subtype spirit_call, `tokens: true`) offers 3 of 4 free Burst Fleeting Calls:
+  Boar (+2|+0, Overwhelm), Wolf (+1|+1, Quick Attack), Elk (+0|+2, Regeneration), Owl (+0|+1, draw 1, Stun the
+  strongest enemy). Odran (keyword Spirit-Walker) takes that Spirit keyword and drops the other three (his last form
+  keeps them all). Spirit keywords: Boar (on attack +2|+0 and Overwhelm), Wolf (on attack: attackers +1|+0), Elk
+  (Round Start Barrier), Owl (Round End Foresee 1); other cards hand them to any ally.
+- Bond (counters odran_bond_<spirit>): a Call with 3 Bond Unleashes that Spirit's beast once (Old Tusk, Greyfang,
+  Whitehorn, Hushwing). Level ups: 3 different Spirits taken (odran_kinship), then 1 Unleashed (odran_unleashed).
+  Form 2 gets a random keyword per Call (choose_random); the last form deals 1 to all enemies and grows per Call.
+- Engine: conjure `tokens: true` (only with a subtype), remove_keyword takes with_keyword/without_keyword. New pack
+  subtype expansion1:spirit_call (Batch.pack_subtypes). Tests tests/suites/odran_spirits.gd.
+- Sim (champion_matchups games=4 vs the 40 base champions): 86%.

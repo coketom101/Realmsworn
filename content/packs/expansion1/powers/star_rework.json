@@ -1310,7 +1310,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Brannoc carries Coal Gauntlet (+1|+1, Tough). Round Start: Grant your Smith allies 1 Sunder.",
+      "text": "Brannoc carries Coal Gauntlet (+1|+1, Tough). Round Start: Grant your Smith allies Everywhere 1 Sunder.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1320,7 +1320,8 @@
               "target": "all_allies",
               "keyword": "sunder",
               "amount": 1,
-              "with_subtype": "smith"
+              "with_subtype": "smith",
+              "everywhere": true
             }
           ]
         }

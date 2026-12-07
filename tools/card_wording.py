@@ -55,6 +55,8 @@ PLAIN_FIXES = [
 ]
 # Texts allowed past their length limit, with the reason (a person decided they cannot get shorter).
 LONG_OK = {
+    "expansion1:hrimgard": "the colossus's burial needs its count, its floor of 3 and its awake form (Thyra, 2026-12-07)",
+    "expansion1:hrimgard_awake": "the burial and the two-part win (Thyra, 2026-12-07)",
     "base:garrow": "lone-ally clauses for Round Start and block (Avalanche rework, 2026-12-07)",
     "base:garrow_2": "lone-ally clauses for Round Start, attack and block (Avalanche rework, 2026-12-07)",
     "base:garrow_3": "lone-ally clauses for Round Start, attack and block (Avalanche rework, 2026-12-07)",

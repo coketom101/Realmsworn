@@ -563,12 +563,17 @@ static func run(c, effect, ctx, depth = 0):
 			c.add_keyword_rule(p, "%s.%s" % [effect["keyword"], effect["rule"]], amount, effect.get("on", "allies"))
 		"mill":
 			# Removes cards from the top of a deck. An empty deck loses at its next draw.
+			# bottom: true buries cards from the bottom of the deck instead (Bury); leave: never takes the deck below that.
 			var side = 1 - p if effect.get("side", "enemy") == "enemy" else p
+			var bottom = effect.get("bottom", false)
+			var leave = max(0, value(c, effect.get("leave", 0), ctx))
 			for i in range(amount):
-				if c.players[side]["deck"].is_empty():
+				if c.players[side]["deck"].size() <= leave or c.players[side]["deck"].is_empty():
 					break
-				var milled = c.players[side]["deck"].pop_front()
-				c.fx.append({"t": "cards", "how": "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				var milled = c.players[side]["deck"].pop_back() if bottom else c.players[side]["deck"].pop_front()
+				c.fx.append({"t": "cards", "how": "bury" if bottom else "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				if bottom:
+					c._count(p, "cards_buried", 1)
 				# wash_up (Flotsam): a milled unit washes up on your side as an Ephemeral copy (counter washed_up).
 				if effect.get("wash_up", false) and c.db.materialize(milled) and c.card(milled)["type"] == "unit":
 					if c.summon_copy(p, milled, true, "") != null:
@@ -878,7 +883,7 @@ static func run(c, effect, ctx, depth = 0):
 			# Rolls a rarity and blesses an ally (count allies) with its stats and keywords. luck: extra Luck for this roll.
 			ItemRarity.use_talisman(c, p, max(1, value(c, effect.get("count", 1), ctx)), value(c, effect.get("luck", 0), ctx))
 		"conjure":
-			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
+			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1, effect.get("tokens", false))
 		_:
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
@@ -908,8 +913,55 @@ static func run(c, effect, ctx, depth = 0):
 					# count_as: a counter that goes up by one for each target the effect reached.
 					if effect.has("count_as"):
 						c._count(p, effect["count_as"], 1)
+				# everywhere: the buff also reaches matching unit cards in hand, in the deck and summoned later.
+				if effect.get("everywhere", false) and c.EVERYWHERE_OPS.has(effect["op"]):
+					_record_everywhere(c, effect, ctx, list, amount)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
+
+# Everywhere (Combat.add_everywhere): which cards the entry reaches comes from the target and the effect's filters.
+# all_allies: every unit of yours; ally_champions: your champions; all_ally_followers-style targets are not used;
+# a single unit (self, event_unit, chosen, summoned...): that unit's card and every copy of it.
+const EVERYWHERE_GROUPS = {"all_allies": {}, "other_allies": {}, "ally_champions": {"champion": true}}
+
+static func _record_everywhere(c, effect, ctx, list, amount):
+	var p = ctx["player"]
+	var op = effect["op"]
+	if op == "buff" and effect.get("duration", "round") != "permanent":
+		return
+	if op == "grant_keyword" and effect.get("duration", "permanent") != "permanent":
+		return
+	var tgt = str(effect.get("target", ""))
+	var only = {}
+	if EVERYWHERE_GROUPS.has(tgt):
+		only = EVERYWHERE_GROUPS[tgt].duplicate()
+	else:
+		var first = null
+		for t in list:
+			first = c.find_unit(t) if typeof(t) == TYPE_INT else null
+			if first != null:
+				break
+		if first == null or first["owner"] != p:
+			return
+		only["card"] = c.db.base_of(c.db.strip_mods(first["card"]))
+	for k in ["with_subtype", "without_subtype", "with_keyword", "without_keyword"]:
+		if effect.has(k):
+			only[k] = effect[k]
+	var entry = {"only": only, "power": 0, "health": 0}
+	match op:
+		"buff":
+			entry["power"] = c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
+			entry["health"] = c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
+		"grant_keyword":
+			entry["keyword"] = str(effect["keyword"])
+			if c.is_stacking(entry["keyword"]):
+				entry["stacks"] = max(1, value(c, effect.get("amount", 1), ctx))
+		"add_stacks":
+			if amount <= 0:
+				return
+			entry["keyword"] = str(effect["keyword"])
+			entry["stacks"] = amount
+	c.add_everywhere(p, entry, str(effect.get("scope", "game")))
 
 # The units an effect's target names that pass its with_subtype / with_keyword filters (share_keywords, mirror_strongest).
 static func _filtered_units(c, effect, ctx):
@@ -968,7 +1020,11 @@ static func _on_target(c, effect, t, ctx, amount):
 		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount, "kind": ZAP_KINDS.get(effect["op"], "hurt")})
 	match effect["op"]:
 		"damage":
-			c.damage_unit(u, amount, true)
+			# spare_allies (Thyra's Hailfall): your own units take none of it but still count as surviving damage.
+			if effect.get("spare_allies", false) and u["owner"] == p:
+				c.spared_hit(u)
+			else:
+				c.damage_unit(u, amount, true)
 		"heal":
 			var healed = min(u["damage"], max(0, amount))
 			u["damage"] -= healed

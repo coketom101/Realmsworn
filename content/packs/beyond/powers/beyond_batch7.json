@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: The newest card in your hand costs 1 less.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The newest card in your hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "studied",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,7 +25,7 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -56,31 +56,32 @@
     },
     {
       "id": "beyond:star_ulshen_3",
-      "name": "Field Notes III",
+      "name": "Specimen Log",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The newest card in your hand costs 2 less.",
+      "text": "When you summon an Alien ally, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "studied",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "reduce_cost",
-              "cards": "newest_hand_card",
-              "amount": 2
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "event_is_other"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -198,7 +199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Game Start: Count 1 toward my level-up. When you summon a Drone ally, grant it Hive.",
+      "text": "Game Start: Count 2 toward my level-up. When you summon a Drone ally, grant it Hive and +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -206,7 +207,7 @@
             {
               "op": "add_counter",
               "counter": "inherited",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -217,6 +218,13 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "beyond:hive",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -254,37 +262,18 @@
     },
     {
       "id": "beyond:star_vrell_3",
-      "name": "Drone Link III",
+      "name": "Recycled Drones",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Game Start: Count 2 toward my level-up. When you summon a Drone ally, grant it Hive and +1|+1.",
+      "text": "When a Drone ally dies, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "inherited",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "beyond:hive",
-              "duration": "permanent"
-            },
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -292,7 +281,10 @@
               "type": "event_card_subtype",
               "subtype": "drone"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -389,7 +381,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally +1|+0.",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally +1|+1 and your strongest +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -407,6 +399,13 @@
             {
               "op": "buff",
               "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
               "power": 1,
               "health": 0,
               "duration": "permanent"
@@ -440,38 +439,29 @@
     },
     {
       "id": "beyond:star_aunee_3",
-      "name": "Guiding Star III",
+      "name": "Starward",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally +1|+1 and your strongest +1|+0.",
+      "text": "Round End: If your strongest ally has 8 or more Power, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "ascended",
+              "op": "draw",
               "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": ">=",
+              "right": 8
             }
           ]
         }
@@ -533,7 +523,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Aunee carries Star-Woven Halo (+1|+1, SpellShield). Round Start: Your Ascended allies get +1|+1.",
+      "text": "Aunee carries Star-Woven Halo (+1|+1, SpellShield). Round Start: Your Ascended allies get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -544,7 +534,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:ascended"
+              "with_keyword": "beyond:ascended",
+              "everywhere": true
             }
           ]
         }

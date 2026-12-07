@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Game Start: Count 2 toward my level-up. When you cast a spell, your Inked allies get +0|+1.",
+      "text": "Game Start: Count 3 toward my level-up. When you cast a spell, your Inked allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "ink_grown",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -25,7 +25,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent",
               "with_keyword": "beyond:inked"
@@ -59,32 +59,31 @@
     },
     {
       "id": "beyond:star_sumi_3",
-      "name": "Brush Stroke III",
+      "name": "Quick Sketch",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Game Start: Count 3 toward my level-up. When you cast a spell, your Inked allies get +1|+1.",
+      "text": "When you cast a spell that costs 2 or less, your Inked allies get Elusive this round.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "ink_grown",
-              "amount": 3
-            }
-          ]
-        },
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent",
+              "keyword": "elusive",
+              "duration": "round",
               "with_keyword": "beyond:inked"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "<=",
+              "right": 2
             }
           ]
         }
@@ -177,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Count 2 toward my level-up. When you summon a Samurai ally, Beat 1 on it.",
+      "text": "Game Start: Count 3 toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -185,7 +184,7 @@
             {
               "op": "add_counter",
               "counter": "beats_spent",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -196,7 +195,7 @@
               "op": "add_stacks",
               "target": "event_unit",
               "keyword": "beyond:drumbeat",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -233,36 +232,20 @@
     },
     {
       "id": "beyond:star_daigo_3",
-      "name": "Taiko Rhythm III",
+      "name": "Encore",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Count 3 toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
+      "text": "Round End: Beat 1 on every ally.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "beats_spent",
-              "amount": 3
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "event_unit",
+              "target": "all_allies",
               "keyword": "beyond:drumbeat",
-              "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "samurai"
+              "amount": 1
             }
           ]
         }
@@ -350,7 +333,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Your Elusive allies get +1|+0 this round.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Your Elusive allies get +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -358,7 +341,7 @@
             {
               "op": "add_counter",
               "counter": "gusted",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -369,7 +352,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round",
               "with_keyword": "elusive"
             }
@@ -402,32 +385,33 @@
     },
     {
       "id": "beyond:star_hisoka_3",
-      "name": "Paper Kites III",
+      "name": "Tailwind",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Your Elusive allies get +1|+1 this round.",
+      "text": "When you summon an Elusive ally, deal 1 to the weakest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "gusted",
-              "amount": 2
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "round",
-              "with_keyword": "elusive"
+              "type": "event_unit_has_keyword",
+              "keyword": "elusive"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

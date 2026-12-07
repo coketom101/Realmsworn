@@ -55,8 +55,7 @@
           },
           "id": "s3",
           "kind": "star",
-          "name": "3 Stars: Cruel Tithe III",
-          "replaces": "s1",
+          "name": "3 Stars: Iron Grip",
           "requires": [
             "s2"
           ],

@@ -4013,12 +4013,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "toy"
+              "with_subtype": "toy",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other Toys +1|+1.",
+      "text": "When summoned: Grant your other Toys Everywhere +1|+1.",
       "rarity": "common",
       "subtypes": [
         "toy"
@@ -4374,12 +4375,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:leap"
+              "with_keyword": "beyond:leap",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your Leap allies +1|+1.",
+      "text": "When summoned: Grant your Leap allies Everywhere +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -4847,12 +4849,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round Start: Advance your cages by 1. Round End: Grant your beasts +1|+1.",
+      "text": "Round Start: Advance your cages by 1. Round End: Grant your beasts Everywhere +1|+1.",
       "subtypes": [
         "beast"
       ],
@@ -5112,12 +5115,13 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other beasts +2|+2.",
+      "text": "When summoned: Grant your other beasts Everywhere +2|+2.",
       "rarity": "epic",
       "subtypes": [
         "beast"
@@ -5172,12 +5176,13 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your beasts +1|+0.",
+      "text": "When summoned: Grant your beasts Everywhere +1|+0.",
       "rarity": "common",
       "subtypes": [
         "beast"
@@ -5314,12 +5319,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other beasts +1|+1.",
+      "text": "When summoned: Grant your other beasts Everywhere +1|+1.",
       "rarity": "epic",
       "subtypes": [
         "beast"
@@ -5375,12 +5381,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When a beast breaks free, grant all beasts +1|+1.",
+      "text": "When a beast breaks free, grant all beasts Everywhere +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -5406,12 +5413,13 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round Start: Grant your beasts +1|+0.",
+      "text": "Round Start: Grant your beasts Everywhere +1|+0.",
       "rarity": "rare",
       "support_of": "beyond:champ_barnaby",
       "art": {
@@ -6443,14 +6451,15 @@
           "target": "all_allies",
           "keyword": "beyond:swallow",
           "amount": 2,
-          "with_keyword": "beyond:swallow"
+          "with_keyword": "beyond:swallow",
+          "everywhere": true
         },
         {
           "op": "draw",
           "amount": 1
         }
       ],
-      "text": "Grant your Swallow allies 2 Swallow. Draw 1.",
+      "text": "Grant your Swallow allies Everywhere 2 Swallow. Draw 1.",
       "champion_spell_of": "beyond:gutterlamp",
       "rarity": "epic",
       "art": {

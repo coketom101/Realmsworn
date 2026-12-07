@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Holy Oil III",
+          "name": "3 Stars: Vigil Oils",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "astra_elight:star_celestine_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Shieldwall III",
+          "name": "3 Stars: Shield Bash",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "astra_elight:star_aldwin_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Empty Satchel III",
+          "name": "3 Stars: Light Pack",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "astra_elight:star_mirabel_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -782,7 +779,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Morning Light III",
+          "name": "3 Stars: Choir of Wings",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -798,8 +795,7 @@
             "powers": [
               "astra_elight:star_seraphine_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1028,7 +1024,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Last Stand III",
+          "name": "3 Stars: Rally the Wounded",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1044,8 +1040,7 @@
             "powers": [
               "astra_elight:star_halvard_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

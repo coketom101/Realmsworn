@@ -189,11 +189,12 @@ func _visit(id, wanted, out, visiting, chain):
 
 # ---------- loading ----------
 # Loads every enabled pack into the card database, then applies overrides. Returns all problems.
-func load_into(db):
-	problems = []
+# `skip`: the first packs of the load order are in already (src/content/content_cache.gd), with `skipped_problems`.
+func load_into(db, skip = 0, skipped_problems = []):
+	problems = skipped_problems.duplicate()
 	conflicts = []
 	var order = load_order()
-	for id in order:
+	for id in order.slice(skip):
 		for p in db.load_user_pack(pack_dir(id), id + ":"):
 			problems.append("[%s] %s" % [manifest(id)["name"], p])
 	_apply_overrides(db, order)

@@ -86,7 +86,21 @@ func _header(title, back = true, back_to = null):
 	t.autowrap_mode = TextServer.AUTOWRAP_OFF
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if ui.message != "":
-		ui._add_label(page, ui.message, 15, UITheme.GOLD)
+		if UITheme.phone_pages:
+			# Phone layout: the message sits in the title bar beside the title (up to three lines), so it takes
+			# none of the page's height.
+			t.size_flags_horizontal = Control.SIZE_FILL
+			var m = ui._add_label(top, ui.message, 13, UITheme.GOLD)
+			m.name = "PageMessage"
+			m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			m.max_lines_visible = 3
+			m.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			m.tooltip_text = ui.message
+			m.mouse_filter = Control.MOUSE_FILTER_PASS
+		else:
+			ui._add_label(page, ui.message, 15, UITheme.GOLD)
 	return page
 
 # A thin gold line that fades out to the right.
@@ -208,6 +222,9 @@ func show_menu():
 		var cap = p["lines"][0] if p["go"] == "continue" or (p["go"] == "quests" and p["lines"][0].contains("-")) else ""
 		var it = _menu_item(col, p["title"], cap, tile_go[p["go"]], p["lines"][0])
 		it.name = p["name"]
+	if UITheme.phone:
+		_phone_home(page, left, col, go, tile_go, saved)
+		return
 	for entry in menu_plan():
 		var item = _menu_item(col, entry["title"] + ("  +" if entry.has("kids") and menu_group != entry["key"] else ("  -" if entry.has("kids") else "")),
 			entry.get("caption", ""), toggle_menu_group.bind(entry["key"]) if entry.has("kids") else go[entry["key"]], entry.get("tip", ""))
@@ -260,6 +277,130 @@ func show_menu():
 	# the game open for days, so asking only at start-up would miss releases.
 	if ui.updater != null:
 		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
+
+# The phone home (Settings > Display "Layout": Phone; Thomas, 2026-12-07: a version made for phones). The PC list
+# of nine entries does not fit a phone's bigger letters, so the three big entries (Adventure or Continue,
+# Champions, Quests) stay on the left with their captions and everything else is a row of finger-sized pills along
+# the bottom edge; a group (Collection, Create) opens in that row in place of the other pills. The logo is smaller
+# and the tagline and stats line are left out; the version and Credits sit top right, offers above the pills.
+const PHONE_PILL_H = 60
+func _phone_home(page, left, col, go, tile_go, saved):
+	var logo = left.get_node_or_null("TitleLogo")
+	if logo is TextureRect:
+		var h = 84.0
+		logo.custom_minimum_size = Vector2(h * logo.texture.get_width() / float(logo.texture.get_height()), h)
+	for c in left.get_children():
+		if c is HBoxContainer:
+			c.hide()   # the tagline
+		elif c != logo and c != col and not (c is VBoxContainer):
+			c.custom_minimum_size.y = 10
+	left.position = Vector2(PHONE_HOME_LEFT, 20)
+	for b in col.get_children():
+		if b is Button:
+			b.custom_minimum_size = Vector2(440, 58)
+	if saved != null:
+		var ab = ui._add_button(col, "Abandon this run", ui.abandon_run)
+		ab.name = "AbandonRun"
+		ab.flat = true
+		ab.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		ab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		ab.add_theme_font_size_override("font_size", UITheme.fs(13))
+		ab.add_theme_color_override("font_color", UITheme.FAINT)
+	if ui.message != "":
+		ui._add_label(left, ui.message, 14, UITheme.GOLD)
+	var row = HBoxContainer.new()
+	row.name = "PhonePills"
+	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	page.add_child(row)
+	row.anchor_left = 0.0
+	row.anchor_right = 1.0
+	row.anchor_top = 1.0
+	row.anchor_bottom = 1.0
+	row.offset_left = 0
+	row.offset_right = 0
+	row.offset_top = -PHONE_PILL_H - 4
+	row.offset_bottom = -4
+	var entries = menu_plan()
+	var open = {}
+	for e in entries:
+		if e.has("kids") and menu_group == e["key"]:
+			open = e
+	if not open.is_empty():
+		var back = _phone_pill(row, "< " + open["title"], toggle_menu_group.bind(open["key"]), open.get("tip", ""))
+		back.name = "Menu_" + open["key"]
+		for kid in open["kids"]:
+			_phone_pill(row, kid["title"], go[kid["key"]], kid.get("tip", "")).name = "Menu_" + kid["key"]
+	else:
+		for e in entries:
+			var pill = _phone_pill(row, e["title"] + ("  +" if e.has("kids") else ""), toggle_menu_group.bind(e["key"]) if e.has("kids") else go[e["key"]], e.get("tip", ""))
+			pill.name = "Menu_" + e["key"]
+			if e["key"] == "exit":
+				pill.set_meta("back", true)
+	var top = HBoxContainer.new()
+	top.name = "PhoneTopRight"
+	top.add_theme_constant_override("separation", 14)
+	page.add_child(top)
+	top.anchor_left = 1.0
+	top.anchor_right = 1.0
+	top.offset_left = -30
+	top.offset_right = -30
+	top.offset_top = 6
+	top.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	var mark = ui._add_label(top, "%s  %s" % [GameInfo.NAME.to_upper(), ui.VERSION], 12)
+	UITheme.heading(mark, 12, UITheme.FAINT, 4, 600)
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var cr = ui._add_button(top, "Credits", show_credits)
+	cr.flat = true
+	cr.add_theme_font_size_override("font_size", UITheme.fs(13))
+	cr.add_theme_color_override("font_color", UITheme.FAINT)
+	# one notice at a time, as on the PC home: art download in progress, else a new version, else the card art offer
+	var art_busy = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
+	_update_sig = update_signature()
+	if wants_update_offer() and not art_busy:
+		_update_offer(page)
+	elif wants_art_offer():
+		_art_offer(page)
+	var fan = page.get_node_or_null("CardFan")
+	if fan != null:
+		# the notices sit above the pill row: the fan floats higher, so they never cover a card
+		fan.centre_y = PHONE_FAN_Y
+		fan.tall = PHONE_FAN_TALL
+		fan.lay_out()
+	var corner = page.get_node_or_null("CornerOffers")
+	if corner != null:
+		corner.offset_top = -PHONE_PILL_H - 20
+		corner.offset_bottom = -PHONE_PILL_H - 20
+	ui.render_count += 1
+	if ui.updater != null:
+		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
+
+const PHONE_HOME_LEFT = 56
+const PHONE_FAN_Y = 0.34
+const PHONE_FAN_TALL = 0.40
+func _phone_pill(row, text, callback, tip = "") -> Button:
+	var b = Button.new()
+	b.text = text
+	b.tooltip_text = tip
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, PHONE_PILL_H)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var f = UITheme.display(700, 3)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", UITheme.fs(15))
+	for st in ["normal", "hover", "pressed"]:
+		var box = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.78 if st == "normal" else 0.92), Color(UITheme.GOLD, 0.55 if st == "normal" else 0.95),
+			Color(UITheme.GOLD, 0.0 if st == "normal" else 0.25), 1, 30, 0 if st == "normal" else 8)
+		box.content_margin_left = 10
+		box.content_margin_right = 10
+		b.add_theme_stylebox_override(st, box)
+	b.add_theme_color_override("font_color", UITheme.TEXT)
+	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
+	b.pressed.connect(callback)
+	b.pressed.connect(ui._click.bind(b))
+	row.add_child(b)
+	return b
 
 # The home list (pure data, tested): [{key, title, caption, tip, kids}]. Entries with kids are groups that open in
 # place (menu_group); the rest go straight to their screen.
@@ -443,6 +584,8 @@ func _card_fan(page):
 class CardFan extends Control:
 	const DRIFT_S = 9.0
 	var drift = false
+	var centre_y = 0.50   # the fan's middle, as a share of its height (the phone home lifts it above the notices)
+	var tall = 0.46       # card height as a share of the fan's height
 	var _t = 0.0
 	func _ready():
 		resized.connect(lay_out)
@@ -452,9 +595,9 @@ class CardFan extends Control:
 		var n = cards.size()
 		if n == 0 or size.y <= 0:
 			return
-		var h = min(size.y * 0.46, size.x * 0.20 * 1.4)
+		var h = min(size.y * tall, size.x * 0.20 * 1.4)
 		var w = h / 1.4
-		var centre = Vector2(size.x * 0.68, size.y * 0.50)
+		var centre = Vector2(size.x * 0.68, size.y * centre_y)
 		for i in range(n):
 			var c = cards[i]
 			var side = float(c.get_meta("fan_slot", 0.0))
@@ -1170,17 +1313,37 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 	search.custom_minimum_size.x = 0 if narrow else 240
 	search.tooltip_text = "Search by name, region, playstyle, skill level or card text"
 	bar.add_child(search)
-	var region = _filter_pick(bar, narrow, 190)
+	var picks_box = bar
+	if narrow and UITheme.phone_pages:
+		# phones: the three lists and Clear fold away behind FILTERS (they took the roster's whole height there)
+		bar.remove_child(search)
+		var top = HBoxContainer.new()
+		top.add_theme_constant_override("separation", 6)
+		bar.add_child(top)
+		search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top.add_child(search)
+		picks_box = VBoxContainer.new()
+		picks_box.name = "FilterPicks"
+		picks_box.add_theme_constant_override("separation", 6)
+		var any = champion_region != "" or champion_style != "" or champion_level != ""
+		picks_box.visible = filters_open or any
+		var tog = ui._add_button(top, "Filters" + (" *" if any else ""), func():
+			filters_open = not picks_box.visible
+			picks_box.visible = filters_open)
+		tog.name = "FiltersToggle"
+		tog.tooltip_text = "Region, playstyle and skill level"
+		bar.add_child(picks_box)
+	var region = _filter_pick(picks_box, narrow, 190)
 	_pick_item(region, "All regions", "")
 	for r in ChampionFilters.regions(db(), ids):
 		_pick_item(region, r, r)
-	var style = _filter_pick(bar, narrow, 210)
+	var style = _filter_pick(picks_box, narrow, 210)
 	_pick_item(style, "All playstyles", "")
 	for ch in ChampionFilters.style_choices(db(), ids):
 		var theme = ch[0].get_slice("/", 1)
 		_pick_item(style, ("      " + ch[1]) if ch[2] == 1 else ch[1].to_upper(), ch[0],
 			ChampionFilters.hint_of(theme if ch[2] == 1 else ch[0]))
-	var level = _filter_pick(bar, narrow, 170)
+	var level = _filter_pick(picks_box, narrow, 170)
 	_pick_item(level, "All skill levels", "")
 	for d in ChampionFilters.DIFFICULTIES:
 		_pick_item(level, d[1], d[0], d[2])
@@ -1192,7 +1355,7 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 		pick[0].select(at)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	bar.add_child(row)
+	(picks_box if picks_box != bar else bar).add_child(row)
 	var count = ui._add_label(row, "", 11, UITheme.DIM)
 	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1218,6 +1381,8 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 		set_champion_filters(null, null, null, level.get_item_metadata(i))
 		refill.call())
 	return count
+
+var filters_open = false   # phones: the champion filter lists unfolded (FILTERS)
 
 const LEVEL_COLOURS = {"beginner": Color("#7fd08a"), "intermediate": Color("#e2b85a"), "expert": Color("#e07a6a")}
 
@@ -1273,16 +1438,20 @@ func _champion_detail(box, id):
 	hero.add_theme_constant_override("separation", 22)
 	hero_panel.add_child(hero)
 	var card_holder = Control.new()
-	card_holder.custom_minimum_size = Vector2(210, 296)
+	# phones: a smaller card, so the tabs start on the first screen (the hero panel filled it at phone size)
+	var hero_card = Vector2(150, 211) if UITheme.phone else Vector2(206, 290)
+	card_holder.custom_minimum_size = hero_card + Vector2(4, 6)
 	hero.add_child(card_holder)
-	ui._card_widget(card_holder, ui._card_info(c["card"]), "none", Vector2(206, 290), false, func(): pass, "")
+	ui._card_widget(card_holder, ui._card_info(c["card"]), "none", hero_card, false, func(): pass, "")
 	var info = VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 8)
 	hero.add_child(info)
 	UITheme.caption(ui._add_label(info, CardLibrary.clean_region(c.get("region", "")).to_upper(), 13))
-	UITheme.heading(ui._add_label(info, c["name"].to_upper(), 30), 30, UITheme.GOLD, 3, 800)
-	ui._add_label(info, c.get("description", ""), 14, UITheme.DIM)
+	var name_size = 24 if UITheme.phone else 30
+	UITheme.heading(ui._add_label(info, c["name"].to_upper(), name_size), name_size, UITheme.GOLD, 3, 800)
+	if not UITheme.phone:   # phones: the Gameplan tab says it in full
+		ui._add_label(info, c.get("description", ""), 14, UITheme.DIM)
 	_profile_tags(info, id)
 	var why = prog().why_locked(id)
 	if why != "":
@@ -2967,7 +3136,16 @@ func show_tutorials():
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
-	page.add_child(grid)
+	if UITheme.phone_pages:
+		# Phone layout: the lessons scroll under the guided adventure (three rows do not fit a 600 px page).
+		var ls = ScrollContainer.new()
+		ls.name = "LessonScroll"
+		ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		page.add_child(ls)
+		ls.add_child(grid)
+	else:
+		page.add_child(grid)
 	for i in range(all.size()):
 		var l = all[i]
 		var panel = PanelContainer.new()
@@ -3032,6 +3210,8 @@ func show_constellation(champ_id, back_to = null):
 	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
 		var amount = prog().currency(prog().currency_key(champ_id, chip[1]))
 		var label = "%s %d" % [CURRENCY_NAMES[chip[1]], amount]
+		if UITheme.phone:
+			label = "%d" % amount   # phones: the icon and the number (the name is the chip's hint): six chips ran off the edge
 		_stat_chip(row, chip[0], label, CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
 	if const_id == "":
 		ui._add_label(page, "This champion has no constellation yet.")

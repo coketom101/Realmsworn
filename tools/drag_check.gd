@@ -1,6 +1,7 @@
 extends SceneTree
 # Dev tool: drags board units into the attack lane with real input events, by mouse and by finger, in a running game.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- [mouse|touch] [WxH] [out.png]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- [mouse|touch] [WxH] [out.png] [phone]
+# "phone" (anywhere): the phone layout (the phone board on its 600 canvas); positions are turned into window pixels.
 # Prints one "ok"/"FAIL" line per check and "drag check: N failures". The headless suite covers drop_unit_on's rules;
 # this covers what only a running scene tree does: the press, the motion events reaching the unit, the drop.
 const TouchInput = preload("res://src/ui/touch_input.gd")
@@ -25,16 +26,24 @@ func _initialize():
 		mode = args[0]
 	if args.size() > 1 and "x" in args[1]:
 		view = Vector2i(int(args[1].get_slice("x", 0)), int(args[1].get_slice("x", 1)))
-	if args.size() > 2:
+	if args.size() > 2 and args[2] != "phone" and args[2] != "hold":
 		out = args[2]
-	if args.size() > 3 and args[3] == "hold":
+	if args.has("hold"):
 		hold = 50
 	TouchInput.force = mode == "touch"
 	DisplayServer.window_set_size(view)
 	root.content_scale_size = view
+	if args.has("phone"):
+		TouchInput.force_phone = true
+		root.size = view
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = TouchInput.layout_size(view)
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://drag_check_profiles"
-	ui.size = Vector2(view)
+	if OS.get_cmdline_user_args().has("phone"):
+		ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # follows the phone canvas
+	else:
+		ui.size = Vector2(view)
 	root.add_child(ui)
 
 func check(ok, label):
@@ -43,6 +52,7 @@ func check(ok, label):
 		failures += 1
 
 func press(pos, pressed):
+	pos = root.get_final_transform() * pos   # canvas -> window pixels (the same without a content scale)
 	if mode == "touch":
 		var e = InputEventScreenTouch.new()
 		e.index = 0
@@ -59,6 +69,8 @@ func press(pos, pressed):
 		Input.parse_input_event(m)
 
 func move(pos, rel):
+	pos = root.get_final_transform() * pos
+	rel = root.get_final_transform().basis_xform(rel)
 	if mode == "touch":
 		var e = InputEventScreenDrag.new()
 		e.index = 0
@@ -121,6 +133,8 @@ func _process(_delta):
 			ui.profile["settings"]["enemy_pace"] = "instant"
 			ui.start_game("base:enc_hours", 7)
 			ui._on_confirm_mulligan()
+			if OS.get_cmdline_user_args().has("phone"):
+				check(ui.UITheme.phone_battle and ui.get_global_rect().size.y == 600, "the phone board on its 600 canvas (%s)" % str(ui.get_global_rect().size))
 			var gm = ui.game
 			for p in range(2):
 				gm.players[p]["board"].clear()

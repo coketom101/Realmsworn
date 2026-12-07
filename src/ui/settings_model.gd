@@ -15,6 +15,7 @@ const CHOICES = {
 	"window_mode": [["windowed", "Window"], ["borderless", "Borderless full screen"], ["fullscreen", "Exclusive full screen"]],
 	"max_fps": [[30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "No limit"]],
 	"touch_layout": [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]],
+	"ui_layout": [["auto", "Automatic"], ["phone", "Phone"], ["pc", "PC"]],
 	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
 	"edge_margin": [["auto", "Automatic"], ["off", "None"], ["small", "Small"], ["medium", "Medium"], ["large", "Large"]],
 	"enemy_strength": [["much_weaker", "Much weaker (70%)"], ["weaker", "Weaker (85%)"], ["printed", "As printed"]],
@@ -34,7 +35,7 @@ const DEFAULTS = {
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special",
 	"update_check": true, "hand_tap": "details", "stop_preview": false,
-	"sound_style": "new", "power_offers": "mixed",
+	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -54,7 +55,7 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style"],
-	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion"],
+	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
@@ -208,6 +209,22 @@ static func touch_on(settings, device_is_touch) -> bool:
 		"off":
 			return false
 	return bool(device_is_touch)
+
+# The phone layout (Thomas, 2026-12-07: "one for PC and other for android"): menus and adventure pages are laid out
+# on a canvas PHONE_HEIGHT layout pixels tall instead of 800, so on a phone held sideways everything shows about a
+# third bigger, and letters grow by PHONE_TEXT on top. Buttons are at least PHONE_BUTTON_H tall (about 38 dp on a
+# 6.5 inch phone; the PC layout's touch buttons were 40 px of 800, about 20 dp). Battles keep the 800 canvas for now.
+# "auto" picks the phone layout on Android; "phone"/"pc" force one (Settings > Display "Layout").
+const PHONE_HEIGHT = 600
+const PHONE_TEXT = 1.12
+const PHONE_BUTTON_H = 56
+static func phone_on(settings, device_is_phone) -> bool:
+	match value(settings, "ui_layout"):
+		"phone":
+			return true
+		"pc":
+			return false
+	return bool(device_is_phone)
 
 # Screen edge margins, in layout pixels: [left, top, right, bottom].
 # Phones draw under camera holes and rounded corners in full screen, and the battle HUD sits right at the edges

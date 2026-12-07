@@ -140,8 +140,11 @@ func _results(body):
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 8)
 	body.add_child(right)
-	var bar = HBoxContainer.new()
+	# phones: the bar wraps (with the details panel open it was wider than the page)
+	var bar = HFlowContainer.new() if UITheme.phone_pages else HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 6)
+	bar.add_theme_constant_override("h_separation", 6)
+	bar.add_theme_constant_override("v_separation", 4)
 	right.add_child(bar)
 	var ids = lib.filtered(filters)
 	var count = ui._add_label(bar, "%d card%s" % [ids.size(), "" if ids.size() == 1 else "s"], 14, UITheme.DIM)

@@ -112,8 +112,11 @@ func _row(list, m):
 	var facts = [MatchHistory.KIND_NAMES.get(str(m.get("kind", "")), "Battle"), str(m.get("name", "")),
 		"%d round%s" % [int(m.get("rounds", 0)), "" if int(m.get("rounds", 0)) == 1 else "s"], when(int(m.get("time", 0))), "seed %d" % int(m.get("seed", 0))]
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
-	f.autowrap_mode = TextServer.AUTOWRAP_OFF
-	f.clip_text = true
+	if UITheme.phone_pages:
+		f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # phone letters are bigger: the facts go over two lines
+	else:
+		f.autowrap_mode = TextServer.AUTOWRAP_OFF
+		f.clip_text = true
 	var badge = ui._add_label(row, result_text(m), 16)
 	UITheme.heading(badge, 16, UITheme.GOOD if good else (UITheme.BAD if r == "loss" else UITheme.GOLD), 3, 700)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER

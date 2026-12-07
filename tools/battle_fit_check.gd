@@ -2,7 +2,9 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [edge=<space>] [shots=<dir>]
+# With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
+# the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
 const TouchInput = preload("res://src/ui/touch_input.gd")
 var ui
@@ -16,6 +18,8 @@ func _initialize():
 	var view = Vector2i(int(args[0]), int(args[1]))
 	var touch = args.has("touch")
 	TouchInput.force = touch
+	if args.has("phone"):   # the phone layout (Settings > Display "Layout": Phone)
+		TouchInput.force_phone = true
 	DisplayServer.window_set_size(view)
 	root.size = view
 	if touch:
@@ -52,6 +56,14 @@ func _measure(i):
 		if arg.begins_with("shots="):
 			DirAccess.make_dir_recursive_absolute(arg.substr(6))
 			root.get_texture().get_image().save_png(arg.substr(6).path_join("battle_fit_%d.png" % i))
+	if not ok:   # which column asks for the height: the bar, then the left column, the table and the right column
+		var parts = []
+		for layout in page.get_children():
+			if layout is VBoxContainer and not layout.is_queued_for_deletion() and layout.get_child_count() > 1:
+				parts.append("bar %d" % layout.get_child(0).get_combined_minimum_size().y)
+				for col in layout.get_child(1).get_children():
+					parts.append("%s %d" % [col.get_class(), col.get_combined_minimum_size().y])
+		print("      asks: ", ", ".join(parts))
 	print("%s  %s: the page is %d tall in a window of %d (asks for %d); attackers %d, buttons %s" % ["ok  " if ok else "FAIL", STATES[i], page.size.y, window.size.y, page.get_combined_minimum_size().y, ui.attack_group.size(), buttons])
 
 func _process(_d):
@@ -59,7 +71,16 @@ func _process(_d):
 	if frames == 3:
 		ui.profile["settings"]["enemy_pace"] = "instant"
 		ui.profile["settings"]["effects"] = "off"
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("edge="):   # Settings > Display "Screen edge space" (none, small, medium, large)
+				ui.profile["settings"]["edge_margin"] = arg.substr(5)
+				ui.apply_settings()
 		ui.screenshot_setup("astra_battle")
+		var a = OS.get_cmdline_user_args()
+		if a.has("plain") or (a.has("phone") and not a.has("sandbox")):   # plain: the PC table without the sandbox tools
+			ui.game.sandbox = false   # a normal battle: the phone board
+			ui.show_tools = false
+			ui.fit_canvas()
 		if ui.attack_group.is_empty() and not ui.game.can_attack(ui.ME):
 			print("FAIL  the set-up battle cannot attack: nothing to check")
 			failures += 1

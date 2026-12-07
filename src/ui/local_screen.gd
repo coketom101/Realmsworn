@@ -34,14 +34,31 @@ func show(page):
 	col.custom_minimum_size.x = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
 	centre.add_child(col)
 	page = col
+	# Phone layout (600 px tall pages): no MODE/STYLE captions, the toggles in a second row of the top panel and
+	# Start in the first, smaller deck banners, so the two deck lists keep room on a phone.
+	var phone = UITheme.phone_pages
+	if phone:
+		col.add_theme_constant_override("separation", 8)
 	var top = PanelContainer.new()
 	page.add_child(top)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	top.add_child(row)
+	var row2 = row
+	if phone:
+		var rows = VBoxContainer.new()
+		rows.add_theme_constant_override("separation", 6)
+		top.add_child(rows)
+		rows.add_child(row)
+		row2 = HBoxContainer.new()
+		row2.name = "LocalToggles"
+		row2.add_theme_constant_override("separation", 14)
+		rows.add_child(row2)
+	else:
+		top.add_child(row)
 	var mode_col = VBoxContainer.new()
 	row.add_child(mode_col)
-	_small_caps(ui._add_label(mode_col, "MODE", 11))
+	if not phone:
+		_small_caps(ui._add_label(mode_col, "MODE", 11))
 	var modes = HBoxContainer.new()
 	modes.add_theme_constant_override("separation", 10)
 	mode_col.add_child(modes)
@@ -88,7 +105,10 @@ func show(page):
 	if mode == "bot":
 		var style_col = VBoxContainer.new()
 		row.add_child(style_col)
-		_small_caps(ui._add_label(style_col, "STYLE", 11))
+		if not phone:
+			_small_caps(ui._add_label(style_col, "STYLE", 11))
+		else:
+			style_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var pick = OptionButton.new()
 		if f != null:
 			pick.add_theme_font_override("font", f)
@@ -113,18 +133,22 @@ func show(page):
 	all.add_theme_font_override("font", ThemeDB.fallback_font)
 	all.toggled.connect(func(on): show_all = on; ui.menus.show_battles())
 	all.size_flags_vertical = Control.SIZE_SHRINK_END
-	row.add_child(all)
+	row2.add_child(all)
 	var sides = HBoxContainer.new()
 	sides.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sides.add_theme_constant_override("separation", 20)
-	page.add_child(sides)
+	sides.add_theme_constant_override("separation", 12 if phone else 20)
+	var brow = row2
+	if phone:
+		page.add_child(sides)
+	else:
+		page.add_child(sides)
+		var bottom = PanelContainer.new()
+		page.add_child(bottom)
+		brow = HBoxContainer.new()
+		brow.add_theme_constant_override("separation", 12)
+		bottom.add_child(brow)
 	for side in range(2):
 		_side_panel(sides, side)
-	var bottom = PanelContainer.new()
-	page.add_child(bottom)
-	var brow = HBoxContainer.new()
-	brow.add_theme_constant_override("separation", 12)
-	bottom.add_child(brow)
 	var rs = CheckButton.new()
 	rs.text = "Random seed"
 	rs.button_pressed = random_seed
@@ -138,10 +162,14 @@ func show(page):
 		sb.value = seed_value
 		sb.value_changed.connect(func(v): seed_value = int(v))
 		brow.add_child(sb)
-	var gap = Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	brow.add_child(gap)
-	var go = ui._add_button(brow, "Start", start)
+	var go_row = brow
+	if phone:
+		go_row = row
+	else:
+		var gap = Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		brow.add_child(gap)
+	var go = ui._add_button(go_row, "Start", start)
 	go.name = "StartLocal"
 	UITheme.primary(go)
 	go.add_theme_font_size_override("font_size", UITheme.fs(20))
@@ -157,13 +185,21 @@ func _side_panel(parent, side):
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(panel)
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
+	v.add_theme_constant_override("separation", 6 if UITheme.phone_pages else 12)
 	panel.add_child(v)
 	var head = HBoxContainer.new()
 	v.add_child(head)
 	var t = ui._add_label(head, "PLAYER %d" % (side + 1) if side == 0 or mode == "hotseat" else "BOT", 20)
 	UITheme.heading(t, 19, UITheme.GOLD, 4, 700)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var find = LineEdit.new()
+	if UITheme.phone_pages:
+		head.add_theme_constant_override("separation", 10)
+		# Phone layout: the search box shares the PLAYER / BOT line.
+		t.size_flags_horizontal = Control.SIZE_FILL
+		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		find.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(find)
 	var ready = ReadyDot.new()
 	ready.custom_minimum_size = Vector2(12, 12)
 	ready.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -173,19 +209,19 @@ func _side_panel(parent, side):
 	var chosen = decks[side]
 	var banner = _deck_tile(v, side, chosen, true)
 	banner.name = "Chosen%d" % side
-	var find = LineEdit.new()
 	find.placeholder_text = "Search"
 	find.right_icon = _search_icon()
 	find.text = search[side]
 	find.clear_button_enabled = true
 	find.text_submitted.connect(func(txt): search[side] = txt; ui.menus.show_battles())
 	find.text_changed.connect(func(txt): if txt == "": search[side] = ""; ui.menus.show_battles())
-	v.add_child(find)
+	if not UITheme.phone_pages:
+		v.add_child(find)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	# The list shrinks first when the page has a message line or a short screen. One tile row is its least: at 150
 	# a two-line message made the page 11 px taller than an 800 px screen (2.0 release sweep).
-	scroll.custom_minimum_size.y = LIST_MIN_H
+	scroll.custom_minimum_size.y = PHONE_LIST_MIN_H if UITheme.phone_pages else LIST_MIN_H
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var grid = GridContainer.new()
@@ -202,6 +238,8 @@ func _side_panel(parent, side):
 const TILE_H = 100
 const LIST_MIN_H = 100
 const BANNER_H = 124
+const PHONE_BANNER_H = 66
+const PHONE_LIST_MIN_H = 84
 
 class ReadyDot extends Control:
 	func _draw():
@@ -250,7 +288,7 @@ func _deck_tile(grid, side, id, big = false):
 	hot.border_color = UITheme.GOLD_BRIGHT
 	b.add_theme_stylebox_override("hover", hot)
 	b.add_theme_stylebox_override("hover_pressed", hot)
-	b.custom_minimum_size = Vector2(230, BANNER_H if big else TILE_H)
+	b.custom_minimum_size = Vector2(230, (PHONE_BANNER_H if UITheme.phone_pages else BANNER_H) if big else TILE_H)
 	grid.add_child(b)
 	if id == RANDOM:
 		var q = _centre_label(b, "?", 30, UITheme.GOLD, 0.30)

@@ -1935,6 +1935,8 @@ func pill_entries() -> Array:
 		return out
 	return out.filter(func(e): return e["kind"] != "item")
 
+const LONG_TEXT_TOP_WIN = 0.30   # the highest a medallion card's text panel may climb for long rules text
+const LONG_TEXT_TOP = 0.26       # the same for full-art cards
 func _layout_astral(w, h, s, scale_t):
 	var win = windowed()
 	var margin = (0.085 if win else 0.07) * w
@@ -1958,6 +1960,10 @@ func _layout_astral(w, h, s, scale_t):
 		if bottom - need >= top_limit or fs <= min_fs:
 			break
 		fs -= 1
+	if bottom - need < top_limit:
+		# Long rules text that does not fit even at the smallest letters: the text panel climbs higher over the
+		# art rather than cut the last line off (phone check, 2026-12-07).
+		top_limit = max(bottom - need, h * (LONG_TEXT_TOP_WIN if win else LONG_TEXT_TOP))
 	var block_top = 0.0
 	if win:
 		var top = clamp(bottom - need, top_limit, top_default)

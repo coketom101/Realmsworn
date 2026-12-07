@@ -10,6 +10,9 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
 const MIN_SIZE = Vector2(640, 500)
+const PHONE_MIN_SIZE = Vector2(520, 360)   # the phone layout: its page is 600 px tall
+static func min_size() -> Vector2:
+	return PHONE_MIN_SIZE if UITheme.phone_pages else MIN_SIZE
 const ARC = 130.0          # degrees from the top to the first and last main star (the orbit opens at the bottom)
 const OUTER = 1.34         # bonus stars sit this much further out than the main stars
 const STAR_R = 32.0
@@ -35,7 +38,7 @@ func setup(node_list, node_states, picture, name_text, lit, most = 6) -> Control
 	lit_stars = int(lit)
 	star_max = int(most)
 	name = "StarChart"
-	custom_minimum_size = MIN_SIZE
+	custom_minimum_size = min_size()
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -51,7 +54,7 @@ func add_star(id, b):
 	add_child(b)
 
 func area() -> Vector2:
-	return Vector2(max(size.x, MIN_SIZE.x), max(size.y, MIN_SIZE.y))
+	return Vector2(max(size.x, min_size().x), max(size.y, min_size().y))
 
 func _place():
 	plan = layout(nodes, area())
@@ -62,6 +65,10 @@ func _place():
 		var b = buttons[id]
 		b.caption_above = plan["above"].get(id, false)
 		b.position = points[id] - b.center()
+		if UITheme.phone_pages:
+			# Phone layout: the chart is short, so a bonus star outside the orbit is kept inside it.
+			var room = area() - b.get_combined_minimum_size().max(b.size)
+			b.position = b.position.clamp(Vector2.ZERO, room.max(Vector2.ZERO))
 	queue_redraw()
 
 # Where everything goes in a chart of this size: {"points": {id: centre}, "above": {id: caption above the orb},

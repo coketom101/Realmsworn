@@ -23,6 +23,8 @@ var running = false
 var _progress = null
 var _timer = null
 
+const PHONE_RESULTS_H = 380
+
 func _init(main_ui):
 	ui = main_ui
 
@@ -60,7 +62,17 @@ func show(page):
 	var centre = HBoxContainer.new()
 	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	centre.alignment = BoxContainer.ALIGNMENT_CENTER
-	page.add_child(centre)
+	if UITheme.phone_pages:
+		# Phone layout: the set-up and the results scroll as one page (they need about 780 px of a 600 px page).
+		var ps = ScrollContainer.new()
+		ps.name = "SimScroll"
+		ps.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		ps.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		page.add_child(ps)
+		centre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ps.add_child(centre)
+	else:
+		page.add_child(centre)
 	var col = VBoxContainer.new()
 	col.custom_minimum_size = Vector2(clamp(ui._content_w() * 0.62, min(ui._content_w(), 760.0), 1180.0), 0)
 	col.add_theme_constant_override("separation", 12)
@@ -102,6 +114,8 @@ func show(page):
 	ui._add_label(tv, "Seats swap every other game; each side keeps its bot and deck.", 12, UITheme.FAINT)
 	var body = HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if UITheme.phone_pages:
+		body.custom_minimum_size.y = PHONE_RESULTS_H
 	col.add_child(body)
 	_results_panel(body)
 	if running and ui.is_inside_tree():

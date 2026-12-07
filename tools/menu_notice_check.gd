@@ -2,7 +2,7 @@ extends SceneTree
 # Main menu notices with a made-up newer release (no network): the update offer, the tutorial offer with it, and
 # the phone card art offer. Every panel and button must end on the screen (2.0 and 2.1 put Update now below it),
 # and the update and card art panels must not cover the card fan (Thomas, 2026-12-07).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_notice_check.gd -- <out dir> <w> <h> [phone]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_notice_check.gd -- <out dir> <w> <h> [phone] [phone_layout]
 # Prints "NOTICE problems 0" when all fit; screenshots <pc|phone>_<w>x<h>_<update|tutorial_update|art>.png.
 const UpdateService = preload("res://src/update/update_service.gd")
 const Updater = preload("res://src/update/updater.gd")
@@ -25,6 +25,7 @@ func _initialize():
 	DirAccess.make_dir_recursive_absolute(out)
 	if phone:
 		TouchInput.force = true
+	TouchInput.force_phone = args.has("phone_layout")   # the phone layout (give its canvas, e.g. 1333 600)
 	DisplayServer.window_set_size(view)
 	root.content_scale_size = view
 	Updater.remove_tree(ROOT)

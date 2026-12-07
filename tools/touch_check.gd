@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: drives a running game with real touch events (as a phone sends them) and checks what happens.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/touch_check.gd -- [out dir]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/touch_check.gd -- [out dir] [phone]
 # Prints one "ok"/"FAIL" line per check and "touch check: N failures"; also saves touch_battle.png,
 # touch_settings.png and touch_menu.png (1778x800, the layout size on a 20:9 phone) in the out dir. The headless test suite covers the rules;
 # this covers what only a running scene tree does: Godot's touch-to-mouse emulation, hover, taps and long-presses.
@@ -24,11 +24,24 @@ func _initialize():
 	if args.size() > 0:
 		out_dir = args[0]
 	TouchInput.force = true
-	DisplayServer.window_set_size(VIEW)
-	root.content_scale_size = VIEW
+	var phone = args.has("phone")   # the phone layout (pages and the phone board on the 600 canvas), 2400x1080
+	if phone:
+		if args[0] == "phone":
+			out_dir = "user://"
+		TouchInput.force_phone = true
+		DisplayServer.window_set_size(Vector2i(2400, 1080))
+		root.size = Vector2i(2400, 1080)
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = TouchInput.layout_size(Vector2i(2400, 1080))
+	else:
+		DisplayServer.window_set_size(VIEW)
+		root.content_scale_size = VIEW
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://touch_check_profiles"
-	ui.size = Vector2(VIEW)
+	if phone:
+		ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	else:
+		ui.size = Vector2(VIEW)
 	root.add_child(ui)
 
 func check(ok, label):
@@ -39,7 +52,7 @@ func check(ok, label):
 func touch(pos, pressed):
 	var e = InputEventScreenTouch.new()
 	e.index = 0
-	e.position = pos
+	e.position = root.get_final_transform() * pos   # canvas -> window pixels (the same without a content scale)
 	e.pressed = pressed
 	Input.parse_input_event(e)
 
@@ -47,7 +60,7 @@ func touch(pos, pressed):
 func hand_card(i = 0):
 	var cards = []
 	for n in _all(ui):
-		if n is CardWidget and n.is_visible_in_tree() and n.custom_minimum_size == Vector2(134, 188):
+		if n is CardWidget and n.is_visible_in_tree() and n.custom_minimum_size == (ui.PHONE_HAND_CARD if ui.UITheme.phone_battle else Vector2(134, 188)):
 			cards.append(n)
 	cards.sort_custom(func(a, b): return a.global_position.x < b.global_position.x)
 	return cards[i] if i < cards.size() else null

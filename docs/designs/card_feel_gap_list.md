@@ -34,6 +34,9 @@ they are dragged, expensive units hit the board much harder than cheap ones, cha
 | Drag source leaves no trace | Done: a greyed place stays in the hand where the card was until it is let go | aim_layer.gd HandGap |
 | Drawing a champion is like any draw | Done: champions and legendary cards flare gold (burst + rays behind them) as they land in the hand; the deck tips as its top card leaves | BattleFx._draw_flare, _deal_kick |
 | Resting units are frozen | Done: back-row units breathe (clock-driven scale, heavier slower and deeper; frame times unchanged) | CardWeight.breathe |
+| Cast spells just fade | Done (batch 3): after it has been seen, the spell's card swells 1 -> 1.35 -> 1.8 and brightens away in 0.65 s (astralab's release) | BattleFx._release, RELEASE |
+| Taking a reward is a page change | Done (batch 3): the chosen card or medallion lifts off the page and flies to the next page's DECK & POWERS button | RewardFeel.take_away/fly_home |
+| Only hand cards feel 3D | Done (batch 3): big cards on reward, library and choice screens grow from their middle with picture parallax, foil following the pointer and a shadow | CardWidget._hover (TILT_MIN_W) |
 | Level-up rays appeared before their moment | Fixed (set_parallel right after tween_interval) | BattleFx._rays |
 
 ## Still open

@@ -160,6 +160,33 @@
         "The Worldspine"
       ],
       "text": "Colossal primordial giants whose bodies are the mountains."
+    },
+    {
+      "id": "performer",
+      "name": "Performer",
+      "plural": "Performers",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "text": "Acts of the Hollow Carnival who never stop performing."
+    },
+    {
+      "id": "balloon",
+      "name": "Balloon",
+      "plural": "Balloons",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "text": "Paper balloons of the carnival. They pop, and what they copy happens again."
+    },
+    {
+      "id": "toy",
+      "name": "Toy",
+      "plural": "Toys",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "text": "Tin and porcelain wind-up toys from the Mirthmaker's tent."
     }
   ]
 }

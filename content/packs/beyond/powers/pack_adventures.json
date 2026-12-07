@@ -268,6 +268,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "beyond:boss_grand_finale",
+      "name": "The Grand Finale",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Summon a Balloon of your strongest ally. At half health: Allies get +2|+1. Heal 4 Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "strongest_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ]
     }
   ]
 }

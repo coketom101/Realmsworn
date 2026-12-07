@@ -739,6 +739,21 @@ static func run(c, effect, ctx, depth = 0):
 				var sub = ctx.duplicate()
 				sub["spent"] = n
 				run_list(c, effect.get("effects", []), sub, depth + 1)
+		"balloon":
+			# Pop (Hollow Carnival): for each target unit, summon a Balloon (card, default beyond:balloon) that copies it;
+			# when the Balloon dies, that unit's card's When summoned / When played abilities go off again (Combat._pop).
+			# No target: a plain Balloon (it still pops and counts). count: how many per target.
+			var bcard = str(effect.get("card", "beyond:balloon"))
+			var n = max(1, value(c, effect.get("count", 1), ctx))
+			if effect.has("target"):
+				for t in targets(c, effect["target"], ctx):
+					var tu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+					if tu != null:
+						for i in range(n):
+							c.make_balloon(p, tu["card"], bcard)
+			else:
+				for i in range(n):
+					c.make_balloon(p, "", bcard)
 		"summon_copy":
 			# A copy of the event card (the unit that just died, the card played...).
 			c.summon_copy(p, str(_event_card(c, ctx)), effect.get("ephemeral", false), effect.get("without", ""))

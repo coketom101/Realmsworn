@@ -1299,7 +1299,7 @@
       "name": "Mother Morel",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "champion": true,
       "keywords": [
@@ -1313,7 +1313,7 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -1324,10 +1324,10 @@
           ]
         }
       ],
-      "text": "When another ally dies: Grant me +1|+0. Level up: 6 Spores.",
+      "text": "When another ally dies: Grant me +1|+1. Level up: 5 Spores.",
       "level_up": {
         "counter": "spores",
-        "at_least": 6,
+        "at_least": 5,
         "into": "expansion1:morel_2"
       },
       "subtypes": [
@@ -1371,10 +1371,10 @@
           ]
         }
       ],
-      "text": "When you summon a Spore: Grant it +1|+1. Level up: 14 Spores.",
+      "text": "When you summon a Spore: Grant it +1|+1. Level up: 12 Spores.",
       "level_up": {
         "counter": "spores",
-        "at_least": 14,
+        "at_least": 12,
         "into": "expansion1:morel_3"
       },
       "subtypes": [
@@ -1448,7 +1448,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "rarity": "common",
       "region": "Thornwild",
       "subtypes": [
@@ -1466,7 +1466,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "expansion1:sporeburst"
       ],

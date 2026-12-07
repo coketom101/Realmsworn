@@ -518,6 +518,7 @@
             "recruit",
             "volley",
             "summon_copy",
+            "balloon",
             "inherit",
             "capture",
             "graft",
@@ -1216,6 +1217,7 @@
             "season_turns",
             "enemy_discards",
             "hex_bursts",
+            "balloon_pops",
             "on_barrier_break",
             "ally_barrier_breaks",
             "nexus_damaged",
@@ -1566,6 +1568,10 @@
         },
         "hex": {
           "type": "boolean"
+        },
+        "balloon": {
+          "type": "boolean",
+          "description": "A Balloon (Hollow Carnival Pop): when it dies it pops (counter pops, trigger balloon_pops); a Balloon made by op balloon also replays the copied card's When summoned / When played abilities"
         },
         "target_subtype": {
           "type": "string",

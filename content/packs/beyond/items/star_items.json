@@ -98,6 +98,22 @@
       ]
     },
     {
+      "id": "beyond:sig_barnaby",
+      "name": "Barnaby's Ring of Keys",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_barnaby",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "beyond:sig_brakka",
       "name": "Piston Fist",
       "rarity": "legendary",
@@ -128,6 +144,21 @@
       ]
     },
     {
+      "id": "beyond:sig_calliope",
+      "name": "Calliope's Music Box",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_calliope",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Barrier.",
+      "health": 2,
+      "keywords": [
+        "barrier"
+      ]
+    },
+    {
       "id": "beyond:sig_chiyo",
       "name": "Cherry Hairpin",
       "rarity": "legendary",
@@ -141,6 +172,22 @@
       "health": 1,
       "keywords": [
         "elusive"
+      ]
+    },
+    {
+      "id": "beyond:sig_corvo",
+      "name": "Ringmaster's Top Hat",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_corvo",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Challenger.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "challenger"
       ]
     },
     {
@@ -283,6 +330,22 @@
       "health": 3,
       "keywords": [
         "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_gutterlamp",
+      "name": "Gutterlamp's Brass Lamp",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_gutterlamp",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Impact.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "impact"
       ]
     },
     {
@@ -730,6 +793,22 @@
       ]
     },
     {
+      "id": "beyond:sig_mirthmaker",
+      "name": "The Golden Key",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_mirthmaker",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
       "id": "beyond:sig_morwen",
       "name": "Velvet Choker",
       "rarity": "legendary",
@@ -743,6 +822,22 @@
       "health": 1,
       "keywords": [
         "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_moxie",
+      "name": "Moxie's Lucky String",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_moxie",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Scout.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "scout"
       ]
     },
     {
@@ -869,6 +964,21 @@
       "health": 1,
       "keywords": [
         "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_otto",
+      "name": "Otto's Iron Belt",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_otto",
+      "archetype": "star_signature",
+      "text": "+0|+3 and Regeneration.",
+      "health": 3,
+      "keywords": [
+        "regeneration"
       ]
     },
     {
@@ -1223,6 +1333,21 @@
       ]
     },
     {
+      "id": "beyond:sig_tilda",
+      "name": "Tilda's Spangled Leotard",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_tilda",
+      "archetype": "star_signature",
+      "text": "+1|+0 and Elusive.",
+      "power": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
       "id": "beyond:sig_tokiko",
       "name": "Pocket Watch",
       "rarity": "legendary",
@@ -1351,6 +1476,21 @@
       ]
     },
     {
+      "id": "beyond:sig_vesper",
+      "name": "Vesper's Black Ribbon",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_vesper",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Quick Attack.",
+      "power": 2,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "beyond:sig_vrell",
       "name": "Hive Crown",
       "rarity": "legendary",
@@ -1428,6 +1568,21 @@
       "health": 1,
       "keywords": [
         "overwhelm"
+      ]
+    },
+    {
+      "id": "beyond:sig_zell",
+      "name": "Zell's Silk Scarf",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_zell",
+      "archetype": "star_signature",
+      "text": "+0|+2 and SpellShield.",
+      "health": 2,
+      "keywords": [
+        "spellshield"
       ]
     }
   ]

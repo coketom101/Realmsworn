@@ -2814,6 +2814,32 @@ come with an item, items on every copy), which merged while the release was prep
   last lift, Ysra 36%, Vyrrith 41%, Vashka 56%, Durga 56%, Pip and Cinder 59%, Tavi 62%, Rangva 63%, Kestrel 63%,
   Thorvaxis 77% (no nerfs).
 
+## The Hollow Carnival, 10 Worlds Beyond champions (2026-12-07, thread "Build the Hollow Carnival champions")
+- A new Worlds Beyond set and region, "The Hollow Carnival" (a 1900s travelling carnival at night, eerie but never
+  gory; no clown in a raincoat, no single red balloon, no sewers). Designs 54-63 of
+  /mnt/project-files/designs/champions63/designs.md, built on the tools/champions63 framework: kits in
+  tools/champions63/bc_carnival.py + carnival_a_extras.py (Moxie, Corvo, Zell, Otto, Vesper) and carnival_b_extras.py
+  (Mirthmaker, Tilda, Barnaby, Calliope, Gutterlamp); 8 support cards each, 3 forms, champion spell, 20-card deck.
+- Champions and keywords: Moxie Puffwright (Pop), Ringmaster Corvo Lurch (Spotlight; wins once 15 of your Balloons
+  have popped), Madame Zell (Tarot: Fortunes planted in the enemy deck come true when drawn), Iron Otto (Strongman),
+  Vesper Knell (Knives), The Mirthmaker (Clockwork: weak enemies become 1|1 Wind-up Toys for good), Tilda Tumble
+  (Leap), Barnaby Cage (Caged beasts and Tamer), Calliope (Lullaby, enemies fall Asleep), Gutterlamp the Fire-Eater
+  (Swallow, stacks that burn at Round End).
+- Engine: Balloons (op balloon, trigger balloon_pops, Combat.make_balloon/_pop; see EFFECT_ENGINE.md "Balloons");
+  kill/transform/steal_unit accept the with_subtype/without_subtype/max_power filters in the vocabulary (the Godot
+  pack loader checks params against vocabulary.gd). Tests tests/suites/champions63_carnival_engine.gd.
+- Set content in tools/champions63/carnival_set_extras.py, read by the shared tools through
+  `champions63.set_rows(field)` (any tools/champions63/*_set_extras.py): region music (CC0 OpenGameArt, map + battle),
+  codex lore, 4 regional pictures, 5 foes (foes_packs.py), the adventure "Midnight at the Hollow Carnival" (6 stars,
+  mid-bosses Otto/Vesper/Mirthmaker, final boss Corvo, secret boss Calliope; pack_adventures.py), 17 set relics,
+  18 set powers and 4 subtype items (items_batch2/new63.py). After run_chain.sh run
+  `python tools/champions63/carnival_set_extras.py --content` and `carnival_looks_extras.py`.
+- Art: 400 OpenAI pictures, $9.85 (ledger /mnt/project-files/art/openai_run/carnival_ledger.jsonl); contact sheet
+  /mnt/project-files/art/new_champions/hollow_carnival_champions_sheet.jpg.
+- Sims (tools/champion_matchups.gd games=4 against the 40 base champions): Calliope 77%, Barnaby 60%, Vesper 59%,
+  Otto 47%, Gutterlamp 45%, Tilda 42%, Corvo 32%, Zell 32% (was 14% before buffs), Moxie 30%, Mirthmaker 31%
+  (was 8%). Only raises (Thomas: never nerf the player).
+
 ## Sound effects everywhere (2026-12-07)
 Thomas: "anywhere possible for everything in the game with both code and free sound effects" (no cost).
 - Every keyword has a sound of its own (155 across all bundled packs, none shared): src/ui/sound_synth.gd plays small recipes (23 voices: bell, glass, pluck, metal, blade, drum, thunder, synth, zap, growl, bubble, crackle, ice, choir, dark, coin, drip...) from assets/sfx/sound_map.json, written by tools/sfx/sound_map.py (families by the keyword's words, unique voice + pitch + note pattern; engine keywords keep their hand-made clips). Keyword moments and keyword abilities going off play the keyword's own sound ("kw:<id>"), and a keyword gained sounds like that keyword.

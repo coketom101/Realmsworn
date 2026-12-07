@@ -1054,7 +1054,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "champion": true,
       "abilities": [
         {
@@ -1084,10 +1084,10 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me (double my Power this round; I get Redline). Level up: Overclock 4 times.",
+      "text": "When I attack: Overclock me (double my Power this round; I get Redline). Level up: Overclock 3 times.",
       "level_up": {
         "counter": "overclocks",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:vosk_2"
       },
       "subtypes": [
@@ -1153,10 +1153,10 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me and grant the other attackers +1|+0 this round. Level up: Overclock 10 times.",
+      "text": "When I attack: Overclock me and grant the other attackers +1|+0 this round. Level up: Overclock 8 times.",
       "level_up": {
         "counter": "overclocks",
-        "at_least": 10,
+        "at_least": 8,
         "into": "expansion1:vosk_3"
       },
       "subtypes": [
@@ -1265,7 +1265,7 @@
       "name": "Spark Jockey",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "keywords": [
         "quick_attack"

@@ -3273,3 +3273,27 @@ categories, one carried per adventure, and both treasures and relics level up to
 - Screens: champion Relics tab treasure slot + picture picker with region/style filters (src/ui/treasure_ui.gd),
   Collection > TREASURES (the Vault, level-up buttons), relic level badges.
 - Tests: tests/suites/relic_levels.gd, tests/suites/treasures.gd (every treasure plays at level 1 and 10, Echo).
+
+
+## More adventures and bosses for the four newest sets (2026-12-07, thread "Add adventures and bosses for new sets")
+Thomas asked for more adventures, bosses and elite encounters for The Drake Clans, The Hollow Carnival, Neon Verge
+and The Worldspine (each had one 6-star adventure). tools/set_adventures2.py (pack_adventures' builder, own files only)
+adds per set a 3-star adventure (17 stops on a walk, two mid-bosses) and a Nightmare (difficulty 8, 26 stops, four
+mid-bosses), all original names and text:
+- The Hatching Season / Nightmare: The Wyrm Moot; The Afternoon Matinee / Nightmare: The Show That Never Ends;
+  Night Market Run / Nightmare: System Crash; The Foothill Trek / Nightmare: When the Mountains Walk.
+- Bosses: every mid-boss champion has its own power (24 `beyond:miniboss_*`), each final boss its own boss power with a
+  half-health phase; the Nightmare finals add a third phase at a quarter health (trigger nexus_damaged with a compare
+  of the Nexus against nexus_max / 4, once per battle; tests/suites/set_adventures2.gd checks it fires once).
+- Elites: set elite powers (3 per set on the Nightmares, 2 milder ones on the 3-stars), a Nightmare omen per Nightmare
+  (adventure mutator), and 8 new set foes of other archetypes (raiders, legion, pyre, clockwork, hunters, arcane,
+  bastion) that also roll into the sets' 6-star adventures.
+- The 3-star roads play their own gentler lists (enemy deck line 0.9, stops `fixed`): the sets' rolled foes are built
+  at the enemy deck line and beat new players far more often than older sets' foes.
+- Art: 8 adventure pictures (tile + map background) and 64 enemy power icons, $1.91 (ledger
+  art/openai_run/set_adventures2_ledger.jsonl).
+- Sims (tools/balance_sweep.py, 228 champions, one run each, Story, weaker enemies). 3-stars at level 1, no stars:
+  Hatching 62%, Matinee 69%, Foothills 72%, Night Market 74% (Moonward Pilgrimage, an old 3-star, 80%). Nightmares at
+  level 30 with every star: Wyrm Moot 39%, Last Show 46%, System Crash 51%, Mountains Walk 58% (Burning Aeries 6-star
+  98%, Thorned Throne 17%). First passes were much harder at 3 stars (15-60%): the mid-boss powers of Juno, Tiko, Pip
+  and the Broodmother were toned down, not the player.

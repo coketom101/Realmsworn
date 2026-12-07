@@ -1,0 +1,1607 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:miniboss_snatch_and_run",
+   "name": "Snatch and Run",
+   "rarity": "rare",
+   "text": "Miniboss power. When an ally strikes the enemy Nexus, create a Hoard Coin in hand.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:hoard_coin"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_cinders_spark",
+   "name": "Cinder's Spark",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_scale_forged",
+   "name": "Scale-Forged",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Your strongest ally gets +1|+1 and Tough.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_high_winds",
+   "name": "High Winds",
+   "rarity": "rare",
+   "text": "Miniboss power. When an ally attacks, it gets +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_hoard_court",
+   "name": "Hoard Court",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Create a Hoard Coin in hand. Your weakest ally gets +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:hoard_coin"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_seventh_skin",
+   "name": "Seventh Skin",
+   "rarity": "rare",
+   "text": "Miniboss power. When an ally dies, your strongest ally gets +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_clan_banner",
+   "name": "Clan Banner",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Summon a Clan Whelp.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:clan_whelp"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_lance_drill",
+   "name": "Lance Drill",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it Challenger.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_brood_warmth",
+   "name": "Brood Warmth",
+   "rarity": "rare",
+   "text": "Elite power. When an ally dies, summon a Drake Egg.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:drake_egg"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_nest_guard",
+   "name": "Nest Guard",
+   "rarity": "common",
+   "text": "Elite power. When an ally blocks, it gets +0|+2 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_riders_whistle",
+   "name": "Rider's Whistle",
+   "rarity": "common",
+   "text": "Elite power. Round Start: Your strongest ally gets +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_smoke_riders",
+   "name": "Out of the Smoke",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally strikes the enemy Nexus, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_moot_champions",
+   "name": "Clan Pride",
+   "rarity": "epic",
+   "text": "Elite power. When you summon an ally, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_bounce_back",
+   "name": "Bounce Back",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Grant your weakest ally Leap.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "beyond:leap",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_balloon_bouquet",
+   "name": "Balloon Bouquet",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Summon a Balloon of your weakest ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "balloon",
+       "target": "weakest_ally"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_fire_swallow",
+   "name": "Fire Swallow",
+   "rarity": "rare",
+   "text": "Miniboss power. When your opponent casts a spell, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "spell"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_bad_fortune",
+   "name": "Bad Fortune",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Your strongest ally gets +1|+1. The strongest enemy gets -1|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_knife_wheel",
+   "name": "Knife Wheel",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Deal 1 to a random enemy twice.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "repeat",
+       "times": 2,
+       "effects": [
+        {
+         "op": "damage",
+         "target": "random_enemy",
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_feeding_time",
+   "name": "Feeding Time",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Your strongest ally gets +1|+0 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_house_lights",
+   "name": "House Lights",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Your ally in the middle gets +2|+2 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "centre_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_curtain_call",
+   "name": "Curtain Call",
+   "rarity": "rare",
+   "text": "Elite power. When an ally dies, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_roar_of_the_crowd",
+   "name": "Roar of the Crowd",
+   "rarity": "rare",
+   "text": "Elite power. When an ally kills a unit, it gets +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_warm_up_act",
+   "name": "Warm-Up Act",
+   "rarity": "common",
+   "text": "Elite power. Round Start: Your weakest ally gets +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_free_popcorn",
+   "name": "Free Popcorn",
+   "rarity": "common",
+   "text": "Elite power. Round End: Heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_fire_eaters",
+   "name": "Breathe Fire",
+   "rarity": "rare",
+   "text": "Enemy power. When you cast a spell, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_clockwork_band",
+   "name": "Wind Them Up",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Summon a Wind-up Toy. Your allies get +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:windup_toy"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_nitro_boost",
+   "name": "Nitro Boost",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Grant your strongest ally Overclock.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:overclock",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_fan_club",
+   "name": "Fan Club",
+   "rarity": "rare",
+   "text": "Miniboss power. When you summon an ally, it gets +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_patient_zero",
+   "name": "Patient Zero",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Give the strongest enemy Virus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_product_launch",
+   "name": "Product Launch",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Summon a Courier Bot Mk I.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:courier_bot_1"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_going_viral",
+   "name": "Going Viral",
+   "rarity": "rare",
+   "text": "Miniboss power. When you play a card, your weakest ally gets +1|+0.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_no_brakes",
+   "name": "No Brakes",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Hack the strongest enemy. It can't block this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_sentry_grid",
+   "name": "Sentry Grid",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Grant your weakest ally Sentry.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "beyond:sentry",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_chrome_rush",
+   "name": "Chrome Rush",
+   "rarity": "rare",
+   "text": "Elite power. When you summon an ally, grant it Overclock.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:overclock",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_firewall",
+   "name": "Firewall",
+   "rarity": "rare",
+   "text": "Elite power. When your opponent casts a spell, your weakest ally gets +1|+1.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "spell"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_lookout",
+   "name": "Lookout",
+   "rarity": "common",
+   "text": "Elite power. Round Start: Your weakest ally gets +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_quick_fix",
+   "name": "Quick Fix",
+   "rarity": "common",
+   "text": "Elite power. Round End: Heal your allies 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_rooftop_snipers",
+   "name": "Red Dot",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally kills a unit, deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_rogue_mainframe",
+   "name": "Hostile Takeover",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Gain 1 spell mana. Give the weakest enemy Virus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_storm_stride",
+   "name": "Storm Stride",
+   "rarity": "rare",
+   "text": "Miniboss power. When an ally attacks, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_growing_up",
+   "name": "Growing Up",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Your weakest ally gets +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_split_the_stone",
+   "name": "Split the Stone",
+   "rarity": "rare",
+   "text": "Miniboss power. When an ally dies, summon a Stone Shard.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_unfinished_colossus",
+   "name": "Unfinished Colossus",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Your strongest ally gets +1|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_hurl_the_mountain",
+   "name": "Hurl the Mountain",
+   "rarity": "rare",
+   "text": "Miniboss power. Round Start: Deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:miniboss_volcanic_roar",
+   "name": "Volcanic Roar",
+   "rarity": "rare",
+   "text": "Miniboss power. When you summon an ally, your allies get +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_footfall_drums",
+   "name": "Footfall Drums",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Grant your strongest ally Footfall.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:footfall",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_sleeping_hills",
+   "name": "Sleeping Hills",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Summon a Stone Shard. Your allies get +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_herd_charge",
+   "name": "Herd Charge",
+   "rarity": "rare",
+   "text": "Elite power. When an ally attacks, it gets +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_hill_shepherd",
+   "name": "Hill Shepherd",
+   "rarity": "common",
+   "text": "Elite power. Round Start: Your weakest ally gets +0|+2 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:elite_rolling_stones",
+   "name": "Rolling Stones",
+   "rarity": "common",
+   "text": "Elite power. When an ally dies, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_thunder_herders",
+   "name": "Storm Goats",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Your strongest ally gets Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:foe_quarry_giants",
+   "name": "Stone Skin",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Your allies get +0|+2. Your strongest ally gets Tough.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_mother_of_broods",
+   "name": "Mother of Broods",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Your strongest ally gets +1|+0. At half health: Summon a Drake Egg and two Ember Whelps.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:drake_egg"
+      },
+      {
+       "op": "summon",
+       "card": "beyond:ember_whelp",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_voice_of_the_moot",
+   "name": "Voice of the Moot",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Your strongest ally gets +1|+1 and Breath. At half health: Summon two Clan Drakes. At a quarter health: Deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:breath",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:clan_drake",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": {
+        "div": [
+         {
+          "nexus_max": "own"
+         },
+         4
+        ]
+       }
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_open_the_cages",
+   "name": "Open the Cages",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Your strongest ally gets +1|+1. At half health: Summon a Laughing Hyena. Heal 3 Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:laughing_hyena"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_endless_lullaby",
+   "name": "The Endless Lullaby",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Your allies get +0|+1. At half health: Put the strongest enemy to Sleep. At a quarter health: Put every enemy to Sleep.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:asleep",
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_enemies",
+       "keyword": "beyond:asleep",
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "all_enemies"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": {
+        "div": [
+         {
+          "nexus_max": "own"
+         },
+         4
+        ]
+       }
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_fixers_cut",
+   "name": "The Fixer's Cut",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Your weakest ally gets +1|+1. At half health: Summon a Guard Unit Mk I and a Scout Drone.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:guard_unit_1"
+      },
+      {
+       "op": "summon",
+       "card": "beyond:scout_drone"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_every_copy_at_once",
+   "name": "Every Copy at Once",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Summon a Sync Node. At half health: Allies get +1|+1 and SpellShield. At a quarter health: Summon a Mega Mech.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:sync_node"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "spellshield",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:mega_mech"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": {
+        "div": [
+         {
+          "nexus_max": "own"
+         },
+         4
+        ]
+       }
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_herd_lords_charge",
+   "name": "Herd-Lord's Charge",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Your strongest ally gets +1|+0 and Overwhelm. At half health: Summon two Titan Foals.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:titan_foal",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:boss_spine_awakens",
+   "name": "The Spine Awakens",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Summon a Titan Foal. Your strongest ally gets +1|+1. At half health: Summon a Spine Titan. At a quarter health: Deal 2 to all enemies. Allies get +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:titan_foal"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:spine_titan"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": {
+        "div": [
+         {
+          "nexus_max": "own"
+         },
+         4
+        ]
+       }
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "beyond:nightmare_moot_fires",
+   "name": "Nightmare: Moot Fires",
+   "rarity": "legendary",
+   "text": "Nightmare. Round Start from round 5: Deal 1 to the weakest enemy.",
+   "weight": 0,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:nightmare_show_goes_on",
+   "name": "Nightmare: The Show Goes On",
+   "rarity": "legendary",
+   "text": "Nightmare. When an ally dies, your weakest ally gets +1|+1.",
+   "weight": 0,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:nightmare_total_control",
+   "name": "Nightmare: Total Control",
+   "rarity": "legendary",
+   "text": "Nightmare. Round Start: Your allies get +1|+0 this round.",
+   "weight": 0,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:nightmare_ground_shakes",
+   "name": "Nightmare: The Ground Shakes",
+   "rarity": "legendary",
+   "text": "Nightmare. When you summon an ally, it gets +0|+2.",
+   "weight": 0,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

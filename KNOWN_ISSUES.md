@@ -520,3 +520,11 @@
   intent (Thomas: "silly powerful"); sim numbers will follow in a later balance pass, never a nerf.
 - A treasure carried into a run is a normal deck card in battle: the enemy can still answer it (kill, silence).
 - Old saves keep their Treasury list; those treasures now show in the Vault at level 1.
+
+
+## Set adventures 2 (2026-12-07)
+- Nightmare: When the Mountains Walk is the easiest of the four new Nightmares in sims (58% of max-star bots win; the
+  others 39-51%): max-star runs that pass its first two mid-bosses rarely lose later. More Nexus, a stronger final boss
+  and a later omen hardly moved it; raise its early mid-boss powers if players find it easy.
+- The 3-star set adventures keep their own enemies (no rolled foes), so the sets' new and old foes appear only in the
+  6-star adventures and the Nightmares.

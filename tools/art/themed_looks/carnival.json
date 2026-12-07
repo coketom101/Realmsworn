@@ -342,6 +342,22 @@
     "foe_midway_strongmen": "an emblem of ring the bell, surging with menacing power, an enemy war sigil, sinister and menacing",
     "foe_knife_wheel_act": "an emblem of thirteen blades, a bolt of hostile magic striking out, an enemy war sigil, sinister and menacing",
     "foe_ringmasters_troupe": "an emblem of centre ring, surging with menacing power, an enemy war sigil, sinister and menacing",
-    "foe_sleepless_calliope": "an emblem of last lullaby, a hostile sigil hovering above, an enemy war sigil, sinister and menacing"
+    "foe_sleepless_calliope": "an emblem of last lullaby, a hostile sigil hovering above, an enemy war sigil, sinister and menacing",
+    "miniboss_bounce_back": "a tiny acrobat bouncing high off a drum, an enemy emblem, sinister and menacing",
+    "miniboss_balloon_bouquet": "a bunch of grinning paper balloons on strings, an enemy emblem, sinister and menacing",
+    "miniboss_fire_swallow": "a sword of fire sliding into a fire-eater's open mouth, an enemy emblem, sinister and menacing",
+    "miniboss_bad_fortune": "a tarot card of a falling tower held in gloved fingers, an enemy emblem, sinister and menacing",
+    "miniboss_knife_wheel": "a spinning target wheel with knives stuck in it, an enemy emblem, sinister and menacing",
+    "miniboss_feeding_time": "a meat bone tossed into an open cage with glowing eyes, an enemy emblem, sinister and menacing",
+    "elite_house_lights": "a spotlight beam on an empty circus ring, an enemy emblem, sinister and menacing",
+    "elite_curtain_call": "red velvet curtains closing over a dark stage, an enemy emblem, sinister and menacing",
+    "elite_roar_of_the_crowd": "a sea of shadowy hands cheering from circus stands, an enemy emblem, sinister and menacing",
+    "foe_fire_eaters": "a burning torch and a bottle of lamp oil, an enemy emblem, sinister and menacing",
+    "foe_clockwork_band": "a tin soldier drummer with a wind-up key, an enemy emblem, sinister and menacing",
+    "boss_open_the_cages": "a ring of keys hanging from an open menagerie cage, an enemy emblem, sinister and menacing",
+    "boss_endless_lullaby": "a steam organ's pipes breathing pale sleeping smoke under a crescent moon, an enemy emblem, sinister and menacing",
+    "elite_warm_up_act": "a juggler's clubs spinning in a warm spotlight, an enemy emblem, sinister and menacing",
+    "elite_free_popcorn": "a striped paper bag overflowing with popcorn, an enemy emblem, sinister and menacing",
+    "nightmare_show_goes_on": "a tattered circus poster peeling under a red bulb, an enemy emblem, sinister and menacing"
   }
 }

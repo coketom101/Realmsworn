@@ -312,6 +312,22 @@
   "foe_drone_swarm_foe": "an emblem of air support, figures stepping out of a dark circle, an enemy war sigil, sinister and menacing",
   "foe_black_ice_daemon": "an emblem of feedback loop, a bolt of hostile magic striking out, an enemy war sigil, sinister and menacing",
   "power_night_market": "a crowded night market stall glowing with cyber-implants for sale under paper lanterns",
-  "power_rain_city_runner": "boot prints splashing across a wet neon rooftop, a figure leaping the gap"
+  "power_rain_city_runner": "boot prints splashing across a wet neon rooftop, a figure leaping the gap",
+  "miniboss_nitro_boost": "a glowing blue nitro canister strapped to a street bike exhaust, an enemy emblem, sinister and menacing",
+  "miniboss_fan_club": "glow sticks waving in a crowd under a hologram idol, an enemy emblem, sinister and menacing",
+  "miniboss_patient_zero": "a glitching green virus symbol on a cracked screen, an enemy emblem, sinister and menacing",
+  "miniboss_product_launch": "a small delivery robot rolling out of a shipping crate, an enemy emblem, sinister and menacing",
+  "miniboss_going_viral": "a phone screen exploding with heart icons and view counters, an enemy emblem, sinister and menacing",
+  "miniboss_no_brakes": "a getaway car's headlights tearing through rain, an enemy emblem, sinister and menacing",
+  "elite_sentry_grid": "a grid of glowing red security camera eyes on a dark wall, an enemy emblem, sinister and menacing",
+  "elite_chrome_rush": "a chrome cybernetic arm crackling with overcharge, an enemy emblem, sinister and menacing",
+  "elite_firewall": "a wall of burning hexagon code, an enemy emblem, sinister and menacing",
+  "foe_rooftop_snipers": "a red laser dot on a rain-soaked wall, an enemy emblem, sinister and menacing",
+  "foe_rogue_mainframe": "a red mechanical eye in a server tower, an enemy emblem, sinister and menacing",
+  "boss_fixers_cut": "a stack of credit chips and a silenced pistol on a table, an enemy emblem, sinister and menacing",
+  "boss_every_copy_at_once": "a row of identical android faces fading into one, an enemy emblem, sinister and menacing",
+  "elite_lookout": "a neon-lit periscope camera on a rainy rooftop, an enemy emblem, sinister and menacing",
+  "elite_quick_fix": "a roll of glowing repair tape and a soldering iron, an enemy emblem, sinister and menacing",
+  "nightmare_total_control": "a red glitching eye on every screen of a monitor wall, an enemy emblem, sinister and menacing"
  }
 }

@@ -225,14 +225,14 @@ ch.deck = {E + "benedikt": 2, E + "hand_down_the_relic": 2, E + "lightforged_mac
            E + "abbey_squire": 2, E + "temper_the_blade": 2}
 ch.reward_cards = [E + "lightforge_abbey", E + "armourer_of_the_order", E + "heirloom_blade"]
 ch.stars = {
-    1: S("Old Iron", "Game Start: Add 1 pass toward my level-up. When you equip an ally, grant it +1|+0.",
-         gs(ctr("equipment_passed", 1)), ab("ally_equipped", perm("event_unit", 1, 0))),
+    1: S("Old Iron", "Game Start: Add 1 pass toward my level-up. When you equip an ally, grant it +1|+1.",
+         gs(ctr("equipment_passed", 1)), ab("ally_equipped", perm("event_unit", 1, 1))),
     2: S("Abbey Stores", "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand.",
          gs(gem(), create(E + "lightforged_mace"))),
-    3: S("Old Iron III", "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +1|+1.",
-         gs(ctr("equipment_passed", 2)), ab("ally_equipped", perm("event_unit", 1, 1))),
-    4: S("Every Blade an Heirloom", "When you equip an ally, grant it Reliquary.",
-         ab("ally_equipped", grant("event_unit", RQ))),
+    3: S("Old Iron III", "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +2|+2.",
+         gs(ctr("equipment_passed", 2)), ab("ally_equipped", perm("event_unit", 2, 2))),
+    4: S("Every Blade an Heirloom", "When you equip an ally, grant it Reliquary and grant your allies +1|+0.",
+         ab("ally_equipped", grant("event_unit", RQ), perm("all_allies", 1, 0))),
     5: S("Templars of the Forge", "Your Templars have Reliquary.",
          ab("ally_summoned", grant("event_unit", RQ), cond=sub_is("templar"))),
     6: S("Relics of the Saints", "Round Start: Grant your equipped allies +1|+1 and Barrier this round.",

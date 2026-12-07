@@ -238,6 +238,16 @@
             ]
           },
           "text": "Your Looking-Glass Lancers start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:looking_glass_lancer",
+              "expansion1:looking_glass_lancer"
+            ]
+          },
+          "text": "Add 2 Looking-Glass Lancers to the starting deck"
         }
       ],
       "synergies": [

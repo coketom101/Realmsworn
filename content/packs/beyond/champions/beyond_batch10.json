@@ -358,6 +358,16 @@
             ]
           },
           "text": "Your Loop Knights start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "beyond:loop_knight",
+              "beyond:loop_knight"
+            ]
+          },
+          "text": "Add 2 Loop Knights to the starting deck"
         }
       ],
       "synergies": [

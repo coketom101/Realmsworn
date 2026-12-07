@@ -1362,11 +1362,11 @@
           ]
         }
       ],
-      "text": "Round Start: Frostbite the strongest enemy. Level up: 2 allied countdowns end.",
+      "text": "Round Start: Frostbite the strongest enemy. Level up: 1 allied countdowns end.",
       "champion": true,
       "level_up": {
         "counter": "countdowns_completed",
-        "at_least": 2,
+        "at_least": 1,
         "into": "base:ysolde_2"
       },
       "art": {
@@ -1401,7 +1401,7 @@
           ]
         }
       ],
-      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1. Level up: 4 allied countdowns end.",
+      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1. Level up: 3 allied countdowns end.",
       "champion": true,
       "token": true,
       "art": {
@@ -1410,7 +1410,7 @@
       },
       "level_up": {
         "counter": "countdowns_completed",
-        "at_least": 4,
+        "at_least": 3,
         "into": "base:ysolde_3"
       },
       "subtypes": [
@@ -2825,11 +2825,11 @@
           ]
         }
       ],
-      "text": "Round Start: Summon a Legion Soldier. Level up: 5 allies have died.",
+      "text": "Round Start: Summon a Legion Soldier. Level up: 3 allies have died.",
       "champion": true,
       "level_up": {
         "counter": "allies_died",
-        "at_least": 5,
+        "at_least": 3,
         "into": "base:sorvane_2"
       },
       "art": {
@@ -2880,7 +2880,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Legion Soldiers. When an allied Soldier dies, grant your champions +1|+0. Level up: 12 allies have died.",
+      "text": "Round Start: Summon 2 Legion Soldiers. When an allied Soldier dies, grant your champions +1|+0. Level up: 8 allies have died.",
       "champion": true,
       "token": true,
       "art": {
@@ -2889,7 +2889,7 @@
       },
       "level_up": {
         "counter": "allies_died",
-        "at_least": 12,
+        "at_least": 8,
         "into": "base:sorvane_3"
       },
       "subtypes": [
@@ -4625,11 +4625,11 @@
           ]
         }
       ],
-      "text": "When an ally blocks, grant it +0|+1 this round. Level up: your allies have blocked 3 times.",
+      "text": "When an ally blocks, grant it +0|+1 this round. Level up: your allies have blocked 2 times.",
       "champion": true,
       "level_up": {
         "counter": "blocks",
-        "at_least": 3,
+        "at_least": 2,
         "into": "base:rhoswen_2"
       },
       "art": {
@@ -4676,7 +4676,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me Deathless. Blocking allies get +1|+1 this round. Level up: 7 ally blocks (Dawnwarden) or, at 3 stars, 5 allies survive damage (Lantern Saint).",
+      "text": "Round Start: Grant me Deathless. Blocking allies get +1|+1 this round. Level up: 5 ally blocks (Dawnwarden) or, at 3 stars, 5 allies survive damage (Lantern Saint).",
       "champion": true,
       "token": true,
       "art": {
@@ -4688,7 +4688,7 @@
           "id": "dawnwarden",
           "name": "Dawnwarden",
           "counter": "blocks",
-          "at_least": 7,
+          "at_least": 5,
           "into": "base:rhoswen_dawn",
           "text": "Blockers grow and the line heals each Round End."
         },

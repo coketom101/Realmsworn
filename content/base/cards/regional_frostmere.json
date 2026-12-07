@@ -176,8 +176,8 @@
    "name": "Cairn-Keeper",
    "type": "unit",
    "cost": 3,
-   "power": 2,
-   "health": 4,
+   "power": 3,
+   "health": 5,
    "keywords": [
     "deathless"
    ],

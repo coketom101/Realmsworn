@@ -614,6 +614,16 @@
             ]
           },
           "text": "Your Mirror Lake Guards start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:mirror_lake_guard",
+              "expansion1:mirror_lake_guard"
+            ]
+          },
+          "text": "Add 2 Mirror Lake Guards to the starting deck"
         }
       ],
       "synergies": [

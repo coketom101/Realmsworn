@@ -114,6 +114,16 @@
             ]
           },
           "text": "Your Anchor Lines start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:anchor_line",
+              "expansion1:anchor_line"
+            ]
+          },
+          "text": "Add 2 Anchor Lines to the starting deck"
         }
       ],
       "synergies": [

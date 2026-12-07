@@ -1681,7 +1681,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 1 Molt toward my level-up. When you summon a drake costing 5 or more, grant it +1|+1.",
+      "text": "Game Start: Add 1 Molt toward my level-up. When you summon a drake, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1708,15 +1708,6 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
-            },
-            {
-              "type": "compare",
-              "left": {
-                "stat": "cost",
-                "of": "event_unit"
-              },
-              "op": ">=",
-              "right": 5
             }
           ]
         }
@@ -1751,7 +1742,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 2 Molts toward my level-up. When you summon a drake costing 5 or more, grant it +2|+2.",
+      "text": "Game Start: Add 2 Molts toward my level-up. When you summon a drake, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1778,15 +1769,6 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
-            },
-            {
-              "type": "compare",
-              "left": {
-                "stat": "cost",
-                "of": "event_unit"
-              },
-              "op": ">=",
-              "right": 5
             }
           ]
         }
@@ -1845,7 +1827,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Round Start: Summon a drake costing 4 or less from your deck.",
+      "text": "Round Start: Summon a drake costing 4 or less from your deck, or a Shedding Drake once your deck is down to 4 cards.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1854,6 +1836,35 @@
               "op": "recruit",
               "max_cost": 4,
               "subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": ">",
+              "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:shedding_drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 4
             }
           ]
         }

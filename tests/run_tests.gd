@@ -6181,11 +6181,11 @@ func test_garrow_grows_while_alone():
 	var gm = make_game()
 	var garrow = put(gm, 0, "base:garrow")
 	end_round(gm)
-	check(gm.power_of(garrow) == 5 and gm.health_of(garrow) == 7, "alone at Round Start: +1|+1")
+	check(gm.power_of(garrow) == 6 and gm.health_of(garrow) == 8, "alone at Round Start: +1|+1")
 	check(gm.players[0]["counters"].get("vigil", 0) == 1, "1 Vigil")
 	var mate = put(gm, 0, "base:recruit")
 	end_round(gm)
-	check(gm.power_of(garrow) == 5 and gm.players[0]["counters"].get("vigil", 0) == 1, "not alone: nothing")
+	check(gm.power_of(garrow) == 6 and gm.players[0]["counters"].get("vigil", 0) == 1, "not alone: nothing")
 	gm.players[0]["board"].erase(mate)
 	gm.players[0]["counters"]["vigil"] = 2
 	end_round(gm)
@@ -6202,10 +6202,10 @@ func test_garrow_grows_while_alone():
 	g2.players[0]["hand"] = ["base:cairn_oath"]
 	g2.priority = 0
 	play_on(g2, other["uid"])
-	check(g2.power_of(lone) == 6 and g2.power_of(other) == 4, "both +2 this round")
+	check(g2.power_of(lone) == 7 and g2.power_of(other) == 4, "both +2 this round")
 	g2.players[0]["board"].erase(other)
 	end_round(g2)
-	check(g2.power_of(lone) == 7, "the lone one keeps it (+2, then +1 at Round Start): " + str(g2.power_of(lone)))
+	check(g2.power_of(lone) == 8, "the lone one keeps it (+2, then +1 at Round Start): " + str(g2.power_of(lone)))
 	# Pass Collapse: 3 with no other ally, 2 with company
 	var g3 = make_game()
 	var foe = put(g3, 1, "base:troll")

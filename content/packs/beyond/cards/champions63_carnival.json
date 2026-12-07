@@ -27,8 +27,8 @@
       "name": "Moxie Puffwright",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "champion": true,
       "keywords": [
         "beyond:pop"
@@ -62,8 +62,8 @@
       "name": "Moxie, Queen of Strings",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -119,8 +119,8 @@
       "name": "Moxie, the Thousand Strings",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -191,8 +191,8 @@
       "name": "Squeaky Twister",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "beyond:pop"
       ],
@@ -298,8 +298,8 @@
       "name": "Ribbon Juggler",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "beyond:pop"
       ],
@@ -4176,10 +4176,10 @@
         "beyond:leap",
         "scout"
       ],
-      "text": "Level up: Your allies have Leapt 4 times.",
+      "text": "Level up: Your allies have Leapt 3 times.",
       "level_up": {
         "counter": "leaps",
-        "at_least": 4,
+        "at_least": 3,
         "into": "beyond:tilda_2"
       },
       "subtypes": [
@@ -4231,10 +4231,10 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: Your allies have Leapt 12 times.",
+      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: Your allies have Leapt 8 times.",
       "level_up": {
         "counter": "leaps",
-        "at_least": 12,
+        "at_least": 8,
         "into": "beyond:tilda_3"
       },
       "subtypes": [

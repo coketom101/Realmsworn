@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana.",
+      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -29,6 +29,13 @@
             {
               "op": "refill_mana",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
@@ -63,7 +70,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+0 this round.",
+      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -90,8 +97,8 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
-              "duration": "round"
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -142,7 +149,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Your \"when you play a Knot\" effects go off twice.",
+      "text": "Your \"when you play a Knot\" effects go off twice. When you play a Knot, shuffle a Netmender into your deck.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -151,6 +158,15 @@
               "op": "echo",
               "trigger": "knot_played",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:netmender"
             }
           ]
         }
@@ -162,7 +178,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Game Start: Create a Courtier of Smoke in hand and add 1 Ruse. When one of your Masks shatters, grant the real unit +1|+0.",
+      "text": "Game Start: Create a Courtier of Smoke in hand and add 1 Ruse. When one of your Masks shatters, grant the real unit +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -185,7 +201,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -221,7 +237,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Game Start: Create a Courtier of Smoke in hand and add 2 Ruses. When one of your Masks shatters, grant the real unit +1|+1.",
+      "text": "Game Start: Create a Courtier of Smoke in hand and add 2 Ruses. When one of your Masks shatters, grant the real unit +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,8 +259,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -257,7 +273,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Your Masks have Elusive.",
+      "text": "Your Masks have Elusive. Round Start: Your weakest ally summons a Mask of itself.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -273,6 +289,26 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "mask"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "weakest_ally",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

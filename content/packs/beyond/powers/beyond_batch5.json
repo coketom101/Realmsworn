@@ -172,7 +172,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Count 1 toward my level-up. When an ally refuses to die, grant it +1|+1.",
+      "text": "Game Start: Count 1 toward my level-up. When an ally refuses to die, grant it +2|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -190,7 +190,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 1,
               "duration": "permanent"
             }
@@ -227,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Count 2 toward my level-up. When an ally refuses to die, grant it +1|+2 and Tough.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally refuses to die, grant it +2|+3 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -245,8 +245,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -265,7 +265,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, heal it fully.",
+      "text": "When an ally refuses to die, heal it fully and grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -274,6 +274,13 @@
               "op": "heal",
               "target": "event_unit",
               "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -307,7 +314,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When a champion of yours refuses to die, it gets +1|+1 and Deathless again.",
+      "text": "When an ally refuses to die, it gets +1|+1. Your champions get Deathless again.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -318,7 +325,12 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
             {
               "op": "grant_keyword",
               "target": "event_unit",

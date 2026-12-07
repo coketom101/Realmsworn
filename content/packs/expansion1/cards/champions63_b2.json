@@ -2778,8 +2778,8 @@
       "name": "Sigrun Ice-Reader",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:augury"
@@ -2838,8 +2838,8 @@
       "name": "Sigrun, Reader of Ice",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2920,8 +2920,8 @@
       "name": "Sigrun, Who Sees the Thaw",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2988,8 +2988,8 @@
       "name": "Lake Watcher",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "expansion1:augury"
       ],
@@ -3034,8 +3034,8 @@
       "name": "Ice-Reader Novice",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:augury"
       ],
@@ -3086,8 +3086,8 @@
       "name": "Mirror Lake Guard",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "expansion1:augury"
       ],
@@ -3402,8 +3402,8 @@
       "name": "Ice Fisher",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",

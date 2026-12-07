@@ -234,6 +234,16 @@
             ]
           },
           "text": "Your Candle Widows start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "beyond:spirit_medium",
+              "beyond:spirit_medium"
+            ]
+          },
+          "text": "Add 2 Spirit Mediums to the starting deck"
         }
       ],
       "synergies": [

@@ -192,7 +192,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your champions +1|+0 this round.",
+      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your allies +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -214,7 +214,7 @@
             },
             {
               "op": "buff",
-              "target": "ally_champions",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
               "duration": "round"

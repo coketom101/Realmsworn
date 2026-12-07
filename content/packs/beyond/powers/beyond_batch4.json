@@ -202,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Count 1 toward my level-up. When you summon an Ephemeral ally, grant it +1|+1.",
+      "text": "Game Start: Count 1 toward my level-up. When you summon an Ephemeral ally, grant it +2|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -220,7 +220,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 1,
               "duration": "permanent"
             }
@@ -263,7 +263,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it +2|+1.",
+      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it +3|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -281,8 +281,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -337,7 +337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Madame carries Spirit Locket (+1|+1, SpellShield). When a Phantom ally dies, deal 1 to the enemy Nexus.",
+      "text": "Madame carries Spirit Locket (+1|+1, SpellShield). When a Phantom ally dies, deal 1 to the enemy Nexus and grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -346,6 +346,13 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -472,7 +479,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +2|+2.",
+      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -490,8 +497,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -530,14 +537,14 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Dr. carries Surgeon's Needle (+1|+1, Tough). When a Construct ally dies, grant your champions +1|+0.",
+      "text": "Dr. carries Surgeon's Needle (+1|+1, Tough). When a Construct ally dies, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "ally_champions",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
               "duration": "permanent"

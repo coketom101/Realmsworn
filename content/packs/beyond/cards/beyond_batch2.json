@@ -530,8 +530,8 @@
       "name": "Tomoe Shirasagi",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "beyond:duel"
       ],
@@ -580,8 +580,8 @@
       "name": "Tomoe, White Crane Ascending",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [
         "beyond:duel",
         "challenger"
@@ -637,8 +637,8 @@
       "name": "Tomoe, the Thousand Duels",
       "type": "unit",
       "cost": 4,
-      "power": 8,
-      "health": 9,
+      "power": 9,
+      "health": 10,
       "keywords": [
         "beyond:duel",
         "challenger"
@@ -687,8 +687,8 @@
       "name": "First-Year Pawn",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "beyond:promote"
       ],
@@ -706,8 +706,8 @@
       "name": "Lance Runner",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "beyond:promote",
         "quick_attack"
@@ -851,8 +851,8 @@
       "name": "Rin Kagehara",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "beyond:promote",
         "elusive"
@@ -890,8 +890,8 @@
       "name": "Rin, Three Moves Ahead",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "beyond:promote",
         "elusive"
@@ -930,8 +930,8 @@
       "name": "Rin, Queen of the Board",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "keywords": [
         "beyond:promote",
         "elusive"

@@ -879,8 +879,8 @@
    "name": "Grenna Splitstone",
    "type": "unit",
    "cost": 3,
-   "power": 3,
-   "health": 4,
+   "power": 4,
+   "health": 5,
    "keywords": [
     "beyond:splinter"
    ],
@@ -904,7 +904,7 @@
      ]
     }
    ],
-   "text": "When an ally with Splinter dies, grant me +1|+1. Level up: 4 allies have Splintered.",
+   "text": "When an ally with Splinter dies, grant me +1|+1. Level up: 3 allies have Splintered.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -917,7 +917,7 @@
    "champion": true,
    "level_up": {
     "counter": "splinters",
-    "at_least": 4,
+    "at_least": 3,
     "into": "beyond:grenna_2"
    }
   },
@@ -926,8 +926,8 @@
    "name": "Grenna, the Breaking Stone",
    "type": "unit",
    "cost": 3,
-   "power": 5,
-   "health": 5,
+   "power": 6,
+   "health": 6,
    "keywords": [
     "beyond:splinter",
     "tough"
@@ -952,7 +952,7 @@
      ]
     }
    ],
-   "text": "When an ally with Splinter dies, grant your allies +1|+0 this round. Level up: 12 allies have Splintered.",
+   "text": "When an ally with Splinter dies, grant your allies +1|+0 this round. Level up: 8 allies have Splintered.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -966,7 +966,7 @@
    "champion": true,
    "level_up": {
     "counter": "splinters",
-    "at_least": 12,
+    "at_least": 8,
     "into": "beyond:grenna_3"
    }
   },
@@ -975,8 +975,8 @@
    "name": "Grenna, the Shattered Colossus",
    "type": "unit",
    "cost": 3,
-   "power": 6,
-   "health": 7,
+   "power": 7,
+   "health": 8,
    "keywords": [
     "beyond:splinter",
     "tough"
@@ -2212,7 +2212,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your allies with Trample +2|+0 this round. Level up: you've Trampled the enemy Nexus 3 times.",
+   "text": "When I attack: Grant your allies with Trample +2|+0 this round. Level up: you've Trampled the enemy Nexus 2 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2225,7 +2225,7 @@
    "champion": true,
    "level_up": {
     "counter": "tramples",
-    "at_least": 3,
+    "at_least": 2,
     "into": "beyond:brunhar_2"
    }
   },
@@ -2253,7 +2253,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your other allies Overwhelm this round. Level up: you've Trampled 8 times.",
+   "text": "When I attack: Grant your other allies Overwhelm this round. Level up: you've Trampled 5 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2267,7 +2267,7 @@
    "champion": true,
    "level_up": {
     "counter": "tramples",
-    "at_least": 8,
+    "at_least": 5,
     "into": "beyond:brunhar_3"
    }
   },

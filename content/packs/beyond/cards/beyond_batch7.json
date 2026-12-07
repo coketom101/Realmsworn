@@ -195,8 +195,8 @@
       "name": "Ul-Shen",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "keywords": [
         "beyond:study"
       ],
@@ -246,8 +246,8 @@
       "name": "Ul-Shen, Keeper of Specimens",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -301,8 +301,8 @@
       "name": "Ul-Shen, Who Knows All Things",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [],
       "abilities": [
         {

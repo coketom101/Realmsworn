@@ -720,8 +720,8 @@
       "name": "Null",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "astra_rev:unmake"
@@ -777,8 +777,8 @@
       "name": "Null, the Widening Dark",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -861,8 +861,8 @@
       "name": "Null, the Last Silence",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 8,
+      "power": 8,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -941,8 +941,8 @@
       "name": "Void Mote",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1004,8 +1004,8 @@
       "name": "Voidspawn",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1086,8 +1086,8 @@
       "name": "Hollow Star",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "keywords": [
         "astra_rev:unmake"
       ],
@@ -1236,8 +1236,8 @@
       "name": "Silence Acolyte",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1608,8 +1608,8 @@
       "name": "Orvanne",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "abilities": [
         {
@@ -1625,10 +1625,10 @@
           ]
         }
       ],
-      "text": "When an ally Recurs, grant it +1|+1. Level up: Allies have Recurred 4 times.",
+      "text": "When an ally Recurs, grant it +1|+1. Level up: Allies have Recurred 3 times.",
       "level_up": {
         "counter": "recurs",
-        "at_least": 4,
+        "at_least": 3,
         "into": "astra_rev:orvanne_2"
       },
       "subtypes": [
@@ -1644,8 +1644,8 @@
       "name": "Orvanne, Voice of Echoes",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "abilities": [
@@ -1674,10 +1674,10 @@
           }
         }
       ],
-      "text": "When an ally Recurs, grant it +1|+1 and draw 1 (once a round). Level up: Allies have Recurred 9 times.",
+      "text": "When an ally Recurs, grant it +1|+1 and draw 1 (once a round). Level up: Allies have Recurred 6 times.",
       "level_up": {
         "counter": "recurs",
-        "at_least": 9,
+        "at_least": 6,
         "into": "astra_rev:orvanne_3"
       },
       "subtypes": [
@@ -1693,8 +1693,8 @@
       "name": "Orvanne, the Echo Eternal",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1756,8 +1756,8 @@
       "name": "Echo Sentinel",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "astra_rev:recur"
       ],
@@ -1775,8 +1775,8 @@
       "name": "Returning Pilgrim",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 3,
+      "health": 2,
       "keywords": [
         "astra_rev:recur"
       ],
@@ -1809,8 +1809,8 @@
       "name": "Unending Choir",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "astra_rev:recur"
       ],
@@ -1900,8 +1900,8 @@
       "name": "Echo of the Vanguard",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "astra_rev:recur",
         "quick_attack"
@@ -1920,8 +1920,8 @@
       "name": "Twice-Fallen Giant",
       "type": "unit",
       "cost": 6,
-      "power": 7,
-      "health": 6,
+      "power": 8,
+      "health": 7,
       "keywords": [
         "astra_rev:recur"
       ],
@@ -1990,8 +1990,8 @@
       "name": "Echo Squire",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 1,
+      "power": 4,
+      "health": 2,
       "keywords": [
         "astra_rev:recur"
       ],

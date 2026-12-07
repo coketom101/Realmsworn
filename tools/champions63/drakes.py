@@ -1239,16 +1239,18 @@ ch.deck = {X + "vyrrith": 2, X + "the_long_molt": 2, X + "brittle_hatchling": 2,
            X + "carrion_whelp": 2, X + "cast_off_husk": 2}
 ch.reward_cards = [X + "skin_and_bone", X + "molting_grounds", X + "renewed_wyrm"]
 ch.stars = {
-    1: S("First Shed", "Game Start: Add 1 Molt toward my level-up. When you summon a drake costing 5 or more, grant it "
-         "+1|+1.", gs(ctr("molts")), ab("ally_summoned", perm("event_unit", 1, 1), cond=[IS_DRAKE, cmp(EV_COST, ">=", 5)])),
+    1: S("First Shed", "Game Start: Add 1 Molt toward my level-up. When you summon a drake, grant it +1|+1.",
+         gs(ctr("molts")), ab("ally_summoned", perm("event_unit", 1, 1), cond=[IS_DRAKE])),
     2: S("Old Skin", "Game Start: Gain 1 mana gem and create a Shed the Skin in hand.", gs(gem(), create(SHED))),
-    3: S("New Skin", "Game Start: Add 2 Molts toward my level-up. When you summon a drake costing 5 or more, grant it "
-         "+2|+2.", gs(ctr("molts", 2)), ab("ally_summoned", perm("event_unit", 2, 2), cond=[IS_DRAKE, cmp(EV_COST, ">=", 5)])),
+    3: S("New Skin", "Game Start: Add 2 Molts toward my level-up. When you summon a drake, grant it +2|+2.",
+         gs(ctr("molts", 2)), ab("ally_summoned", perm("event_unit", 2, 2), cond=[IS_DRAKE])),
     4: S("Twice-Shed", "Game Start: Your Last Breath effects go off twice for the rest of the battle.",
          gs(op("echo", trigger="on_death", amount=1))),
     5: S("Skin of the Clan", "Your drakes have Molt.", ab("ally_summoned", grant("event_unit", MOLT), cond=IS_DRAKE)),
-    6: S("The Endless Molt", "Round Start: Summon a drake costing 4 or less from your deck.",
-         rs(op("recruit", max_cost=4, subtype="drake"))),
+    6: S("The Endless Molt", "Round Start: Summon a drake costing 4 or less from your deck, or a Shedding Drake once your deck "
+                           "is down to 4 cards.",
+         rs(op("recruit", max_cost=4, subtype="drake"), cond=cmp(N("deck"), ">", 4)),
+         rs(summon(X + "shedding_drake"), cond=cmp(N("deck"), "<=", 4))),
 }
 ch.sig = ("Shed Crown", 1, 2, ["regeneration"])
 ch.relic = ("Shed-Skin Talisman", "When an allied drake dies, grant your champions +1|+1.",

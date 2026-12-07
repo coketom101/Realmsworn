@@ -482,13 +482,20 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, create another copy of it in your hand.",
+      "text": "When an ally with Rewind dies, create another copy of it in your hand and grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
               "op": "copy_to_hand"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -506,16 +513,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Tokiko carries Pocket Watch (+1|+1, SpellShield). When a Student ally dies, grant your champions +1|+1.",
+      "text": "Tokiko carries Pocket Watch (+1|+1, SpellShield). When a Student ally dies, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "ally_champions",
+              "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],
@@ -534,7 +541,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, deal 2 to the enemy Nexus and grant your allies +1|+0.",
+      "text": "When an ally with Rewind dies, deal 2 to the enemy Nexus and grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -548,7 +555,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],

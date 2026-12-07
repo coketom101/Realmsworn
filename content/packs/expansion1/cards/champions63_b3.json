@@ -680,10 +680,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem. Level up: 4 Golems.",
+      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem. Level up: 3 Golems.",
       "level_up": {
         "counter": "golems",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:hadda_2"
       },
       "subtypes": [
@@ -740,10 +740,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem and grant it +1|+0. Level up: 10 Golems.",
+      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem and grant it +1|+0. Level up: 7 Golems.",
       "level_up": {
         "counter": "golems",
-        "at_least": 10,
+        "at_least": 7,
         "into": "expansion1:hadda_3"
       },
       "subtypes": [
@@ -2343,8 +2343,8 @@
       "name": "Smelter Hulda",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:smelt"
@@ -2363,10 +2363,10 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0. Level up: Smelt 4 Ingots.",
+      "text": "When an enemy dies: Grant me +1|+0. Level up: Smelt 3 Ingots.",
       "level_up": {
         "counter": "ingots",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:hulda_2"
       },
       "subtypes": [
@@ -2383,8 +2383,8 @@
       "name": "Hulda, Mistress of Slag",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2413,10 +2413,10 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0. Round Start: Create an Ingot in hand. Level up: Smelt 10 Ingots.",
+      "text": "When an enemy dies: Grant me +1|+0. Round Start: Create an Ingot in hand. Level up: Smelt 7 Ingots.",
       "level_up": {
         "counter": "ingots",
-        "at_least": 10,
+        "at_least": 7,
         "into": "expansion1:hulda_3"
       },
       "subtypes": [
@@ -2433,8 +2433,8 @@
       "name": "Hulda, the Crucible",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2625,8 +2625,8 @@
       "name": "Slag Pit Worker",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2654,8 +2654,8 @@
       "name": "Ingot Hauler",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -2853,8 +2853,8 @@
       "name": "Smelting Apprentice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "enemy_dies",

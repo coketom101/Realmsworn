@@ -233,8 +233,8 @@
       "name": "Wenna Hushfoot",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "hushed",
         "elusive"
@@ -293,8 +293,8 @@
       "name": "Wenna, Thief of the Hoard",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "hushed",
         "elusive"
@@ -354,12 +354,12 @@
           ]
         }
       ],
-      "text": "When I level up: Din restarts at 10 after a wake. Round Start: At 12+ Din, Hushed allies +2|+0 this round. The Wyrm wakes on the enemy: draw 2. Level up: 3 enemy wakes.",
+      "text": "When I level up: Din restarts at 10 after a wake. Round Start: At 12+ Din, Hushed allies +2|+0 this round. The Wyrm wakes on the enemy: draw 2. Level up: 2 enemy wakes.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "wyrm_feasts",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:wenna_3"
       },
       "art": {
@@ -611,8 +611,8 @@
       "name": "Wenna, Wyrm-Rider",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "hushed",
         "elusive"

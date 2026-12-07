@@ -1660,8 +1660,8 @@
       "name": "Garrow, the Last Watch",
       "type": "unit",
       "cost": 3,
-      "power": 9,
-      "health": 10,
+      "power": 10,
+      "health": 11,
       "keywords": [
         "tough",
         "overwhelm"

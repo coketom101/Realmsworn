@@ -173,8 +173,8 @@
       "name": "Agathe Gloamwick",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -201,12 +201,12 @@
           ]
         }
       ],
-      "text": "Your Fickle units never leave you. When summoned: Summon two Bog Mites for the enemy. Units that cross over to you get +2|+2. Level up: 3 units cross over.",
+      "text": "Your Fickle units never leave you. When summoned: Summon two Bog Mites for the enemy. Units that cross over to you get +2|+2. Level up: 2 units cross over.",
       "champion": true,
       "fickle_anchor": true,
       "level_up": {
         "counter": "units_joined",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:agathe_2"
       },
       "art": {
@@ -222,8 +222,8 @@
       "name": "Agathe, Light Across the Fen",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -256,13 +256,13 @@
           ]
         }
       ],
-      "text": "Your Fickle units never leave you. Round Start: The weakest enemy gets Fickle; summon a Bog Mite for them. Units that cross over get +3|+3. Level up: 8 cross over.",
+      "text": "Your Fickle units never leave you. Round Start: The weakest enemy gets Fickle; summon a Bog Mite for them. Units that cross over get +3|+3. Level up: 4 cross over.",
       "champion": true,
       "token": true,
       "fickle_anchor": true,
       "level_up": {
         "counter": "units_joined",
-        "at_least": 8,
+        "at_least": 4,
         "into": "expansion1:agathe_3"
       },
       "art": {
@@ -409,8 +409,8 @@
       "name": "Dorrit Glasswright",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "reflect"
       ],
@@ -448,8 +448,8 @@
       "name": "Dorrit, Hall of Glass",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -493,8 +493,8 @@
       "name": "Agathe, Beacon of the Lost",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "keywords": [],
       "abilities": [
         {
@@ -562,8 +562,8 @@
       "name": "Dorrit, the Unbroken Pane",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "keywords": [],
       "abilities": [
         {

@@ -1861,10 +1861,10 @@
           ]
         }
       ],
-      "text": "When you summon another drake, grant it +1|+0. Level up: You've summoned 5 other drakes.",
+      "text": "When you summon another drake, grant it +1|+0. Level up: You've summoned 3 other drakes.",
       "level_up": {
         "counter": "drakes_summoned",
-        "at_least": 5,
+        "at_least": 3,
         "into": "beyond:rangva_2"
       },
       "subtypes": [
@@ -1929,10 +1929,10 @@
           ]
         }
       ],
-      "text": "When you summon another drake, grant it +1|+1. Round Start: Grant your drakes +1|+0. Level up: You've summoned 12 other drakes.",
+      "text": "When you summon another drake, grant it +1|+1. Round Start: Grant your drakes +1|+0. Level up: You've summoned 8 other drakes.",
       "level_up": {
         "counter": "drakes_summoned",
-        "at_least": 12,
+        "at_least": 8,
         "into": "beyond:rangva_3"
       },
       "subtypes": [
@@ -3097,8 +3097,8 @@
       "name": "Ysra Flamecaller",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "keywords": [
         "beyond:breath"
@@ -3116,10 +3116,10 @@
           ]
         }
       ],
-      "text": "When summoned: Grant your strongest other ally Breath. Level up: Breath has gone off 5 times.",
+      "text": "When summoned: Grant your strongest other ally Breath. Level up: Breath has gone off 3 times.",
       "level_up": {
         "counter": "breaths",
-        "at_least": 5,
+        "at_least": 3,
         "into": "beyond:ysra_2"
       },
       "subtypes": [
@@ -3135,8 +3135,8 @@
       "name": "Ysra, Voice of Fire",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -3155,10 +3155,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your strongest ally Breath. Level up: Breath has gone off 12 times.",
+      "text": "Round Start: Grant your strongest ally Breath. Level up: Breath has gone off 8 times.",
       "level_up": {
         "counter": "breaths",
-        "at_least": 12,
+        "at_least": 8,
         "into": "beyond:ysra_3"
       },
       "subtypes": [
@@ -3174,8 +3174,8 @@
       "name": "Ysra, the Firestorm",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -3265,8 +3265,8 @@
       "name": "Smoke Drake",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "beyond:breath"
       ],
@@ -3303,8 +3303,8 @@
       "name": "Pyre Drake",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "beyond:breath",
         "overwhelm"
@@ -4288,8 +4288,8 @@
       "name": "Durga Scale-Smith",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "beyond:scaled"
@@ -4308,10 +4308,10 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant it +1|+1. Level up: You've equipped allies 3 times.",
+      "text": "When you equip an ally, grant it +1|+1. Level up: You've equipped allies 2 times.",
       "level_up": {
         "counter": "allies_equipped",
-        "at_least": 3,
+        "at_least": 2,
         "into": "beyond:durga_2"
       },
       "subtypes": [
@@ -4327,8 +4327,8 @@
       "name": "Durga, Master of Scales",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -4357,10 +4357,10 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant it +1|+1. Round Start: Create a Drakescale Mail in hand. Level up: You've equipped allies 8 times.",
+      "text": "When you equip an ally, grant it +1|+1. Round Start: Create a Drakescale Mail in hand. Level up: You've equipped allies 5 times.",
       "level_up": {
         "counter": "allies_equipped",
-        "at_least": 8,
+        "at_least": 5,
         "into": "beyond:durga_3"
       },
       "subtypes": [
@@ -4376,8 +4376,8 @@
       "name": "Durga, Forge-Queen of the Clans",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -4851,10 +4851,10 @@
           ]
         }
       ],
-      "text": "Round End: Grant me +1|+1. Level up: Imprint has gone off 3 times.",
+      "text": "Round End: Grant me +1|+1. Level up: Imprint has gone off 2 times.",
       "level_up": {
         "counter": "imprints",
-        "at_least": 3,
+        "at_least": 2,
         "into": "beyond:pip_and_cinder_2"
       },
       "subtypes": [
@@ -4892,10 +4892,10 @@
           ]
         }
       ],
-      "text": "Round End: Grant me and your Imprint allies +1|+1. Level up: Imprint has gone off 7 times.",
+      "text": "Round End: Grant me and your Imprint allies +1|+1. Level up: Imprint has gone off 5 times.",
       "level_up": {
         "counter": "imprints",
-        "at_least": 7,
+        "at_least": 5,
         "into": "beyond:pip_and_cinder_3"
       },
       "subtypes": [
@@ -5426,8 +5426,8 @@
       "name": "Vyrrith",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "beyond:molt"
@@ -5471,8 +5471,8 @@
       "name": "Vyrrith, Twice-Shed",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -5518,8 +5518,8 @@
       "name": "Vyrrith, the Endless Molt",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -5561,8 +5561,8 @@
       "name": "Brittle Hatchling",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [
         "beyond:molt"
       ],

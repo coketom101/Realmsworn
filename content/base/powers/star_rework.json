@@ -2518,7 +2518,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Garrow carries Cairn Mantle (+2|+2, Regeneration). When your only ally attacks, deal 2 to the enemy Nexus.",
+      "text": "Garrow carries Cairn Mantle (+2|+2, Regeneration). When your only ally attacks, deal 2 to the enemy Nexus and 1 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2527,6 +2527,11 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ],
           "conditions": [

@@ -539,8 +539,8 @@
       "name": "Queen Nefrekka",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "deathless",
         "beyond:embalm"
@@ -578,8 +578,8 @@
       "name": "Nefrekka, Queen of the Wrapped",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "keywords": [
         "deathless",
         "beyond:embalm"
@@ -636,8 +636,8 @@
       "name": "Nefrekka, the Undying Dynasty",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 8,
+      "power": 8,
+      "health": 9,
       "keywords": [
         "deathless",
         "beyond:embalm"

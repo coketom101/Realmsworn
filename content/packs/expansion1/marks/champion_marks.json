@@ -422,6 +422,126 @@
    "text": "Only the strong march with Ulfra."
   },
   {
+   "id": "expansion1:mark_isveig",
+   "name": "Mark of the White Wolf",
+   "champion": "expansion1:champ_isveig",
+   "power": "expansion1:power_mark_isveig",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The wolves run ahead of the winter."
+  },
+  {
+   "id": "expansion1:mark_brynja",
+   "name": "Mark of the Skald",
+   "champion": "expansion1:champ_brynja",
+   "power": "expansion1:power_mark_brynja",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A song is a deed that happens twice."
+  },
+  {
+   "id": "expansion1:mark_tharald",
+   "name": "Mark of the Five",
+   "champion": "expansion1:champ_tharald",
+   "power": "expansion1:power_mark_tharald",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Ice, iron, ash, wolf and star."
+  },
+  {
+   "id": "expansion1:mark_ulla",
+   "name": "Mark of the Den",
+   "champion": "expansion1:champ_ulla",
+   "power": "expansion1:power_mark_ulla",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing is safer than a sleeping bear."
+  },
+  {
+   "id": "expansion1:mark_sigrun",
+   "name": "Mark of the Ice-Reader",
+   "champion": "expansion1:champ_sigrun",
+   "power": "expansion1:power_mark_sigrun",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She only sees what comes next. It is enough."
+  },
+  {
+   "id": "expansion1:mark_ignatia",
+   "name": "Mark of the Burning Library",
+   "champion": "expansion1:champ_ignatia",
+   "power": "expansion1:power_mark_ignatia",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every book she reads is the last copy."
+  },
+  {
+   "id": "expansion1:mark_hadda",
+   "name": "Mark of the Potter",
+   "champion": "expansion1:champ_hadda",
+   "power": "expansion1:power_mark_hadda",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every golem starts as a lump of clay."
+  },
+  {
+   "id": "expansion1:mark_caldera",
+   "name": "Mark of the Ash Walkers",
+   "champion": "expansion1:champ_caldera",
+   "power": "expansion1:power_mark_caldera",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "They walk through fire because they were born in it."
+  },
+  {
+   "id": "expansion1:mark_garn",
+   "name": "Mark of the Quench",
+   "champion": "expansion1:champ_garn",
+   "power": "expansion1:power_mark_garn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A blade is not finished until it hisses."
+  },
+  {
+   "id": "expansion1:mark_hulda",
+   "name": "Mark of the Slag Pits",
+   "champion": "expansion1:champ_hulda",
+   "power": "expansion1:power_mark_hulda",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing that falls in battle is wasted."
+  },
+  {
    "id": "expansion1:mark_wynn_6",
    "name": "Mark of the House Edge",
    "champion": "expansion1:champ_wynn",
@@ -840,6 +960,126 @@
     "gemstones": 150
    },
    "text": "A mountain does not move. It waits for you to break on it."
+  },
+  {
+   "id": "expansion1:mark_isveig_6",
+   "name": "Mark of the Long Winter",
+   "champion": "expansion1:champ_isveig",
+   "power": "expansion1:power_mark_isveig_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every winter ends. Except hers."
+  },
+  {
+   "id": "expansion1:mark_brynja_6",
+   "name": "Mark of the Last Saga",
+   "champion": "expansion1:champ_brynja",
+   "power": "expansion1:power_mark_brynja_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every hero in her songs is still listening."
+  },
+  {
+   "id": "expansion1:mark_tharald_6",
+   "name": "Mark of the Worldstone",
+   "champion": "expansion1:champ_tharald",
+   "power": "expansion1:power_mark_tharald_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The stone remembers every hand that carved it."
+  },
+  {
+   "id": "expansion1:mark_ulla_6",
+   "name": "Mark of the Mother of Bears",
+   "champion": "expansion1:champ_ulla",
+   "power": "expansion1:power_mark_ulla_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Spring always comes for her bears."
+  },
+  {
+   "id": "expansion1:mark_sigrun_6",
+   "name": "Mark of the Mirror Lake",
+   "champion": "expansion1:champ_sigrun",
+   "power": "expansion1:power_mark_sigrun_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The lake has never been wrong."
+  },
+  {
+   "id": "expansion1:mark_ignatia_6",
+   "name": "Mark of the Final Chapter",
+   "champion": "expansion1:champ_ignatia",
+   "power": "expansion1:power_mark_ignatia_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The last chapter is always the hottest."
+  },
+  {
+   "id": "expansion1:mark_hadda_6",
+   "name": "Mark of the Great Kiln",
+   "champion": "expansion1:champ_hadda",
+   "power": "expansion1:power_mark_hadda_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The great kiln never cools."
+  },
+  {
+   "id": "expansion1:mark_caldera_6",
+   "name": "Mark of the Smoking Mountain",
+   "champion": "expansion1:champ_caldera",
+   "power": "expansion1:power_mark_caldera_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The mountain is never quiet for long."
+  },
+  {
+   "id": "expansion1:mark_garn_6",
+   "name": "Mark of the Last Quench",
+   "champion": "expansion1:champ_garn",
+   "power": "expansion1:power_mark_garn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every broken blade makes the next one better."
+  },
+  {
+   "id": "expansion1:mark_hulda_6",
+   "name": "Mark of the Crucible",
+   "champion": "expansion1:champ_hulda",
+   "power": "expansion1:power_mark_hulda_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything melts in the end."
   }
  ]
 }

@@ -925,6 +925,7 @@ func _cast(item):
 	var cast_info = {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT and not is_nexus_pick(t) else -1, "event_target": nexus_target(t)}
 	if many.size() > 1:
 		cast_info["event_targets"] = ctx["targets"].duplicate()   # every pick of a multi-target spell (copy_spell)
+	players[item["player"]]["saga"] = cast_info.duplicate(true)   # Saga: the last spell cast this round
 	_broadcast(item["player"], "spell_cast", cast_info)
 	_resolve_events()
 	_check_winner()
@@ -1634,6 +1635,16 @@ func copy_spell(p, ctx):
 		return
 	_log("P%d: casts a copy of %s" % [p, c["name"]])
 	Effects.run_list(self, c["effects"], copy_ctx, 1)
+
+# Saga (63 new champions batch 2): cast the last spell you cast this round again, free, on the same targets
+# (a copy: it never counts as a cast and can't be sung again). Nothing happens when no spell was cast this round.
+func sing_saga(p):
+	var s = players[p].get("saga", {})
+	if typeof(s) != TYPE_DICTIONARY or s.is_empty():
+		return
+	players[p].erase("saga")
+	_count(p, "sagas", 1)
+	copy_spell(p, s.duplicate(true))
 
 # Foresee N: look at the top N cards of your deck and choose one to put on top.
 func foresee(p, amount):
@@ -2806,6 +2817,7 @@ func _start_round():
 			pl["uses"][key]["round"] = 0
 		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round"]:
 			pl["counters"].erase(key)
+		pl.erase("saga")
 		pl["song_last"] = pl.get("song", [])
 		pl["song"] = []
 		pl["on_beat"] = false

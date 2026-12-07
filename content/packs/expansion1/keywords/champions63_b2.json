@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:rime",
+      "name": "Rime",
+      "text": "Stacking, harmful. Round Start: I'm Frostbitten, then one Rime melts.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "self"
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "expansion1:rime",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true,
+      "board_fx": "mist"
+    },
+    {
+      "id": "expansion1:saga",
+      "name": "Saga",
+      "text": "Round End: Sing your Saga: cast the last spell you cast this round again, free.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "saga"
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "wind"
+    },
+    {
+      "id": "expansion1:rune",
+      "name": "Rune",
+      "text": "The first time you cast each Rune, carve it. Five different Runes unleash the Worldstone.",
+      "ai_value": 0.5,
+      "board_fx": "runes"
+    },
+    {
+      "id": "expansion1:slumber",
+      "name": "Slumber",
+      "text": "Round End: If I'm Frostbitten or Stunned, grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "slumbers",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "source_has_status",
+                  "status": "frostbitten"
+                },
+                {
+                  "type": "source_has_status",
+                  "status": "stunned"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.7,
+      "board_fx": "stone"
+    },
+    {
+      "id": "expansion1:augury",
+      "name": "Augury",
+      "text": "My Augury clause pays out when the top card of your deck is the type it names.",
+      "ai_value": 0.5,
+      "board_fx": "halo"
+    }
+  ]
+}

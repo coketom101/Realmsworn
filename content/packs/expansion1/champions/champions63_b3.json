@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_ignatia",
+      "name": "Ignatia Cole, Pyre-Scribe",
+      "card": "expansion1:ignatia",
+      "region": "Cinderholt",
+      "homeland": "the Burning Library",
+      "description": "Ignatia writes her spells in ink that burns. Every page she reads aloud catches fire, and every fire she starts makes the next page hotter. The library behind her has been burning for years.",
+      "playstyle": "control",
+      "themes": [
+        "spells",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_ignatia",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_unburnt_codex",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:archive_flame",
+        "expansion1:closing_chapter"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ember_line",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Ember Lines start with Insight Rune"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:burning_scholar"
+            ]
+          },
+          "text": "Add a Burning Scholar to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ash_page",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ash Pages start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_unburnt_codex"
+            ]
+          },
+          "text": "Unlock the Unburnt Codex relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:searing_sentence",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Searing Sentences start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ignatia",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:library_warden",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Library Wardens start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pyre_verse",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pyre Verses start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:burning_scholar",
+        "expansion1:burn_the_library",
+        "expansion1:bonfire_of_pages"
+      ]
+    },
+    {
+      "id": "expansion1:champ_hadda",
+      "name": "Kilnmother Hadda",
+      "card": "expansion1:hadda",
+      "region": "Cinderholt",
+      "homeland": "the Red Clay Kilns",
+      "description": "Hadda shapes golems from the red clay of Cinderholt and bakes them in her kilns until they wake. Each golem she makes is a little bigger than the last, because the others help.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_hadda",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_red_clay_pot",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:kiln_tender",
+        "expansion1:mass_firing"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:clay_golem",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Clay Golems start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:terracotta_giant"
+            ]
+          },
+          "text": "Add a Terracotta Giant to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glaze",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Glazes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_red_clay_pot"
+            ]
+          },
+          "text": "Unlock the Red Clay Pot relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:brick_golem",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Brick Golems start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hadda",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fire_the_kiln",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Fire the Kilns start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:kiln_golem",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Kiln Golems start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:terracotta_giant",
+        "expansion1:golem_army",
+        "expansion1:great_kiln"
+      ]
+    },
+    {
+      "id": "expansion1:champ_caldera",
+      "name": "Mother Caldera",
+      "card": "expansion1:caldera",
+      "region": "Cinderholt",
+      "homeland": "the Smoking Mountain",
+      "description": "Caldera lives in the crater of a mountain that never stops smoking. She speaks for it, and when it is angry the ground opens. Her people walk through the fire unhurt. Nobody else does.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_caldera",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_heart_of_obsidian",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:crater_guard",
+        "expansion1:earthquake"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ash_walker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ash Walkers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:rain_of_ash"
+            ]
+          },
+          "text": "Add a Rain of Ash to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:obsidian_skin",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Obsidian Skins start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_heart_of_obsidian"
+            ]
+          },
+          "text": "Unlock the Heart of Obsidian relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:lava_hound",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lava Hounds start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:caldera",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fissure",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Fissures start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:magma_brute",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Magma Brutes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:rain_of_ash",
+        "expansion1:smoking_vent",
+        "expansion1:mountain_wrath"
+      ]
+    },
+    {
+      "id": "expansion1:champ_garn",
+      "name": "Garn Sootbeard, Quenchmaster",
+      "card": "expansion1:garn",
+      "region": "Cinderholt",
+      "homeland": "the Hissing Forge",
+      "description": "Garn says a blade is never finished until it has been quenched, and a blade quenched in battle is finished for good. He breaks his own work on purpose, and every piece he breaks teaches him how to make the next one hotter.",
+      "playstyle": "tempo",
+      "themes": [
+        "equipment",
+        "removal"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_garn",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_hissing_trough",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:old_anvil",
+        "expansion1:steam_burst"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bellows_boy",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bellows Boys start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:forge_hammer"
+            ]
+          },
+          "text": "Add a Forge Hammer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:quench",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Quenches start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_hissing_trough"
+            ]
+          },
+          "text": "Unlock the Hissing Trough relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:anvil_guard",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Anvil Guards start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:garn",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:second_temper",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Second Tempers start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:steam_smith",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Steam Smiths start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:forge_hammer",
+        "expansion1:hiss_and_steam",
+        "expansion1:quench_master_apprentice"
+      ]
+    },
+    {
+      "id": "expansion1:champ_hulda",
+      "name": "Smelter Hulda",
+      "card": "expansion1:hulda",
+      "region": "Cinderholt",
+      "homeland": "the Slag Pits",
+      "description": "Hulda melts down whatever falls in battle, armour, blades and all, and pours it into ingots for her own side. Nothing is wasted at the Slag Pits, least of all an enemy.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "equipment"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_hulda",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_slag_pit_crucible",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:slag_giant",
+        "expansion1:molten_tide"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hot_shrapnel",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Hot Shrapnels start with Insight Rune"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:melt_down"
+            ]
+          },
+          "text": "Add a Melt Down to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:slag_pit_worker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Slag Pit Workers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_slag_pit_crucible"
+            ]
+          },
+          "text": "Unlock the Slag Pit Crucible relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:slag_spray",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Slag Sprays start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hulda",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ingot_hauler",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ingot Haulers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:crucible_pour",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Crucible Pours start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_equipment"
+      ],
+      "reward_cards": [
+        "expansion1:melt_down",
+        "expansion1:crucible_golem",
+        "expansion1:slag_giant"
+      ]
+    }
+  ]
+}

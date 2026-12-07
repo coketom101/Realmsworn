@@ -2757,6 +2757,20 @@ come with an item, items on every copy), which merged while the release was prep
 - Engine words: see EFFECT_ENGINE.md "Words for the 63 new champions"; tests tests/suites/champions63_engine.gd.
   kit_audit knows the line targets as one plan ("position").
 
+## The 63 new champions, batch 2: Frostmere and Cinderholt (2026-12-07, thread "Build the 31 regional champions")
+- Ten Expansion 1 champions from tools/champions63/b2_frostmere.py and b3_cinderholt.py, each with the full kit
+  (three forms, champion spell, 20-card deck, 8 support cards, 2 general cards, stars, signature item and relic,
+  3-star and 6-star Marks, champion item, level rewards, Journey story, art):
+  - Frostmere: Queen Isveig (Rime, a harmful stacking keyword that re-Frostbites enemies each Round Start; WIN when the
+    enemy has no units and no cards in hand at Round End), Skald Brynja (Saga recasts the last spell at Round End),
+    Tharald Runecarver (five Rune spells, all five carved unleash the Worldstone), Ulla Barrowmother (Slumber,
+    Frostbitten/Stunned allies grow at Round End), Sigrun Ice-Reader (Augury, top-of-deck payoffs with Foresee).
+  - Cinderholt: Ignatia Cole (Blaze, Siege burn spells that grow every 3 spells cast; The Last Page deals the spells
+    cast this game), Kilnmother Hadda (Kiln, Constructs grow with every other Construct; units in hand bake),
+    Mother Caldera (Fireproof, a growing Round End eruption), Garn Sootbeard (Quenchfire, destroy equipment to strike
+    with its bearer's Power; quenches make Forge hotter), Smelter Hulda (Smelt, spells that kill create Ingots).
+- kit_audit: your own Frostbitten/Stunned targets and source_has_status count as a lockdown plan.
+
 ## Sound effects everywhere (2026-12-07)
 Thomas: "anywhere possible for everything in the game with both code and free sound effects" (no cost).
 - Every keyword has a sound of its own (155 across all bundled packs, none shared): src/ui/sound_synth.gd plays small recipes (23 voices: bell, glass, pluck, metal, blade, drum, thunder, synth, zap, growl, bubble, crackle, ice, choir, dark, coin, drip...) from assets/sfx/sound_map.json, written by tools/sfx/sound_map.py (families by the keyword's words, unique voice + pitch + note pattern; engine keywords keep their hand-made clips). Keyword moments and keyword abilities going off play the keyword's own sound ("kw:<id>"), and a keyword gained sounds like that keyword.

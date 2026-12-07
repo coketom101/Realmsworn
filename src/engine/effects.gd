@@ -232,6 +232,16 @@ static func condition(c, cond, ctx):
 		"event_rarity_at_least":
 			# A Talisman's roll (talisman_rolled): 0 common, 1 rare, 2 epic, 3 legendary.
 			return int(ctx.get("rarity", -1)) >= ItemRarity.rank(cond.get("rarity", "common"))
+		"source_has_status":
+			# 63 new champions batch 2 (Slumber): the source unit is Frostbitten or Stunned right now.
+			var su = c.find_unit(ctx.get("source", -1))
+			if su == null:
+				return false
+			return su.get("frozen", false) if str(cond.get("status", "")) == "frostbitten" else su.get("stunned", false)
+		"top_card_type":
+			# 63 new champions batch 2 (Augury): the top card of your deck is a unit / spell / ...
+			var deck = c.players[p]["deck"]
+			return deck.size() > 0 and c.card(deck[0])["type"] == str(cond.get("card_type", ""))
 		"took_path":
 			# Branching level-ups: a champion on this side levelled up along that path this battle.
 			return c.players[p].get("paths", []).has(str(cond.get("path", "")))
@@ -298,6 +308,11 @@ static func targets(c, spec, ctx):
 			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("frozen", false))
 		"stunned_enemies":
 			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("stunned", false))
+		# 63 new champions batch 2 (Slumber): your own Frostbitten or Stunned allies.
+		"frostbitten_allies":
+			return c.board_ids(p).filter(func(uid): return c.find_unit(uid).get("frozen", false))
+		"stunned_allies":
+			return c.board_ids(p).filter(func(uid): return c.find_unit(uid).get("stunned", false))
 		"attacking_allies":
 			var ids = []
 			for a in c.attacks:
@@ -666,6 +681,8 @@ static func run(c, effect, ctx, depth = 0):
 			c.toss(p, amount)
 		"copy_spell":
 			c.copy_spell(p, ctx)
+		"saga":
+			c.sing_saga(p)
 		"copy_to_hand":
 			# Creates copies of the event card (the spell cast, card played or card discarded) in your hand,
 			# with its items but not its hand changes. amount: the copies cost that much less.

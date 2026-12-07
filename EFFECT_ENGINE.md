@@ -309,3 +309,10 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   `{"region_count": region, "in": "board"|"hand"|"deck"|"dead"}`, and counter `played_<region>` (lower case, spaces
   as underscores, e.g. `played_iron_dominion`; Combat.region_counter) for every card played that prints a region.
 - Counter `nexus_strikes_round`: allies' Nexus strikes this round (resets at Round Start; Bloodrush).
+- Batch 2 (Frostmere, Cinderholt; tests/suites/champions63_engine2.gd):
+  - Op `saga` (Saga): cast the last spell you cast this round again, free, on the same targets (Combat.sing_saga;
+    players[p].saga is set after each cast and cleared at Round Start). The copy never counts as a cast, and a Saga
+    is sung once: a second `saga` in the same round does nothing. Counter `sagas`.
+  - Targets `frostbitten_allies`, `stunned_allies` (your own Frostbitten / Stunned allies; Slumber).
+  - Condition `source_has_status {status: frostbitten|stunned}`: the source unit is Frostbitten / Stunned now.
+  - Condition `top_card_type {card_type}`: the top card of your deck is that type (Augury; false on an empty deck).

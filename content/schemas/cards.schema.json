@@ -128,7 +128,9 @@
             "event_rarity_at_least",
             "on_beat",
             "season_is",
-            "event_card_region"
+            "event_card_region",
+            "source_has_status",
+            "top_card_type"
           ]
         },
         "keyword": {
@@ -213,6 +215,13 @@
         },
         "region": {
           "type": "string"
+        },
+        "status": {
+          "description": "source_has_status: frostbitten or stunned",
+          "enum": [
+            "frostbitten",
+            "stunned"
+          ]
         }
       },
       "allOf": [
@@ -415,6 +424,34 @@
               "region"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "source_has_status"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "status"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "top_card_type"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "card_type"
+            ]
+          }
         }
       ]
     },
@@ -501,7 +538,8 @@
             "echo",
             "share_keywords",
             "mirror_strongest",
-            "unequip"
+            "unequip",
+            "saga"
           ]
         },
         "target": {
@@ -545,7 +583,9 @@
             "leftmost_ally",
             "rightmost_ally",
             "centre_ally",
-            "chosen_neighbours"
+            "chosen_neighbours",
+            "frostbitten_allies",
+            "stunned_allies"
           ]
         },
         "into": {

@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_isveig_1",
+      "name": "First Frost",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_isveig",
+      "text": "Game Start: Add 2 Frost. Round Start: Frostbite the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "frost",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_isveig_2",
+      "name": "Winter Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_isveig",
+      "text": "Game Start: Gain 1 mana gem and create an Ice Shackles in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:ice_shackles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_isveig_3",
+      "name": "Hard Frost",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_isveig",
+      "text": "Game Start: Add 4 Frost. Round Start: Frostbite the weakest enemy and give it 1 Rime.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "frost",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_isveig_4",
+      "name": "Endless Winter",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_isveig",
+      "text": "Round End: The enemy discards 1 card. Give the strongest enemy 1 Rime.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "side": "enemy",
+              "pick": "random"
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_isveig_5",
+      "name": "Rimeborn Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_isveig",
+      "text": "Isveig carries Black Ice Crown (+1|+2, SpellShield). Your Rimeborn allies have Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rimeborn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_isveig_6",
+      "name": "No Spring",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_isveig",
+      "text": "Round Start: Give all enemies 1 Rime. Frostbitten enemies take 1 damage at Round End.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "frostbitten_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brynja_1",
+      "name": "Warm-Up Verse",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brynja",
+      "text": "Game Start: Add 1 Saga sung toward my level-up and create a Verse of Frost in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sagas",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:verse_of_frost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brynja_2",
+      "name": "Skald's Welcome",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brynja",
+      "text": "Game Start: Gain 1 mana gem and create a Hero Song in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:hero_song"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brynja_3",
+      "name": "Full Voice",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brynja",
+      "text": "Game Start: Add 2 Sagas sung toward my level-up and create a Verse of Frost in hand. When you cast a spell, grant your weakest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sagas",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:verse_of_frost"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brynja_4",
+      "name": "Chorus",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brynja",
+      "text": "Round End: If you cast 2 or more spells this round, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brynja_5",
+      "name": "Skald's Harp",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brynja",
+      "text": "Brynja carries Ashvoice Harp (+1|+1, SpellShield). Your Rimeborn allies have Saga.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:saga",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rimeborn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brynja_6",
+      "name": "The Endless Song",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brynja",
+      "text": "For the rest of the battle, your When you cast a spell effects go off 1 more time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "echo",
+              "trigger": "spell_cast",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tharald_1",
+      "name": "Practised Hand",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tharald",
+      "text": "Game Start: Create a Rune of Iron and a Rune of Star in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_iron"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_star"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tharald_2",
+      "name": "Stonemason",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tharald",
+      "text": "Game Start: Gain 1 mana gem and create a Rune of Ice in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_ice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tharald_3",
+      "name": "Master Carver",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tharald",
+      "text": "Game Start: Create a Rune of Iron, a Rune of Star and a Rune of Wolf in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_iron"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_star"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_wolf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tharald_4",
+      "name": "Living Runes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tharald",
+      "text": "Round End: Grant all allies +1|+0 if 3 or more Runes are carved.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tharald_5",
+      "name": "Runed Kin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tharald",
+      "text": "Tharald carries Runecarver's Mallet (+1|+1, SpellShield). Your Rimeborn allies get +1|+1 for each Rune carved when summoned.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "counter": "runes"
+              },
+              "health": {
+                "counter": "runes"
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rimeborn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_tharald_6",
+      "name": "Song of the Stones",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_tharald",
+      "text": "When you cast a Rune, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_ice"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_iron"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_ash"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_wolf"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_star"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulla_1",
+      "name": "Deep Sleep",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulla",
+      "text": "Game Start: Add 2 Slumbers. Round Start: Grant your weakest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "slumbers",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulla_2",
+      "name": "Barrow Gifts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulla",
+      "text": "Game Start: Gain 1 mana gem and create a Hibernate in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:hibernate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulla_3",
+      "name": "Long Dreams",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulla",
+      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "slumbers",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulla_4",
+      "name": "Wake Hungry",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulla",
+      "text": "Round Start: Grant your allies with Slumber +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:slumber"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulla_5",
+      "name": "Bearskin Kin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulla",
+      "text": "Ulla carries Antler Staff (+1|+2, Regeneration). Your Beast allies have Slumber.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:slumber",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulla_6",
+      "name": "Spring Awakening",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulla",
+      "text": "Round End: Grant each Frostbitten or Stunned ally +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "frostbitten_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "frostbitten_allies",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "stunned_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "stunned_allies",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sigrun_1",
+      "name": "Clear Ice",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sigrun",
+      "text": "Game Start: Add 2 Auguries. Round Start: Foresee 1 more.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sigrun_2",
+      "name": "Seer's Gift",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sigrun",
+      "text": "Game Start: Gain 1 mana gem and create a Glimpse in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:glimpse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sigrun_3",
+      "name": "Long Sight",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sigrun",
+      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sigrun_4",
+      "name": "True Omens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sigrun",
+      "text": "Round Start: If the top card of your deck is a unit, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sigrun_5",
+      "name": "Rimeborn Seers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sigrun",
+      "text": "Sigrun carries Disc of Clear Ice (+1|+1, SpellShield). Your Rimeborn allies get +1|+1 when summoned if the top card of your deck is a unit.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rimeborn"
+            },
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sigrun_6",
+      "name": "The Thaw Foretold",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sigrun",
+      "text": "Round Start: If the top card of your deck is a spell, draw it and it costs 0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 99
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -681,7 +681,7 @@ func _mulligan(c, p):
 
 # ---------- heuristic play scoring ----------
 # Targets that are your own side (for effects whose target is a group rather than the chosen unit).
-const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies", "strongest_other_ally", "weakest_other_ally", "neighbours", "leftmost_ally", "rightmost_ally", "centre_ally", "chosen_neighbours"]
+const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies", "strongest_other_ally", "weakest_other_ally", "neighbours", "leftmost_ally", "rightmost_ally", "centre_ally", "chosen_neighbours", "frostbitten_allies", "stunned_allies"]
 const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy", "frostbitten_enemies", "stunned_enemies"]
 const MULTI_PICKS = {"chosen": 0, "chosen2": 1, "chosen3": 2, "all_chosen": -1}
 

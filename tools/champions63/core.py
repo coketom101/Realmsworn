@@ -227,12 +227,15 @@ class Batch:
         self.current = c
         return c
 
-    def keyword(self, key, name, text, abilities=None, glyph=None, look="runes", stacking=False, ai_value=None):
+    def keyword(self, key, name, text, abilities=None, glyph=None, look="runes", stacking=False, ai_value=None,
+                harmful=False):
         k = {"id": self.id(key), "name": name, "text": text}
         if abilities:
             k["abilities"] = abilities
         if stacking:
             k["stacking"] = True
+        if harmful:
+            k["harmful"] = True
         if ai_value is not None:
             k["ai_value"] = ai_value
         k["board_fx"] = look

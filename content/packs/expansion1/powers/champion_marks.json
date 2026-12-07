@@ -973,6 +973,294 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_isveig",
+   "name": "Mark of the White Wolf",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Frostbite an enemy, grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_brynja",
+   "name": "Mark of the Skald",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast your second spell in a round, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": "==",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_tharald",
+   "name": "Mark of the Five",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Create a random Rune in hand. It costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "create",
+          "card": "expansion1:rune_of_ice"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:rune_of_iron"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:rune_of_ash"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:rune_of_wolf"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:rune_of_star"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ulla",
+   "name": "Mark of the Den",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with Slumber, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "expansion1:slumber"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sigrun",
+   "name": "Mark of the Ice-Reader",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Foresee, grant your weakest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "foreseen",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ignatia",
+   "name": "Mark of the Burning Library",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a spell that costs 3 or more, grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hadda",
+   "name": "Mark of the Potter",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Grant the units in your hand +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_caldera",
+   "name": "Mark of the Ash Walkers",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with Fireproof, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "expansion1:fireproof"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_garn",
+   "name": "Mark of the Quench",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Create a Rough Blade in hand. It costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "expansion1:rough_blade"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hulda",
+   "name": "Mark of the Slag Pits",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Create an Ingot in hand. It costs 0.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "expansion1:ingot"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_wynn_6",
    "name": "Mark of the House Edge",
    "rarity": "legendary",
@@ -1979,6 +2267,288 @@
        "type": "compare",
        "left": {
         "count": "strong_allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_isveig_6",
+   "name": "Mark of the Long Winter",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Frostbite all enemies with 3 or less Power.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies",
+       "max_power": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_brynja_6",
+   "name": "Mark of the Last Saga",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you cast 3 or more spells this round, deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_tharald_6",
+   "name": "Mark of the Worldstone",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If 5 Runes are carved, grant all allies +1|+1 and draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "runes"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ulla_6",
+   "name": "Mark of the Mother of Bears",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Frostbite your two weakest allies and grant them +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "weakest_ally"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "frostbite",
+       "target": "weakest_other_ally"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_other_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sigrun_6",
+   "name": "Mark of the Mirror Lake",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If the top card of your deck is a spell, deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "top_card_type",
+       "card_type": "spell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ignatia_6",
+   "name": "Mark of the Final Chapter",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Reduce the cost of your hand's spells by 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_spells",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hadda_6",
+   "name": "Mark of the Great Kiln",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Construct, summon a Clay Golem (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:clay_golem"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_caldera_6",
+   "name": "Mark of the Smoking Mountain",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Deal 1 to every enemy without Fireproof.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "without_keyword": "expansion1:fireproof"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_garn_6",
+   "name": "Mark of the Last Quench",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Forge all equipped allies by 1 for every 2 quenches.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "all_equipped_allies",
+       "amount": {
+        "div": [
+         {
+          "counter": "quenches"
+         },
+         2
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hulda_6",
+   "name": "Mark of the Crucible",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Deal 1 to all enemies for each equipped ally, up to 3.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": {
+        "min": [
+         {
+          "count": "equipped_allies"
+         },
+         3
+        ]
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "equipped_allies"
        },
        "op": ">=",
        "right": 1

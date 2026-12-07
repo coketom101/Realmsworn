@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ignatia_1",
+      "name": "Kindling",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ignatia",
+      "text": "Game Start: Add 2 spells cast toward my level-up. Create a Cinder Script in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spells_cast",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ignatia_2",
+      "name": "Scribe's Desk",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ignatia",
+      "text": "Game Start: Gain 1 mana gem and create an Ember Line in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:ember_line"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ignatia_3",
+      "name": "Inferno Notes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ignatia",
+      "text": "Game Start: Add 3 spells cast toward my level-up. Create 2 Cinder Scripts in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spells_cast",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ignatia_4",
+      "name": "Burning Margins",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ignatia",
+      "text": "When you cast your second spell each round, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ignatia_5",
+      "name": "Scribes of the Pyre",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ignatia",
+      "text": "Ignatia carries Burning Quill (+1|+1, SpellShield). Your Mage allies get +1|+0 when you cast a spell.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "mage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ignatia_6",
+      "name": "Everything Burns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ignatia",
+      "text": "Round End: Deal 1 to all enemies for every 2 spells you cast this round.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "spells_cast_round"
+                  },
+                  2
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hadda_1",
+      "name": "Fresh Clay",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hadda",
+      "text": "Game Start: Add 1 Golem and create a Clay Golem in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "golems",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:clay_golem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hadda_2",
+      "name": "Potter's Wheel",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hadda",
+      "text": "Game Start: Gain 1 mana gem and create a Glaze in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:glaze"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hadda_3",
+      "name": "Kiln Fire",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hadda",
+      "text": "Game Start: Add 2 Golems and create a Clay Golem and a Brick Golem in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "golems",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:clay_golem"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:brick_golem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hadda_4",
+      "name": "Baked Hard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hadda",
+      "text": "When you summon a Construct, grant it Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hadda_5",
+      "name": "Clay Kin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hadda",
+      "text": "Hadda carries Kilnmother's Apron (+1|+2, Tough). Your Construct allies have Kiln.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:kiln",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hadda_6",
+      "name": "A Kiln for Every Golem",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hadda",
+      "text": "Round Start: Grant all your Constructs +1|+1 for each Construct you have, up to +3|+3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "subtype_count": "construct"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "subtype_count": "construct"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_caldera_1",
+      "name": "Rumbling",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_caldera",
+      "text": "Game Start: Add 1 eruption. Round Start: Grant your weakest ally Fireproof.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eruption",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_caldera_2",
+      "name": "Volcanic Soil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_caldera",
+      "text": "Game Start: Gain 1 mana gem and create an Obsidian Skin in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:obsidian_skin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_caldera_3",
+      "name": "Restless Mountain",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_caldera",
+      "text": "Game Start: Add 2 eruptions. Round Start: Grant your two weakest allies Fireproof.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eruption",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_caldera_4",
+      "name": "Children of the Mountain",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_caldera",
+      "text": "When you summon an ally, grant it Fireproof.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_caldera_5",
+      "name": "Elemental Kin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_caldera",
+      "text": "Caldera carries Obsidian Mantle (+1|+3, Tough). Your Elemental allies get +1|+1 when summoned.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "elemental"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_caldera_6",
+      "name": "The Mountain Wakes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_caldera",
+      "text": "Round End: Deal 2 more to every enemy without Fireproof.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_garn_1",
+      "name": "Hot Coals",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_garn",
+      "text": "Game Start: Add 1 quench. Create a Rough Blade in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "quenches",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_garn_2",
+      "name": "Smith's Stock",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_garn",
+      "text": "Game Start: Gain 1 mana gem and create a Tempered Axe in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:tempered_axe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_garn_3",
+      "name": "Seasoned Quench",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_garn",
+      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "quenches",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:quench"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_garn_4",
+      "name": "Nothing Wasted",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_garn",
+      "text": "When you Quench, Forge your strongest ally by 2.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:quench"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:hiss_and_steam"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:sootbeards_quench"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_garn_5",
+      "name": "Forge Brothers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_garn",
+      "text": "Garn carries Quenching Tongs (+2|+1, Overwhelm). Your Smith allies get +1|+1 when you equip an ally.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "smith"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_garn_6",
+      "name": "The Hottest Forge",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_garn",
+      "text": "When you equip an ally, grant it Overwhelm and +2|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hulda_1",
+      "name": "First Pour",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hulda",
+      "text": "Game Start: Add 1 Ingot smelted and create an Ingot in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hulda_2",
+      "name": "Furnace Stock",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hulda",
+      "text": "Game Start: Gain 1 mana gem and create a Hot Shrapnel in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:hot_shrapnel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hulda_3",
+      "name": "Full Crucible",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hulda",
+      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:ingot",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hulda_4",
+      "name": "Melt Them Down",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hulda",
+      "text": "When an enemy dies, grant your equipped allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hulda_5",
+      "name": "Slag Brothers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hulda",
+      "text": "Hulda carries Smelter's Ladle (+2|+1, Overwhelm). Your Smith allies get +1|+0 when an enemy dies.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "smith"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hulda_6",
+      "name": "The Great Crucible",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hulda",
+      "text": "When you equip an ally, grant all equipped allies +1|+1 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_equipped_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

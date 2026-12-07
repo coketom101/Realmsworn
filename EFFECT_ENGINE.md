@@ -43,7 +43,7 @@ Six-star rework: frostbitten_enemies, stunned_enemies (each enemy with that stat
 - Forge (0.15): forge {target, amount}: the unit's equipment gets +amount|+0 (it stays with that equipment while equipped); a unit with no equipment gets +amount|+0 itself.
 - Spell copies (0.15): copy_spell, used on a spell_cast trigger: casts the same spell again on the same target. A copy is not a cast (no spell_cast, no spells_cast count) and can't copy itself, so copies never chain.
 - Copies in hand (expansion batch 2): copy_to_hand {count?, amount?}, used on a trigger with an event card (spell_cast, card_played, card_discarded, ...): creates copies of that card in your hand, with its items but without its hand changes; amount makes the copies cost that much less. on_kill carries the killed unit's card as its event card (Worlds Beyond's Seal keyword: on_kill -> copy_to_hand).
-- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick. See "Choices" below.
+- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick; with a subtype, `tokens: true` lets that subtype's tokens in (Odran's Spirit Calls, `expansion1:spirit_call`). remove_keyword takes with_keyword/without_keyword filters like grant_keyword. See "Choices" below.
 - 0.23: draw {amount, side "enemy" (your opponent draws), card (draw that card from your deck, nothing if there is none)}; reduce_cost {card (only that card), deck true (copies still in your deck change too, for this battle)}; gain_power {power_id, unique} gives your side a power or relic for the rest of the battle; lose_power {power_id?} removes one copy (default: the power whose ability is running).
 - Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
 
@@ -344,6 +344,17 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   - Op `mill` takes `wash_up: true`: each milled unit is summoned on your side as an Ephemeral copy (Flotsam).
     Counter `washed_up`. card_curve values it at 1.6 per card; `side` defaults to "enemy" in the engine, but write it
     out, because card_curve reads a mill without `side: enemy` as milling yourself.
+- Thyra (2026-12-07, tools/champions63/b8_thyra.py, tests/suites/thyra_thaw.gd):
+  - Trigger `on_stacks_gone` (ctx `keyword`): a unit's last stack of a keyword is gone (Combat.add_stacks). A Sleeper's
+    wake ability uses it with the condition `{"stacks": "expansion1:thaw"} <= 0`, so losing another keyword's last stack
+    never wakes it, then transforms itself into its giant.
+  - keywords.json `loss_counter`: every stack of that keyword a unit loses adds to its owner's counter (Thaw ->
+    `meltwater`). Melt = `add_stacks` with a negative amount on `all_allies` `with_keyword` Thaw.
+  - Op `mill` takes `bottom: true` (Bury: cards leave from the bottom of the deck, fx "cards" how "bury", counter
+    `cards_buried`) and `leave` (a value: never takes the deck below that many cards; the AI counts only what goes).
+  - Op `damage` takes `spare_allies: true`: units of the caster's own side take none of it but still count as surviving
+    damage (Combat.spared_hit: on_survive_damage, ally_survives_damage, counter allies_survived_damage). Tough and
+    Barrier do not stop that.
   - Storm needs no op: a Storm spell's effects are followed by `repeat {times: min(spells_cast_round, 3)}` of the
     same effects (the spell's own cast is counted after its effects, so spells_cast_round is the other spells).
 

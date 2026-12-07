@@ -1668,6 +1668,61 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_thyra",
+   "name": "Mark of the Tomb-Singer",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with Thaw: Bury 1 card from the bottom of the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 1,
+       "side": "enemy",
+       "bottom": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "expansion1:thaw"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_odran",
+   "name": "Mark of the Spirit-Walker",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Call a Spirit: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "spirit_call"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_wynn_6",
    "name": "Mark of the House Edge",
    "rarity": "legendary",
@@ -3337,6 +3392,65 @@
        "type": "compare",
        "left": {
         "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_thyra_6",
+   "name": "Mark of the Deep Ice",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Frostbite the strongest enemy and Melt 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "expansion1:thaw",
+       "amount": -2,
+       "with_keyword": "expansion1:thaw"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_odran_6",
+   "name": "Mark of the Unleashed",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you have Unleashed a Spirit, grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "odran_unleashed"
        },
        "op": ">=",
        "right": 1

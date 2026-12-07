@@ -107,6 +107,11 @@ UNIQUE = {
           A("ally_kills", dmg("all_enemies", 1), cond=has_kw("rampage"))),
         "When I kill a unit: Grant your Gladiator allies +1|+1.",
         A("on_kill", buff("all_allies", 1, 1, with_subtype="gladiator"))),
+    X + "champ_odran": U(
+        S("Kindred Beasts", "When you summon a Beast, grant it +1|+1 and Barrier this round.",
+          A("ally_summoned", buff("event_unit", 1, 1), tkw("event_unit", "barrier"), cond=card_sub("beast"))),
+        "When I attack: Every Spirit gains 1 Bond.",
+        A("on_attack", *[ctr("odran_bond_" + s) for s in ("boar", "wolf", "elk", "owl")])),
     X + "champ_ottavia": U(
         S("Close Ranks", "When you summon an ally with Flank, grant your allies +0|+1.",
           A("ally_summoned", buff("all_allies", 0, 1), cond=has_kw(X + "flank"))),

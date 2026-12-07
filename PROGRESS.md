@@ -3360,6 +3360,23 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   the Champion's Echo card.
 - tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
 - Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
+## Thyra Glasswinter, the ice witch (2026-12-07, thread "Build an original ice-witch champion")
+Thomas asked for a champion in the playstyle of Frostbite control, cheap frozen giants, a colossus and a deck attack that
+wins (inspired by a LoR champion; every card, number, name and picture is our own, no flat copy of any card effect).
+- Expansion 1, Frostmere, tools/champions63/b8_thyra.py (the usual champions63 kit: 3 forms, champion spell Glacier
+  Hymn, 20-card deck, 8 support cards, 2 general cards, stars, signature item, relic Meltwater Phial, both Marks,
+  Sleeper's Cradle item, Journey story). Build with tools/champions63/run_chain.sh.
+- Sleepers: units with Immobile and the stacking pack keyword Thaw (1 melts each Round Start); at the last one they
+  transform into a giant (Glacier Sleeper 2 mana -> 8|8). Melt removes Thaw (Thyra: on every Frostbite). Melted Thaw is
+  Meltwater. Thyra levels when 2 Sleepers wake and raises Hrimgard (Thaw 6) on the board; Hrimgard wakes as a 12|12
+  Overwhelm that buries 1 card from the bottom of the enemy deck per Meltwater, never below 3, and 1 more each Round
+  Start. That levels Thyra to her final form; with both on the board, Round End with 3 or fewer enemy deck cards wins.
+- Thomas's additions (20:57): Rimehide (pack keyword: When I survive damage, +2|+2) on Thyra's forms, her units and the
+  awake giants; Hailfall and Shardstorm deal 1 to all units with op damage `spare_allies` (your own units take none of
+  it but still count as surviving damage, Combat.spared_hit), so they feed Rimehide. Star powers unchanged.
+- Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
+  Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
+  /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.
 
 
 
@@ -3460,6 +3477,21 @@ Thomas asked for an Everywhere buff keyword and for the places that fit it to us
 - Sims: the 64 most-affected champions on Nightmare Ashen Road (level 30, every star, 8 runs) went from 56.2% to 60.5%
   wins; none lost more than noise. Enemies unchanged.
 - Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
+
+## Odran Rimeborn, the Spirit-Walker (2026-12-07, thread "Build an original spirit-stance champion")
+Thomas asked for a spirit-stance champion of our own (playstyle only: own name, spirits, cards and numbers; no tiger,
+turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 framework: tools/champions63/odran.py.
+- Spirit Calls: "Call a Spirit" (conjure subtype spirit_call, `tokens: true`) offers 3 of 4 free Burst Fleeting Calls:
+  Boar (+2|+0, Overwhelm), Wolf (+1|+1, Quick Attack), Elk (+0|+2, Regeneration), Owl (+0|+1, draw 1, Stun the
+  strongest enemy). Odran (keyword Spirit-Walker) takes that Spirit keyword and drops the other three (his last form
+  keeps them all). Spirit keywords: Boar (on attack +2|+0 and Overwhelm), Wolf (on attack: attackers +1|+0), Elk
+  (Round Start Barrier), Owl (Round End Foresee 1); other cards hand them to any ally.
+- Bond (counters odran_bond_<spirit>): a Call with 3 Bond Unleashes that Spirit's beast once (Old Tusk, Greyfang,
+  Whitehorn, Hushwing). Level ups: 3 different Spirits taken (odran_kinship), then 1 Unleashed (odran_unleashed).
+  Form 2 gets a random keyword per Call (choose_random); the last form deals 1 to all enemies and grows per Call.
+- Engine: conjure `tokens: true` (only with a subtype), remove_keyword takes with_keyword/without_keyword. New pack
+  subtype expansion1:spirit_call (Batch.pack_subtypes). Tests tests/suites/odran_spirits.gd.
+- Sim (champion_matchups games=4 vs the 40 base champions): 86%.
 
 ## Prestige re-tune on the unique stars (2026-12-07, thread "Add champion prestige tiers")
 - Gold tier numbers grow x5 (was x4) so Gold is a real step over Silver; Silver and Gold prestige enemies are a

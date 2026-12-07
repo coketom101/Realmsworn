@@ -2688,6 +2688,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:boar_spirit": {
+   "v": "dark",
+   "root": 48,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:companion": {
    "v": "wood",
    "root": 86,
@@ -2720,6 +2731,18 @@
    ],
    "gap": 0.09,
    "len": 0.35,
+   "gain": 0.4
+  },
+  "expansion1:elk_spirit": {
+   "v": "dark",
+   "root": 44,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
    "gain": 0.4
   },
   "expansion1:exhibit": {
@@ -2798,6 +2821,16 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:owl_spirit": {
+   "v": "dark",
+   "root": 48,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:prototype": {
    "v": "bubble",
    "root": 58,
@@ -2862,6 +2895,17 @@
     0
    ],
    "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:rimehide": {
+   "v": "glass",
+   "root": 75,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.06,
    "len": 0.45,
    "gain": 0.4
   },
@@ -2948,6 +2992,18 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:spirit_walker": {
+   "v": "dark",
+   "root": 46,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:sporeburst": {
    "v": "bell",
    "root": 70,
@@ -2981,6 +3037,29 @@
    ],
    "gap": 0.09,
    "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:thaw": {
+   "v": "pluck",
+   "root": 83,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:wolf_spirit": {
+   "v": "dark",
+   "root": 57,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.6,
    "gain": 0.4
   },
   "fated": {
@@ -5408,6 +5487,15 @@
     17
    ]
   },
+  "expansion1:odran": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    10,
+    19,
+    17
+   ]
+  },
   "expansion1:oriel": {
    "theme": "thornhollow",
    "notes": [
@@ -5568,6 +5656,15 @@
     3,
     22,
     27
+   ]
+  },
+  "expansion1:thyra": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    0,
+    5,
+    12
    ]
   },
   "expansion1:corwen": {
@@ -6151,6 +6248,8 @@
   "expansion1:morel_3": "expansion1:morel",
   "expansion1:nim_2": "expansion1:nim",
   "expansion1:nim_3": "expansion1:nim",
+  "expansion1:odran_2": "expansion1:odran",
+  "expansion1:odran_3": "expansion1:odran",
   "expansion1:oriel_2": "expansion1:oriel",
   "expansion1:oriel_3": "expansion1:oriel",
   "expansion1:orrin_2": "expansion1:orrin",
@@ -6187,6 +6286,8 @@
   "expansion1:tessaly_3": "expansion1:tessaly",
   "expansion1:tharald_2": "expansion1:tharald",
   "expansion1:tharald_3": "expansion1:tharald",
+  "expansion1:thyra_2": "expansion1:thyra",
+  "expansion1:thyra_3": "expansion1:thyra",
   "expansion1:ulfra_2": "expansion1:ulfra",
   "expansion1:ulfra_3": "expansion1:ulfra",
   "expansion1:ulla_2": "expansion1:ulla",

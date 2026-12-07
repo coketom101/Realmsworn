@@ -36,7 +36,7 @@ def bleed(n):
 ch = B.champion("vexis", "Warden Vexis of the Chains", "Chain Warden", RT, "the Oubliette under the Throne",
                 "Vexis keeps the keys to every cell beneath the throne. She never kills a prisoner. She chains them, and "
                 "lets every blow they take ring all the way up to the throne of whoever sent them.",
-                "control", ["lockdown", "removal"], "intermediate", ["lockdown", "removal"], "tormentor", "crown")
+                "control", ["removal", "sacrifice"], "intermediate", ["lockdown", "removal"], "tormentor", "crown")
 B.form("vexis", "Warden Vexis", 3, 3, 4, [],
        "When summoned: Shackle the strongest enemy follower. When I attack: Deal 1 to each Shackled enemy. "
        "Level up: You've Shackled 4 times.",
@@ -172,7 +172,7 @@ MANY = cmp(N("allies"), ">=", 2)
 ch = B.champion("hollowmaw", "Hollowmaw, the Offering Priest", "Offering Priest", RT, "the Bone Chapel",
                 "Hollowmaw keeps the altar in the chapel no one else will enter. The court sends him its unwanted, and "
                 "the altar sends back power. He says the dead don't mind. He has asked them.",
-                "combo", ["sacrifice", "last breath"], "expert", ["death", "engine"], "acolyte", "maw")
+                "combo", ["sacrifice", "death"], "expert", ["death", "engine"], "acolyte", "maw")
 B.form("hollowmaw", "Hollowmaw", 3, 2, 4, [OF],
        "When summoned: Offer your weakest other follower and draw 2. Level up: You've made 4 Offerings.",
        [ab("on_summon", offer("weakest_ally_follower") + [draw(2)], cond=MANY)],
@@ -315,7 +315,7 @@ SICK = has_kw(CT)
 ch = B.champion("seratha", "Seratha, Plague Mother", "Plague Mother", RT, "the Sickhouse Wing",
                 "When the tyrant needs a city emptied, he does not send soldiers. He sends Seratha and her children: "
                 "rats, flies and fevers, all of whom love her dearly.",
-                "control", ["plague", "position"], "intermediate", ["lockdown", "removal"], "witch", "skull")
+                "control", ["removal", "defence"], "intermediate", ["lockdown", "removal"], "witch", "skull")
 B.form("seratha", "Seratha", 3, 2, 4, [],
        "When summoned: Give the strongest enemy Contagion. When an enemy with Contagion dies, grant me +1|+1. "
        "Level up: Contagion has spread 6 times.",
@@ -448,7 +448,7 @@ TR = T + "terror"
 ch = B.champion("dreadmaw", "Dreadmaw", "Nightmare Beast", RT, "the Night Kennels",
                 "Dreadmaw is what the tyrant's children dream of when they have been bad. Some nights it does not stay "
                 "in the dream. It grows on fear, and the court is very afraid.",
-                "aggro", ["giants", "fear"], "beginner", ["giants", "assault"], "beast", "maw")
+                "aggro", ["growth", "evasion"], "beginner", ["giants", "assault"], "beast", "maw")
 B.form("dreadmaw", "Dreadmaw", 4, 4, 4, [TR],
        "Round Start: Grant me +1|+0. Level up: Allies have struck the enemy Nexus 4 times.",
        [rs(perm("self", 1, 0))],

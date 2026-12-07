@@ -110,7 +110,7 @@ const OPS = {
 	"silence": {"params": {"target": "target"}, "required": ["target"], "text": "Silence {target}"},
 	"unequip": {"params": {"target": "target", "into": "unequip_into"}, "required": ["target"], "text": "Take the equipment off {target} ({into})"},
 	"recall": {"params": {"target": "target"}, "required": ["target"], "text": "Recall {target}"},
-	"obliterate": {"params": {"target": "target"}, "required": ["target"], "text": "Obliterate {target}"},
+	"obliterate": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Obliterate {target}"},
 	"transform": {"params": {"target": "target", "card": "unit_card"}, "required": ["target", "card"], "text": "Transform {target} into {card}"},
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},

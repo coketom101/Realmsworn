@@ -25,7 +25,7 @@ FREE = cmp({"event_cost": True}, "==", 0)
 ch = B.champion("unburdened", "The Unburdened", "Unburdened", FR, "the Weightless Stair",
                 "The Unburdened was once a king who carried a crown, a kingdom and a grudge. At the end of the world he "
                 "set them down one by one, and found he could fly.",
-                "combo", ["cost reduction", "patience"], "expert", ["engine", "giants"], "herald", "spiral")
+                "combo", ["engine", "growth"], "expert", ["engine", "giants"], "herald", "spiral")
 ch.short = "Unburdened"
 B.form("unburdened", "The Unburdened", 4, 3, 4, [UB],
        "When you play a card that costs 0, grant me +1|+1. Level up: Your cards have been Unburdened 8 times.",
@@ -148,7 +148,7 @@ ch.relic_look = "a simple gold crown lying abandoned on a white stone step, star
 # 41. Null, the Unmaker: Unmake. Obliterate enemies outright (no Last Breath, no revival); every card unmade feeds Void.
 # =====================================================================================================================
 B.keyword("unmake", "Unmake", "Unmade cards are obliterated: no Last Breath, no revival. Each adds Void.",
-          glyph="a black circle swallowing a fading card", look="void", ai_value=0.6)
+          glyph="a black circle swallowing a fading card", look="hush", ai_value=0.6)
 UM = V + "unmake"
 VOID = C("void")
 
@@ -161,7 +161,7 @@ SMALL = lambda n: cmp({"stat": "power", "of": "weakest_enemy_follower"}, "<=", n
 ch = B.champion("null", "Null, the Unmaker", "Unmaker", FR, "the Space Between Stars",
                 "Null is the silence after the last word of the last prophecy. It does not destroy things. It makes it so "
                 "they never were, and keeps the empty places they leave behind.",
-                "control", ["removal", "void"], "intermediate", ["removal"], "voidborn", "eye")
+                "control", ["removal", "alt_win"], "intermediate", ["removal"], "voidborn", "eye")
 B.form("null", "Null", 4, 3, 5, [UM],
        "When summoned: Unmake the weakest enemy follower if it has 2 or less Power. Level up: You've Unmade 4 cards.",
        [ab("on_summon", unmake("weakest_enemy_follower"), cond=SMALL(2))],
@@ -286,7 +286,7 @@ RC = V + "recur"
 ch = B.champion("orvanne", "Orvanne, the Last Echo", "Last Echo", FR, "the Hall of Echoes",
                 "When the world ends, something has to remember it. Orvanne is that memory: every soldier who falls "
                 "beside her echoes back, and the echo marches again.",
-                "midrange", ["recursion", "summon"], "intermediate", ["death", "engine"], "herald", "spiral")
+                "midrange", ["death", "swarm"], "intermediate", ["death", "engine"], "herald", "spiral")
 B.form("orvanne", "Orvanne", 3, 2, 4, [],
        "When an ally Recurs, grant it +1|+1. Level up: Allies have Recurred 4 times.",
        [ab("ally_recurs", perm("event_unit", 1, 1))],
@@ -410,7 +410,7 @@ FEWER = cmp(N("allies"), "<", N("enemies"))
 ch = B.champion("kethra", "Kethra, the Final Scale", "Final Scale", FR, "the Court of Last Weighing",
                 "At the end of all things, every side gets the same. Kethra holds the scale, and she does not cheat, "
                 "even for her friends. The army with fewer soldiers simply never stays smaller for long.",
-                "control", ["board control", "big units"], "expert", ["removal", "bulwark"], "herald", "eye")
+                "control", ["removal", "defence"], "expert", ["removal", "bulwark"], "herald", "eye")
 B.form("kethra", "Kethra", 4, 3, 5, [EQV],
        "Round Start: If you have fewer units than the enemy, draw 1. Level up: 4 enemies weighed away.",
        [rs(draw(1), cond=FEWER)],

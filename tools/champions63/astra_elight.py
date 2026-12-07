@@ -22,12 +22,12 @@ def lu(counter, n, into):
 HAL = has_kw("hallowed")
 B.keyword("bellsong", "Bellsong", "When a Hallowed ally dies, the bell tolls: grant all allies +0|+1. Draw 1 (once a round).",
           [ab("ally_dies", perm("all_allies", 0, 1), ctr("tolls"), cond=HAL), ab("ally_dies", draw(1), cond=HAL, per_round=1)],
-          glyph="a great bronze bell with a single golden ray ringing out", look="holy", ai_value=0.6)
+          glyph="a great bronze bell with a single golden ray ringing out", look="halo", ai_value=0.6)
 BS = E + "bellsong"
 ch = B.champion("odile", "Saint Odile the Bellwarden", "Bellwarden", OL, "the Dawnspire Belfry",
                 "Odile rings the great bell of the Dawnspire for every knight of the order who falls. The bell has never "
                 "rung for nothing: each toll calls the fallen one's courage down onto everyone still standing.",
-                "midrange", ["hallowed", "growth"], "beginner", ["death", "bulwark"], "templar", "sun")
+                "midrange", ["death", "growth"], "beginner", ["death", "bulwark"], "templar", "sun")
 B.form("odile", "Saint Odile", 3, 2, 4, [BS],
        "When summoned: Grant your other allies Hallowed. Level up: The bell has tolled 3 times.",
        [ab("on_summon", grant("other_allies", "hallowed"))],
@@ -146,7 +146,7 @@ ch.relic_look = "a heavy bronze bell clapper wrapped in white silk, glowing fain
 # =====================================================================================================================
 B.keyword("reliquary", "Reliquary", "When I die, my equipment passes to your strongest ally, and that ally gets +1|+1.",
           [ab("on_death", op("pass_equipment", target="strongest_ally", power=1, health=1))],
-          glyph="a small golden reliquary box with a hammer engraved on its lid", look="holy", ai_value=0.4)
+          glyph="a small golden reliquary box with a hammer engraved on its lid", look="gilded", ai_value=0.4)
 RQ = E + "reliquary"
 EQ = cmp(N("equipped_allies"), ">=", 1)
 ch = B.champion("benedikt", "Brother Benedikt of the Lightforge", "Lightforger", OL, "the Lightforge Abbey",
@@ -276,7 +276,7 @@ ch.relic_look = "a small golden anvil engraved with praying saints, glowing whit
 # =====================================================================================================================
 B.keyword("hymn", "Hymn", "When played: If I cost more than the last Hymn card you played this round, add a Verse. "
                          "Every 3 Verses in a round sing a Crescendo: grant all allies +1|+1.",
-          glyph="three golden musical notes rising like a stair", look="holy", ai_value=0.3)
+          glyph="three golden musical notes rising like a stair", look="gilded_thin", ai_value=0.3)
 HY = E + "hymn"
 RND = {"round": True}
 
@@ -316,7 +316,7 @@ def hymn_spell(key, name, cost, speed, text, effects, rarity, look, **extra):
 ch = B.champion("ysmeine", "Lady Ysmeine, the Choir-Mistress", "Choir-Mistress", OL, "the Cathedral of Dawn",
                 "Ysmeine leads the great choir of the order. She teaches one rule above all others: begin softly, and "
                 "rise. A battle line that sings in order fights like one voice.",
-                "combo", ["sequencing", "growth"], "expert", ["empower", "engine"], "pilgrim", "sun")
+                "combo", ["spells", "growth"], "expert", ["empower", "engine"], "pilgrim", "sun")
 B.form("ysmeine", "Lady Ysmeine", 3, 2, 4, [HY],
        "Round Start: Create a Fleeting Opening Note in hand. Level up: Sing 2 Crescendos.",
        [ab("on_play", hymn(3)), rs(create(E + "opening_note", fleeting=True))],
@@ -428,13 +428,13 @@ ch.relic_look = "a golden tuning fork humming with visible rings of light"
 # =====================================================================================================================
 B.keyword("lightwatch", "Lightwatch", "Round Start: Advance your Beacons 1.",
           [rs(op("advance_countdown", target="all_ally_landmarks", amount=1))],
-          glyph="a lantern on a tall pole shining a beam into the night", look="holy", ai_value=0.4)
+          glyph="a lantern on a tall pole shining a beam into the night", look="ward", ai_value=0.4)
 LW = E + "lightwatch"
 LIT = at_least("countdowns_completed", 1)
 ch = B.champion("lumen", "Sir Lumen, the Lantern Knight", "Lantern Knight", OL, "the Lantern Road",
                 "Lumen walks the long road between the order's chapels at night, lighting the beacons as he goes. Where "
                 "a beacon burns, the order's soldiers march under a shield of light.",
-                "midrange", ["landmarks", "protection"], "intermediate", ["landmarks", "bulwark"], "knight", "lantern")
+                "midrange", ["engine", "defence"], "intermediate", ["landmarks", "bulwark"], "knight", "lantern")
 B.form("lumen", "Sir Lumen", 3, 3, 3, [LW],
        "When summoned: Play an Unlit Beacon. Level up: You've lit 2 Beacons.",
        [ab("on_summon", summon(E + "unlit_beacon"))],
@@ -495,7 +495,7 @@ B.landmark("waystation", "Waystation", 1, "Countdown 1: Play a Lit Beacon.", [ab
 B.unit("beacon_keeper", "Beacon Keeper", 4, 3, 5, [LW], "When summoned: Play an Unlit Beacon.",
        [ab("on_summon", summon(E + "unlit_beacon"))], "rare", "a grizzled keeper in a fur cloak tending a beacon fire",
        support=True)
-B.spell("shield_of_dawn", "Shield of Dawn", 3, "fast", "Grant all allies Barrier this round.",
+B.spell("lanternlight_ward", "Lanternlight Ward", 3, "fast", "Grant all allies Barrier this round.",
         [grant("all_allies", "barrier", "round")], "rare", "golden shields of light appearing before a battle line",
         support=True)
 B.unit("knight_of_the_long_road", "Knight of the Long Road", 5, 5, 6, ["barrier"], "When summoned: Advance your Beacons 2.",

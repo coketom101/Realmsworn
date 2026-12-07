@@ -1,0 +1,518 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:power_midway_lights",
+   "name": "Midway Lights",
+   "rarity": "common",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Round Start: Your middle ally gets +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "centre_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_candy_floss",
+   "name": "Candy Floss",
+   "rarity": "common",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "When one of your Balloons pops, heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "balloon_pops",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:pop",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_ring_toss",
+   "name": "Ring Toss",
+   "rarity": "common",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_test_your_strength",
+   "name": "Test Your Strength",
+   "rarity": "common",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon an ally with 5 or more Health, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "health",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_stilt_walkers",
+   "name": "Stilt Walkers",
+   "rarity": "common",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants"
+   ],
+   "text": "When you summon an ally with 5 or more Power, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_tightrope",
+   "name": "Tightrope",
+   "rarity": "common",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion"
+   ],
+   "text": "Round Start: Grant your weakest ally Barrier and +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_fortune_tent",
+   "name": "Fortune Tent",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells"
+   ],
+   "text": "Round Start: Plant a random Fortune in the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_falling_tent"
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_empty_chair"
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_cracked_mirror"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:tarot",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_knife_wheel",
+   "name": "The Knife Wheel",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells"
+   ],
+   "text": "When you cast a spell, deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_house_of_mirrors",
+   "name": "House of Mirrors",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a champion, summon a Balloon of it.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "balloon",
+       "target": "event_unit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_strongmans_breakfast",
+   "name": "Strongman's Breakfast",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "Round Start: Grant your strongest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_safety_net",
+   "name": "Safety Net",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion"
+   ],
+   "text": "When an ally with Leap attacks, grant it Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:leap"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:leap",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_menagerie_wagon",
+   "name": "Menagerie Wagon",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_landmarks"
+   ],
+   "text": "Game Start: Create a Caged Tiger in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:caged_tiger"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_steam_calliope",
+   "name": "Steam Calliope",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_landmarks"
+   ],
+   "text": "When an allied countdown ends, draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_last_lullaby",
+   "name": "Lullaby Hour",
+   "rarity": "rare",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "Round Start: Put a random enemy to Sleep.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "beyond:asleep",
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "random_enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_fire_breath",
+   "name": "Fire Breath",
+   "rarity": "epic",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells"
+   ],
+   "text": "When you cast a spell, grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_wind_up_parade",
+   "name": "Wind-Up Parade",
+   "rarity": "epic",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Round Start: Summon a Wind-up Toy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:windup_toy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_grand_parade",
+   "name": "Grand Parade",
+   "rarity": "epic",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round End: Grant all allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_showstopper",
+   "name": "Showstopper",
+   "rarity": "legendary",
+   "archetype": "carnival",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When one of your Balloons pops, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "balloon_pops",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

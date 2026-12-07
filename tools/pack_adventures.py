@@ -343,6 +343,11 @@ ENEMY_SKIP |= {cid for skip in _worlds2.set_field("enemy_skip") for cid in skip}
 for _adv in _worlds2.set_field("adventure"):
     BOSS_POWERS[_adv["id"]] = _adv["boss_power"]
     ADVENTURES.append({key: v for key, v in _adv.items() if key != "boss_power"})
+# New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
+import champions63  # noqa: E402
+for _adv in champions63.set_rows("adventures"):
+    BOSS_POWERS[_adv["id"]] = _adv["boss_power"]
+    ADVENTURES.append({_k: _v for _k, _v in _adv.items() if _k != "boss_power"})
 
 
 class Lists:

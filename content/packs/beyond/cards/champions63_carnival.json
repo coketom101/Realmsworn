@@ -1,0 +1,7285 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:balloon",
+      "name": "Balloon",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "ephemeral"
+      ],
+      "text": "When I pop, the card I copy repeats its When summoned effect.",
+      "balloon": true,
+      "subtypes": [
+        "balloon"
+      ],
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:moxie",
+      "name": "Moxie Puffwright",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon. Level up: 4 Balloons have popped.",
+      "level_up": {
+        "counter": "pops",
+        "at_least": 4,
+        "into": "beyond:moxie_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:moxie_2",
+      "name": "Moxie, Queen of Strings",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "event_unit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_subtype",
+                "subtype": "balloon"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon. When you summon another ally, summon a Balloon of it. Level up: 12 Balloons have popped.",
+      "level_up": {
+        "counter": "pops",
+        "at_least": 12,
+        "into": "beyond:moxie_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:moxie_3",
+      "name": "Moxie, the Thousand Strings",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "event_unit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_subtype",
+                "subtype": "balloon"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon. When you summon another ally, summon a Balloon of it. When a Balloon pops, deal 1 to the weakest enemy.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:squeaky_twister",
+      "name": "Squeaky Twister",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest ally +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tent_peg_urchin",
+      "name": "Tent-Peg Urchin",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:helium_hawker",
+      "name": "Helium Hawker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ribbon_juggler",
+      "name": "Ribbon Juggler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:big_top_strongarm",
+      "name": "Big Top Strongarm",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +1|+1.",
+      "rarity": "epic",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:pin_prick",
+      "name": "Pin Prick",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Pop an ally Balloon. Draw 2.",
+      "target_subtype": "balloon",
+      "rarity": "common",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:balloon_wagon",
+      "name": "The Balloon Wagon",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "strongest_ally"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Balloon of your strongest ally.",
+      "rarity": "epic",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:up_up_and_away",
+      "name": "Up, Up and Away",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "balloon",
+          "target": "all_allies"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Summon a Balloon of each ally. Draw 1.",
+      "champion_spell_of": "beyond:moxie",
+      "rarity": "epic",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:candy_floss_vendor",
+      "name": "Candy Floss Vendor",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 2.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:carousel_rider",
+      "name": "Carousel Rider",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "scout"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tie_a_string",
+      "name": "Tie a String",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "balloon",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Summon a Balloon of an ally. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ticket_taker",
+      "name": "Ticket Taker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Balloon pops, grant me +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:gas_lamp_tender",
+      "name": "Gas Lamp Tender",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Summon a Balloon.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:confetti_burst",
+      "name": "Confetti Burst",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": {
+            "subtype_count": "balloon"
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "kill",
+          "target": "all_allies",
+          "with_subtype": "balloon"
+        }
+      ],
+      "text": "Deal 1 to a random enemy for each Balloon you have. Pop them.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ring_acrobat",
+      "name": "Ring Acrobat",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "strongest_other_ally"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon of your strongest other ally.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:pump_house",
+      "name": "The Pump House",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "balloon",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Summon 2 Balloons. When a Balloon pops, grant your strongest ally +1|+1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_moxie",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:corvo",
+      "name": "Corvo Lurch",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The show sold out: 15 Balloons popped"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "pops",
+              "value": 15
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Balloons. When 15 Balloons have popped, you win. Level up: 5 Balloons have popped.",
+      "level_up": {
+        "counter": "pops",
+        "at_least": 5,
+        "into": "beyond:corvo_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:corvo_2",
+      "name": "Corvo, Master of the Ring",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The show sold out: 15 Balloons popped"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "pops",
+              "value": 15
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Balloon. When 15 Balloons have popped, you win. Level up: 10 Balloons have popped.",
+      "level_up": {
+        "counter": "pops",
+        "at_least": 10,
+        "into": "beyond:corvo_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:corvo_3",
+      "name": "Corvo, the Show That Never Ends",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The show sold out: 15 Balloons popped"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "pops",
+              "value": 15
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Balloons. When a Balloon pops, grant the centre ally +1|+0. When 15 Balloons have popped, you win.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:balloon_seller",
+      "name": "Balloon Barker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:stilt_walker",
+      "name": "Stilt Walker",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Balloons.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:bravo",
+      "name": "Bravo!",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "centre_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "balloon"
+        }
+      ],
+      "text": "Grant the centre ally +2|+2 this round. Summon a Balloon.",
+      "rarity": "common",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:hoop_dancer",
+      "name": "Fire Hoop Dancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Balloon pops, grant me +1|+0.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:brass_band",
+      "name": "Ringside Brass Band",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Balloon.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:grand_finale",
+      "name": "Grand Finale",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "kill",
+          "target": "all_allies",
+          "with_subtype": "balloon"
+        }
+      ],
+      "text": "Grant all allies +1|+1. Draw 1. Pop all your Balloons.",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:the_big_top",
+      "name": "The Big Top",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon"
+            },
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Balloon and grant the centre ally +1|+1.",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:showstopper",
+      "name": "Showstopper",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "balloon",
+          "count": 3
+        },
+        {
+          "op": "buff",
+          "target": "centre_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon 3 Balloons. Grant the centre ally +2|+2.",
+      "champion_spell_of": "beyond:corvo",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:usher_of_the_ring",
+      "name": "Usher of the Ring",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the centre ally +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:roll_up",
+      "name": "Roll Up, Roll Up!",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "balloon",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Balloons.",
+      "rarity": "common",
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:poster_paster",
+      "name": "Poster Paster",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Balloon pops, grant the centre ally +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:lion_of_the_ring",
+      "name": "Ring Lion",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:spotlight",
+        "challenger"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:in_the_spotlight",
+      "name": "In the Spotlight",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "centre_ally",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "centre_ally",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant the centre ally +3|+0 and Barrier this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sell_out_crowd",
+      "name": "Sell-Out Crowd",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Balloon pops, grant me +1|+0. When summoned: Summon 2 Balloons.",
+      "rarity": "epic",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:intermission",
+      "name": "Intermission",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "balloon"
+        }
+      ],
+      "text": "Draw 2. Summon a Balloon.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ticket_booth",
+      "name": "Ticket Booth",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "balloon"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "pops",
+                  "value": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Summon a Balloon. If 10 Balloons have popped, draw 1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_corvo",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fortune_falling_tent",
+      "name": "The Falling Tent",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 3
+        }
+      ],
+      "text": "Fortune. When your opponent draws me: Deal 3 to their strongest unit.",
+      "hex": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:fortune_empty_chair",
+      "name": "The Empty Chair",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Fortune. When your opponent draws me: Stun their strongest unit. You draw 1.",
+      "hex": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:fortune_cracked_mirror",
+      "name": "The Cracked Mirror",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "text": "Fortune. When your opponent draws me: Deal 1 to each of their units and their Nexus.",
+      "hex": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:fortune_final_card",
+      "name": "The Final Card",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "strongest_enemy"
+        }
+      ],
+      "text": "Fortune. When your opponent draws me: Kill their strongest unit.",
+      "hex": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:zell",
+      "name": "Madame Zell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "text": "Level up: 3 of your Fortunes have come true.",
+      "level_up": {
+        "counter": "hexes_burst",
+        "at_least": 3,
+        "into": "beyond:zell_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:zell_2",
+      "name": "Zell, Reader of Ruin",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 3
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Plant a random Fortune in the top 3 of the enemy deck. Level up: 8 of your Fortunes have come true.",
+      "level_up": {
+        "counter": "hexes_burst",
+        "at_least": 8,
+        "into": "beyond:zell_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:zell_3",
+      "name": "Zell, the Last Fortune",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 2,
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_falling_tent",
+                        "within": 3
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_empty_chair",
+                        "within": 3
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_cracked_mirror",
+                        "within": 3
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Plant 2 random Fortunes in the top 3 of the enemy deck. When a Fortune comes true, deal 1 to the enemy Nexus.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:palm_reader",
+      "name": "Palm Reader",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:crystal_gazer",
+      "name": "Crystal Gazer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a Fortune comes true, draw 1 (once a round).",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:cross_my_palm",
+      "name": "Cross My Palm",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_falling_tent",
+                "within": 3
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_empty_chair",
+                "within": 3
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_cracked_mirror",
+                "within": 3
+              }
+            ]
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Plant a random Fortune in the top 3 of the enemy deck. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:read_the_cards",
+      "name": "Read the Cards",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 2,
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 3
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "side": "enemy"
+        }
+      ],
+      "text": "Plant 2 random Fortunes in the top 3 of the enemy deck. Your opponent draws 1.",
+      "rarity": "rare",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:veiled_seer",
+      "name": "Veiled Seer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Fortune comes true, grant me +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:lantern_medium",
+      "name": "Lantern-Eyed Medium",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 2,
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_falling_tent",
+                        "within": 8
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_empty_chair",
+                        "within": 8
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_cracked_mirror",
+                        "within": 8
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Plant 2 more random Fortunes.",
+      "rarity": "epic",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fortune_booth",
+      "name": "Fortune Teller's Booth",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 8
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Plant a random Fortune in the enemy deck.",
+      "rarity": "epic",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:the_last_card",
+      "name": "The Last Card",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_final_card",
+          "within": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Plant The Final Card in the top 2 of the enemy deck. Draw 1.",
+      "champion_spell_of": "beyond:zell",
+      "rarity": "epic",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:bead_curtain_lurker",
+      "name": "Bead-Curtain Lurker",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ill_omen",
+      "name": "Ill Omen",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_falling_tent",
+                "within": 3
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_empty_chair",
+                "within": 3
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_cracked_mirror",
+                "within": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy. Plant a random Fortune in the top 3 of the enemy deck.",
+      "rarity": "common",
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fate_weaver",
+      "name": "Fate Weaver",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When a Fortune comes true, deal 1 to the weakest enemy.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:stack_the_deck",
+      "name": "Stack the Deck",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 2,
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 4
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 4
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 4
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Plant 2 random Fortunes in the top 4 of the enemy deck.",
+      "rarity": "common",
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:candle_keeper",
+      "name": "Candle Keeper",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When a Fortune comes true, heal your Nexus 1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fortune_raven",
+      "name": "Fortune Raven",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:tarot",
+        "elusive"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:seal_their_fate",
+      "name": "Seal Their Fate",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_falling_tent",
+                "within": 1
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_empty_chair",
+                "within": 1
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_cracked_mirror",
+                "within": 1
+              }
+            ]
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 2,
+          "side": "enemy"
+        }
+      ],
+      "text": "Plant a random Fortune on top of the enemy deck. Your opponent draws 2.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:hall_of_tarot",
+      "name": "Hall of Fortunes",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 2,
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_falling_tent",
+                        "within": 8
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_empty_chair",
+                        "within": 8
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_cracked_mirror",
+                        "within": 8
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Plant 2 random Fortunes in the enemy deck. When a Fortune comes true, grant all allies +1|+0 this round.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_zell",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:otto",
+      "name": "Iron Otto",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "beyond:strongman",
+        "tough"
+      ],
+      "text": "Level up: Strongman has lifted 4 times.",
+      "level_up": {
+        "counter": "lifts",
+        "at_least": 4,
+        "into": "beyond:otto_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:otto_2",
+      "name": "Otto, the Iron Wall",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:strongman",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant all allies +0|+1. Level up: Strongman has lifted 12 times.",
+      "level_up": {
+        "counter": "lifts",
+        "at_least": 12,
+        "into": "beyond:otto_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:otto_3",
+      "name": "Otto, Strongest in the World",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 11,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:strongman",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:strongman",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:strongman",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:strongman",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Your allies have Strongman. Round Start: Grant all allies +0|+2.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:barbell_boy",
+      "name": "Barbell Boy",
+      "type": "unit",
+      "cost": 1,
+      "power": 0,
+      "health": 3,
+      "keywords": [
+        "beyond:strongman"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:chain_breaker",
+      "name": "Chain-Breaker",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "beyond:strongman"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest ally +0|+2.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:iron_grip",
+      "name": "Iron Grip",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +0|+3.",
+      "rarity": "common",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:anvil_juggler",
+      "name": "Anvil Juggler",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 6,
+      "keywords": [
+        "beyond:strongman"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:plate_bender",
+      "name": "Plate Bender",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 7,
+      "keywords": [
+        "beyond:strongman",
+        "challenger"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:feat_of_iron",
+      "name": "Feat of Iron",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 4,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:strongman",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +0|+4 and Strongman.",
+      "rarity": "rare",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:weight_rack",
+      "name": "The Weight Rack",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally +0|+2.",
+      "rarity": "epic",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:lift_the_wagon",
+      "name": "Lift the Wagon",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "beyond:strongman",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant all allies +0|+2. Grant them Strongman this round.",
+      "champion_spell_of": "beyond:otto",
+      "rarity": "epic",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tent_pole_hauler",
+      "name": "Tent-Pole Hauler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I block: Grant me +0|+2.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:deep_breath",
+      "name": "Deep Breath",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:strongman",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Strongman and +0|+2.",
+      "rarity": "common",
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:iron_jaw",
+      "name": "Iron Jaw",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:strongman"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:bareknuckle_bear",
+      "name": "Bareknuckle Bear",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 8,
+      "keywords": [
+        "beyond:strongman",
+        "tough"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:stand_firm",
+      "name": "Stand Firm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies +0|+2.",
+      "rarity": "common",
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:kettlebell_twins",
+      "name": "Kettlebell Twins",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "beyond:strongman"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally +0|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:show_of_strength",
+      "name": "Show of Strength",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "stat": "health",
+            "of": "chosen"
+          }
+        }
+      ],
+      "text": "An ally deals damage equal to its Health to an enemy.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:strongmans_stage",
+      "name": "The Strongman's Stage",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Grant all allies +0|+2. When an ally blocks, grant it +0|+2.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_otto",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:thrown_knife",
+      "name": "Thrown Knife",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy.",
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:vesper",
+      "name": "Vesper Knell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "text": "Level up: Knives have been thrown 4 times.",
+      "level_up": {
+        "counter": "knives",
+        "at_least": 4,
+        "into": "beyond:vesper_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:vesper_2",
+      "name": "Vesper, Wheel Spinner",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Thrown Knife in hand. Level up: Knives have been thrown 12 times.",
+      "level_up": {
+        "counter": "knives",
+        "at_least": 12,
+        "into": "beyond:vesper_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:vesper_3",
+      "name": "Vesper, Thirteen Blades",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:knives",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife",
+              "fleeting": true,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create 2 Fleeting Thrown Knives in hand. When you cast a spell, deal 1 to a random enemy.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:knife_assistant",
+      "name": "Knife Thrower's Assistant",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:knife_juggler",
+      "name": "Knife Juggler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Thrown Knife in hand.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:flick",
+      "name": "Flick",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:spin_the_wheel",
+      "name": "Spin the Wheel",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to an enemy and 2 to the enemy Nexus.",
+      "rarity": "common",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:wheel_spinner",
+      "name": "Wheel Spinner",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +1|+0 this round.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:masked_knife_master",
+      "name": "Masked Knife Master",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:knives",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:spinning_wheel",
+      "name": "The Spinning Wheel",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Thrown Knife in hand.",
+      "rarity": "epic",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:thirteen_knives",
+      "name": "Thirteen Knives",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 1 to all enemies. Deal 2 to an enemy.",
+      "champion_spell_of": "beyond:vesper",
+      "rarity": "epic",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:blindfold_volunteer",
+      "name": "Blindfold Volunteer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sharpen",
+      "name": "Sharpen",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:thrown_knife"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create a Thrown Knife in hand. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:dagger_dancer",
+      "name": "Dagger Dancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:knives",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:near_miss",
+      "name": "Near Miss",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "text": "Deal 2 to an enemy. If it survives, Stun it.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sword_box_magician",
+      "name": "Sword-Box Magician",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create 2 Thrown Knives in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fan_of_blades",
+      "name": "Fan of Blades",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to three random enemies.",
+      "rarity": "common",
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:target_girl",
+      "name": "Target Board Ghost",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "spells_cast_round"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1 if you cast a spell this round.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:knife_rack",
+      "name": "Knife Rack",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When played: Create 2 Thrown Knives in hand. When you cast your second spell in a round, draw 1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_vesper",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:windup_toy",
+      "name": "Wind-up Toy",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "subtypes": [
+        "toy"
+      ],
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:mirthmaker",
+      "name": "The Mirthmaker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "text": "Level up: 3 enemies have become Wind-up Toys.",
+      "level_up": {
+        "counter": "toys",
+        "at_least": 3,
+        "into": "beyond:mirthmaker_2"
+      },
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:mirthmaker_2",
+      "name": "The Mirthmaker, Winding Up",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 3
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 3
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "with_subtype": "toy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. Level up: 8 enemies have become Toys.",
+      "level_up": {
+        "counter": "toys",
+        "at_least": 8,
+        "into": "beyond:mirthmaker_3"
+      },
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:mirthmaker_3",
+      "name": "The Mirthmaker, All Wound Up",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 4
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 4
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "with_subtype": "toy"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "toy"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Turn the weakest enemy with 4 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy Toy dies, draw 1 (once a round).",
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tin_drummer",
+      "name": "Tin Drummer",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the weakest enemy -1|-0 this round.",
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:key_turner",
+      "name": "Key-Turner",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:wind_down",
+      "name": "Wind Down",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy -3|-0 this round. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:jack_in_the_box",
+      "name": "Jack-in-the-Box",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:music_box_dancer",
+      "name": "Music Box Dancer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "subtype_count": "toy",
+                "in": "enemies"
+              },
+              "health": {
+                "subtype_count": "toy",
+                "in": "enemies"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+1 for each enemy Toy.",
+      "rarity": "rare",
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:toy_box",
+      "name": "Toy Box",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "transform",
+          "target": "chosen",
+          "card": "beyond:windup_toy",
+          "max_power": 4
+        },
+        {
+          "op": "add_counter",
+          "counter": "toys",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "Turn an enemy with 4 or less Power into a Wind-up Toy.",
+      "rarity": "rare",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:toy_tent",
+      "name": "The Toy Tent",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 3
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When played: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Round Start: Deal 1 to the weakest enemy.",
+      "rarity": "epic",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:wind_them_all_up",
+      "name": "Wind Them All Up",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "transform",
+          "target": "all_enemies",
+          "card": "beyond:windup_toy",
+          "max_power": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "toys",
+          "amount": 1
+        }
+      ],
+      "text": "Turn every enemy with 3 or less Power into a Wind-up Toy.",
+      "champion_spell_of": "beyond:mirthmaker",
+      "rarity": "epic",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:porcelain_twins",
+      "name": "Porcelain Twins",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give all enemies -1|-0 this round.",
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:unwind",
+      "name": "Unwind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy -3|-0 this round. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:clockwork_mouse",
+      "name": "Clockwork Mouse",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy -1|-0 this round.",
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:toy_soldier_captain",
+      "name": "Toy Soldier Captain",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "toy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other Toys +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:broken_spring",
+      "name": "Broken Spring",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "kill",
+          "target": "chosen",
+          "with_subtype": "toy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to an enemy. If it's a Toy, kill it instead. Draw 1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:rocking_horse",
+      "name": "Rocking Horse",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "beyond:clockwork"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "toy"
+      ],
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:puppet_cutter",
+      "name": "Puppet Cutter",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "toy"
+            }
+          ]
+        }
+      ],
+      "text": "When I kill an enemy Toy: Draw 1.",
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:workbench",
+      "name": "The Toymaker's Bench",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When played: Draw 1. Round Start: Give the strongest enemy -1|-0 for good.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_mirthmaker",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tilda",
+      "name": "Tilda Tumble",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "champion": true,
+      "keywords": [
+        "beyond:leap",
+        "scout"
+      ],
+      "text": "Level up: Your allies have Leapt 4 times.",
+      "level_up": {
+        "counter": "leaps",
+        "at_least": 4,
+        "into": "beyond:tilda_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tilda_2",
+      "name": "Tilda, Flyer of the High Wire",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:leap",
+        "scout",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:leap"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: Your allies have Leapt 12 times.",
+      "level_up": {
+        "counter": "leaps",
+        "at_least": 12,
+        "into": "beyond:tilda_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tilda_3",
+      "name": "Tilda, the Girl Who Flies",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:leap",
+        "scout",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "beyond:leap",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant all attackers Leap and +1|+0 this round.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tumbling_twin",
+      "name": "Tumbling Twin",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:leap",
+        "scout"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:trapeze_flyer",
+      "name": "Trapeze Flyer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:leap",
+        "elusive"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:hup",
+      "name": "Hup!",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:leap",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Leap and +1|+1.",
+      "rarity": "common",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:human_pyramid",
+      "name": "Human Pyramid",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:leap"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your Leap allies +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tightrope_walker",
+      "name": "Tightrope Walker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:leap",
+        "scout",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:cannon_act",
+      "name": "Human Cannonball",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:leap",
+        "scout",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:high_wire",
+      "name": "The High Wire",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:leap"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Draw 1. When an ally Leaps, grant it +1|+1.",
+      "rarity": "epic",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:flying_finale",
+      "name": "Flying Finale",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "rally"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "beyond:leap",
+          "duration": "round"
+        }
+      ],
+      "text": "Rally. Grant all allies Leap this round.",
+      "champion_spell_of": "beyond:tilda",
+      "rarity": "epic",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:springboard_tumbler",
+      "name": "Springboard Tumbler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "scout"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant me +1|+0 this round.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:safety_net",
+      "name": "No Safety Net",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:leap"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. If it has Leap, draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:catcher",
+      "name": "The Catcher",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:leap"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally Leaps, grant it +1|+0 this round.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:stilt_jumper",
+      "name": "Stilt Jumper",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:leap"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:double_somersault",
+      "name": "Double Somersault",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:leap",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Leap and +2|+2. Draw 1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:bareback_rider",
+      "name": "Bareback Rider",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:leap",
+        "scout"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:flyer_in_training",
+      "name": "Flyer in Training",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "scout"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:leap",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest ally Leap.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:trapeze_rig",
+      "name": "Trapeze Rig",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:leap",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Leap.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_tilda",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:barnaby",
+      "name": "Barnaby Cage",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:tamer"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your cages by 1. Level up: 2 beasts have broken free.",
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 2,
+        "into": "beyond:barnaby_2"
+      },
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:barnaby_2",
+      "name": "Barnaby, Keeper of Keys",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:tamer"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Advance your cages by 1. Level up: 5 beasts have broken free.",
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 5,
+        "into": "beyond:barnaby_3"
+      },
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:barnaby_3",
+      "name": "Barnaby, Master of the Menagerie",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:tamer",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Advance your cages by 1. Round End: Grant your beasts +1|+1.",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:striped_tiger",
+      "name": "Striped Tiger",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 5,
+      "keywords": [
+        "quick_attack"
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:menagerie_grizzly",
+      "name": "Menagerie Grizzly",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:menagerie_elephant",
+      "name": "Menagerie Elephant",
+      "type": "unit",
+      "cost": 9,
+      "power": 9,
+      "health": 9,
+      "keywords": [
+        "overwhelm"
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:menagerie_hand",
+      "name": "Menagerie Hand",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:tamer"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your cages by 1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:caged_tiger",
+      "name": "Caged Tiger",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "beyond:caged"
+      ],
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:striped_tiger"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3. When my countdown ends, the beast breaks free.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:caged_grizzly",
+      "name": "Caged Grizzly",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "beyond:caged"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:menagerie_grizzly"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2. When my countdown ends, the beast breaks free.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:caged_elephant",
+      "name": "Caged Elephant",
+      "type": "landmark",
+      "cost": 4,
+      "keywords": [
+        "beyond:caged"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:menagerie_elephant"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2. When my countdown ends, the beast breaks free.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:rattle_the_bars",
+      "name": "Rattle the Bars",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your cages by 1. Draw 1. Grant an ally +1|+1.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:beast_feeder",
+      "name": "Beast Feeder",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:tamer"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Advance your cages by 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:old_bear_hugo",
+      "name": "Old Bear Hugo",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other beasts +2|+2.",
+      "rarity": "epic",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:open_the_cages",
+      "name": "Open the Cages",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your cages by 3. Grant all allies +1|+1.",
+      "champion_spell_of": "beyond:barnaby",
+      "rarity": "epic",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:performing_seal",
+      "name": "Performing Seal",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your beasts +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:caged_panther",
+      "name": "Caged Panther",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "beyond:caged"
+      ],
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:black_panther"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3. When my countdown ends, the beast breaks free.",
+      "rarity": "common",
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:black_panther",
+      "name": "Black Panther",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:feeding_time",
+      "name": "Feeding Time",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2. Advance your cages by 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:dancing_bear",
+      "name": "Dancing Bear",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your cages by 1.",
+      "rarity": "common",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:great_maned_lion",
+      "name": "Great Maned Lion",
+      "type": "unit",
+      "cost": 7,
+      "power": 8,
+      "health": 7,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other beasts +1|+1.",
+      "rarity": "epic",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:key_ring",
+      "name": "Ring of Keys",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your cages by 2. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:lion_tamer",
+      "name": "Lion Tamer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:tamer"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "text": "When a beast breaks free, grant all beasts +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:menagerie_row",
+      "name": "Menagerie Row",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your beasts +1|+0.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_barnaby",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:calliope",
+      "name": "Calliope",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "text": "Level up: You've put 4 enemies to Sleep.",
+      "level_up": {
+        "counter": "lulled",
+        "at_least": 4,
+        "into": "beyond:calliope_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:calliope_2",
+      "name": "Calliope, Voice of the Organ",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Put a random enemy to Sleep. Level up: You've put 10 enemies to Sleep.",
+      "level_up": {
+        "counter": "lulled",
+        "at_least": 10,
+        "into": "beyond:calliope_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:calliope_3",
+      "name": "Calliope, the Last Verse",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -2,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:asleep"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Put the strongest enemy to Sleep. Sleeping enemies get -2|-0 this round.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:hush",
+      "name": "Hush",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:asleep",
+          "duration": "permanent"
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lulled",
+          "amount": 1
+        }
+      ],
+      "text": "Put an enemy to Sleep.",
+      "rarity": "common",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:dream_organist",
+      "name": "Dream Organist",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:nightcap_usher",
+      "name": "Nightcap Usher",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant all allies +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:mesmerist",
+      "name": "Mesmerist",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Put another random enemy to Sleep.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sweet_dreams",
+      "name": "Sweet Dreams",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "beyond:asleep",
+          "duration": "permanent",
+          "max_power": 3
+        },
+        {
+          "op": "stun",
+          "target": "all_enemies",
+          "max_power": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "lulled",
+          "amount": 1
+        }
+      ],
+      "text": "Put every enemy with 3 or less Power to Sleep.",
+      "rarity": "rare",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:steam_organ_golem",
+      "name": "Steam Organ Golem",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "keywords": [
+        "beyond:lullaby",
+        "tough"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sleepy_moth",
+      "name": "Sleepy Moth",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the weakest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:steam_organ",
+      "name": "The Steam Organ",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Put a random enemy to Sleep.",
+      "rarity": "epic",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:last_lullaby",
+      "name": "Last Lullaby",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "beyond:asleep",
+          "duration": "permanent"
+        },
+        {
+          "op": "stun",
+          "target": "all_enemies"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lulled",
+          "amount": 1
+        }
+      ],
+      "text": "Put all enemies to Sleep.",
+      "champion_spell_of": "beyond:calliope",
+      "rarity": "epic",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:carousel_horse",
+      "name": "Carousel Horse",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the weakest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:drowsy_air",
+      "name": "Drowsy Air",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen",
+          "max_power": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy with 2 or less Power. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:night_watchwoman",
+      "name": "Night Watchwoman",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sandman",
+      "name": "The Sandman",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:lullaby",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:cradle_song",
+      "name": "Cradle Song",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:asleep",
+          "duration": "permanent"
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lulled",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Put an enemy to Sleep. Grant all allies +0|+2.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:pillow_fighter",
+      "name": "Pillow Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "text": "When I block: Stun the attacker.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:snuffing_lamplighter",
+      "name": "Snuffing Lamplighter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "stunned_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "stunned_enemies",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stunned enemies get -1|-0 and Vulnerable this round.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:music_box_stall",
+      "name": "Music Box Stall",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent",
+              "max_power": 1
+            },
+            {
+              "op": "stun",
+              "target": "weakest_enemy",
+              "max_power": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Put the weakest enemy with 1 or less Power to Sleep.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_calliope",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:gutterlamp",
+      "name": "Gutterlamp",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "text": "Level up: Swallow has dealt 6 damage.",
+      "level_up": {
+        "counter": "swallowed",
+        "at_least": 6,
+        "into": "beyond:gutterlamp_2"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:gutterlamp_2",
+      "name": "Gutterlamp, Belly of Coals",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, I gain 1 more Swallow. Level up: Swallow has dealt 16 damage.",
+      "level_up": {
+        "counter": "swallowed",
+        "at_least": 16,
+        "into": "beyond:gutterlamp_3"
+      },
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:gutterlamp_3",
+      "name": "Gutterlamp, the Dragon of the Alley",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:swallow",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, I gain 1 more Swallow and deal 1 to a random enemy.",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:spark_swallower",
+      "name": "Spark Swallower",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sword_swallower",
+      "name": "Sword Swallower",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:lamp_oil",
+      "name": "Lamp Oil",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:torch_twirler",
+      "name": "Torch Twirler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:lamp_oil"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Lamp Oil in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:breathe_fire",
+      "name": "Breathe Fire",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_stacks",
+          "target": "strongest_ally",
+          "keyword": "beyond:swallow",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy. Grant an ally 1 Swallow.",
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:brimstone_barker",
+      "name": "Brimstone Barker",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:swallow",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:swallow",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 2 Swallow.",
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fire_pit",
+      "name": "The Fire Pit",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "counter": "spells_cast_round"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Deal 1 to the enemy Nexus for each spell you cast this round.",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fire_eaters_feast",
+      "name": "Fire-Eater's Feast",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "beyond:swallow",
+          "amount": 2,
+          "with_keyword": "beyond:swallow"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your Swallow allies 2 Swallow. Draw 1.",
+      "champion_spell_of": "beyond:gutterlamp",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ember_imp",
+      "name": "Ember Urchin",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +1|+0 this round.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:kindle",
+      "name": "Kindle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "beyond:swallow",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally 1 Swallow. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:coal_walker",
+      "name": "Coal Walker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:flash_paper",
+      "name": "Flash Paper",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy and 1 to the enemy Nexus. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:stoker",
+      "name": "Boiler Stoker",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you cast 2 or more spells this round, grant me +2|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fireball_juggle",
+      "name": "Juggled Fireballs",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to two random enemies. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:smoke_ring_man",
+      "name": "Smoke Ring Man",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:swallow",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "performer"
+      ],
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:brazier_row",
+      "name": "Brazier Row",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:swallow",
+              "amount": 2,
+              "with_keyword": "beyond:swallow"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:swallow"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Grant your Swallow allies 2 Swallow. When you cast a spell, grant your Swallow allies +1|+0 this round.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_gutterlamp",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:balloon_animal",
+      "name": "Balloon Animal",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:pop"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest ally +0|+2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:float_away",
+      "name": "Float Away",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "balloon",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon a Balloon of an ally. Grant it +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:carnival_barker",
+      "name": "Carnival Barker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:spotlight"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Balloon.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:star_turn",
+      "name": "Star Turn",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "centre_ally",
+          "power": 3,
+          "health": 3,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant the centre ally +3|+3 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "art": {
+        "motif": "crown",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:cartomancer",
+      "name": "Cartomancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:tarot"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:bad_luck",
+      "name": "Bad Luck",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_falling_tent",
+                "within": 8
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_empty_chair",
+                "within": 8
+              }
+            ],
+            [
+              {
+                "op": "shuffle_into_deck",
+                "side": "enemy",
+                "card": "beyond:fortune_cracked_mirror",
+                "within": 8
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Plant a random Fortune in the enemy deck.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:tent_rigger",
+      "name": "Tent Rigger",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "beyond:strongman"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:brace",
+      "name": "Brace",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +0|+3 this round. If it has 6+ Health, draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:knife_sharpener",
+      "name": "Knife Sharpener",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:knives"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:quick_toss",
+      "name": "Quick Toss",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy. If it's your second spell this round, deal 2 more.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:wind_up_knight",
+      "name": "Wind-up Knight",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy -2|-0 this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "toy"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:new_toy",
+      "name": "Make a New Toy",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "transform",
+          "target": "chosen",
+          "card": "beyond:windup_toy",
+          "max_power": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Turn an enemy with 2 or less Power into a Wind-up Toy. Draw 1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "art": {
+        "motif": "gear",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:flying_tumbler",
+      "name": "Flying Tumbler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:leap"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:vault",
+      "name": "Vault",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:leap",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Leap and Elusive this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:escaped_ostrich",
+      "name": "Escaped Ostrich",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:caged_hyena",
+      "name": "Caged Hyena",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "beyond:caged"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:laughing_hyena"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2. When my countdown ends, the beast breaks free.",
+      "general": true,
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:laughing_hyena",
+      "name": "Laughing Hyena",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "fearsome"
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:sleepwalker",
+      "name": "Sleepwalker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:lullaby"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:yawn",
+      "name": "Yawn",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen",
+          "max_power": 3
+        }
+      ],
+      "text": "Stun an enemy with 3 or less Power.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:fire_breather",
+      "name": "Fire Breather",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:swallow"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "performer"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:ignite",
+      "name": "Ignite",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 300
+      }
+    }
+  ]
+}

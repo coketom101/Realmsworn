@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_bundle_of_strings",
+      "name": "Bundle of Strings",
+      "rarity": "epic",
+      "text": "Moxie only. When a Balloon pops, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_moxie"
+    },
+    {
+      "id": "beyond:relic_ringmasters_whistle",
+      "name": "Ringmaster's Whistle",
+      "rarity": "epic",
+      "text": "Corvo only. When a Balloon pops, grant the centre ally +1|+1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_corvo"
+    },
+    {
+      "id": "beyond:relic_deck_of_ill_omens",
+      "name": "Deck of Ill Omens",
+      "rarity": "epic",
+      "text": "Zell only. When a Fortune comes true, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_zell"
+    },
+    {
+      "id": "beyond:relic_iron_dumbbell",
+      "name": "Iron Dumbbell",
+      "rarity": "epic",
+      "text": "Otto only. Round Start: Grant your champions +0|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_otto"
+    },
+    {
+      "id": "beyond:relic_bandolier_of_knives",
+      "name": "Bandolier of Knives",
+      "rarity": "epic",
+      "text": "Vesper only. When you cast your second spell in a round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_vesper"
+    },
+    {
+      "id": "beyond:relic_silver_wind_up_key",
+      "name": "Silver Wind-up Key",
+      "rarity": "epic",
+      "text": "Mirthmaker only. Round Start: Give the strongest enemy -1|-0 for good.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_mirthmaker"
+    },
+    {
+      "id": "beyond:relic_pouch_of_chalk",
+      "name": "Pouch of Chalk",
+      "rarity": "epic",
+      "text": "Tilda only. When an ally Leaps, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:leap"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_tilda"
+    },
+    {
+      "id": "beyond:relic_ring_of_brass_keys",
+      "name": "Ring of Brass Keys",
+      "rarity": "epic",
+      "text": "Barnaby only. When a beast breaks free, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_barnaby"
+    },
+    {
+      "id": "beyond:relic_brass_organ_pipe",
+      "name": "Brass Organ Pipe",
+      "rarity": "epic",
+      "text": "Calliope only. When you summon a Lullaby ally, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:lullaby"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_calliope"
+    },
+    {
+      "id": "beyond:relic_bottle_of_lamp_oil",
+      "name": "Bottle of Lamp Oil",
+      "rarity": "epic",
+      "text": "Gutterlamp only. When you cast a spell, grant your champions 1 Swallow.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_gutterlamp"
+    }
+  ]
+}

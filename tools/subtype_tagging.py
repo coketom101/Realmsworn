@@ -48,6 +48,10 @@ PACK_SUBTYPES = {
         ("netrunner", "Netrunner", "Netrunners", ["Neon Verge"], "Hackers who walk through the city's locked doors."),
         ("synth", "Synth", "Synths", ["Neon Verge"], "Androids, holograms and runaway minds of the megacity."),
         ("titan", "Titan", "Titans", ["The Worldspine"], "Colossal primordial giants whose bodies are the mountains."),
+        # The Hollow Carnival (2026-12-07, tools/champions63/carnival_*_extras.py)
+        ("performer", "Performer", "Performers", ["The Hollow Carnival"], "Acts of the Hollow Carnival who never stop performing."),
+        ("balloon", "Balloon", "Balloons", ["The Hollow Carnival"], "Paper balloons of the carnival. They pop, and what they copy happens again."),
+        ("toy", "Toy", "Toys", ["The Hollow Carnival"], "Tin and porcelain wind-up toys from the Mirthmaker's tent."),
     ],
     "astra_torment": [
         ("tormentor", "Tormentor", "Tormentors", ["Reign of Torment"], "Servants of the court of torment and its cruel games."),

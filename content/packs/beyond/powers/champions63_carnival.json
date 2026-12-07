@@ -1,0 +1,1790 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_moxie_1",
+      "name": "Loose Strings",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_moxie",
+      "text": "Game Start: Add 2 pops toward my level-up. Round Start: Summon a Balloon.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pops",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_moxie_2",
+      "name": "Fresh Stock",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_moxie",
+      "text": "Game Start: Gain 1 mana gem and create a Squeaky Twister in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:squeaky_twister"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_moxie_3",
+      "name": "Tangled Strings",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_moxie",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pops",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "strongest_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_moxie_4",
+      "name": "Pick a Fight",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_moxie",
+      "text": "When you summon a Balloon, grant it Challenger.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "balloon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_moxie_5",
+      "name": "Lighter Than Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_moxie",
+      "text": "Moxie carries Moxie's Lucky String (+1|+2, Scout). When a Balloon pops, grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_moxie_6",
+      "name": "A Sky Full of Faces",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_moxie",
+      "text": "Round Start: Summon a Balloon of every ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "all_allies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_corvo_1",
+      "name": "Opening Night",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_corvo",
+      "text": "Game Start: Add 2 pops toward my level-up. Round Start: Grant the centre ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pops",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_corvo_2",
+      "name": "Free Tickets",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_corvo",
+      "text": "Game Start: Gain 1 mana gem and create a Balloon Barker in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:balloon_seller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_corvo_3",
+      "name": "Second Night",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_corvo",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Grant the centre ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pops",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_corvo_4",
+      "name": "Standing Room Only",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_corvo",
+      "text": "Balloons count twice toward my win and level-ups.",
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pops",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_corvo_5",
+      "name": "House Lights",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_corvo",
+      "text": "Corvo carries Ringmaster's Top Hat (+1|+1, Challenger). Round Start: Summon a Balloon.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_corvo_6",
+      "name": "Sold Out",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_corvo",
+      "text": "When 10 Balloons have popped, you win.",
+      "abilities": [
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The show sold out early"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "pops",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_1",
+      "name": "Marked Cards",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "Game Start: Add 1 Fortune toward my level-up and plant a random Fortune in the top 5 of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hexes_burst",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 5
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 5
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 5
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_2",
+      "name": "A Coin for the Reading",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "Game Start: Gain 1 mana gem and create a Cross My Palm in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:cross_my_palm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_3",
+      "name": "Marked Deck",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "Game Start: Add 2 Fortunes toward my level-up and plant 2 random Fortunes in the top 5 of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hexes_burst",
+              "amount": 2
+            },
+            {
+              "op": "repeat",
+              "times": 2,
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_falling_tent",
+                        "within": 5
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_empty_chair",
+                        "within": 5
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "side": "enemy",
+                        "card": "beyond:fortune_cracked_mirror",
+                        "within": 5
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_4",
+      "name": "Fate Repeats",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "When a Fortune comes true, plant another in the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 8
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_5",
+      "name": "Good Omens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "Zell carries Zell's Silk Scarf (+0|+2, SpellShield). When a Fortune comes true, grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_zell_6",
+      "name": "It Is Written",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_zell",
+      "text": "Round Start: Plant a random Fortune on top of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_otto_1",
+      "name": "Warm-Up",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_otto",
+      "text": "Game Start: Add 2 lifts toward my level-up. Round Start: Grant your weakest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lifts",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_otto_2",
+      "name": "Morning Weights",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_otto",
+      "text": "Game Start: Gain 1 mana gem and create a Barbell Boy in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:barbell_boy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_otto_3",
+      "name": "Heavier Weights",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_otto",
+      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lifts",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_otto_4",
+      "name": "Iron Act",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_otto",
+      "text": "Your allies have Strongman.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:strongman",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_otto_5",
+      "name": "Brace Yourselves",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_otto",
+      "text": "Otto carries Otto's Iron Belt (+0|+3, Regeneration). Round End: Grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_otto_6",
+      "name": "Strongest in the World",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_otto",
+      "text": "When an ally with Strongman attacks, grant it Overwhelm and +0|+2 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:strongman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vesper_1",
+      "name": "Warm Steel",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vesper",
+      "text": "Game Start: Add 1 knife toward my level-up and create a Thrown Knife in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "knives",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vesper_2",
+      "name": "Polished Blades",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vesper",
+      "text": "Game Start: Gain 1 mana gem and create a Flick in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:flick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vesper_3",
+      "name": "Bandolier",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vesper",
+      "text": "Game Start: Add 2 knives toward my level-up and create 2 Thrown Knives in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "knives",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vesper_4",
+      "name": "Second Nature",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vesper",
+      "text": "Round Start: Gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vesper_5",
+      "name": "Applause",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vesper",
+      "text": "Vesper carries Vesper's Black Ribbon (+2|+0, Quick Attack). When you cast a spell, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vesper_6",
+      "name": "Never Misses",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vesper",
+      "text": "Your allies have Knives. When you cast a spell, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:knives",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:knives",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mirthmaker_1",
+      "name": "Spare Keys",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mirthmaker",
+      "text": "Game Start: Add 1 Toy toward my level-up. Round Start: Give the weakest enemy -1|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mirthmaker_2",
+      "name": "Fresh Paint",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mirthmaker",
+      "text": "Game Start: Gain 1 mana gem and create a Wind Down in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:wind_down"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mirthmaker_3",
+      "name": "A Drawer of Keys",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mirthmaker",
+      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mirthmaker_4",
+      "name": "Finders Keepers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mirthmaker",
+      "text": "Round End: Steal the weakest enemy if it's a Toy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy",
+              "with_subtype": "toy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mirthmaker_5",
+      "name": "Toy Parade",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mirthmaker",
+      "text": "Mirthmaker carries The Golden Key (+1|+1, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "subtype_count": "toy",
+                    "in": "enemies"
+                  },
+                  3
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "toy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_mirthmaker_6",
+      "name": "Everyone Is a Toy",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_mirthmaker",
+      "text": "Round Start: Turn the weakest enemy into a Wind-up Toy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 99
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tilda_1",
+      "name": "Chalked Hands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tilda",
+      "text": "Game Start: Add 2 Leaps toward my level-up. When an ally Leaps, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "leaps",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:leap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tilda_2",
+      "name": "Morning Practice",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tilda",
+      "text": "Game Start: Gain 1 mana gem and create a Tumbling Twin in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:tumbling_twin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tilda_3",
+      "name": "Steady Hands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tilda",
+      "text": "Game Start: Add 4 Leaps toward my level-up. When an ally Leaps, grant it +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "leaps",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:leap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tilda_4",
+      "name": "Everyone Flies",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tilda",
+      "text": "Your Scouts have Leap.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:leap",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "scout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tilda_5",
+      "name": "Light on Their Feet",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tilda",
+      "text": "Tilda carries Tilda's Spangled Leotard (+1|+0, Elusive). When you summon an ally that costs 2 or less, grant it Scout.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "scout",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tilda_6",
+      "name": "The Flying Troupe",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tilda",
+      "text": "Round Start: Grant all allies Leap and Scout.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:leap",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "scout",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_barnaby_1",
+      "name": "Midnight Feeding",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_barnaby",
+      "text": "Game Start: Add 1 freed beast toward my level-up. Round Start: Advance your cages by 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "countdowns_completed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_barnaby_2",
+      "name": "Fresh Straw",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_barnaby",
+      "text": "Game Start: Gain 1 mana gem and create a Menagerie Hand in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:menagerie_hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_barnaby_3",
+      "name": "Hungry Beasts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_barnaby",
+      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "countdowns_completed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_barnaby_4",
+      "name": "Rusty Locks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_barnaby",
+      "text": "When you play a cage, advance your cages by 1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_barnaby_5",
+      "name": "Stampede",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_barnaby",
+      "text": "Barnaby carries Barnaby's Ring of Keys (+1|+2, Tough). When a beast breaks free, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_barnaby_6",
+      "name": "Two of Every Beast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_barnaby",
+      "text": "When you summon a beast that costs 7 or more, summon an Ephemeral copy of it (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_calliope_1",
+      "name": "First Verse",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_calliope",
+      "text": "Game Start: Add 1 Sleep toward my level-up. Round Start: Stunned enemies get -1|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "stunned_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_calliope_2",
+      "name": "Warm Steam",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_calliope",
+      "text": "Game Start: Gain 1 mana gem and create a Hush in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:hush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_calliope_3",
+      "name": "Second Verse",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_calliope",
+      "text": "Game Start: Add 2 Sleeps toward my level-up. Round Start: Stunned enemies get -2|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "stunned_enemies",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_calliope_4",
+      "name": "Encore Verse",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_calliope",
+      "text": "When you summon a Lullaby ally, grant it +1|+1 and draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:lullaby"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_calliope_5",
+      "name": "Hold the Note",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_calliope",
+      "text": "Calliope carries Calliope's Music Box (+0|+2, Barrier). Round Start: Grant all allies +1|+0 this round. Sleeping enemies are Vulnerable this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "vulnerable",
+              "duration": "round",
+              "with_keyword": "beyond:asleep"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_calliope_6",
+      "name": "Everyone Sleeps",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_calliope",
+      "text": "Round Start: Put the strongest enemy to Sleep.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_gutterlamp_1",
+      "name": "Pilot Light",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_gutterlamp",
+      "text": "Game Start: Add 2 Swallow damage toward my level-up. Round Start: Grant your strongest ally 1 Swallow.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "swallowed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_gutterlamp_2",
+      "name": "A Penny a Show",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_gutterlamp",
+      "text": "Game Start: Gain 1 mana gem and create a Lamp Oil in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:lamp_oil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_gutterlamp_3",
+      "name": "Bellows",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_gutterlamp",
+      "text": "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Grant your strongest ally 2 Swallow.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "swallowed",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:swallow",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_gutterlamp_4",
+      "name": "Cheap Tricks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_gutterlamp",
+      "text": "Round Start: The spells in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_gutterlamp_5",
+      "name": "Warm Bellies",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_gutterlamp",
+      "text": "Gutterlamp carries Gutterlamp's Brass Lamp (+2|+1, Impact). When you cast a spell, grant your Swallow allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:swallow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_gutterlamp_6",
+      "name": "The Whole Alley Burns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_gutterlamp",
+      "text": "Your allies have Swallow.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:swallow",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:swallow",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

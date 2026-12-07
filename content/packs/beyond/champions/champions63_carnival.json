@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_moxie",
+      "name": "Moxie Puffwright",
+      "card": "beyond:moxie",
+      "region": "The Hollow Carnival",
+      "homeland": "the Balloon Wagon",
+      "description": "Moxie sells balloons from a painted wagon at the carnival gate. Every balloon she ties is shaped like someone in the crowd, and when it pops, that someone does what they did all over again.",
+      "playstyle": "combo",
+      "themes": [
+        "swarm",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_moxie",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_bundle_of_strings",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:ring_acrobat",
+        "beyond:pump_house"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:squeaky_twister",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Squeaky Twisters start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:balloon_wagon"
+            ]
+          },
+          "text": "Add a The Balloon Wagon to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pin_prick",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Pin Pricks start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_bundle_of_strings"
+            ]
+          },
+          "text": "Unlock the Bundle of Strings relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tent_peg_urchin",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Tent-Peg Urchins start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:moxie",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:helium_hawker",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Helium Hawkers start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:big_top_strongarm",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Big Top Strongarms start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "beyond:balloon_wagon",
+        "beyond:ring_acrobat",
+        "beyond:confetti_burst"
+      ]
+    },
+    {
+      "id": "beyond:champ_corvo",
+      "name": "Ringmaster Corvo Lurch",
+      "card": "beyond:corvo",
+      "region": "The Hollow Carnival",
+      "homeland": "the Big Top",
+      "description": "Corvo has run the Hollow Carnival for longer than anyone can remember, and the posters never change. He promises that one night the show will sell out, and when it does, the carnival will finally rest.",
+      "playstyle": "combo",
+      "themes": [
+        "alt_win",
+        "swarm"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_corvo",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_ringmasters_whistle",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:sell_out_crowd",
+        "beyond:ticket_booth"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:balloon_seller",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Balloon Barkers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:the_big_top"
+            ]
+          },
+          "text": "Add a The Big Top to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:bravo",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Bravos start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_ringmasters_whistle"
+            ]
+          },
+          "text": "Unlock the Ringmaster's Whistle relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:stilt_walker",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Stilt Walkers start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:corvo",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grand_finale",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Grand Finales start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brass_band",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ringside Brass Bands start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:the_big_top",
+        "beyond:sell_out_crowd",
+        "beyond:ticket_booth"
+      ]
+    },
+    {
+      "id": "beyond:champ_zell",
+      "name": "Madame Zell",
+      "card": "beyond:zell",
+      "region": "The Hollow Carnival",
+      "homeland": "the Fortune Wagon",
+      "description": "Madame Zell reads cards in a wagon hung with beads and old silk. She has never told a happy fortune, and every one she has told has come true. Now she deals them out to the carnival's enemies.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_zell",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_deck_of_ill_omens",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:fate_weaver",
+        "beyond:hall_of_tarot"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:palm_reader",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Palm Readers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:fortune_booth"
+            ]
+          },
+          "text": "Add a Fortune Teller's Booth to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:cross_my_palm",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Cross My Palms start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_deck_of_ill_omens"
+            ]
+          },
+          "text": "Unlock the Deck of Ill Omens relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:crystal_gazer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Crystal Gazers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:zell",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:read_the_cards",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Read the Cards start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lantern_medium",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Lantern-Eyed Mediums start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "beyond:fortune_booth",
+        "beyond:fate_weaver",
+        "beyond:stack_the_deck"
+      ]
+    },
+    {
+      "id": "beyond:champ_otto",
+      "name": "Iron Otto",
+      "card": "beyond:otto",
+      "region": "The Hollow Carnival",
+      "homeland": "the Strongman's Stage",
+      "description": "Otto bends iron bars for the crowd twice a night. He has never once been hurt, and he has never once been seen without his iron belt. He lifts the wagons when they sink, and he lifts his friends when they fall.",
+      "playstyle": "midrange",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_otto",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_iron_dumbbell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:bareknuckle_bear",
+        "beyond:strongmans_stage"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:barbell_boy",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Barbell Boys start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:weight_rack"
+            ]
+          },
+          "text": "Add a The Weight Rack to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:iron_grip",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Iron Grips start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_iron_dumbbell"
+            ]
+          },
+          "text": "Unlock the Iron Dumbbell relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:chain_breaker",
+                "item": "base:item_regrowth_moss"
+              }
+            ]
+          },
+          "text": "Your Chain-Breakers start with Regrowth Moss (+0|+2 and Regeneration)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:otto",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:feat_of_iron",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Feats of Iron start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:plate_bender",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Plate Benders start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:weight_rack",
+        "beyond:bareknuckle_bear",
+        "beyond:kettlebell_twins"
+      ]
+    },
+    {
+      "id": "beyond:champ_vesper",
+      "name": "Vesper Knell",
+      "card": "beyond:vesper",
+      "region": "The Hollow Carnival",
+      "homeland": "the Wheel of Knives",
+      "description": "Vesper throws knives at a spinning wheel with someone strapped to it. She has never missed. Whoever is on the wheel tonight is always someone who annoyed her yesterday.",
+      "playstyle": "tempo",
+      "themes": [
+        "spells",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_vesper",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_bandolier_of_knives",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:sword_box_magician",
+        "beyond:near_miss"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:knife_assistant",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Knife Thrower's Assistants start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:spinning_wheel"
+            ]
+          },
+          "text": "Add a The Spinning Wheel to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:flick",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          },
+          "text": "Your Flicks start with Spark Rune (also deal 2 to the enemy Nexus)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_bandolier_of_knives"
+            ]
+          },
+          "text": "Unlock the Bandolier of Knives relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:knife_juggler",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Knife Jugglers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:vesper",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spin_the_wheel",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spin the Wheels start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:masked_knife_master",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Masked Knife Masters start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "beyond:spinning_wheel",
+        "beyond:sword_box_magician",
+        "beyond:knife_rack"
+      ]
+    },
+    {
+      "id": "beyond:champ_mirthmaker",
+      "name": "The Mirthmaker",
+      "card": "beyond:mirthmaker",
+      "region": "The Hollow Carnival",
+      "homeland": "the Toy Tent",
+      "description": "Nobody has seen the Mirthmaker's face, only the white gloves and the brass key. Children who wander into the Toy Tent come out with a new toy. Grown-ups who wander in come out as one.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_mirthmaker",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_silver_wind_up_key",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:rocking_horse",
+        "beyond:broken_spring"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tin_drummer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Tin Drummers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:toy_tent"
+            ]
+          },
+          "text": "Add a The Toy Tent to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wind_down",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Wind Downs start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_silver_wind_up_key"
+            ]
+          },
+          "text": "Unlock the Silver Wind-up Key relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:key_turner",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Key-Turners start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mirthmaker",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:toy_box",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Toy Boxes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:music_box_dancer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Music Box Dancers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "beyond:toy_tent",
+        "beyond:rocking_horse",
+        "beyond:broken_spring"
+      ]
+    },
+    {
+      "id": "beyond:champ_tilda",
+      "name": "Tilda Tumble",
+      "card": "beyond:tilda",
+      "region": "The Hollow Carnival",
+      "homeland": "the High Trapeze",
+      "description": "Tilda was born in a travelling wagon and learned to fly before she could walk. She never uses a net. When the carnival goes to war, she goes over the top of it, twice.",
+      "playstyle": "aggro",
+      "themes": [
+        "evasion",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_tilda",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_pouch_of_chalk",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:catcher",
+        "beyond:double_somersault"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tumbling_twin",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Tumbling Twins start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:high_wire"
+            ]
+          },
+          "text": "Add a The High Wire to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hup",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Hup!s start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_pouch_of_chalk"
+            ]
+          },
+          "text": "Unlock the Pouch of Chalk relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:trapeze_flyer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Trapeze Flyers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tilda",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:human_pyramid",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Human Pyramids start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:cannon_act",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Human Cannonballs start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "beyond:high_wire",
+        "beyond:catcher",
+        "beyond:double_somersault"
+      ]
+    },
+    {
+      "id": "beyond:champ_barnaby",
+      "name": "Barnaby Cage",
+      "card": "beyond:barnaby",
+      "region": "The Hollow Carnival",
+      "homeland": "the Menagerie Wagons",
+      "description": "Barnaby keeps the carnival's menagerie in a row of iron-barred wagons. He feeds them at midnight and talks to them in a low voice. When the carnival needs them, he unlocks the doors and steps aside.",
+      "playstyle": "ramp",
+      "themes": [
+        "growth",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_barnaby",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_ring_of_brass_keys",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:great_maned_lion",
+        "beyond:menagerie_row"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:menagerie_hand",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Menagerie Hands start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:old_bear_hugo"
+            ]
+          },
+          "text": "Add a Old Bear Hugo to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rattle_the_bars",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rattle the Bars start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_ring_of_brass_keys"
+            ]
+          },
+          "text": "Unlock the Ring of Brass Keys relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:caged_tiger",
+                "item": "base:item_quick_gears"
+              }
+            ]
+          },
+          "text": "Your Caged Tigers start with Quick Gears (Countdown 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:barnaby",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:beast_feeder",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Beast Feeders start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:caged_elephant",
+                "item": "base:item_quick_gears"
+              }
+            ]
+          },
+          "text": "Your Caged Elephants start with Quick Gears (Countdown 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_landmarks"
+      ],
+      "reward_cards": [
+        "beyond:old_bear_hugo",
+        "beyond:great_maned_lion",
+        "beyond:lion_tamer"
+      ]
+    },
+    {
+      "id": "beyond:champ_calliope",
+      "name": "Calliope",
+      "card": "beyond:calliope",
+      "region": "The Hollow Carnival",
+      "homeland": "the Steam Organ",
+      "description": "Calliope sings with the great steam organ that drives the carousel. Her voice is the sweetest thing in the carnival, and nobody who hears the last verse is awake to hear the end of it.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_calliope",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_brass_organ_pipe",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:sandman",
+        "beyond:music_box_stall"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:dream_organist",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Dream Organists start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:steam_organ"
+            ]
+          },
+          "text": "Add a The Steam Organ to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hush",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Hushes start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_brass_organ_pipe"
+            ]
+          },
+          "text": "Unlock the Brass Organ Pipe relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sleepy_moth",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Sleepy Moths start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:calliope",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mesmerist",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Mesmerists start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:steam_organ_golem",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Steam Organ Golems start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "beyond:steam_organ",
+        "beyond:sandman",
+        "beyond:cradle_song"
+      ]
+    },
+    {
+      "id": "beyond:champ_gutterlamp",
+      "name": "Gutterlamp the Fire-Eater",
+      "card": "beyond:gutterlamp",
+      "region": "The Hollow Carnival",
+      "homeland": "the Sideshow Alley",
+      "description": "Gutterlamp eats fire in the sideshow alley for a penny a show. Nobody knows what he does with it all. Then at the end of the night he opens his mouth, and the sky over the carnival goes orange.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_gutterlamp",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_bottle_of_lamp_oil",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:smoke_ring_man",
+        "beyond:brazier_row"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spark_swallower",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spark Swallowers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:fire_pit"
+            ]
+          },
+          "text": "Add a The Fire Pit to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lamp_oil",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          },
+          "text": "Your Lamp Oils start with Spark Rune (also deal 2 to the enemy Nexus)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_bottle_of_lamp_oil"
+            ]
+          },
+          "text": "Unlock the Bottle of Lamp Oil relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sword_swallower",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Sword Swallowers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:gutterlamp",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:breathe_fire",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Breathe Fires start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brimstone_barker",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Brimstone Barkers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "beyond:fire_pit",
+        "beyond:smoke_ring_man",
+        "beyond:brazier_row"
+      ]
+    }
+  ]
+}

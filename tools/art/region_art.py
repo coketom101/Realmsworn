@@ -63,6 +63,11 @@ REGIONS = {
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from worlds2 import build as _worlds2  # noqa: E402
 REGIONS.update({s.region: (s.region_art, STYLE) for s in _worlds2.all_sets() if s.region_art})
+# New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import champions63  # noqa: E402
+for _row in champions63.set_rows("region_pictures"):
+    REGIONS.update({_r: (_d, STYLE) for _r, _d in _row.items()})
 
 # One picture per Journey leg, in order (journeys.json default legs: The Call, The Proving, The Reckoning, The Legend).
 LEGS = [

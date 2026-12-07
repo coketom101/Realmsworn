@@ -323,6 +323,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from worlds2 import build as _worlds2  # noqa: E402
 GROUPS += _worlds2.set_field("foes")
 
+# New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
+import champions63  # noqa: E402
+GROUPS += champions63.set_rows("foes")
+
 # Astralab "II" encounters stretch to the top tiers (these packs have only four foes each).
 TIER_OVERRIDE = {"astra_elight": {"II": [3, 13]}, "astra_rev": {"II": [3, 13]}, "astra_torment": {"II": [3, 13]}}
 

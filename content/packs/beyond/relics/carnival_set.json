@@ -1,0 +1,508 @@
+{
+ "schema_version": 1,
+ "relics": [
+  {
+   "id": "beyond:relic_golden_ticket",
+   "name": "Golden Ticket",
+   "rarity": "common",
+   "archetype": "pop",
+   "universal": true,
+   "text": "Game Start: Summon a Balloon.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "balloon"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:pop",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_helium_tank",
+   "name": "Helium Tank",
+   "rarity": "rare",
+   "archetype": "pop",
+   "universal": true,
+   "text": "When you summon a champion, grant it Pop.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:pop",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_confetti_cannon",
+   "name": "Confetti Cannon",
+   "rarity": "rare",
+   "archetype": "pop",
+   "universal": true,
+   "text": "When one of your Balloons pops, deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "balloon_pops",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:pop",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_limelight_lamp",
+   "name": "Limelight Lamp",
+   "rarity": "common",
+   "archetype": "spotlight",
+   "universal": true,
+   "text": "Round Start: Your middle ally gets +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "centre_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:spotlight",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_crystal_ball",
+   "name": "Crystal Ball",
+   "rarity": "rare",
+   "archetype": "tarot",
+   "universal": true,
+   "text": "Game Start: Plant a random Fortune in the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_falling_tent"
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_empty_chair"
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_cracked_mirror"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:tarot",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_strength_bell",
+   "name": "Strength Bell",
+   "rarity": "common",
+   "archetype": "strongman",
+   "universal": true,
+   "text": "When you summon a champion, grant it Strongman.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:strongman",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_chalk_bag",
+   "name": "Chalk Bag",
+   "rarity": "rare",
+   "archetype": "strongman",
+   "universal": true,
+   "text": "When an ally with Strongman attacks, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:strongman"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:strongman",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_knife_belt",
+   "name": "Knife Belt",
+   "rarity": "rare",
+   "archetype": "knives",
+   "universal": true,
+   "text": "When you summon a champion, grant it Knives.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:knives",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_spare_mainspring",
+   "name": "Spare Mainspring",
+   "rarity": "rare",
+   "archetype": "clockwork",
+   "universal": true,
+   "text": "When an enemy Toy dies, draw 1.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "toy"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:clockwork",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_trapeze_bar",
+   "name": "Trapeze Bar",
+   "rarity": "rare",
+   "archetype": "leap",
+   "universal": true,
+   "text": "When you summon a champion, grant it Leap.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:leap",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_tamers_stool",
+   "name": "Tamer's Stool",
+   "rarity": "common",
+   "archetype": "tamer",
+   "universal": true,
+   "text": "When you summon a Beast, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "beast"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:tamer",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:relic_brass_music_box",
+   "name": "Brass Music Box",
+   "rarity": "epic",
+   "archetype": "lullaby",
+   "universal": true,
+   "text": "Round Start: Put the weakest enemy to Sleep.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:asleep",
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:lullaby",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_lamp_oil_flask",
+   "name": "Lamp Oil Flask",
+   "rarity": "rare",
+   "archetype": "swallow",
+   "universal": true,
+   "text": "When you summon a champion, grant it Swallow.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:swallow",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_ring_of_fire",
+   "name": "Ring of Fire",
+   "rarity": "epic",
+   "archetype": "swallow",
+   "universal": true,
+   "text": "Round End: If you cast 2 or more spells this round, deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "beyond:swallow",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_big_top_banner",
+   "name": "Big Top Banner",
+   "rarity": "epic",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "Round Start: If you have 4 or more allies, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_prize_plush",
+   "name": "Prize Plush",
+   "rarity": "common",
+   "archetype": "death",
+   "universal": true,
+   "text": "When an ally dies, grant your strongest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:relic_ringmasters_top_hat",
+   "name": "The Ringmaster's Top Hat",
+   "rarity": "legendary",
+   "archetype": "pop",
+   "universal": true,
+   "text": "Round Start: Summon a Balloon of your strongest ally. When a Balloon pops, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "balloon",
+       "target": "strongest_ally"
+      }
+     ]
+    },
+    {
+     "trigger": "balloon_pops",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

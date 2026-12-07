@@ -227,6 +227,9 @@ func _fill_detail():
 	if rules != "":
 		var r = ui._add_label(col, rules, 15)
 		r.name = "CodexRules"
+		if kind not in ["regions", "keywords"]:
+			r.set_meta("ref_source", id)   # hover or hold the rules: the cards and keywords it names (ref_peek.gd)
+			r.mouse_filter = Control.MOUSE_FILTER_PASS
 		r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if str(d.get("lore", "")) != "":
 		_section("Lore")

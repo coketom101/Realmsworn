@@ -533,3 +533,8 @@
 - The pack adventure and the ten champions were simmed with tools/champion_matchups.gd only (games=4); no full
   balance_sweep of the adventure yet.
 - foes_packs.py, pack_adventures.py and foe_power_looks.py rewrite other packs' files when re-run: keep only hellbreak's.
+## Related-card panel (2026-12-07)
+- The panel follows effect data only: a power whose effect picks a random card from a pool (no card id in its data)
+  shows no card, and a bonus star that puts an item on a key card shows that card (it is the card that changes).
+- Not yet tagged: champion page Gameplan rows, curse/duo texts, adventure setup's Journey leg texts. Not felt on a
+  real phone yet (long-press opens it; check it does not fight the long-press tooltip).

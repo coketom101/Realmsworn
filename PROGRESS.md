@@ -3379,3 +3379,26 @@ looks, weapons, familiars, lines or systems from any existing game (agreed bound
   journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
 - Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
   a deck rule ({"deck": "arm", "at_least": 3}) instead.
+## Related cards and keywords beside powers, relics, items, Marks and stars (2026-12-07, thread "Show previews of cards that powers create")
+Thomas: "with powers is there a way to see the card if it says create a x card in hand", then "same for any of the
+powers that have keywords on them". Like the associated cards a card game shows beside a card.
+- src/ui/card_refs.gd (pure, tested): CardRefs.cards(db, what) lists the cards a power, star power (prestige tiers
+  too), relic (ranked too), item, Mark, constellation node, treasure or card creates, summons, transforms into or
+  otherwise names in its effect data (never the text); conditions/requires/synergy fields are skipped, a Mark or star
+  node is followed into its power, a card's items count. CardRefs.keywords lists the keywords its effects grant or
+  name (keyword params, an item's own keywords), then keywords and rules words its text names (CardText.glossary,
+  no timing words), at most 4.
+- src/ui/ref_peek.gd (main.ref_peek): a panel beside whatever the pointer is on with those cards (full card faces,
+  190x266 for one or two) and keyword boxes with icons. Sources: meta "ref_source" (an id or entry), "power_id"
+  (enemy power rows), "zoom_card" (deck rows, treasure tiles), else a CardWidget (a power drawn as a card shows cards
+  and keywords; a real card shows the cards it makes, not on battle screens). With a mouse the panel lets the pointer
+  through and goes when it leaves; on touch a long-press opens it (TouchInput.ref_peek) and it stays until the next
+  touch outside it, so its cards can be tapped open in the full card view.
+- Tagged: reward medallions and power/relic reward cards, shop wares, trader power trades, the run panel's powers,
+  relics and set bonuses, run viewer tiles, stop preview enemy powers, the battle's enemy effect chip, relic picker,
+  inventory and slots, constellation stars (bonus stars too), Marks, Codex rules, deck rows, treasure tiles. New
+  screens that list a power/relic/item: set meta "ref_source" on the row (mouse_filter not IGNORE).
+- Battle hover panel: the hovered card's related cards (main.related_cards: own effects + its items, two at most).
+  Full card view: its RELATED CARDS now include cards its items make.
+- Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
+  tests/suites/ref_peek.gd.

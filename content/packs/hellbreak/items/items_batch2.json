@@ -208,6 +208,99 @@
       "champions": [
         "hellbreak:champ_gorrow"
       ]
+    },
+    {
+      "id": "hellbreak:item_hellfire_edge",
+      "name": "Hellfire Edge",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "subtype",
+      "text": "When equipped: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "arm"
+      ],
+      "requires": [
+        {
+          "deck": "arm",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:item_quick_release",
+      "name": "Quick-Release Clip",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "subtype",
+      "text": "+1|+1.",
+      "power": 1,
+      "health": 1,
+      "subtypes": [
+        "arm"
+      ],
+      "requires": [
+        {
+          "deck": "arm",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:item_engraved_grip",
+      "name": "Engraved Grip",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "subtype",
+      "text": "When equipped: Gain 1 Flair.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "arm"
+      ],
+      "requires": [
+        {
+          "deck": "arm",
+          "at_least": 3
+        }
+      ]
     }
   ]
 }

@@ -163,16 +163,23 @@
    "rarity": "rare",
    "archetype": "removal",
    "universal": true,
-   "text": "Round Start: Give the strongest enemy 1 Debt.",
+   "text": "When you cast a spell, give the strongest enemy 1 Debt and your weakest ally +1|+0 this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "add_stacks",
        "target": "strongest_enemy",
        "keyword": "hellbreak:debt",
        "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
       }
      ],
      "conditions": [

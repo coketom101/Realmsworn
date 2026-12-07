@@ -51,7 +51,7 @@ def build():
                 relics[short(relic_entry(ch)["id"])] = ch.relic_look
         cards.update({short(c["id"]): B.looks[c["id"]] for c in B.cards if c["id"] not in form_ids})
     extra = set_looks()
-    relics.update({k: v for k, v in extra.items() if not k.startswith("power_")})
+    relics.update({k: v for k, v in extra.items() if not k.startswith(("power_", "item_"))})
     powers = {k: v for k, v in extra.items() if k.startswith("power_")}
     # enemy foe power looks are added by tools/art/foe_power_looks.py: keep them
     if os.path.exists(LOOKS):

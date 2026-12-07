@@ -304,10 +304,7 @@
     "relic_antler_tag": "a hunting tag carved from antler, tied with red string",
     "relic_club_wristband": "a red velvet club wristband stamped with a moth",
     "relic_subway_token": "an old brass subway token with a hole in the middle, glowing faintly",
-    "relic_hellfire_core": "a fist-sized molten core of violet hellfire in a cracked iron cage",
-    "item_hellfire_edge": "a blade edge glowing violet like a hot wire",
-    "item_quick_release": "a steel quick-release clip on a weapon strap, sparking",
-    "item_engraved_grip": "a wrapped weapon grip engraved with tiny demon runes"
+    "relic_hellfire_core": "a fist-sized molten core of violet hellfire in a cracked iron cage"
   },
   "powers": {
     "power_night_shift": "a cracked wristwatch reading three in the morning",

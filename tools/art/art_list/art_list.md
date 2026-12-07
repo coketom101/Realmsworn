@@ -1,6 +1,6 @@
 # Art list
 
-9073 pictures: 4674 cards, 674 relics, 2835 powers, 859 items, 31 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+9076 pictures: 4674 cards, 674 relics, 2835 powers, 862 items, 31 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -18218,10 +18218,14 @@
   fantasy object illustration of an enchanted trinket: a heavy gold pocket watch whose face is a tiny ledger page, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dented Lighter** (item) - `art/items/hellbreak--item_dented_lighter.png`
   fantasy object illustration of an enchanted trinket: a battered brass lighter with a grinning demon engraved on it, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Engraved Grip** (item) - `art/items/hellbreak--item_engraved_grip.png`
+  fantasy object illustration of an enchanted trinket: a wrapped weapon grip engraved with tiny demon runes, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gold Tooth** (item) - `art/items/hellbreak--sig_vaultmaw.png`
   fantasy object illustration of an enchanted trinket called gold tooth, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Headlight Eye** (item) - `art/items/hellbreak--sig_gorrow.png`
   fantasy object illustration of an enchanted trinket called headlight eye, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hellfire Edge** (item) - `art/items/hellbreak--item_hellfire_edge.png`
+  fantasy object illustration of an enchanted trinket: a blade edge glowing violet like a hot wire, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hourglass Pin** (item) - `art/items/hellbreak--sig_ambrose.png`
   fantasy object illustration of an enchanted trinket called hourglass pin, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lopsided Grin** (item) - `art/items/hellbreak--sig_sol.png`
@@ -18230,6 +18234,8 @@
   fantasy object illustration of an enchanted trinket called mirrored shades, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quick Coupler** (item) - `art/items/hellbreak--item_quick_coupler.png`
   fantasy object illustration of an enchanted trinket: a chunky steel quick-release coupler glowing cyan at its seams, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Quick-Release Clip** (item) - `art/items/hellbreak--item_quick_release.png`
+  fantasy object illustration of an enchanted trinket: a steel quick-release clip on a weapon strap, sparking, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rail Spike** (item) - `art/items/hellbreak--item_rail_spike.png`
   fantasy object illustration of an enchanted trinket: a long iron rail spike glowing with violet sparks, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Red Lipstick** (item) - `art/items/hellbreak--sig_velvetine.png`

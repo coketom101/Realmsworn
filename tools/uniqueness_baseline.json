@@ -7610,6 +7610,10 @@
    "expansion1:star_vexa_3"
   ],
   [
+   "expansion1:star_tessaly_1",
+   "expansion1:star_tessaly_3"
+  ],
+  [
    "astra_torment:star_malachar_1",
    "astra_torment:star_malachar_3"
   ],
@@ -7742,10 +7746,6 @@
    "base:star_grask_3"
   ],
   [
-   "expansion1:star_dorrit_1",
-   "expansion1:star_dorrit_3"
-  ],
-  [
    "expansion1:star_juniper_1",
    "expansion1:star_juniper_3"
   ],
@@ -7842,6 +7842,10 @@
    "beyond:star_warden_1"
   ],
   [
+   "expansion1:star_dorrit_1",
+   "expansion1:star_dorrit_3"
+  ],
+  [
    "base:star_lio_1",
    "base:star_lio_3"
   ],
@@ -7884,10 +7888,6 @@
   [
    "beyond:star_vashka_1",
    "beyond:star_vashka_3"
-  ],
-  [
-   "beyond:star_vyrrith_1",
-   "beyond:star_vyrrith_3"
   ],
   [
    "astra_torment:star_casimir_1",

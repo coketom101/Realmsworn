@@ -6,7 +6,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Game Start: Count 2 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 1.",
+      "text": "Game Start: Count 4 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 2 and grant it +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -14,7 +14,7 @@
             {
               "op": "add_counter",
               "counter": "cards_drawn",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -24,7 +24,14 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -61,42 +68,20 @@
     },
     {
       "id": "astra_elight:star_aurelian_3",
-      "name": "Dawn Vow III",
+      "name": "Dawn Tribunal",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Game Start: Count 4 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 2 and grant it +1|+0 this round.",
+      "text": "Round Start: Grant your weakest ally Judgement.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "cards_drawn",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
-            },
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "astra_elight:judgement_keyword"
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "astra_elight:judgement_keyword",
+              "duration": "permanent"
             }
           ]
         }

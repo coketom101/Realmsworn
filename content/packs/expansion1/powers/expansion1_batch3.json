@@ -7,42 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dagny",
-      "text": "Game Start: Summon a Horn-Bearer and add 1 Gallop. When an ally attacks, grant it +1|+0 this round.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "summon",
-              "card": "expansion1:horn_bearer"
-            },
-            {
-              "op": "add_counter",
-              "counter": "gallops",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_dagny_3",
-      "name": "Horn Call III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_dagny",
       "text": "Game Start: Summon a Horn-Bearer and add 1 Gallop. When an ally attacks, grant it +1|+1 this round.",
       "abilities": [
         {
@@ -68,6 +32,40 @@
               "power": 1,
               "health": 1,
               "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dagny_3",
+      "name": "Gallop Onward",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dagny",
+      "text": "Round End: If you attacked this round, add 1 Gallop and grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "attacks_round",
+              "value": 1
             }
           ]
         }
@@ -110,41 +108,6 @@
     {
       "id": "expansion1:star_quenna_1",
       "name": "Price on Their Heads",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_quenna",
-      "text": "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "bounties",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "gain_gold",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "vulnerable"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_quenna_3",
-      "name": "Price on Their Heads III",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
@@ -196,6 +159,27 @@
       ]
     },
     {
+      "id": "expansion1:star_quenna_3",
+      "name": "Open Hunt",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna",
+      "text": "Round Start: Deal 1 to every marked (Vulnerable) enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "vulnerable"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:star_quenna_6",
       "name": "Open Season",
       "rarity": "legendary",
@@ -238,52 +222,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "Game Start: Add 1 Flurry and create a Spare Cog in hand. When you play your 2nd card in a round, grant your champions +1|+0 this round.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "flurries",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "expansion1:spare_cog"
-            }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "cards_played_round"
-              },
-              "op": "==",
-              "right": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_juniper_3",
-      "name": "Tinker's Kit III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_juniper",
       "text": "Game Start: Add 2 Flurries and create a Spare Cog in hand. When you play your 2nd card in a round, grant your champions +1|+1 this round.",
       "abilities": [
         {
@@ -319,6 +257,42 @@
               },
               "op": "==",
               "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_juniper_3",
+      "name": "Spring-Loaded",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_juniper",
+      "text": "When you play your 3rd card in a round, refill 1 mana and grant your allies +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 3
             }
           ]
         }

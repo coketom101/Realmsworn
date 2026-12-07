@@ -5722,11 +5722,11 @@ func test_astralab_star_powers_run():
 	var filler = []
 	for i in range(30):
 		filler.append("base:recruit")
-	gm.setup({"player": {"cards": filler, "powers": ["astra_elight:star_aurelian_3", "astra_rev:relic_sealbreaker_key", "astra_rev:star_eternus_1"]},
+	gm.setup({"player": {"cards": filler, "powers": ["astra_elight:star_aurelian_1", "astra_rev:relic_sealbreaker_key", "astra_rev:star_eternus_1"]},
 		"enemy": {"cards": filler}, "sandbox": true})
 	gm.apply({"type": "mulligan", "player": 0, "indices": []})
 	gm.apply({"type": "mulligan", "player": 1, "indices": []})
-	check(int(gm.players[0]["counters"].get("cards_drawn", 0)) >= 4, "Dawn Vow III counts 4 cards drawn toward the level-up")
+	check(int(gm.players[0]["counters"].get("cards_drawn", 0)) >= 4, "Dawn Vow (the old III numbers, now on the 1-star) counts 4 cards drawn toward the level-up")
 	gm.players[0]["hand"].append("astra_rev:rev_eternus")
 	Effects.run(gm, {"op": "reduce_cost", "card": "astra_rev:rev_eternus", "cards": "hand", "deck": true, "amount": 0}, {"player": 0, "source": -1})
 	check(gm.card(gm.players[0]["hand"].back())["cost"] == 100, "Eternus added after Game Start keeps its base cost")

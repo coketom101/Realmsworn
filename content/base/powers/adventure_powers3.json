@@ -576,7 +576,7 @@
     "base:syn_discard",
     "base:syn_giants"
    ],
-   "text": "Round Start: If your deck has 15 or fewer cards, grant your Deepkin +1|+1.",
+   "text": "Round Start: If your deck has 15 or fewer cards, grant your Deepkin Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -587,7 +587,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "deepkin"
+       "with_subtype": "deepkin",
+       "everywhere": true
       }
      ],
      "conditions": [

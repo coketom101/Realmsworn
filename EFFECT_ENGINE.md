@@ -168,8 +168,24 @@ A pack keyword can carry abilities. Every unit with that keyword runs them like 
 More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
-## Not yet
-"Everywhere" effects. (Cost changes for cards in the deck arrived in 0.23 for named cards.)
+## Everywhere (2026-12-07)
+`buff`, `grant_keyword` and `add_stacks` take `"everywhere": true`: the effect reaches the matching units on your board
+now (as before) and every matching unit card of yours wherever it is: in hand, in the deck, created or summoned
+later, recalled and played again. Only permanent effects are kept (a `buff` needs `"duration": "permanent"`).
+- Who it reaches comes from the target and the effect's filters: `all_allies` / `other_allies` (every unit of yours),
+  `ally_champions` (your champions), or a single unit (`self`, `event_unit`, `chosen`, ...: that card and every copy
+  of it), narrowed by `with_subtype`, `without_subtype`, `with_keyword`, `without_keyword` (cards in hand and deck are
+  matched by their printed subtypes and keywords).
+- `"scope": "adventure"` keeps it for the rest of the adventure (persist `everywhere`, carried by AdventureRun like
+  the other persist parts); the default keeps it for this battle.
+- Cards in hand and deck are never rewritten. Each buff is an entry in `players[p]["everywhere"]` (or
+  persist `everywhere`), entries with the same filter and keyword add up (Combat.add_everywhere, at most 64), and
+  Combat.summon adds them when a unit enters the board (Combat._apply_everywhere, after Power Fantasy scaling; the
+  unit keeps `everywhere` = how many it took). Combat.everywhere_bonus(p, card) is what a card gets;
+  Combat.shown_stats includes it, so the hand display and the AI see the bigger stats.
+- Counter `everywhere_buffs` (each Everywhere buff given). Keyword `everywhere` (content/base/keywords.json) is the
+  word cards use in their text and the mark that hand cards and board units carrying a buff show; no unit prints it.
+- Content: `tools/everywhere_pass.py` turned ~290 player effects into Everywhere effects (see CONTENT_SCHEMA.md).
 
 ## Graft (expansion 1, Sola)
 Op `graft {target, into}`: fuses one of your units into another. `target` is the donor (default `chosen`); `into` is the receiver (default `strongest_other_ally`). The donor is obliterated (no Last Breath, no death triggers; its equipment goes back to hand). The receiver keeps the donor's current Power and Health (damage taken off) as a permanent buff, and its keywords and stacks for good, except Ephemeral and equipment keywords. With no receiver nothing happens. Each graft adds 1 to the built-in counter `grafts` and fires `ally_grafted` (event_unit = the receiver).
@@ -364,3 +380,19 @@ Side config `treasure` (a card id, level ids like `base:loot_x^5` included) mark
 At the start of Round 3 (Combat.TREASURE_CALL_ROUND), once per game, if that card is neither in hand nor already
 played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an Echo effect: a `create` of the
 "^10c" copy when played.
+
+## Hellforged Arms (Hellbreak pack, 2026-12-07)
+- Op `throw_equipment {thrower (default self), target (default strongest_enemy), bonus?, into? (hand|destroy), keep?, then?}`:
+  each thrower (one of your units carrying equipment) throws it at the target for the equipment's Power (+Forge) +
+  bonus (Power Fantasy scales it). `then` runs once per unit hit with `event_unit` = that unit and `event_card` = the
+  equipment. The equipment then leaves the thrower (`into`, default back to hand, where the usual once-a-round lock
+  applies) unless `keep` is true or one of its keywords is defined with `"return_on_throw": true` (it flies back).
+  Counter `throws`, side trigger `ally_throws` (event_unit = the thrower, event_card = the equipment). In a spell use
+  `targets: ["ally_equipped_unit", "enemy_unit"]` with thrower `chosen` and target `chosen2`.
+- Op `equip_from_hand {target (default self), pick costliest|cheapest|random, subtype?}`: puts an equipment card from
+  your hand on each target ally for free (never the same card it already wears, never a copy already played this
+  round). The equipment it replaces goes back to your hand; each replacement counts `equip_swaps`. The new
+  equipment's `on_equip` abilities and `ally_equipped` fire as for a normal play.
+- `on_equip` and `ally_equipped` now carry `event_card` = the equipment, so `event_card_subtype` can tell guns from
+  blades. Value `{"stat": "equipped", "of": target}` is 1 when that unit carries equipment, else 0.
+  Tests: tests/suites/hellbreak_engine.gd.

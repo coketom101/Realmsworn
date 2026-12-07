@@ -662,7 +662,7 @@
       "rarity": "epic",
       "archetype": "legacy",
       "universal": true,
-      "text": "Round Start: Grant your allies with Legacy +1|+1.",
+      "text": "Round Start: Grant your allies with Legacy Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -673,7 +673,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "legacy"
+              "with_keyword": "legacy",
+              "everywhere": true
             }
           ]
         }
@@ -1456,7 +1457,7 @@
       "rarity": "legendary",
       "archetype": "legacy",
       "universal": true,
-      "text": "When you summon an ally, grant it Legacy. Round End: Grant your allies with Legacy +1|+1.",
+      "text": "When you summon an ally, grant it Legacy. Round End: Grant your allies with Legacy Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1478,7 +1479,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "legacy"
+              "with_keyword": "legacy",
+              "everywhere": true
             }
           ]
         }

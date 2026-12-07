@@ -185,6 +185,13 @@ REGIONS = {
         '<path d="M50 22 L88 62 L88 88 L12 88 L12 62Z" %s/>'
         '<path d="M50 22 L34 62 M50 22 L66 62" stroke="#000" stroke-width="5" opacity="0.55"/>'
         '<path d="M42 88 L42 72 Q50 64 58 72 L58 88Z" fill="#000" opacity="0.6"/>' % (S, sw(4), W, W)),
+    # a city split open by hell: a flame bursting up through a cracked street
+    "The Hellbreak": ("#a040ff",
+        '<path d="M50 6 C58 22 72 30 70 50 C76 44 78 38 78 32 C88 46 86 66 76 76 L24 76 C14 66 12 48 24 36 '
+        'C24 44 28 48 32 50 C30 30 42 22 50 6Z" %s/>'
+        '<path d="M8 82 L30 80 L38 88 L50 80 L62 90 L72 80 L92 84 L92 94 L8 94Z" %s/>'
+        '<path d="M50 34 L44 50 L54 56 L46 72" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round" '
+        'stroke-linejoin="round" opacity="0.6"/>' % (W, W)),
     # a megacity of runners and ripperdocs: a chip with traces
     "Neon Verge": ("#30e8ff",
         '<rect x="28" y="28" width="44" height="44" rx="5" %s/>'
@@ -247,6 +254,7 @@ PAINT = {
     "The Gilded Necropolis": ("gold", "a stepped stone tomb with a dark arched doorway and a small sun above it"),
     "The Drake Clans": ("fire-red", "a large dragon egg raked by three diagonal claw marks"),
     "The Hollow Carnival": ("violet", "a striped circus big-top tent with a small pennant on its peak"),
+    "The Hellbreak": ("violet hellfire", "a flame bursting up through a cracked city street"),
     "Neon Verge": ("electric cyan", "a square microchip with circuit traces running out from all four sides"),
     "The Worldspine": ("weathered stone", "a jagged mountain peak with a closed sleeping eye carved into its face"),
     "Reign of Torment": ("dark crimson", "a crown of sharp thorn spikes on a heavy band"),

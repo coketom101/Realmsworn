@@ -797,10 +797,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "drone"
+     "with_subtype": "drone",
+     "everywhere": true
     }
    ],
-   "text": "Grant your Drones +1|+1.",
+   "text": "Grant your Drones Everywhere +1|+1.",
    "rarity": "common",
    "region": "Neon Verge",
    "support_of": "beyond:champ_ozzie",
@@ -1201,12 +1202,13 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:sentry"
+       "with_keyword": "beyond:sentry",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your allies with Sentry +0|+1.",
+   "text": "Round Start: Grant your allies with Sentry Everywhere +0|+1.",
    "rarity": "common",
    "region": "Neon Verge",
    "support_of": "beyond:champ_warden",
@@ -1582,12 +1584,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "cyborg"
+       "with_subtype": "cyborg",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Cyborgs +1|+0.",
+   "text": "When summoned: Grant your other Cyborgs Everywhere +1|+0.",
    "rarity": "rare",
    "region": "Neon Verge",
    "subtypes": [
@@ -1644,12 +1647,13 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:sync"
+       "with_keyword": "beyond:sync",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Sync allies +0|+1.",
+   "text": "When summoned: Grant your other Sync allies Everywhere +0|+1.",
    "rarity": "common",
    "region": "Neon Verge",
    "subtypes": [
@@ -1727,10 +1731,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "synth"
+     "with_subtype": "synth",
+     "everywhere": true
     }
    ],
-   "text": "Grant your Synths +1|+1.",
+   "text": "Grant your Synths Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Neon Verge",
    "support_of": "beyond:champ_nyx",
@@ -1986,10 +1991,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_keyword": "beyond:patch"
+     "with_keyword": "beyond:patch",
+     "everywhere": true
     }
    ],
-   "text": "Grant your allies with Patch +1|+1.",
+   "text": "Grant your allies with Patch Everywhere +1|+1.",
    "rarity": "common",
    "region": "Neon Verge",
    "support_of": "beyond:champ_halden",
@@ -2074,12 +2080,13 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drone"
+       "with_subtype": "drone",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Drones +0|+1.",
+   "text": "When summoned: Grant your other Drones Everywhere +0|+1.",
    "rarity": "common",
    "region": "Neon Verge",
    "subtypes": [
@@ -2305,10 +2312,11 @@
      "target": "all_allies",
      "keyword": "beyond:hype",
      "amount": 2,
-     "with_keyword": "beyond:hype"
+     "with_keyword": "beyond:hype",
+     "everywhere": true
     }
    ],
-   "text": "Give your allies with Hype 2 Hype.",
+   "text": "Give your allies with Hype Everywhere 2 Hype.",
    "rarity": "common",
    "region": "Neon Verge",
    "support_of": "beyond:champ_lumen",
@@ -2336,12 +2344,13 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 1,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Give your other allies with Hype 1 Hype.",
+   "text": "When summoned: Give your other allies with Hype Everywhere 1 Hype.",
    "rarity": "rare",
    "region": "Neon Verge",
    "subtypes": [
@@ -2367,12 +2376,13 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 1,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Give your allies with Hype 1 Hype.",
+   "text": "Round Start: Give your allies with Hype Everywhere 1 Hype.",
    "rarity": "rare",
    "region": "Neon Verge",
    "support_of": "beyond:champ_lumen",
@@ -2453,12 +2463,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:sentry"
+       "with_keyword": "beyond:sentry",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies with Sentry +1|+1.",
+   "text": "When summoned: Grant your other allies with Sentry Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Neon Verge",
    "subtypes": [

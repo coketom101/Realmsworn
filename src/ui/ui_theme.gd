@@ -35,6 +35,7 @@ static var _fonts = {}
 static var text_scale = 1.0      # card text size: 1.0, 1.15 or 1.3
 static var ui_scale = 1.0        # menu and panel text size (labels, buttons): 0.9 to 1.25
 static var colour_mode = "standard"   # standard, red_green, blue_yellow or high_contrast (settings_model.gd)
+static var sweetheart = false   # Girlfriend mode: playable cards glow pink (standard palette only)
 static var colour_safe = false   # any palette other than standard: gains, losses and glows avoid red/green pairs
 static var reduced_motion = false  # no hover tweens, screen fades or shakes
 
@@ -69,6 +70,8 @@ static func bad() -> Color:
 	return BAD_SAFE if colour_safe else Color(1.0, 0.42, 0.42)
 
 static func mark_color(name) -> Color:
+	if sweetheart and name == "playable" and colour_mode == "standard":
+		return Color("#ff8fc8")   # GirlfriendMode.PINK
 	if PALETTES.has(colour_mode):
 		return PALETTES[colour_mode]["marks"].get(name, Color.WHITE)
 	return (MARKS_SAFE if colour_safe else MARKS).get(name, Color.WHITE)

@@ -89,13 +89,16 @@ KEYWORDS = {
     "rivalry": 1.5, "legacy": 1.0, "oathbound": 1.5, "pickpocket": 1.5, "muster": 3.0, "herald": 3.0,
     "echo_of_legend": 1.5, "mantle": 1.5, "warcry": 1.5, "afterimage": 2.5, "brimming": 1.0, "undertow": 1.5,
     "grudge": 1.0, "momentum": 1.5, "martyr": 2.0, "scavenger": 1.5, "omen": 1.2, "spellbound": 1.0,
-    "inspire": 2.0, "reflect": 2.0, "infest": 2.0, "bounty": 1.0, "masquerade": 3.0, "hushed": 0.0, "clamour": 0.0, "fickle": -1.0,
+    "inspire": 2.0, "reflect": 2.0, "infest": 2.0, "bounty": 1.0, "quarry": 1.5, "pinned": 2.0, "masquerade": 3.0, "hushed": 0.0, "clamour": 0.0, "fickle": -1.0,
     # markers or drawbacks
     "last_breath": 0.0, "ephemeral": -2.0, "cant_block": -1.0, "vulnerable": -1.0, "immobile": -1.5,
 }
 # Stacking keywords: value of one stack (add_stacks and printed stacks).
 STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8, "thorns": 0.8, "rounds": 1.0,
-          "infest": 1.5}
+          "infest": 1.5,
+          # Hellbreak (2026-12-07): Debt is -1|-0 for good plus a Soul when the debtor dies; Infused is +1|+1 for good
+          # (the host takes 1 each Round End)
+          "debt": 1.5, "infused": 1.8}
 STACK_DEFAULT = 1.0
 MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner
 KEYWORD_DEFAULT = 1.0
@@ -145,7 +148,7 @@ HARMFUL = {"damage", "kill", "stun", "frostbite", "silence", "capture", "toss"}
 UNRATED_OPS = {"win_game", "gain_power", "gambit", "masquerade", "knot", "din", "set_stats", "talisman", "outfit"}
 
 # ---------------------------------------------------------------- content
-ID_RE = re.compile(r'"((?:base|expansion1|beyond|custom|astra_\w+):[A-Za-z0-9_\-]+)"')
+ID_RE = re.compile(r'"((?:base|expansion1|beyond|hellbreak|custom|astra_\w+):[A-Za-z0-9_\-]+)"')
 
 
 def files(root, kind):

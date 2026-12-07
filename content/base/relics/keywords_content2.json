@@ -118,7 +118,7 @@
       "id": "base:relic_omen_candle",
       "name": "Omen Candle",
       "rarity": "common",
-      "text": "Round Start: Foresee 1 and grant your champions +1|+0.",
+      "text": "Round Start: Foresee 1 and grant your champions Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -132,7 +132,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 0,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

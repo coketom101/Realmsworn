@@ -10,11 +10,28 @@
       ],
       "champion": "astra_torment:champ_brask",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I kill a unit: Heal me fully and drain 1 from the enemy Nexus.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -26,11 +43,34 @@
       ],
       "champion": "astra_torment:champ_casimir",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I kill a unit: Take the strongest enemy follower until Round End.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "strongest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -42,11 +82,25 @@
       ],
       "champion": "astra_torment:champ_dreadmaw",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm.",
+      "text": "+2|+1 and Overwhelm. When I attack: Enemies with 2 Power or less can't block this round.",
       "power": 2,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "max_power": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -58,11 +112,25 @@
       ],
       "champion": "astra_torment:champ_grizelda",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Plant a Hex among the top 3 cards of your opponent's deck.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 1,
+              "within": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -74,7 +142,7 @@
       ],
       "champion": "astra_torment:champ_hollowmaw",
       "archetype": "star_signature",
-      "text": "+1|+1. Last Breath: Draw 1.",
+      "text": "+1|+1. Last Breath: Draw 1. When I attack: Grant your allies with Last Breath +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -89,6 +157,19 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "last_breath"
+            }
+          ]
         }
       ]
     },
@@ -101,11 +182,39 @@
       ],
       "champion": "astra_torment:champ_seratha",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I strike: Give the strongest enemy Contagion.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "astra_torment:contagion",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "contagion",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -117,11 +226,24 @@
       ],
       "champion": "astra_torment:champ_sorrowyn",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When summoned: Your opponent discards a random card.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "side": "enemy",
+              "amount": 1,
+              "pick": "random"
+            }
+          ]
+        }
       ]
     },
     {
@@ -133,11 +255,26 @@
       ],
       "champion": "astra_torment:champ_torment_king",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I strike the enemy Nexus: Grant your Tormentor allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "tormentor"
+            }
+          ]
+        }
       ]
     },
     {
@@ -149,11 +286,45 @@
       ],
       "champion": "astra_torment:champ_vexis",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Shackle the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "cant_block",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "astra_torment:shackle",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shackled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -165,11 +336,30 @@
       ],
       "champion": "astra_torment:champ_ysgarde",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I attack: Deal 1 to your Nexus and grant me +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     }
   ]

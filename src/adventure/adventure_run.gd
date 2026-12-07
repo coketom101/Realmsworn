@@ -16,6 +16,7 @@ const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -245,11 +246,20 @@ func curse_run(key):
 const POWER_RUN_KEYS = ["price_percent", "heal_percent", "reward_options", "gold_percent"]
 func run_rule(key):
 	var n = curse_run(key)
+	if state.get("girlfriend", false):   # Girlfriend mode: half-price shops, double gold, bigger heals
+		n += int(GirlfriendMode.RUN_BONUS.get(key, 0))
 	for pw in state.get("powers", []):
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
 			n += int(r.get(key, 0))
 	return n
+
+# Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
+func set_girlfriend(on):
+	if on:
+		state["girlfriend"] = true
+	else:
+		state.erase("girlfriend")
 
 func curse_price_factor() -> float:
 	return max(0.1, 1.0 + run_rule("price_percent") / 100.0)
@@ -831,6 +841,7 @@ func encounter_config():
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
+			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 
@@ -1028,9 +1039,9 @@ func enemy_base_nexus(n, foe = null) -> int:
 # pool, all by tier. These sit on top of the normal enemy rules (ENEMY_TUNING, threat). An adventure can change any
 # field with "prestige_enemy" {field: [Normal, Bronze, Silver, Gold, Diamond]}.
 const PRESTIGE_ENEMY = {
-	"nexus": [1.0, 1.5, 2.0, 3.0, 4.0],
-	"stats": [1.0, 1.4, 1.8, 2.4, 3.2],
-	"effects": [1.0, 1.3, 1.6, 2.0, 2.6],
+	"nexus": [1.0, 1.5, 2.3, 2.7, 4.0],
+	"stats": [1.0, 1.4, 2.0, 2.2, 3.2],
+	"effects": [1.0, 1.3, 1.75, 1.9, 2.6],
 	"gems": [0, 1, 2, 3, 4],
 	"encounter_powers": [0, 0, 0, 1, 2],
 	"elite_powers": [0, 0, 1, 1, 2],

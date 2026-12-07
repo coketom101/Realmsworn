@@ -10,11 +10,24 @@
       ],
       "champion": "expansion1:champ_agathe",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome.",
+      "text": "+1|+1 and Fearsome. When summoned: Grant the strongest enemy follower Fickle.",
       "power": 1,
       "health": 1,
       "keywords": [
         "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy_follower",
+              "keyword": "fickle",
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -26,11 +39,26 @@
       ],
       "champion": "expansion1:champ_aldric",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I attack: Grant your Soldier allies +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "soldier"
+            }
+          ]
+        }
       ]
     },
     {
@@ -42,11 +70,22 @@
       ],
       "champion": "expansion1:champ_almer",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When summoned: Turn the Wheel one season.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "season",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -58,11 +97,22 @@
       ],
       "champion": "expansion1:champ_ambrel",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When summoned: Conjure a card that costs 3 or less.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -74,11 +124,24 @@
       ],
       "champion": "expansion1:champ_brannoc",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I attack: Grant me 2 Sunder.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "sunder",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -90,11 +153,22 @@
       ],
       "champion": "expansion1:champ_brynja",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I strike: Create a Verse of Frost in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:verse_of_frost"
+            }
+          ]
+        }
       ]
     },
     {
@@ -106,11 +180,24 @@
       ],
       "champion": "expansion1:champ_caldera",
       "archetype": "star_signature",
-      "text": "+1|+3 and Tough.",
+      "text": "+1|+3 and Tough. When I block: Grant your allies Fireproof.",
       "power": 1,
       "health": 3,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -122,11 +209,31 @@
       ],
       "champion": "expansion1:champ_corisande",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger.",
+      "text": "+1|+1 and Challenger. When summoned: Make a Gambit. If it comes true, grant your champions Everywhere +2|+2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "buff",
+                  "target": "ally_champions",
+                  "power": 2,
+                  "health": 2,
+                  "duration": "permanent",
+                  "everywhere": true
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -138,11 +245,24 @@
       ],
       "champion": "expansion1:champ_dagny",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Rally (once a round).",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
       ]
     },
     {
@@ -154,11 +274,30 @@
       ],
       "champion": "expansion1:champ_dain",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome.",
+      "text": "+1|+1 and Fearsome. When I kill a unit: Heal your Nexus 2 and grant your other allies +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -170,11 +309,22 @@
       ],
       "champion": "expansion1:champ_dorrit",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I attack: I cast my Reflection.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "reflect",
+              "target": "self"
+            }
+          ]
+        }
       ]
     },
     {
@@ -186,11 +336,23 @@
       ],
       "champion": "expansion1:champ_ebba",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I block: Recruit a unit that costs 2 or less.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -202,11 +364,26 @@
       ],
       "champion": "expansion1:champ_fen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger.",
+      "text": "+1|+1 and Challenger. When I attack: Grant your allies with Companion +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_keyword": "expansion1:companion"
+            }
+          ]
+        }
       ]
     },
     {
@@ -218,11 +395,23 @@
       ],
       "champion": "expansion1:champ_garn",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm.",
+      "text": "+2|+1 and Overwhelm. When I attack: Forge me 2.",
       "power": 2,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -234,11 +423,23 @@
       ],
       "champion": "expansion1:champ_gilda",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Overwhelm. When I attack: Hone my items 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -250,10 +451,21 @@
       ],
       "champion": "expansion1:champ_grenna",
       "archetype": "star_signature",
-      "text": "+0|+3 and Regeneration.",
+      "text": "+0|+3 and Regeneration. When summoned: Gain 1 mana gem.",
       "health": 3,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -265,11 +477,22 @@
       ],
       "champion": "expansion1:champ_hadda",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When summoned: Create a Clay Golem in hand.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:clay_golem"
+            }
+          ]
+        }
       ]
     },
     {
@@ -281,11 +504,28 @@
       ],
       "champion": "expansion1:champ_hallam",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger.",
+      "text": "+1|+1 and Challenger. When I attack: Add 1 Oath and heal all allies 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "oaths",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -297,11 +537,22 @@
       ],
       "champion": "expansion1:champ_hask",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: Summon a Yard Recruit.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:yard_recruit"
+            }
+          ]
+        }
       ]
     },
     {
@@ -313,11 +564,26 @@
       ],
       "champion": "expansion1:champ_hrodna",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm.",
+      "text": "+2|+1 and Overwhelm. When I kill a unit: Grant your Gladiator allies +1|+1.",
       "power": 2,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gladiator"
+            }
+          ]
+        }
       ]
     },
     {
@@ -329,11 +595,26 @@
       ],
       "champion": "expansion1:champ_hulda",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm.",
+      "text": "+2|+1 and Overwhelm. When I kill a unit: Grant your Smith allies +1|+1.",
       "power": 2,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "smith"
+            }
+          ]
+        }
       ]
     },
     {
@@ -345,11 +626,22 @@
       ],
       "champion": "expansion1:champ_ignatia",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Create a Cinder Script in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ]
+        }
       ]
     },
     {
@@ -361,11 +653,22 @@
       ],
       "champion": "expansion1:champ_ilvane",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Create a Storm Spark in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ]
+        }
       ]
     },
     {
@@ -377,11 +680,32 @@
       ],
       "champion": "expansion1:champ_isveig",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield.",
+      "text": "+1|+2 and SpellShield. When I attack: Frostbite the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -393,11 +717,27 @@
       ],
       "champion": "expansion1:champ_juniper",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: Grant me +1|+0 this round for each card you played this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "counter": "cards_played_round"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -409,11 +749,24 @@
       ],
       "champion": "expansion1:champ_kesh",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: Grant all attacking allies Quick Attack this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -425,11 +778,23 @@
       ],
       "champion": "expansion1:champ_livia",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield.",
+      "text": "+1|+2 and SpellShield. When I strike: Add 2 to the Treasury.",
       "power": 1,
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -441,11 +806,23 @@
       ],
       "champion": "expansion1:champ_marisol",
       "archetype": "star_signature",
-      "text": "+1|+2 and Lifesteal.",
+      "text": "+1|+2 and Lifesteal. When I strike: Heal your Nexus 3.",
       "power": 1,
       "health": 2,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -457,11 +834,30 @@
       ],
       "champion": "expansion1:champ_mordecai",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Add 2 Ink and draw 1 (once a round).",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
       ]
     },
     {
@@ -473,11 +869,22 @@
       ],
       "champion": "expansion1:champ_morel",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I attack: Summon a Spore.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore"
+            }
+          ]
+        }
       ]
     },
     {
@@ -489,11 +896,25 @@
       ],
       "champion": "expansion1:champ_nim",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fury.",
+      "text": "+1|+1 and Fury. When I kill a unit: Grant me +2|+2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "fury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -505,11 +926,24 @@
       ],
       "champion": "expansion1:champ_oriel",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. Round Start: Grant me 1 Bloom.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -521,11 +955,27 @@
       ],
       "champion": "expansion1:champ_orrin",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Gain 1 spell mana and heal your Nexus 2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -537,11 +987,25 @@
       ],
       "champion": "expansion1:champ_ottavia",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: Grant me +2|+2 this round.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -553,11 +1017,29 @@
       ],
       "champion": "expansion1:champ_pell",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Iterate.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "iterations",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -569,11 +1051,30 @@
       ],
       "champion": "expansion1:champ_peregrine",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Gain 1 Luck and grant me +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -585,11 +1086,22 @@
       ],
       "champion": "expansion1:champ_quenna",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I kill a unit: Gain 2 adventure gold.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -601,11 +1113,26 @@
       ],
       "champion": "expansion1:champ_ruska",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Overwhelm. When I attack: Grant your Scouts +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_keyword": "scout"
+            }
+          ]
+        }
       ]
     },
     {
@@ -617,10 +1144,21 @@
       ],
       "champion": "expansion1:champ_sabeth",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield.",
+      "text": "+0|+2 and SpellShield. When summoned: Create a Black Candle in hand.",
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:black_candle"
+            }
+          ]
+        }
       ]
     },
     {
@@ -632,11 +1170,23 @@
       ],
       "champion": "expansion1:champ_sabine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: I summon a Mask of myself.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "self",
+              "count": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -648,11 +1198,23 @@
       ],
       "champion": "expansion1:champ_selka",
       "archetype": "star_signature",
-      "text": "+1|+2 and Elusive.",
+      "text": "+1|+2 and Elusive. When summoned: Conjure a Celestial.",
       "power": 1,
       "health": 2,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        }
       ]
     },
     {
@@ -664,11 +1226,26 @@
       ],
       "champion": "expansion1:champ_seren",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I strike: Grant your Blade allies +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "blade"
+            }
+          ]
+        }
       ]
     },
     {
@@ -680,11 +1257,29 @@
       ],
       "champion": "expansion1:champ_severine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome.",
+      "text": "+1|+1 and Fearsome. When I kill a unit: Draw 1 and gain 1 spell mana.",
       "power": 1,
       "health": 1,
       "keywords": [
         "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
       ]
     },
     {
@@ -696,11 +1291,22 @@
       ],
       "champion": "expansion1:champ_sigrun",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Foresee 3.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -712,11 +1318,23 @@
       ],
       "champion": "expansion1:champ_sola",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I survive damage: Graft your weakest follower into me.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "weakest_ally_follower",
+              "into": "self"
+            }
+          ]
+        }
       ]
     },
     {
@@ -728,11 +1346,23 @@
       ],
       "champion": "expansion1:champ_tansy",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Steal a card from the enemy hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "hand",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -744,10 +1374,25 @@
       ],
       "champion": "expansion1:champ_teodric",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield.",
+      "text": "+0|+2 and SpellShield. When summoned: Grant your Monk allies Everywhere Spellshield.",
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "spellshield",
+              "duration": "permanent",
+              "with_subtype": "monk",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -759,11 +1404,22 @@
       ],
       "champion": "expansion1:champ_tessaly",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: Knot your two cheapest cards in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "cheapest"
+            }
+          ]
+        }
       ]
     },
     {
@@ -775,11 +1431,26 @@
       ],
       "champion": "expansion1:champ_tharald",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Grant your Rimeborn allies +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "rimeborn"
+            }
+          ]
+        }
       ]
     },
     {
@@ -821,11 +1492,30 @@
       ],
       "champion": "expansion1:champ_twins",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I block: Grant me +2|+0 this round and add 1 Hunt.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -837,11 +1527,30 @@
       ],
       "champion": "expansion1:champ_ulfra",
       "archetype": "star_signature",
-      "text": "+2|+2 and Overwhelm.",
+      "text": "+2|+2 and Overwhelm. When I survive damage: Add 2 Might and grant me +1|+1.",
       "power": 2,
       "health": 2,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "might",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -853,11 +1562,30 @@
       ],
       "champion": "expansion1:champ_ulla",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I block: Heal me fully and grant me +1|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -869,11 +1597,22 @@
       ],
       "champion": "expansion1:champ_vessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Overwhelm. When I attack: Summon a Broodling.",
       "power": 1,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling"
+            }
+          ]
+        }
       ]
     },
     {
@@ -885,11 +1624,28 @@
       ],
       "champion": "expansion1:champ_vexa",
       "archetype": "star_signature",
-      "text": "+1|+2 and Quick Attack.",
+      "text": "+1|+2 and Quick Attack. When I kill a unit: Add 2 Crowd and heal me fully.",
       "power": 1,
       "health": 2,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            }
+          ]
+        }
       ]
     },
     {
@@ -901,10 +1657,27 @@
       ],
       "champion": "expansion1:champ_vosk",
       "archetype": "star_signature",
-      "text": "+2|+0 and Quick Attack.",
+      "text": "+2|+0 and Quick Attack. When I kill a unit: Heal me fully and add 1 Overclock.",
       "power": 2,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -916,11 +1689,22 @@
       ],
       "champion": "expansion1:champ_wenna",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When I strike the enemy Nexus: Frostbite the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
       ]
     },
     {
@@ -932,11 +1716,24 @@
       ],
       "champion": "expansion1:champ_wrack",
       "archetype": "star_signature",
-      "text": "+2|+1 and Tough.",
+      "text": "+2|+1 and Tough. When I attack: The enemy discards the top 2 cards of their deck.",
       "power": 2,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -948,11 +1745,28 @@
       ],
       "champion": "expansion1:champ_wynn",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I strike the enemy Nexus: Add 3 Fortune and heal your Nexus 2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
       ]
     }
   ]

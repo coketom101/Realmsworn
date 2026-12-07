@@ -66,7 +66,7 @@
       "id": "beyond:relic_iron_dumbbell",
       "name": "Iron Dumbbell",
       "rarity": "epic",
-      "text": "Otto only. Round Start: Grant your champions +0|+2.",
+      "text": "Otto only. Round Start: Grant your champions Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -76,7 +76,8 @@
               "target": "ally_champions",
               "power": 0,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

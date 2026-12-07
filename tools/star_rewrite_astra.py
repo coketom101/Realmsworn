@@ -17,8 +17,6 @@ EC = {"event_cost": True}
 HALF = cmp({"mul": [{"nexus": "own"}, 2]}, "<=", {"nexus_max": "own"})
 FULL = cmp({"nexus": "own"}, ">=", {"nexus_max": "own"})
 LAST_CARD = cmp(N("hand"), "==", 0)
-EVEN = cmp({"mod": [{"round": True}, 2]}, "==", 0)
-ODD = cmp({"mod": [{"round": True}, 2]}, "==", 1)
 ALLY = {"type": "event_unit_is_ally"}
 
 
@@ -279,14 +277,14 @@ CHAMPIONS = [
              RS(*petrify("strongest_enemy_follower"), cond=ENEMY_UP)),
     }),
     Champ(R + "champ_vaeth", ("Sundial Pendant", 0, 2, ["tough"]), sub="herald", stars={
-        1: S("Hourglass", "Round Start: On even rounds, grant your strongest ally +1|+1.",
-             RS(buff("strongest_ally", 1, 1), cond=EVEN)),
+        1: S("Hourglass", "Round Start: Grant your strongest ally +1|+1.",
+             RS(buff("strongest_ally", 1, 1))),
         2: S("Hourwatch", "Game Start: Gain 1 mana gem and summon an Hourwatch Sentinel.",
              GS(gem(), summon(R + "hourwatch_sentinel"))),
-        3: S("Hourglass III", "Round Start: Grant your strongest ally +1|+1. On even rounds, grant all your allies +1|+1 instead.",
-             RS(buff("strongest_ally", 1, 1), cond=ODD), RS(buff("all_allies", 1, 1), cond=EVEN)),
-        4: S("Time Is Short", "Doom ticks every round: Round Start: On odd rounds, your allies with Doom get +1|+0.",
-             RS(buff("all_allies", 1, 0, with_keyword=R + "doom"), cond=ODD)),
+        3: S("Hourglass III", "Round Start: Grant all your allies +1|+1 and your allies with Doom +1|+0 more.",
+             RS(buff("all_allies", 1, 1), buff("all_allies", 1, 0, with_keyword=R + "doom"))),
+        4: S("Time Is Short", "Doom ticks every round: Round Start: Your allies with Doom get +1|+0.",
+             RS(buff("all_allies", 1, 0, with_keyword=R + "doom"))),
         5: S("Heralds of Doom", "When you summon a Herald ally, grant it Doom.",
              A("ally_summoned", kw("event_unit", R + "doom"), cond=[card_sub("herald"), not_(has_kw(R + "doom"))])),
         6: S("The End Is Here", "Round Start: Deal damage equal to half the round number to the enemy Nexus.",

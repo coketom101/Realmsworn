@@ -837,6 +837,50 @@
    "note": "The Worldspine boss"
   },
   {
+   "id": "the_hellbreak_map",
+   "kind": "music",
+   "seconds": 75,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Hellbreak",
+   "use": "map",
+   "prompt": "Original instrumental exploring the adventure map music for a dark fantasy card adventure game, in the land of the hellbreak: a modern city split open by hell at night; heavy distorted electric guitars, gothic pipe organ, industrial drums, dark choir pads, rain and neon hum. Rain-soaked streets above the cracks at night, slow brooding guitar arpeggios over organ drones, 76 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Hellbreak map"
+  },
+  {
+   "id": "the_hellbreak_battle_a",
+   "kind": "music",
+   "seconds": 80,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Hellbreak",
+   "use": "battle_a",
+   "prompt": "Original instrumental battle music for a dark fantasy card adventure game, in the land of the hellbreak: a modern city split open by hell at night; heavy distorted electric guitars, gothic pipe organ, industrial drums, dark choir pads, rain and neon hum. Demon hunt in the streets, fast driving riff rock with industrial drums and stabbing organ, 150 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Hellbreak battle_a"
+  },
+  {
+   "id": "the_hellbreak_battle_b",
+   "kind": "music",
+   "seconds": 80,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Hellbreak",
+   "use": "battle_b",
+   "prompt": "Original instrumental battle music for a dark fantasy card adventure game, in the land of the hellbreak: a modern city split open by hell at night; heavy distorted electric guitars, gothic pipe organ, industrial drums, dark choir pads, rain and neon hum. Rooftop duel in a thunderstorm, aggressive syncopated guitar riffs, double-kick drums and choir hits, 160 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Hellbreak battle_b"
+  },
+  {
+   "id": "the_hellbreak_boss",
+   "kind": "music",
+   "seconds": 90,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Hellbreak",
+   "use": "boss",
+   "prompt": "Original instrumental boss battle music for a dark fantasy card adventure game, in the land of the hellbreak: a modern city split open by hell at night; heavy distorted electric guitars, gothic pipe organ, industrial drums, dark choir pads, rain and neon hum. Demon lord boss, crushing down-tuned guitars, full pipe organ and huge dark choir, menacing and grand, 120 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Hellbreak boss"
+  },
+  {
    "id": "reign_of_torment_map",
    "kind": "music",
    "seconds": 75,

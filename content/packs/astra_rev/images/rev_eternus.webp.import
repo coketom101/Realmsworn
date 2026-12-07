@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/rev_eternus.webp-dc6d7aab2f087a915549eaa20bea
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -5,7 +5,7 @@ default journey's legs (same adventures, stars and rewards). Text lives in tools
 tools/journey_stories_packs.py; this script writes the fragment files:
 
     content/base/journeys/stories.json
-    content/packs/<pack>/journeys/stories.json   (expansion1, beyond, astra_*)
+    content/packs/<pack>/journeys/stories.json   (expansion1, beyond, astra_*, hellbreak)
 
     python tools/journey_stories.py          # write
     python tools/journey_stories.py --check  # report champions without a story
@@ -49,6 +49,9 @@ def packs():
     yield "expansion1", "content/packs/expansion1", EXPANSION1
     yield "beyond", "content/packs/beyond", BEYOND
     for p in ("astra_elight", "astra_rev", "astra_torment"):
+        yield p, f"content/packs/{p}", {k: v for k, v in ASTRA.items() if k.startswith(p + ":")}
+    # packs of their own built on tools/champions63 (e.g. hellbreak): their stories land in ASTRA by full id
+    for p in sorted({k.split(":")[0] for k in ASTRA if ":" in k} - {"astra_elight", "astra_rev", "astra_torment"}):
         yield p, f"content/packs/{p}", {k: v for k, v in ASTRA.items() if k.startswith(p + ":")}
 
 

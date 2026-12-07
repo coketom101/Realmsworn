@@ -116,7 +116,7 @@ legend.json (base only): {id: "base:legend", max_level, xp_to_next [per level], 
 Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure or stat@region:<region> or stat@mode:<mode id>: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed, picks {quest id: picked value}, rerolls}}, achievements [claimed ids]}.
 
 Quest fields added in the quests and achievements batch 2:
-- Stats (vocabulary.gd GOAL_STATS): besides the run stats, `modes_won` (runs won in a game mode), battle stats counted from every battle against the AI (`cards_played`, `spells_cast`, `champion_levelups`, `nexus_strikes`, `units_destroyed`, `blocks`), `single_battles_won` (Play local and tournament battles), `tournaments_won`, and profile stats read live, achievements only (`champion_level`, `stars_unlocked` (bought stars only), `champions_unlocked`, `legend_level`, `endless_floor`, `regions_won`).
+- Stats (vocabulary.gd GOAL_STATS): besides the run stats, `modes_won` (runs won in a game mode), battle stats counted from every battle against the AI (`cards_played`, `spells_cast`, `champion_levelups`, `nexus_strikes`, `units_destroyed`, `blocks`), `single_battles_won` (Play local and tournament battles), `tournaments_won`, Girlfriend mode's `gf_adventures_won`, `gf_hearts` (enemy units beaten), `gf_saves` (Heart Shield saves), `gf_auto_picks` (Pick for me) and `gf_hints_taken` (Posy's suggestions followed), and profile stats read live, achievements only (`champion_level`, `stars_unlocked` (bought stars only), `champions_unlocked`, `legend_level`, `endless_floor`, `regions_won`).
 - `region` (a champion region) or `mode` (a mode id): only runs and battles with a champion of that region, or in that mode, count. Not combined with champion or adventure.
 - `each_champion: true` (achievements without a champion): a template; every champion, including pack champions, gets its own achievement "<template id>@<champion id>". Names and text use {champion}. An explicit achievement with the same stat, target and champion replaces the generated one.
 - `pick` ("champion", "region" or "adventure"; daily, weekly and monthly only): when the period starts, the seed picks an unlocked champion, a region of an unlocked champion, or an open adventure (not a Nightmare). Names and text use {champion}, {region}, {adventure} (and {mode}).
@@ -240,3 +240,15 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - Effect fields `with_subtype`, `without_subtype` (targeted ops), `fleeting` (create), `subtype` (draw, Recruit,
   Conjure); value `{"subtype_count": id, "in": ...}`; hand selector `hand_subtype:<id>`.
 - Keywords `siege` (spells may aim at the enemy Nexus) and `fleeting` (leaves the hand at Round End).
+
+## Everywhere buffs (2026-12-07)
+- Effect fields `everywhere` (bool) and `scope` ("game" or "adventure") on `buff`, `grant_keyword` and `add_stacks`:
+  the buff also reaches matching unit cards in hand, in the deck and summoned or created later (EFFECT_ENGINE.md
+  "Everywhere"). Write it in card text after the group it reaches: "Grant your Drakes Everywhere +1|+1", "Your
+  allies with Doom get +1|+0 Everywhere".
+- `tools/everywhere_pass.py` converts player effects that fit (permanent buffs, keywords or stacks for your champions
+  or a subtype/keyword group, fired by a spell, When played/summoned, Game Start, Round Start/End, a level-up, a
+  Countdown or Last Breath). Enemy powers and enemy-only cards stay board-only. star_rewrite.py, champion_marks.py,
+  signature_relics.py and make_items_batch2.py convert their own output the same way; re-run the pass after any other
+  script that rewrites cards, powers, relics or items (`--check` is in tests, `--report` lists every entry).
+

@@ -3245,6 +3245,9 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
   constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
   frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).
+- Badges (follow-up PR): the adventure title bar shows the run's prestige difficulty (else the champion's tier) beside
+  Back and names it first in the adventure line; battle name plates show YOU (champion tier) and ENEMY (difficulty,
+  no crest). PrestigeBadge.for_run, AdventureScreens._title_prestige, main._plate_prestige; prestige_shot map/battle.
 ## Treasures you carry and levels to 10 (2026-12-07, thread "Redesign treasure rewards like relics")
 Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
 categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.
@@ -3310,6 +3313,40 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   Liesl's), Corvin 2 (enemy deaths grow your weakest ally, was Gorm's text).
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
+
+## Unique 3-stars and signature item rules, Expansion 1, Worlds Beyond, Astralab and the 2.1 champions (2026-12-07, same thread, step 4 part 2)
+- tools/star_unique_exp1.py (27 champions, e.g. Nim's Lesson Learned: an enemy's keywords pass to your strongest ally;
+  Gilda's Shop Window outfits an epic item each round) and tools/star_unique_beyond.py (60 champions, e.g. Vel-Orrun's
+  Tidal Pull, Ayame's Hall Monitor, Tomoe's Open Challenge duels, Silas's Quick Reload, Oxx's Gorged).
+- Where the old "III" text (now on the 1-star) was one template shared by several champions, `reword1` / `fix={1: ...}`
+  gives it words of its own with the same abilities (Abaket, Aisling, Chiyo, Mereku, Morwen, Ottilie, Ada).
+- tools/star_rewrite.py now writes tests/star_unique_done.json (every champion with a standalone 3-star); the Godot suite
+  tests/suites/star_unique.gd reads it instead of a pack list, because the 2.1 champions share the expansion1/beyond
+  packs.
+- tools/star_unique_astra.py: the 18 Astralab champions (game only, no .astrapack export), e.g. Malachar's Iron Grip
+  (their second card each round Stuns their strongest unit), Grizelda's Hex Harvest, Thessilune's Mirror Strike.
+- tools/star_unique_new63.py: the 63 champions added in 2.1 (Expansion 1 regional, Drake Clans, Hollow Carnival, new
+  Astralab court), e.g. Hulda's Melt Down, Ragna's Rockslide, Benedikt's Mace Rack (equip: refill 1 mana, draw 1).
+- tools/star_unique_worlds2.py: Neon Verge and The Worldspine (20), e.g. Hrafa's Thunderhead (Footfall attacks hit all
+  enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
+- Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
+- tools/star_unique_hellbreak.py: the 10 Hellbreak champions, e.g. Vaultmaw's Compound Interest (Debt grows at Round
+  End), Rhea's Thunder Front (Round End Pin on the strongest enemy), Velvetine's Stage Presence, Gorrow's Coupling Crew.
+- Next: the Frostmere pair Thyra and Odran once their PRs are in main.
+
+## No round-only powers, items keep no once-a-round caps (2026-12-07, uniqueness thread)
+- Thomas: no player power, relic, star, Mark or item works only on some rounds, and once-a-round limits stay only on
+  card draw. tools/uncap_pass.py now also removes round-number gates written as a compare on the round ("in round 4",
+  "rounds 3 and 5", "on even rounds", `any` of those; `is_round_gate`) and covers card items. 16 base adventure powers
+  (Late Bloom, Legion Muster, Fog Cloak, Royal Summons...), Rival's Mark, Apocalypse Scroll and Vaeth's Mark now work
+  every Round Start from round 1; texts in TEXT_FIXES. Vaeth's stars lost their odd/even and "from round 5" gates in
+  star_rewrite_astra.py / star_unique_astra.py. Four items lost their caps (Star Atlas, Hangar Key, Fire-Eater's
+  Torch, Slag Gauntlet; also in their sources). Kept: 126 draw caps and 23 caps on effects that would fire
+  themselves again (uncap_pass.LOOP). Round-number scaling ("+1|+0 for every 3 rounds") is not a gate and stays.
+  Vaeth's support cards Sand Seer, Dusk Bell and The Long Night lost theirs too (astralab_court.py + GATED_CARDS). Left on
+  purpose: Vaeth's own level-up clock (counts rounds from 6) and three imported Revelation cards (Revelation Scribe,
+  Hourless Monk, the Doom keyword), which are built around the round number. Tests tests/suites/no_round_gates.gd.
+
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
 
 
@@ -3340,3 +3377,104 @@ wins (inspired by a LoR champion; every card, number, name and picture is our ow
 - Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
   Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
   /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.
+
+
+
+
+## Smaller PC download (2026-12-07, thread "Shrink the PC download")
+Thomas asked whether the PC download could be smaller: the 2.3 Windows zip was 1.30 GB (card pictures 822 MB, game
+data .pck 169 MB zipped, power pictures 142 MB, items 48, relics 40, exe 38).
+- Pictures: tools/windows/build_windows.sh now copies art/ through tools/windows/pc_art.py, which saves every JPEG
+  as a WebP of the same pixel size at quality 80 (1,086 MB -> 758 MB; SSIM about 0.97-0.98 against the git JPEG as
+  the full card view draws it; side by side no visible change). Sizes stay: the full card view draws a card picture
+  about 680 px wide at 1080p and wider at 1440p, so the 704 px files are what it needs. `PC_ART_WIDTHS=cards:576,
+  powers:400,relics:400,items:400` would take the pictures to about 531 MB (zip about 0.7 GB) at the cost of a
+  slightly softer full card view; `PC_ART=copy` ships the git files as before. git art is never changed.
+- Updater: the in-game update leaves files the new zip doesn't ship, so Updater.drop_replaced_art (called from
+  apply_files) sets aside every art/.../<name>.jpg|.jpeg whose <name>.webp came with the update (else ArtFolder
+  would keep finding the old .jpg first). HOW TO RUN.txt says to unzip a manual update into a new folder.
+- Game data: the 55 Astralab pack images were imported lossless (48 MB of the .pck; on PC every one is covered by
+  an art/ picture, phones already made them lossy): their .import files are now lossy (quality 0.7). docs/ is left
+  out of both presets (3 screenshots, 4.4 MB). The .pck went from 189 MB to 141 MB.
+- Estimated zip: about 0.92 GB (from 1.30 GB). Music was checked and left alone: the tracks are already about 60 kbps
+  (the 35 retired CC0 region tracks, 23 MB, still ship on PC; phones leave them out).
+- Tests: tests/test_pc_art.py, tests/suites/updater.gd test_apply_drops_old_jpg_art_replaced_by_webp.
+
+## Girlfriend mode (2026-12-07, thread "Add a joke Girlfriend mode setting")
+Thomas asked for a playful "Girlfriend mode" as one box to tick (Settings > Gameplay, setting `girlfriend_mode`, off by default). Rules in src/progression/girlfriend_mode.gd; with it off nothing changes.
+- Comfy rules: AdventureRun.run_rule adds RUN_BONUS while `state["girlfriend"]` is set (shops -50%, battle gold +100%, healers +50%); Progression.apply_run doubles champion XP. main keeps the run's flag in step with the setting (wherever it sets offer_style), so switching mid-run takes effect at once.
+- Heart Shield: each adventure battle freezes `state.combat["girlfriend"]` at start (like enemy_strength); encounter_config gives the player side `heart_shield: 1`, and Combat.damage_nexus leaves the Nexus at 1 the first time it would fall to 0 (fx `heart_shield`, player key `heart_shield_used`). Old saves and sims have no shield.
+- Posy (src/ui/cheerleader.gd): an original cheerleader drawn in code under your name plate in battles against the AI. She lives on main, not the page, and poll() reads the battle: cheers kills, Nexus hits, level-ups and the Heart Shield, pops beaten enemies into hearts, and after 14 s on your move (or a tap) suggests what the normal AI would play on your side.
+- Look: UITheme.sweetheart turns the "playable" glow pink (standard palette only); board_look and the Nexus orb use the cosmetics board_sweetheart / nexus_heart (HudWidgets "heart" shape, draw_heart); TableSurface rims show the theme colour; battle and elite music become the map's tune (bosses keep theirs).
+- Rewards: "Pick for me ♥" on reward screens picks the rarest choice (GirlfriendMode.auto_pick).
+- Achievements (content/base/quests/girlfriend_mode.json): Saved by Love, You Pick Babe, Good Listener, Date Night (unlocks the Sweetheart table for good), Hopeless Romantic (unlocks the Heartlight Nexus). Stats recorded through Goals.record_event in main._record_battle_goals and AdventureScreens.pick_for_me; gf_adventures_won comes from Goals.run_stats.
+- Tests: tests/suites/girlfriend_mode.gd. Screens: tools/girlfriend_shot.gd -- battle|hint|reward|settings_gameplay.
+- Posy's animations (Thomas: "give her couple of animations"): idle sway, breathing and blinks; cheer (hop, pom-poms thrown up, wink, floating hearts); think for hints (head tilt, one pom-pom waving, a gold "!"); sad when you are hurt or lose (droop, closed eyes, a tear); Heart Shield rings; a twirl when you win; her mouth moves while she talks. All off with Reduce motion. Record a clip with tools/posy_frames.gd -- <dir>.
+
+
+## The Hellbreak pack (2026-12-07, thread "Build an original demon-hunter weapon pack")
+Thomas asked for a demon-hunter region in its own pack with its own weapon card type. Everything is original: no names,
+looks, weapons, familiars, lines or systems from any existing game (agreed boundary; only broad playstyles).
+- Pack `content/packs/hellbreak` (region "The Hellbreak"), built on the champions63 framework: hunters in
+  tools/champions63/hellbreak.py, demon villains in hellbreak_villains.py, set rows (adventure, foes, relics, powers,
+  Arm items, lore, region pictures) in hellbreak_set_extras.py (`--content`, `--lore`), looks in hellbreak_looks_extras.py.
+- Card type: Hellforged Arms = equipment with pack subtype `arm` (Hellforged: Forge 1 when the wielder kills).
+- Hunters: Sol Gallagher (kills conjure Arms), Ambrose Holt (Hour counter -> Severance), Teo Brannick (Rigs, Hot Swap,
+  Flair execute), Bridget Kane (guns, launcher), Rhea Brandt (throws Arms: Stun + Pinned).
+- Villains (playable and the pack adventure's bosses): Vaultmaw (Debt -> Souls, wins at 20 Souls at 6 stars),
+  Cressida Lune (Infused), Harrow Crane (Quarry -> trophies), Velvetine (Bewitched: borrows enemies until Round End),
+  Gorrow, the Last Train (Carriage: grafts into the strongest ally).
+- Engine: Combat.note_throw (trigger ally_throws), value {"stat": "equipped", "of": target}. Tests
+  tests/suites/hellbreak_engine.gd, hellbreak_pack.gd.
+- Adventure hellbreak:adv_midnight_on_the_break (difficulty 7): mid-bosses Gorrow, Velvetine, Harrow; final boss Vaultmaw;
+  secret boss Cressida.
+- Own ElevenLabs music (map, two battles, boss) and sound effects; art $11.03 (ledger art/openai_run/hellbreak_ledger.jsonl).
+- New-pack hooks touched: card_curve ID_RE/STACKS/KEYWORDS, foe_power_looks pack list, pack_adventures place_art,
+  journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
+- Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
+  a deck rule ({"deck": "arm", "at_least": 3}) instead.
+## Related cards and keywords beside powers, relics, items, Marks and stars (2026-12-07, thread "Show previews of cards that powers create")
+Thomas: "with powers is there a way to see the card if it says create a x card in hand", then "same for any of the
+powers that have keywords on them". Like the associated cards a card game shows beside a card.
+- src/ui/card_refs.gd (pure, tested): CardRefs.cards(db, what) lists the cards a power, star power (prestige tiers
+  too), relic (ranked too), item, Mark, constellation node, treasure or card creates, summons, transforms into or
+  otherwise names in its effect data (never the text); conditions/requires/synergy fields are skipped, a Mark or star
+  node is followed into its power, a card's items count. CardRefs.keywords lists the keywords its effects grant or
+  name (keyword params, an item's own keywords), then keywords and rules words its text names (CardText.glossary,
+  no timing words), at most 4.
+- src/ui/ref_peek.gd (main.ref_peek): a panel beside whatever the pointer is on with those cards (full card faces,
+  190x266 for one or two) and keyword boxes with icons. Sources: meta "ref_source" (an id or entry), "power_id"
+  (enemy power rows), "zoom_card" (deck rows, treasure tiles), else a CardWidget (a power drawn as a card shows cards
+  and keywords; a real card shows the cards it makes, not on battle screens). With a mouse the panel lets the pointer
+  through and goes when it leaves; on touch a long-press opens it (TouchInput.ref_peek) and it stays until the next
+  touch outside it, so its cards can be tapped open in the full card view.
+- Tagged: reward medallions and power/relic reward cards, shop wares, trader power trades, the run panel's powers,
+  relics and set bonuses, run viewer tiles, stop preview enemy powers, the battle's enemy effect chip, relic picker,
+  inventory and slots, constellation stars (bonus stars too), Marks, Codex rules, deck rows, treasure tiles. New
+  screens that list a power/relic/item: set meta "ref_source" on the row (mouse_filter not IGNORE).
+- Battle hover panel: the hovered card's related cards (main.related_cards: own effects + its items, two at most).
+  Full card view: its RELATED CARDS now include cards its items make.
+- Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
+  tests/suites/ref_peek.gd.
+
+
+## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")
+Thomas asked for an Everywhere buff keyword and for the places that fit it to use it.
+- Engine: `buff`, `grant_keyword` and `add_stacks` take `"everywhere": true` (and `"scope": "adventure"` to keep it for
+  the whole adventure). The buff lands on the matching units on the board at once and on every matching unit card of
+  yours wherever it is: hand, deck, created or summoned later, recalled and replayed. Who it reaches: your units, your
+  champions, a subtype or keyword group, or one card and its copies. Equal buffs merge, counter `everywhere_buffs`.
+  EFFECT_ENGINE.md "Everywhere", CONTENT_SCHEMA.md "Everywhere buffs".
+- Look: keyword Everywhere (tooltip, icon art/keywords/base--everywhere.png, $0.02 low), shown in card text and as a
+  mark on hand cards and board units that carry one; hand cards show the bigger stats and the keywords given (the AI
+  reads the same numbers through Combat.shown_stats). Studio: the rule builder offers the two new fields.
+- Content: tools/everywhere_pass.py turned 297 player effects into Everywhere effects: 169 cards, 7 treasures, 35 star
+  powers, 23 Champion Marks, 28 relics, 27 card items, 8 adventure powers, across base, Expansion 1, Worlds Beyond and
+  the three Astralab packs. Change list: docs/balance/everywhere_2026-12-07.md. Rule: permanent buffs/keywords/stacks
+  for your champions or a subtype/keyword group, fired once or once a round (spells, When played/summoned, Game Start,
+  Round Start/End, level-ups, Countdowns, Last Breath); treasures also for plain "your allies". Enemy powers and
+  enemy-only cards are untouched (buffs only, enemies not stronger).
+- Sims: the 64 most-affected champions on Nightmare Ashen Road (level 30, every star, 8 runs) went from 56.2% to 60.5%
+  wins; none lost more than noise. Enemies unchanged.
+- Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
+

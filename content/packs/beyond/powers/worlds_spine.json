@@ -7,7 +7,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Dormant allies +0|+1.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Dormant allies Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -15,7 +15,7 @@
       {
        "op": "add_counter",
        "counter": "wakes",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -25,10 +25,11 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 0,
+       "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       }
      ]
     }
@@ -59,31 +60,20 @@
   },
   {
    "id": "beyond:star_ommu_3",
-   "name": "Deep Slumber III",
+   "name": "Stone Sleep",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Dormant allies +1|+1.",
+   "text": "Round Start: Your Dormant allies get Tough this round.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "wakes",
-       "amount": 2
-      }
-     ]
-    },
     {
      "trigger": "round_start",
      "effects": [
       {
-       "op": "buff",
+       "op": "grant_keyword",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent",
+       "keyword": "tough",
+       "duration": "round",
        "with_keyword": "beyond:dormant"
       }
      ]
@@ -181,7 +171,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Deal 1 to the weakest enemy.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Thunder strikes the weakest and the strongest enemy for 1 each.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -189,7 +179,7 @@
       {
        "op": "add_counter",
        "counter": "footfalls",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -199,6 +189,11 @@
       {
        "op": "damage",
        "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
        "amount": 1
       }
      ],
@@ -240,44 +235,25 @@
   },
   {
    "id": "beyond:star_hrafa_3",
-   "name": "Rolling Thunder III",
+   "name": "Thunderhead",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Deal 1 to the weakest and the strongest enemy.",
+   "text": "When an ally with Footfall attacks, thunder deals 1 to all enemies.",
    "abilities": [
     {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "footfalls",
-       "amount": 2
-      }
-     ]
-    },
-    {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "damage",
-       "target": "weakest_enemy",
-       "amount": 1
-      },
-      {
-       "op": "damage",
-       "target": "strongest_enemy",
+       "target": "all_enemies",
        "amount": 1
       }
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:footfall"
       }
      ]
     }
@@ -383,7 +359,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Summon a Stone Shard.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -391,7 +367,7 @@
       {
        "op": "add_counter",
        "counter": "splinters",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -401,6 +377,15 @@
       {
        "op": "summon",
        "card": "beyond:stone_shard"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "elemental",
+       "everywhere": true
       }
      ]
     }
@@ -431,36 +416,33 @@
   },
   {
    "id": "beyond:star_grenna_3",
-   "name": "Fault Lines III",
+   "name": "Rubble Wall",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards +1|+0.",
+   "text": "When a Stone Shard dies, deal 1 to the strongest enemy.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "ally_dies",
      "effects": [
       {
-       "op": "add_counter",
-       "counter": "splinters",
-       "amount": 2
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
       }
-     ]
-    },
-    {
-     "trigger": "round_start",
-     "effects": [
+     ],
+     "conditions": [
       {
-       "op": "summon",
+       "type": "event_card_is",
        "card": "beyond:stone_shard"
       },
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent",
-       "with_subtype": "elemental"
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -549,7 +531,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Titans +0|+1.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Titans Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -557,7 +539,7 @@
       {
        "op": "add_counter",
        "counter": "titans",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -567,10 +549,11 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 0,
+       "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ]
     }
@@ -601,34 +584,32 @@
   },
   {
    "id": "beyond:star_kethra_3",
-   "name": "First Call III",
+   "name": "Herd Call",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Titans +1|+1.",
+   "text": "When you summon a Titan, draw 1 (once a round).",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "add_counter",
-       "counter": "titans",
-       "amount": 2
+       "op": "draw",
+       "amount": 1
       }
-     ]
-    },
-    {
-     "trigger": "round_start",
-     "effects": [
+     ],
+     "conditions": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent",
-       "with_subtype": "titan"
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      },
+      {
+       "type": "event_is_other"
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -686,7 +667,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Round Start: If you have 3 or more Titans, summon a Spine Titan, then grant your Titans +2|+2 and Overwhelm.",
+   "text": "Round Start: If you have 3 or more Titans, summon a Spine Titan, then grant your Titans Everywhere +2|+2 and Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -701,14 +682,16 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
        "target": "all_allies",
        "keyword": "overwhelm",
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -730,7 +713,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_uvvu",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: The strongest enemy gets -1|-0 this round.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Sap the strongest enemy: -2|-0 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -738,7 +721,7 @@
       {
        "op": "add_counter",
        "counter": "engulfs",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -748,7 +731,7 @@
       {
        "op": "buff",
        "target": "strongest_enemy",
-       "power": -1,
+       "power": -2,
        "health": 0,
        "duration": "round"
       }
@@ -791,41 +774,26 @@
   },
   {
    "id": "beyond:star_uvvu_3",
-   "name": "Patient Hunger III",
+   "name": "Gorge",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_uvvu",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0 this round.",
+   "text": "Round End: If you have Engulfed 3 or more enemies, heal your Nexus 3.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "round_end",
      "effects": [
       {
-       "op": "add_counter",
-       "counter": "engulfs",
-       "amount": 2
-      }
-     ]
-    },
-    {
-     "trigger": "round_start",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "strongest_enemy",
-       "power": -2,
-       "health": 0,
-       "duration": "round"
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
       }
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
+       "type": "counter_at_least",
+       "counter": "engulfs",
+       "value": 3
       }
      ]
     }
@@ -932,7 +900,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Deal 1 to the weakest enemy.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Throw a stone for 2 at the weakest enemy.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -940,7 +908,7 @@
       {
        "op": "add_counter",
        "counter": "hurls",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -950,7 +918,7 @@
       {
        "op": "damage",
        "target": "weakest_enemy",
-       "amount": 1
+       "amount": 2
       }
      ],
      "conditions": [
@@ -991,32 +959,26 @@
   },
   {
    "id": "beyond:star_ragna_3",
-   "name": "Warm-Up Throw III",
+   "name": "Rockslide",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Deal 2 to the weakest enemy.",
+   "text": "When you cast a Boulder, it also deals 2 to the strongest enemy.",
    "abilities": [
     {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "hurls",
-       "amount": 2
-      }
-     ]
-    },
-    {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "damage",
-       "target": "weakest_enemy",
+       "target": "strongest_enemy",
        "amount": 2
       }
      ],
      "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:boulder"
+      },
       {
        "type": "compare",
        "left": {
@@ -1126,7 +1088,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Trample +1|+0 this round.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Trample +2|+0 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1134,7 +1096,7 @@
       {
        "op": "add_counter",
        "counter": "tramples",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -1144,7 +1106,7 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "round",
        "with_keyword": "beyond:trample"
@@ -1178,30 +1140,19 @@
   },
   {
    "id": "beyond:star_brunhar_3",
-   "name": "Head Down III",
+   "name": "Dust Cloud",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Trample +2|+0 this round.",
+   "text": "Round Start: Your allies with Trample get Quick Attack this round.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "tramples",
-       "amount": 2
-      }
-     ]
-    },
     {
      "trigger": "round_start",
      "effects": [
       {
-       "op": "buff",
+       "op": "grant_keyword",
        "target": "all_allies",
-       "power": 2,
-       "health": 0,
+       "keyword": "quick_attack",
        "duration": "round",
        "with_keyword": "beyond:trample"
       }
@@ -1306,7 +1257,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest ally +1|+0 this round.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1314,7 +1265,7 @@
       {
        "op": "add_counter",
        "counter": "roars",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -1323,7 +1274,7 @@
      "effects": [
       {
        "op": "buff",
-       "target": "strongest_ally",
+       "target": "all_allies",
        "power": 1,
        "health": 0,
        "duration": "round"
@@ -1357,31 +1308,25 @@
   },
   {
    "id": "beyond:star_gaurok_3",
-   "name": "First Rumble III",
+   "name": "Answering Roar",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies +1|+0 this round.",
+   "text": "When you summon an ally with Roar, deal 1 to all enemies.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "add_counter",
-       "counter": "roars",
-       "amount": 2
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
       }
-     ]
-    },
-    {
-     "trigger": "round_start",
-     "effects": [
+     ],
+     "conditions": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "round"
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
       }
      ]
     }
@@ -1472,7 +1417,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Growth Spurt +0|+1.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Growth Spurt Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1480,7 +1425,7 @@
       {
        "op": "add_counter",
        "counter": "spurts",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -1490,10 +1435,11 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 0,
+       "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "with_keyword": "beyond:growth_spurt",
+       "everywhere": true
       }
      ]
     }
@@ -1524,32 +1470,20 @@
   },
   {
    "id": "beyond:star_tiko_3",
-   "name": "Little Steps III",
+   "name": "Late Bloomer",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Growth Spurt +1|+1.",
+   "text": "Round End: Grant your weakest ally Growth Spurt.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "round_end",
      "effects": [
       {
-       "op": "add_counter",
-       "counter": "spurts",
-       "amount": 2
-      }
-     ]
-    },
-    {
-     "trigger": "round_start",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent"
       }
      ]
     }
@@ -1645,7 +1579,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest Titan +0|+2.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest Titan +1|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1653,7 +1587,7 @@
       {
        "op": "add_counter",
        "counter": "parts",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -1663,7 +1597,7 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 0,
+       "power": 1,
        "health": 2,
        "duration": "permanent",
        "with_subtype": "titan"
@@ -1697,32 +1631,28 @@
   },
   {
    "id": "beyond:star_vellka_3",
-   "name": "Blueprints III",
+   "name": "Spare Bolts",
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest Titan +1|+2.",
+   "text": "When you summon a Titan, count 2 Parts.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "add_counter",
        "counter": "parts",
        "amount": 2
       }
-     ]
-    },
-    {
-     "trigger": "round_start",
-     "effects": [
+     ],
+     "conditions": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 1,
-       "health": 2,
-       "duration": "permanent",
-       "with_subtype": "titan"
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      },
+      {
+       "type": "event_is_other"
       }
      ]
     }
@@ -1788,7 +1718,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan +3|+3 and Tough.",
+   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan Everywhere +3|+3 and Tough.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1803,14 +1733,16 @@
        "power": 3,
        "health": 3,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
        "target": "all_allies",
        "keyword": "tough",
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1946,7 +1878,7 @@
     "base:syn_giants",
     "base:syn_empower"
    ],
-   "text": "Round Start: If you have 2 or more Titans, grant them +1|+1.",
+   "text": "Round Start: If you have 2 or more Titans, grant them Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1957,7 +1889,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ],
      "conditions": [

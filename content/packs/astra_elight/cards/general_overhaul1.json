@@ -152,12 +152,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "templar"
+       "with_subtype": "templar",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Templars +1|+0.",
+   "text": "When summoned: Grant your Templars Everywhere +1|+0.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "subtypes": [
@@ -420,14 +421,15 @@
      "power": 2,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "templar"
+     "with_subtype": "templar",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Templars +2|+1. Draw 1.",
+   "text": "Grant your Templars Everywhere +2|+1. Draw 1.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "reward_pool": true,

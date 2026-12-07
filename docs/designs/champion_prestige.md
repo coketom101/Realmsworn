@@ -60,5 +60,17 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
   +1|+0") is never rewritten; a line lists what grows instead.
 - Screens: tools/prestige_shot.gd <stars|confirm|champion|choice> <out.png> tier=N lit=N [phone 2400 1080].
 
-## Still to build
-- Badges on the adventure title bar and the battle name plate.
+## Badges in runs (built)
+- Adventure title bar: a badge beside Back in the run's prestige difficulty (else the champion's tier), and the
+  adventure line starts with "<TIER> PRESTIGE". Battle name plates: YOU wears the champion's tier, ENEMY the run's
+  difficulty (drawn shield, no crest). Screens: `tools/prestige_shot.gd -- map|battle <out.png> tier=N wait=400`.
+
+## Tier sims and tuning (2026-12-07, after 2.3, current stars)
+26 champions from every pack (base, Expansion 1, Worlds Beyond, Astralab) x 2 runs, Nightmare Crown, level 30,
+every star, Story, enemy weaker (`python tools/balance_sweep.py base:adv_nightmare_crown 2 level=30 stars power=story
+enemy=weaker only=<list> prestige=N`, or `champ_tier=N adv_tier=M`). 52 runs per line, so about +-7 points of noise.
+- Before tuning: Normal 85%, Bronze 58%, Silver 75%, Gold 46%, Diamond 52%; fresh Bronze (Normal stars in a Bronze
+  adventure) 21%, fresh Diamond (Gold stars in Diamond) 33%.
+- Tuned PRESTIGE_ENEMY: Silver Nexus x2.0 -> x2.3, stats x1.8 -> x2.0, effects x1.6 -> x1.75; Gold Nexus x3.0 -> x2.7,
+  stats x2.4 -> x2.2, effects x2.0 -> x1.9. After: Silver 67%, Gold 62%. Bronze and Diamond left as they were.
+- Re-check after the star uniqueness rewrite (step 4) lands, since tier versions are built from the stars.

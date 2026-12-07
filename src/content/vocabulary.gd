@@ -28,6 +28,7 @@ const TRIGGERS = {
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
 	"ally_grafted": "When you Graft (that unit is the receiver)",
+	"ally_throws": "When an ally throws its equipment (that ally is the event unit)",
 	"ally_honed": "When an item on an ally is Honed (that unit)", "ally_joins": "When a unit crosses to your side (that unit)",
 	"reflection_shatters": "When one of your Reflections dies (that unit is its original)", "talisman_rolled": "When a Talisman lands on an ally (that unit)",
 	"on_beat": "When you play a card On the Beat", "drumroll": "When you play your third card On the Beat in a round",
@@ -103,9 +104,9 @@ const OPS = {
 	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "spare_allies": "bool"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
 	"heal": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
-	"buff": {"params": {"target": "target", "max_power": "value", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
+	"buff": {"params": {"target": "target", "max_power": "value", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "everywhere": "bool", "scope": "scope"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
-	"grant_keyword": {"params": {"target": "target", "max_power": "value", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
+	"grant_keyword": {"params": {"target": "target", "max_power": "value", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "everywhere": "bool", "scope": "scope"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
 	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
 	"frostbite": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Frostbite {target}"},
 	"stun": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Stun {target}"},
@@ -155,7 +156,7 @@ const OPS = {
 	"swell": {"params": {"amount": "value"}, "required": ["amount"], "text": "Raise your Nexus and its maximum by {amount}"},
 	"iterate": {"params": {"keyword": "keyword", "power": "value", "health": "value"}, "required": ["keyword"], "text": "Grant every unit with {keyword} in your hand and deck +{power}|+{health}"},
 	"foresee": {"params": {"amount": "value"}, "required": ["amount"], "text": "Foresee {amount} (look at the top cards of your deck and put one on top)"},
-	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
+	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "everywhere": "bool", "scope": "scope"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
 	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},
 	"cleanse": {"params": {"target": "target"}, "required": ["target"], "text": "Cleanse {target} (remove harmful keywords, Frostbite and Stun)"},
 	"summon_copy": {"params": {"ephemeral": "bool", "without": "keyword"}, "required": [], "text": "Summon a copy of that card (Ephemeral if set, without {without})"},
@@ -178,6 +179,8 @@ const OPS = {
 	"outfit": {"params": {"target": "target", "rarity": "rarity"}, "required": ["target"], "text": "Outfit {target} with a random {rarity} item"},
 	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
 	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},
+	"throw_equipment": {"params": {"thrower": "target", "target": "target", "bonus": "value", "into": "unequip_into", "keep": "bool", "then": "effects"}, "required": [], "text": "{thrower} throws its equipment at {target} for its Power + {bonus}, then: {then}"},
+	"equip_from_hand": {"params": {"target": "target", "pick": "pick", "subtype": "string"}, "required": [], "text": "Equip {target} with an equipment card from your hand ({pick}) for free"},
 	"pass_equipment": {"params": {"target": "target", "power": "value", "health": "value"}, "required": [], "text": "The equipment of the ally that died passes to {target}, which gets +{power}|+{health}"},
 	"conjure": {"params": {"card_type": "card_type", "subtype": "subtype", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
@@ -239,7 +242,7 @@ const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
 	"cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
 	# counted from every battle against the AI (Goals.BATTLE_STATS) and from other events
-	"cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won", "tournaments_won",
+	"cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won", "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken",
 	# read from the profile when shown, achievements only (Goals.STATE_STATS)
 	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]
 const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]

@@ -328,7 +328,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Your allies with Barrier have +2|+0. Round Start: Grant your champions Barrier.",
+   "text": "Your allies with Barrier have +2|+0. Round Start: Grant your champions Everywhere Barrier.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -349,7 +349,8 @@
        "op": "grant_keyword",
        "target": "ally_champions",
        "keyword": "barrier",
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }

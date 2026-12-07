@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Lighter Steps III",
+          "name": "3 Stars: Cast Off",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "astra_rev:star_unburdened_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Empty Places III",
+          "name": "3 Stars: Void Hunger",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "astra_rev:star_null_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Faint Echo III",
+          "name": "3 Stars: Echoing Step",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "astra_rev:star_orvanne_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -782,7 +779,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Level Pans III",
+          "name": "3 Stars: Counterweight",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -798,8 +795,7 @@
             "powers": [
               "astra_rev:star_kethra_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

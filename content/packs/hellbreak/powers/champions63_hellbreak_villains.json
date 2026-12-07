@@ -1,0 +1,878 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "hellbreak:star_vaultmaw_1",
+      "name": "First Entry",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_vaultmaw",
+      "text": "Game Start: Gain 2 Souls. Round Start: Give every enemy 1 Debt.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "souls",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_vaultmaw_2",
+      "name": "Fine Margins",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_vaultmaw",
+      "text": "Game Start: Gain 1 mana gem and create a Small Print Clause in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "hellbreak:fine_print"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_vaultmaw_3",
+      "name": "Compound Interest",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_vaultmaw",
+      "text": "Round End: Every enemy that owes Debt owes 1 more.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1,
+              "with_keyword": "hellbreak:debt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_vaultmaw_4",
+      "name": "Everyone Pays",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_vaultmaw",
+      "text": "When your opponent plays a card, give the strongest enemy 1 Debt.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_vaultmaw_5",
+      "name": "Golden Handshake",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_vaultmaw",
+      "text": "Vaultmaw carries Gold Tooth (+0|+3, SpellShield, Tough). When an enemy with Debt dies, grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "hellbreak:debt",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_vaultmaw_6",
+      "name": "Debt Emperor",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_vaultmaw",
+      "text": "Round Start: If you have 20+ Souls, you win the game.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The debt is paid in full."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "souls"
+              },
+              "op": ">=",
+              "right": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_cressida_1",
+      "name": "Consent Form",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_cressida",
+      "text": "Game Start: Add 3 Infusions toward my level-up. When you summon an ally, give it 1 Infused.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_cressida_2",
+      "name": "Cold Storage",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_cressida",
+      "text": "Game Start: Gain 1 mana gem and create a Syringe Volley in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "hellbreak:syringe_volley"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_cressida_3",
+      "name": "Booster Shot",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_cressida",
+      "text": "Round Start: Your Infused allies take another dose: 1 more Infused each.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "hellbreak:infused",
+              "amount": 1,
+              "with_keyword": "hellbreak:infused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_cressida_4",
+      "name": "Controlled Dose",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_cressida",
+      "text": "Round End: Heal your Infused allies 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1,
+              "with_keyword": "hellbreak:infused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_cressida_5",
+      "name": "Clinical Precision",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_cressida",
+      "text": "Cressida carries Violet Vial (+1|+1, Regeneration, Lifesteal). When an ally gains Infused, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_gains_stacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:infused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_cressida_6",
+      "name": "Perfect Specimen",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_cressida",
+      "text": "Round Start: Your Infused allies gain Overwhelm and Regeneration this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round",
+              "with_keyword": "hellbreak:infused"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "regeneration",
+              "duration": "round",
+              "with_keyword": "hellbreak:infused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_harrow_1",
+      "name": "Old Habits",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_harrow",
+      "text": "Game Start: Gain 2 Trophies. When a Quarry dies, grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "trophies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_harrow_2",
+      "name": "Hunting Season",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_harrow",
+      "text": "Game Start: Gain 1 mana gem and create an Old Snare in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "hellbreak:old_snare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_harrow_3",
+      "name": "Blood Trail",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_harrow",
+      "text": "When a Quarry dies, gain 1 Trophy and the strongest enemy becomes the next Quarry.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "trophies",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_harrow_4",
+      "name": "No Escape",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_harrow",
+      "text": "When an ally attacks, make the strongest enemy Quarry.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_harrow_5",
+      "name": "Stag Run",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_harrow",
+      "text": "Harrow carries Scarred Eye (+2|+1, Challenger, Overwhelm). When a Quarry dies, summon a Hunting Stag.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:hunting_stag"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_harrow_6",
+      "name": "The Wild Hunt Rides",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_harrow",
+      "text": "Round Start: Make every enemy Quarry. Your allies have Challenger this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "challenger",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_velvetine_1",
+      "name": "Opening Number",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_velvetine",
+      "text": "Game Start: Add 2 borrows toward my level-up. When you borrow a unit, grant it +1|+1 and summon a Velvet Moth.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "units_borrowed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_velvetine_2",
+      "name": "VIP Table",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_velvetine",
+      "text": "Game Start: Gain 1 mana gem and create a Last Song in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "hellbreak:last_song"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_velvetine_3",
+      "name": "Stage Presence",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_velvetine",
+      "text": "When you borrow a unit, it takes the stage with Quick Attack and Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_velvetine_4",
+      "name": "Nobody Leaves Early",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_velvetine",
+      "text": "When a borrowed unit attacks, it gets +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:bewitched"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_velvetine_5",
+      "name": "Velvet Touch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_velvetine",
+      "text": "Velvetine carries Red Lipstick (+1|+2, Elusive, Lifesteal). When you summon a Velvet Moth, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_velvetine_6",
+      "name": "The Song Never Ends",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_velvetine",
+      "text": "Round Start: Borrow every enemy follower with 2 or less Power until Round End.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "all_enemies",
+              "until": "round_end",
+              "mark": "hellbreak:bewitched",
+              "max_power": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_gorrow_1",
+      "name": "First Stop",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_gorrow",
+      "text": "Game Start: Add 2 Grafts toward my level-up. When you Graft, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_gorrow_2",
+      "name": "Timetable",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_gorrow",
+      "text": "Game Start: Gain 1 mana gem and create a Coupling in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "hellbreak:coupling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_gorrow_3",
+      "name": "Coupling Crew",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_gorrow",
+      "text": "When you Graft, heal your strongest ally fully and draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "strongest_ally",
+              "amount": 99
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_gorrow_4",
+      "name": "All Aboard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_gorrow",
+      "text": "When you summon a unit with Carriage, grant your strongest ally Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:carriage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_gorrow_5",
+      "name": "Through Train",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_gorrow",
+      "text": "Gorrow carries Headlight Eye (+2|+3, Overwhelm, Tough). When you Graft, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:star_gorrow_6",
+      "name": "End of the Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "hellbreak:champ_gorrow",
+      "text": "Round Start: Summon a Rusted Carriage for each ally you have, up to 3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "min": [
+                  {
+                    "count": "allies"
+                  },
+                  3
+                ]
+              },
+              "effects": [
+                {
+                  "op": "summon",
+                  "card": "hellbreak:rusted_carriage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

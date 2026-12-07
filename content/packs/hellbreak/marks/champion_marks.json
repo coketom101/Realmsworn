@@ -1,0 +1,245 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "hellbreak:mark_sol",
+   "name": "Mark of the Grin",
+   "champion": "hellbreak:champ_sol",
+   "power": "hellbreak:power_mark_sol",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He's smiling. That's never good news for the demon."
+  },
+  {
+   "id": "hellbreak:mark_ambrose",
+   "name": "Mark of the Hour",
+   "champion": "hellbreak:champ_ambrose",
+   "power": "hellbreak:power_mark_ambrose",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He counted. He is never wrong."
+  },
+  {
+   "id": "hellbreak:mark_teo",
+   "name": "Mark of the Rig",
+   "champion": "hellbreak:champ_teo",
+   "power": "hellbreak:power_mark_teo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He's never finished building it."
+  },
+  {
+   "id": "hellbreak:mark_bridget",
+   "name": "Mark of the Gunsmith",
+   "champion": "hellbreak:champ_bridget",
+   "power": "hellbreak:power_mark_bridget",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She makes every round herself."
+  },
+  {
+   "id": "hellbreak:mark_rhea",
+   "name": "Mark of the Storm",
+   "champion": "hellbreak:champ_rhea",
+   "power": "hellbreak:power_mark_rhea",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Duck."
+  },
+  {
+   "id": "hellbreak:mark_vaultmaw",
+   "name": "Mark of the Gold Tooth",
+   "champion": "hellbreak:champ_vaultmaw",
+   "power": "hellbreak:power_mark_vaultmaw",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Your name is already written down."
+  },
+  {
+   "id": "hellbreak:mark_cressida",
+   "name": "Mark of the Needle",
+   "champion": "hellbreak:champ_cressida",
+   "power": "hellbreak:power_mark_cressida",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Just a little scratch."
+  },
+  {
+   "id": "hellbreak:mark_harrow",
+   "name": "Mark of the Hunter",
+   "champion": "hellbreak:champ_harrow",
+   "power": "hellbreak:power_mark_harrow",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He's already picked you out."
+  },
+  {
+   "id": "hellbreak:mark_velvetine",
+   "name": "Mark of the Kiss",
+   "champion": "hellbreak:champ_velvetine",
+   "power": "hellbreak:power_mark_velvetine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "You'll remember the song, not the singer."
+  },
+  {
+   "id": "hellbreak:mark_gorrow",
+   "name": "Mark of the Rails",
+   "champion": "hellbreak:champ_gorrow",
+   "power": "hellbreak:power_mark_gorrow",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "You can hear it coming long before you see it."
+  },
+  {
+   "id": "hellbreak:mark_sol_6",
+   "name": "Mark of the Hellbloom",
+   "champion": "hellbreak:champ_sol",
+   "power": "hellbreak:power_mark_sol_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every scar is a story he will not shut up about."
+  },
+  {
+   "id": "hellbreak:mark_ambrose_6",
+   "name": "Mark of the Final Stroke",
+   "champion": "hellbreak:champ_ambrose",
+   "power": "hellbreak:power_mark_ambrose_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One cut. That was always the plan."
+  },
+  {
+   "id": "hellbreak:mark_teo_6",
+   "name": "Mark of the Four Arms",
+   "champion": "hellbreak:champ_teo",
+   "power": "hellbreak:power_mark_teo_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Four hands. Four tools. One very angry kid."
+  },
+  {
+   "id": "hellbreak:mark_bridget_6",
+   "name": "Mark of the Arsenal",
+   "champion": "hellbreak:champ_bridget",
+   "power": "hellbreak:power_mark_bridget_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She ran out of places to holster them."
+  },
+  {
+   "id": "hellbreak:mark_rhea_6",
+   "name": "Mark of the Thunderhead",
+   "champion": "hellbreak:champ_rhea",
+   "power": "hellbreak:power_mark_rhea_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The storm always lands where she points."
+  },
+  {
+   "id": "hellbreak:mark_vaultmaw_6",
+   "name": "Mark of the Vault",
+   "champion": "hellbreak:champ_vaultmaw",
+   "power": "hellbreak:power_mark_vaultmaw_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing that goes in ever comes out."
+  },
+  {
+   "id": "hellbreak:mark_cressida_6",
+   "name": "Mark of the Bloodline",
+   "champion": "hellbreak:champ_cressida",
+   "power": "hellbreak:power_mark_cressida_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every subject carries her signature now."
+  },
+  {
+   "id": "hellbreak:mark_harrow_6",
+   "name": "Mark of the Antlers",
+   "champion": "hellbreak:champ_harrow",
+   "power": "hellbreak:power_mark_harrow_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The forest keeps count."
+  },
+  {
+   "id": "hellbreak:mark_velvetine_6",
+   "name": "Mark of the Red Smoke",
+   "champion": "hellbreak:champ_velvetine",
+   "power": "hellbreak:power_mark_velvetine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every exit leads back to the dance floor."
+  },
+  {
+   "id": "hellbreak:mark_gorrow_6",
+   "name": "Mark of the Last Train",
+   "champion": "hellbreak:champ_gorrow",
+   "power": "hellbreak:power_mark_gorrow_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "No one gets off."
+  }
+ ]
+}

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant the newest card in your hand +1|+1.",
+      "text": "Game Start: Count 4 toward my level-up. Round Start: Grant the newest card in your hand +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "gestated",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff_hand",
               "cards": "newest_hand_card",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ]
         }
@@ -57,32 +57,32 @@
     },
     {
       "id": "astra_rev:star_ilyth_3",
-      "name": "Quickening III",
+      "name": "Hatching",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Game Start: Count 4 toward my level-up. Round Start: Grant the newest card in your hand +2|+2.",
+      "text": "When you summon an ally with Gestate, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "gestated",
-              "amount": 4
+              "op": "draw",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff_hand",
-              "cards": "newest_hand_card",
-              "power": 2,
-              "health": 2
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_rev:gestate"
+            },
+            {
+              "type": "event_is_other"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -188,7 +188,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: The weakest enemy follower gets -1|-0.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The weakest enemy follower gets -1|-1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -196,7 +196,7 @@
             {
               "op": "add_counter",
               "counter": "petrified",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -207,7 +207,7 @@
               "op": "buff",
               "target": "weakest_enemy_follower",
               "power": -1,
-              "health": 0,
+              "health": -1,
               "duration": "permanent"
             }
           ],
@@ -255,41 +255,22 @@
     },
     {
       "id": "astra_rev:star_azrakel_3",
-      "name": "Ashen Gaze III",
+      "name": "Statue Garden",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The weakest enemy follower gets -1|-1.",
+      "text": "When an enemy dies, grant your Herald allies +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "petrified",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_enemy_follower",
-              "power": -1,
-              "health": -1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "herald"
             }
           ]
         }
@@ -405,32 +386,26 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: On even rounds, grant your strongest ally +1|+1.",
+      "text": "Round Start: Grant all your allies +1|+1 and your allies with Doom Everywhere +1|+0 more.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
+            },
             {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 0
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:doom",
+              "everywhere": true
             }
           ]
         }
@@ -461,63 +436,26 @@
     },
     {
       "id": "astra_rev:star_vaeth_3",
-      "name": "Hourglass III",
+      "name": "Late Hour",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: Grant your strongest ally +1|+1. On even rounds, grant all your allies +1|+1 instead.",
+      "text": "Round Start: Draw 1 and grant your strongest Herald ally +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
+              "op": "draw",
+              "amount": 1
+            },
+            {
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 0
+              "duration": "permanent",
+              "with_subtype": "herald"
             }
           ]
         }
@@ -529,7 +467,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Doom ticks every round: Round Start: On odd rounds, your allies with Doom get +1|+0.",
+      "text": "Doom ticks every round: Round Start: Your allies with Doom get +1|+0 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -540,22 +478,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "astra_rev:doom"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 1
+              "with_keyword": "astra_rev:doom",
+              "everywhere": true
             }
           ]
         }
@@ -628,7 +552,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Count 1 toward my level-up. When you swap an ally's Power and Health, grant it +1|+1.",
+      "text": "Game Start: Count 2 toward my level-up. When you swap an ally's Power and Health, grant it +1|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -636,7 +560,7 @@
             {
               "op": "add_counter",
               "counter": "inverts",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -647,7 +571,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -684,36 +608,32 @@
     },
     {
       "id": "astra_rev:star_thessilune_3",
-      "name": "Turn the Sky III",
+      "name": "Mirror Strike",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Count 2 toward my level-up. When you swap an ally's Power and Health, grant it +1|+2.",
+      "text": "When you swap an ally's Power and Health, deal 1 to the strongest enemy.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "inverts",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "you_invert",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 2,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
             {
               "type": "event_unit_is_ally"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -798,7 +718,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally Endure.",
+      "text": "Game Start: Count 4 toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -806,7 +726,7 @@
             {
               "op": "add_counter",
               "counter": "entropy",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -816,6 +736,12 @@
             {
               "op": "grant_keyword",
               "target": "weakest_ally",
+              "keyword": "astra_rev:endure",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
               "keyword": "astra_rev:endure",
               "duration": "permanent"
             }
@@ -848,36 +774,23 @@
     },
     {
       "id": "astra_rev:star_morvath_3",
-      "name": "Stillness III",
+      "name": "Cold Comfort",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Count 4 toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
+      "text": "Round End: Grant your allies with Endure Everywhere +0|+2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "entropy",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "astra_rev:endure",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "astra_rev:endure",
-              "duration": "permanent"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:endure",
+              "everywhere": true
             }
           ]
         }

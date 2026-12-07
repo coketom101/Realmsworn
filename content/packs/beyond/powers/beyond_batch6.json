@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Crush the weakest enemy.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Crush the weakest enemy twice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "crushed",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,14 +25,14 @@
             {
               "op": "buff",
               "target": "weakest_enemy",
-              "power": -1,
+              "power": -2,
               "health": 0,
               "duration": "permanent"
             },
             {
               "op": "add_counter",
               "counter": "crushed",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "sequence",
@@ -98,71 +98,20 @@
     },
     {
       "id": "beyond:star_velorrun_3",
-      "name": "Graviton Pulse III",
+      "name": "Tidal Pull",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Crush the weakest enemy twice.",
+      "text": "Round End: Deal 2 to every enemy with 2 Power or less.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "crushed",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "weakest_enemy",
-              "power": -2,
-              "health": 0,
-              "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "crushed",
-              "amount": 2
-            },
-            {
-              "op": "sequence",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "stat": "power",
-                    "of": "weakest_enemy"
-                  },
-                  "op": "<=",
-                  "right": 0
-                }
-              ],
-              "effects": [
-                {
-                  "op": "kill",
-                  "target": "weakest_enemy"
-                },
-                {
-                  "op": "add_counter",
-                  "counter": "collapsed",
-                  "amount": 1
-                }
-              ]
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "max_power": 2
             }
           ]
         }
@@ -272,71 +221,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Game Start: Count 2 toward my level-up. Round End: If you have unspent mana, grant your weakest ally +1|+1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hunger",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "mana"
-              },
-              "op": ">=",
-              "right": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_oxx_2",
-      "name": "Void Larva",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_oxx",
-      "text": "Game Start: Gain 1 mana gem and summon a Void Larva.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "summon",
-              "card": "beyond:void_larva"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_oxx_3",
-      "name": "Hold the Feast III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_oxx",
       "text": "Game Start: Count 3 toward my level-up. Round End: If you have unspent mana, grant your weakest and strongest allies +1|+1.",
       "abilities": [
         {
@@ -381,12 +265,64 @@
       ]
     },
     {
+      "id": "beyond:star_oxx_2",
+      "name": "Void Larva",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx",
+      "text": "Game Start: Gain 1 mana gem and summon a Void Larva.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:void_larva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_oxx_3",
+      "name": "Gorged",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx",
+      "text": "Round End: If you have 2 or more unspent mana, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "beyond:star_oxx_4",
       "name": "Bottomless",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Round End: Grant your champions +1|+1 for each unspent mana above 3.",
+      "text": "Round End: Grant your champions Everywhere +1|+1 for each unspent mana above 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -410,7 +346,8 @@
                   3
                 ]
               },
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -432,7 +369,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Oxx carries Void Maw (+1|+2, Lifesteal). Round End: If you have unspent mana, grant your Alien allies +1|+0.",
+      "text": "Oxx carries Void Maw (+1|+2, Lifesteal). Round End: If you have unspent mana, grant your Alien allies Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -443,7 +380,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "alien"
+              "with_subtype": "alien",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -514,7 +452,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Game Start: Count 1 toward my level-up. When you summon an Ephemeral ally, grant it +1|+1.",
+      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -522,7 +460,7 @@
             {
               "op": "add_counter",
               "counter": "clones",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -532,8 +470,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -571,31 +509,21 @@
     },
     {
       "id": "beyond:star_kessa_3",
-      "name": "Growth Vat III",
+      "name": "Clone Rush",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it +2|+2.",
+      "text": "When an Ephemeral ally attacks, grant it +2|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "clones",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
+          "trigger": "ally_attacks",
           "effects": [
             {
               "op": "buff",
               "target": "event_unit",
               "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "health": 0,
+              "duration": "round"
             }
           ],
           "conditions": [

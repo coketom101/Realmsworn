@@ -285,6 +285,9 @@ func _tile(parent, e) -> PanelContainer:
 	p.name = "RunTile"
 	p.add_theme_stylebox_override("panel", UITheme.glass())
 	p.custom_minimum_size.x = min(TILE_W, max(260.0, ui._content_w() - 60.0))
+	# hover or hold it: the cards and keywords it names (ref_peek.gd)
+	p.set_meta("ref_source", str(e.get("item", e.get("id", ""))))
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	parent.add_child(p)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)

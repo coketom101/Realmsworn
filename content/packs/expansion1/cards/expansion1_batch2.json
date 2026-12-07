@@ -1094,7 +1094,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "slow",
-      "text": "Grant your champions +1|+1, plus +1|+1 for each keyword Nim has learned this adventure (at most +5|+5).",
+      "text": "Grant your champions Everywhere +1|+1, plus +1|+1 for each keyword Nim has learned this adventure (at most +5|+5).",
       "effects": [
         {
           "op": "buff",
@@ -1207,7 +1207,8 @@
               }
             ]
           },
-          "duration": "permanent"
+          "duration": "permanent",
+          "everywhere": true
         }
       ],
       "art": {

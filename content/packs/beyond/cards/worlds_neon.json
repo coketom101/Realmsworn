@@ -2957,12 +2957,13 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 1,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Give your allies with Hype 1 Hype.",
+   "text": "When summoned: Give your allies with Hype Everywhere 1 Hype.",
    "rarity": "common",
    "region": "Neon Verge",
    "art": {
@@ -3043,12 +3044,13 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 1,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Give your allies with Hype 1 Hype.",
+   "text": "When summoned: Give your allies with Hype Everywhere 1 Hype.",
    "rarity": "rare",
    "region": "Neon Verge",
    "art": {
@@ -3382,10 +3384,11 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_keyword": "beyond:sentry"
+     "with_keyword": "beyond:sentry",
+     "everywhere": true
     }
    ],
-   "text": "Deal 1 to all enemies. Grant your allies with Sentry +1|+1.",
+   "text": "Deal 1 to all enemies. Grant your allies with Sentry Everywhere +1|+1.",
    "rarity": "epic",
    "region": "Neon Verge",
    "art": {

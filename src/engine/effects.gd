@@ -11,7 +11,7 @@ const MAX_DEPTH = 8
 #   5 | {"counter": name, "scope": "game"|"adventure"} | {"count": what} | {"stat": "power"|"health", "of": target}
 #   {"round": true} | {"nexus": "own"|"enemy"} | {"random": [min, max]}
 #   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
-#   {"stat": "cost", "of": target} (a unit's card cost) | {"event_cost": true} (cost of the event card)
+#   {"stat": "cost", "of": target} (a unit's card cost) | {"stat": "equipped", "of": target} (1 if it carries equipment) | {"event_cost": true} (cost of the event card)
 #   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
 #   {"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
 #   {"region_count": region name, "in": "board"|"hand"|"deck"|"dead"} (your cards that print that region)
@@ -55,6 +55,8 @@ static func value(c, v, ctx, depth = 0) -> int:
 			return 0
 		if v["stat"] == "cost":
 			return int(c.card(u["card"]).get("cost", 0))
+		if v["stat"] == "equipped":
+			return 1 if u["equip"] != "" else 0
 		return c.power_of(u) if v["stat"] == "power" else max(0, c.health_of(u))
 	if v.has("round"):
 		return c.round_num
@@ -794,6 +796,54 @@ static func run(c, effect, ctx, depth = 0):
 			if not heirs.is_empty():
 				c.pass_equipment(p, str(ctx.get("event_equip", "")), c.find_unit(heirs[0]),
 					value(c, effect.get("power", 0), ctx), value(c, effect.get("health", 0), ctx))
+		"throw_equipment":
+			# Hellbreak: each thrower (default self: an equipped ally) throws its equipment at the target (default the
+			# strongest enemy) for the equipment's Power (+Forge) + bonus. `then` runs on every unit hit (event_unit).
+			# The equipment then leaves the thrower (into "hand", the default, or "destroy") unless keep is true or
+			# one of its keywords is defined with "return_on_throw" (it flies back). Counts "throws"; ally_throws.
+			for th in targets(c, effect.get("thrower", "self"), ctx):
+				var tu = c.find_unit(th) if typeof(th) == TYPE_INT else null
+				if tu == null or tu["owner"] != p or tu["equip"] == "":
+					continue
+				var gear = tu["equip"]
+				var hit = c.effect_amount(p, c.equip_bonus(tu, "power") + value(c, effect.get("bonus", 0), ctx), ctx)
+				var sub = ctx.duplicate()
+				sub["source"] = tu["uid"]
+				for t in targets(c, effect.get("target", "strongest_enemy"), sub):
+					var hu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+					if hu == null:
+						continue
+					c.fx.append({"t": "zap", "p": p, "src": tu["uid"], "dst": hu["uid"], "amount": hit, "kind": "hurt"})   # UI only
+					if hit > 0:
+						c.damage_unit(hu, hit, true)
+					var then = sub.duplicate()
+					then["event_unit"] = hu["uid"]
+					then["event_card"] = gear
+					run_list(c, effect.get("then", []), then, depth + 1)
+				c.note_throw(p, tu, gear)
+				var keep = effect.get("keep", false)
+				for kw in c.card(gear).get("keywords", []):
+					if c.db.keywords.get(kw, {}).get("return_on_throw", false):
+						keep = true
+				if not keep and c.find_unit(th) != null:
+					c.unequip(tu, str(effect.get("into", "hand")), p)
+		"equip_from_hand":
+			# Hellbreak (Hot Swap): equips an equipment card from your hand onto each target ally for free (pick
+			# costliest|cheapest|newest|random, subtype narrows it). Equipment it replaces goes back to your hand;
+			# each replacement counts "equip_swaps". Copies already played this round are skipped.
+			for t in targets(c, effect.get("target", "self"), ctx):
+				var eu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+				if eu == null or eu["owner"] != p:
+					continue
+				var at = c.pick_hand_equipment(p, effect.get("pick", "costliest"), effect.get("subtype", ""), eu["equip"])
+				if at < 0:
+					continue
+				var gear_id = c.players[p]["hand"][at]
+				c.players[p]["hand"].remove_at(at)
+				var swapped = eu["equip"] != ""
+				c.equip(eu, gear_id)
+				if swapped:
+					c._count(p, "equip_swaps", 1)
 		"din":
 			# Stirs the Wyrm (Wenna): the Din starts (at least `at_least`) and moves by amount (effects never wake it).
 			c.stir_din(value(c, effect.get("amount", 0), ctx), value(c, effect.get("at_least", 0), ctx))
@@ -863,8 +913,55 @@ static func run(c, effect, ctx, depth = 0):
 					# count_as: a counter that goes up by one for each target the effect reached.
 					if effect.has("count_as"):
 						c._count(p, effect["count_as"], 1)
+				# everywhere: the buff also reaches matching unit cards in hand, in the deck and summoned later.
+				if effect.get("everywhere", false) and c.EVERYWHERE_OPS.has(effect["op"]):
+					_record_everywhere(c, effect, ctx, list, amount)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
+
+# Everywhere (Combat.add_everywhere): which cards the entry reaches comes from the target and the effect's filters.
+# all_allies: every unit of yours; ally_champions: your champions; all_ally_followers-style targets are not used;
+# a single unit (self, event_unit, chosen, summoned...): that unit's card and every copy of it.
+const EVERYWHERE_GROUPS = {"all_allies": {}, "other_allies": {}, "ally_champions": {"champion": true}}
+
+static func _record_everywhere(c, effect, ctx, list, amount):
+	var p = ctx["player"]
+	var op = effect["op"]
+	if op == "buff" and effect.get("duration", "round") != "permanent":
+		return
+	if op == "grant_keyword" and effect.get("duration", "permanent") != "permanent":
+		return
+	var tgt = str(effect.get("target", ""))
+	var only = {}
+	if EVERYWHERE_GROUPS.has(tgt):
+		only = EVERYWHERE_GROUPS[tgt].duplicate()
+	else:
+		var first = null
+		for t in list:
+			first = c.find_unit(t) if typeof(t) == TYPE_INT else null
+			if first != null:
+				break
+		if first == null or first["owner"] != p:
+			return
+		only["card"] = c.db.base_of(c.db.strip_mods(first["card"]))
+	for k in ["with_subtype", "without_subtype", "with_keyword", "without_keyword"]:
+		if effect.has(k):
+			only[k] = effect[k]
+	var entry = {"only": only, "power": 0, "health": 0}
+	match op:
+		"buff":
+			entry["power"] = c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
+			entry["health"] = c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
+		"grant_keyword":
+			entry["keyword"] = str(effect["keyword"])
+			if c.is_stacking(entry["keyword"]):
+				entry["stacks"] = max(1, value(c, effect.get("amount", 1), ctx))
+		"add_stacks":
+			if amount <= 0:
+				return
+			entry["keyword"] = str(effect["keyword"])
+			entry["stacks"] = amount
+	c.add_everywhere(p, entry, str(effect.get("scope", "game")))
 
 # The units an effect's target names that pass its with_subtype / with_keyword filters (share_keywords, mirror_strongest).
 static func _filtered_units(c, effect, ctx):

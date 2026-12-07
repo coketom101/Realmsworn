@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/rev_herald.webp-2e50cd9af90a4cc77e2f926a750ec
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

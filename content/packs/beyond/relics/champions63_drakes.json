@@ -5,7 +5,7 @@
       "id": "beyond:relic_ember_egg_charm",
       "name": "Ember Egg Charm",
       "rarity": "epic",
-      "text": "Vashka only. When an allied countdown ends, grant your drakes +1|+0.",
+      "text": "Vashka only. When an allied countdown ends, grant your drakes Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -16,7 +16,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
@@ -80,7 +81,7 @@
       "id": "beyond:relic_scalebreaker_torc",
       "name": "Scalebreaker Torc",
       "rarity": "epic",
-      "text": "Rangva only. Round End: Grant your drakes +0|+1.",
+      "text": "Rangva only. Round End: Grant your drakes Everywhere +0|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -91,7 +92,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
@@ -190,7 +192,7 @@
       "id": "beyond:relic_pips_wooden_drake",
       "name": "Pip's Wooden Drake",
       "rarity": "epic",
-      "text": "Cinder only. Round End: Grant your Imprint allies +1|+0.",
+      "text": "Cinder only. Round End: Grant your Imprint allies Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -201,7 +203,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "beyond:imprint"
+              "with_keyword": "beyond:imprint",
+              "everywhere": true
             }
           ]
         }

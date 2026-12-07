@@ -1974,10 +1974,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "astra_rev:recur"
+          "with_keyword": "astra_rev:recur",
+          "everywhere": true
         }
       ],
-      "text": "Draw 2. Grant your allies with Recur +1|+1.",
+      "text": "Draw 2. Grant your allies with Recur Everywhere +1|+1.",
       "champion_spell_of": "astra_rev:orvanne",
       "rarity": "epic",
       "art": {
@@ -2182,12 +2183,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "astra_rev:recur"
+              "with_keyword": "astra_rev:recur",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other allies with Recur +1|+1.",
+      "text": "When summoned: Grant your other allies with Recur Everywhere +1|+1.",
       "rarity": "epic",
       "subtypes": [
         "herald"

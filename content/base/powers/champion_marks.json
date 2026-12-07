@@ -788,7 +788,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: If you have 1 or fewer allies, heal your Nexus 2 and grant your champions Overwhelm.",
+   "text": "Round Start: If you have 1 or fewer allies, heal your Nexus 2 and grant your champions Everywhere Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -802,7 +802,8 @@
        "op": "grant_keyword",
        "target": "ally_champions",
        "keyword": "overwhelm",
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1416,7 +1417,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Your Fury gives +2|+2 instead of +1|+1. Round Start: Grant your champions Fury.",
+   "text": "Your Fury gives +2|+2 instead of +1|+1. Round Start: Grant your champions Everywhere Fury.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1444,7 +1445,8 @@
        "op": "grant_keyword",
        "target": "ally_champions",
        "keyword": "fury",
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }

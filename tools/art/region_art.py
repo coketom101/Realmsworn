@@ -67,7 +67,9 @@ REGIONS.update({s.region: (s.region_art, STYLE) for s in _worlds2.all_sets() if 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import champions63  # noqa: E402
 for _row in champions63.set_rows("region_pictures"):
-    REGIONS.update({_r: (_d, STYLE) for _r, _d in _row.items()})
+    # a row is {region: description} or {region: (description, "anime")} for a set painted in the anime style
+    REGIONS.update({_r: ((_d[0], ANIME_STYLE if _d[1] == "anime" else STYLE) if isinstance(_d, tuple) else (_d, STYLE))
+                    for _r, _d in _row.items()})
 
 # One picture per Journey leg, in order (journeys.json default legs: The Call, The Proving, The Reckoning, The Legend).
 LEGS = [

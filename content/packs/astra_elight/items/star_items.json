@@ -10,10 +10,23 @@
       ],
       "champion": "astra_elight:champ_aldwin",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough.",
+      "text": "+0|+2 and Tough. When I attack: Grant all attacking allies Barrier.",
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -25,11 +38,26 @@
       ],
       "champion": "astra_elight:champ_benedikt",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I attack: Grant your Smith allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "smith"
+            }
+          ]
+        }
       ]
     },
     {
@@ -41,11 +69,26 @@
       ],
       "champion": "astra_elight:champ_celestine",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Grant your Templar allies +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "templar"
+            }
+          ]
+        }
       ]
     },
     {
@@ -57,11 +100,22 @@
       ],
       "champion": "astra_elight:champ_elight_aurelian",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I attack: Create a Divine Blessing in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:elight_divine_blessing"
+            }
+          ]
+        }
       ]
     },
     {
@@ -73,11 +127,42 @@
       ],
       "champion": "astra_elight:champ_halvard",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: If your Nexus is at half health or less, grant me +3|+3 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 3,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -89,11 +174,23 @@
       ],
       "champion": "astra_elight:champ_lumen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Barrier.",
+      "text": "+1|+1 and Barrier. When I attack: Advance your Beacons 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -105,11 +202,26 @@
       ],
       "champion": "astra_elight:champ_mirabel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I attack: Your Pilgrim allies get +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "pilgrim"
+            }
+          ]
+        }
       ]
     },
     {
@@ -121,11 +233,26 @@
       ],
       "champion": "astra_elight:champ_odile",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: Grant your Templar allies +0|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "templar"
+            }
+          ]
+        }
       ]
     },
     {
@@ -137,11 +264,23 @@
       ],
       "champion": "astra_elight:champ_seraphine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I block: Heal your Nexus 3.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -153,11 +292,30 @@
       ],
       "champion": "astra_elight:champ_ysmeine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Barrier.",
+      "text": "+1|+1 and Barrier. When summoned: Add a Verse and grant your allies +0|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     }
   ]

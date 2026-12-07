@@ -168,6 +168,8 @@ func _slider(v, key, label, test_sound = ""):
 # ---------- tabs ----------
 func _gameplay(v):
 	var st = settings()
+	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
+	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
 	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
 	_hint(v, "How mighty your champions and their cards are in adventures and encounters. Enemies grow too, so fights stay a challenge. A battle in progress keeps its level.")
 	var pf_grid = GridContainer.new()

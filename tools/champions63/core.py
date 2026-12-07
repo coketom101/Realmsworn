@@ -29,10 +29,12 @@ HUES = {
     "Crimson Reach": 355, "Iron Dominion": 30, "Frostmere": 200, "Gearhaven": 45, "Cinderholt": 18, "Hollowfen": 275,
     "Saltspire": 190, "Starweald": 245, "Thornwild": 105, "Reign of Torment": 340, "Order of the Eternal Light": 48,
     "The Final Revelation": 230, "The Drake Clans": 12, "The Hollow Carnival": 300,
+    "The Hellbreak": 285,
 }
 # Worlds Beyond / Astralab regions -> themed looks file (tools/art/themed_looks/<name>.json)
 THEMED_FILE = {"Reign of Torment": "astra_torment", "Order of the Eternal Light": "astra_elight",
-               "The Final Revelation": "astra_rev", "The Drake Clans": "drakes", "The Hollow Carnival": "carnival"}
+               "The Final Revelation": "astra_rev", "The Drake Clans": "drakes", "The Hollow Carnival": "carnival",
+               "The Hellbreak": "hellbreak"}
 
 
 # ------------------------------------------------------------------------------------------- effect helpers

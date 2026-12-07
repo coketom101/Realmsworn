@@ -201,10 +201,11 @@
           "target": "ally_champions",
           "power": 1,
           "health": 1,
-          "duration": "permanent"
+          "duration": "permanent",
+          "everywhere": true
         }
       ],
-      "text": "Summon 2 Morsels. Grant your champions +1|+1.",
+      "text": "Summon 2 Morsels. Grant your champions Everywhere +1|+1.",
       "region": "Hollowfen",
       "art": {
         "motif": "maw",
@@ -491,10 +492,11 @@
           "target": "ally_champions",
           "power": 1,
           "health": 1,
-          "duration": "permanent"
+          "duration": "permanent",
+          "everywhere": true
         }
       ],
-      "text": "Discard your 2 cheapest cards. Create 2 Sparks in hand and grant your champions +1|+1.",
+      "text": "Discard your 2 cheapest cards. Create 2 Sparks in hand and grant your champions Everywhere +1|+1.",
       "region": "Gearhaven",
       "art": {
         "motif": "gear",
@@ -1089,7 +1091,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "add_counter",
@@ -1099,7 +1102,7 @@
           ]
         }
       ],
-      "text": "Draw 2. If you have 6 or more cards in hand, grant your champions +1|+1 and add 1 Hoard.",
+      "text": "Draw 2. If you have 6 or more cards in hand, grant your champions Everywhere +1|+1 and add 1 Hoard.",
       "region": "Saltspire",
       "art": {
         "motif": "crown",

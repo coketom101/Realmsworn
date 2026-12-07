@@ -9,6 +9,7 @@ const Marks = preload("res://src/progression/marks.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 var db
 var profile
 
@@ -963,6 +964,8 @@ func apply_run(run_state):
 	var xtier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
 	if xtier > 0:   # prestige adventures pay more XP too
 		result["xp"] = int(round(float(result["xp"]) * float(Prestige.pick(prestige_rules(), "reward_mult", xtier))))
+	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
+		result["xp"] *= GirlfriendMode.XP_MULT
 	if bonus > 0:
 		result["curse_bonus"] = bonus
 	for relic_id in run_state.get("relics_found", []):

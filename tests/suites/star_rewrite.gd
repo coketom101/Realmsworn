@@ -265,7 +265,7 @@ func test_exp1_quenna_hunted_and_open_season():
 
 func test_exp1_nim_shares_learned_keywords():
 	var d = runner.bundled_db()
-	var g = _bundled_game(d, ["expansion1:star_nim_3", "expansion1:star_nim_6"])
+	var g = _bundled_game(d, ["expansion1:star_nim_1", "expansion1:star_nim_6"])
 	var u = runner.put(g, 0, "base:recruit")
 	fire(g, 0, "round_start")
 	check(g.has_kw(u, "tough") and g.has_kw(u, "quick_attack") and g.has_kw(u, "overwhelm"), "Graduation: allies get the keywords Nim learned")

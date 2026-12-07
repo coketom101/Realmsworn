@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Add 2 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +1|+0.",
+      "text": "Game Start: Add 4 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "unburdened",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -26,7 +26,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -68,31 +68,18 @@
     },
     {
       "id": "astra_rev:star_unburdened_3",
-      "name": "Lighter Steps III",
+      "name": "Cast Off",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Add 4 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +1|+1.",
+      "text": "When you play a card that costs 0, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "unburdened",
-              "amount": 4
-            }
-          ]
-        },
         {
           "trigger": "card_played",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -104,7 +91,10 @@
               "op": "==",
               "right": 0
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -190,64 +180,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Add 1 Unmade toward my level-up and 2 Void. Round Start: Add 1 Void.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "unmade",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "void",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "void",
-              "amount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "astra_rev:star_null_2",
-      "name": "A Quiet Start",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "astra_rev:champ_null",
-      "text": "Game Start: Gain 1 mana gem and create a Fade in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "astra_rev:fade"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "astra_rev:star_null_3",
-      "name": "Empty Places III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "astra_rev:champ_null",
       "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant your allies +1|+0.",
       "abilities": [
         {
@@ -279,6 +211,64 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_2",
+      "name": "A Quiet Start",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Game Start: Gain 1 mana gem and create a Fade in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "astra_rev:fade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:star_null_3",
+      "name": "Void Hunger",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_null",
+      "text": "Round End: If you have 6 or more Void, deal 2 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "void",
+              "value": 6
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -395,7 +385,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Add 1 Recur toward my level-up. When an ally Recurs, grant it +1|+0.",
+      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -403,7 +393,7 @@
             {
               "op": "add_counter",
               "counter": "recurs",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -414,7 +404,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -446,33 +436,23 @@
     },
     {
       "id": "astra_rev:star_orvanne_3",
-      "name": "Faint Echo III",
+      "name": "Echoing Step",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +1|+1.",
+      "text": "When an ally Recurs, draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "recurs",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_recurs",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -562,7 +542,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Add 1 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 2 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant all allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -570,7 +550,7 @@
             {
               "op": "add_counter",
               "counter": "weighed",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -579,7 +559,7 @@
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "power": 1,
               "health": 1,
               "duration": "permanent"
@@ -625,31 +605,18 @@
     },
     {
       "id": "astra_rev:star_kethra_3",
-      "name": "Level Pans III",
+      "name": "Counterweight",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Add 2 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant all allies +1|+1.",
+      "text": "Round End: If you have fewer units than the enemy, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "weighed",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [

@@ -465,7 +465,7 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Round End: Grant your Drakes +1|+1.",
+   "text": "Round End: Grant your Drakes Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -476,7 +476,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drake"
+       "with_subtype": "drake",
+       "everywhere": true
       }
      ]
     }

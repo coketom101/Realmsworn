@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "hellbreak:champ_vaultmaw",
+      "name": "Vaultmaw, the Debt Emperor",
+      "card": "hellbreak:vaultmaw",
+      "region": "The Hellbreak",
+      "homeland": "a gold-lit vault beneath the old bank",
+      "description": "Every demon in the Hellbreak owes Vaultmaw something, and most humans do too. He never raises his voice. He just writes your name in the ledger, and the debt grows until it eats you.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "alt_win"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "hellbreak:starter_vaultmaw",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_bottomless_coin_purse",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:penny_wraith",
+        "hellbreak:repossess"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:loan_shark_imp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Loan Shark Imps start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:soul_ledger"
+            ]
+          },
+          "text": "Add a Soul Ledger to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:fine_print",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Small Print Clauses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_bottomless_coin_purse"
+            ]
+          },
+          "text": "Unlock the Bottomless Coin Purse relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:debt_collector",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Bailiff Fiends start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:vaultmaw",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:foreclosure",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Foreclosures start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:vault_guardian",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Vault Guardians start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_death"
+      ],
+      "reward_cards": [
+        "hellbreak:soul_ledger"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_cressida",
+      "name": "Cressida Lune",
+      "card": "hellbreak:cressida",
+      "region": "The Hellbreak",
+      "homeland": "the top floor of the Lune Biotech tower",
+      "description": "Cressida runs the city's biggest research lab, and the cracks under the city are her supply line. She injects demon blood into anyone who signs the form, and into a few who didn't. Most of them get stronger. Most of them.",
+      "playstyle": "combo",
+      "themes": [
+        "growth",
+        "sacrifice"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "hellbreak:starter_cressida",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_unmarked_blood_bag",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:apex_specimen",
+        "hellbreak:booster_shot"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:test_subject",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Test Subjects start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:hybrid_brute"
+            ]
+          },
+          "text": "Add a Hybrid Brute to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:syringe_volley",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Syringe Volleys start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_unmarked_blood_bag"
+            ]
+          },
+          "text": "Unlock the Unmarked Blood Bag relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:lab_orderly",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Lab Orderlies start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:cressida",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:containment_breach",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Containment Breaches start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:failed_experiment",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Failed Experiments start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_healing"
+      ],
+      "reward_cards": [
+        "hellbreak:hybrid_brute"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_harrow",
+      "name": "Harrow Crane",
+      "card": "hellbreak:harrow",
+      "region": "The Hellbreak",
+      "homeland": "a burnt-out hunting lodge in the city park",
+      "description": "Harrow hunted demons for forty years. Somewhere along the way the forest under the city got into him, and now the antlers are growing back every morning. He still hunts. He just doesn't care what he hunts any more.",
+      "playstyle": "midrange",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "hellbreak:starter_harrow",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_antler_charm",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:antler_brute",
+        "hellbreak:drive_the_herd"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bloodhound",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bloodhound Fiends start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:trophy_wall"
+            ]
+          },
+          "text": "Add a Lodge of Antlers to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bone_arrow",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Bone Arrows start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_antler_charm"
+            ]
+          },
+          "text": "Unlock the Antler Charm relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:taxidermist",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Taxidermists start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:harrow",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:old_snare",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Old Snares start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:thorn_stalker",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Thorn Stalkers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "hellbreak:trophy_wall"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_velvetine",
+      "name": "Velvetine",
+      "card": "hellbreak:velvetine",
+      "region": "The Hellbreak",
+      "homeland": "the Velvet Room, a club with no address",
+      "description": "Velvetine owns the best club in the Hellbreak, and nobody remembers how they got in. She sings, the red smoke rolls out, and for one song you'll do anything she asks. The moths always find their way home.",
+      "playstyle": "tempo",
+      "themes": [
+        "swarm",
+        "evasion"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "hellbreak:starter_velvetine",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_cracked_gramophone",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:torch_singer",
+        "hellbreak:swarm_of_moths"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:coat_check_girl",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Coat Check Fiends start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:chandelier_drop"
+            ]
+          },
+          "text": "Add a Chandelier Drop to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:one_more_song",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your One More Songs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_cracked_gramophone"
+            ]
+          },
+          "text": "Unlock the Cracked Gramophone relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:wax_bouncer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Wax Bouncers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:velvetine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:last_song",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Last Songs start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:dance_floor_fiend",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dance Floor Fiends start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "hellbreak:chandelier_drop"
+      ]
+    },
+    {
+      "id": "hellbreak:champ_gorrow",
+      "name": "Gorrow, the Last Train",
+      "card": "hellbreak:gorrow",
+      "region": "The Hellbreak",
+      "homeland": "the abandoned line under the river",
+      "description": "Nobody takes the last train home any more. Gorrow is what it turned into: a centipede of rusted carriages with a headlight for an eye, and every carriage it swallows makes it longer.",
+      "playstyle": "ramp",
+      "themes": [
+        "growth",
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "hellbreak:starter_gorrow",
+      "progression": "base:default_levels",
+      "signature_relic": "hellbreak:relic_punched_ticket",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "hellbreak:sleeper_car",
+        "hellbreak:rush_hour"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:passenger_fiend",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Passenger Fiends start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "hellbreak:tunnel_crawler"
+            ]
+          },
+          "text": "Add a Tunnel Crawler to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:third_rail",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Third Rails start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "hellbreak:relic_punched_ticket"
+            ]
+          },
+          "text": "Unlock the Punched Ticket relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:freight_car",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Freight Cars start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:gorrow",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:full_steam",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Open Throttles start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:ticket_inspector",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ticket Inspectors start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "hellbreak:tunnel_crawler"
+      ]
+    }
+  ]
+}

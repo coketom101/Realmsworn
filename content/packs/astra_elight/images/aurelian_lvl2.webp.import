@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/aurelian_lvl2.webp-88490f3f50cb70c1621c8a36c7
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

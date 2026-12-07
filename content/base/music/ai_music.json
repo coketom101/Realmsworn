@@ -1257,6 +1257,62 @@
       "loop_end": 89.59
     },
     {
+      "id": "base:music_ai_the_hellbreak_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hellbreak_map.ogg",
+      "name": "The Hellbreak: Exploring",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_hellbreak_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hellbreak_battle_a.ogg",
+      "name": "The Hellbreak: Battle I",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_hellbreak_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hellbreak_battle_b.ogg",
+      "name": "The Hellbreak: Battle II",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_hellbreak_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hellbreak_boss.ogg",
+      "name": "The Hellbreak: Boss",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "region_slots": [
+        "boss"
+      ]
+    },
+    {
       "id": "base:music_ai_reign_of_torment_map",
       "author": "Made for Realmsworn with ElevenLabs",
       "license": "ElevenLabs",

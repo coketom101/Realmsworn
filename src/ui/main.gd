@@ -58,6 +58,8 @@ const HandPeek = preload("res://src/ui/hand_peek.gd")
 const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
+const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -405,6 +407,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		return
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	if db.champions.has(who):
 		var extras = _run_extras(second, curses)
 		if int(prestige) > 0:
@@ -504,6 +507,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		built["opts"]["curses"] = extras["curses"]
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
 		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
@@ -533,6 +537,7 @@ func resume_adventure():
 		return
 	run = AdventureRun.new(db, saved)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	show_run()
 
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
@@ -584,6 +589,7 @@ var _arrived = ""   # the run status (and stop) whose arrival sound has played
 func show_run():
 	message = ""
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	screen = "adventure"
 	_arrival_sound()
 	match run.state["status"]:
@@ -642,6 +648,8 @@ func start_run_battle():
 		run.state["combat"]["power_fantasy"] = power_fantasy()
 	if not run.state["combat"].has("enemy_strength"):
 		run.state["combat"]["enemy_strength"] = enemy_strength()
+	if not run.state["combat"].has("girlfriend"):   # Girlfriend mode's Heart Shield, frozen the same way
+		run.state["combat"]["girlfriend"] = girlfriend_on()
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -897,7 +905,25 @@ func cosmetics() -> Variant:
 func board_look() -> Dictionary:
 	if not ai_enabled or cosmetics() == null:
 		return {}
+	if girlfriend_on():   # Girlfriend mode lays the Sweetheart table (unlocked for good by "Date Night")
+		return cosmetics().items.get("board_sweetheart", {}).get("look", cosmetics().look("board"))
 	return cosmetics().look("board")
+
+# Girlfriend mode (Settings > Gameplay; src/progression/girlfriend_mode.gd): cosy rules, Posy and the pink look.
+func girlfriend_on() -> bool:
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))
+
+# Posy lives on main, beside the page, so battle redraws do not reset her (src/ui/cheerleader.gd).
+var cheerleader = null
+func _sync_cheerleader():
+	UITheme.sweetheart = girlfriend_on()
+	if girlfriend_on() and cheerleader == null:
+		cheerleader = Cheerleader.new(self)
+		add_child(cheerleader)
+	elif not girlfriend_on() and cheerleader != null:
+		cheerleader.queue_free()
+		remove_child(cheerleader)
+		cheerleader = null
 
 # Puts the card back you wear on every card back (CardWidget.back_style).
 func apply_cosmetics():
@@ -920,6 +946,7 @@ func apply_settings():
 	var settings = SettingsModel.migrate(profile.get("settings", {}))
 	if run != null:
 		run.offer_style = power_offer_style()
+		run.set_girlfriend(girlfriend_on())
 	if progression != null:
 		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
 		progression.sync_prestige_rules()   # and the prestige tier rules
@@ -958,6 +985,7 @@ func apply_settings():
 	_apply_window(settings)
 	apply_edges()
 	apply_cosmetics()
+	_sync_cheerleader()
 
 var _window_size_applied = "-"   # the window size last applied ("-": none yet)
 var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
@@ -1649,6 +1677,9 @@ func _record_battle_goals():
 	var adv = run.state.get("adventure", "") if run != null else ""
 	var mode = run.state.get("mode_id", "") if run != null else ""
 	goals.record_battle(game.players[ME]["counters"], game.winner == ME, champ, adv, mode, local_now())
+	if girlfriend_on() and ai_enabled:   # Girlfriend mode's silly achievements
+		var taken = cheerleader.hints_taken if cheerleader != null else 0
+		goals.record_event(GirlfriendMode.battle_stats(game, ME, taken), local_now(), champ, adv, mode)
 
 func _record_match():
 	if history == null:
@@ -2026,6 +2057,8 @@ func _music_moment() -> Dictionary:
 			var node = run.current_node()
 			ctx["node"] = node
 			ctx["slot"] = MusicLibrary.battle_slot(adv, node)
+			if girlfriend_on():   # softer music: the map's tune for battles (bosses keep theirs)
+				ctx["slot"] = GirlfriendMode.soft_slot(ctx["slot"])
 		else:
 			ctx["encounter"] = battle_config
 		if str(adv.get("region", "")) == "":
@@ -2590,6 +2623,8 @@ func _nexus_orb(side):
 	var orb = HudWidgets.nexus(pl["nexus"], pl["max_nexus"], side == FOE)
 	if side == ME and ai_enabled:   # your Nexus style (Cosmetics); hotseat keeps the two classic colours
 		var nl = cosmetics().look("nexus") if cosmetics() != null else {}
+		if girlfriend_on() and cosmetics() != null:   # Girlfriend mode: the Heartlight Nexus
+			nl = cosmetics().items.get("nexus_heart", {}).get("look", nl)
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
@@ -3341,6 +3376,7 @@ func start_guided_tutorial():
 		return
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	run.start(guide["adventure"].duplicate(true), guide["champion"], int(guide.get("seed", 1)))
 	run.state["guided"] = str(guide.get("id", "guided"))
 	save_run()

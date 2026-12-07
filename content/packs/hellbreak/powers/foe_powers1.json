@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "hellbreak:foe_crack_crawlers",
+   "name": "Out of the Cracks",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "hellbreak:foe_debt_runners",
+   "name": "Pay Up",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Give the strongest enemy 1 Debt.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:debt",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "hellbreak:foe_subway_swarm",
+   "name": "Last Carriage",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Summon a Rusted Carriage.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "hellbreak:rusted_carriage"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "hellbreak:foe_lab_escapees",
+   "name": "Bad Batch",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Give your strongest ally 1 Infused.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "hellbreak:infused",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "hellbreak:foe_red_smoke_choir",
+   "name": "Encore",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Grant your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  }
+ ]
+}

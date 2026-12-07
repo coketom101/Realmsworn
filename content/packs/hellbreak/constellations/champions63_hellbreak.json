@@ -1,0 +1,1234 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "hellbreak:const_sol",
+      "name": "Grinning Hunter Path",
+      "champion": "hellbreak:champ_sol",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Opening Act",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_sol_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Spare Change",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_sol_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Showstopper Grin",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_sol_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Never Unarmed",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:sol",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_sol_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Signature Swing",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_sol_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:sol",
+                "item": "hellbreak:sig_sol"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Encore Every Night",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_sol_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:hell_of_a_show",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "shop_discount": 25
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_assault",
+                "item": "base:bonus_item_assault_unit"
+              },
+              {
+                "bucket": "base:syn_assault",
+                "item": "base:bonus_item_assault_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_equipment"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_aggro"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:sol",
+                "item": "base:bonus_legend_aggro"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_ambrose",
+      "name": "Hourglass Blade Path",
+      "champion": "hellbreak:champ_ambrose",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Cracked Stopwatch",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_ambrose_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Planned Route",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_ambrose_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Every Second Counted",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_ambrose_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Two Steps Ahead",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:ambrose",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_ambrose_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Bound Retinue",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_ambrose_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:ambrose",
+                "item": "hellbreak:sig_ambrose"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Midnight Strikes",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_ambrose_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:counting_the_seconds",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_engine"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:ambrose",
+                "item": "base:bonus_legend_control"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_teo",
+      "name": "Rig-Arm Kid Path",
+      "champion": "hellbreak:champ_teo",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Spare Socket",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_teo_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Toolbox",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_teo_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Full Toolbox",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_teo_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Rig Rack",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:teo",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_teo_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Workshop Hands",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_teo_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:teo",
+                "item": "hellbreak:sig_teo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Burning Machinery",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_teo_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:wraith_grip",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "shop_discount": 25
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_equipment"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:teo",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_bridget",
+      "name": "Gunsmith Path",
+      "champion": "hellbreak:champ_bridget",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Zeroed In",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_bridget_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Range Day",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_bridget_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Dialled In",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_bridget_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Overwatch",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:bridget",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_bridget_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: House Rounds",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_bridget_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:bridget",
+                "item": "hellbreak:sig_bridget"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Hellbound Arsenal",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_bridget_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:lock_and_load",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "shop_discount": 25
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_equipment"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:bridget",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_rhea",
+      "name": "Storm Thrower Path",
+      "champion": "hellbreak:champ_rhea",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Loose Grip",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_rhea_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Static in the Air",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_rhea_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Practised Arm",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_rhea_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Always Comes Back",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:rhea",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_rhea_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Pinned in the Rain",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_rhea_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:rhea",
+                "item": "hellbreak:sig_rhea"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Every Blade Returns",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_rhea_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:bolt_from_the_blue",
+                "item": "base:item_rime_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_equipment",
+                "item": "base:bonus_item_equipment_unit"
+              },
+              {
+                "bucket": "base:syn_equipment",
+                "item": "base:bonus_item_equipment_spell"
+              },
+              {
+                "bucket": "base:syn_equipment",
+                "item": "base:bonus_item_equipment_equipment"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_lockdown"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:rhea",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/sacred_sacrifice.webp-af8a0a0e42dd3a7a0a02f4c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

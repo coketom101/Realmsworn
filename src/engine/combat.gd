@@ -116,7 +116,7 @@ func setup(config):
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")),
-			"persist": _persist(s.get("persist", {}))})
+			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
 	# Power Fantasy keyword rules (rules 4): a level can make one side's keywords stronger (power_levels.json).
@@ -1374,6 +1374,13 @@ func transform(u, into):
 	u["silenced"] = false
 	_log("%s transforms into %s" % [old["name"], next_card["name"]])
 
+
+# Hellbreak: an ally threw its equipment (op throw_equipment). Counts "throws" and fires ally_throws.
+func note_throw(p, u, gear):
+	_count(p, "throws", 1)
+	_broadcast(p, "ally_throws", {"event_unit": u["uid"], "event_card": gear})
+
+
 # A unit carries one equipment; a replaced one goes back to its owner's hand.
 func equip(u, equip_id):
 	if u == null:
@@ -1392,8 +1399,39 @@ func equip(u, equip_id):
 		u["damage"] = min(u["damage"], max(0, max_health - 1))
 	_log("P%d: equipped %s on %s" % [p, card(equip_id)["name"], card(u["card"])["name"]])
 	_count(p, "allies_equipped", 1)
-	_queue_unit(u, "on_equip", {})
-	_broadcast(p, "ally_equipped", {"event_unit": u["uid"]})
+	_queue_unit(u, "on_equip", {"event_card": equip_id})
+	_broadcast(p, "ally_equipped", {"event_unit": u["uid"], "event_card": equip_id})
+
+# The hand index of an equipment card op equip_from_hand may put on a unit (-1 for none): pick costliest|cheapest|
+# newest|random, subtype narrows it, `worn` (the unit's own equipment) is skipped, and so are copies already played
+# this round (equip_locked).
+func pick_hand_equipment(p, pick, subtype, worn) -> int:
+	var hand = players[p]["hand"]
+	var ok = []
+	for i in range(hand.size()):
+		var c = card(hand[i])
+		var clean = db.strip_mods(hand[i])
+		if c.get("type", "") != "equipment" or (worn != "" and clean == db.strip_mods(worn)):
+			continue
+		if subtype != "" and not c.get("subtypes", []).has(subtype):
+			continue
+		if _hand_count(p, clean) <= int(players[p]["equip_locked"].get(clean, 0)):
+			continue
+		ok.append(i)
+	if ok.is_empty():
+		return -1
+	match pick:
+		"random":
+			return ok[rng.next_int(ok.size())]
+		"newest":
+			return ok[ok.size() - 1]
+	var best = ok[0]
+	for i in ok:
+		var cost = int(card(hand[i]).get("cost", 0))
+		var best_cost = int(card(hand[best]).get("cost", 0))
+		if (pick == "cheapest" and cost < best_cost) or (pick != "cheapest" and cost > best_cost):
+			best = i
+	return best
 
 # Takes a unit's equipment off (op unequip). into: "hand" (back to its owner's hand), "destroy" (gone for good) or
 # "steal" (into the hand of `taker`). The unit loses what the equipment gave it, so it can die of lost Health.
@@ -2388,6 +2426,14 @@ func damage_unit(u, amount, noncombat):
 
 func damage_nexus(p, amount):
 	var dealt = min(max(0, amount), players[p]["nexus"])
+	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
+	# blow that would take this Nexus to 0 leaves it at 1 instead, once per shield.
+	if dealt > 0 and dealt >= players[p]["nexus"] and int(players[p].get("heart_shield", 0)) > 0:
+		players[p]["heart_shield"] -= 1
+		players[p]["heart_shield_used"] = int(players[p].get("heart_shield_used", 0)) + 1
+		dealt = players[p]["nexus"] - 1
+		_log("P%d: Heart Shield! The Nexus holds at 1" % p)
+		fx.append({"t": "heart_shield", "p": p})
 	players[p]["nexus"] -= dealt
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])

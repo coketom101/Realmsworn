@@ -11,6 +11,7 @@ const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const GirlfriendModeScript = preload("res://src/progression/girlfriend_mode.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
@@ -942,6 +943,11 @@ func show_reward():
 	if not rb.disabled:
 		UITheme.primary(rb)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
+	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
+		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
+		pick.name = "PickForMe"
+		pick.custom_minimum_size.x = 180
+		pick.tooltip_text = "Let Posy choose. She likes the rarest one."
 	var below = Control.new()
 	below.name = "RewardBelow"
 	below.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1109,6 +1115,18 @@ func reward_rarity(kind, id):
 			return "legendary"
 	var src = db().ability_source(id)
 	return src.get("rarity", "common") if src != null else "common"
+
+# Girlfriend mode's "Pick for me": the rarest choice, ties settled by the run's seed and stop (GirlfriendMode.auto_pick).
+func pick_for_me():
+	var offer = run().state["offer"]
+	var rarities = offer["options"].map(func(o): return reward_rarity(offer["kind"], o))
+	var i = GirlfriendModeScript.auto_pick(rarities, "%s:%s:%d" % [run().state.get("seed", 0), run().state.get("node", ""), int(run().state.get("rerolls", 0))])
+	if i < 0:
+		return
+	if ui.goals != null:
+		ui.goals.record_event({"gf_auto_picks": 1}, ui.local_now())
+	ui.message = GirlfriendModeScript.line("pick", int(run().state.get("stats", {}).get("wins", 0)))
+	_on_reward(i)
 
 func _on_reroll():
 	var ok = run().reroll()

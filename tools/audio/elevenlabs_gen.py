@@ -18,11 +18,11 @@ import csv, datetime, json, os, re, sys, time, urllib.request, urllib.error
 
 API = "https://api.elevenlabs.io"
 LOG = "/mnt/project-files/audio/spend_log.csv"
-THREAD = "Add AI sound effects and music"
+THREAD = os.environ.get("AUDIO_THREAD", "Add AI sound effects and music")
 MUSIC_PER_SECOND = 13.62
 # Names that must never steer a prompt toward someone else's work.
 BANNED = re.compile(r"\b(riot|runeterra|league of legends|legends of runeterra|path of champions|lor|zelda|"
-                    r"final fantasy|warcraft|hearthstone|blizzard|skyrim|diablo|zimmer|williams|uematsu|soderqvist|"
+                    r"final fantasy|warcraft|hearthstone|blizzard|skyrim|diablo|devil may cry|dmc|capcom|zimmer|williams|uematsu|soderqvist|"
                     r"in the style of|soundalike|sounds like)\b", re.I)
 
 

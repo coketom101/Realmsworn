@@ -3341,3 +3341,73 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   Vaeth's support cards Sand Seer, Dusk Bell and The Long Night lost theirs too (astralab_court.py + GATED_CARDS). Left on
   purpose: Vaeth's own level-up clock (counts rounds from 6) and three imported Revelation cards (Revelation Scribe,
   Hourless Monk, the Doom keyword), which are built around the round number. Tests tests/suites/no_round_gates.gd.
+
+- Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
+
+
+## Missing art filled (2026-12-07, art audit)
+- Audit of every picture make_art_list.py lists (8,717): 514 were missing, all of them power icons except one card.
+  Painted at low quality ($0.0255 each, ledger /mnt/project-files/art/openai_run/missing_art_ledger.jsonl):
+  392 Champion Mark icons (a wax seal pressed with the champion's star emblem motif, in its set's style; silver rim
+  for the 3-star Mark, gold for the 6-star; make_art_list.mark_prompt), 28 enemy map effects (node_effects,
+  node_effects2), 21 base boss/elite powers (encounters_batch3), 10 pack adventure final-boss powers, 8 curses,
+  26 duo bonuses, 28 relic set bonuses (looks from tools/art/missing_icon_looks.py -> extra_power_looks.json) and
+  the Champion's Echo card.
+- tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
+- Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
+
+
+
+
+## Smaller PC download (2026-12-07, thread "Shrink the PC download")
+Thomas asked whether the PC download could be smaller: the 2.3 Windows zip was 1.30 GB (card pictures 822 MB, game
+data .pck 169 MB zipped, power pictures 142 MB, items 48, relics 40, exe 38).
+- Pictures: tools/windows/build_windows.sh now copies art/ through tools/windows/pc_art.py, which saves every JPEG
+  as a WebP of the same pixel size at quality 80 (1,086 MB -> 758 MB; SSIM about 0.97-0.98 against the git JPEG as
+  the full card view draws it; side by side no visible change). Sizes stay: the full card view draws a card picture
+  about 680 px wide at 1080p and wider at 1440p, so the 704 px files are what it needs. `PC_ART_WIDTHS=cards:576,
+  powers:400,relics:400,items:400` would take the pictures to about 531 MB (zip about 0.7 GB) at the cost of a
+  slightly softer full card view; `PC_ART=copy` ships the git files as before. git art is never changed.
+- Updater: the in-game update leaves files the new zip doesn't ship, so Updater.drop_replaced_art (called from
+  apply_files) sets aside every art/.../<name>.jpg|.jpeg whose <name>.webp came with the update (else ArtFolder
+  would keep finding the old .jpg first). HOW TO RUN.txt says to unzip a manual update into a new folder.
+- Game data: the 55 Astralab pack images were imported lossless (48 MB of the .pck; on PC every one is covered by
+  an art/ picture, phones already made them lossy): their .import files are now lossy (quality 0.7). docs/ is left
+  out of both presets (3 screenshots, 4.4 MB). The .pck went from 189 MB to 141 MB.
+- Estimated zip: about 0.92 GB (from 1.30 GB). Music was checked and left alone: the tracks are already about 60 kbps
+  (the 35 retired CC0 region tracks, 23 MB, still ship on PC; phones leave them out).
+- Tests: tests/test_pc_art.py, tests/suites/updater.gd test_apply_drops_old_jpg_art_replaced_by_webp.
+
+## Girlfriend mode (2026-12-07, thread "Add a joke Girlfriend mode setting")
+Thomas asked for a playful "Girlfriend mode" as one box to tick (Settings > Gameplay, setting `girlfriend_mode`, off by default). Rules in src/progression/girlfriend_mode.gd; with it off nothing changes.
+- Comfy rules: AdventureRun.run_rule adds RUN_BONUS while `state["girlfriend"]` is set (shops -50%, battle gold +100%, healers +50%); Progression.apply_run doubles champion XP. main keeps the run's flag in step with the setting (wherever it sets offer_style), so switching mid-run takes effect at once.
+- Heart Shield: each adventure battle freezes `state.combat["girlfriend"]` at start (like enemy_strength); encounter_config gives the player side `heart_shield: 1`, and Combat.damage_nexus leaves the Nexus at 1 the first time it would fall to 0 (fx `heart_shield`, player key `heart_shield_used`). Old saves and sims have no shield.
+- Posy (src/ui/cheerleader.gd): an original cheerleader drawn in code under your name plate in battles against the AI. She lives on main, not the page, and poll() reads the battle: cheers kills, Nexus hits, level-ups and the Heart Shield, pops beaten enemies into hearts, and after 14 s on your move (or a tap) suggests what the normal AI would play on your side.
+- Look: UITheme.sweetheart turns the "playable" glow pink (standard palette only); board_look and the Nexus orb use the cosmetics board_sweetheart / nexus_heart (HudWidgets "heart" shape, draw_heart); TableSurface rims show the theme colour; battle and elite music become the map's tune (bosses keep theirs).
+- Rewards: "Pick for me ♥" on reward screens picks the rarest choice (GirlfriendMode.auto_pick).
+- Achievements (content/base/quests/girlfriend_mode.json): Saved by Love, You Pick Babe, Good Listener, Date Night (unlocks the Sweetheart table for good), Hopeless Romantic (unlocks the Heartlight Nexus). Stats recorded through Goals.record_event in main._record_battle_goals and AdventureScreens.pick_for_me; gf_adventures_won comes from Goals.run_stats.
+- Tests: tests/suites/girlfriend_mode.gd. Screens: tools/girlfriend_shot.gd -- battle|hint|reward|settings_gameplay.
+- Posy's animations (Thomas: "give her couple of animations"): idle sway, breathing and blinks; cheer (hop, pom-poms thrown up, wink, floating hearts); think for hints (head tilt, one pom-pom waving, a gold "!"); sad when you are hurt or lose (droop, closed eyes, a tear); Heart Shield rings; a twirl when you win; her mouth moves while she talks. All off with Reduce motion. Record a clip with tools/posy_frames.gd -- <dir>.
+
+
+## The Hellbreak pack (2026-12-07, thread "Build an original demon-hunter weapon pack")
+Thomas asked for a demon-hunter region in its own pack with its own weapon card type. Everything is original: no names,
+looks, weapons, familiars, lines or systems from any existing game (agreed boundary; only broad playstyles).
+- Pack `content/packs/hellbreak` (region "The Hellbreak"), built on the champions63 framework: hunters in
+  tools/champions63/hellbreak.py, demon villains in hellbreak_villains.py, set rows (adventure, foes, relics, powers,
+  Arm items, lore, region pictures) in hellbreak_set_extras.py (`--content`, `--lore`), looks in hellbreak_looks_extras.py.
+- Card type: Hellforged Arms = equipment with pack subtype `arm` (Hellforged: Forge 1 when the wielder kills).
+- Hunters: Sol Gallagher (kills conjure Arms), Ambrose Holt (Hour counter -> Severance), Teo Brannick (Rigs, Hot Swap,
+  Flair execute), Bridget Kane (guns, launcher), Rhea Brandt (throws Arms: Stun + Pinned).
+- Villains (playable and the pack adventure's bosses): Vaultmaw (Debt -> Souls, wins at 20 Souls at 6 stars),
+  Cressida Lune (Infused), Harrow Crane (Quarry -> trophies), Velvetine (Bewitched: borrows enemies until Round End),
+  Gorrow, the Last Train (Carriage: grafts into the strongest ally).
+- Engine: Combat.note_throw (trigger ally_throws), value {"stat": "equipped", "of": target}. Tests
+  tests/suites/hellbreak_engine.gd, hellbreak_pack.gd.
+- Adventure hellbreak:adv_midnight_on_the_break (difficulty 7): mid-bosses Gorrow, Velvetine, Harrow; final boss Vaultmaw;
+  secret boss Cressida.
+- Own ElevenLabs music (map, two battles, boss) and sound effects; art $11.03 (ledger art/openai_run/hellbreak_ledger.jsonl).
+- New-pack hooks touched: card_curve ID_RE/STACKS/KEYWORDS, foe_power_looks pack list, pack_adventures place_art,
+  journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
+- Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
+  a deck rule ({"deck": "arm", "at_least": 3}) instead.

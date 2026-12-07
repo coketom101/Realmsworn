@@ -97,7 +97,7 @@ def main():
         if "region" in d:
             themed[(d.get("prefix", "beyond:"), d["region"])] = (path, d)
     n_set = 0
-    for pack in ("beyond", "astra_elight", "astra_rev", "astra_torment"):
+    for pack in ("beyond", "astra_elight", "astra_rev", "astra_torment", "hellbreak"):
         for p in load("content/packs/%s/powers/foe_powers1.json" % pack, "powers"):
             foe = foes[p["id"]]   # the first foe listing a power is its owner (elites list it second)
             region = foe.get("regions", [""])[0]

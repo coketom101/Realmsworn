@@ -666,6 +666,31 @@
     "gain": 0.28
    }
   },
+  "the hellbreak": {
+   "name": "The Hellbreak",
+   "voice": "metal",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "root": 45,
+   "accent": {
+    "v": "crackle",
+    "root": 41,
+    "notes": [
+     0,
+     6
+    ],
+    "gap": 0.06,
+    "len": 0.35,
+    "gain": 0.28
+   }
+  },
   "reign of torment": {
    "name": "Reign of Torment",
    "voice": "dark",
@@ -3039,6 +3064,142 @@
    ],
    "gap": 0.09,
    "len": 0.7,
+   "gain": 0.4
+  },
+  "hellbreak:bewitched": {
+   "v": "glass",
+   "root": 78,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:carriage": {
+   "v": "glass",
+   "root": 68,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:debt": {
+   "v": "dark",
+   "root": 54,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "hellbreak:flourish": {
+   "v": "chime",
+   "root": 81,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:foretold": {
+   "v": "bell",
+   "root": 73,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:hellforged": {
+   "v": "chime",
+   "root": 83,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:homing": {
+   "v": "pluck",
+   "root": 78,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:hotblood": {
+   "v": "drain",
+   "root": 63,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:infused": {
+   "v": "crackle",
+   "root": 52,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "hellbreak:pinned": {
+   "v": "pluck",
+   "root": 68,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:quarry": {
+   "v": "blade",
+   "root": 75,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "hellbreak:sharpshot": {
+   "v": "chime",
+   "root": 76,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
    "gain": 0.4
   },
   "herald": {
@@ -5478,6 +5639,96 @@
     15,
     23
    ]
+  },
+  "hellbreak:ambrose": {
+   "theme": "the hellbreak",
+   "notes": [
+    5,
+    7,
+    14,
+    21
+   ]
+  },
+  "hellbreak:bridget": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    2,
+    8,
+    14
+   ]
+  },
+  "hellbreak:cressida": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    2,
+    7,
+    19
+   ]
+  },
+  "hellbreak:gorrow": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    11,
+    20,
+    23
+   ]
+  },
+  "hellbreak:harrow": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    3,
+    14,
+    20
+   ]
+  },
+  "hellbreak:rhea": {
+   "theme": "the hellbreak",
+   "notes": [
+    3,
+    14,
+    14,
+    21
+   ]
+  },
+  "hellbreak:sol": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    0,
+    5,
+    23
+   ]
+  },
+  "hellbreak:teo": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    7,
+    12,
+    12
+   ]
+  },
+  "hellbreak:vaultmaw": {
+   "theme": "the hellbreak",
+   "notes": [
+    0,
+    0,
+    11,
+    17
+   ]
+  },
+  "hellbreak:velvetine": {
+   "theme": "the hellbreak",
+   "notes": [
+    2,
+    2,
+    17,
+    22
+   ]
   }
  },
  "forms": {
@@ -5940,7 +6191,27 @@
   "expansion1:wrack_2": "expansion1:wrack",
   "expansion1:wrack_3": "expansion1:wrack",
   "expansion1:wynn_2": "expansion1:wynn",
-  "expansion1:wynn_3": "expansion1:wynn"
+  "expansion1:wynn_3": "expansion1:wynn",
+  "hellbreak:ambrose_2": "hellbreak:ambrose",
+  "hellbreak:ambrose_3": "hellbreak:ambrose",
+  "hellbreak:bridget_2": "hellbreak:bridget",
+  "hellbreak:bridget_3": "hellbreak:bridget",
+  "hellbreak:cressida_2": "hellbreak:cressida",
+  "hellbreak:cressida_3": "hellbreak:cressida",
+  "hellbreak:gorrow_2": "hellbreak:gorrow",
+  "hellbreak:gorrow_3": "hellbreak:gorrow",
+  "hellbreak:harrow_2": "hellbreak:harrow",
+  "hellbreak:harrow_3": "hellbreak:harrow",
+  "hellbreak:rhea_2": "hellbreak:rhea",
+  "hellbreak:rhea_3": "hellbreak:rhea",
+  "hellbreak:sol_2": "hellbreak:sol",
+  "hellbreak:sol_3": "hellbreak:sol",
+  "hellbreak:teo_2": "hellbreak:teo",
+  "hellbreak:teo_3": "hellbreak:teo",
+  "hellbreak:vaultmaw_2": "hellbreak:vaultmaw",
+  "hellbreak:vaultmaw_3": "hellbreak:vaultmaw",
+  "hellbreak:velvetine_2": "hellbreak:velvetine",
+  "hellbreak:velvetine_3": "hellbreak:velvetine"
  },
  "arrive": {
   "shop": "shop_bell",

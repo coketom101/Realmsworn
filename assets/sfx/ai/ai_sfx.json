@@ -716,6 +716,36 @@
   "champ:expansion1:wynn": [
    "ai/champ_expansion1_wynn.ogg"
   ],
+  "champ:hellbreak:ambrose": [
+   "ai/champ_hellbreak_ambrose.ogg"
+  ],
+  "champ:hellbreak:bridget": [
+   "ai/champ_hellbreak_bridget.ogg"
+  ],
+  "champ:hellbreak:cressida": [
+   "ai/champ_hellbreak_cressida.ogg"
+  ],
+  "champ:hellbreak:gorrow": [
+   "ai/champ_hellbreak_gorrow.ogg"
+  ],
+  "champ:hellbreak:harrow": [
+   "ai/champ_hellbreak_harrow.ogg"
+  ],
+  "champ:hellbreak:rhea": [
+   "ai/champ_hellbreak_rhea.ogg"
+  ],
+  "champ:hellbreak:sol": [
+   "ai/champ_hellbreak_sol.ogg"
+  ],
+  "champ:hellbreak:teo": [
+   "ai/champ_hellbreak_teo.ogg"
+  ],
+  "champ:hellbreak:vaultmaw": [
+   "ai/champ_hellbreak_vaultmaw.ogg"
+  ],
+  "champ:hellbreak:velvetine": [
+   "ai/champ_hellbreak_velvetine.ogg"
+  ],
   "chest": [
    "ai/chest.ogg"
   ],
@@ -1418,6 +1448,42 @@
   "kw:hallowed": [
    "ai/kw_hallowed.ogg"
   ],
+  "kw:hellbreak:bewitched": [
+   "ai/kw_hellbreak_bewitched.ogg"
+  ],
+  "kw:hellbreak:carriage": [
+   "ai/kw_hellbreak_carriage.ogg"
+  ],
+  "kw:hellbreak:debt": [
+   "ai/kw_hellbreak_debt.ogg"
+  ],
+  "kw:hellbreak:flourish": [
+   "ai/kw_hellbreak_flourish.ogg"
+  ],
+  "kw:hellbreak:foretold": [
+   "ai/kw_hellbreak_foretold.ogg"
+  ],
+  "kw:hellbreak:hellforged": [
+   "ai/kw_hellbreak_hellforged.ogg"
+  ],
+  "kw:hellbreak:homing": [
+   "ai/kw_hellbreak_homing.ogg"
+  ],
+  "kw:hellbreak:hotblood": [
+   "ai/kw_hellbreak_hotblood.ogg"
+  ],
+  "kw:hellbreak:infused": [
+   "ai/kw_hellbreak_infused.ogg"
+  ],
+  "kw:hellbreak:pinned": [
+   "ai/kw_hellbreak_pinned.ogg"
+  ],
+  "kw:hellbreak:quarry": [
+   "ai/kw_hellbreak_quarry.ogg"
+  ],
+  "kw:hellbreak:sharpshot": [
+   "ai/kw_hellbreak_sharpshot.ogg"
+  ],
   "kw:herald": [
    "ai/kw_herald.ogg"
   ],
@@ -1705,6 +1771,9 @@
   ],
   "theme:the gilded necropolis": [
    "ai/theme_the_gilded_necropolis.ogg"
+  ],
+  "theme:the hellbreak": [
+   "ai/theme_the_hellbreak.ogg"
   ],
   "theme:the hollow carnival": [
    "ai/theme_the_hollow_carnival.ogg"

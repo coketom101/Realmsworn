@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/torment_warden.webp-d76d41f32d9c1f17b013985e7
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

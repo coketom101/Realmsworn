@@ -1,0 +1,10 @@
+{
+  "id": "hellbreak",
+  "name": "The Hellbreak",
+  "version": "1",
+  "author": "Realmsworn",
+  "description": "A city split open by hell. Five demon hunters with Hellforged Arms (weapons they wield, swap and throw) against five demon lords who rule the night. Original characters and art made for the game.",
+  "dependencies": [
+    "base"
+  ]
+}

@@ -2838,9 +2838,25 @@
       "speed": "burst",
       "effects": [
         {
-          "op": "draw",
-          "amount": 1,
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "round",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "round",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand",
           "card": "beyond:hinako",
+          "amount": 1,
+          "deck": true,
           "conditions": [
             {
               "type": "not",
@@ -2869,74 +2885,6 @@
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "op": "grant_keyword",
-          "target": "all_allies",
-          "keyword": "barrier",
-          "duration": "round",
-          "with_keyword": "beyond:godspark",
-          "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_3"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_4"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_5"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "op": "grant_keyword",
-          "target": "all_allies",
-          "keyword": "spellshield",
-          "duration": "round",
-          "with_keyword": "beyond:godspark",
-          "conditions": [
-            {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_2"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_3"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_4"
-                },
-                {
-                  "type": "champion_on_board",
-                  "card": "beyond:hinako_5"
-                }
-              ]
             }
           ]
         },
@@ -2973,7 +2921,7 @@
           ]
         }
       ],
-      "text": "Draw Hinako. If she's on the board instead, grant her Barrier and SpellShield this round.",
+      "text": "Grant Hinako Barrier and SpellShield this round. If she isn't on the board, her cards in hand and deck cost 1 less.",
       "champion_spell_of": "beyond:hinako",
       "subtypes": [
         "devotion"

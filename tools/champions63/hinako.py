@@ -143,8 +143,8 @@ B.form("hinako_4", "Hinako, Skyborne", 3, 9, 9, [GS, "quick_attack", "overwhelm"
        [rs(grant("self", "barrier", duration="round"), grant("self", "spellshield", duration="round")),
         re_(ctr("hinako_vigil")),
         ab("on_strike", ctr("hinako_zenith"), cond=cmp({"stat": "power", "of": "self"}, ">=", 12))],
-       "one single scene: the young student floating above the shrine roof in her academy uniform, her hair a rising "
-       "column of rose, teal and indigo aurora mist full of tiny stars, a full ring of orbiting stone petals as her "
+       "one single scene: the young student floating above the shrine roof in her academy uniform, her dark plum hair "
+       "rising into a column of rose, teal and indigo aurora mist threaded with streaks of silver starlight and tiny stars, a full ring of orbiting stone petals as her "
        "halo, the town lights far below",
        level_paths=[path("vigil", "Trial of the Vigil", "hinako_vigil", 1, "hinako_5", "Be on the board at a Round End."),
                     path("zenith", "Trial of the Zenith", "hinako_zenith", 1, "hinako_5", "Strike with 12+ Power.")])
@@ -155,7 +155,7 @@ B.form("hinako_5", "Hinako, Goddess of the Open Sky", 3, 12, 12, [GS, "quick_att
            when(gift_self(), HEAVEN), when(gift_self(), HEAVEN)),
         re_(ctr("hinako_worship"), when(ctr("hinako_worship"), HEAVEN), WORSHIP_WIN)],
        "one single scene: a serene young goddess who was once an academy student, floating in an open sky at dawn, her hair "
-       "become a vast crown of rose, teal and indigo aurora light and starlight pouring upward into the heavens like "
+       "become a vast crown of rose, teal and indigo aurora light streaked with bright silver starlight, pouring upward into the heavens like "
        "a waterfall in reverse, her skin faintly see-through like stained glass, three slow halos of stone petals "
        "turning behind her, the academy tiny far below")
 
@@ -199,10 +199,11 @@ B.unit("first_year_pilgrim", "First-Year Pilgrim", 4, 3, 5, [],
        "a determined first-year with a hiking pack climbing the thousand shrine steps at dawn",
        subtypes=["student", DEV])
 B.champion_spell("halo_vow", "Halo Vow", 2, "burst",
-                 "Draw Hinako. If she's on the board instead, grant her Barrier and SpellShield this round.",
-                 devote(when(op("draw", amount=1, card=X + "hinako"), NOT(ON_BOARD)),
-                        when(her(grant("self", "barrier", duration="round")), ON_BOARD),
-                        when(her(grant("self", "spellshield", duration="round")), ON_BOARD)),
+                 "Grant Hinako Barrier and SpellShield this round. If she isn't on the board, her cards in hand "
+                 "and deck cost 1 less.",
+                 devote(her(grant("self", "barrier", duration="round")),
+                        her(grant("self", "spellshield", duration="round")),
+                        when(op("reduce_cost", cards="hand", card=X + "hinako", amount=1, deck=True), NOT(ON_BOARD))),
                  "a student's hands pressed together in a vow, a thin halo of light forming over her bowed head",
                  subtypes=[DEV])
 

@@ -18,7 +18,7 @@ ART = os.path.join(os.path.dirname(HERE), "art")
 LOOKS = os.path.join(ART, "themed_looks", "hikari.json")
 MOTIFS = os.path.join(ART, "themed_star_motifs.json")
 # Her hair never turns gold, spiky or silver: it loosens, floats and becomes rose/teal/indigo light.
-NOT_LIKE = "an original character, her hair never gold, never spiky, never silver"
+NOT_LIKE = "an original character, her hair never gold and never spiky"
 
 
 def short(cid):

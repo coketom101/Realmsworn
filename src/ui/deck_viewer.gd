@@ -5,6 +5,7 @@ extends RefCounted
 # its contents are hidden information. sections() is pure data and tested; panel() only draws it.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const ItemIcons = preload("res://src/ui/item_icons.gd")
 
 const PANEL_W = 340.0
 const THUMB = Vector2(38, 38)
@@ -114,6 +115,10 @@ static func _row(host, game, id, count) -> Control:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.custom_minimum_size.x = 120
+	if not c.get("items", []).is_empty():
+		var pips = ItemIcons.row(c["items"], host.db.items, 16.0)
+		pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(pips)
 	var cost = host._add_label(row, str(int(c.get("cost", 0))), 13, UITheme.GOLD)
 	cost.name = "DeckViewCost"
 	bar.set_meta("zoom_card", id)

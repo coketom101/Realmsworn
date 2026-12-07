@@ -32,6 +32,7 @@ const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const CardWeight = preload("res://src/ui/card_weight.gd")
+const ItemIcons = preload("res://src/ui/item_icons.gd")
 const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
 const HAND_HOVER_TIME = 0.24
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
@@ -150,7 +151,7 @@ func _tilt_step(delta):
 		art_pan = Vector2.ZERO
 		art_zoom = 1.0
 		_tilt_now = Vector2(0.5, 0.5)
-		set_process(KeywordFx.animated(fx_styles))
+		set_process(_wants_process())
 		queue_redraw()
 
 func stop_lift():
@@ -204,12 +205,12 @@ func setup(card_info, card_mark = "none", is_compact = false):
 func _update_fx():
 	fx_styles = KeywordFx.styles_for(info.get("keyword_ids", []), info.get("fx_status", [])) if tile else []
 	_fx_seed = hash(str(info.get("uid", info.get("id", ""))))
-	set_process(KeywordFx.animated(fx_styles))
+	set_process(_wants_process())
 
 # Godot turns processing on when the card enters the tree (because of _process below), which made every card
 # (backs, hand cards, still tiles) redraw 30 times a second for nothing: only moving keyword looks need it.
 func _ready():
-	set_process(KeywordFx.animated(fx_styles))
+	set_process(_wants_process())
 	update_shine()
 
 # Adds, changes or removes the light layer to suit the card's info and the "card_motion" setting.
@@ -237,9 +238,11 @@ func _fit_shine():
 		shine.fit(size, 10.0 * k(), (panel_top - _banner_h() * 0.5) / max(1.0, size.y))
 
 func _process(delta):
+	if _item_roll:
+		_roll_t += delta
 	if _tilting or _tilt_back:
 		_tilt_step(delta)
-		if not KeywordFx.animated(fx_styles):
+		if not _wants_process():
 			return
 	fx_time += delta
 	_fx_wait -= delta
@@ -260,7 +263,7 @@ func show_face(face):
 		update_shine()
 	queue_redraw()
 
-# The keyword line, status lines, rules text and item names as BBCode (tests read it).
+# The keyword line, status lines and rules text as BBCode (tests read it).
 func body_bbcode() -> String:
 	var pal = palette()
 	var p = CardText.PALETTES[pal]
@@ -275,11 +278,7 @@ func body_bbcode() -> String:
 	if not compact and info.get("text", "") != "":
 		var names = keyword_names if not keyword_names.is_empty() else info.get("keywords", [])
 		lines.append(CardText.rich(str(info["text"]), names, pal))
-	if not compact and not info.get("items", []).is_empty():
-		var names = []
-		for it in info["items"]:
-			names.append(_esc(it.get("name", "")))
-		lines.append("[color=#8fe0c8]%s[/color]" % "  ".join(PackedStringArray(names)))
+	# (items are pictures on the card, never words: _draw_item_column, the icon strip, and the hover panel)
 	return "[center]" + "\n".join(PackedStringArray(lines)) + "[/center]"
 
 static func palette():
@@ -866,8 +865,8 @@ func icons_shown(n: int, max_icons: int, max_w: float, buff_w: float, icon: floa
 	return shown
 
 # Draws the strip centred at `at`: a dark capsule holding up to max_icons icons (then +n), at most max_w wide.
-func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0):
-	var entries = icon_entries()
+func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0, list = null):
+	var entries = icon_entries() if list == null else list.duplicate()
 	if entries.is_empty():
 		return
 	var buff = null
@@ -897,21 +896,16 @@ func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0)
 		if e["kind"] == "status":
 			_draw_status_icon(e["id"], c, icon * 0.5)
 			continue
-		var path = ArtFolder.keyword_icon(e["id"]) if e["kind"] == "keyword" else ArtFolder.find("items", e["id"])
-		var tex = texture(path)
 		if e["kind"] == "item":
-			# items sit in a ring of their rarity's colour
-			draw_circle(c, icon * 0.55, ITEM_COLORS.get(e.get("rarity", "common"), ITEM_COLORS["common"]))
-		if tex != null:
-			if e["kind"] == "item":
-				draw_circle(c, icon * 0.45, Color(0.02, 0.03, 0.10))
-				draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) * 0.42, Vector2(icon, icon) * 0.84), false)
-			else:
-				draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) / 2, Vector2(icon, icon)), false)
+			# items are their round picture in a ring of their rarity's colour, as on the card (item_icons.gd)
+			ItemIcons.draw_icon(self, c, icon * 0.52, {"id": e["id"], "rarity": e.get("rarity", "common"), "count": 1})
 		else:
-			var g = icon * 0.4
-			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]),
-				ITEM_COLORS.get(e.get("rarity", ""), Color(UITheme.GOLD, 0.9)))
+			var tex = texture(ArtFolder.keyword_icon(e["id"]))
+			if tex != null:
+				draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) / 2, Vector2(icon, icon)), false)
+			else:
+				var g = icon * 0.4
+				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]), Color(UITheme.GOLD, 0.9))
 		if int(e["count"]) > 1:
 			var label = str(e["count"]) if e["kind"] == "keyword" else "x%d" % int(e["count"])
 			var nc = c + Vector2(icon * 0.45, icon * 0.36)
@@ -1931,7 +1925,15 @@ func _pill_label() -> String:
 	return ""
 
 func _has_pills() -> bool:
-	return windowed() or not icon_entries().is_empty() or not info.get("keywords", []).is_empty()
+	return windowed() or not pill_entries().is_empty() or not info.get("keywords", []).is_empty()
+
+# The pill row's icons: a full card wears its items down its left edge instead (_draw_item_column), so they are
+# left out here; board tiles have no column and keep them in their strip.
+func pill_entries() -> Array:
+	var out = icon_entries()
+	if tile:
+		return out
+	return out.filter(func(e): return e["kind"] != "item")
 
 func _layout_astral(w, h, s, scale_t):
 	var win = windowed()
@@ -2007,16 +2009,7 @@ func _draw_astral(rect: Rect2):
 		if info.has("base_cost") and int(info["cost"]) != int(info["base_cost"]):
 			cost_col = UITheme.good() if int(info["cost"]) < int(info["base_cost"]) else UITheme.bad()
 		_center_text(str(info["cost"]), o[0], int(round(o[1] * 1.15)), cost_col, true)
-	# item gems down the left edge, under the orb
-	var gems = info.get("items", [])
-	var gy = (ORB_AT.y + ORB_R) * w + 9.0 * s
-	if windowed():
-		gy += 0.13 * w
-	for i in range(gems.size()):
-		var gc = Vector2(ORB_AT.x * w, gy + i * 15.0 * s)
-		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
-		_diamond(gc, 6.0 * s, 7.0 * s, Color(0, 0, 0, 0.6))
-		_diamond(gc, 4.8 * s, 5.8 * s, gcol)
+	_draw_item_column()
 	# countdown dial, else the region badge, top right
 	if int(info.get("countdown", -1)) >= 0:
 		var cc = Vector2(w - 0.11 * w, 0.11 * w)
@@ -2054,6 +2047,76 @@ func _draw_astral(rect: Rect2):
 	draw_colored_polygon(PackedVector2Array([gem_c + Vector2(-0.045 * w, 0), gem_c + Vector2(0, -0.03 * w), gem_c + Vector2(0.045 * w, 0)]), Color(1, 1, 1, 0.3))
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
+
+# ---------- items on the card ----------
+# A full card wears its items as round pictures down its left edge, under the cost orb (or under the type strip of
+# spells, equipment and landmarks), the way Path of Champions shows them; the column ends above the name. Many items
+# get smaller (to ITEM_R_MIN) before the last place turns into "+n". Names and texts are in the hover panel.
+const ITEM_R = 0.092       # an icon's radius, times the card's width
+const ITEM_R_MIN = 0.062
+const ITEM_GAP = 0.018
+const ITEM_R_MIN_HERO = 0.042   # the full card view's big card shows every item at once, smaller, before it scrolls
+
+func item_r_min() -> float:
+	return ITEM_R_MIN_HERO if hero else ITEM_R_MIN
+
+func item_entries() -> Array:
+	return ItemIcons.group(info.get("items", []))
+
+# Where the item column sits: {"x", "top", "room"} in the card's own pixels.
+func item_column() -> Dictionary:
+	var w = size.x
+	var top = (ORB_AT.y + ORB_R) * w + 0.03 * w
+	if windowed():
+		top += 0.13 * w
+	var bottom = astral.get("block_top", size.y * 0.5) - 0.02 * w
+	if windowed() and astral.has("panel"):
+		bottom = astral["panel"].position.y - 0.02 * w
+	if windowed() and info.has("power"):
+		# equipment: its Power plate hangs on the left edge beside the picture, so the column takes the taller of
+		# the gaps above and below it
+		var plate = stat_plate(true)
+		var above = plate.position.y - 0.02 * w - top
+		var below = bottom - (plate.end.y + 0.025 * w)
+		if below > above:
+			return {"x": ORB_AT.x * w, "top": plate.end.y + 0.025 * w, "room": max(0.0, below)}
+		bottom = plate.position.y - 0.02 * w
+	return {"x": ORB_AT.x * w, "top": top, "room": max(0.0, bottom - top)}
+
+var _item_roll = false     # the item column is scrolling by itself (too many items to show at once)
+var _roll_t = 0.0
+
+# Whether the column should scroll: more items than fit, and moving things are allowed (else it shows "+n").
+func item_column_rolls() -> bool:
+	var n = item_entries().size()
+	if n < 2 or UITheme.reduced_motion or KeywordFx.level == "off":
+		return false
+	var col = item_column()
+	return ItemIcons.column_plan(n, col["room"], ITEM_R * size.x, item_r_min() * size.x, ITEM_GAP * size.x)["more"] > 0
+
+func _draw_item_column():
+	var entries = item_entries()
+	if entries.is_empty():
+		return
+	var col = item_column()
+	var w = size.x
+	if is_inside_tree() and item_column_rolls():
+		var r = item_r_min() * w
+		var gap = ITEM_GAP * w
+		var pad = r * 0.55   # room for the more-above/more-below arrows inside the column
+		var room = max(2.0 * r, col["room"] - 2.0 * pad)
+		var off = ItemIcons.roll_offset(_roll_t, ItemIcons.overflow(entries.size(), room, r, gap), 2.0 * r + gap)
+		ItemIcons.draw_rolling_column(self, col["x"], col["top"] + pad, room, entries, r, gap, off)
+		if not _item_roll:
+			_item_roll = true
+			set_process(true)
+		return
+	_item_roll = false
+	ItemIcons.draw_column(self, col["x"], col["top"], col["room"], entries, ITEM_R * w, item_r_min() * w, ITEM_GAP * w)
+
+# Processing is on only while something on the card moves: keyword looks, the tilt, a scrolling item column.
+func _wants_process() -> bool:
+	return KeywordFx.animated(fx_styles) or _item_roll
 
 func _diamond(c: Vector2, rx: float, ry: float, col: Color):
 	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -ry), c + Vector2(rx, 0), c + Vector2(0, ry), c + Vector2(-rx, 0)]), col)
@@ -2286,7 +2349,7 @@ func _stat_plate(pr: Rect2, left: bool, top: Color, bottom: Color, label: String
 # a unit with one keyword shows it on a pill with its icon; more keywords, statuses, items and stat changes show
 # as the icon capsule (with counts).
 func _draw_pills(at: Vector2, s: float, max_w: float, frame: Color):
-	var entries = icon_entries()
+	var entries = pill_entries()
 	var lead = _pill_label()
 	var lead_kw = ""
 	if lead == "":
@@ -2336,7 +2399,7 @@ func _draw_pills(at: Vector2, s: float, max_w: float, frame: Color):
 		_center_text(lead, Vector2(tx + tw / 2, at.y), fs, Color("#f3dc9a") if not windowed() else frame.lightened(0.55), true, font)
 		x += lead_w + gap
 	if strip_w > 0:
-		_draw_icon_strip(Vector2(x + strip_w / 2, at.y), s * 0.95, 5, max_w - lead_w - gap)
+		_draw_icon_strip(Vector2(x + strip_w / 2, at.y), s * 0.95, 5, max_w - lead_w - gap, entries)
 
 # A spell speed's sign (the keystone's glyph), drawn in `col`.
 func _speed_glyph(g: Vector2, gr: float, col: Color):

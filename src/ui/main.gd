@@ -21,6 +21,7 @@ const CardWeight = preload("res://src/ui/card_weight.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
+const ItemIcons = preload("res://src/ui/item_icons.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
@@ -3047,10 +3048,16 @@ func _show_inspect(text, w, info = {}):
 		if extra < 3 and not info.get("keyword_ids", []).has(e.get("keyword_id", "")):
 			col.add_child(_keyword_box(e))
 			extra += 1
-	# The keyword boxes already explain these, so the details leave them out.
+	# The card's items: each in a box with its round picture, like a keyword (the card shows only the pictures).
+	var item_list = ItemIcons.group(info.get("items", []), db.items)
+	for e in item_list:
+		col.add_child(_item_box(e))
+	# The keyword and item boxes already explain these, so the details leave them out.
 	var parts = []
 	for para in text.split("\n\n"):
-		if not shown.has(para) and not shown.has(para.trim_prefix("Gained ")):
+		if not item_list.is_empty():
+			para = "\n".join(PackedStringArray(Array(para.split("\n")).filter(func(l): return not str(l).begins_with("Item: ") and not str(l).begins_with("Arrives with "))))
+		if para.strip_edges() != "" and not shown.has(para) and not shown.has(para.trim_prefix("Gained ")):
 			parts.append(para)
 	text = "\n\n".join(PackedStringArray(parts))
 	var panel = PanelContainer.new()
@@ -3378,6 +3385,41 @@ func _keyword_box(kw):
 	UITheme.heading(name, 13, UITheme.GOLD, 2, 700)
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t = _add_label(v, str(kw.get("text", "")), 12, UITheme.TEXT)
+	t.custom_minimum_size.x = 256
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return box
+
+# An item's box for the hover panel and the full card view: its round picture, its name in its rarity's colour (with
+# "x2" when the card holds it twice), "Rare item" and its text. e is an ItemIcons.group entry.
+func _item_box(e):
+	var it = db.items.get(str(e.get("id", "")), {})
+	var box = PanelContainer.new()
+	box.name = "ItemBox_" + str(e.get("id", "")).validate_node_name()
+	var col = ItemIcons.rarity_colour(e.get("rarity", it.get("rarity", "common")))
+	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), Color(col, 0.75), Color(0, 0, 0, 0.5), 1, 8, 8))
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(v)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(head)
+	var pip = ItemIcons.row([{"id": str(e.get("id", "")), "rarity": e.get("rarity", "common")}], {}, 30.0)
+	pip.name = "ItemIcon"
+	head.add_child(pip)
+	var names = VBoxContainer.new()
+	names.add_theme_constant_override("separation", 0)
+	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(names)
+	var count = int(e.get("count", 1))
+	var name = _add_label(names, str(e.get("name", it.get("name", ""))).to_upper() + ("" if count < 2 else "  x%d" % count), 13)
+	UITheme.heading(name, 13, col.lightened(0.25), 2, 700)
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var kind = _add_label(names, "%s item" % str(e.get("rarity", it.get("rarity", "common"))).capitalize(), 10, UITheme.DIM)
+	kind.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t = _add_label(v, str(it.get("text", "")), 12, UITheme.TEXT)
 	t.custom_minimum_size.x = 256
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return box

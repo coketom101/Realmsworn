@@ -1,11 +1,14 @@
 """Runs tools/simulate_adventure.gd split over several Godot processes and adds the results up.
 
-python tools/balance_sweep.py <adventure_id> [runs] [jobs=4] [any simulate_adventure.gd args ...]
+python tools/balance_sweep.py <adventure_id> [runs] [jobs=4] [dump=<file.json>] [any simulate_adventure.gd args ...]
+
+dump= writes each champion's wins and runs as JSON (for comparing groups of champions).
 
 Prints won/played over all champions, the champions that lost most, and the "rounds" lines summed over every part
 (battles won, average round, share of battles over by round 3 and lasting 8+ rounds). Each part gets its own
 XDG_DATA_HOME so parallel runs never share user://. Used by the Phase 3 balance pass (docs/balance/).
 """
+import json
 import os
 import re
 import subprocess
@@ -32,12 +35,15 @@ def main():
     adv = args[0]
     runs = int(args[1]) if len(args) > 1 and args[1].isdigit() else 2
     jobs = 4
+    dump = None
     extra = []
     for a in args[1:]:
         if a.isdigit() and a == args[1]:
             continue
         if a.startswith("jobs="):
             jobs = int(a[5:])
+        elif a.startswith("dump="):
+            dump = a[5:]
         else:
             extra.append(a)
     with ThreadPoolExecutor(jobs) as pool:
@@ -76,6 +82,9 @@ def main():
               % (k, r["n"], r["rounds"] / n, r["max"], r["nexus"] / n, 100.0 * r["short"] / n, 100.0 * r["long"] / n, r["lost"] / n))
     print("  battles lost %d, %d of them by running out of cards" % (lost, decked))
     champs.sort()
+    if dump:
+        with open(dump, "w", encoding="utf-8") as f:
+            json.dump({c[2]: [c[0], c[1]] for c in champs}, f, indent=1, sort_keys=True)
     weakest = [c for c in champs if c[0] < c[1]][:8]
     if weakest:
         print("  most losses: " + ", ".join("%s %d/%d" % (c[2].split(":")[1], c[0], c[1]) for c in weakest))

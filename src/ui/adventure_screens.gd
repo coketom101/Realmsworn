@@ -621,6 +621,22 @@ func show_map():
 		if AdventureFeel.previews(n) and state != "done":
 			b.set_meta("preview_stop", str(n["id"]))   # hold (phone) or right-click (PC): its preview, open or not
 		view.add_child(b)
+	# a way to give up the run, under the map (asks first: main.ask_abandon_run; Thomas, 2.2 playtest). Guided runs
+	# have their own Skip tutorial in the coach's box.
+	if not run().state.has("guided") and not run().is_over():
+		var foot = page_footer()
+		var row = HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_END
+		foot.add_child(row)
+		var ab = ui._add_button(row, "ABANDON RUN", ui.ask_abandon_run)
+		ab.name = "MapAbandonRun"
+		ab.flat = true
+		ab.focus_mode = Control.FOCUS_NONE
+		ab.tooltip_text = "End this adventure now (asks first). Its rewards are lost."
+		ab.add_theme_font_size_override("font_size", UITheme.fs(12))
+		ab.add_theme_color_override("font_color", UITheme.FAINT)
+		ab.add_theme_color_override("font_hover_color", Color(1.0, 0.62, 0.55))
+		ab.custom_minimum_size = Vector2(150, 44 if UITheme.touch else 26)
 	# your champion stands on the road where you are (PoC feel part 4)
 	var at = AdventureFeel.token_stop(run().state, nodes)
 	if centers.has(at):

@@ -35,6 +35,23 @@ const FxTheme = preload("res://src/ui/ui_theme.gd")
 # Settings (main.apply_settings, settings_model.gd): animation speed (2.0 = twice as fast), screen shakes and
 # bright flashes (off for photosensitive players: no white-hot flashes or bursts, numbers and fades stay).
 static var speed = 1.0
+# Readable pacing (battle speed 1x; main.apply_settings sets it): blows come a little further apart, a spell's card
+# is held up longer and its effects land once it has been read, and an enemy's card is shown a moment longer.
+# 2x and 3x keep the quick timings (Thomas, 2.2 playtest: "card effects and plays happen too fast on 1x").
+static var readable = true
+const READ_STRIKE_GAP = 0.36   # between blows at 1x (STRIKE_GAP otherwise)
+const READ_CAST_GAP = 0.85     # between spells resolving at 1x (CAST_GAP otherwise)
+const READ_AFTER_CAST = 0.6    # a spell's effects land this long after its card shows at 1x (0.3 otherwise)
+const READ_CAST_HOLD = 0.95    # how long a cast spell's card is held up at 1x (0.5 otherwise)
+const READ_REVEAL = 0.3        # extra hold on an enemy's played card at 1x
+const FOCUS_LEAD = 0.3         # a unit about to be affected is marked this long before the effect lands
+const FOCUS_HOLD = 0.75        # and the mark stays this long after it
+
+static func strike_gap() -> float:
+	return READ_STRIKE_GAP if readable else STRIKE_GAP
+
+static func cast_hold() -> float:
+	return READ_CAST_HOLD if readable else 0.5
 static var shake = true
 static var flashes = true
 
@@ -116,9 +133,10 @@ static func plan(before, after, events, level):
 	for e in events:
 		if e.get("t") == "cast":
 			out.append({"anim": "cast", "at": cast_t, "card": e["card"], "side": e["p"], "full": full})
-			cast_t += CAST_GAP if full else 0.25
+			cast_t += (READ_CAST_GAP if readable else CAST_GAP) if full else 0.25
 	# effects of a spell land once its card has been seen
-	var after_cast = 0.3 if cast_t > 0.0 else 0.0
+	var after_cast = (READ_AFTER_CAST if readable and full else 0.3) if cast_t > 0.0 else 0.0
+	var gap = strike_gap()
 	# strikes in combat: the attacker lunges at its target, the target flashes when hit
 	var n = 0
 	var prev = {}
@@ -143,7 +161,7 @@ static func plan(before, after, events, level):
 			if (typeof(key) == TYPE_INT and src == key) or (src == -1 and cast_targets.has(key)):
 				continue
 			# launched as the strike before it lands (or once the spell has been seen)
-			var launch = (n - 1) * STRIKE_GAP + LUNGE_IN if n > 0 else after_cast
+			var launch = (n - 1) * gap + LUNGE_IN if n > 0 else after_cast
 			var z = {"anim": "zap", "at": launch, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
 			if typeof(key) == TYPE_STRING:
 				z["nexus"] = int(key.substr(5))
@@ -161,7 +179,7 @@ static func plan(before, after, events, level):
 		var counter = prev.has("dst") and e.has("dst") and prev["dst"] == e["src"] and prev["src"] == e["dst"]
 		if counter:
 			n -= 1
-		var at = n * STRIKE_GAP
+		var at = n * gap
 		if counter:
 			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"]})
 		prev = {} if counter else e
@@ -185,7 +203,7 @@ static func plan(before, after, events, level):
 				step["target"] = e["dst"]
 			out.append(step)
 		n += 1
-	var struck = n * STRIKE_GAP + (LUNGE_IN if full else 0.0)
+	var struck = n * gap + (LUNGE_IN if full else 0.0)
 	out.append_array(zaps)
 	# units leaving the board without dying, or changing sides or shape (engine fx "gone", "capture", "turn")
 	var gone = {}
@@ -319,7 +337,7 @@ static func plan(before, after, events, level):
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
-	Moments.extra(before, after, events, full, out, {"gap": STRIKE_GAP, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck})
+	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck})
 	# Health that comes with a stat buff is not healing: the buff chip says it
 	var grown = {}
 	for st in out:
@@ -327,6 +345,9 @@ static func plan(before, after, events, level):
 			grown[st["uid"]] = int(st["health"])
 	if not grown.is_empty():
 		out = out.filter(func(st): return not (st["anim"] == "heal" and grown.has(st.get("uid", -1)) and int(st["amount"]) <= grown[st["uid"]]))
+	# which card an effect lands on: a marker around it just before (full effects; combat blows show themselves)
+	if full:
+		out.append_array(focus_steps(out, impact))
 	# Realmsworn 2.0 (astralab): a card the enemy plays is first shown big in the middle of the table, turning face
 	# up, before it goes to its place; everything the play causes follows once it has been seen
 	if full:
@@ -352,7 +373,7 @@ const REVEAL_LEAD = 0.7      # an enemy play shown in the middle before it lands
 const REVEAL_HANG = [0.0, 0.0, 0.18, 0.4]   # extra hold for heavy and colossal enemy cards (Weight tiers)
 
 static func reveal_lead(weight) -> float:
-	return REVEAL_LEAD + REVEAL_HANG[clampi(int(weight), 0, REVEAL_HANG.size() - 1)]
+	return REVEAL_LEAD + (READ_REVEAL if readable else 0.0) + REVEAL_HANG[clampi(int(weight), 0, REVEAL_HANG.size() - 1)]
 const REVEAL_FLY = 0.25      # and its flight from there to its place on the table
 const REVEAL_TYPES = ["unit", "landmark", "equipment"]   # spells already show in the middle as they resolve
 
@@ -394,11 +415,48 @@ static func hit_size(amount):
 
 const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 
+# Focus marks (Thomas, 2.2 playtest: hard to see which card an effect hit): every unit hit, healed, buffed, cursed,
+# given a keyword or status by something other than a combat blow gets one "focus" step, a pulsing frame in the
+# effect's colour that appears FOCUS_LEAD before the first such effect lands and stays FOCUS_HOLD after it. A unit
+# whose ability sends a bolt is marked as its source ("source", gold) as the bolt leaves. One mark per unit.
+const FOCUS_KINDS = {"hit": "hurt", "heal": "heal", "buff": "buff", "debuff": "curse", "keyword": "buff", "status": "curse",
+	"tag": "magic", "zap": "", "bolt": ""}
+static func focus_steps(steps, struck_by_blows = {}) -> Array:
+	var first = {}   # uid -> [at, kind]
+	var sources = {}
+	for st in steps:
+		var a = str(st.get("anim", ""))
+		if not FOCUS_KINDS.has(a) or typeof(st.get("uid", null)) != TYPE_INT:
+			if a == "zap" and typeof(st.get("src", null)) == TYPE_INT and int(st["src"]) >= 0 and not sources.has(int(st["src"])):
+				sources[int(st["src"])] = float(st["at"])
+			continue
+		var uid = int(st["uid"])
+		if a == "hit" and struck_by_blows.has(uid):
+			continue   # a combat blow: the attacker's lunge already shows where it lands
+		var lands = float(st["at"]) + (ZAP_FLIGHT if a == "zap" else (Juice.BOLT_TIME if a == "bolt" else 0.0))
+		var kind = FOCUS_KINDS[a]
+		if kind == "":
+			kind = str(st.get("kind", "magic"))
+		if a == "zap" and typeof(st.get("src", null)) == TYPE_INT and int(st["src"]) >= 0 and not sources.has(int(st["src"])):
+			sources[int(st["src"])] = float(st["at"])
+		if not first.has(uid) or lands < first[uid][0]:
+			first[uid] = [lands, kind if not first.has(uid) else first[uid][1]]
+		elif kind in ["hurt", "curse"]:
+			first[uid][1] = kind   # harm wins the colour
+	var out = []
+	for uid in first:
+		out.append({"anim": "focus", "at": max(0.0, first[uid][0] - FOCUS_LEAD), "uid": uid, "kind": first[uid][1],
+			"hold": FOCUS_LEAD + FOCUS_HOLD})
+	for uid in sources:
+		if not first.has(uid):
+			out.append({"anim": "focus", "at": max(0.0, sources[uid] - 0.15), "uid": uid, "kind": "source", "hold": 0.15 + FOCUS_HOLD * 0.6})
+	return out
+
 # How long a plan takes to finish, in seconds.
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + ((0.72 + RELEASE if s.get("full", false) else 1.0) if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"])))))))
+		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
 		if s["anim"] == "death" and _collapses(s):
 			end = max(end, float(s["at"]) + Weight.collapse_time(s.get("weight", 0)) + 0.3)   # the dust settling
 	return end
@@ -529,6 +587,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		match a:
 			"kw":
 				Moments.play_step(layer, s, widgets, old_rects, orbs, more)
+			"focus":
+				var w = widgets.get(s["uid"])
+				if not is_instance_valid(w):
+					w = ghosts.get(s["uid"])
+				if is_instance_valid(w):
+					Juice.focus(layer, w, Juice.FOCUS_COLOURS.get(s.get("kind", "magic"), Color(1.0, 0.85, 0.4)), at, float(s.get("hold", 0.9)), s.get("kind", "") == "source")
 			"lunge":
 				var w = widgets.get(s["uid"])
 				var ghost = not is_instance_valid(w)
@@ -1161,6 +1225,7 @@ static func _thrown(layer, ghost, rect, at, uid):
 static func _show_cast(layer, card, side, at, center, start = Rect2(), level_full = true):
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(card)
+	_caption(card, "ENEMY CASTS" if side == 1 else "YOU CAST", side)
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	var home = center - card.size / 2
@@ -1178,13 +1243,39 @@ static func _show_cast(layer, card, side, at, center, start = Rect2(), level_ful
 	t.tween_property(card, "position", home, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_delay(at)
 	t.tween_property(card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(at)
 	t.tween_property(card, "modulate:a", 1.0, 0.16).set_delay(at)
-	t.chain().tween_interval(0.5)
+	t.chain().tween_interval(cast_hold())
 	if level_full:
 		# released (astralab): the spell swells out of its card, brightening as it goes, and is gone
 		t.chain().tween_callback(func(): _release(layer, card))
 	else:
 		t.chain().tween_property(card, "modulate:a", 0.0, 0.25)
 		t.chain().tween_callback(card.queue_free)
+
+# Who played the card shown big in the middle: a small plate under it ("ENEMY CASTS", "YOU CAST", "ENEMY PLAYS"),
+# in the side's colour; it scales and fades with the card.
+static func _caption(card, text, side):
+	var plate = PanelContainer.new()
+	plate.name = "PlayCaption"
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box = StyleBoxFlat.new()
+	box.bg_color = Color(0.02, 0.03, 0.1, 0.9)
+	box.border_color = Color(1.0, 0.5, 0.42) if side == 1 else Color(1.0, 0.84, 0.4)
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(6)
+	box.content_margin_left = 10
+	box.content_margin_right = 10
+	box.content_margin_top = 2
+	box.content_margin_bottom = 3
+	plate.add_theme_stylebox_override("panel", box)
+	var l = Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	FxTheme.heading(l, 13, box.border_color, 3, 700)
+	plate.add_child(l)
+	card.add_child(plate)
+	var w = max(card.size.x, 120.0)
+	plate.size = Vector2(w, 24)
+	plate.position = Vector2((card.size.x - w) / 2.0, card.size.y + 6)
 
 const RELEASE = 0.65   # a cast spell's card swelling away once it has been seen (astralab: 1 -> 1.35 -> 1.8)
 
@@ -1211,6 +1302,7 @@ static func _release(layer, card):
 static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx = Callable()):
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(card)
+	_caption(card, "ENEMY PLAYS", 1)
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	var home = center - card.size / 2 - Vector2(0, 40)

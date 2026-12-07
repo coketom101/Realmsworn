@@ -139,7 +139,7 @@ func test_big_enemy_reveal_hangs():
 	check(r_big.size() == 1 and r_big[0]["weight"] == 3, "an 8-mana enemy reveal is colossal")
 	var land_small = small.filter(func(s): return s["anim"] == "summon")[0]["at"]
 	var land_big = big.filter(func(s): return s["anim"] == "summon")[0]["at"]
-	check(is_equal_approx(land_small, BattleFx.REVEAL_LEAD), "a small one lands after the usual lead")
+	check(is_equal_approx(land_small, BattleFx.reveal_lead(0)), "a small one lands after the usual lead")
 	check(land_big > land_small + 0.3, "a colossal one is held longer before it lands")
 	check(BattleFx.duration(big) >= BattleFx.reveal_lead(3) + BattleFx.REVEAL_FLY, "the move waits for the longer hold")
 	completed = true

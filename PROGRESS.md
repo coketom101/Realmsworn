@@ -3173,3 +3173,24 @@ run to one CPU core (`taskset -c 0`) as a rough weak phone with the phone layout
   drag_check and touch_check phone, menu_notice_check phone_layout: 0 failures; phone_audit median text 10.3 sp.
   Worth turning into a `phone_layout` option of monkey.gd and playtest.gd.
 - Sizes from CI on 68872d2: APK 89 MiB (about 93 MB), phone art pack 94.0 MB (8,357 pictures).
+## Abandon a run, animations that finish, readable 1x battles (2026-12-07, thread "Fix run abandon and battle readability")
+Thomas's 2.2 playtest: no way to abandon a run in the game, a full board's attack animation stopped half way, and
+card effects and plays went by too fast to follow at 1x.
+- Abandon run asks first everywhere (main.ask_abandon_run -> src/ui/confirm_panel.gd "AbandonConfirm", KEEP PLAYING
+  is the back button): a footer button under the adventure map (MapAbandonRun), "Abandon run" in the battle gear menu
+  of a run (BattleAbandonRun; not in replays or guided runs), and the old home link now asks too. abandon_run() is
+  unchanged (the run still goes in Battles > Runs).
+- Animations cut short: every move rebuilds the battle screen, and the enemy's next move came after its pace alone
+  (0.6 s at 1x normal), while a full board's fight lasts several seconds, so the rebuild freed the widgets and the fx
+  layer mid-animation. main.fx_end_ms records when the planned animations end (_plan_fx); enemy moves, replay steps
+  and the block pause wait for main.enemy_wait() = max(pace, animations left + READ_BEAT / battle speed), at most
+  FX_WAIT_MAX. _advance starts those timers after _refresh, once the move's animations are planned.
+- Readable 1x (BattleFx.readable, set from battle speed in main.apply_settings; 2x/3x keep the old timings): blows
+  READ_STRIKE_GAP apart, spells READ_CAST_GAP apart, a cast card held READ_CAST_HOLD, its effects land at
+  READ_AFTER_CAST (the bolt arrives with them), enemy reveals held READ_REVEAL longer.
+- Focus marks (full effects, every speed): BattleFx.focus_steps adds a "focus" step for each unit hit, healed,
+  buffed, cursed or given a keyword/status/tag by something other than a combat blow: a pulsing frame in the effect's
+  colour with an arrow above it (Juice.FocusMark, follows the card), FOCUS_LEAD before the effect and FOCUS_HOLD
+  after; a unit whose ability sends a bolt glows as its source. The card shown big in the middle carries a plate
+  saying who played it ("YOU CAST", "ENEMY CASTS", "ENEMY PLAYS"; BattleFx._caption).
+- Tests: tests/suites/run_abandon_readability.gd. Frames: tools/anim_frames.gd -- <dir> full juice.

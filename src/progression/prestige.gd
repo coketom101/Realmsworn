@@ -169,7 +169,7 @@ static func build_power(power, tier, rules, slot = 0, champ_card = "", level_for
 	p["weight"] = 0
 	p["prestige"] = int(tier)
 	p["name"] = "%s (%s)" % [power.get("name", power["id"]), tier_name(tier)]
-	p["text"] = _tier_text(power.get("text", ""), changes, _fires_for(power.get("abilities", []), tier, rules), tier) + extras["text"]
+	p["text"] = _tier_text(power.get("text", ""), changes, _fires_for(power.get("abilities", []), tier, rules), tier, _repeats_self_harm(power.get("abilities", []))) + extras["text"]
 	return p
 
 # The tier version of a card item: stat bonuses and ability numbers scale; its triggers go off more often.
@@ -194,7 +194,7 @@ static func build_item(item, tier, rules) -> Dictionary:
 	it.erase("ladder")
 	it["prestige"] = int(tier)
 	it["name"] = "%s (%s)" % [item.get("name", item["id"]), tier_name(tier)]
-	it["text"] = _tier_text(item.get("text", ""), changes, _fires_for(item.get("abilities", []), tier, rules), tier)
+	it["text"] = _tier_text(item.get("text", ""), changes, _fires_for(item.get("abilities", []), tier, rules), tier, _repeats_self_harm(item.get("abilities", [])))
 	return it
 
 static func scaled(v, mult) -> int:
@@ -223,11 +223,32 @@ static func _tier_abilities(abilities, tier, rules, changes) -> Array:
 		var copies = []
 		for a in out:
 			if typeof(a) == TYPE_DICTIONARY and repeatable(a):
-				copies.append(a)
+				var c = _without_self_harm(a)
+				if not c.get("effects", []).is_empty():
+					copies.append(c)
 		for i in range(fires - 1):
 			for a in copies:
 				out.append(a.duplicate(true))
 	return out
+
+# A repeat copy keeps only what helps: damage, kills and the like on your own side go off once (Veyra's
+# "Deal 1 to all allies, then grant them +1|+0" deals 1 once and grants three times at Diamond).
+const SELF_HARM = ["damage", "kill", "obliterate", "destroy", "sacrifice"]
+static func _without_self_harm(ability) -> Dictionary:
+	var c = ability.duplicate(true)
+	var kept = []
+	for e in c.get("effects", []):
+		if typeof(e) == TYPE_DICTIONARY and SELF_HARM.has(str(e.get("op", ""))) and not _aims_at_enemy(e):
+			continue
+		kept.append(e)
+	c["effects"] = kept
+	return c
+
+static func _repeats_self_harm(abilities) -> bool:
+	for a in abilities:
+		if typeof(a) == TYPE_DICTIONARY and repeatable(a) and _without_self_harm(a)["effects"].size() < a.get("effects", []).size():
+			return true
+	return false
 
 # True when an ability may go off more than once a trigger at a tier: none of its effects (nested ones included)
 # is a draw, a card made in hand or a one-off change.
@@ -327,11 +348,11 @@ static func slot_extras(slot, tier, champ_card = "", level_form = "") -> Diction
 	return {"abilities": abilities, "text": text}
 
 # The rules text with the tier's numbers in place (like a relic rank) and how often it goes off.
-static func _tier_text(text, changes, fires, tier) -> String:
+static func _tier_text(text, changes, fires, tier, self_harm = false) -> String:
 	var out = _rewrite_numbers(str(text), changes, tier)
 	var times = {2: "twice", 3: "three times"}
 	if fires > 1:
-		out += "\n%s: goes off %s." % [tier_name(tier), times.get(fires, "%d times" % fires)]
+		out += "\n%s: goes off %s%s." % [tier_name(tier), times.get(fires, "%d times" % fires), " (damage to your own side only once)" if self_harm else ""]
 	return out
 
 # Puts the tier's numbers into the words. When one number in the words stands for both a value that grows and one

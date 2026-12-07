@@ -51,11 +51,11 @@ func test_numbers_that_help_grow_and_harmful_ones_stay():
 	var buffs = rs.filter(func(e): return e["op"] == "buff")
 	check(not dmg.is_empty() and dmg.all(func(e): return int(e["amount"]) == 1), "damage to your own allies is never raised: " + str(dmg))
 	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == 4), "a buff on your allies grows x4 at Gold: " + str(buffs))
-	check(dmg.size() == 2 and buffs.size() == 2, "Gold triggers go off twice (two copies of the ability)")
+	check(dmg.size() == 1 and buffs.size() == 2, "Gold triggers go off twice (the repeat leaves out the self-damage)")
 	var p6 = d.ability_source("base:star_veyra_6^1")
 	var hit = _ops(p6["abilities"], "round_end").filter(func(e): return e["op"] == "damage")[0]
 	check(typeof(hit["amount"]) == TYPE_DICTIONARY and hit["amount"].has("mul") and int(hit["amount"]["mul"][1]) == 2, "a counted hit on the enemy Nexus doubles at Bronze: " + str(hit))
-	check(p1["text"].contains("4") and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
+	check(p1["text"].contains("1 -> 4") and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
 	check(not p1.has("universal") and int(p1["weight"]) == 0, "a tier version is never offered by itself")
 	completed = true
 
@@ -331,4 +331,21 @@ func test_tier_words_keep_numbers_that_stay():
 	var text = str(d.powers["base:star_veyra_1^4"]["text"])
 	check(text.contains("Deal 1 to all allies"), "damage to your own side keeps its number in the words: " + text)
 	check(text.contains("1 -> 6"), "and a line says what grows")
+	completed = true
+
+func test_repeats_never_hurt_your_own_side_again():
+	var d = fresh()
+	check(Prestige.materialize(d, "base:star_veyra_1^4"), "Diamond Red Oath builds")
+	var hits = 0
+	var buffs = 0
+	for a in d.powers["base:star_veyra_1^4"]["abilities"]:
+		if a["trigger"] != "round_start":
+			continue
+		for e in a["effects"]:
+			if e["op"] == "damage":
+				hits += 1
+				check(int(e["amount"]) == 1, "the self-damage keeps its number")
+			if e["op"] == "buff":
+				buffs += 1
+	check(hits == 1 and buffs == 3, "allies are hit once and buffed three times: %d hits, %d buffs" % [hits, buffs])
 	completed = true

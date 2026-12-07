@@ -2,6 +2,7 @@ extends RefCounted
 # Adventure run state and rules, with no UI. The whole run is one JSON-safe Dictionary (`state`),
 # so it can be saved at any point and resumed. Randomness comes from a seeded Rng whose state is
 # stored in the run, so the same seed and the same choices give the same adventure.
+const Prestige = preload("res://src/progression/prestige.gd")
 const Rng = preload("res://src/engine/rng.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
@@ -41,6 +42,9 @@ func _init(card_db, saved = null):
 		# Upgraded relics ("<id>+<rank>") are derived relics; build them again too.
 		for id in state.get("relics", []):
 			db.ability_source(id)
+		# Prestige tier versions ("<id>^<tier>") of star powers, Marks and items are derived too.
+		if JSON.stringify(state).contains(Prestige.SEP):
+			Prestige.materialize_in(db, state)
 		# Saves from before maps were kept in the run: keep the map as it is now, so later content updates
 		# that change an adventure's stops can't break this run.
 		if not state.has("generated") and not state.has("map_nodes") and db.adventures.has(state.get("adventure", "")):

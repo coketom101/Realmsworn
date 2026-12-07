@@ -3233,3 +3233,10 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
   unchanged (ai_versus 99-100 vs control 96-102); speed the same (about 1.1 ms a decision). Cards scored 0 or less
   46 -> 34 of 789; the rest are combat tricks (used as reactions) or need a board (drakes, Dormant allies).
 - Tests: tests/suites/ai_new_champions.gd.
+## Champion prestige tiers, part 1: engine and saves (2026-12-07, Thomas: "prestige ... bronze silver gold and diamond")
+- Design: docs/designs/champion_prestige.md (approved). src/progression/prestige.gd builds tier versions ("<id>^<tier>")
+  of star powers, bonus star powers, Marks and items on demand (CardDB.ability_source, item materialize, AdventureRun
+  load). Progression: prestige_tier/prestige_record/node_tier/prestige_stars/why_cannot_prestige/prestige/node_cost;
+  constellation_effects plays each star at its tier, start_bonuses tiers the bound Marks.
+- Profile key `prestige` (save transfer PROFILE_DICTS). Economy `prestige` block optional (both validators).
+- Tests: tests/suites/prestige.gd, tests/test_prestige_rules.py. Next: prestige adventures + enemy sims, then the look.

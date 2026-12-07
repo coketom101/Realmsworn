@@ -1,6 +1,7 @@
 extends RefCounted
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
+const Prestige = preload("res://src/progression/prestige.gd")
 var cards = {}
 var decks = {}
 var powers = {}
@@ -27,6 +28,7 @@ var duos = {}   # champion duo bonuses (src/adventure/run_extras.gd)
 var synergies = {}   # synergy buckets that favour fitting card and champion offers (src/content/synergies.gd)
 var subtypes = {}   # unit subtypes (content/base/subtypes.json): plain lowercase ids shared by every pack (cards' "subtypes")
 var foes = {}   # archetype enemies that battle stops roll from, per run (src/adventure/foes.gd)
+var prestige_rules = {}   # champion prestige rules of the active economy ({} = Prestige.DEFAULT_RULES); progression sets it
 var relic_rank_rules = {}   # relic upgrade rules of the active economy ({} = RelicRanks.DEFAULT_RULES); main sets it
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
@@ -108,6 +110,9 @@ func ability_source(id) -> Variant:
 	# Upgraded relics ("<relic id>+<rank>", src/progression/relic_ranks.gd) are built on first use.
 	if str(id).contains(RelicRanks.SEP) and RelicRanks.materialize(self, id):
 		return relics[id]
+	# Prestige tier versions of star powers, bonus powers and Marks ("<power id>^<tier>", src/progression/prestige.gd).
+	if str(id).contains(Prestige.SEP) and Prestige.materialize(self, id) and powers.has(id):
+		return powers[id]
 	return null
 
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
@@ -325,6 +330,8 @@ func item_slot(card_id):
 
 # Why `item_id` cannot be added to `card_id`, or "" if it can.
 func why_no_item(card_id, item_id):
+	if not items.has(item_id) and str(item_id).contains(Prestige.SEP):
+		Prestige.materialize(self, item_id)
 	if not items.has(item_id):
 		return "unknown item"
 	if not cards.has(base_of(card_id)):
@@ -419,6 +426,8 @@ func materialize(id):
 	var slot = item_slot(base_id)
 	for item_id in list:
 		var item = items.get(item_id)
+		if item == null and str(item_id).contains(Prestige.SEP) and Prestige.materialize(self, item_id):
+			item = items.get(item_id)   # a prestige tier version of an item ("<item id>^<tier>")
 		if item == null or not item.get("applies_to", []).has(slot):
 			return false
 		_apply_item(c, item)

@@ -915,6 +915,7 @@ func apply_settings():
 		run.offer_style = power_offer_style()
 	if progression != null:
 		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
+		progression.sync_prestige_rules()   # and the prestige tier rules
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
 	var vol = SettingsModel.volumes(settings)
 	if sound != null:

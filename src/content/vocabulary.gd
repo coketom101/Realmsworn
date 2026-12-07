@@ -79,7 +79,7 @@ const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 const KEYWORD_RULES = {"impact": ["damage"], "corrupted": ["damage"], "wither": ["amount"], "gloom": ["power", "threshold", "spell_damage"],
 	"tough": ["amount"], "fury": ["power", "health"], "lifesteal": ["extra"], "regeneration": ["grow"], "overwhelm": ["extra"],
 	"vulnerable": ["damage"], "frostbite": ["damage", "shatter"], "stun": ["damage"], "ephemeral": ["power"], "barrier": ["power"], "spells": ["damage", "double"], "deep": ["threshold"],
-	"buffs": ["stay"], "nexus": ["shield"]}
+	"buffs": ["stay"], "nexus": ["shield", "tough"]}
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
 	"hand": "the cards in your hand", "hand_units": "the units in your hand", "hand_spells": "the spells in your hand",

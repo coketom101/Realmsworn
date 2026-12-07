@@ -458,16 +458,30 @@
       "universal": true,
       "champion": "base:champ_velzhar",
       "weight": 3,
-      "text": "Round Start: Corrupt a random enemy.",
+      "text": "When your opponent plays a unit, Corrupt it.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_plays",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "random_enemy",
+              "target": "event_unit",
               "keyword": "corrupted",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

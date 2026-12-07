@@ -709,15 +709,23 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "Round Start: Outfit a random ally with a common item.",
+   "text": "When you summon a follower, outfit it with a common item.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "outfit",
-       "target": "random_ally",
+       "target": "event_unit",
        "rarity": "common"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
       }
      ]
     }
@@ -1299,10 +1307,10 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Round Start: Add 1 Gallop.",
+   "text": "When an ally attacks, add 1 Gallop.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "add_counter",
@@ -1512,13 +1520,18 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "Game Start: Start the Wheel of seasons. When it turns, grant your allies +2|+2.",
+   "text": "Game Start: Start the Wheel of seasons; your season-turn effects go off twice. When it turns, grant allies +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
      "effects": [
       {
        "op": "season",
+       "amount": 1
+      },
+      {
+       "op": "echo",
+       "trigger": "season_turns",
        "amount": 1
       }
      ]

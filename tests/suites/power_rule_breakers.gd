@@ -81,3 +81,36 @@ func test_infinite_library_copies_the_first_play():
 	_fire(g, 0, "card_played", {"event_unit": -1, "event_card": "base:recruit"})
 	check(g.players[0]["hand"].size() == hand + 1, "the second doesn't")
 	completed = true
+
+func test_eternal_light_nexus_tough():
+	var g = _game(["astra_elight:power_eternal_light"])
+	var before = int(g.players[0]["nexus"])
+	g.damage_nexus(0, 3)
+	check(int(g.players[0]["nexus"]) == before - 2, "a 3-damage hit takes 2 (%d -> %d)" % [before, int(g.players[0]["nexus"])])
+	g.damage_nexus(0, 1)
+	check(int(g.players[0]["nexus"]) == before - 2, "a 1-damage hit does nothing")
+	var foe = int(g.players[1]["nexus"])
+	g.damage_nexus(1, 3)
+	check(int(g.players[1]["nexus"]) == foe - 3, "the enemy Nexus takes the full hit")
+	completed = true
+
+func test_sun_god_round_start_twice():
+	var g = _game(["beyond:power_sun_god_ascendant"])
+	check(int(g.players[0].get("echo", {}).get("round_start", 0)) == 1, "Sun God Ascendant echoes Round Start")
+	var u = g.summon(0, "base:recruit")
+	var before = g.power_of(u)
+	g._broadcast(0, "round_start", {})
+	g._resolve_events()
+	check(g.power_of(u) == before + 4, "its own +2|+2 lands twice (+%d)" % (g.power_of(u) - before))
+	completed = true
+
+func test_giants_footfall_overwhelm_rule():
+	var g = _game(["base:power_giants_footfall"])
+	check(int(g.players[0]["kw_rules"]["allies"].get("overwhelm.extra", 0)) == 2, "Giant's Footfall makes Overwhelm 2 stronger")
+	completed = true
+
+func test_vein_of_plenty_pays_more_gold():
+	var d = runner.bundled_db()
+	var pw = d.powers.get("beyond:power_mother_lode", {})
+	check(int(pw.get("run", {}).get("gold_percent", 0)) == 50, "Vein of Plenty adds 50% battle gold")
+	completed = true

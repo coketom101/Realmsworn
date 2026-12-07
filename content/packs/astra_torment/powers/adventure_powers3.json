@@ -355,10 +355,20 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Round Start: Deal 1 to the weakest enemy.",
+   "text": "When an ally attacks or blocks, deal 1 to the weakest enemy.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
      "effects": [
       {
        "op": "damage",

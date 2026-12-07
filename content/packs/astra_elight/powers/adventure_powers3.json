@@ -433,10 +433,21 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "Round Start: Grant your strongest ally Barrier this round.",
+   "text": "When an ally attacks or blocks, grant your strongest ally Barrier this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
      "effects": [
       {
        "op": "grant_keyword",
@@ -543,8 +554,19 @@
     "base:syn_healing",
     "base:syn_bulwark"
    ],
-   "text": "Round Start: Heal your Nexus 3 and grant all allies Barrier this round.",
+   "text": "Each hit on your Nexus is 1 smaller. Round Start: Heal your Nexus 3 and grant all allies Barrier this round.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "round_start",
      "effects": [

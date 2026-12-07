@@ -314,14 +314,14 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Round Start: Give your strongest ally 1 Infused.",
+   "text": "When an ally kills a unit, give it 1 Infused.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_kills",
      "effects": [
       {
        "op": "add_stacks",
-       "target": "strongest_ally",
+       "target": "event_unit",
        "keyword": "hellbreak:infused",
        "amount": 1
       }

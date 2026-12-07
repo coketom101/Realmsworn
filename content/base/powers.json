@@ -137,15 +137,29 @@
       "id": "base:power_kindling",
       "name": "Kindling",
       "rarity": "common",
-      "text": "Round Start: Deal 2 to a random enemy.",
+      "text": "When your opponent plays a unit, deal 2 to a random enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_plays",
           "effects": [
             {
               "op": "damage",
-              "amount": 2,
-              "target": "random_enemy"
+              "target": "random_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

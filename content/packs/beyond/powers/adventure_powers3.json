@@ -1900,8 +1900,18 @@
     "base:syn_empower",
     "base:syn_engine"
    ],
-   "text": "When your champion levels up, grant all allies +2|+2 and Barrier this round.",
+   "text": "Your level-up effects go off twice. When your champion levels up, grant all allies +2|+2 and Barrier this round.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "echo",
+       "trigger": "champion_levels_up",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "champion_levels_up",
      "effects": [
@@ -2351,10 +2361,10 @@
     "base:syn_assault",
     "base:syn_removal"
    ],
-   "text": "Round Start: Deal 1 to the strongest enemy and grant your strongest ally +1|+0 this round.",
+   "text": "When an ally attacks, deal 1 to the strongest enemy and grant the attacker +1|+0 this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "damage",
@@ -2363,7 +2373,7 @@
       },
       {
        "op": "buff",
-       "target": "strongest_ally",
+       "target": "event_unit",
        "power": 1,
        "health": 0,
        "duration": "round"
@@ -2526,7 +2536,7 @@
     "base:syn_giants",
     "base:syn_engine"
    ],
-   "text": "Round Start: Refill 1 mana, gain 1 spell mana and grant your champions Everywhere +1|+1.",
+   "text": "Battles pay 50% more gold. Round Start: Refill 1 mana, gain 1 spell mana and grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2550,7 +2560,10 @@
      ]
     }
    ],
-   "boss_offer": true
+   "boss_offer": true,
+   "run": {
+    "gold_percent": 50
+   }
   },
   {
    "id": "beyond:power_inspectors_lens",
@@ -2679,16 +2692,26 @@
     "base:syn_death",
     "base:syn_removal"
    ],
-   "text": "Round Start: Grant your weakest ally Carrion.",
+   "text": "When an enemy dies, grant your weakest ally Carrion.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_dies",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "weakest_ally",
        "keyword": "beyond:carrion",
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -3693,8 +3716,18 @@
     "base:syn_death",
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally, grant it Deathless. When an ally refuses death, grant it +2|+2.",
+   "text": "Your refuse-death effects go off twice. Allies arrive with Deathless. When one refuses death, grant it +2|+2.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "echo",
+       "trigger": "ally_refuses_death",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "ally_summoned",
      "effects": [
@@ -3731,8 +3764,18 @@
     "base:syn_spells",
     "base:syn_giants"
    ],
-   "text": "Round Start: Gain 2 spell mana and grant your strongest ally +2|+2.",
+   "text": "Your Round Start effects go off twice. Round Start: Gain 2 spell mana and grant your strongest ally +2|+2.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "echo",
+       "trigger": "round_start",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "round_start",
      "effects": [

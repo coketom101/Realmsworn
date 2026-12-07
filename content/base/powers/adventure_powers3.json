@@ -1290,16 +1290,27 @@
     "base:syn_assault",
     "base:syn_empower"
    ],
-   "text": "Round Start: Grant your strongest ally Double Attack this round.",
+   "text": "When an ally with 5 or more Power attacks, grant it Double Attack this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "strongest_ally",
+       "target": "event_unit",
        "keyword": "double_attack",
        "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
       }
      ]
     }
@@ -2974,7 +2985,7 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "Round Start: Units in your hand cost 1 less.",
+   "text": "Round Start: Units in your hand cost 1 less. Your allies that cost 6+ arrive with Titanic and Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2983,6 +2994,34 @@
        "op": "reduce_cost",
        "cards": "hand_units",
        "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "titanic",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 6
       }
      ]
     }
@@ -3034,7 +3073,7 @@
     "base:syn_empower",
     "base:syn_bulwark"
    ],
-   "text": "When you summon a champion, grant all allies +2|+2 and Barrier this round.",
+   "text": "When you summon a champion, grant all allies Everywhere +2|+2 and Barrier this round.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -3044,7 +3083,8 @@
        "target": "all_allies",
        "power": 2,
        "health": 2,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",

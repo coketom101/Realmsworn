@@ -666,3 +666,161 @@ POWER_REWRITES.update({
         abilities=[GS(op("keyword_rule", keyword="nexus", rule="shield", amount=1)),
                    A("nexus_half", heal("own_nexus", 15), op("stun", target="all_enemies"))]),
 })
+
+
+def kwr(keyword, rule, amount=1):
+    return op("keyword_rule", keyword=keyword, rule=rule, amount=amount)
+
+
+def echo(trigger):
+    return op("echo", trigger=trigger, amount=1)
+
+
+def ebuff(target, power, health, **kw):
+    """A permanent buff that also reaches matching cards in hand and deck (Everywhere)."""
+    return buff(target, power, health, everywhere=True, **kw)
+
+
+CHAMPS = "ally_champions"
+COST_6 = cmp(stat("cost", "event_unit"), ">=", 6)
+POWER_REWRITES.update({
+    "base:power_champions_ascent": W(
+        "Round Start: Grant your champions Everywhere +2|+2 and Barrier this round.",
+        "Allies with Barrier have +2|+0. Round Start: Grant your champions Everywhere +2|+2 and Barrier this round.",
+        abilities=[GS(kwr("barrier", "power", 2)), RS(ebuff(CHAMPS, 2, 2), rkw(CHAMPS, "barrier"))]),
+    "base:power_pantheon_gate": W(
+        "When you summon a champion, grant all allies +2|+2 and Barrier this round.",
+        "When you summon a champion, grant all allies Everywhere +2|+2 and Barrier this round.",
+        abilities=[A("ally_summoned", ebuff(ALL, 2, 2), rkw(ALL, "barrier"), c=is_champ())]),
+    "beyond:power_final_form_festival": W(
+        "When your champion levels up, grant all allies +2|+2 and Barrier this round.",
+        "Your level-up effects go off twice. When your champion levels up, grant all allies +2|+2 and Barrier this "
+        "round.",
+        abilities=[GS(echo("champion_levels_up")),
+                   A("champion_levels_up", buff(ALL, 2, 2), rkw(ALL, "barrier"))]),
+    "base:power_giants_footfall": W(
+        "When you summon an ally that costs 5 or more, grant it +4|+4 and Overwhelm, and draw 1.",
+        "Your Overwhelm deals 2 more. When you summon an ally that costs 5+, grant it +4|+4 and Overwhelm, and draw 1.",
+        abilities=[GS(kwr("overwhelm", "extra", 2)),
+                   A("ally_summoned", buff(EV, 4, 4), kw(EV, "overwhelm"), draw(1),
+                     c=cmp(stat("cost", "event_unit"), ">=", 5))]),
+    "base:power_colossus_engine": W(
+        "Round Start: Units in your hand cost 1 less.",
+        "Round Start: Units in your hand cost 1 less. Your allies that cost 6+ arrive with Titanic and Overwhelm.",
+        abilities=[RS(op("reduce_cost", cards="hand_units", amount=1)),
+                   A("ally_summoned", kw(EV, "titanic"), kw(EV, "overwhelm"), c=COST_6)]),
+    "beyond:power_sun_god_ascendant": W(
+        "Round Start: Gain 2 spell mana and grant your strongest ally +2|+2.",
+        "Your Round Start effects go off twice. Round Start: Gain 2 spell mana and grant your strongest ally +2|+2.",
+        abilities=[GS(echo("round_start")), RS(smana(2), buff("strongest_ally", 2, 2))]),
+    "beyond:power_the_world_awakes": W(
+        "Round Start: Grant all allies +1|+1. When you summon a Titan, grant it Overwhelm.",
+        "Round Start: Grant all allies Everywhere +1|+1. When you summon a Titan, grant it Overwhelm.",
+        abilities=[RS(ebuff(ALL, 1, 1)), A("ally_summoned", kw(EV, "overwhelm"), c=TITAN)]),
+    "beyond:power_mother_lode": W(
+        "Round Start: Refill 1 mana, gain 1 spell mana and grant your champions Everywhere +1|+1.",
+        "Battles pay 50% more gold. Round Start: Refill 1 mana, gain 1 spell mana and grant your champions "
+        "Everywhere +1|+1.",
+        abilities=[RS(refill(1), smana(1), ebuff(CHAMPS, 1, 1))], run={"gold_percent": 50}),
+    "base:power_clockmakers_heart": W(
+        "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +2|+2.",
+        "Your countdown-end effects go off twice. Round Start: Advance your landmarks 1. When a countdown ends, "
+        "allies get +2|+2.",
+        abilities=[GS(echo("ally_countdown_completes")),
+                   RS(advance(1)),
+                   A("ally_countdown_completes", buff(ALL, 2, 2))]),
+    "expansion1:power_wheel_of_ages": W(
+        "Game Start: Start the Wheel of seasons. When it turns, grant your allies +2|+2.",
+        "Game Start: Start the Wheel of seasons; your season-turn effects go off twice. When it turns, grant "
+        "allies +2|+2.",
+        abilities=[GS(op("season", amount=1), echo("season_turns")), A("season_turns", buff(ALL, 2, 2))]),
+    "beyond:power_showstopper": W(
+        "When one of your Balloons pops, grant all allies +1|+1.",
+        "Your Balloon-pop effects go off twice. When one of your Balloons pops, grant all allies +1|+1.",
+        abilities=[GS(echo("balloon_pops")), A("balloon_pops", buff(ALL, 1, 1))]),
+    "base:power_thieves_guildmark": W(
+        "Round Start: Filch the enemy's top card. When you steal, allies get +2|+0 this round.",
+        "Your steal effects go off twice. Round Start: Filch the enemy's top card. When you steal, allies get +2|+0 "
+        "this round.",
+        abilities=[GS(echo("you_steal")), RS(op("steal_card", **{"from": "deck", "amount": 1})),
+                   A("you_steal", rbuff(ALL, 2, 0))]),
+    "beyond:power_eternal_dynasty": W(
+        "When you summon an ally, grant it Deathless. When an ally refuses death, grant it +2|+2.",
+        "Your refuse-death effects go off twice. Allies arrive with Deathless. When one refuses death, grant it +2|+2.",
+        abilities=[GS(echo("ally_refuses_death")), A("ally_summoned", kw(EV, "deathless")),
+                   A("ally_refuses_death", buff(EV, 2, 2))]),
+    "astra_elight:power_eternal_light": W(
+        "Round Start: Heal your Nexus 3 and grant all allies Barrier this round.",
+        "Each hit on your Nexus is 1 smaller. Round Start: Heal your Nexus 3 and grant all allies Barrier this round.",
+        abilities=[GS(kwr("nexus", "tough", 1)), RS(heal("own_nexus", 3), rkw(ALL, "barrier"))]),
+})
+
+
+# ---------- Direction 7: fewer "Round Start" openers (an event of their own, at least as often) ----------
+FOE_UNIT = [card_type("unit"), cmp(count("enemies"), ">=", 1)]
+POWER_REWRITES.update({
+    "astra_torment:power_tormentors_lash": W(
+        "Round Start: Deal 1 to the weakest enemy.",
+        "When an ally attacks or blocks, deal 1 to the weakest enemy.",
+        abilities=[A("ally_attacks", dmg("weakest_enemy", 1)), A("ally_blocks", dmg("weakest_enemy", 1))]),
+    "base:power_battle_hymn": W(
+        "Round Start: Grant your strongest ally Warcry.",
+        "When you summon an ally, grant your strongest ally Warcry.",
+        abilities=[summoned(kw("strongest_ally", "warcry"))]),
+    "base:power_carrion_feast": W(
+        "Round Start: Grant your weakest ally Scavenger.",
+        "When an ally dies, grant your weakest ally Scavenger.",
+        abilities=[A("ally_dies", kw("weakest_ally", "scavenger"), c=HAS_ALLY)]),
+    "base:power_fog_cloak": W(
+        "Round Start: Grant your weakest ally Elusive.",
+        "When an ally blocks, grant your weakest ally Elusive.",
+        abilities=[A("ally_blocks", kw("weakest_ally", "elusive"))]),
+    "base:power_kindling": W(
+        "Round Start: Deal 2 to a random enemy.",
+        "When your opponent plays a unit, deal 2 to a random enemy.",
+        abilities=[A("enemy_plays", dmg("random_enemy", 2), c=FOE_UNIT)]),
+    "base:power_rift_seep": W(
+        "Round Start: Corrupt a random enemy.",
+        "When your opponent plays a unit, Corrupt it.",
+        abilities=[A("enemy_plays", kw(EV, "corrupted"), c=FOE_UNIT)]),
+    "base:power_twinned_fangs": W(
+        "Round Start: Grant your strongest ally Double Attack this round.",
+        "When an ally with 5 or more Power attacks, grant it Double Attack this round.",
+        abilities=[A("ally_attacks", rkw(EV, "double_attack"), c=cmp(stat("power", "event_unit"), ">=", 5))]),
+    "beyond:power_high_noon": W(
+        "Round Start: Deal 1 to the strongest enemy and grant your strongest ally +1|+0 this round.",
+        "When an ally attacks, deal 1 to the strongest enemy and grant the attacker +1|+0 this round.",
+        abilities=[A("ally_attacks", dmg("strongest_enemy", 1), rbuff(EV, 1, 0))]),
+    "expansion1:power_gallop_spurs": W(
+        "Round Start: Add 1 Gallop.",
+        "When an ally attacks, add 1 Gallop.",
+        abilities=[A("ally_attacks", op("add_counter", counter="gallops", amount=1))]),
+    "expansion1:power_tailors_eye": W(
+        "Round Start: Outfit a random ally with a common item.",
+        "When you summon a follower, outfit it with a common item.",
+        abilities=[summoned(op("outfit", target=EV, rarity="common"), c=not_(is_champ()))]),
+    "hellbreak:power_demon_blood_drip": W(
+        "Round Start: Give your strongest ally 1 Infused.",
+        "When an ally kills a unit, give it 1 Infused.",
+        abilities=[A("ally_kills", stacks(EV, "hellbreak:infused", 1))]),
+    "beyond:power_carrion_crows": W(
+        "Round Start: Grant your weakest ally Carrion.",
+        "When an enemy dies, grant your weakest ally Carrion.",
+        abilities=[A("enemy_dies", kw("weakest_ally", "beyond:carrion"), c=HAS_ALLY)]),
+    "base:power_thornwall_seeds": W(
+        "Round Start: Give your weakest ally 1 Thorns.",
+        "When an ally survives damage, give it 1 Thorns.",
+        abilities=[A("ally_survives_damage", stacks(EV, "thorns", 1))]),
+    "base:power_tinderbox": W(
+        "Round Start: Give your strongest ally 1 Ember.",
+        "When an ally attacks, give it 1 Ember.",
+        abilities=[A("ally_attacks", stacks(EV, "ember", 1))]),
+    "astra_elight:power_halo_ward": W(
+        "Round Start: Grant your strongest ally Barrier this round.",
+        "When an ally attacks or blocks, grant your strongest ally Barrier this round.",
+        abilities=[A("ally_attacks", rkw("strongest_ally", "barrier")), A("ally_blocks", rkw("strongest_ally", "barrier"))]),
+    "beyond:power_zero_patient": W(
+        "Round Start: Give the strongest enemy Virus.",
+        "When your opponent plays a unit, give it Virus.",
+        abilities=[A("enemy_plays", kw(EV, "beyond:virus"), op("add_counter", counter="infections", amount=1), c=FOE_UNIT)]),
+})

@@ -1623,6 +1623,8 @@ func why_no_power(id):
 		return "unknown power"
 	if power_copies(id) >= max(1, int(p.get("stack", 1))):
 		return "already held"
+	if not Prestige.is_tiered(id) and state["powers"].has(Prestige.tiered_id(id, POWER_II_TIER)):
+		return "already held as II"
 	var champs = p.get("champions", [])
 	if p.has("champion"):
 		champs = champs + [p["champion"]]
@@ -1631,21 +1633,25 @@ func why_no_power(id):
 		if not champs.any(func(c): return mine.has(c)):
 			return "for another champion"
 	for x in p.get("excludes", []):
-		if state["powers"].has(x):
+		if holds_power(x):
 			return "excluded by " + db.powers.get(x, {}).get("name", x)
 	for held in state["powers"]:
 		if db.powers.get(held, {}).get("excludes", []).has(id):
 			return "excluded by " + db.powers[held]["name"]
 	for r in p.get("requires", []):
-		if r.has("power") and not state["powers"].has(r["power"]):
+		if r.has("power") and not holds_power(r["power"]):
 			return "needs " + db.powers.get(r["power"], {}).get("name", r["power"])
-		if r.has("any_power") and not r["any_power"].any(func(x): return state["powers"].has(x)):
+		if r.has("any_power") and not r["any_power"].any(func(x): return holds_power(x)):
 			return "needs a related power"
 		if r.has("deck") and deck_tag_count(r["deck"]) < int(r.get("at_least", 1)):
 			return "needs %d %s cards in your deck" % [int(r.get("at_least", 1)), r["deck"]]
 		if r.has("powers_at_least") and state["powers"].size() < int(r["powers_at_least"]):
 			return "needs %d powers" % int(r["powers_at_least"])
 	return ""
+
+# Whether the run holds a power, or its II version.
+func holds_power(id) -> bool:
+	return state["powers"].has(id) or state["powers"].has(Prestige.tiered_id(id, POWER_II_TIER))
 
 # Offer weight of a power, in hundredths: rarity weight x weight x synergy bonus x bucket bonus x boss offer.
 # "synergies" [bucket ids] (powers batch 3): x BUCKET_TIMES when one is a bucket of the run's champions, and
@@ -1657,6 +1663,8 @@ const BUCKET_MAIN_TIMES = 3.0
 const BOSS_OFFER_TIMES = 4.0
 const BOSS_OFFER_ELSEWHERE = 0.15
 func power_weight(id, weights):
+	if is_power_ii(id):
+		return int(round(power_weight(Prestige.base_of(id), weights) * POWER_II_TIMES))
 	var p = db.ability_source(id)
 	var w = float(weights.get(p.get("rarity", "common"), 1)) * float(p.get("weight", 1.0))
 	var syn = p.get("synergy", {})
@@ -1890,6 +1898,11 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 	for id in source:
 		if exclude.has(id):
 			continue
+		if kind == "power" and db.powers.has(id) and why_no_power(id) == "already held":
+			# Escalating versions (power direction 5): a held power comes back as its stronger II version.
+			var ii = power_ii(id)
+			if ii != "" and not exclude.has(ii) and why_no_power(ii) == "":
+				id = ii
 		if kind == "power" and (not db.powers.has(id) or why_no_power(id) != ""):
 			continue
 		if kind == "relic" and (not db.relics.has(id) or state["relics_found"].has(id) or why_no_relic(id) != ""):
@@ -2356,8 +2369,37 @@ func offer_unit_item(card_id) -> String:
 func perk(name) -> int:
 	return StarEffects.perk(state.get("perks", {}), name)
 
+# ---------- escalating versions (2026-12-07, Thomas's power direction 5) ----------
+# A universal power you already hold (one copy allowed) can be offered again as its II version: the Bronze prestige
+# build of it (Prestige.build_power, tier POWER_II_TIER: numbers that help you doubled, draws and made cards kept),
+# named "<name> II". Taking it replaces the held power. Powers whose II would be the same (no number to grow) have none.
+const POWER_II_TIER = 1
+const POWER_II_TIMES = 0.5   # offer weight of a II version against its base power's
+func is_power_ii(id) -> bool:
+	return Prestige.is_tiered(id) and Prestige.tier_of(id) == POWER_II_TIER and db.powers.has(Prestige.base_of(id)) \
+		and db.powers[Prestige.base_of(id)].get("universal", false)
+
+func power_ii(id) -> String:
+	var base = db.powers.get(id)
+	if base == null or not base.get("universal", false) or int(base.get("stack", 1)) > 1 or Prestige.is_tiered(id):
+		return ""
+	var ii = Prestige.tiered_id(id, POWER_II_TIER)
+	if not Prestige.materialize(db, ii) or not db.powers.has(ii):
+		return ""
+	if JSON.stringify(db.powers[ii].get("abilities", [])) == JSON.stringify(base.get("abilities", [])) \
+			and JSON.stringify(db.powers[ii].get("run", {})) == JSON.stringify(base.get("run", {})):
+		return ""
+	return ii
+
 func _add_power(power_id):
 	var p = db.powers.get(power_id, {})
+	if is_power_ii(power_id):
+		var at = state["powers"].find(Prestige.base_of(power_id))
+		if at >= 0 and power_copies(power_id) == 0:
+			state["powers"][at] = power_id
+			state["stats"]["powers_gained"] += 1
+			_log("Power grew: " + p.get("name", power_id))
+		return
 	if power_copies(power_id) >= max(1, int(p.get("stack", 1))):
 		return
 	state["powers"].append(power_id)

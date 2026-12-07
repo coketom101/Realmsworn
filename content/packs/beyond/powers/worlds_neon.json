@@ -2316,14 +2316,14 @@
     "base:syn_removal",
     "base:syn_lockdown"
    ],
-   "text": "Round Start: Give the strongest enemy Virus.",
+   "text": "When your opponent plays a unit, give it Virus.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "strongest_enemy",
+       "target": "event_unit",
        "keyword": "beyond:virus",
        "duration": "permanent"
       },
@@ -2334,6 +2334,10 @@
       }
      ],
      "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
       {
        "type": "compare",
        "left": {

@@ -2339,7 +2339,7 @@
     "base:syn_giants",
     "base:syn_empower"
    ],
-   "text": "Round Start: Grant all allies +1|+1. When you summon a Titan, grant it Overwhelm.",
+   "text": "Round Start: Grant all allies Everywhere +1|+1. When you summon a Titan, grant it Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2349,7 +2349,8 @@
        "target": "all_allies",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     },

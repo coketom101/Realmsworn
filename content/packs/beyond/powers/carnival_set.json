@@ -513,8 +513,18 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "When one of your Balloons pops, grant all allies +1|+1.",
+   "text": "Your Balloon-pop effects go off twice. When one of your Balloons pops, grant all allies +1|+1.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "echo",
+       "trigger": "balloon_pops",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "balloon_pops",
      "effects": [

@@ -11,6 +11,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 
 const GAP = 14.0
@@ -275,6 +276,7 @@ func _journey_page(area, champ):
 		else:
 			tile.tag = "LEG %d" % (int(leg["index"]) + 1)
 		tile.locked_reason = leg["why"] if not leg["done"] else ""
+		tile.crest = str(db().champions.get(champ, {}).get("region", ""))
 		var story = leg["outro"] if leg["done"] else leg["intro"]
 		var reward = "First clear: " + menus._journey_reward_text(leg["reward"])
 		tile.setup(str(leg["name"]).to_upper(), [story, str(adv.get("name", "?")), reward], leg_picture(champ, leg))
@@ -318,6 +320,8 @@ func _adventure_page(area, champ, ids):
 			tile.title_color = Color(1.0, 0.62, 0.62)
 		elif adv.has("region"):
 			tile.tag = str(adv["region"])
+		if RegionIcon.has_icon(adv.get("region", "")):
+			tile.crest = str(adv["region"])
 		var record = "Completed %d time%s" % [done, "" if done == 1 else "s"] if done > 0 else "Not completed yet"
 		var leg = setup.leg_for_adventure(champ, aid)
 		if leg >= 0:

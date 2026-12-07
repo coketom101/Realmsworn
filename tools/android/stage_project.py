@@ -45,7 +45,7 @@ LOSSLESS_KINDS = {"keywords"}
 # 1.1 x the pictures' WebP size at these settings (Pillow, method 4) + 0.5 kB a picture: work a change out that way
 # before building. tools/android/build_apk.sh warns when the pack passes ART_PACK_WARN_MB (100).
 MOBILE_WIDTH = {"cards": 224, "relics": 256, "powers": 176, "items": 240, "adventures": 960, "backgrounds": 1280,
-                "regions": 960}
+                "regions": 960, "region_crests": 256}
 WEBP_QUALITY = 56          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).

@@ -3092,4 +3092,10 @@ layout exists. The PC layout is unchanged.
   the hand strip; tools/battle_fit_check.gd edge=<space>).
 - Tools: tools/phone_audit.gd (taps in dp, letters in sp at a 411 dp phone), "phone" for tools/scroll_check.gd,
   battle_fit_check.gd and phone_layout for menu_notice_check.gd. Gap list docs/designs/phone_ui_gap_list.md.
+- Phone battle (UITheme.phone_battle, set by main.fit_canvas on screen "combat"): the PC table stays, but hand
+  cards are 156x219 (main.PHONE_HAND_CARD; opening hand 184x258), the top bar icons 60x44 (BattleMenu.PHONE_ICON)
+  and small print is lifted towards 14 px (UITheme.PHONE_BATTLE_MIN_TEXT). It still fits the screen at every Screen
+  edge space (battle_fit_check phone, 0 failures).
+- Long card rules text: the text panel climbs higher on the card (CardWidget LONG_TEXT_TOP/_WIN) instead of cutting
+  the last line (the library at size 200 showed this on PC too).
 - Tests: tests/suites/phone_layout.gd.

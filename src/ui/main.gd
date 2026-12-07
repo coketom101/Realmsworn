@@ -98,7 +98,7 @@ var screen = "menu":
 	set(v):
 		var was = screen
 		screen = v
-		if PC_CANVAS.has(was) != PC_CANVAS.has(v):
+		if PC_CANVAS.has(was) != PC_CANVAS.has(v) or (was == "combat") != (v == "combat"):
 			fit_canvas()   # the phone layout: battles and making tools on the 800 canvas, pages on the bigger phone one
 var map_zoom = 1.0   # the adventure map's zoom (MapPan), kept from stop to stop while the game runs
 var map_last = {}    # {"key": adventure and seed, "offset": where the map was}: the next map glides on from there
@@ -1036,6 +1036,10 @@ func fit_canvas():
 	if pages != UITheme.phone_pages:   # into or out of a battle: its letters and buttons keep the PC sizes for now
 		UITheme.phone_pages = pages
 		TouchInput.min_button_h = SettingsModel.PHONE_BUTTON_H if pages else TouchInput.MIN_BUTTON_H
+		theme = UITheme.build()
+	var battle = UITheme.phone and screen == "combat"
+	if battle != UITheme.phone_battle:
+		UITheme.phone_battle = battle
 		theme = UITheme.build()
 	var tall = SettingsModel.PHONE_HEIGHT if pages else SettingsModel.LAYOUT_SIZE.y
 	var changed = TouchInput.base_height != tall
@@ -4391,6 +4395,8 @@ func hand_turn_offset() -> float:
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
 const HAND_STRIP_MIN = 40
+const PHONE_HAND_CARD = Vector2(156, 219)
+const PHONE_MULLIGAN_CARD = Vector2(184, 258)
 func _extra_edge_height() -> int:
 	var plain = SettingsModel.edge_margins({"edge_margin": "auto"}, Rect2i(), Vector2i.ZERO, 1.0, UITheme.touch)
 	return max(0, edge_margins[1] + edge_margins[3] - plain[1] - plain[3])
@@ -4417,6 +4423,8 @@ func _fill_hand(box):
 	holder.add_child(rise)
 	_hand_rise = rise
 	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
+	if UITheme.phone_battle:
+		card_size = PHONE_HAND_CARD if game.phase != "mulligan" else PHONE_MULLIGAN_CARD   # phones: bigger cards to read and tap
 	# astralab: with the pointer on the hand the whole hand rises to show the cards in full (the hovered one also
 	# lifts and grows); it sinks back once the pointer leaves
 	hand_peek_px = max(0.0, card_size.y - (holder.custom_minimum_size.y - HAND_REST_Y) - HAND_PEEK_GAP)

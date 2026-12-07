@@ -6,6 +6,7 @@ extends RefCounted
 # so the Android back gesture opens the menu, and inside the menu it closes it again (Resume).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
+const PHONE_ICON = Vector2(60, 44)
 
 # A round icon button drawn in code: "gear", "undo" or "skip".
 class IconButton extends Button:
@@ -19,6 +20,8 @@ class IconButton extends Button:
 		tooltip_text = tip
 		# on phones a wider target, but no taller than the old bar: the battle table needs every pixel of height
 		custom_minimum_size = Vector2(48, 34) if UITheme.touch else Vector2(34, 34)
+		if UITheme.phone_battle:
+			custom_minimum_size = PHONE_ICON   # the phone layout: finger-sized icons, a little taller bar
 		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
 			add_theme_stylebox_override(st, StyleBoxEmpty.new())   # drawn in code; no padding from the theme
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -92,7 +95,7 @@ static func bar_right(host, bar):
 	bs.text = str(host.battle_speed_label())
 	bs.focus_mode = Control.FOCUS_NONE
 	UITheme.chip(bs, host.battle_speed_label() != "1x")
-	bs.custom_minimum_size = Vector2(56 if UITheme.touch else 44, 34)
+	bs.custom_minimum_size = Vector2(56 if UITheme.touch else 44, 34) if not UITheme.phone_battle else PHONE_ICON + Vector2(8, 0)
 	for st in ["normal", "hover", "pressed"]:
 		var box = bs.get_theme_stylebox(st)
 		if box != null:

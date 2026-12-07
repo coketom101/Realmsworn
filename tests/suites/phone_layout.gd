@@ -93,6 +93,30 @@ func test_battles_keep_the_pc_table():
 	ui.free()
 	completed = true
 
+# The phone battle: the same PC table, but bigger hand and opening-hand cards, finger-sized top icons and lifted
+# small print. tools/battle_fit_check.gd -- 2400 1080 touch phone checks it still fits the screen.
+func test_phone_battles_get_bigger_cards_icons_and_small_print():
+	var BattleMenu = load("res://src/ui/battle_menu.gd")
+	var ui = runner.make_adventure_ui()
+	_phone(ui, true)
+	ui.start_game("base:enc_hours", 7)
+	check(UITheme.phone_battle, "a battle with the phone layout on")
+	check(UITheme.fs(10) > 10 and UITheme.fs(10) <= UITheme.PHONE_BATTLE_MIN_TEXT and UITheme.fs(25) == 25, "small print lifted, big letters kept")
+	var sizes = ui.hand_widgets.filter(func(w): return is_instance_valid(w)).map(func(w): return w.custom_minimum_size)
+	check(not sizes.is_empty() and sizes.all(func(v): return v == ui.PHONE_MULLIGAN_CARD), "opening hand cards at the phone size: %s" % [sizes])
+	var icons = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.get_script() != null and b.custom_minimum_size == BattleMenu.PHONE_ICON)
+	check(not icons.is_empty(), "the top icons are finger-sized")
+	ui.menus.show_menu()
+	check(not UITheme.phone_battle, "off again on a page")
+	_phone(ui, false)
+	ui.start_game("base:enc_hours", 7)
+	check(not UITheme.phone_battle and UITheme.fs(10) == 10, "the PC layout keeps its battle sizes")
+	sizes = ui.hand_widgets.filter(func(w): return is_instance_valid(w)).map(func(w): return w.custom_minimum_size)
+	check(not sizes.has(ui.PHONE_MULLIGAN_CARD), "and its own card sizes")
+	_reset(ui)
+	ui.free()
+	completed = true
+
 func test_phone_rewards_leave_room_for_their_bigger_buttons():
 	SaveSystem.new("user://test_adv_profiles").delete_run("default")
 	var ui = runner.make_adventure_ui()

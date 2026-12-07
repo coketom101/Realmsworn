@@ -79,9 +79,14 @@ static func fs(size) -> int:
 		# phones: everything 12% bigger, and small print (hints, captions, chips) lifted towards PHONE_MIN_TEXT,
 		# about 10 sp on a 6.5 inch phone, so nothing is left at the 6-7 sp the PC sizes come out at there
 		return int(round(max(size * PHONE_TEXT, min(size * 1.35, PHONE_MIN_TEXT)) * ui_scale))
+	if phone_battle and size < PHONE_BATTLE_MIN_TEXT:
+		# a battle on the phone layout keeps the PC table, but its small print is lifted (deck counts, hints)
+		return int(round(min(size * 1.3, PHONE_BATTLE_MIN_TEXT) * ui_scale))
 	return int(round(size * ui_scale))
 static var phone = false   # the phone layout (SettingsModel.phone_on): pages on a smaller canvas, bigger letters and buttons
-static var phone_pages = false   # ...and the screen now is a page (not a battle, which keeps the PC sizes for now)
+static var phone_pages = false   # ...and the screen now is a page (not a battle or a making tool, which keep the PC canvas)
+static var phone_battle = false   # a battle shown with the phone layout on (PC table, bigger small print and controls)
+const PHONE_BATTLE_MIN_TEXT = 14.0
 const PHONE_TEXT = 1.12    # SettingsModel.PHONE_TEXT (a test keeps them equal)
 const PHONE_MIN_TEXT = 15.0
 static var touch = false   # set by main on touch screens (TouchInput.is_touch()): taller chips, tabs and Back

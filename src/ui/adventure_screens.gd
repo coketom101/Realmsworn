@@ -25,8 +25,11 @@ const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
 	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure", "trader": "shop"}
-const COLUMN_GAP = 136
-const ROW_GAP = 130
+const COLUMN_GAP = 156
+const ROW_GAP = 124
+const MapLayout = preload("res://src/adventure/map_layout.gd")
+const MAP_PAD = Vector2(24, 34)
+var map_direction = "across"   # "across" (left to right) or "up" (bottom to top)
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
 	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support",
 	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure", "trader": "Trader"}
@@ -519,12 +522,10 @@ func show_map():
 	inner.add_child(pan)
 	var view = MapView.new()
 	var nodes = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
+	var centers = map_centers_for(nodes, run().adventure(), map_direction)
 	var extent = Vector2.ZERO
-	var centers = {}
-	for n in nodes:
-		var pos = Vector2(10 + int(n["x"]) * COLUMN_GAP, 10 + int(n["y"]) * ROW_GAP)
-		centers[n["id"]] = pos + NODE_SIZE / 2
-		extent = extent.max(pos + NODE_SIZE + Vector2(10, 10))
+	for id in centers:
+		extent = extent.max(centers[id] + NODE_SIZE / 2 + MAP_PAD)
 	pan.zoom = clamp(ui.map_zoom, MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
 	pan.zoom_changed = func(z): ui.map_zoom = z
@@ -561,7 +562,7 @@ func show_map():
 				continue   # a secret stop that is still hidden
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
-			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5])
+			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if map_direction == "up" else 0])
 	for n in nodes:
 		var state = "open" if open.has(n["id"]) else ("done" if done.has(n["id"]) else "locked")
 		if n["id"] == run().state.get("position", "") and not open.has(n["id"]):
@@ -574,6 +575,10 @@ func show_map():
 		if fx != "" and state != "done":
 			b.mark = db().ability_source(fx)["name"]
 		b.tier = run().stop_tier(n)
+		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
+			var face = AdventureFeel.enemy_art(db(), n)
+			if face != "":
+				b.picture = ui.CardWidget.card_texture(face, 128, false)
 		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_stop.bind(n["id"]))
 		_hover(b, node_details(n))
@@ -592,6 +597,26 @@ func show_map():
 		map_centers = centers
 	view.queue_redraw()
 	ui.render_count += 1
+
+# Pixel centres of the stops on the map: columns from MapLayout (the road's order) and lanes it sorted so roads
+# cross as little as they can. "across" runs left to right, "up" from the bottom of the map to the top.
+static func map_centers_for(nodes, adv, direction = "across") -> Dictionary:
+	var spots = MapLayout.arrange(nodes, adv)
+	var centers = {}
+	if spots.is_empty():
+		return centers
+	var lo = Vector2(INF, INF)
+	var hi = Vector2(-INF, -INF)
+	for id in spots:
+		lo = lo.min(spots[id])
+		hi = hi.max(spots[id])
+	for id in spots:
+		var p = spots[id] - lo
+		if direction == "up":
+			centers[id] = MAP_PAD + NODE_SIZE / 2 + Vector2(p.y * COLUMN_GAP, (hi.x - lo.x - p.x) * ROW_GAP)
+		else:
+			centers[id] = MAP_PAD + NODE_SIZE / 2 + Vector2(p.x * COLUMN_GAP, p.y * ROW_GAP)
+	return centers
 
 # Map caption of a stop: a boss with more stops after it is a mid-boss; item stops for champions say so.
 func node_label(n):

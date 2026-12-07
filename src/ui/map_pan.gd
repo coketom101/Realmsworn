@@ -68,6 +68,11 @@ func room() -> Vector2:
 	var over = extent * zoom - view_size()
 	return Vector2(max(0.0, over.x), max(0.0, over.y))
 
+# A map smaller than the view on an axis sits in the middle of that axis (offset stays 0 there).
+func lead() -> Vector2:
+	var spare = view_size() - extent * zoom
+	return Vector2(max(0.0, spare.x) / 2.0, max(0.0, spare.y) / 2.0)
+
 func can_pan() -> bool:
 	return room() != Vector2.ZERO
 
@@ -79,7 +84,7 @@ func _place():
 	offset = _clamped(offset)
 	if content != null and is_instance_valid(content):
 		content.scale = Vector2(zoom, zoom)
-		content.position = offset.round()
+		content.position = (offset + lead()).round()
 	if home_button != null and is_instance_valid(home_button):
 		home_button.visible = is_away() and _glide == null   # not while the map is still gliding home
 		home_button.position = view_size() - home_button.size - Vector2(12, 12)
@@ -100,9 +105,9 @@ func zoom_at(point, factor):
 	if is_equal_approx(z, zoom):
 		return
 	_stop_glide()
-	var on_map = (point - offset) / zoom
+	var on_map = (point - offset - lead()) / zoom
 	zoom = z
-	offset = point - on_map * zoom
+	offset = point - lead() - on_map * zoom
 	_place()
 	if zoom_changed.is_valid():
 		zoom_changed.call(zoom)

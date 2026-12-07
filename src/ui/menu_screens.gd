@@ -20,6 +20,7 @@ const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
+const StarChart = preload("res://src/ui/star_chart.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
@@ -2994,6 +2995,8 @@ func show_tutorials():
 # ---------- constellation ----------
 var constellation_back = null   # where the star map's Back goes (the adventure setup page opens it too)
 
+var star_selected = {}   # champion id -> the star whose details show (kept across redraws)
+
 func show_constellation(champ_id, back_to = null):
 	if back_to != null or ui.screen != "constellation":
 		constellation_back = back_to
@@ -3002,11 +3005,12 @@ func show_constellation(champ_id, back_to = null):
 	var c = db().champions[champ_id]
 	var page = _header("%s  -  Constellation" % c["name"], true, constellation_back)
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 10)
 	page.add_child(row)
 	var const_id = prog().active_constellation(champ_id)
 	var pick = OptionButton.new()
-	pick.custom_minimum_size.x = 260
+	pick.name = "ConstellationVariant"
+	pick.custom_minimum_size.x = 240
 	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var ids = prog().constellations_for(champ_id)
 	for i in range(ids.size()):
@@ -3015,53 +3019,127 @@ func show_constellation(champ_id, back_to = null):
 	pick.select(max(0, ids.find(const_id)))
 	pick.item_selected.connect(_on_variant.bind(champ_id, pick))
 	pick.disabled = ui.saves.load_run(ui.PROFILE) != null
-	row.add_child(pick)
 	if pick.disabled:
-		ui._add_label(row, "Finish or abandon your adventure to switch variants.", 13, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ui._add_label(page, _currency_line(champ_id), 13, UITheme.DIM)
-	var cols = HBoxContainer.new()
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", 14)
-	page.add_child(cols)
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cols.add_child(scroll)
-	var detail_box = _panel(cols, Vector2(320, 0))
-	UITheme.caption(ui._add_label(detail_box, "STAR DETAILS", 13))
-	var detail = ui._add_label(detail_box, "Hover over a star. Click a glowing star to unlock it.", 14)
+		pick.tooltip_text = "Finish or abandon your adventure to switch variants."
+	row.add_child(pick)
+	var spacer = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(spacer)
+	# what you can spend, as chips (the champion's own fragments first)
+	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
+		var amount = prog().currency(prog().currency_key(champ_id, chip[1]))
+		var label = "%s %d" % [CURRENCY_NAMES[chip[1]], amount]
+		_stat_chip(row, chip[0], label, CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
 	if const_id == "":
 		ui._add_label(page, "This champion has no constellation yet.")
 		ui.render_count += 1
 		return
-	var view = MapView.new()
-	scroll.add_child(view)
-	var size = Vector2(130, 100)
-	var centers = {}
-	var extent = Vector2.ZERO
-	for n in db().constellations[const_id]["nodes"]:
-		var pos = Vector2(10 + int(n["x"]) * 140, 10 + int(n["y"]) * 118)
-		centers[n["id"]] = pos + Vector2(size.x / 2, 36)
-		extent = extent.max(pos + size + Vector2(10, 10))
-	view.custom_minimum_size = extent
-	for n in db().constellations[const_id]["nodes"]:
-		for req in n.get("requires", []):
-			var lit = prog().node_unlocked(const_id, req) and prog().node_unlocked(const_id, n["id"])
-			view.lines.append([centers[req], centers[n["id"]], UITheme.GOLD if lit else Color(0.45, 0.52, 0.85, 0.5), 3.0 if lit else 1.5])
-	for n in db().constellations[const_id]["nodes"]:
+	var cols = HBoxContainer.new()
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 14)
+	page.add_child(cols)
+	var nodes = db().constellations[const_id]["nodes"]
+	var states = {}
+	var lit = 0
+	for n in nodes:
 		var open = prog().node_unlocked(const_id, n["id"])
-		var why = prog().why_cannot_unlock(const_id, n["id"])
+		states[n["id"]] = "done" if open else ("open" if prog().why_cannot_unlock(const_id, n["id"]) == "" else "locked")
+		if open and n.get("kind", "") == "star":
+			lit = max(lit, int(n.get("star", 0)))
+	var chart = StarChart.new().setup(nodes, states, db().art_file(c["card"]), c["name"], lit)
+	cols.add_child(chart)
+	# the star details: picture, words, cost and the unlock button
+	var detail_panel = PanelContainer.new()
+	detail_panel.name = "StarDetails"
+	detail_panel.custom_minimum_size = Vector2(330, 0)
+	detail_panel.add_theme_stylebox_override("panel", UITheme.glass())
+	cols.add_child(detail_panel)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	detail_panel.add_child(box)
+	var chosen = str(star_selected.get(champ_id, ""))
+	if prog().const_node(const_id, chosen) == null:
+		chosen = ""
+	if chosen == "":   # open on the next star you can take, else the first one
+		for n in nodes:
+			if states[n["id"]] == "open" and n.get("kind", "") == "star":
+				chosen = n["id"]
+				break
+		if chosen == "":
+			for n in nodes:
+				if states[n["id"]] == "open":
+					chosen = n["id"]
+					break
+		if chosen == "" and not nodes.is_empty():
+			chosen = nodes[0]["id"]
+	for n in nodes:
+		var star = n.get("kind", "") == "star"
 		var b = NodeButton.new()
-		var star = n["kind"] == "star"
 		var parts = n["name"].split(": ", true, 1)
-		b.setup("star" if star else "bonus", "done" if open else ("open" if why == "" else "locked"), parts[0],
-			parts[1] if parts.size() > 1 else "", 28.0 if star else 22.0)
+		b.setup("star" if star else "bonus", states[n["id"]], parts[0], parts[1] if parts.size() > 1 else "", chart.STAR_R if star else chart.BONUS_R)
+		b.name = "Star_" + str(n["id"])
 		b.picture = star_picture(n)
-		b.position = centers[n["id"]] - b.center()
+		b.selected = n["id"] == chosen
 		b.pressed.connect(_on_star.bind(champ_id, const_id, n["id"]))
-		b.mouse_entered.connect(func(): detail.text = _star_text(const_id, n))
-		view.add_child(b)
-	view.queue_redraw()
+		b.mouse_entered.connect(_fill_star_details.bind(box, champ_id, const_id, n, false))
+		b.mouse_exited.connect(func():
+			if is_instance_valid(box):
+				_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, star_selected.get(champ_id, chosen)), true))
+		chart.add_star(n["id"], b)
+	star_selected[champ_id] = chosen
+	chart._place()
+	_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, chosen), true)
 	ui.render_count += 1
+
+func _const_node_or_empty(const_id, node_id):
+	var n = prog().const_node(const_id, node_id)
+	return n if n != null else {}
+
+# The details panel for one star: its picture, name, words, cost, state, and (for the chosen one) the unlock button.
+func _fill_star_details(box, champ_id, const_id, n, chosen):
+	for k in box.get_children():
+		box.remove_child(k)
+		k.queue_free()
+	UITheme.caption(ui._add_label(box, "STAR DETAILS" if chosen else "LOOKING AT", 13))
+	if n.is_empty():
+		ui._add_label(box, "Choose a star to see what it does.", 14, UITheme.DIM)
+		return
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	box.add_child(head)
+	var pic = star_picture(n)
+	if pic != null:
+		var tr = TextureRect.new()
+		tr.name = "StarPicture"
+		tr.texture = pic
+		tr.custom_minimum_size = Vector2(72, 72)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		head.add_child(tr)
+	var title = ui._add_label(head, str(n["name"]), 17, UITheme.GOLD_BRIGHT)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var scroll = ScrollContainer.new()
+	scroll.name = "StarText"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var text = ui._add_label(scroll, _star_text(const_id, n, not chosen).trim_prefix(str(n["name"])).strip_edges(), 14)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if not chosen:
+		return
+	var why = prog().why_cannot_unlock(const_id, n["id"])
+	if prog().node_unlocked(const_id, n["id"]):
+		ui._add_label(box, "UNLOCKED", 14, UITheme.GOLD)
+	else:
+		if why != "":
+			ui._add_label(box, why, 13, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var go = UITheme.primary(ui._add_button(box, "Unlock", _unlock_star.bind(champ_id, const_id, n["id"])))
+		go.name = "UnlockStar"
+		go.custom_minimum_size = Vector2(0, 48 if UITheme.touch else 40)
+		go.disabled = why != ""
+		go.tooltip_text = why
 
 # The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
 func star_picture(n) -> Variant:
@@ -3079,7 +3157,7 @@ func _currency_line(champ_id):
 		parts.append("%s %d" % [CURRENCY_NAMES[name], prog().currency(prog().currency_key(champ_id, name))])
 	return "   |   ".join(PackedStringArray(parts))
 
-func _star_text(const_id, n):
+func _star_text(const_id, n, with_state = true):
 	var lines = [n["name"]]
 	if str(n.get("text", "")) != "":
 		lines.append(str(n["text"]))
@@ -3091,10 +3169,21 @@ func _star_text(const_id, n):
 		cost.append("%d %s" % [int(n["cost"][k]), CURRENCY_NAMES.get(k, k).to_lower()])
 	lines.append("Cost: " + (", ".join(PackedStringArray(cost)) if not cost.is_empty() else "free"))
 	var why = prog().why_cannot_unlock(const_id, n["id"])
-	lines.append("UNLOCKED" if prog().node_unlocked(const_id, n["id"]) else ("Available" if why == "" else why))
+	if with_state:
+		lines.append("UNLOCKED" if prog().node_unlocked(const_id, n["id"]) else ("Available" if why == "" else why))
 	return CardView.join_lines(lines, "\n\n")
 
+# Pressing a star shows it (phones have no hover); pressing the shown star again unlocks it when it can be.
 func _on_star(champ_id, const_id, node_id):
+	if star_selected.get(champ_id, "") == node_id and prog().why_cannot_unlock(const_id, node_id) == "" and not prog().node_unlocked(const_id, node_id):
+		_unlock_star(champ_id, const_id, node_id)
+		return
+	star_selected[champ_id] = node_id
+	ui.message = ""
+	ui.sfx("select")
+	show_constellation(champ_id)
+
+func _unlock_star(champ_id, const_id, node_id):
 	var why = prog().why_cannot_unlock(const_id, node_id)
 	ui.message = why
 	if why != "":
@@ -3104,6 +3193,7 @@ func _on_star(champ_id, const_id, node_id):
 		ui.saves.save(ui.PROFILE, ui.profile)
 		ui.sfx("star")
 		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
+		star_selected.erase(champ_id)   # move on to the next star you can take
 	show_constellation(champ_id)
 
 func _on_variant(index, champ_id, pick):

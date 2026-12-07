@@ -14,6 +14,8 @@ const MARK_COLOR = Color(0.82, 0.6, 1.0)
 var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
+var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
+var selected = false        # a white ring: the star whose details are showing
 
 func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
 	glyph = glyph_name
@@ -31,6 +33,8 @@ func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
 	return self
 
 func center():
+	if caption_above:
+		return Vector2(size.x / 2, size.y - radius - 6)
 	return Vector2(size.x / 2, radius + 6)
 
 func _process(delta):
@@ -74,6 +78,8 @@ func _draw():
 	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.2, true)
 	if glyph == "boss":
 		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
+	if selected:
+		draw_arc(c, r + 5, 0, TAU, 48, Color(1, 1, 1, 0.9), 2.0, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
 	if TIER_COLORS.has(tier):
@@ -90,9 +96,14 @@ func _draw():
 	var col = UITheme.TEXT if state != "locked" else UITheme.FAINT
 	if state == "open":
 		col = UITheme.GOLD_BRIGHT
-	_text_center(font, caption.to_upper(), Vector2(c.x, c.y + r + 16), fs, col)
+	var cap_y = c.y + r + 16
+	var sub_y = c.y + r + 30
+	if caption_above:
+		cap_y = c.y - r - (22 if sub != "" else 9)
+		sub_y = c.y - r - 9
+	_text_center(font, caption.to_upper(), Vector2(c.x, cap_y), fs, col)
 	if sub != "":
-		_text_center(get_theme_default_font(), sub, Vector2(c.x, c.y + r + 30), 10, Color(UITheme.DIM, 0.9 if state != "locked" else 0.6))
+		_text_center(get_theme_default_font(), sub, Vector2(c.x, sub_y), 10, Color(UITheme.DIM, 0.9 if state != "locked" else 0.6))
 	if mark != "":
 		var at = c + Vector2(r * 0.72, -r * 0.72)
 		var d = 6.0

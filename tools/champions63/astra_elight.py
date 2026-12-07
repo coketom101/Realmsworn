@@ -187,10 +187,10 @@ B.landmark("lightforge_abbey", "Lightforge Abbey", 2, "When played: Create a Lig
            [ab("on_play", create(E + "lightforged_mace")), ab("ally_equipped", perm("event_unit", 1, 1))], "rare",
            "a fortified abbey with a great forge chimney breathing golden smoke")
 B.champion_spell("hand_down_the_relic", "Hand Down the Relic", 3, "fast",
-                 "Grant an equipped ally +2|+2 and Reliquary. Draw 1.",
+                 "Grant an ally +2|+2 and Reliquary. Draw 1.",
                  [perm("chosen", 2, 2), grant("chosen", RQ), draw(1)],
                  "an old templar placing his sword in the hands of a young squire as the monk-smith blesses it",
-                 target="ally_equipped_unit")
+                 target="ally_unit")
 B.unit("abbey_squire", "Abbey Squire", 2, 2, 2, [RQ], "", [], "common", "an eager squire polishing a helmet too big for him",
        support=True)
 B.equipment("censer_flail", "Censer Flail", 1, 1, 1, [], "When I attack: Heal your Nexus 2.",

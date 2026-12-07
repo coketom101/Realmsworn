@@ -969,7 +969,7 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "target": "ally_equipped_unit",
+      "target": "ally_unit",
       "effects": [
         {
           "op": "buff",
@@ -989,7 +989,7 @@
           "amount": 1
         }
       ],
-      "text": "Grant an equipped ally +2|+2 and Reliquary. Draw 1.",
+      "text": "Grant an ally +2|+2 and Reliquary. Draw 1.",
       "champion_spell_of": "astra_elight:benedikt",
       "rarity": "epic",
       "art": {

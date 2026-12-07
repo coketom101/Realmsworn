@@ -3348,7 +3348,7 @@ data .pck 169 MB zipped, power pictures 142 MB, items 48, relics 40, exe 38).
 
 ## Hinako Sorano, the Girl Who Became the Sky (2026-12-07, thread "Build an ascending goddess transformation champion")
 Thomas asked for a transforming champion "like Goku but not Goku": an original schoolgirl who rises into an eternal
-goddess, her hair turning weightless and ethereal (never spiky, gold or silver), a broken goddess form that stacks
+goddess, her hair turning weightless and ethereal (a silver-grey braid at Thomas's pick, never spiky or gold), a broken goddess form that stacks
 keywords every round, a deck built around her and her as the only win condition. She is a Hikari Academy champion in
 Worlds Beyond (tools/champions63/hinako.py, pack beyond, tag "hinako"; art looks tools/champions63/hinako_looks_extras.py).
 - Five forms, each reached by either of two Trials (level_paths that share the next form): survive damage twice or block
@@ -3362,4 +3362,4 @@ Worlds Beyond (tools/champions63/hinako.py, pack beyond, tag "hinako"; art looks
 - New champion field `unit_items` (AdventureRun.roll_unit_item): units picked up in her runs arrive with a Devotee's
   Charm (When summoned: Grant Hinako +1|+1, counts as a Devotion).
 - Tests: tests/suites/hinako_ascent.gd. Sim (tools/champion_matchups.gd games=4, no stars): 74% vs the 40 base
-  champions (41% before the Trials were made quicker and she got Tough). Art: 37 OpenAI pictures, $0.88.
+  champions (41% before the Trials were made quicker and she got Tough). Art: 37 OpenAI pictures plus 8 repaints of her forms, $1.17.

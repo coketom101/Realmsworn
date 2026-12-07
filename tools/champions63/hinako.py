@@ -116,7 +116,7 @@ ch.short = "Hinako"
 B.form("hinako", "Hinako Sorano", 3, 3, 5, [GS, "tough"],
        "Level up: Survive damage twice, or block once.",
        [ab("on_survive_damage", ctr("hinako_endure")), ab("on_block", ctr("hinako_guard"))],
-       "one single scene: a quiet first-year academy student, a young woman of eighteen, with a long dark plum braid tied with red temple cord, navy "
+       "one single scene: a quiet first-year academy student, a young woman of eighteen, with a long silver-grey braid tied with red temple cord, navy "
        "academy blazer with the sleeves rolled up, bandaged palms, striking an open palm at the dawn mist on old "
        "stone shrine steps",
        level_paths=[path("endure", "Trial of Endurance", "hinako_endure", 2, "hinako_2", "Survive damage twice."),
@@ -124,8 +124,8 @@ B.form("hinako", "Hinako Sorano", 3, 3, 5, [GS, "tough"],
 B.form("hinako_2", "Hinako, Unbraided", 3, 5, 5, [GS, "quick_attack"],
        "Level up: Kill a unit, or strike the enemy Nexus once.",
        [ab("on_kill", ctr("hinako_conquer")), ab("on_nexus_strike", ctr("hinako_breach"))],
-       "one single scene: the same plum-haired student mid palm strike on the shrine steps, her braid come loose, "
-       "the dark plum strands drifting slowly upward with no weight as if she were underwater, a few rose motes of "
+       "one single scene: the same silver-haired student mid palm strike on the shrine steps, her braid come loose, "
+       "the silver-grey strands drifting slowly upward with no weight as if she were underwater, a few rose motes of "
        "light rising around her",
        level_paths=[path("conquer", "Trial of Conquest", "hinako_conquer", 1, "hinako_3", "Kill a unit."),
                     path("breach", "Trial of the Gate", "hinako_breach", 1, "hinako_3",
@@ -133,7 +133,7 @@ B.form("hinako_2", "Hinako, Unbraided", 3, 5, 5, [GS, "quick_attack"],
 B.form("hinako_3", "Hinako, Lightwoven", 3, 7, 7, [GS, "quick_attack"],
        "Round Start: Grant me Barrier. Level up: Receive 3 Devotions, or cast 2 spells.",
        [rs(grant("self", "barrier", duration="round")), ab("spell_cast", ctr("hinako_calm"))],
-       "one single scene: the young student standing calm at the top of the shrine steps, the ends of her long plum hair "
+       "one single scene: the young student standing calm at the top of the shrine steps, the ends of her long silver-grey hair "
        "unravelling into rose and teal ribbons of light that rise far above her head, a thin halo of floating glass "
        "petals behind her",
        level_paths=[path("devotion", "Trial of Devotion", "hinako_devotion", 3, "hinako_4", "Receive 3 Devotions."),
@@ -143,7 +143,7 @@ B.form("hinako_4", "Hinako, Skyborne", 3, 9, 9, [GS, "quick_attack", "overwhelm"
        [rs(grant("self", "barrier", duration="round"), grant("self", "spellshield", duration="round")),
         re_(ctr("hinako_vigil")),
         ab("on_strike", ctr("hinako_zenith"), cond=cmp({"stat": "power", "of": "self"}, ">=", 12))],
-       "one single scene: the young student floating above the shrine roof in her academy uniform, her dark plum hair "
+       "one single scene: the young student floating above the shrine roof in her academy uniform, her silver-grey hair "
        "rising into a column of rose, teal and indigo aurora mist threaded with streaks of silver starlight and tiny stars, a full ring of orbiting stone petals as her "
        "halo, the town lights far below",
        level_paths=[path("vigil", "Trial of the Vigil", "hinako_vigil", 1, "hinako_5", "Be on the board at a Round End."),
@@ -154,7 +154,7 @@ B.form("hinako_5", "Hinako, Goddess of the Open Sky", 3, 12, 12, [GS, "quick_att
        [rs(grant("self", "barrier", duration="round"), gift_self(), gift_self(), gift_self(),
            when(gift_self(), HEAVEN), when(gift_self(), HEAVEN)),
         re_(ctr("hinako_worship"), when(ctr("hinako_worship"), HEAVEN), WORSHIP_WIN)],
-       "one single scene: a serene young goddess who was once an academy student, floating in an open sky at dawn, her hair "
+       "one single scene: a serene young goddess who was once an academy student, floating in an open sky at dawn, her silver-grey hair "
        "become a vast crown of rose, teal and indigo aurora light streaked with bright silver starlight, pouring upward into the heavens like "
        "a waterfall in reverse, her skin faintly see-through like stained glass, three slow halos of stone petals "
        "turning behind her, the academy tiny far below")

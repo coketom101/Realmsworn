@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Clean Water III",
+          "name": "3 Stars: River Blessing",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "base:star_maren_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -292,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Homeward III",
+          "name": "3 Stars: Ebb and Return",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -308,8 +307,7 @@
             "powers": [
               "base:star_anselm_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sinking Hymn III",
+          "name": "3 Stars: Crushing Depths",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "base:star_oswin_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

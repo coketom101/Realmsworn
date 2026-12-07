@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Stone III",
+          "name": "3 Stars: Foundations",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "base:star_hollis_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -286,7 +285,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Kindling III",
+          "name": "3 Stars: Paper Storm",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -302,8 +301,7 @@
             "powers": [
               "base:star_vesna_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -506,7 +504,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Polished Lens",
+          "name": "2 Stars: Prism Bloom",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -526,7 +524,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Facets III",
+          "name": "3 Stars: Splinter",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -542,8 +540,7 @@
             "powers": [
               "base:star_caius_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -766,7 +763,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Burrow Call III",
+          "name": "3 Stars: Warren Wardens",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -782,8 +779,7 @@
             "powers": [
               "base:star_tibbet_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

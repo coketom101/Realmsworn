@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Old Debts III",
+          "name": "3 Stars: Collateral",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "base:star_aldous_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fog Shepherd III",
+          "name": "3 Stars: Night Terrors",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "base:star_mordaunt_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Treasure Sense III",
+          "name": "3 Stars: Hoarder's Scales",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "base:star_corra_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -781,7 +778,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Thread III",
+          "name": "3 Stars: Patchwork",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -797,8 +794,7 @@
             "powers": [
               "base:star_liesl_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

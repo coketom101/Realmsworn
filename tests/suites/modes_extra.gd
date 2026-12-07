@@ -106,7 +106,7 @@ func test_constellation_trials_fix_level_and_stars():
 	check(not own["powers"].has("base:star_veyra_6"), "a new profile has no stars")
 	var full = prog.start_bonuses(champ, {"level": 30, "stars": 6, "bonus_nodes": true})
 	check(full["powers"].has("base:star_veyra_6") and full["powers"].has("base:star_veyra_3"), "all six stars: " + str(full["powers"]))
-	check(not full["powers"].has("base:star_veyra_1"), "the 3-star power replaces the 1-star one")
+	check(full["powers"].has("base:star_veyra_1"), "the 3-star power stands beside the 1-star one")
 	check(full["max_nexus"] > own["max_nexus"], "levels add Nexus: %d vs %d" % [full["max_nexus"], own["max_nexus"]])
 	var no_bonus = prog.start_bonuses(champ, {"level": 30, "stars": 6, "bonus_nodes": false})
 	check(full["powers"].size() > no_bonus["powers"].size() and no_bonus["support_items"].is_empty(), "bonus stars only when asked")

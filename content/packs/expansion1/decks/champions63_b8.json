@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_thyra",
+      "name": "Tomb-Singer (starter)",
+      "champion": "expansion1:thyra",
+      "format": "starter",
+      "cards": {
+        "expansion1:thyra": 2,
+        "expansion1:glacier_hymn": 2,
+        "expansion1:glacier_sleeper": 2,
+        "expansion1:rimelocked_mammoth": 2,
+        "expansion1:icelocked_jarl": 2,
+        "expansion1:thaw_song": 2,
+        "expansion1:hoarfrost_lance": 2,
+        "expansion1:avalanche_hymn": 2,
+        "expansion1:deep_ice_chorister": 2,
+        "expansion1:rimeheart_apprentice": 2
+      }
+    }
+  ]
+}

@@ -3311,3 +3311,17 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
+## Thyra Glasswinter, the ice witch (2026-12-07, thread "Build an original ice-witch champion")
+Thomas asked for a champion in the playstyle of Frostbite control, cheap frozen giants, a colossus and a deck attack that
+wins (inspired by a LoR champion; every card, number, name and picture is our own, no flat copy of any card effect).
+- Expansion 1, Frostmere, tools/champions63/b8_thyra.py (the usual champions63 kit: 3 forms, champion spell Glacier
+  Hymn, 20-card deck, 8 support cards, 2 general cards, stars, signature item, relic Meltwater Phial, both Marks,
+  Sleeper's Cradle item, Journey story). Build with tools/champions63/run_chain.sh.
+- Sleepers: units with Immobile and the stacking pack keyword Thaw (1 melts each Round Start); at the last one they
+  transform into a giant (Glacier Sleeper 2 mana -> 8|8). Melt removes Thaw (Thyra: on every Frostbite). Melted Thaw is
+  Meltwater. Thyra levels when 2 Sleepers wake and raises Hrimgard (Thaw 6) on the board; Hrimgard wakes as a 12|12
+  Overwhelm that buries 1 card from the bottom of the enemy deck per Meltwater, never below 3, and 1 more each Round
+  Start. That levels Thyra to her final form; with both on the board, Round End with 3 or fewer enemy deck cards wins.
+- Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
+  Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
+  /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.

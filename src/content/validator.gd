@@ -170,7 +170,7 @@ func validate(kind, entry, extra = {}) -> Array:
 # ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}),
 # board_fx (the look a unit with it shows on the board, src/ui/keyword_fx.gd); abilities_before {rules, abilities}:
 # the abilities it had before that rules version (Combat.keyword_abilities replays older battles with them).
-const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth", "abilities_before", "recur"]
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth", "abilities_before", "recur", "loss_counter"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)

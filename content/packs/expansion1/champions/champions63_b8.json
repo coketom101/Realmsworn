@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_thyra",
+      "name": "Thyra Glasswinter",
+      "card": "expansion1:thyra",
+      "region": "Frostmere",
+      "homeland": "the Hollow Glacier",
+      "description": "Thyra sings to the giants asleep inside the glaciers, and the ice listens. It keeps everything it swallows, and when she asks, it gives the giants back.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "alt_win"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_thyra",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_meltwater_phial",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:tomb_ice_matron",
+        "expansion1:frost_shatter"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glacier_sleeper",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Glacier Sleepers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:hollow_glacier"
+            ]
+          },
+          "text": "Add a The Hollow Glacier to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:thaw_song",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Thaw Songs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_meltwater_phial"
+            ]
+          },
+          "text": "Unlock the Meltwater Phial relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:deep_ice_chorister",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Choristers of the Deep Ice start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:thyra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:avalanche_hymn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Avalanche Hymns start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:icelocked_jarl",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ice-Locked Jarls start with Padded Vest (+0|+3)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "expansion1:hollow_glacier",
+        "expansion1:icebound_troll",
+        "expansion1:call_of_the_deep_ice",
+        "expansion1:the_long_burial"
+      ]
+    }
+  ]
+}

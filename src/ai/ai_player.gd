@@ -1304,7 +1304,7 @@ func _score_op(c, p, e, target, depth, source):
 			var n = _amount(c, p, e, target)
 			if e.get("side", "enemy") == "enemy":
 				var left = c.players[1 - p]["deck"].size()
-				n = min(n, left)
+				n = min(n, max(0, left - Effects.value(c, e.get("leave", 0), {"player": p, "source": -1})))
 				var mv = 0.5 * n + (3.0 if left <= n + 3 else 0.0)
 				# A deck that will run dry before the game is likely over (from both damage clocks) loses the enemy
 				# the game; its own cards that read the enemy deck (deck-out wins) make every card count.

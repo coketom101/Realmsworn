@@ -2947,6 +2947,18 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:thaw": {
+   "v": "pluck",
+   "root": 83,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "fated": {
    "v": "choir",
    "root": 58,
@@ -5398,6 +5410,15 @@
     27
    ]
   },
+  "expansion1:thyra": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    0,
+    5,
+    12
+   ]
+  },
   "expansion1:corwen": {
    "theme": "iron dominion",
    "notes": [
@@ -5925,6 +5946,8 @@
   "expansion1:tessaly_3": "expansion1:tessaly",
   "expansion1:tharald_2": "expansion1:tharald",
   "expansion1:tharald_3": "expansion1:tharald",
+  "expansion1:thyra_2": "expansion1:thyra",
+  "expansion1:thyra_3": "expansion1:thyra",
   "expansion1:ulfra_2": "expansion1:ulfra",
   "expansion1:ulfra_3": "expansion1:ulfra",
   "expansion1:ulla_2": "expansion1:ulla",

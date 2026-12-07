@@ -561,12 +561,17 @@ static func run(c, effect, ctx, depth = 0):
 			c.add_keyword_rule(p, "%s.%s" % [effect["keyword"], effect["rule"]], amount, effect.get("on", "allies"))
 		"mill":
 			# Removes cards from the top of a deck. An empty deck loses at its next draw.
+			# bottom: true buries cards from the bottom of the deck instead (Bury); leave: never takes the deck below that.
 			var side = 1 - p if effect.get("side", "enemy") == "enemy" else p
+			var bottom = effect.get("bottom", false)
+			var leave = max(0, value(c, effect.get("leave", 0), ctx))
 			for i in range(amount):
-				if c.players[side]["deck"].is_empty():
+				if c.players[side]["deck"].size() <= leave or c.players[side]["deck"].is_empty():
 					break
-				var milled = c.players[side]["deck"].pop_front()
-				c.fx.append({"t": "cards", "how": "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				var milled = c.players[side]["deck"].pop_back() if bottom else c.players[side]["deck"].pop_front()
+				c.fx.append({"t": "cards", "how": "bury" if bottom else "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				if bottom:
+					c._count(p, "cards_buried", 1)
 				# wash_up (Flotsam): a milled unit washes up on your side as an Ephemeral copy (counter washed_up).
 				if effect.get("wash_up", false) and c.db.materialize(milled) and c.card(milled)["type"] == "unit":
 					if c.summon_copy(p, milled, true, "") != null:

@@ -1,0 +1,1201 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:thyra",
+      "name": "Thyra Glasswinter",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "text": "When you Frostbite an enemy: Melt 1. Level up: 2 of your Sleepers wake.",
+      "level_up": {
+        "counter": "sleepers_woken",
+        "at_least": 2,
+        "into": "expansion1:thyra_2"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:thyra_2",
+      "name": "Thyra, Glacier-Caller",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:hrimgard"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "text": "When I level up: Raise Hrimgard on your board. Round Start: Frostbite the strongest enemy. When you Frostbite an enemy: Melt 1. Level up: Hrimgard wakes.",
+      "level_up": {
+        "counter": "colossus_woken",
+        "at_least": 1,
+        "into": "expansion1:thyra_3"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:thyra_3",
+      "name": "Thyra, Voice of the Deep Ice",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite the 2 strongest enemies. When you Frostbite an enemy: Melt 1. With me here, an awake Hrimgard wins if the enemy deck has 3 or fewer cards.",
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hrimgard",
+      "name": "Hrimgard, Asleep in the Glacier",
+      "type": "unit",
+      "cost": 8,
+      "power": 0,
+      "health": 10,
+      "keywords": [
+        "immobile",
+        "tough",
+        "expansion1:thaw"
+      ],
+      "stacks": {
+        "expansion1:thaw": 6
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "colossus_woken",
+              "amount": 1
+            },
+            {
+              "op": "mill",
+              "amount": {
+                "counter": "meltwater"
+              },
+              "side": "enemy",
+              "bottom": true,
+              "leave": 3
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "expansion1:hrimgard_awake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "expansion1:thaw"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I wake: Bury 1 card from the bottom of the enemy deck per Meltwater, never below 3 cards. Then I become Hrimgard, the Glacier Colossus.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hrimgard_awake",
+      "name": "Hrimgard, the Glacier Colossus",
+      "type": "unit",
+      "cost": 8,
+      "power": 12,
+      "health": 12,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "bottom": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The glacier closed over them"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:thyra_3"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Bury the bottom card of the enemy deck. Round End: If Thyra's final form is here and the enemy deck has 3 or fewer cards, you win.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_sleeper",
+      "name": "Glacier Sleeper",
+      "type": "unit",
+      "cost": 2,
+      "power": 0,
+      "health": 4,
+      "keywords": [
+        "immobile",
+        "expansion1:thaw"
+      ],
+      "stacks": {
+        "expansion1:thaw": 3
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sleepers_woken",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "expansion1:risen_ice_giant"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "expansion1:thaw"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I wake, I become a Risen Ice Giant.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:risen_ice_giant",
+      "name": "Risen Ice Giant",
+      "type": "unit",
+      "cost": 2,
+      "power": 8,
+      "health": 8,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rimelocked_mammoth",
+      "name": "Rime-Locked Mammoth",
+      "type": "unit",
+      "cost": 1,
+      "power": 0,
+      "health": 3,
+      "keywords": [
+        "immobile",
+        "expansion1:thaw"
+      ],
+      "stacks": {
+        "expansion1:thaw": 2
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sleepers_woken",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "expansion1:woken_mammoth"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "expansion1:thaw"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I wake, I become a Woken Mammoth.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:woken_mammoth",
+      "name": "Woken Mammoth",
+      "type": "unit",
+      "cost": 1,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:icelocked_jarl",
+      "name": "Ice-Locked Jarl",
+      "type": "unit",
+      "cost": 4,
+      "power": 0,
+      "health": 6,
+      "keywords": [
+        "immobile",
+        "expansion1:thaw"
+      ],
+      "stacks": {
+        "expansion1:thaw": 3
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "sleepers_woken",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "expansion1:jarl_of_the_old_ice"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "expansion1:thaw"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I wake: Frostbite all enemies. Then I become Jarl of the Old Ice.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:jarl_of_the_old_ice",
+      "name": "Jarl of the Old Ice",
+      "type": "unit",
+      "cost": 4,
+      "power": 9,
+      "health": 7,
+      "keywords": [
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:icebound_troll",
+      "name": "Ice-Bound Troll",
+      "type": "unit",
+      "cost": 3,
+      "power": 0,
+      "health": 5,
+      "keywords": [
+        "immobile",
+        "expansion1:thaw"
+      ],
+      "stacks": {
+        "expansion1:thaw": 3
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sleepers_woken",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "expansion1:thawed_troll"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "expansion1:thaw"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I wake, I become a Thawed Troll.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:thawed_troll",
+      "name": "Thawed Troll",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "regeneration"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:thaw_song",
+      "name": "Thaw Song",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -1,
+          "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Melt 1. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hoarfrost_lance",
+      "name": "Hoarfrost Lance",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "text": "Deal 2 to an enemy and Frostbite it.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:avalanche_hymn",
+      "name": "Avalanche Hymn",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "all_enemies"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -1,
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Frostbite all enemies. Melt 1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:deep_ice_chorister",
+      "name": "Chorister of the Deep Ice",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the strongest enemy and Melt 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hollow_glacier",
+      "name": "The Hollow Glacier",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "bottom": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Melt 1. Round End: Bury 1 card from the bottom of the enemy deck.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:call_of_the_deep_ice",
+      "name": "Call of the Deep Ice",
+      "type": "spell",
+      "cost": 7,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:hrimgard"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -2,
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Raise Hrimgard on your board. Melt 2.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:the_long_burial",
+      "name": "The Long Burial",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": {
+            "div": [
+              {
+                "counter": "meltwater"
+              },
+              2
+            ]
+          },
+          "side": "enemy",
+          "bottom": true,
+          "leave": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Bury 1 card from the bottom of the enemy deck for every 2 Meltwater, leaving at least 3. Draw 1.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_hymn",
+      "name": "Glacier Hymn",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -2,
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Frostbite an enemy. Melt 2.",
+      "champion_spell_of": "expansion1:thyra",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rimeheart_apprentice",
+      "name": "Rimeheart Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Melt 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:cold_patience",
+      "name": "Cold Patience",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -1,
+          "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Melt 1. Grant your allies with Thaw +0|+2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_hound",
+      "name": "Glacier Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "random_enemy"
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite a random enemy and Melt 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snowbound_ogre",
+      "name": "Snowbound Ogre",
+      "type": "unit",
+      "cost": 2,
+      "power": 0,
+      "health": 4,
+      "keywords": [
+        "immobile",
+        "expansion1:thaw"
+      ],
+      "stacks": {
+        "expansion1:thaw": 2
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sleepers_woken",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "expansion1:woken_ogre"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "expansion1:thaw"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I wake, I become a Woken Ogre.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:woken_ogre",
+      "name": "Woken Ogre",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 5,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:buried_in_snow",
+      "name": "Buried in Snow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 3,
+          "side": "enemy",
+          "bottom": true
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -1,
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Bury 3 cards from the bottom of the enemy deck. Melt 1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tomb_ice_matron",
+      "name": "Tomb-Ice Matron",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies",
+              "max_power": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite all enemies with 3 or less Power.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sleepers_shrine",
+      "name": "Sleepers' Shrine",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:thaw"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:thaw"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you summon an ally with Thaw: Melt 1 and draw 1 (draw once a round).",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frost_shatter",
+      "name": "Frost Shatter",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:thaw",
+          "amount": -1,
+          "with_keyword": "expansion1:thaw"
+        }
+      ],
+      "text": "Deal 3 to an enemy and Frostbite it. Melt 1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_thyra",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_pilgrim",
+      "name": "Glacier Pilgrim",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest other ally +0|+2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:biting_frost",
+      "name": "Biting Frost",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen2",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite an enemy. Grant an ally +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    }
+  ]
+}

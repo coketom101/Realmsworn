@@ -39,6 +39,7 @@ const TRIGGERS = {
 	"nexus_damaged": "When your Nexus takes damage", "nexus_overheals": "When you heal your Nexus past full",
 	"you_invert": "When you Invert a unit (swap its Power and Health; that unit)",
 	"ally_recurs": "When an ally Recurs (comes back into play from the top of your deck; that unit)",
+	"on_stacks_gone": "When my last stack of a keyword is gone (a Sleeper's last Thaw melts)",
 }
 
 const TARGETS = {
@@ -122,7 +123,7 @@ const OPS = {
 	"create": {"params": {"card": "card", "count": "value", "fleeting": "bool"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
-	"mill": {"params": {"amount": "value", "side": "side", "wash_up": "bool"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
+	"mill": {"params": {"amount": "value", "side": "side", "wash_up": "bool", "bottom": "bool", "leave": "value"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
 	"keyword_rule": {"params": {"keyword": "rule_keyword", "rule": "string", "amount": "value", "on": "rule_side"}, "required": ["keyword", "rule", "amount"], "text": "{on}: {keyword} {rule} +{amount} for the rest of the battle"},
 	"rally": {"params": {}, "required": [], "text": "Rally"},
 	"share_keywords": {"params": {"target": "target", "with_subtype": "subtype", "with_keyword": "keyword"}, "required": ["target"], "text": "{target} share their keywords: each gets every keyword any of them has"},

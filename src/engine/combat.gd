@@ -282,11 +282,20 @@ func add_stacks(u, kw, n):
 		u["stacks"] = {}
 	if n > 0:
 		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
-	var v = max(0, int(u["stacks"].get(kw, 0)) + n)
+	var before = int(u["stacks"].get(kw, 0))
+	var v = max(0, before + n)
 	if v == 0:
 		u["stacks"].erase(kw)
 	else:
 		u["stacks"][kw] = v
+	if v < before:
+		# keywords.json "loss_counter": every stack lost counts for the unit's owner (Thaw melting adds Meltwater).
+		var kd = db.keywords.get(kw)
+		if kd != null and kd.get("loss_counter", "") != "":
+			_count(u["owner"], str(kd["loss_counter"]), before - v)
+		# The unit's last stack of a keyword is gone (a Sleeper's last Thaw melts and it wakes).
+		if v == 0:
+			_queue_unit(u, "on_stacks_gone", {"keyword": kw})
 	if n > 0:
 		_count(u["owner"], "stacks_added", n)
 		_broadcast(u["owner"], "ally_gains_stacks", {"event_unit": u["uid"]})

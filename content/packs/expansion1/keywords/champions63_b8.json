@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:thaw",
+      "name": "Thaw",
+      "text": "Round Start: 1 Thaw melts. When the last one melts, I wake.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "expansion1:thaw",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": -0.4,
+      "board_fx": "mist",
+      "loss_counter": "meltwater"
+    }
+  ]
+}

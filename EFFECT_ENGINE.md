@@ -328,6 +328,14 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   - Op `mill` takes `wash_up: true`: each milled unit is summoned on your side as an Ephemeral copy (Flotsam).
     Counter `washed_up`. card_curve values it at 1.6 per card; `side` defaults to "enemy" in the engine, but write it
     out, because card_curve reads a mill without `side: enemy` as milling yourself.
+- Thyra (2026-12-07, tools/champions63/b8_thyra.py, tests/suites/thyra_thaw.gd):
+  - Trigger `on_stacks_gone` (ctx `keyword`): a unit's last stack of a keyword is gone (Combat.add_stacks). A Sleeper's
+    wake ability uses it with the condition `{"stacks": "expansion1:thaw"} <= 0`, so losing another keyword's last stack
+    never wakes it, then transforms itself into its giant.
+  - keywords.json `loss_counter`: every stack of that keyword a unit loses adds to its owner's counter (Thaw ->
+    `meltwater`). Melt = `add_stacks` with a negative amount on `all_allies` `with_keyword` Thaw.
+  - Op `mill` takes `bottom: true` (Bury: cards leave from the bottom of the deck, fx "cards" how "bury", counter
+    `cards_buried`) and `leave` (a value: never takes the deck below that many cards; the AI counts only what goes).
   - Storm needs no op: a Storm spell's effects are followed by `repeat {times: min(spells_cast_round, 3)}` of the
     same effects (the spell's own cast is counted after its effects, so spells_cast_round is the other spells).
 

@@ -1340,9 +1340,13 @@ func power_face(id):
 func _on_reward(i):
 	if i >= 0:
 		ui.sfx("reward")
+	# the chosen reward lifts off the page and flies into your run (RewardFeel.take_away/fly_home)
+	var picked = RewardFeel.take_away(ui, _reward_faces[i]) if i >= 0 and i < _reward_faces.size() else null
 	run().choose_reward(i)
 	ui.save_run()
 	ui.show_run()
+	if picked != null:
+		RewardFeel.fly_home(ui, picked)
 
 # An upgrade offer: one framed group per card with each upgraded version side by side; clicking a version takes it.
 # Returns the first version's card (the reward reveal flips it).

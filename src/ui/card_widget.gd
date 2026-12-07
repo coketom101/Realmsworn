@@ -95,6 +95,8 @@ var _tilt_at = Vector2(0.5, 0.5)    # the pointer on the card, 0..1
 var _tilt_now = Vector2(0.5, 0.5)   # where the tilt has got to (it follows the pointer smoothly)
 var _tilt_shadow = null
 
+const TILT_MIN_W = 110.0   # cards narrower than this (deck rows, small lists) keep the plain hover
+
 func _tilt_begin():
 	if UITheme.reduced_motion or info.get("back", false):
 		return
@@ -416,6 +418,14 @@ func _hover(on):
 	if not motion:
 		scale = Vector2(1.07, 1.07) if on else Vector2.ONE
 		return
+	# big cards anywhere (rewards, the library, choices) grow from their middle and get the hand card's 3D feel:
+	# picture parallax, foil following the pointer and a soft shadow (they do not lean: nothing holds them up)
+	if not compact and not tile and size.x >= TILT_MIN_W:
+		pivot_offset = size / 2
+		if on:
+			_tilt_begin()
+		else:
+			_tilt_end()
 	var t = create_tween()
 	t.tween_property(self, "scale", Vector2(1.07, 1.07) if on else Vector2.ONE, 0.09)
 

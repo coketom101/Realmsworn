@@ -115,7 +115,7 @@ static func plan(before, after, events, level):
 	var cast_t = 0.0
 	for e in events:
 		if e.get("t") == "cast":
-			out.append({"anim": "cast", "at": cast_t, "card": e["card"], "side": e["p"]})
+			out.append({"anim": "cast", "at": cast_t, "card": e["card"], "side": e["p"], "full": full})
 			cast_t += CAST_GAP if full else 0.25
 	# effects of a spell land once its card has been seen
 	var after_cast = 0.3 if cast_t > 0.0 else 0.0
@@ -397,7 +397,7 @@ const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"])))))))
+		end = max(end, float(s["at"]) + ((0.72 + RELEASE if s.get("full", false) else 1.0) if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"])))))))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
@@ -732,7 +732,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						if not origin_used and s["side"] == 0 and origin.get("card", "") == s["card"] and origin.has("rect"):
 							origin_used = true
 							start = origin["rect"]
-						_show_cast(layer, c, s["side"], at, center, start)
+						_show_cast(layer, c, s["side"], at, center, start, s.get("full", false))
 						# card weight: a dear spell is shown bigger, the table darkens under it and the big ones shake it
 						var wt = Weight.tier(int(c.info.get("cost", 0)) if "info" in c and typeof(c.info) == TYPE_DICTIONARY else 0)
 						if wt >= 2:
@@ -1121,7 +1121,7 @@ static func _thrown(layer, ghost, rect, at, uid):
 	t.tween_property(ghost, "modulate", Color(1.0, 0.8, 0.8, 0.0), THROWN_TIME * 0.45).set_delay(0.06 + THROWN_TIME * 0.55)
 	t.chain().tween_callback(ghost.queue_free)
 
-static func _show_cast(layer, card, side, at, center, start = Rect2()):
+static func _show_cast(layer, card, side, at, center, start = Rect2(), level_full = true):
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(card)
 	if center == Vector2.ZERO:
@@ -1142,8 +1142,30 @@ static func _show_cast(layer, card, side, at, center, start = Rect2()):
 	t.tween_property(card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(at)
 	t.tween_property(card, "modulate:a", 1.0, 0.16).set_delay(at)
 	t.chain().tween_interval(0.5)
-	t.chain().tween_property(card, "modulate:a", 0.0, 0.25)
-	t.chain().tween_callback(card.queue_free)
+	if level_full:
+		# released (astralab): the spell swells out of its card, brightening as it goes, and is gone
+		t.chain().tween_callback(func(): _release(layer, card))
+	else:
+		t.chain().tween_property(card, "modulate:a", 0.0, 0.25)
+		t.chain().tween_callback(card.queue_free)
+
+const RELEASE = 0.65   # a cast spell's card swelling away once it has been seen (astralab: 1 -> 1.35 -> 1.8)
+
+static func _release(layer, card):
+	if not is_instance_valid(card):
+		return
+	var s0 = card.scale.x
+	var r = _tween(card)
+	r.tween_method(func(k):
+		if not is_instance_valid(card):
+			return
+		var grow = lerp(1.0, 1.35, min(1.0, k / 0.4)) if k < 0.4 else lerp(1.35, 1.8, (k - 0.4) / 0.6)
+		card.scale = Vector2.ONE * s0 * grow
+		var lit = 1.0 + 0.7 * sin(PI * min(1.0, k * 1.4))
+		card.modulate = Color(lit, lit * 0.97, lit * 0.9, 1.0 - k * k), 0.0, 1.0, RELEASE)
+	r.tween_callback(card.queue_free)
+	if flashes and is_instance_valid(layer):
+		_burst(layer, card.get_global_rect().get_center(), Color(0.85, 0.9, 1.0), 0.05, 2.2, 0.5)
 
 # An enemy's played card shown big in the middle: it turns face up (the width opening from its edge), is held a
 # moment to be read, then shrinks away into its place on the table (goal: the unit's widget, when there is one).

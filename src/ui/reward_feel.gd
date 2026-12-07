@@ -24,6 +24,71 @@ static func grow(kind, count, room: Vector2, base: Vector2) -> float:
 	var by_w = (room.x - GAP * (count - 1)) / (base.x * count)
 	return clamp(snappedf(min(by_h, by_w) - 0.005, 0.01), 1.0, GROW_MAX)
 
+# Taking a reward (PoC and astralab both send the chosen card off to your deck): the chosen card or medallion is
+# lifted off the reward page before the page goes, so it lives on while the next page comes in, then it pops, flies
+# to the run drawer's button (or off the bottom of the screen) shrinking and fading, and is freed. Full effects only.
+const TAKE_POP = 0.14
+const TAKE_FLY = 0.48
+
+static func take_away(ui, w) -> Variant:
+	if not is_instance_valid(w) or not w.is_inside_tree() or not is_instance_valid(ui) or not ui.is_inside_tree():
+		return null
+	if ui.has_method("effects_level") and ui.effects_level() != "full":
+		return null
+	if UITheme.reduced_motion:
+		return null
+	if ui.has_method("_hide_inspect"):
+		ui._hide_inspect()
+	if w.has_method("stop_lift"):
+		w.stop_lift()   # a hand-style hover lift would tween it back to its old place on the page
+	if "lift_home" in w:
+		w.lift_home = null
+	var at = w.global_position
+	w.get_parent().remove_child(w)
+	ui.add_child(w)
+	w.global_position = at
+	w.z_index = 60
+	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if w is BaseButton:
+		w.disabled = true
+	return w
+
+static func fly_home(ui, w):
+	if not is_instance_valid(w):
+		return
+	w.pivot_offset = w.size / 2
+	var t = w.create_tween()
+	t.tween_property(w, "scale", Vector2.ONE * 1.1, TAKE_POP).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(w, "modulate", Color(1.5, 1.4, 1.15), TAKE_POP)
+	# the next page has been laid out by the time the pop ends: aim at its DECK & POWERS button then
+	t.tween_callback(func(): _fly(ui, w))
+
+static func home_point(ui) -> Vector2:
+	var to = Vector2(ui.size.x / 2, ui.size.y + 200.0)
+	var page = ui.get("screen_root")
+	var drawer = page.find_child("RunPanelToggle", true, false) if page != null and is_instance_valid(page) else null
+	if drawer is Control and drawer.is_visible_in_tree() and drawer.size.x > 0:
+		to = drawer.get_global_rect().get_center()
+	return to
+
+static func _fly(ui, w):
+	if not is_instance_valid(w) or not is_instance_valid(ui):
+		return
+	var from = w.global_position
+	var goal = home_point(ui) - w.size / 2
+	var t = w.create_tween()
+	t.tween_method(func(k):
+		if not is_instance_valid(w):
+			return
+		var e = k * k * (3.0 - 2.0 * k)
+		var arc = Vector2(0, -90.0 * sin(PI * k))
+		w.global_position = from.lerp(goal, e) + arc
+		w.scale = Vector2.ONE * lerp(1.1, 0.14, e)
+		w.rotation_degrees = 14.0 * e
+		var lit = lerp(1.5, 1.0, min(1.0, k * 2.0))
+		w.modulate = Color(lit, lit * 0.95, lit * 0.8, 1.0 - pow(k, 4)), 0.0, 1.0, TAKE_FLY)
+	t.tween_callback(w.queue_free)
+
 # A power or relic to choose: a round picture in a ring of its rarity colour, its name, rarity and words below.
 class PowerMedallion extends Button:
 	var title = ""

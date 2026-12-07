@@ -184,10 +184,19 @@ static func build():
 	t.set_stylebox("hover_pressed", "Button", box(CHOSEN_FILL, GOLD_BRIGHT, 1, 5))
 	t.set_stylebox("disabled", "Button", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246"), 1, 5))
 	t.set_stylebox("panel", "PanelContainer", panel_box())
-	t.set_stylebox("normal", "OptionButton", box(FIELD_FILL, Color(0.80, 0.82, 0.92, 0.55), 1, 4))
-	t.set_stylebox("hover", "OptionButton", box(Color("#0d1434"), GOLD, 1, 4))
-	t.set_stylebox("pressed", "OptionButton", box(Color("#0d1434"), GOLD, 1, 4))
-	t.set_stylebox("disabled", "OptionButton", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246")))
+	# Drop-downs (astralab's select): a pale rim on a navy fill, room on the left, a gold chevron on the right.
+	t.set_stylebox("normal", "OptionButton", select_box(Color(0.85, 0.87, 0.95, 0.72)))
+	t.set_stylebox("hover", "OptionButton", select_box(GOLD, Color("#18204e")))
+	t.set_stylebox("pressed", "OptionButton", select_box(GOLD, Color("#18204e")))
+	t.set_stylebox("hover_pressed", "OptionButton", select_box(GOLD_BRIGHT, Color("#18204e")))
+	t.set_stylebox("disabled", "OptionButton", select_box(Color("#1a2246"), Color(0.03, 0.05, 0.14, 0.7)))
+	t.set_icon("arrow", "OptionButton", chevron_icon(GOLD))
+	t.set_constant("arrow_margin", "OptionButton", 12)
+	# Number fields: the same chevrons, up and down (Godot 4.3+ SpinBox icons).
+	for st in ["", "_hover", "_pressed", "_disabled"]:
+		var col = Color(GOLD, 0.35) if st == "_disabled" else (GOLD_BRIGHT if st != "" else GOLD)
+		t.set_icon("up" + st, "SpinBox", chevron_icon(col, true))
+		t.set_icon("down" + st, "SpinBox", chevron_icon(col))
 	t.set_color("font_disabled_color", "OptionButton", Color("#4f5878"))
 	var popup = box(Color("#0a1230"), LINE_BRIGHT, 1, 6)
 	popup.shadow_color = Color(0, 0, 0, 0.5)
@@ -206,11 +215,12 @@ static func build():
 		t.set_color("selection_color", cls, Color(GOLD, 0.3))
 	t.set_stylebox("panel", "TooltipPanel", box(Color("#0a1230"), GOLD_DIM, 1, 6))
 	t.set_color("font_color", "TooltipLabel", TEXT)
+	# Scroll bars: astralab's slim rails (about 8 px; 12 on touch screens, where fingers drag the list itself).
 	for cls in ["VScrollBar", "HScrollBar"]:
-		t.set_stylebox("scroll", cls, box(Color(0, 0, 0, 0.15), Color(0, 0, 0, 0), 0, 3))
-		t.set_stylebox("grabber", cls, box(Color("#2a3770"), Color(0, 0, 0, 0), 0, 3))
-		t.set_stylebox("grabber_highlight", cls, box(GOLD_DIM, Color(0, 0, 0, 0), 0, 3))
-		t.set_stylebox("grabber_pressed", cls, box(GOLD, Color(0, 0, 0, 0), 0, 3))
+		t.set_stylebox("scroll", cls, rail_box(Color(0, 0, 0, 0.18), cls == "VScrollBar"))
+		t.set_stylebox("grabber", cls, rail_box(Color("#3a4a8c"), cls == "VScrollBar"))
+		t.set_stylebox("grabber_highlight", cls, rail_box(GOLD_DIM, cls == "VScrollBar"))
+		t.set_stylebox("grabber_pressed", cls, rail_box(GOLD, cls == "VScrollBar"))
 	t.set_stylebox("background", "ProgressBar", box(Color("#060c24"), LINE, 1, 4))
 	t.set_stylebox("fill", "ProgressBar", box(GOLD, GOLD, 0, 4))
 	t.set_color("font_color", "ProgressBar", TEXT)
@@ -234,6 +244,59 @@ static func build():
 	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		t.set_stylebox(st, "CheckButton", StyleBoxEmpty.new())
 	return t
+
+const RAIL = 4        # half a scroll bar's width (PC)
+const RAIL_TOUCH = 6
+static func rail_box(fill: Color, vertical: bool) -> StyleBoxFlat:
+	var s = box(fill, Color(0, 0, 0, 0), 0, 4)
+	var half = RAIL_TOUCH if touch else RAIL
+	if vertical:
+		s.content_margin_left = half
+		s.content_margin_right = half
+		s.content_margin_top = 0
+		s.content_margin_bottom = 0
+	else:
+		s.content_margin_top = half
+		s.content_margin_bottom = half
+		s.content_margin_left = 0
+		s.content_margin_right = 0
+	return s
+
+# A drop-down's box: SELECT_FILL inside a 1 px rim, with room for the text and the chevron.
+const SELECT_FILL = Color("#121a44")
+static func select_box(rim: Color, fill: Color = SELECT_FILL) -> StyleBoxFlat:
+	var s = box(fill, rim, 1, 4)
+	s.content_margin_left = 14
+	s.content_margin_right = 10
+	s.content_margin_top = 7
+	s.content_margin_bottom = 7
+	return s
+
+# A 12 x 8 chevron pointing down (drawn at 4x, then shrunk for soft edges): the drop-down arrow.
+static func chevron_icon(color: Color, up = false) -> ImageTexture:
+	var k = 4
+	var w = 12
+	var h = 8
+	var img = Image.create(w * k, h * k, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var a = Vector2(1.5, 2.0) * k
+	var m = Vector2(6.0, 6.2) * k
+	var b = Vector2(10.5, 2.0) * k
+	var half = 0.95 * k
+	for y in range(h * k):
+		for x in range(w * k):
+			var p = Vector2(x + 0.5, y + 0.5)
+			if min(_seg_dist(p, a, m), _seg_dist(p, m, b)) <= half:
+				img.set_pixel(x, y, color)
+	if up:
+		img.flip_y()
+	img.resize(w, h, Image.INTERPOLATE_BILINEAR)
+	return ImageTexture.create_from_image(img)
+
+static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab = b - a
+	var t = clamp((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+	return p.distance_to(a + ab * t)
 
 # A 36 x 20 switch drawn in code: a rounded track and a round knob (right and gold when on).
 static func switch_icon(on, enabled = true) -> ImageTexture:

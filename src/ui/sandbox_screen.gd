@@ -110,12 +110,126 @@ func _profile_tab(page):
 	ui._add_button(row, "Champions", func(): ui.menus.show_champions())
 	ui._add_button(row, "Adventures", func(): ui.menus.show_adventures())
 
+# Realmsworn 2.0 (astralab's sandbox): a GAME panel on top (start from, mode, who attacks first, unshuffled decks,
+# seed, PLAY), one panel per side (deck, numbers, and BOARD / HAND zones that show their cards), and a card picker
+# on the right. Click a zone to aim the picker at it, click a card in the picker to add it there, click a card in
+# a zone to take it out.
+const PICK_MAX = 48                 # cards shown in the picker at once (search or filter to find the rest)
+const PICK_CARD = Vector2(90, 126)
+const ZONE_CARD = Vector2(62, 86)
+const PICKER_W = 356
+const LIMITS = {"hand": 10, "board": 6}
+const ZONE_WORDS = {"board": "Board", "hand": "Hand"}
+var target = ["player", "board"]   # where a picked card goes: side, zone
+var find_text = ""
+var find_costs = []
+
+# The cards the picker offers for the current target: board zones take units and landmarks only.
+func pick_ids() -> Array:
+	var zone = target[1]
+	var needle = find_text.strip_edges().to_lower()
+	var out = []
+	for id in db().content_card_ids():
+		var c = db().cards[id]
+		if zone == "board" and not str(c.get("type", "")) in ["unit", "landmark"]:
+			continue
+		if not find_costs.is_empty() and not find_costs.has(min(7, int(c.get("cost", 0)))):
+			continue
+		if needle != "" and not str(c.get("name", "")).to_lower().contains(needle) and not str(c.get("text", "")).to_lower().contains(needle):
+			continue
+		out.append(id)
+	out.sort_custom(func(a, b):
+		var ca = int(db().cards[a].get("cost", 0))
+		var cb = int(db().cards[b].get("cost", 0))
+		return ca < cb if ca != cb else str(db().cards[a]["name"]) < str(db().cards[b]["name"]))
+	return out
+
+func set_target(side, zone):
+	target = [side, zone]
+	show()
+
+# Adds a card to the zone the picker aims at; false when the zone is full or cannot hold it.
+func add_picked(id) -> bool:
+	var list = config[target[0]].get(target[1], [])
+	config[target[0]][target[1]] = list
+	if list.size() >= int(LIMITS.get(target[1], 10)) or not db().cards.has(id):
+		return false
+	if target[1] == "board" and not str(db().cards[id].get("type", "")) in ["unit", "landmark"]:
+		return false
+	list.append(id)
+	show()
+	return true
+
+func take_out(side, zone, i):
+	var list = config[side].get(zone, [])
+	if i >= 0 and i < list.size():
+		list.remove_at(i)
+	show()
+
 func _lab_tab(page):
-	var top = HBoxContainer.new()
-	top.add_theme_constant_override("separation", 10)
-	page.add_child(top)
-	ui._add_label(top, "Start from", 13, UITheme.DIM)
+	var body = HBoxContainer.new()
+	body.add_theme_constant_override("separation", 14)
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(body)
+	var left = VBoxContainer.new()
+	left.add_theme_constant_override("separation", 12)
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(left)
+	_game_panel(left)
+	var scroll = ScrollContainer.new()
+	scroll.name = "SidesScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(scroll)
+	var cols = HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 12)
+	cols.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(cols)
+	_side(cols, "player", "PLAYER 1", "you, bottom")
+	_side(cols, "enemy", "PLAYER 2", "opponent, top")
+	_picker(body)
+
+func _caption(parent, text):
+	var l = ui._add_label(parent, text.to_upper(), 11, UITheme.GOLD_DIM)
+	var f = UITheme.display(700, 2)
+	if f != null:
+		l.add_theme_font_override("font", f)
+	return l
+
+# A caption over a control, as astralab labels its fields.
+func _field(parent, text, control, width = 0):
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 3)
+	parent.add_child(v)
+	_caption(v, text)
+	if width > 0:
+		control.custom_minimum_size.x = width
+	v.add_child(control)
+	return v
+
+func _game_panel(left):
+	var panel = PanelContainer.new()
+	panel.name = "GamePanel"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	left.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	v.add_child(UITheme.SectionTitle.new("Game", ""))
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	var modes = HBoxContainer.new()
+	modes.add_theme_constant_override("separation", 4)
+	for m in [[false, "Vs bot"], [true, "Hotseat"]]:
+		var b = ui._add_button(modes, m[1], func(): hotseat = m[0]; show())
+		UITheme.chip(b, hotseat == m[0])
+		b.name = "Mode_" + ("hotseat" if m[0] else "bot")
+		b.tooltip_text = "You play both sides" if m[0] else "The bot plays the opponent"
+	_field(row, "Mode", modes)
 	var preset = OptionButton.new()
+	preset.name = "StartFrom"
+	preset.fit_to_longest_item = false
 	preset.add_theme_font_override("font", ThemeDB.fallback_font)
 	preset.add_item("(choose a battle)")
 	preset.set_item_metadata(0, "")
@@ -128,82 +242,214 @@ func _lab_tab(page):
 		if preset.get_item_metadata(i) != "":
 			load_encounter(preset.get_item_metadata(i))
 			show())
-	top.add_child(preset)
-	ui._add_button(top, "Clear setup", func(): reset_config(); show())
-	var cols = HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 14)
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(cols)
-	_side(cols, "player", "YOU (BOTTOM)")
-	_side(cols, "enemy", "OPPONENT (TOP)")
-	var bottom = HBoxContainer.new()
-	bottom.add_theme_constant_override("separation", 12)
-	page.add_child(bottom)
-	ui._add_label(bottom, "Seed", 13, UITheme.DIM)
-	var seed_box = SpinBox.new()
-	seed_box.max_value = 2147483647
-	seed_box.value = seed_value
-	seed_box.value_changed.connect(func(v): seed_value = int(v))
-	bottom.add_child(seed_box)
-	ui._add_button(bottom, "Random seed", func(): seed_value = randi() & 0x7fffffff; show())
-	var hs = CheckBox.new()
-	hs.text = "I play both sides (hotseat)"
-	hs.button_pressed = hotseat
-	hs.toggled.connect(func(on): hotseat = on)
-	bottom.add_child(hs)
-	var setup_row = HBoxContainer.new()
-	setup_row.add_theme_constant_override("separation", 12)
-	page.add_child(setup_row)
-	page.move_child(setup_row, bottom.get_index())
-	ui._add_label(setup_row, "Attacks first", 13, UITheme.DIM)
+	_field(row, "Start from", preset, 190)
 	var first = OptionButton.new()
+	first.name = "AttacksFirst"
 	first.add_theme_font_override("font", ThemeDB.fallback_font)
 	for f in FIRST:
 		first.add_item(f[1])
 	first.selected = first_index()
 	first.item_selected.connect(func(i): set_first(FIRST[i][0]))
-	setup_row.add_child(first)
-	var order = CheckBox.new()
-	order.text = "Decks in list order (no shuffle)"
+	_field(row, "Attacks first", first, 140)
+	var seed_row = HBoxContainer.new()
+	seed_row.add_theme_constant_override("separation", 4)
+	var seed_box = SpinBox.new()
+	seed_box.name = "Seed"
+	seed_box.max_value = 2147483647
+	seed_box.value = seed_value
+	seed_box.custom_minimum_size.x = 110
+	seed_box.value_changed.connect(func(x): seed_value = int(x))
+	seed_row.add_child(seed_box)
+	var dice = ui._add_button(seed_row, "Random", func(): seed_value = randi() & 0x7fffffff; show())
+	dice.tooltip_text = "A new random seed"
+	_field(row, "Seed", seed_row)
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gap)
+	var play = UITheme.primary(ui._add_button(row, "Play", start))
+	play.name = "StartBattle"
+	play.custom_minimum_size = Vector2(140, 48)
+	play.size_flags_vertical = Control.SIZE_SHRINK_END
+	var row2 = HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 18)
+	v.add_child(row2)
+	var order = CheckButton.new()
+	order.name = "Unshuffled"
+	order.text = "Unshuffled decks"
 	order.tooltip_text = "Each deck is drawn in the order it is listed, top card first, so a battle can be set up exactly"
 	order.button_pressed = unshuffled()
 	order.toggled.connect(set_unshuffled)
-	setup_row.add_child(order)
-	var gap = Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom.add_child(gap)
-	UITheme.primary(ui._add_button(bottom, "Start battle", start)).custom_minimum_size.x = 180
+	order.add_theme_font_override("font", ThemeDB.fallback_font)
+	order.add_theme_font_size_override("font_size", 13)
+	row2.add_child(order)
+	var clear = ui._add_button(row2, "Clear setup", func(): reset_config(); show())
+	clear.name = "ClearSetup"
+	clear.add_theme_font_size_override("font_size", 12)
+	ui._add_label(row2, "Click Board or Hand, then click cards on the right to add them. Click a placed card to take it out.", 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-func _side(cols, side, title):
+func _side(cols, side, title, sub):
 	var s = config[side]
 	var panel = PanelContainer.new()
+	panel.name = "Side_" + side
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	cols.add_child(panel)
-	var scroll = ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	panel.add_child(scroll)
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 6)
-	scroll.add_child(v)
-	UITheme.heading(ui._add_label(v, title, 16), 16, UITheme.GOLD, 3, 700)
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	v.add_child(UITheme.SectionTitle.new(title, sub))
 	var deck_ids = db().decks.keys()
 	deck_ids.sort()
-	_pick(v, "Deck", deck_ids, s.get("deck", ""), func(x): s["deck"] = x; s.erase("cards"), func(id): return db().decks[id]["name"])
-	_spin(v, "Nexus health", s, "nexus", 1, 200, 20)
-	_spin(v, "Mana gems at round 1 (0 = normal)", s, "gems", 0, 10, 0)
-	_spin(v, "Spell mana", s, "spell_mana", 0, 3, 0)
+	var deck = _option(deck_ids, s.get("deck", ""), func(x): s["deck"] = x; s.erase("cards"), func(id): return db().decks[id]["name"])
+	deck.name = "Deck_" + side
+	deck.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_field(v, "Deck", deck)
+	var nums = HBoxContainer.new()
+	nums.add_theme_constant_override("separation", 10)
+	v.add_child(nums)
+	for f in [["nexus", "Nexus", 1, 200, 20], ["gems", "Mana gems", 0, 10, 0], ["spell_mana", "Spell mana", 0, 3, 0]]:
+		var spin = SpinBox.new()
+		spin.name = "%s_%s" % [side, f[0]]
+		spin.min_value = f[2]
+		spin.max_value = f[3]
+		spin.value = int(s.get(f[0], f[4]))
+		spin.value_changed.connect(func(x): s[f[0]] = int(x))
+		_field(nums, f[1], spin, 96).tooltip_text = "0 = the normal amount" if f[0] == "gems" else ""
 	if side == "enemy":
-		_pick(v, "AI style", Vocab.PERSONALITIES, s.get("personality", "midrange"), func(x): s["personality"] = x, func(x): return x.capitalize())
-		_pick(v, "AI level", Vocab.AI_LEVELS, s.get("ai_level", "normal"), func(x): s["ai_level"] = x, func(x): return x.capitalize())
+		var ai = HBoxContainer.new()
+		ai.add_theme_constant_override("separation", 10)
+		v.add_child(ai)
+		for pick in [["personality", "AI style", Vocab.PERSONALITIES, "midrange"], ["ai_level", "AI level", Vocab.AI_LEVELS, "normal"]]:
+			var o = OptionButton.new()
+			o.add_theme_font_override("font", ThemeDB.fallback_font)
+			for i in range(pick[2].size()):
+				o.add_item(str(pick[2][i]).capitalize())
+			o.select(max(0, pick[2].find(s.get(pick[0], pick[3]))))
+			o.item_selected.connect(func(i): s[pick[0]] = pick[2][i])
+			_field(ai, pick[1], o, 150)
 	var card_ids = db().content_card_ids()
-	card_ids.sort_custom(func(a, b): return db().cards[a]["name"] < db().cards[b]["name"])
-	var board_ids = card_ids.filter(func(id): return db().cards[id]["type"] in ["unit", "landmark"])
-	_list(v, "Starting hand", s, "hand", card_ids, func(id): return db().cards[id]["name"], 10)
-	_list(v, "Starting board", s, "board", board_ids, func(id): return db().cards[id]["name"], 6)
+	for zone in ["board", "hand"]:
+		var list = s.get(zone, [])
+		s[zone] = list
+		for i in range(list.size() - 1, -1, -1):   # cards from a pack that is gone now
+			if not db().cards.has(list[i]) or not card_ids.has(list[i]):
+				list.remove_at(i)
+		_zone(v, side, zone)
 	var power_ids = db().powers.keys() + db().relics.keys()
 	power_ids.sort()
 	_list(v, "Powers and relics", s, "powers", power_ids, func(id): return db().ability_source(id)["name"], 20)
+
+# A BOARD or HAND zone: its cards as small cards; it lights gold while the picker adds to it.
+func _zone(v, side, zone):
+	var list = config[side][zone]
+	var on = target == [side, zone]
+	var box = PanelContainer.new()
+	box.name = "Zone_%s_%s" % [side, zone]
+	var st = UITheme.box(UITheme.CHOSEN_FILL if on else UITheme.BOX_FILL, Color("#f0d58a") if on else UITheme.BOX_RIM, 1, 6)
+	st.content_margin_left = 10
+	st.content_margin_right = 10
+	st.content_margin_top = 6
+	st.content_margin_bottom = 8
+	if on:
+		st.shadow_color = Color(UITheme.GOLD, 0.18)
+		st.shadow_size = 6
+	box.add_theme_stylebox_override("panel", st)
+	v.add_child(box)
+	var inner = VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 6)
+	box.add_child(inner)
+	var head = Button.new()
+	head.name = "Aim_%s_%s" % [side, zone]
+	head.flat = true
+	head.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	head.text = "%s  %d / %d%s" % [ZONE_WORDS[zone].to_upper(), list.size(), LIMITS[zone], "   - adding here" if on else "   - click to add here"]
+	head.add_theme_font_size_override("font_size", 12)
+	head.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if on else UITheme.DIM)
+	var f = UITheme.display(700, 2)
+	if f != null:
+		head.add_theme_font_override("font", f)
+	head.pressed.connect(set_target.bind(side, zone))
+	inner.add_child(head)
+	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	flow.custom_minimum_size.y = ZONE_CARD.y
+	inner.add_child(flow)
+	if list.is_empty():
+		var empty = ui._add_label(flow, "Empty" if zone == "board" else "Drawn at the start", 12, UITheme.FAINT)
+		empty.custom_minimum_size.y = ZONE_CARD.y
+		empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	for i in range(list.size()):
+		var w = ui.CardWidget.new()
+		w.custom_minimum_size = ZONE_CARD
+		w.size = ZONE_CARD
+		w.setup(ui._card_info(list[i]), "none", true)
+		w.tooltip_text = str(db().cards[list[i]]["name"]) + "\nClick to take it out."
+		w.set_meta("zoom_card", list[i])
+		w.pressed.connect(take_out.bind(side, zone, i))
+		flow.add_child(w)
+
+# The card picker: search, cost chips and the matching cards (PICK_MAX at most). A click adds to the target zone.
+func _picker(body):
+	var panel = PanelContainer.new()
+	panel.name = "Picker"
+	panel.custom_minimum_size.x = PICKER_W
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	body.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	var aim = ui._add_label(v, "Adding to: %s - %s" % ["Player 1" if target[0] == "player" else "Player 2", ZONE_WORDS[target[1]]], 13, UITheme.GOLD_BRIGHT)
+	aim.name = "AddingTo"
+	var find = LineEdit.new()
+	find.name = "PickerSearch"
+	find.placeholder_text = "Search names and rules"
+	find.text = find_text
+	find.clear_button_enabled = true
+	find.text_submitted.connect(func(t): find_text = t; show())
+	find.text_changed.connect(func(t): if t == "": find_text = ""; show())
+	v.add_child(find)
+	var costs = HFlowContainer.new()
+	costs.add_theme_constant_override("h_separation", 4)
+	v.add_child(costs)
+	for i in range(8):
+		var b = ui._add_button(costs, "7+" if i == 7 else str(i), func():
+			if find_costs.has(i):
+				find_costs.erase(i)
+			else:
+				find_costs.append(i)
+			show())
+		b.add_theme_font_override("font", ThemeDB.fallback_font)
+		b.add_theme_font_size_override("font_size", 12)
+		UITheme.chip(b, find_costs.has(i))
+		b.custom_minimum_size = Vector2(30, 26)
+	var ids = pick_ids()
+	var count = ui._add_label(v, "%d cards%s" % [ids.size(), "" if target[1] != "board" else " (units and landmarks)"], 11, UITheme.FAINT)
+	count.name = "PickerCount"
+	var scroll = ScrollContainer.new()
+	scroll.name = "PickerScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var flow = HFlowContainer.new()
+	flow.name = "PickerCards"
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(flow)
+	var full = config[target[0]].get(target[1], []).size() >= int(LIMITS[target[1]])
+	for id in ids.slice(0, PICK_MAX):
+		var w = ui.CardWidget.new()
+		w.custom_minimum_size = PICK_CARD
+		w.size = PICK_CARD
+		w.setup(ui._card_info(id), "none" if full else "playable", false)
+		w.tooltip_text = str(db().cards[id]["name"]) + ("\nThis zone is full." if full else "\nClick to add it.")
+		w.set_meta("zoom_card", id)
+		w.pressed.connect(func(): add_picked(id))
+		flow.add_child(w)
+	if ids.size() > PICK_MAX:
+		ui._add_label(v, "Showing %d of %d. Search or pick a cost to find the rest." % [PICK_MAX, ids.size()], 11, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _row(v, label):
 	var row = HBoxContainer.new()
@@ -215,6 +461,10 @@ func _row(v, label):
 
 func _pick(v, label, ids, current, on_pick, name_of):
 	var row = _row(v, label)
+	row.add_child(_option(ids, current, on_pick, name_of))
+
+# A drop-down of ids shown by name; an id that is gone (its pack was disabled or deleted) gives way to the first.
+func _option(ids, current, on_pick, name_of) -> OptionButton:
 	var pick = OptionButton.new()
 	pick.fit_to_longest_item = false
 	pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -226,7 +476,7 @@ func _pick(v, label, ids, current, on_pick, name_of):
 	if str(current) != "" and not ids.has(current) and not ids.is_empty():
 		on_pick.call(ids[0])   # the picked entry is gone (its pack was disabled or deleted): use what is shown
 	pick.item_selected.connect(func(i): on_pick.call(pick.get_item_metadata(i)))
-	row.add_child(pick)
+	return pick
 
 func _spin(v, label, s, key, lo, hi, default):
 	var row = _row(v, label)

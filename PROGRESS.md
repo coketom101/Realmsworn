@@ -2739,6 +2739,12 @@ come with an item, items on every copy), which merged while the release was prep
 - Event outcomes and trader services are astralab choice boxes (UITheme.option_box, split_option): the choice in the display font over a gold line of what it does or costs, gold rim on a warm fill under the pointer, a red line when it cannot be picked. The buttons keep their whole text, so tools still find them by it.
 - Tests: tests/suites/astral_choice.gd.
 
+## Realmsworn 2.0 polish, batch 5: sandbox lab and tutorial coach (2026-12-07)
+- Sandbox Battle lab in astralab's sandbox layout (src/ui/sandbox_screen.gd): a GAME panel (mode chips Vs bot/Hotseat, Start from, Attacks first, Seed + Random, PLAY, Unshuffled decks switch, Clear setup), one panel per side (deck, Nexus/Mana gems/Spell mana fields, AI style/level for the opponent, BOARD n/6 and HAND n/10 zones showing their cards, powers list) and a card picker on the right (search, cost chips, at most PICK_MAX cards). Click a zone to aim the picker (target, set_target), a picker card adds there (add_picked: board takes units and landmarks only, zones stop at LIMITS), a placed card is taken out by a click (take_out). Only the powers lists are lazy OptionButtons now (tests/suites/game_speed.gd expects 2).
+- Tutorial coach (astralab's tutorial rings what it teaches): Tutorial.point_of(step) picks mana / ring / hand / token / board / enemy_nexus from the step's wait and words, or a step's own "point" ("" for none); main.coach_target finds it and CoachRing (CoachPoint) breathes a gold ring around it, following its place each frame (calm with effects off or reduced motion). The coach panel (CoachPanel) now sits over the left end of the enemy row, clear of the Nexus column.
+- Bigger resting hand: looked at and left as it is (it costs table height; the whole hand rises on hover since batch 3). Hand, card and battle motion code belongs to the thread "Make cards feel weighty and alive" from 2026-12-07.
+- Tests: tests/suites/sandbox_lab.gd, tutorial_coach.gd.
+
 ## The 63 new champions, batch 1: Crimson Reach and Iron Dominion (2026-12-07, thread "Build the 63 new champions")
 - Thomas approved 63 new champions on 2026-12-06 (every base region and Astralab pack to 10, plus two Worlds Beyond
   sets: The Drake Clans and The Hollow Carnival). Designs: /mnt/project-files/designs/champions63/designs.md.

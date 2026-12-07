@@ -111,6 +111,29 @@ static func check(l, db):
 func _init(l):
 	lesson = l
 
+# What a step's coach points at on the table (astralab's tutorial rings the thing it teaches): a step may name it
+# with "point" (one of POINTS, or "" for nothing); otherwise its wait and words decide.
+const POINTS = ["mana", "ring", "hand", "token", "board", "enemy_nexus", ""]
+static func point_of(s) -> String:
+	if s.has("point") and POINTS.has(str(s["point"])):
+		return str(s["point"])
+	var text = str(s.get("text", "")).to_lower()
+	match str(s.get("wait", "")):
+		"play_unit", "play_spell", "level_up":
+			return "hand"
+		"pass", "round":
+			return "ring"
+		"attack", "block":
+			return "board"
+		"nexus_damage":
+			return "enemy_nexus"
+		"continue":
+			if text.contains("token"):
+				return "token"
+			if text.contains("mana"):
+				return "mana"
+	return ""
+
 func steps():
 	return lesson.get("steps", [])
 

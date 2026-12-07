@@ -340,6 +340,18 @@
     "The show must go on, whether you stay or not.",
     "Somewhere a calliope plays three notes, and the whole midway turns to look."
    ]
+  },
+  "The Hellbreak": {
+   "lore": "One night the ground under the city cracked open, and it never closed. Now the Hellbreak glows violet under the rain, demons climb out of the subway after midnight, and the hunters who take their jobs for hire carry weapons forged in the fire below.",
+   "unit": [
+    "Nobody asks where a hunter got their weapon. The answer is always the same.",
+    "The last train still runs. Nobody who catches it gets off.",
+    "In the Hellbreak, everyone owes somebody something."
+   ],
+   "spell": [
+    "The cracks glow brighter every night. So do the hunters.",
+    "Rain on the asphalt, fire underneath, and a job to finish before morning."
+   ]
   }
  },
  "neutral": {

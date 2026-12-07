@@ -1,0 +1,312 @@
+{
+ "schema_version": 1,
+ "relics": [
+  {
+   "id": "hellbreak:relic_hunters_licence",
+   "name": "Hunter's Licence",
+   "rarity": "common",
+   "archetype": "equipment",
+   "universal": true,
+   "text": "Game Start: Conjure a Hellforged Arm.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "equipment",
+       "subtype": "arm"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "arm",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "hellbreak:relic_whetstone_of_brimstone",
+   "name": "Brimstone Whetstone",
+   "rarity": "rare",
+   "archetype": "equipment",
+   "universal": true,
+   "text": "When you equip an ally with an Arm, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "arm"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "arm",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_spare_magazine",
+   "name": "Spare Magazine",
+   "rarity": "rare",
+   "archetype": "equipment",
+   "universal": true,
+   "text": "When you equip an ally with a gun, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gun"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "gun",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_tool_roll",
+   "name": "Mechanic's Tool Roll",
+   "rarity": "common",
+   "archetype": "equipment",
+   "universal": true,
+   "text": "When you summon a champion, grant it Hotblood.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "hellbreak:hotblood",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_cheap_sunglasses",
+   "name": "Cheap Sunglasses",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "text": "When an ally throws its equipment, Pin the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_throws",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:pinned",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_ledger_page",
+   "name": "Torn Ledger Page",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "text": "Round Start: Give the strongest enemy 1 Debt.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:debt",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_blood_vial_pendant",
+   "name": "Blood Vial Pendant",
+   "rarity": "rare",
+   "archetype": "empower",
+   "universal": true,
+   "text": "When you summon a champion, give it 1 Infused.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "hellbreak:infused",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_antler_tag",
+   "name": "Antler Tag",
+   "rarity": "common",
+   "archetype": "removal",
+   "universal": true,
+   "text": "Round Start: Make the weakest enemy Quarry.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "hellbreak:quarry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_club_wristband",
+   "name": "Club Wristband",
+   "rarity": "common",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "Game Start: Summon a Velvet Moth.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "hellbreak:velvet_moth"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_subway_token",
+   "name": "Subway Token",
+   "rarity": "common",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "Game Start: Summon a Rusted Carriage.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "hellbreak:rusted_carriage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:relic_hellfire_core",
+   "name": "Hellfire Core",
+   "rarity": "legendary",
+   "archetype": "equipment",
+   "universal": true,
+   "text": "Round Start: Conjure a Hellforged Arm. Your Arms in hand cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "equipment",
+       "subtype": "arm"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:arm",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

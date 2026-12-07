@@ -2879,7 +2879,9 @@ func update_box(parent, in_settings):
 		var asset = Updater.asset_name(rel, u.kind)
 		_wrapped(v, "Realmsworn %s is out (you have %s).%s" % [rel["version"], ui.VERSION,
 			" You skipped it earlier." if in_settings and str(u.state().get("skipped", "")) == str(rel["version"]) else ""])
-		var notes = Updater.notes_preview(rel.get("notes", ""), 8 if in_settings else 2)
+		# The menu panel stays short so it fits under the card fan (Thomas, 2026-12-07: "not cover the cards");
+		# Settings shows the notes.
+		var notes = Updater.notes_preview(rel.get("notes", ""), 8) if in_settings else ""
 		if notes != "":
 			_wrapped(v, notes, UITheme.DIM, 12).name = "UpdateNotes"
 		v.add_child(row)

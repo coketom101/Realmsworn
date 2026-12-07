@@ -28,6 +28,9 @@ const FLING_DECAY = 0.04     # share of a flick's speed left after one second
 const FLING_STOP = 30.0      # pixels per second below which a flick stops
 
 static var force = null      # tests: true / false overrides the detection
+static var base_height = 800 # layout height: 800 is the PC layout; the phone layout uses less, so it shows bigger
+static var force_phone = null  # tests and tools: true / false overrides "is this a phone" (Android)
+static var min_button_h = MIN_BUTTON_H   # the phone layout raises it (SettingsModel.PHONE_BUTTON_H)
 
 var enabled = false
 var long_press_time = LONG_PRESS   # Settings > Controls "Long-press time" (settings_model.gd)
@@ -51,6 +54,12 @@ var test_under = null        # tests (outside the scene tree): the control a pre
 var card_view_at = Callable()   # main.zoom_at: letting go of a long-press on a card opens the full card view
 var _armed = false           # a long-press fired and the finger has not moved away since
 var _blocked = ""            # "h" or "v": the control under the finger drags along that axis itself (sliders, text boxes)
+
+# The device is a phone or tablet (Android): Settings > Display "Layout" Automatic picks the phone layout here.
+static func is_phone() -> bool:
+	if force_phone != null:
+		return force_phone
+	return OS.has_feature("mobile")
 
 static func is_touch() -> bool:
 	if force != null:
@@ -90,13 +99,14 @@ func configure(on, press_time = LONG_PRESS, buzz = true):
 
 # ---------- window fit ----------
 # Layout size for a screen (pixels): BASE_SIZE stretched along the screen's long side, never smaller than BASE_SIZE.
-static func layout_size(screen) -> Vector2i:
+static func layout_size(screen, tall = -1) -> Vector2i:
 	var w = max(1, screen.x)
 	var h = max(1, screen.y)
-	var height = BASE_SIZE.y
+	var height = base_height if tall <= 0 else tall
+	var min_w = int(round(height * float(BASE_SIZE.x) / BASE_SIZE.y))
 	var width = int(round(height * float(w) / h))
-	if width < BASE_SIZE.x:
-		width = BASE_SIZE.x
+	if width < min_w:
+		width = min_w
 		height = int(round(width * float(h) / w))
 	return Vector2i(width, height)
 
@@ -116,13 +126,31 @@ static func in_scroll(c) -> bool:
 		p = p.get_parent()
 	return false
 
+# A finger-sized minimum: buttons at least min_button_h tall; on the phone layout also at least that wide (a check
+# box without words was 22 px wide), and text boxes, number boxes and sliders as tall as a button. Chips
+# (UITheme.chip) and anything marked "compact" are left as they are.
+static func fit_tap(n):
+	if not is_instance_valid(n) or n.has_meta("compact"):
+		return
+	var h = min_button_h if not n.has_meta("chip") else min(min_button_h, CHIP_H_PHONE if UITheme.phone_pages else min_button_h)
+	if n is BaseButton and n.custom_minimum_size.y < h:
+		n.custom_minimum_size.y = h
+	if UITheme.phone_pages:
+		if n is BaseButton and n.custom_minimum_size.x < h:
+			n.custom_minimum_size.x = h
+		if (n is LineEdit or n is SpinBox or n is Slider) and n.custom_minimum_size.y < h:
+			n.custom_minimum_size.y = h
+const CHIP_H_PHONE = 48   # filter chips on the phone layout: a little lower than buttons, they come in rows
+
 # Run on every control as it enters the tree: buttons get a finger-sized minimum height, and buttons and plain
 # panels inside a scroll list pass pointer events on, so dragging over them scrolls the list.
 func adapt(n):
 	if not enabled or not (n is Control):
 		return
-	if n is BaseButton and n.custom_minimum_size.y < MIN_BUTTON_H:
-		n.custom_minimum_size.y = MIN_BUTTON_H
+	fit_tap(n)
+	if UITheme.phone_pages and (n is BaseButton or n is LineEdit or n is SpinBox or n is Slider):
+		# again once the screen is built: screens often set a button's size right after adding it (tabs, chips)
+		fit_tap.call_deferred(n)
 	if (n is OptionButton or n is MenuButton) and in_scroll(n):
 		n.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE   # opens on lift, so a drag that starts on it can scroll
 	if n.mouse_filter != Control.MOUSE_FILTER_STOP:

@@ -175,7 +175,17 @@ func show(page):
 func _setup(page):
 	_fill_picks()
 	var panel = PanelContainer.new()
-	page.add_child(panel)
+	if UITheme.phone_pages:
+		# Phone layout: the set-up scrolls above a fixed Start row (eight or ten entrants do not fit 600 px).
+		var ps = ScrollContainer.new()
+		ps.name = "TournamentScroll"
+		ps.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		ps.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		page.add_child(ps)
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ps.add_child(panel)
+	else:
+		page.add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)

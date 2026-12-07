@@ -239,6 +239,10 @@ func _gameplay(v):
 		_hint(row, opt[2])
 
 func _display(v):
+	UITheme.caption(ui._add_label(v, "LAYOUT", 13))
+	_choices(v, "Layout", "ui_layout", SettingsModel.CHOICES["ui_layout"])
+	_hint(v, "Phone draws menus and adventure pages bigger, with larger letters and buttons made for fingers; PC fits more on a big screen. Automatic picks Phone on phones and tablets (%s)." %
+		("this is one" if ui.TouchInput.is_phone() else "this is not one"))
 	UITheme.caption(ui._add_label(v, "WINDOW", 13))
 	if OS.has_feature("mobile"):
 		_hint(v, "On phones and tablets the game always fills the screen. Text sizes are under Accessibility and touch options under Controls.")

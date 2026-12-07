@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: opens screens and checks that nothing is cut off and that every list that is longer than its box can be scrolled.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [heavy] [rich] [shots=<dir>] [scenario ...]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [phone] [heavy] [rich] [shots=<dir>] [scenario ...]
 # For each screen it reports:
 #  - CUT: a control that runs past the bottom or right edge of the window outside any scroll list (unreachable);
 #  - SHORT: a scroll list squeezed below 80 pixels tall while its content is longer;
@@ -61,6 +61,9 @@ func _initialize():
 			rest.append_array(HEAVY)
 		elif a == "rich":
 			rich = true
+		elif a == "phone":   # the phone layout (Settings > Display "Layout": Phone)
+			TouchInput.force_phone = true
+			TouchInput.base_height = load("res://src/ui/settings_model.gd").PHONE_HEIGHT
 		elif a.begins_with("shots="):
 			shots = a.substr(6)
 			DirAccess.make_dir_recursive_absolute(shots)

@@ -94,7 +94,12 @@ var saves
 var profile
 var save_root = "user://profiles"  # tests point this elsewhere
 var screen_root
-var screen = "menu"
+var screen = "menu":
+	set(v):
+		var was = screen
+		screen = v
+		if PC_CANVAS.has(was) != PC_CANVAS.has(v):
+			fit_canvas()   # the phone layout: battles and making tools on the 800 canvas, pages on the bigger phone one
 var map_zoom = 1.0   # the adventure map's zoom (MapPan), kept from stop to stop while the game runs
 var map_last = {}    # {"key": adventure and seed, "offset": where the map was}: the next map glides on from there
 var encounter_id = ""
@@ -887,10 +892,15 @@ func apply_settings():
 	CardShine.still = UITheme.reduced_motion
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
-	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch:
+	var phone_now = SettingsModel.phone_on(settings, TouchInput.is_phone())
+	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch or phone_now != UITheme.phone:
 		UITheme.ui_scale = ui_scale
 		UITheme.touch = touch_now
+		UITheme.phone = phone_now
+		UITheme.phone_pages = phone_now and not PC_CANVAS.has(screen)
+		TouchInput.min_button_h = SettingsModel.PHONE_BUTTON_H if UITheme.phone_pages else TouchInput.MIN_BUTTON_H
 		theme = UITheme.build()
+		fit_canvas()
 	if touch_input != null and is_instance_valid(touch_input):
 		touch_input.configure(touch_now, SettingsModel.long_press_seconds(settings), SettingsModel.value(settings, "vibrate"))
 	_apply_window(settings)
@@ -997,6 +1007,9 @@ func fit_window_shape(window_size = null):
 		if win == null:
 			return
 		window_size = win.size
+	if UITheme.phone:
+		fit_canvas()
+		return
 	var fit = SettingsModel.desktop_fit(window_size)
 	if win != null and owns_window():
 		var aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if fit[1] else Window.CONTENT_SCALE_ASPECT_KEEP
@@ -1010,6 +1023,42 @@ func fit_window_shape(window_size = null):
 	layout_size = fit[0]
 	if screen == "combat" and game != null:
 		_refresh.call_deferred()
+
+# The phone layout (SettingsModel.phone_on) draws pages on a canvas SettingsModel.PHONE_HEIGHT tall, so they show
+# bigger on a phone; battles keep the 800 canvas (their table has a fixed height). Runs when the layout setting
+# changes and when the game goes in or out of a battle. Without the phone layout the canvas is left to the PC fit
+# (fit_window_shape) or to TouchInput.fit_window, at 800.
+# Screens that keep the PC canvas and sizes in the phone layout: battles (the table has a fixed height; a phone
+# battle layout comes separately) and the making tools (studio, sandbox, packs), which are dense PC tools.
+const PC_CANVAS = ["combat", "studio", "sandbox", "packs"]
+func fit_canvas():
+	var pages = UITheme.phone and not PC_CANVAS.has(screen)
+	if pages != UITheme.phone_pages:   # into or out of a battle: its letters and buttons keep the PC sizes for now
+		UITheme.phone_pages = pages
+		TouchInput.min_button_h = SettingsModel.PHONE_BUTTON_H if pages else TouchInput.MIN_BUTTON_H
+		theme = UITheme.build()
+	var tall = SettingsModel.PHONE_HEIGHT if pages else SettingsModel.LAYOUT_SIZE.y
+	var changed = TouchInput.base_height != tall
+	TouchInput.base_height = tall
+	if not is_inside_tree() or not (UITheme.phone or changed):
+		return
+	var win = get_window()
+	var shape = Vector2i(win.size)
+	if OS.has_feature("mobile"):
+		shape = DisplayServer.screen_get_size()
+		if shape.x < shape.y:
+			shape = Vector2i(shape.y, shape.x)   # the game runs in landscape
+	elif not UITheme.phone:
+		if owns_window():
+			fit_window_shape()
+		elif win.content_scale_size != Vector2i.ZERO:
+			win.content_scale_size = TouchInput.layout_size(shape)
+		return
+	var want = TouchInput.layout_size(shape)
+	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	if win.content_scale_size != want:
+		win.content_scale_size = want
+	layout_size = want
 
 # F11 or Alt+Enter: between full screen and a window (PC only). The choice is saved like the one in Settings.
 static func is_fullscreen_key(event) -> bool:
@@ -4339,13 +4388,22 @@ func hand_turn_offset() -> float:
 		return HAND_TURN_DOWN
 	return -HAND_TURN_UP if game.priority == ME else HAND_TURN_DOWN
 
+# How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
+# edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
+const HAND_STRIP_MIN = 40
+func _extra_edge_height() -> int:
+	var plain = SettingsModel.edge_margins({"edge_margin": "auto"}, Rect2i(), Vector2i.ZERO, 1.0, UITheme.touch)
+	return max(0, edge_margins[1] + edge_margins[3] - plain[1] - plain[3])
+
 # The hand is fanned: cards overlap and tilt away from the centre.
 func _fill_hand(box):
 	var hand = game.players[ME]["hand"]
 	# the hand sits low, partly below the screen's edge, like cards held in front of you: a card under the pointer
 	# rises all the way out (HAND_LIFT) so it can be read in full
 	var holder = Control.new()
-	holder.custom_minimum_size = Vector2(0, 84 if UITheme.touch else 96)   # phones: the table and bar need the height
+	# phones: the table and bar need the height; a bigger "Screen edge space" (Medium, Large) comes out of the hand
+	# strip too, since the hand peeks out below the screen's edge anyway (since 0.50 the page was 10-26 px too tall)
+	holder.custom_minimum_size = Vector2(0, max(HAND_STRIP_MIN, (84 if UITheme.touch else 96) - _extra_edge_height()))
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)

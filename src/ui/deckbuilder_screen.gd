@@ -491,6 +491,8 @@ func _stats_box():
 	v.add_child(row)
 	var counts = type_counts()
 	var names = ["CHAMPIONS", "UNITS", "SPELLS", "LANDMARKS", "EQUIPMENT"]
+	if UITheme.phone_pages:
+		names = ["CHAMPS", "UNITS", "SPELLS", "LANDS", "GEAR"]
 	for i in range(names.size()):
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -502,7 +504,9 @@ func _stats_box():
 		var cap = ui._add_label(col, names[i], 9, UITheme.DIM)
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cap.add_theme_constant_override("outline_size", 0)
-	v.add_child(curve_chart(rules.curve()))
+	if not UITheme.phone_pages:
+		# Phone layout: the cost curve is left out so the deck list keeps room on a 600 px page.
+		v.add_child(curve_chart(rules.curve()))
 	return box
 
 # Eight bars for costs 0 to 7+, scaled to the tallest (astralab's blue curve).

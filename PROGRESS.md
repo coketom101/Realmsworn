@@ -3071,3 +3071,25 @@ Champions does (small item icons on the card, details on hover). Pattern only: o
   Reflections have 1 Power), Saint's Radiance (Round Start heal 2: +1 -> +26), Rewound Clock (+1|+1: 0 -> +20), Endless
   Horde (+1|+1 to the strongest ally: +2 -> +12), Inverted Sky (then 1 damage: -2 -> +9), Danse Macabre (revived
   allies stay in the graveyard), Crown of Edges (two steps). Strong powers were left alone.
+
+
+## Phone layout (2026-12-07, thread "Make the UI suit phones")
+Thomas: "want both versions, one for PC and other for Android". Settings > Display "Layout" (ui_layout: Automatic,
+Phone, PC; Automatic = Phone on Android, TouchInput.is_phone). The phone layout lays pages out on a 600 px canvas
+(SettingsModel.PHONE_HEIGHT; main.fit_canvas) instead of 800, letters 12% bigger with small print lifted to 15 px
+(UITheme.fs while UITheme.phone_pages), buttons at least 56 px and chips 48 px (TouchInput.fit_tap). Battles and the
+making tools (main.PC_CANVAS: combat, studio, sandbox, packs) keep the 800 canvas and PC sizes until a phone battle
+layout exists. The PC layout is unchanged.
+- Phone home (menu_screens._phone_home): big entries on the left, the other destinations as a pill row along the
+  bottom (PhonePills; groups open in the row), update/art offers bottom right above it.
+- Pages with their own phone arrangement: champion page (smaller hero, folding filters), constellation (smaller
+  star chart, stars kept inside it), library (wrapping results bar), Play local (Start and toggles in the top panel,
+  search on the PLAYER line, smaller deck banners), Codex (filters fold behind FILTERS), Tutorial (lessons scroll),
+  Simulation and Tournament set-up (scroll), Deckbuilder (short type names, no cost curve), History (facts wrap),
+  run results (smaller card), rewards and support champions (smaller titles, cards side by side), page messages in
+  the title bar.
+- Battle page with Screen edge space Medium/Large no longer runs past the screen (main._extra_edge_height shrinks
+  the hand strip; tools/battle_fit_check.gd edge=<space>).
+- Tools: tools/phone_audit.gd (taps in dp, letters in sp at a 411 dp phone), "phone" for tools/scroll_check.gd,
+  battle_fit_check.gd and phone_layout for menu_notice_check.gd. Gap list docs/designs/phone_ui_gap_list.md.
+- Tests: tests/suites/phone_layout.gd.

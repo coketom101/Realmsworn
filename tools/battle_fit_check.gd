@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [edge=<space>] [shots=<dir>]
 # Ends with "battle fit check: N failures".
 const TouchInput = preload("res://src/ui/touch_input.gd")
 var ui
@@ -16,6 +16,8 @@ func _initialize():
 	var view = Vector2i(int(args[0]), int(args[1]))
 	var touch = args.has("touch")
 	TouchInput.force = touch
+	if args.has("phone"):   # the phone layout (Settings > Display "Layout": Phone); battles keep the 800 canvas
+		TouchInput.force_phone = true
 	DisplayServer.window_set_size(view)
 	root.size = view
 	if touch:
@@ -59,6 +61,10 @@ func _process(_d):
 	if frames == 3:
 		ui.profile["settings"]["enemy_pace"] = "instant"
 		ui.profile["settings"]["effects"] = "off"
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("edge="):   # Settings > Display "Screen edge space" (none, small, medium, large)
+				ui.profile["settings"]["edge_margin"] = arg.substr(5)
+				ui.apply_settings()
 		ui.screenshot_setup("astra_battle")
 		if ui.attack_group.is_empty() and not ui.game.can_attack(ui.ME):
 			print("FAIL  the set-up battle cannot attack: nothing to check")

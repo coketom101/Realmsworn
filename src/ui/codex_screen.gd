@@ -21,6 +21,7 @@ var _list = null
 var _detail = null
 var _count = null
 var _db_seen = null     # the database the codex was built for (rebuilt when content reloads)
+var filters_open = false  # phone layout: the filter chips are shown
 
 func _init(main_ui):
 	ui = main_ui
@@ -72,7 +73,7 @@ func show():
 func _left(body):
 	var panel = PanelContainer.new()
 	panel.name = "CodexList"
-	panel.custom_minimum_size.x = 430
+	panel.custom_minimum_size.x = 470 if UITheme.phone_pages else 430
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	body.add_child(panel)
 	var v = VBoxContainer.new()
@@ -84,12 +85,30 @@ func _left(body):
 	search.text = filters["text"]
 	search.clear_button_enabled = true
 	search.text_changed.connect(set_text)
-	v.add_child(search)
+	var holder = v
+	if UITheme.phone_pages:
+		# Phone layout: the filters fold away behind a FILTERS button beside the search, so the list keeps its room.
+		var top = HBoxContainer.new()
+		top.add_theme_constant_override("separation", 6)
+		v.add_child(top)
+		search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top.add_child(search)
+		var on = filters["sets"].size() + filters["rarities"].size() + filters["regions"].size()
+		var fb = ui._add_button(top, "Filters" + (" (%d)" % on if on > 0 else ""), func(): filters_open = not filters_open; show())
+		fb.name = "CodexFiltersToggle"
+		UITheme.chip(fb, filters_open)
+		holder = VBoxContainer.new()
+		holder.name = "CodexFilters"
+		holder.add_theme_constant_override("separation", 6)
+		holder.visible = filters_open
+		v.add_child(holder)
+	else:
+		v.add_child(search)
 	var f = codex.facets(kind)
 	if f["sets"].size() > 1:
-		_chips(v, "sets", f["sets"].map(func(s): return [s, codex.pack_name(s)]))
+		_chips(holder, "sets", f["sets"].map(func(s): return [s, codex.pack_name(s)]))
 	if f["rarities"].size() > 1:
-		_chips(v, "rarities", f["rarities"].map(func(r): return [r, RARITY_NAMES.get(r, str(r).capitalize())]))
+		_chips(holder, "rarities", f["rarities"].map(func(r): return [r, RARITY_NAMES.get(r, str(r).capitalize())]))
 	if f["regions"].size() > 1:
 		var pick = OptionButton.new()
 		pick.name = "RegionPick"
@@ -100,7 +119,7 @@ func _left(body):
 			if filters["regions"].has(f["regions"][i]):
 				pick.select(i + 1)
 		pick.item_selected.connect(func(i): set_region("" if i == 0 else f["regions"][i - 1]))
-		v.add_child(pick)
+		holder.add_child(pick)
 	_count = ui._add_label(v, "", 12, UITheme.DIM)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

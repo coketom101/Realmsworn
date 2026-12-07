@@ -91,13 +91,13 @@ func _relic_pick(box, v, options):
 			face.tooltip_text = "You own this relic: it would turn into " + _bundle(ui.progression.duplicate_value(id)) + "."
 
 func _on_open(i):
-	ui.sfx("reward")
+	ui.sfx("chest")
 	last_opened = ui.vault().open_sealed(i)
 	ui.save_profile()
 	show()
 
 func _on_pick(i):
-	ui.sfx("reward")
+	ui.sfx("gem")
 	var got = ui.vault().choose_relic(i)
 	ui.message = "" if got == null or got.is_empty() else "Already owned: converted into " + _bundle(got) + "."
 	ui.save_profile()

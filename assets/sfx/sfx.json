@@ -72,6 +72,59 @@
       "map_move_1.ogg",
       "map_move_2.ogg"
     ],
+    "coins": [
+      "coins_1.ogg",
+      "coins_2.ogg"
+    ],
+    "chest": [
+      "chest_1.ogg",
+      "chest_2.ogg"
+    ],
+    "shop_bell": [
+      "shop_bell_1.ogg",
+      "shop_bell_2.ogg"
+    ],
+    "door": [
+      "door_1.ogg",
+      "door_2.ogg"
+    ],
+    "page": [
+      "page_1.ogg",
+      "page_2.ogg",
+      "page_3.ogg"
+    ],
+    "book": [
+      "book_1.ogg",
+      "book_2.ogg"
+    ],
+    "gong": [
+      "gong_1.ogg",
+      "gong_2.ogg"
+    ],
+    "equip": [
+      "equip_1.ogg",
+      "equip_2.ogg"
+    ],
+    "dice": [
+      "dice_1.ogg",
+      "dice_2.ogg"
+    ],
+    "gem": [
+      "gem_1.ogg",
+      "gem_2.ogg"
+    ],
+    "chains": [
+      "chains_1.ogg",
+      "chains_2.ogg"
+    ],
+    "tear": [
+      "tear_1.ogg",
+      "tear_2.ogg"
+    ],
+    "cloth": [
+      "cloth_1.ogg",
+      "cloth_2.ogg"
+    ],
     "spell": [
       "spell_fast_1.ogg",
       "spell_fast_2.ogg",
@@ -89,6 +142,7 @@
       "license": "CC0",
       "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
       "used_for": [
+        "dice",
         "draw",
         "summon"
       ]
@@ -109,7 +163,11 @@
       "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
       "used_for": [
         "buy",
+        "cloth",
+        "door",
+        "equip",
         "map move",
+        "page",
         "play"
       ]
     },
@@ -119,8 +177,12 @@
       "license": "CC0",
       "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
       "used_for": [
+        "book",
         "buy",
+        "chains",
+        "coins",
         "death",
+        "gem",
         "reward",
         "spell burst"
       ]
@@ -151,6 +213,27 @@
       "source_url": "https://opengameart.org/content/10-impactshield-blocks",
       "used_for": [
         "block"
+      ]
+    },
+    {
+      "title": "100 CC0 SFX",
+      "author": "rubberduck",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx",
+      "used_for": [
+        "chest",
+        "gong",
+        "shop bell",
+        "tear"
+      ]
+    },
+    {
+      "title": "100 CC0 SFX #2",
+      "author": "rubberduck",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+      "used_for": [
+        "chest"
       ]
     },
     {

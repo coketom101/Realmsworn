@@ -22,10 +22,21 @@ const UI_NAMES = ["hover", "flip", "round", "vs_whoosh", "vs_impact", "dial", "r
 # tab, back and confirm for menus.
 const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "resolve", "explode", "sweat", "flex", "overkill",
 	"tab", "back", "confirm", "toggle", "open", "pick", "screen", "card_add", "card_remove"]
+# Sound effects everywhere (2026-12-07), made in code: deny (not allowed or not enough gold), fanfare (a quest,
+# chapter or support champion won), fanfare_soft, star (a constellation star unlocked), heal_arrive (a healer's
+# glow), defeat_drum (a run's champion falls), curse (a curse or bad omen), xp_tick (experience filling).
+const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick"]
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
-	"heal": "level_up", "buy": "click", "map_move": "click"}
+	"heal": "level_up", "buy": "click", "map_move": "click",
+	"coins": "pick", "chest": "confirm", "shop_bell": "pick", "door": "open", "page": "flip", "book": "open", "gong": "vs_impact",
+	"equip": "toggle", "dice": "flip", "gem": "pick", "chains": "debuff", "tear": "card_remove", "cloth": "open"}
 const SFX_DIR = "res://assets/sfx"
+# Keyword, region, set and champion sounds are recipes (sound_map.gd, played by sound_synth.gd): names "kw:<id>",
+# "theme:<region>", "champ:<card>", "champ_up:<card>".
+const SoundMap = preload("res://src/ui/sound_map.gd")
+const Synth = preload("res://src/ui/sound_synth.gd")
+const MADE_CACHE_MAX = 160  # made sounds kept at once (a long session meets many champions and keywords)
 # A minor - F - C - G, as frequencies of the three notes in each chord (an octave below middle C and up).
 const CHORDS = [[110.0, 130.81, 164.81], [87.31, 110.0, 130.81], [130.81, 164.81, 196.0], [98.0, 123.47, 146.83]]
 const CHORD_SECONDS = 4.0
@@ -45,7 +56,7 @@ var _music = null
 
 func _ready():
 	enabled = DisplayServer.get_name() != "headless"
-	for i in range(6):
+	for i in range(8):
 		var p = AudioStreamPlayer.new()
 		add_child(p)
 		_players.append(p)
@@ -71,14 +82,21 @@ func play(name):
 		return
 	var s = stream_for(name)
 	if s == null:
+		# a made sound still being built on a worker thread plays the moment it is ready
+		if _pending.has(name):
+			_pending[name]["play"] = Time.get_ticks_msec()
 		return
+	_play_stream(s)
+
+func _play_stream(s):
 	var p = _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
 	p.stream = s
 	p.volume_db = _db(sfx_volume)
 	p.play()
 
-# The game's sound effect names (generated ones plus the file-only ones).
+# The game's sound effect names (generated ones plus the file-only ones). Made-in-code extras (UI, moment, keyword and
+# EXTRA_NAMES, and the "kw:"/"theme:"/"champ:" recipes) are not listed: they need no files.
 static func all_names() -> Array:
 	return NAMES + FALLBACK.keys()
 
@@ -118,12 +136,71 @@ func stream_for(name) -> Variant:
 			_streams[f] = load(path) if ResourceLoader.exists(path) else null
 		if _streams[f] != null:
 			return _streams[f]
-	var gen = name if NAMES.has(name) or KW_NAMES.has(name) or UI_NAMES.has(name) or MOMENT_NAMES.has(name) else FALLBACK.get(name, "")
+	if SoundMap.is_made(name):
+		return made(name)
+	var gen = name if NAMES.has(name) or KW_NAMES.has(name) or UI_NAMES.has(name) or MOMENT_NAMES.has(name) or EXTRA_NAMES.has(name) else FALLBACK.get(name, "")
 	if gen == "":
 		return null
 	if not _cache.has(gen):
 		_cache[gen] = make(gen)
 	return _cache[gen]
+
+# A keyword, region or champion sound: its recipe made into a clip once and kept (or one of the clips above).
+# In the running game the clip is built on a worker thread (a sting takes a tenth of a second to make), so the
+# first call returns null and the sound plays as soon as it is ready; tests and tools build it at once.
+const PLAY_LATE_MS = 450   # a sound ready later than this after it was asked for is kept for next time, not played
+var _pending = {}   # name -> {"task": WorkerThreadPool task, "out": {"bytes"}, "play": msec asked to play (0: just warm)}
+func made(name) -> Variant:
+	if _cache.has(name):
+		return _cache[name]
+	var r = SoundMap.recipe(name)
+	if r.is_empty():
+		return null
+	if r.has("clip"):
+		return stream_for(r["clip"])
+	if _cache.size() > MADE_CACHE_MAX:
+		for k in _cache.keys():
+			if SoundMap.is_made(k):
+				_cache.erase(k)
+	if not enabled:
+		_cache[name] = Synth.make(r)
+		return _cache[name]
+	if not _pending.has(name):
+		var out = {}
+		var task = WorkerThreadPool.add_task(func(): out["bytes"] = Synth.render_bytes(r), false, "sound " + str(name))
+		_pending[name] = {"task": task, "out": out, "play": 0}
+	return null
+
+# Made sounds whose worker has finished become clips (and play, if they were asked for just now).
+func _collect_made():
+	for name in _pending.keys():
+		var job = _pending[name]
+		if not WorkerThreadPool.is_task_completed(job["task"]):
+			continue
+		WorkerThreadPool.wait_for_task_completion(job["task"])
+		_pending.erase(name)
+		if not job["out"].has("bytes"):
+			continue
+		_cache[name] = Synth.wav_of(job["out"]["bytes"])
+		if int(job["play"]) > 0 and Time.get_ticks_msec() - int(job["play"]) <= PLAY_LATE_MS and sfx_volume > 0:
+			_play_stream(_cache[name])
+
+func _exit_tree():
+	for name in _pending:
+		WorkerThreadPool.wait_for_task_completion(_pending[name]["task"])
+	_pending.clear()
+
+# Queues the made sounds a battle will likely need (its champions' stings and level-up stings); _process makes one a
+# frame, so their first play never waits and the battle never stalls.
+var _warm = []
+func warm(names):
+	for n in names:
+		if SoundMap.is_made(n) and not _cache.has(n) and not _warm.has(n):
+			_warm.append(n)
+		if str(n).begins_with("champ:"):
+			var up = "champ_up:" + str(n).substr(6)
+			if not _cache.has(up) and not _warm.has(up):
+				_warm.append(up)
 
 const MUSIC_RATE = 16000
 const MUSIC_CHUNK = 1000     # samples rendered per frame while the loop is being made (about 6 ms)
@@ -149,6 +226,11 @@ func _process(_delta):
 		if not _cache.has(name) and files_for(name).is_empty():
 			_cache[name] = make(name)
 			return
+	if not _pending.is_empty():
+		_collect_made()
+	if not _warm.is_empty() and _pending.size() < 3:
+		made(_warm.pop_front())
+		return
 	if _music == null or _music.stream != null or music_volume <= 0:
 		return
 	var n = _music_data.size()
@@ -305,6 +387,34 @@ static func samples(name) -> PackedFloat32Array:
 			out = _tone(0.2, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.16 + sin(TAU * 1318.5 * t) * exp(-max(0.0, t - 0.06) * 18.0) * 0.12 * float(t >= 0.06))
 		"card_remove":# a card out of a deck: the same slide, falling away
 			out = _tone(0.2, func(t): return rng.randf_range(-1, 1) * exp(-t * 26.0) * 0.14 + sin(TAU * (700.0 - 600.0 * t) * t) * exp(-t * 14.0) * 0.1)
+		# sound effects everywhere (EXTRA_NAMES)
+		"deny":       # not allowed: two short low buzzes
+			out = _tone(0.3, func(t):
+				var on = float(t < 0.11 or (t > 0.15 and t < 0.26))
+				return (sin(TAU * 196.0 * t) * 0.25 + sin(TAU * 207.0 * t) * 0.18 + sin(TAU * 392.0 * t) * 0.06) * on * min(1.0, fmod(t, 0.15) * 300.0))
+		"fanfare":    # a win to celebrate: a bright rising arpeggio that lands on a ringing chord
+			out = _bell([523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98], 0.07, 1.4, 2.8)
+		"fanfare_soft":
+			out = _gain(_bell([659.25, 783.99, 1046.5], 0.08, 0.9, 4.0), 0.7)
+		"star":       # a constellation star lighting up: a glassy cluster that sparkles upward
+			out = _tone(1.1, func(t):
+				var s = 0.0
+				for k in range(4):
+					var u = t - k * 0.06
+					if u > 0.0:
+						var f = [1318.5, 1760.0, 2093.0, 2637.0][k]
+						s += (sin(TAU * f * u) * 0.12 + sin(TAU * f * 2.0 * u) * 0.03) * exp(-u * 4.0) * min(1.0, u * 900.0)
+				return s + rng.randf_range(-1, 1) * exp(-t * 12.0) * 0.02)
+		"heal_arrive":# a healer's glow: a warm, slow swell of a major chord
+			out = _tone(1.2, func(t): return (sin(TAU * 392.0 * t) * 0.14 + sin(TAU * 493.88 * t) * 0.1 + sin(TAU * 587.33 * t) * 0.08 + sin(TAU * 784.0 * t) * 0.04) * sin(PI * min(1.0, t / 1.2)) * (1.0 + 0.05 * sin(TAU * 5.0 * t)))
+		"defeat_drum":# the champion falls: two heavy, slow drum strokes
+			out = _tone(1.3, func(t):
+				var u = t if t < 0.5 else t - 0.5
+				return sin(TAU * (70.0 - 25.0 * u) * u) * exp(-u * 6.0) * 0.8 + rng.randf_range(-1, 1) * exp(-u * 40.0) * 0.2)
+		"curse":      # a curse or bad omen: a low, wavering tritone that sinks
+			out = _tone(0.9, func(t): return (sin(TAU * (220.0 - 40.0 * t) * t) * 0.22 + sin(TAU * (311.13 - 55.0 * t) * t) * 0.16) * sin(PI * min(1.0, t / 0.9)) * (0.8 + 0.2 * sin(TAU * 9.0 * t)))
+		"xp_tick":    # experience filling: a tiny bright tick
+			out = _tone(0.05, func(t): return sin(TAU * 2637.0 * t) * exp(-t * 90.0) * 0.18)
 		# keyword moments
 		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
 			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)

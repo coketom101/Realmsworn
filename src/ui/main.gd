@@ -53,6 +53,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const HandPeek = preload("res://src/ui/hand_peek.gd")
 const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
+const SoundMap = preload("res://src/ui/sound_map.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -512,9 +513,11 @@ func save_run():
 		saves.save_run(PROFILE, run.state)
 
 # Shows whatever the run is waiting for.
+var _arrived = ""   # the run status (and stop) whose arrival sound has played
 func show_run():
 	message = ""
 	screen = "adventure"
+	_arrival_sound()
 	match run.state["status"]:
 		"map":
 			adventure_ui.show_map()
@@ -541,6 +544,19 @@ func show_run():
 		"won", "lost":
 			_apply_run_result()
 			adventure_ui.show_end()
+
+# A stop's own sound when the run arrives at a new status: the shop bell, a chest, a book opening (sound_map.json).
+func _arrival_sound():
+	var status = str(run.state.get("status", ""))
+	var n = run.current_node() if str(run.state.get("node", "")) != "" else null
+	var kind = str(n.get("type", "")) if n is Dictionary else ""
+	var key = "%s:%s:%s" % [status, run.state.get("node", ""), kind]
+	if key == _arrived:
+		return
+	_arrived = key
+	var name = SoundMap.arrival(status, kind)
+	if name != "":
+		sfx(name)
 
 # Rebuilds the battle from its seed and replays saved actions, so a battle can be resumed.
 func start_run_battle():
@@ -1642,10 +1658,42 @@ func _action_sound(action):
 
 func _apply_with_sound(action):
 	var name = _action_sound(action)
+	var layer = _play_layer_sound(action)
 	var ok = game.apply(action)
-	if ok and name != "" and sound != null:
-		sound.play(name)
+	if ok and sound != null:
+		if name != "":
+			sound.play(name)
+		if layer != "":
+			sound.play(layer)
 	return ok
+
+# The sound on top of a card being played: a champion's own sting, else its region's or set's accent.
+func _play_layer_sound(action) -> String:
+	if action.get("type", "") != "play" or game == null:
+		return ""
+	var p = int(action.get("player", 0))
+	var i = int(action.get("index", -1))
+	if i < 0 or i >= game.players[p]["hand"].size():
+		return ""
+	var id = game.players[p]["hand"][i]
+	var c = game.card(id)
+	if c.get("champion", false):
+		return "champ:" + str(CardDB.base_of(id))
+	var region = str(c.get("region", ""))
+	return "theme:" + region if region != "" else ""
+
+# Every champion card in a battle, so their stings can be made before they are first played.
+func _battle_stings() -> Array:
+	var out = []
+	if game == null:
+		return out
+	for p in range(2):
+		for zone in ["hand", "deck"]:
+			for id in game.players[p].get(zone, []):
+				var name = "champ:" + str(CardDB.base_of(id))
+				if not out.has(name) and game.card(id).get("champion", false):
+					out.append(name)
+	return out
 
 # Sounds for what the last moves changed: Nexus damage, hurt units, deaths, level-ups and the result.
 func _sounds_from_changes():
@@ -1677,7 +1725,17 @@ func _sounds_from_changes():
 			break
 	log_seen = game.log_lines.size()
 	if is_same(fx_game, game):
-		for name in BattleSounds.moments(fx_before, BattleFx.snapshot(game), last_stack, game.stack.size(), game.fx.slice(fx_seen)):
+		var snap = BattleFx.snapshot(game)
+		for e in game.fx.slice(fx_seen):
+			# the champion's own level-up sting over the shared level-up sound
+			if e is Dictionary and str(e.get("t", "")) == "level_up" and str(e.get("card", "")) != "":
+				sound.play("champ_up:" + str(CardDB.base_of(e["card"])))
+				break
+		for name in BattleSounds.moments(fx_before, snap, last_stack, game.stack.size(), game.fx.slice(fx_seen)):
+			if name == "keyword":
+				# a keyword gained sounds like that keyword
+				var kw = BattleSounds.gained_keyword(fx_before, snap)
+				name = "kw:" + kw if kw != "" else name
 			sound.play(name)
 	if game.phase == "over" and not over_sounded:
 		over_sounded = true
@@ -1853,7 +1911,7 @@ func _fade_in():
 	if not is_inside_tree() or UITheme.reduced_motion or effects_level() == "off":
 		return
 	screen_root.modulate.a = 0.0
-	sfx("screen")   # astralab's soft swell on a new screen
+	sfx(SoundMap.screen_sound(screen))   # astralab's soft swell on a new screen, or the screen's own (sound_map.json)
 	# the page owns its tween: a battle redraw swaps and frees the page, and the tween must stop with it
 	var t = screen_root.create_tween()
 	t.tween_property(screen_root, "modulate:a", 1.0, 0.2 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -3270,6 +3328,8 @@ func _plan_fx(old_rects, stale = null):
 		fx_game = game   # a new or rebuilt battle (undo, replay, restart): nothing to animate yet
 		fx_seen = game.fx.size()
 		fx_before = {}
+		if sound != null:
+			sound.warm(_battle_stings())
 	var events = game.fx.slice(fx_seen)
 	fx_seen = game.fx.size()
 	last_fx_plan = BattleFx.plan(fx_before, BattleFx.snapshot(game), events, effects_level())

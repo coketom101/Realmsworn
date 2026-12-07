@@ -74,3 +74,18 @@ static func moments(before, after, stack_before = 0, stack_after = 0, events = [
 				out.append("token")
 				break
 	return out.slice(0, MAX_MOMENTS)
+
+# The first keyword a unit gained between two snapshots ("" for none), so the gain can sound like that keyword
+# (main plays "kw:<id>", SoundMap gives every keyword its own sound).
+static func gained_keyword(before, after) -> String:
+	if before == null or after == null or before.is_empty() or after.is_empty():
+		return ""
+	var bu = before.get("units", {})
+	for uid in after.get("units", {}):
+		if not bu.has(uid):
+			continue
+		var had = bu[uid].get("kw", [])
+		for kw in after["units"][uid].get("kw", []):
+			if not had.has(kw):
+				return str(kw)
+	return ""

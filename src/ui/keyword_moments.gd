@@ -13,7 +13,8 @@ const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 
 const MAX_FIRES = 8          # keyword ability pops per move (a big board can fire many at once)
 const FIRE_GAP = 0.12        # between one pop and the next
-# What each moment sounds like (generated clips in sound.gd).
+# What each moment sounds like when it names no keyword (generated clips in sound.gd); a moment with a keyword plays
+# that keyword's own sound ("kw:<id>", sound_map.gd), which for these engine keywords is the same clip.
 const SOUNDS = {"barrier": "kw_glass", "spellshield": "kw_rune", "tough": "kw_clang", "overwhelm": "kw_boom",
 	"lifesteal": "kw_drain", "quick": "kw_whoosh", "double": "kw_whoosh", "impact": "kw_boom", "fury": "kw_roar",
 	"formidable": "kw_clang", "regen": "kw_heal", "deathless": "kw_soul", "soul": "kw_soul", "ephemeral": "kw_soul",
@@ -187,6 +188,11 @@ static func sound_times(steps) -> Array:
 		if st.get("anim") != "kw":
 			continue
 		var name = SOUNDS.get(st["what"], "")
+		# a moment that names its keyword sounds like that keyword (SoundMap: every keyword has its own sound);
+		# Frostbite and Stun are statuses and keep their own clips
+		var kw = str(st.get("kw", ""))
+		if kw != "" and not (st["what"] in ["frost", "stun"]):
+			name = "kw:" + kw
 		var at = float(st["at"])
 		if name == "" or out.any(func(o): return o[1] == name and abs(o[0] - at) < 0.1):
 			continue

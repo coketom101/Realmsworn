@@ -18,6 +18,8 @@ PACKS = {  # folder: (title, author, page)
     "jagged": ("Magic Spell SFX", "JaggedStone", "https://opengameart.org/content/magic-spell-sfx"),
     "sword_-_starninjas_1": ("20 Sword Sound Effects (Attacks and Clashes)", "StarNinjas", "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes"),
     "impact_-_starninjas": ("10 Impact/Shield Blocks", "StarNinjas", "https://opengameart.org/content/10-impactshield-blocks"),
+    "100-CC0-SFX_0": ("100 CC0 SFX", "rubberduck", "https://opengameart.org/content/100-cc0-sfx"),
+    "sfx_100_v2": ("100 CC0 SFX #2", "rubberduck", "https://opengameart.org/content/100-cc0-sfx-2"),
     "150gameeffectsounds": ("150 Combat Sound Effects (collection; these files are from Kenney's Impact Sounds and Sci-fi Sounds and lentikula's Healing Spell Impacts)", "untamedpixels (collection), Kenney, lentikula", "https://opengameart.org/content/150-combat-sound-effects"),
 }
 
@@ -39,6 +41,20 @@ SOUNDS = {
     "reward": ([("80-CC0-RPG-SFX_0", "item_gem_01.ogg"), ("80-CC0-RPG-SFX_0", "item_gem_03.ogg")], 0.6),
     "buy": ([("80-CC0-RPG-SFX_0", "item_coins_01.ogg"), ("RPGsounds_Kenney", "handleCoins.ogg")], 0.9),
     "map_move": ([("RPGsounds_Kenney", "footstep00.ogg+footstep01.ogg"), ("RPGsounds_Kenney", "footstep02.ogg+footstep03.ogg")], 0.8),
+    # 2026-12-07 (sound effects everywhere): adventure stops, rewards, shop and menus
+    "coins": ([("80-CC0-RPG-SFX_0", "item_coins_02.ogg"), ("80-CC0-RPG-SFX_0", "item_coins_03.ogg")], 0.7),
+    "chest": ([("100-CC0-SFX_0", "wooded_box_open.ogg"), ("sfx_100_v2", "sfx100v2_lock_open_01.ogg")], 0.7),
+    "shop_bell": ([("100-CC0-SFX_0", "bell_02.ogg"), ("100-CC0-SFX_0", "bell_01.ogg")], 1.2),
+    "door": ([("RPGsounds_Kenney", "doorOpen_1.ogg"), ("RPGsounds_Kenney", "doorOpen_2.ogg")], 1.0),
+    "page": ([("RPGsounds_Kenney", "bookFlip2.ogg"), ("RPGsounds_Kenney", "bookFlip3.ogg"), ("RPGsounds_Kenney", "bookFlip1.ogg")], 0.6),
+    "book": ([("80-CC0-RPG-SFX_0", "book_01.ogg"), ("80-CC0-RPG-SFX_0", "book_02.ogg")], 0.9),
+    "gong": ([("100-CC0-SFX_0", "gong_02.ogg"), ("100-CC0-SFX_0", "gong_01.ogg")], 1.5),
+    "equip": ([("RPGsounds_Kenney", "metalLatch.ogg"), ("RPGsounds_Kenney", "beltHandle1.ogg")], 0.4),
+    "dice": ([("kenney_casino-audio", "dice-throw-1.ogg"), ("kenney_casino-audio", "dice-throw-2.ogg")], 0.7),
+    "gem": ([("80-CC0-RPG-SFX_0", "item_gem_02.ogg"), ("80-CC0-RPG-SFX_0", "item_gem_04.ogg")], 0.6),
+    "chains": ([("80-CC0-RPG-SFX_0", "chain_01.ogg"), ("80-CC0-RPG-SFX_0", "chain_02.ogg")], 0.6),
+    "tear": ([("100-CC0-SFX_0", "paper_02.ogg"), ("100-CC0-SFX_0", "paper_04.ogg")], 0.6),
+    "cloth": ([("RPGsounds_Kenney", "cloth2.ogg"), ("RPGsounds_Kenney", "cloth1.ogg")], 0.6),
 }
 # Sounds that reuse another's files.
 ALIASES = {"spell": "spell_fast", "heal": "level_up"}

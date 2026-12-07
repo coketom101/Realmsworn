@@ -257,6 +257,7 @@ class XpFill extends Control:
 	var gained = 0
 	var count_label = null   # a Label whose text counts up "+N XP" during the fill
 	var sound = Callable()
+	var level_sound = "reward"   # the sound of each level reached (the run's champion's own level-up sting)
 	var value = 0.0
 	var level = 1
 	var _seg = 0
@@ -327,7 +328,7 @@ class XpFill extends Control:
 				_pop = 1.0
 				level = int(s["level"]) + 1
 				if sound.is_valid():
-					sound.call("reward")
+					sound.call(level_sound)
 			_seg += 1
 			if _seg >= segments.size():
 				_done = true

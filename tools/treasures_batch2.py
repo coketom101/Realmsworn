@@ -443,7 +443,7 @@ GROUPS.append(("beyond", "The Ashfall Frontier", 35, [
     landmark("dynamite_cache", "The Dynamite Cache", 1,
              [A("on_countdown", dmg("all_enemies", 3), dmg("enemy_nexus", 2))],
              "Countdown 2: Deal 3 to all enemies and 2 to the enemy Nexus.", "schemes", "flame",
-             "a crate of red dynamite sticks with a lit fuse in an abandoned mine shaft, sparks racing along the fuse", countdown=2),
+             "an old wooden mining crate stamped with a red flame sign in an abandoned mine shaft, a trail of bright sparks racing across the dusty floor", countdown=2),
 ]))
 
 GROUPS.append(("beyond", "The Gaslit Veil", 140, [

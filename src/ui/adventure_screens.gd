@@ -48,6 +48,7 @@ func page_footer():
 	_footer.visible = true
 	return _footer
 const RUN_PANEL_W = 270
+const PHONE_GUIDED_PANEL_W = 380
 
 # The width the run panel takes beside the page (itself and the gap): its contents may make it wider than
 # RUN_PANEL_W (a deck row with a long name, a wide scroll bar on phones).
@@ -172,6 +173,8 @@ func _layout(title, drawer = false):
 	var side_panel = PanelContainer.new()
 	side_panel.name = "RunPanel"
 	side_panel.custom_minimum_size.x = RUN_PANEL_W
+	if UITheme.phone_pages and run().state.has("guided") and not drawer_mode:
+		side_panel.custom_minimum_size.x = PHONE_GUIDED_PANEL_W   # phones: the guide's tip in fewer, longer lines
 	run_panel = side_panel
 	side_panel.add_theme_stylebox_override("panel", UITheme.glass())
 	if drawer_mode:
@@ -248,12 +251,20 @@ func _guide_box(side):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	box.add_child(v)
-	UITheme.heading(ui._add_label(v, "GUIDE", 12), 12, UITheme.GOLD, 3, 700)
+	# Phone layout: Skip tutorial sits on the GUIDE line, so the run list under the guide keeps its room.
+	var head = v
+	if UITheme.phone_pages:
+		head = HBoxContainer.new()
+		v.add_child(head)
+	var gl = UITheme.heading(ui._add_label(head, "GUIDE", 12), 12, UITheme.GOLD, 3, 700)
 	var text = ui._add_label(v, tip, 13)
 	text.custom_minimum_size.x = 240
 	text.name = "GuideText"
+	if UITheme.phone_pages:
+		gl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if not run().is_over():
-		var skip = ui._add_button(v, "Skip tutorial", ui.skip_guided_tutorial)
+		var skip = ui._add_button(head, "Skip tutorial", ui.skip_guided_tutorial)
 		skip.name = "SkipTutorial"
 		skip.flat = true
 		skip.add_theme_font_size_override("font_size", 12)

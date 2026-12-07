@@ -238,7 +238,7 @@ func _side_panel(parent, side):
 const TILE_H = 100
 const LIST_MIN_H = 100
 const BANNER_H = 124
-const PHONE_BANNER_H = 72
+const PHONE_BANNER_H = 66
 const PHONE_LIST_MIN_H = 84
 
 class ReadyDot extends Control:

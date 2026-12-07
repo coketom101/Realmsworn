@@ -326,6 +326,102 @@
    "text": "A company from a market crowd, in one bell."
   },
   {
+   "id": "expansion1:mark_ruska",
+   "name": "Mark of the Longship",
+   "champion": "expansion1:champ_ruska",
+   "power": "expansion1:power_mark_ruska",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The tide brings them in. The tide takes them home."
+  },
+  {
+   "id": "expansion1:mark_vexa",
+   "name": "Mark of the Pitcaller",
+   "champion": "expansion1:champ_vexa",
+   "power": "expansion1:power_mark_vexa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She points. They fight. The crowd decides the rest."
+  },
+  {
+   "id": "expansion1:mark_hrodna",
+   "name": "Mark of the Bonepit",
+   "champion": "expansion1:champ_hrodna",
+   "power": "expansion1:power_mark_hrodna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Break one wall and the next one falls easier."
+  },
+  {
+   "id": "expansion1:mark_ottavia",
+   "name": "Mark of the Linewright",
+   "champion": "expansion1:champ_ottavia",
+   "power": "expansion1:power_mark_ottavia",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A soldier alone is a soldier. Three are a wall."
+  },
+  {
+   "id": "expansion1:mark_aldric",
+   "name": "Mark of the Banneret",
+   "champion": "expansion1:champ_aldric",
+   "power": "expansion1:power_mark_aldric",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Where the banner goes, the Dominion follows."
+  },
+  {
+   "id": "expansion1:mark_livia",
+   "name": "Mark of the Coinwright",
+   "champion": "expansion1:champ_livia",
+   "power": "expansion1:power_mark_livia",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Waste nothing. Count everything."
+  },
+  {
+   "id": "expansion1:mark_hask",
+   "name": "Mark of the Drill Yard",
+   "champion": "expansion1:champ_hask",
+   "power": "expansion1:power_mark_hask",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Left, right, left, right, and again."
+  },
+  {
+   "id": "expansion1:mark_ulfra",
+   "name": "Mark of the Gorehelm",
+   "champion": "expansion1:champ_ulfra",
+   "power": "expansion1:power_mark_ulfra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Only the strong march with Ulfra."
+  },
+  {
    "id": "expansion1:mark_wynn_6",
    "name": "Mark of the House Edge",
    "champion": "expansion1:champ_wynn",
@@ -648,6 +744,102 @@
     "gemstones": 150
    },
    "text": "One bell, and every door on the street opens."
+  },
+  {
+   "id": "expansion1:mark_ruska_6",
+   "name": "Mark of the Red Tide",
+   "champion": "expansion1:champ_ruska",
+   "power": "expansion1:power_mark_ruska_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every shore is hers for one night."
+  },
+  {
+   "id": "expansion1:mark_vexa_6",
+   "name": "Mark of the Bloodsand Crown",
+   "champion": "expansion1:champ_vexa",
+   "power": "expansion1:power_mark_vexa_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Win the crowd and you win the city."
+  },
+  {
+   "id": "expansion1:mark_hrodna_6",
+   "name": "Mark of the Falling Walls",
+   "champion": "expansion1:champ_hrodna",
+   "power": "expansion1:power_mark_hrodna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "No wall was ever built that she could not break."
+  },
+  {
+   "id": "expansion1:mark_ottavia_6",
+   "name": "Mark of the Ninth Legion",
+   "champion": "expansion1:champ_ottavia",
+   "power": "expansion1:power_mark_ottavia_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The line held at the river, and at the pass, and at the gate."
+  },
+  {
+   "id": "expansion1:mark_aldric_6",
+   "name": "Mark of the Iron Crown",
+   "champion": "expansion1:champ_aldric",
+   "power": "expansion1:power_mark_aldric_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One banner, one Dominion, one will."
+  },
+  {
+   "id": "expansion1:mark_livia_6",
+   "name": "Mark of the Golden Vault",
+   "champion": "expansion1:champ_livia",
+   "power": "expansion1:power_mark_livia_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The vault was built to be emptied, once."
+  },
+  {
+   "id": "expansion1:mark_hask_6",
+   "name": "Mark of the Endless March",
+   "champion": "expansion1:champ_hask",
+   "power": "expansion1:power_mark_hask_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The march ends when the sergeant says it ends."
+  },
+  {
+   "id": "expansion1:mark_ulfra_6",
+   "name": "Mark of the Iron Mountain",
+   "champion": "expansion1:champ_ulfra",
+   "power": "expansion1:power_mark_ulfra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "A mountain does not move. It waits for you to break on it."
   }
  ]
 }

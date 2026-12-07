@@ -37,7 +37,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONTENT = os.path.join(ROOT, "content")
-MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra"]
+MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra", "star_rewrite_new63"]
 ITEM_FILE = "items/star_items.json"
 ARCHETYPE = "star_signature"
 

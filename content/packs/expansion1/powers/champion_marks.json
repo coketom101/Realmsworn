@@ -721,6 +721,258 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_ruska",
+   "name": "Mark of the Longship",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally that costs 2 or less, grant it Scout.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "scout",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_vexa",
+   "name": "Mark of the Pitcaller",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a follower with 3 or more Power, grant it Challenger.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      },
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hrodna",
+   "name": "Mark of the Bonepit",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a follower with 4 or more Power, grant it Rampage.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "rampage",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      },
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ottavia",
+   "name": "Mark of the Linewright",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant the centre ally Tough this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "centre_ally",
+       "keyword": "tough",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_aldric",
+   "name": "Mark of the Banneret",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play an Iron Dominion unit, grant it Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_region",
+       "region": "Iron Dominion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_livia",
+   "name": "Mark of the Coinwright",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you left 2+ mana unspent, grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "mana"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hask",
+   "name": "Mark of the Drill Yard",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When 3 or more allies attack together, grant each +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "attackers"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ulfra",
+   "name": "Mark of the Gorehelm",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with 5 or more Power, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_wynn_6",
    "name": "Mark of the House Edge",
    "rarity": "legendary",
@@ -1491,6 +1743,245 @@
        "op": "recruit",
        "count": 1,
        "max_cost": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ruska_6",
+   "name": "Mark of the Red Tide",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant all allies +1|+0 and Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_vexa_6",
+   "name": "Mark of the Bloodsand Crown",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally kills an enemy, grant all allies +1|+0 this round and add 1 Crowd.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "crowd",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hrodna_6",
+   "name": "Mark of the Falling Walls",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally attacks, grant it +2|+0 and Rampage this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "rampage",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ottavia_6",
+   "name": "Mark of the Ninth Legion",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant the leftmost, centre and rightmost allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "leftmost_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "centre_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "rightmost_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_aldric_6",
+   "name": "Mark of the Iron Crown",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play an Iron Dominion card, grant all allies +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_region",
+       "region": "Iron Dominion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_livia_6",
+   "name": "Mark of the Golden Vault",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Gain 1 mana for each 5 Treasury.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "refill_mana",
+       "amount": {
+        "div": [
+         {
+          "counter": "treasury"
+         },
+         5
+        ]
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "treasury",
+       "value": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hask_6",
+   "name": "Mark of the Endless March",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Summon a Yard Recruit. Grant your Drill allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:yard_recruit"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "expansion1:drill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ulfra_6",
+   "name": "Mark of the Iron Mountain",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have an ally with 5+ Power, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "strong_allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

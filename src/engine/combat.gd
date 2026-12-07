@@ -199,6 +199,20 @@ func board_ids(p):
 		out.append(u["uid"])
 	return out
 
+# The units beside a unit on its own side (position, 63 new champions): the one played just before and just after.
+func neighbour_ids(uid):
+	var u = find_unit(uid)
+	if u == null:
+		return []
+	var ids = board_ids(u["owner"])
+	var i = ids.find(uid)
+	var out = []
+	if i > 0:
+		out.append(ids[i - 1])
+	if i >= 0 and i + 1 < ids.size():
+		out.append(ids[i + 1])
+	return out
+
 func equipped_ids(p):
 	var out = []
 	for u in players[p]["board"]:
@@ -851,6 +865,9 @@ func _play(p, index, target, targets = [], replace = -1):
 		priority = 1 - p
 	return true
 
+static func region_counter(region) -> String:
+	return "played_" + region.to_lower().replace(" ", "_").replace("'", "")
+
 # Counts a played card for both sides and tells them (card_played for its owner, enemy_plays for the other side).
 # event_unit is the unit it put on the board (-1 for other cards).
 func _note_play(p, id, uid = -1):
@@ -859,6 +876,9 @@ func _note_play(p, id, uid = -1):
 		_count(1 - p, "enemy_" + key, 1)
 	if db.cards.has(id) and card(id)["type"] == "unit":
 		_count(p, "units_played", 1)
+	# Allegiance (63 new champions): cards played per region, counter played_<region> ("played_iron_dominion").
+	if db.cards.has(id) and str(card(id).get("region", "")) != "":
+		_count(p, region_counter(str(card(id)["region"])), 1)
 	if db.cards.has(id) and card(id).has("knot_parts"):
 		_count(p, "knots_played", 1)
 		_broadcast(p, "knot_played", {"event_card": id, "event_unit": uid})
@@ -1184,13 +1204,16 @@ func _strike_attacker(a, defender):
 		var lethal = max(0, health_of(blk))
 		var power = strike_power(att)
 		var excess = 0
-		if has_kw(att, "overwhelm"):
+		var rampage = has_kw(att, "rampage")
+		if has_kw(att, "overwhelm") or rampage:
 			var needed = lethal + ((1 + kw_bonus(blk, "tough.amount")) if has_kw(blk, "tough") else 0)
 			if has_kw(blk, "barrier"):
 				needed = power
 			excess = max(0, power - needed)
 		_strike(att, blk, power - excess)
-		if excess > 0:
+		if excess > 0 and rampage:
+			excess = _rampage(att, blk, excess)
+		if excess > 0 and has_kw(att, "overwhelm"):
 			_lifesteal(att, damage_nexus(defender, excess + overwhelm_extra(att)))
 		if has_kw(att, "impact") and power > 0:
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
@@ -1206,8 +1229,29 @@ func _strike_attacker(a, defender):
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 		_queue_unit(att, "on_nexus_strike", {})
 		_count(att["owner"], "nexus_strikes", 1)
+		_count(att["owner"], "nexus_strikes_round", 1)
 		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
 		_after_strike(att)
+
+# Rampage (63 new champions): the damage left over after killing the blocker hits the strongest other enemy. Returns
+# what is still left after that (an Overwhelm unit sends it on to the Nexus).
+func _rampage(att, blk, excess) -> int:
+	var best = null
+	for u in players[1 - int(att["owner"])]["board"]:
+		if u["uid"] == blk["uid"] or health_of(u) <= 0:
+			continue
+		if best == null or power_of(u) > power_of(best):
+			best = u
+	if best == null:
+		return excess
+	var room = max(0, health_of(best)) + ((1 + kw_bonus(best, "tough.amount")) if has_kw(best, "tough") else 0)
+	if has_kw(best, "barrier"):
+		room = excess
+	var hit = min(excess, max(1, room))
+	_count(att["owner"], "rampage_damage", hit)
+	fx.append({"t": "zap", "p": att["owner"], "src": att["uid"], "dst": best["uid"], "amount": hit, "kind": "hurt"})   # UI only
+	damage_unit(best, hit, false)
+	return excess - hit
 
 func _strike(source, target, amount = -1):
 	if source.has("mask_of"):
@@ -2760,7 +2804,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round"]:
 			pl["counters"].erase(key)
 		pl["song_last"] = pl.get("song", [])
 		pl["song"] = []

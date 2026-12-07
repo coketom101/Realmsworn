@@ -296,3 +296,16 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
 - Op `summon` also places landmarks (param kind `board_card`: a unit or a landmark card); `side` works the same.
 - Counter `spells_cast_round`: spells you cast this round (resets at Round Start, like `attacks_round`). Use it for "storm" cards (a copy per spell this round) and "cast two spells this round" rewards.
 - Rules 3 (Combat.RULES 3, gated with rules_at_least(3), older battles replay as before): a copied spell keeps every pick of a multi-target spell (spell_cast carries `event_targets`; picks that are gone drop out, the copy fizzles only when none is left), and a Nexus at 0 ends the game between two triggers of the same chain (Combat._resolve_events checks the winner after each ability). The combat trick rule is in GAME_RULES.md.
+
+## Words for the 63 new champions (2026-12-07, tools/champions63/)
+- Base keyword `rampage` (Combat._strike_attacker / _rampage): when the attacker kills its blocker, the damage left
+  over hits the strongest other living enemy (as much as it takes to kill it); what is still left goes on to the Nexus
+  only if the attacker also has Overwhelm. Counter `rampage_damage` counts the spill (fx "zap" from attacker to victim).
+- Targets for the line (the board keeps play order, left to right; Combat.neighbour_ids): `neighbours` (the units
+  either side of the source), `event_neighbours` (either side of the event unit), `chosen_neighbours` (either side of
+  the chosen unit), `leftmost_ally`, `rightmost_ally`, `centre_ally` (the middle one; left of centre on an even board).
+- Count `strong_allies`: your allies with 5 or more Power (Mighty).
+- Region loyalty (Allegiance): condition `event_card_region {region}` (the event card prints that region), value
+  `{"region_count": region, "in": "board"|"hand"|"deck"|"dead"}`, and counter `played_<region>` (lower case, spaces
+  as underscores, e.g. `played_iron_dominion`; Combat.region_counter) for every card played that prints a region.
+- Counter `nexus_strikes_round`: allies' Nexus strikes this round (resets at Round Start; Bloodrush).

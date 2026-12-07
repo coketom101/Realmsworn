@@ -119,9 +119,10 @@ RESTRICTION_FACTOR = {"per_round": 0.85, "per_game": 0.6}
 # Target size multipliers (how many bodies an effect usually reaches).
 MANY = {"all_allies": 2.5, "other_allies": 2.0, "all_enemies": 2.5, "ally_champions": 1.0,
         "all_equipped_allies": 1.5, "all_ally_landmarks": 1.0, "all_chosen": 2.0, "frostbitten_enemies": 1.5,
-        "all_units": 0.5}
+        "all_units": 0.5, "neighbours": 1.5, "chosen_neighbours": 1.5, "event_neighbours": 1.5}
 OWN = {"self", "own_nexus", "chosen_ally", "all_allies", "other_allies", "weakest_ally", "strongest_ally", "random_ally",
-       "ally_champions", "weakest_other_ally", "strongest_other_ally", "all_equipped_allies", "event_unit"}
+       "ally_champions", "weakest_other_ally", "strongest_other_ally", "all_equipped_allies", "event_unit",
+       "neighbours", "chosen_neighbours", "leftmost_ally", "rightmost_ally", "centre_ally"}
 
 # Flat values for ops (per use; *amt = per point of amount).
 FLAT = {

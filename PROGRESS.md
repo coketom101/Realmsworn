@@ -2738,3 +2738,21 @@ come with an item, items on every copy), which merged while the release was prep
 - Overkill (astralab's "thrown"): a strike that leaves a unit OVERKILL_BY (3) or more below 0 Health throws it spinning off the table (BattleFx death step "thrown", _thrown, full effects only) with a code-made thump-and-whistle (Sound "overkill", BattleSounds.moments now reads the move's Combat.fx strikes). Frames: tools/anim_frames.gd -- <dir> full overkill (fx_demo_step 19).
 - Event outcomes and trader services are astralab choice boxes (UITheme.option_box, split_option): the choice in the display font over a gold line of what it does or costs, gold rim on a warm fill under the pointer, a red line when it cannot be picked. The buttons keep their whole text, so tools still find them by it.
 - Tests: tests/suites/astral_choice.gd.
+
+## The 63 new champions, batch 1: Crimson Reach and Iron Dominion (2026-12-07, thread "Build the 63 new champions")
+- Thomas approved 63 new champions on 2026-12-06 (every base region and Astralab pack to 10, plus two Worlds Beyond
+  sets: The Drake Clans and The Hollow Carnival). Designs: /mnt/project-files/designs/champions63/designs.md.
+- Everything of one champion lives in one block of a batch module, tools/champions63/b<N>_*.py (forms, own cards,
+  champion spell, four support cards, 20-card deck, reward cards, stars and signature item, signature relic, both
+  Marks, synergy buckets, subtype, Journey story, champion item, every picture subject). `tools/champions63/build.py`
+  writes the fragments `content/<pack>/<kind>/champions63_<batch>.json`; the shared tools read the rest through small
+  hooks (star_rewrite_new63.py, kits/new63.py, champion_marks.py MARKS, synergy_buckets TABLE, subtype_tagging
+  CHAMPION_SUBTYPE, journey_stories_packs, items_batch2/new63.py, make_art_list, pack_keyword_icons).
+  `sh tools/champions63/run_chain.sh` rebuilds and runs every tool in order; never run build.py alone.
+- Batch 1 (Expansion 1 pack): Ruska Redmane (Bloodrush, payoffs once an ally struck the enemy Nexus this round),
+  Domina Vexa Pitcaller (Spectacle, kills raise the Crowd), Hrodna Skullbreaker (base keyword Rampage), Marshal
+  Ottavia Linewright (Flank, the allies beside a unit and the ends of the line), Ensign Aldric Banneret (Allegiance,
+  Iron Dominion cards), Treasurer Livia Coinwright (Levy, unspent mana banked in the Treasury), Sergeant Hask
+  Drummond (Drill, 3+ attackers Rally once a round), Warlord Ulfra Gorehelm (Mighty, allies with 5+ Power).
+- Engine words: see EFFECT_ENGINE.md "Words for the 63 new champions"; tests tests/suites/champions63_engine.gd.
+  kit_audit knows the line targets as one plan ("position").

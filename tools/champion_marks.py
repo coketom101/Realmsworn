@@ -583,6 +583,12 @@ MARKS = [
 ]
 
 
+# The 63 new champions (2026-12-07): their 3-star Mark names and flavour live with each kit in tools/champions63/.
+import champions63  # noqa: E402
+
+MARKS += [mark(c.cid, c.mark3[0], c.mark3[1], c.mark3[2], *c.mark3[3]) for c in champions63.champions()]
+
+
 # ---------- the kit rework (overhaul Phase 2, 2026-12-06) ----------
 # The 3-star marks above keep their ids, names and flavour (saves own and bind them), but take their new rules from
 # tools/kits/<pack>.py, where each champion's signature relic and both marks are written together. Every kit also

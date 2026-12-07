@@ -1040,6 +1040,12 @@
       "id": "siege",
       "name": "Siege",
       "text": "This spell can also target the enemy Nexus."
+    },
+    {
+      "id": "rampage",
+      "name": "Rampage",
+      "ai_value": 0.9,
+      "text": "When I kill my blocker, the damage left over hits the strongest other enemy."
     }
   ]
 }

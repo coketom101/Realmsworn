@@ -617,6 +617,26 @@ def _load_themed():
             THEMED_SETS[prefix + pid] = d["region"]
 
 
+# The 63 new champions (2026-12-07): every picture subject lives with the champion's kit in tools/champions63/.
+def _new63():
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import champions63
+    for c in champions63.champions():
+        if c.pack == "beyond":
+            continue        # the themed sets use themed_looks/<set>.json
+        looks = champions63.card_looks()
+        CHAMPION_LOOKS[c.cid] = (c.look[0] + ", " + c.look[1], looks.get(c.forms[1], c.final_look))
+        FINAL_LOOKS[c.forms[-1]] = c.final_look
+        # the first level-up as one scene of its own (an "ascended form:" prompt came back as a two-panel picture)
+        FORM_LOOKS[c.forms[1]] = "%s, one single scene (not a before and after): %s" % (c.look[0], looks.get(c.forms[1], ""))
+        PLAIN_STAR_MOTIFS[c.key] = c.star_motif
+        STAR_MOTIFS[c.key] = c.star_motif
+        if c.relic_look:
+            OBJECT_LOOKS[champions63.relic_id(c)] = c.relic_look
+    for cid, look in champions63.card_looks().items():
+        CARD_LOOKS.setdefault(cid, look)
+
+
 KEYWORD_CUES = {
     "overwhelm": "massive and towering", "elusive": "shadowy and half-visible", "tough": "heavily armoured",
     "challenger": "in a dueling stance, pointing a weapon", "quick_attack": "lunging with swift motion",
@@ -733,6 +753,7 @@ _PLAIN_MOTIF_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "st
 PLAIN_STAR_MOTIFS = {k: v for k, v in (json.load(open(_PLAIN_MOTIF_FILE, encoding="utf-8")) if os.path.exists(_PLAIN_MOTIF_FILE) else {}).items()
                      if not k.startswith("_")}
 STAR_MOTIFS.update(PLAIN_STAR_MOTIFS)
+_new63()
 STAR_RIMS = {1: "a plain bronze rim, soft glow", 2: "a silver rim", 3: "a silver rim set with one gem, brighter glow",
              4: "a gold rim", 5: "an ornate gold rim, radiant", 6: "a blazing legendary gold rim with rays"}
 STAR_CUES = {

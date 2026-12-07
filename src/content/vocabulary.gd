@@ -52,6 +52,8 @@ const TARGETS = {
 	"strongest_enemy_follower": "the strongest enemy follower", "weakest_enemy_follower": "the weakest enemy follower",
 	"random_enemy_follower": "a random enemy follower", "weakest_ally_follower": "your weakest follower",
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
+	"neighbours": "the allies beside me", "event_neighbours": "the units beside that unit", "leftmost_ally": "your leftmost ally",
+	"rightmost_ally": "your rightmost ally", "centre_ally": "your ally in the middle", "chosen_neighbours": "the units beside the chosen one",
 }
 
 const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "ally_landmark", "enemy_landmark", "ally_countdown",
@@ -62,11 +64,11 @@ const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
-	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated"]
+	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand", "attack_token"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand", "attack_token", "strong_allies"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Keyword rules (op keyword_rule, Combat.kw_bonus): keyword -> the rules it has. Any stacking keyword also takes
 # "stacks" (more stacks each time some are added); "spells" is no keyword: your spells' damage and drain.
@@ -179,6 +181,7 @@ const CONDITIONS = {
 	"event_card_is": {"params": {"card": "card"}, "required": ["card"], "text": "the card is {card}"},
 	"event_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the card is a {card_type}"},
 	"event_card_subtype": {"params": {"subtype": "subtype"}, "required": ["subtype"], "text": "the card is a {subtype}"},
+	"event_card_region": {"params": {"region": "string"}, "required": ["region"], "text": "the card is from {region}"},
 	"event_unit_survives": {"params": {}, "required": [], "text": "that unit survives"},
 	"event_unit_is_ally": {"params": {}, "required": [], "text": "that unit is your ally"},
 	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},

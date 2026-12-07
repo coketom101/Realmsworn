@@ -14,6 +14,7 @@ const MAX_DEPTH = 8
 #   {"stat": "cost", "of": target} (a unit's card cost) | {"event_cost": true} (cost of the event card)
 #   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
 #   {"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
+#   {"region_count": region name, "in": "board"|"hand"|"deck"|"dead"} (your cards that print that region)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) == TYPE_INT:
@@ -31,6 +32,8 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return count(c, v["count"], p)
 	if v.has("subtype_count"):
 		return subtype_count(c, str(v["subtype_count"]), str(v.get("in", "board")), p)
+	if v.has("region_count"):
+		return region_count(c, str(v["region_count"]), str(v.get("in", "board")), p)
 	if v.has("stacks"):
 		var spec = v.get("of", "self")
 		var st = targets(c, spec, ctx) if spec != "self" else [ctx.get("source", -1)]
@@ -112,6 +115,8 @@ static func count(c, what, p):
 		"season": return c.season
 		"masks": return c.players[p]["board"].filter(func(u): return u.has("mask_of")).size()
 		"attackers": return c.attacks.size() if c.attacking_player == p else 0
+		# 63 new champions (Mighty): your allies with 5 or more Power.
+		"strong_allies": return c.players[p]["board"].filter(func(u): return c.power_of(u) >= 5).size()
 	c.fail("Unknown count: " + str(what))
 	return 0
 
@@ -129,6 +134,22 @@ static func subtype_count(c, sub, where, p):
 					n += 1
 		_:
 			c.fail("Unknown subtype_count place: " + where)
+	return n
+
+# How many of your units (board) or cards in hand, deck or grave print a region (Allegiance, 63 new champions).
+static func region_count(c, region, where, p):
+	var n = 0
+	match where:
+		"board":
+			for u in c.players[p]["board"]:
+				if str(c.card(u["card"]).get("region", "")) == region:
+					n += 1
+		"hand", "deck", "dead":
+			for id in c.players[p][where]:
+				if c.db.materialize(id) and str(c.card(id).get("region", "")) == region:
+					n += 1
+		_:
+			c.fail("Unknown region_count place: " + where)
 	return n
 
 # ---------- conditions ----------
@@ -157,6 +178,10 @@ static func condition(c, cond, ctx):
 		"event_card_type":
 			var id = _event_card(c, ctx)
 			return id != "" and c.card(id)["type"] == cond["card_type"]
+		"event_card_region":
+			# 63 new champions (Allegiance): the event card prints that region.
+			var rid = _event_card(c, ctx)
+			return rid != "" and str(c.card(rid).get("region", "")) == str(cond.get("region", ""))
 		"event_card_subtype":
 			var sid = _event_card(c, ctx)
 			return sid != "" and c.card(sid).get("subtypes", []).has(cond.get("subtype", ""))
@@ -311,6 +336,23 @@ static func targets(c, spec, ctx):
 			return c.board_ids(p).filter(func(uid): return c.find_unit(uid).has("mask_of"))
 		"enemy_reflections":
 			return c.board_ids(1 - p).filter(func(uid): return int(c.find_unit(uid).get("reflector", -1)) == p)
+		# Position (63 new champions): the board keeps play order, left to right.
+		"neighbours":
+			return c.neighbour_ids(ctx.get("source", -1))
+		"event_neighbours":
+			return c.neighbour_ids(ctx.get("event_unit", -1))
+		"chosen_neighbours":
+			var ct = ctx.get("target", -1)
+			return c.neighbour_ids(ct) if typeof(ct) == TYPE_INT else []
+		"leftmost_ally":
+			var lids = c.board_ids(p)
+			return [] if lids.is_empty() else [lids[0]]
+		"rightmost_ally":
+			var rids = c.board_ids(p)
+			return [] if rids.is_empty() else [rids[rids.size() - 1]]
+		"centre_ally":
+			var cids = c.board_ids(p)
+			return [] if cids.is_empty() else [cids[(cids.size() - 1) / 2]]
 	c.fail("Unknown target: " + str(spec))
 	return []
 

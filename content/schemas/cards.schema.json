@@ -91,7 +91,8 @@
         "masquerade",
         "mask",
         "fleeting",
-        "siege"
+        "siege",
+        "rampage"
       ]
     },
     "condition": {
@@ -126,7 +127,8 @@
             "event_card_is_champion",
             "event_rarity_at_least",
             "on_beat",
-            "season_is"
+            "season_is",
+            "event_card_region"
           ]
         },
         "keyword": {
@@ -208,6 +210,9 @@
             "autumn",
             "winter"
           ]
+        },
+        "region": {
+          "type": "string"
         }
       },
       "allOf": [
@@ -396,6 +401,20 @@
               "rarity"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event_card_region"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "region"
+            ]
+          }
         }
       ]
     },
@@ -520,7 +539,13 @@
             "strongest_enemy_follower",
             "weakest_enemy_follower",
             "random_enemy_follower",
-            "weakest_ally_follower"
+            "weakest_ally_follower",
+            "neighbours",
+            "event_neighbours",
+            "leftmost_ally",
+            "rightmost_ally",
+            "centre_ally",
+            "chosen_neighbours"
           ]
         },
         "into": {
@@ -1760,7 +1785,8 @@
                 "levelups",
                 "enemy_hand",
                 "attack_token",
-                "attackers"
+                "attackers",
+                "strong_allies"
               ]
             },
             "stat": {
@@ -1876,6 +1902,9 @@
                 "deck",
                 "dead"
               ]
+            },
+            "region_count": {
+              "type": "string"
             }
           },
           "additionalProperties": false

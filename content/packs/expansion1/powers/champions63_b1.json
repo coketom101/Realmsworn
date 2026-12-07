@@ -1,0 +1,1508 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ruska_1",
+      "name": "Raid Drums",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ruska",
+      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nexus_strikes",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ruska_2",
+      "name": "Shore Landing",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ruska",
+      "text": "Game Start: Gain 1 mana gem and create a Reaver Whelp in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:reaver_whelp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ruska_3",
+      "name": "Red Tide Rising",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ruska",
+      "text": "Game Start: Add 4 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nexus_strikes",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ruska_4",
+      "name": "Endless Raid",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ruska",
+      "text": "Round Start: Bloodrush is on from the start of the round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nexus_strikes_round",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ruska_5",
+      "name": "Warpaint",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ruska",
+      "text": "Ruska carries Red Mane Warpaint (+1|+1, Overwhelm). Your Bloodsworn allies have Scout.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "scout",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "bloodsworn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ruska_6",
+      "name": "The Red Mane",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ruska",
+      "text": "When an ally strikes the enemy Nexus, grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vexa_1",
+      "name": "Warm-Up Bout",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vexa",
+      "text": "Game Start: Add 1 Crowd. When an ally with Challenger attacks, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "challenger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vexa_2",
+      "name": "Full House",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vexa",
+      "text": "Game Start: Gain 1 mana gem and create a Call the Bout in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:call_the_bout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vexa_3",
+      "name": "Main Event",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vexa",
+      "text": "Game Start: Add 2 Crowd. When an ally with Challenger attacks, grant it +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "challenger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vexa_4",
+      "name": "Crowd Pleaser",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vexa",
+      "text": "Every ally has Spectacle: when an ally kills an enemy, add 1 Crowd.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vexa_5",
+      "name": "Laurel of the Pit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vexa",
+      "text": "Vexa carries Pitcaller's Whip (+1|+2, Quick Attack). Your Gladiators have Challenger.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gladiator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vexa_6",
+      "name": "Thunder of the Stands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vexa",
+      "text": "Round Start: Grant all allies +1|+1 for each 5 Crowd.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "counter": "crowd"
+                  },
+                  5
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "crowd"
+                  },
+                  5
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "crowd",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hrodna_1",
+      "name": "Warpath",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hrodna",
+      "text": "Game Start: Add 2 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rampage_damage",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hrodna_2",
+      "name": "Heavy Hands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hrodna",
+      "text": "Game Start: Gain 1 mana gem and create a Heavy Swing in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:heavy_swing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hrodna_3",
+      "name": "Unstoppable",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hrodna",
+      "text": "Game Start: Add 4 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rampage_damage",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hrodna_4",
+      "name": "Chain Reaction",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hrodna",
+      "text": "Your allies with Overwhelm also have Rampage.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "rampage",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "overwhelm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hrodna_5",
+      "name": "Skullbreaker's Maul",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hrodna",
+      "text": "Hrodna carries Skull Maul (+2|+1, Overwhelm). Your Gladiators get +1|+0 and Rampage.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "rampage",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gladiator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hrodna_6",
+      "name": "Nothing Stands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hrodna",
+      "text": "Your allies have Rampage. When an ally kills an enemy, deal 2 to the strongest other enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "rampage",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottavia_1",
+      "name": "Dress the Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottavia",
+      "text": "Game Start: Add 2 Flank. Round Start: Grant the centre ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flanks",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottavia_2",
+      "name": "Drilled Ranks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottavia",
+      "text": "Game Start: Gain 1 mana gem and create a Close Ranks in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:close_ranks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottavia_3",
+      "name": "Shoulder to Shoulder",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottavia",
+      "text": "Game Start: Add 4 Flank. Round Start: Grant the centre ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flanks",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottavia_4",
+      "name": "Every Soldier Flanks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottavia",
+      "text": "When you summon an ally, grant the allies beside it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_neighbours",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottavia_5",
+      "name": "Marshal's Baton",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottavia",
+      "text": "Ottavia carries Marshal's Baton (+1|+2, Tough). Your Soldiers have Flank.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:flank",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottavia_6",
+      "name": "The Wall of the Dominion",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottavia",
+      "text": "Round Start: Grant all allies +1|+1, and the ends of the line another +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "leftmost_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "rightmost_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aldric_1",
+      "name": "Sworn In",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aldric",
+      "text": "Game Start: Add 2 Iron Dominion cards played. When you play an Iron Dominion unit, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "played_iron_dominion",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_region",
+              "region": "Iron Dominion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aldric_2",
+      "name": "Muster",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aldric",
+      "text": "Game Start: Gain 1 mana gem and create a Rally to the Banner in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rally_to_the_banner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aldric_3",
+      "name": "Sworn Brothers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aldric",
+      "text": "Game Start: Add 4 Iron Dominion cards played. When you play an Iron Dominion unit, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "played_iron_dominion",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_region",
+              "region": "Iron Dominion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aldric_4",
+      "name": "One Flag",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aldric",
+      "text": "Allegiance needs only 2 Iron Dominion allies: Round Start, if you have 2, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "region_count": "Iron Dominion"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aldric_5",
+      "name": "Banneret's Oath",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aldric",
+      "text": "Aldric carries Ensign's Banner (+1|+1, Tough). Your Soldiers get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aldric_6",
+      "name": "Banner Over All",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aldric",
+      "text": "Round Start: Grant all allies +1|+1 for each 5 Iron Dominion cards you played.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "counter": "played_iron_dominion"
+                  },
+                  5
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "played_iron_dominion"
+                  },
+                  5
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "played_iron_dominion",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_livia_1",
+      "name": "Opening Balance",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_livia",
+      "text": "Game Start: Add 2 to the Treasury and 2 banked mana. Round End: Heal your Nexus 1 if you banked mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "banked",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_livia_2",
+      "name": "Petty Cash",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_livia",
+      "text": "Game Start: Gain 1 mana gem and create a Savings in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:savings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_livia_3",
+      "name": "Healthy Reserves",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_livia",
+      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 2 if you banked mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "banked",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_livia_4",
+      "name": "Compound Interest",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_livia",
+      "text": "Round Start: Add 1 to the Treasury for each 4 it holds.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "treasury"
+                  },
+                  4
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "treasury",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_livia_5",
+      "name": "Treasurer's Seal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_livia",
+      "text": "Livia carries Ledger of the Mint (+1|+2, SpellShield). Your Soldiers get +0|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_livia_6",
+      "name": "The Dominion Pays",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_livia",
+      "text": "Round Start: If the Treasury holds 10, grant all allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "treasury",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hask_1",
+      "name": "Morning Drill",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hask",
+      "text": "Game Start: Add 1 Drill. When you summon a Yard Recruit, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "drills",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:yard_recruit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hask_2",
+      "name": "Kit Inspection",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hask",
+      "text": "Game Start: Gain 1 mana gem and create a Fall In! in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:fall_in"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hask_3",
+      "name": "Square Bashing",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hask",
+      "text": "Game Start: Add 1 Drill. When you summon a Yard Recruit, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "drills",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:yard_recruit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hask_4",
+      "name": "By the Pair",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hask",
+      "text": "Drill needs only 2 attackers: when 2 allies attack together, Rally (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "add_counter",
+              "counter": "drills",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hask_5",
+      "name": "Sergeant's Stripes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hask",
+      "text": "Hask carries Sergeant's Whistle (+1|+1, Quick Attack). Your Soldiers get +1|+0 and Drill.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:drill",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hask_6",
+      "name": "Never Stop Marching",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hask",
+      "text": "Your allies have Drill. When an ally attacks, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:drill",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulfra_1",
+      "name": "Heavy Lifting",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulfra",
+      "text": "Game Start: Add 2 Might. Round Start: Grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "might",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulfra_2",
+      "name": "Raw Iron",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulfra",
+      "text": "Game Start: Gain 1 mana gem and create a Test of Strength in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:test_of_strength"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulfra_3",
+      "name": "Iron Training",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulfra",
+      "text": "Game Start: Add 4 Might. Round Start: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "might",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulfra_4",
+      "name": "Might of the Many",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulfra",
+      "text": "Round End: Add 1 Might for each ally with 5+ Power, Mighty or not.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "might",
+              "amount": {
+                "count": "strong_allies"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "strong_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulfra_5",
+      "name": "Gorehelm's Crest",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulfra",
+      "text": "Ulfra carries Gorehelm (+2|+2, Overwhelm). Your Soldiers get +2|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ulfra_6",
+      "name": "Iron Mountain",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ulfra",
+      "text": "Round Start: If you have 3+ allies with 5+ Power, grant all allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "strong_allies"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

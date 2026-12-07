@@ -18,6 +18,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_aldric",
+      "name": "Ensign's Banner",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_aldric",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "expansion1:sig_almer",
       "name": "Pressed Leaf Charm",
       "rarity": "legendary",
@@ -162,6 +178,38 @@
       ]
     },
     {
+      "id": "expansion1:sig_hask",
+      "name": "Sergeant's Whistle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_hask",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_hrodna",
+      "name": "Skull Maul",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_hrodna",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Overwhelm.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
       "id": "expansion1:sig_juniper",
       "name": "Mainspring Charm",
       "rarity": "legendary",
@@ -191,6 +239,22 @@
       "health": 1,
       "keywords": [
         "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_livia",
+      "name": "Ledger of the Mint",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_livia",
+      "archetype": "star_signature",
+      "text": "+1|+2 and SpellShield.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spellshield"
       ]
     },
     {
@@ -242,6 +306,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_ottavia",
+      "name": "Marshal's Baton",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ottavia",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "expansion1:sig_peregrine",
       "name": "Lucky Thread",
       "rarity": "legendary",
@@ -271,6 +351,22 @@
       "health": 1,
       "keywords": [
         "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_ruska",
+      "name": "Red Mane Warpaint",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ruska",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
       ]
     },
     {
@@ -386,6 +482,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_ulfra",
+      "name": "Gorehelm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ulfra",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Overwhelm.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
       "id": "expansion1:sig_vessa",
       "name": "Amber Clasp",
       "rarity": "legendary",
@@ -399,6 +511,22 @@
       "health": 1,
       "keywords": [
         "overwhelm"
+      ]
+    },
+    {
+      "id": "expansion1:sig_vexa",
+      "name": "Pitcaller's Whip",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_vexa",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Quick Attack.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
       ]
     },
     {

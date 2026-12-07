@@ -51,6 +51,9 @@ SOFT_FILLER = {"base:bolt": "base:syn_spells", "base:spark": "base:syn_spells", 
                "base:iron_edge": "base:syn_equipment"}
 
 
+POSITION_TARGETS = {"neighbours", "event_neighbours", "chosen_neighbours", "leftmost_ally", "rightmost_ally", "centre_ally"}
+
+
 def is_filler(db, plan, card_id):
     if card_id in FILLER:
         return True
@@ -219,6 +222,9 @@ def hooks_of(db, entry, follow_tokens=True):
                     h.ops.add("debuff")      # -1|-1 to enemies: Entropy, Crush, Wither...
             if x.get("round") is True:
                 h.counters.add("count:round")
+            # Position (63 new champions, Flank): the allies beside a unit and the ends or centre of the line.
+            if x.get("target") in POSITION_TARGETS:
+                h.ops.add("position")
             if isinstance(x.get("type"), str) and ("conditions" not in x or x.get("type") in ("any", "all")):
                 h.conds.add(x["type"])
             for key in ("card", "into", "item"):

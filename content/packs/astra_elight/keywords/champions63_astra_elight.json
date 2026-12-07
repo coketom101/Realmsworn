@@ -49,7 +49,7 @@
         }
       ],
       "ai_value": 0.6,
-      "board_fx": "holy"
+      "board_fx": "halo"
     },
     {
       "id": "astra_elight:reliquary",
@@ -69,14 +69,14 @@
         }
       ],
       "ai_value": 0.4,
-      "board_fx": "holy"
+      "board_fx": "gilded"
     },
     {
       "id": "astra_elight:hymn",
       "name": "Hymn",
       "text": "When played: If I cost more than the last Hymn card you played this round, add a Verse. Every 3 Verses in a round sing a Crescendo: grant all allies +1|+1.",
       "ai_value": 0.3,
-      "board_fx": "holy"
+      "board_fx": "gilded_thin"
     },
     {
       "id": "astra_elight:lightwatch",
@@ -95,7 +95,7 @@
         }
       ],
       "ai_value": 0.4,
-      "board_fx": "holy"
+      "board_fx": "ward"
     }
   ]
 }

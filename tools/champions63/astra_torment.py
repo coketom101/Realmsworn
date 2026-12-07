@@ -173,6 +173,7 @@ ch = B.champion("hollowmaw", "Hollowmaw, the Offering Priest", "Offering Priest"
                 "Hollowmaw keeps the altar in the chapel no one else will enter. The court sends him its unwanted, and "
                 "the altar sends back power. He says the dead don't mind. He has asked them.",
                 "combo", ["sacrifice", "death"], "expert", ["death", "engine"], "acolyte", "maw")
+ch.short = "Hollowmaw"
 B.form("hollowmaw", "Hollowmaw", 3, 2, 4, [OF],
        "When summoned: Offer your weakest other follower and draw 2. Level up: You've made 4 Offerings.",
        [ab("on_summon", offer("weakest_ally_follower") + [draw(2)], cond=MANY)],
@@ -316,6 +317,7 @@ ch = B.champion("seratha", "Seratha, Plague Mother", "Plague Mother", RT, "the S
                 "When the tyrant needs a city emptied, he does not send soldiers. He sends Seratha and her children: "
                 "rats, flies and fevers, all of whom love her dearly.",
                 "control", ["removal", "defence"], "intermediate", ["lockdown", "removal"], "witch", "skull")
+ch.short = "Seratha"
 B.form("seratha", "Seratha", 3, 2, 4, [],
        "When summoned: Give the strongest enemy Contagion. When an enemy with Contagion dies, grant me +1|+1. "
        "Level up: Contagion has spread 6 times.",

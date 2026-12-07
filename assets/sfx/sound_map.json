@@ -791,6 +791,18 @@
    "len": 0.7,
    "gain": 0.4
   },
+  "astra_elight:bellsong": {
+   "v": "choir",
+   "root": 64,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
   "astra_elight:blessed_keyword": {
    "v": "choir",
    "root": 69,
@@ -811,9 +823,31 @@
    "len": 0.7,
    "gain": 0.4
   },
+  "astra_elight:hymn": {
+   "v": "pluck",
+   "root": 65,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "astra_elight:judgement_keyword": {
    "v": "choir",
    "root": 55,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:lightwatch": {
+   "v": "choir",
+   "root": 69,
    "notes": [
     7,
     0
@@ -831,6 +865,18 @@
    ],
    "gap": 0.09,
    "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:reliquary": {
+   "v": "pluck",
+   "root": 67,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
    "gain": 0.4
   },
   "astra_elight:valor": {
@@ -879,6 +925,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "astra_rev:equivalence": {
+   "v": "pluck",
+   "root": 71,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "astra_rev:gestate": {
    "v": "bubble",
    "root": 67,
@@ -907,6 +964,17 @@
    "notes": [
     0,
     3
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:recur": {
+   "v": "bell",
+   "root": 67,
+   "notes": [
+    5,
+    0
    ],
    "gap": 0.09,
    "len": 0.45,
@@ -968,6 +1036,29 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "astra_rev:unburden": {
+   "v": "chime",
+   "root": 81,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:unmake": {
+   "v": "pluck",
+   "root": 74,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "astra_rev:upturned": {
    "v": "glass",
    "root": 82,
@@ -975,6 +1066,16 @@
     0
    ],
    "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_torment:contagion": {
+   "v": "bell",
+   "root": 77,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
    "len": 0.45,
    "gain": 0.4
   },
@@ -1014,6 +1115,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "astra_torment:offering": {
+   "v": "pluck",
+   "root": 64,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "astra_torment:puppet": {
    "v": "dark",
    "root": 56,
@@ -1023,6 +1135,17 @@
    ],
    "gap": 0.09,
    "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_torment:shackle": {
+   "v": "glass",
+   "root": 74,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
    "gain": 0.4
   },
   "astra_torment:spite": {
@@ -1045,6 +1168,16 @@
    ],
    "gap": 0.09,
    "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_torment:terror": {
+   "v": "bell",
+   "root": 70,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
    "gain": 0.4
   },
   "astra_torment:torment_keyword": {
@@ -1887,10 +2020,10 @@
   },
   "beyond:sanctify": {
    "v": "choir",
-   "root": 64,
+   "root": 69,
    "notes": [
     0,
-    3,
+    4,
     7
    ],
    "gap": 0.09,
@@ -2906,6 +3039,15 @@
     17
    ]
   },
+  "astra_elight:benedikt": {
+   "theme": "order of the eternal light",
+   "notes": [
+    9,
+    17,
+    16,
+    21
+   ]
+  },
   "astra_elight:celestine": {
    "theme": "order of the eternal light",
    "notes": [
@@ -2933,6 +3075,15 @@
     22
    ]
   },
+  "astra_elight:lumen": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    7,
+    14,
+    21
+   ]
+  },
   "astra_elight:mirabel": {
    "theme": "order of the eternal light",
    "notes": [
@@ -2942,6 +3093,15 @@
     23
    ]
   },
+  "astra_elight:odile": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    9,
+    12,
+    19
+   ]
+  },
   "astra_elight:seraphine": {
    "theme": "order of the eternal light",
    "notes": [
@@ -2949,6 +3109,15 @@
     2,
     12,
     19
+   ]
+  },
+  "astra_elight:ysmeine": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    2,
+    11,
+    16
    ]
   },
   "astra_rev:azrakel": {
@@ -2969,6 +3138,15 @@
     12
    ]
   },
+  "astra_rev:kethra": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    7,
+    7,
+    21
+   ]
+  },
   "astra_rev:morvath": {
    "theme": "the final revelation",
    "notes": [
@@ -2976,6 +3154,24 @@
     18,
     18,
     25
+   ]
+  },
+  "astra_rev:null": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    0,
+    2,
+    12
+   ]
+  },
+  "astra_rev:orvanne": {
+   "theme": "the final revelation",
+   "notes": [
+    7,
+    11,
+    12,
+    19
    ]
   },
   "astra_rev:rev_eternus": {
@@ -2994,6 +3190,15 @@
     2,
     6,
     18
+   ]
+  },
+  "astra_rev:unburdened": {
+   "theme": "the final revelation",
+   "notes": [
+    7,
+    18,
+    21,
+    28
    ]
   },
   "astra_rev:vaeth": {
@@ -3023,6 +3228,15 @@
     21
    ]
   },
+  "astra_torment:dreadmaw": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    11,
+    17,
+    20
+   ]
+  },
   "astra_torment:grizelda": {
    "theme": "reign of torment",
    "notes": [
@@ -3030,6 +3244,24 @@
     2,
     2,
     23
+   ]
+  },
+  "astra_torment:hollowmaw": {
+   "theme": "reign of torment",
+   "notes": [
+    2,
+    7,
+    12,
+    19
+   ]
+  },
+  "astra_torment:seratha": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    0,
+    2,
+    20
    ]
   },
   "astra_torment:sorrowyn": {
@@ -3048,6 +3280,15 @@
     3,
     12,
     17
+   ]
+  },
+  "astra_torment:vexis": {
+   "theme": "reign of torment",
+   "notes": [
+    3,
+    7,
+    17,
+    22
    ]
   },
   "astra_torment:ysgarde": {
@@ -4548,36 +4789,60 @@
  "forms": {
   "astra_elight:aldwin_2": "astra_elight:aldwin",
   "astra_elight:aldwin_3": "astra_elight:aldwin",
+  "astra_elight:benedikt_2": "astra_elight:benedikt",
+  "astra_elight:benedikt_3": "astra_elight:benedikt",
   "astra_elight:celestine_2": "astra_elight:celestine",
   "astra_elight:celestine_3": "astra_elight:celestine",
   "astra_elight:elight_aurelian_l2": "astra_elight:elight_aurelian",
   "astra_elight:elight_aurelian_l3": "astra_elight:elight_aurelian",
   "astra_elight:halvard_2": "astra_elight:halvard",
   "astra_elight:halvard_3": "astra_elight:halvard",
+  "astra_elight:lumen_2": "astra_elight:lumen",
+  "astra_elight:lumen_3": "astra_elight:lumen",
   "astra_elight:mirabel_2": "astra_elight:mirabel",
   "astra_elight:mirabel_3": "astra_elight:mirabel",
+  "astra_elight:odile_2": "astra_elight:odile",
+  "astra_elight:odile_3": "astra_elight:odile",
   "astra_elight:seraphine_2": "astra_elight:seraphine",
   "astra_elight:seraphine_3": "astra_elight:seraphine",
+  "astra_elight:ysmeine_2": "astra_elight:ysmeine",
+  "astra_elight:ysmeine_3": "astra_elight:ysmeine",
   "astra_rev:azrakel_2": "astra_rev:azrakel",
   "astra_rev:azrakel_3": "astra_rev:azrakel",
   "astra_rev:ilyth_2": "astra_rev:ilyth",
   "astra_rev:ilyth_3": "astra_rev:ilyth",
+  "astra_rev:kethra_2": "astra_rev:kethra",
+  "astra_rev:kethra_3": "astra_rev:kethra",
   "astra_rev:morvath_2": "astra_rev:morvath",
   "astra_rev:morvath_3": "astra_rev:morvath",
+  "astra_rev:null_2": "astra_rev:null",
+  "astra_rev:null_3": "astra_rev:null",
+  "astra_rev:orvanne_2": "astra_rev:orvanne",
+  "astra_rev:orvanne_3": "astra_rev:orvanne",
   "astra_rev:thessilune_2": "astra_rev:thessilune",
   "astra_rev:thessilune_3": "astra_rev:thessilune",
+  "astra_rev:unburdened_2": "astra_rev:unburdened",
+  "astra_rev:unburdened_3": "astra_rev:unburdened",
   "astra_rev:vaeth_2": "astra_rev:vaeth",
   "astra_rev:vaeth_3": "astra_rev:vaeth",
   "astra_torment:brask_2": "astra_torment:brask",
   "astra_torment:brask_3": "astra_torment:brask",
   "astra_torment:casimir_2": "astra_torment:casimir",
   "astra_torment:casimir_3": "astra_torment:casimir",
+  "astra_torment:dreadmaw_2": "astra_torment:dreadmaw",
+  "astra_torment:dreadmaw_3": "astra_torment:dreadmaw",
   "astra_torment:grizelda_2": "astra_torment:grizelda",
   "astra_torment:grizelda_3": "astra_torment:grizelda",
+  "astra_torment:hollowmaw_2": "astra_torment:hollowmaw",
+  "astra_torment:hollowmaw_3": "astra_torment:hollowmaw",
+  "astra_torment:seratha_2": "astra_torment:seratha",
+  "astra_torment:seratha_3": "astra_torment:seratha",
   "astra_torment:sorrowyn_2": "astra_torment:sorrowyn",
   "astra_torment:sorrowyn_3": "astra_torment:sorrowyn",
   "astra_torment:torment_king_l2": "astra_torment:torment_king",
   "astra_torment:torment_king_l3": "astra_torment:torment_king",
+  "astra_torment:vexis_2": "astra_torment:vexis",
+  "astra_torment:vexis_3": "astra_torment:vexis",
   "astra_torment:ysgarde_2": "astra_torment:ysgarde",
   "astra_torment:ysgarde_3": "astra_torment:ysgarde",
   "base:aldous_2": "base:aldous",

@@ -1,0 +1,129 @@
+{
+ "_about": "The four new Order of the Eternal Light champions (tools/champions63/astra_elight.py, written by astra_extras.py): the pack's own theme words, so they match its repainted pictures.",
+ "prefix": "astra_elight:",
+ "region": "Order of the Eternal Light",
+ "style": "paint",
+ "theme": "holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order",
+ "object_theme": "holy high fantasy theme, white marble and gold, radiant sunlight",
+ "champions": {
+  "odile": {
+   "look": "Saint Odile, a young saint with short golden hair and calm grey eyes, wearing white and gold robes over light plate, a long bell rope wound around her forearm",
+   "forms": {
+    "odile": "a young saint in white and gold pulling the rope of a great bronze bell, light spilling from the belfry",
+    "odile_2": "standing on the belfry ledge at dawn as golden sound rings out over a kneeling army",
+    "odile_3": "floating before a colossal golden bell in the sky, rings of light spreading across the battlefield below"
+   },
+   "own_looks": true
+  },
+  "benedikt": {
+   "look": "Brother Benedikt, a broad bald monk-smith in his sixties with a thick white beard and kind eyes, white robes rolled to the elbow under a scorched leather apron, a golden forge hammer in his fist",
+   "forms": {
+    "benedikt": "a broad monk-smith in a leather apron over white robes, hammering a glowing golden mace on an anvil",
+    "benedikt_2": "the monk-smith handing a shining sword to a kneeling young templar in a candlelit armoury",
+    "benedikt_3": "standing before a great forge of white fire, a wall of gleaming heirloom weapons rising behind him"
+   },
+   "own_looks": true
+  },
+  "ysmeine": {
+   "look": "Lady Ysmeine, a tall elegant choir-mistress in her forties with braided auburn hair and bright green eyes, wearing flowing white and gold choir robes with a high golden collar, a slender silver baton in one hand",
+   "forms": {
+    "ysmeine": "a tall choir-mistress in white and gold robes raising a slender baton as golden notes rise from a choir",
+    "ysmeine_2": "singing alone on a cathedral balcony, her voice a visible ribbon of golden light over the army below",
+    "ysmeine_3": "conducting a vast choir of light that fills the sky above the cathedral, rays of song striking the enemy"
+   },
+   "own_looks": true
+  },
+  "lumen": {
+   "look": "Sir Lumen, a lean knight in his thirties with tousled brown hair and warm amber eyes, wearing white plate with a golden sun on the breastplate and a long blue cloak, carrying a tall lantern pole",
+   "forms": {
+    "lumen": "a knight in white plate holding a tall lantern pole, lighting a stone beacon on a dark hillside",
+    "lumen_2": "marching at the head of a column of soldiers along a road lined with burning beacons",
+    "lumen_3": "standing on a mountain top as a chain of beacons lights up across the whole land behind him"
+   },
+   "own_looks": true
+  }
+ },
+ "cards": {
+  "bell_novice": "a young novice in white robes clutching a small handbell",
+  "vigil_templar": "a templar kneeling in prayer before a chapel candle, sword point down",
+  "last_rites": "a priest's hand tracing a golden sign over a wounded knight's brow",
+  "knight_of_the_knell": "a heavy knight with a bell engraved on his breastplate, standing guard at a belfry door",
+  "dawnspire_belfry": "a tall white belfry tower with a great bronze bell glowing at sunrise",
+  "death_knell": "a bell tolling as a golden shockwave strikes down an enemy knight",
+  "bell_choir_martyr": "a choir monk in gold-trimmed robes singing with arms spread wide",
+  "toll_the_great_bell": "the bellwarden striking the great bell as golden sound waves wash over kneeling knights",
+  "candle_bearer": "a smiling acolyte carrying a tall golden candle",
+  "ring_for_the_fallen": "a single bell rope swinging in an empty chapel",
+  "belltower_guard": "a stout guard in white plate standing at the foot of a belltower stair",
+  "mourning_sister": "a sister of the order in a grey veil laying a white rose on a fallen knight",
+  "chapel_of_echoes": "a small white chapel whose bell rings by itself",
+  "knight_of_the_long_vigil": "an old knight in gleaming plate holding a lantern on a long night watch",
+  "hymn_of_the_fallen": "a choir of knights singing over a battlefield as golden light rises from the fallen",
+  "bellringers_hound": "a white hound with a small bell on its collar bounding forward",
+  "dawn_acolyte": "an acolyte raising her hands to a rising sun",
+  "final_blessing": "golden light falling on a dying knight's upturned face",
+  "lightforged_mace": "a gleaming golden flanged mace with a sun-shaped head",
+  "reliquary_shield": "a tall white kite shield with a small reliquary set into its boss",
+  "saints_hammer": "a huge two-handed warhammer engraved with saints, glowing golden runes",
+  "forge_novice": "a young novice in a soot-streaked apron carrying tongs and a bucket",
+  "lightforge_templar": "a templar raising a freshly forged golden blade, sparks still falling from it",
+  "blessing_of_the_anvil": "a monk's hammer striking a knight's sword in a burst of golden sparks",
+  "lightforge_abbey": "a fortified abbey with a great forge chimney breathing golden smoke",
+  "hand_down_the_relic": "an old templar placing his sword in the hands of a young squire as the monk-smith blesses it",
+  "abbey_squire": "an eager squire polishing a helmet too big for him",
+  "censer_flail": "a flail whose head is a smoking golden censer",
+  "armourer_of_the_order": "a grey-bearded armourer fitting a breastplate on a knight",
+  "temper_the_blade": "a glowing blade plunged hissing into holy water",
+  "heirloom_blade": "an ancient longsword with a worn leather grip and a golden crossguard",
+  "reliquary_warden": "a heavy templar guarding a golden reliquary chest",
+  "hall_of_heirlooms": "a long hall of old weapons and banners on the walls",
+  "knight_of_the_inheritance": "a knight in shining plate receiving a great hammer from an older knight",
+  "pilgrims_staff": "a plain wooden staff bound in brass with a little sun on top",
+  "forge_acolyte": "an acolyte pumping a forge's bellows",
+  "opening_note": "a single golden musical note glowing in a dark nave",
+  "rising_note": "a stair of golden notes rising up a cathedral pillar",
+  "choir_novice": "a small novice in a white choir robe singing with her eyes closed",
+  "cantor_of_the_order": "a robed cantor holding an open book of hymns lit by a candle",
+  "chorister_knight": "a knight singing as he marches, golden notes swirling around his shield",
+  "antiphon": "two choirs facing each other across a nave, light passing between them",
+  "organ_master": "an old organist at a huge golden pipe organ, pipes glowing",
+  "gloria": "a burst of golden light and song from a cathedral rose window",
+  "crescendo": "the choir-mistress sweeping her baton upward as the whole choir hits its highest note",
+  "bell_choirboy": "a cheeky choirboy ringing a small handbell",
+  "psalm_of_steel": "a sword raised in a golden ray as a psalm is sung",
+  "precentor": "a stern precentor beating time with a long staff",
+  "vespers": "evening light through cathedral windows as monks sing vespers",
+  "cathedral_tenor": "a big tenor in gold-trimmed robes singing with his arms spread wide",
+  "choir_loft": "an empty choir loft with open hymn books on every stand",
+  "soaring_seraph": "a winged seraph singing as it rises through a cathedral dome",
+  "canticle": "a single golden note settling on a soldier's helmet",
+  "wandering_minstrel": "a barefoot minstrel with a lute on a dusty road",
+  "rising_chorus": "a crowd of pilgrims singing on a hillside at dawn",
+  "unlit_beacon": "a cold stone beacon tower on a dark hill, waiting for its fire",
+  "lit_beacon": "a stone beacon tower blazing with golden fire against the night sky",
+  "lantern_bearer": "a young squire carrying a lantern on a pole through the dark",
+  "beacon_squire": "a squire hauling a bundle of firewood up a hill",
+  "kindle": "a gauntleted hand striking a flint over oiled kindling",
+  "night_patrol": "two knights walking a dark road with lanterns raised",
+  "watchfire_tower": "a tall watchtower with an iron fire basket on top, smoke rising",
+  "light_the_way": "a column of soldiers marching through the night under a river of golden light",
+  "warden_of_the_road": "an armoured giant of a knight carrying a beacon brazier on his back",
+  "lantern_oath": "the lantern knight swearing an oath as his lantern flares into a shield of light",
+  "torch_runner": "a light-footed runner carrying a torch along a hill road",
+  "oil_and_flint": "a flask of oil and a flint striker on a stone ledge",
+  "lamplighter": "an old lamplighter with a long brass pole",
+  "shieldbearer_of_dawn": "a knight raising a tower shield that glows like the rising sun",
+  "waystation": "a small roadside shelter with a cold brazier and a bench",
+  "beacon_keeper": "a grizzled keeper in a fur cloak tending a beacon fire",
+  "lanternlight_ward": "golden shields of light appearing before a battle line",
+  "knight_of_the_long_road": "a tall knight on a white horse riding along a road of burning beacons",
+  "roadside_guard": "a guard leaning on a spear by a milestone",
+  "shrine_lamp": "a little shrine with an oil lamp burning"
+ },
+ "relics": {
+  "relic_bronze_clapper": "a heavy bronze bell clapper wrapped in white silk, glowing faintly gold",
+  "relic_anvil_of_the_saints": "a small golden anvil engraved with praying saints, glowing white-hot at its edges",
+  "relic_golden_tuning_fork": "a golden tuning fork humming with visible rings of light",
+  "relic_everburning_wick": "a short white candle wick that burns with a golden flame in a crystal holder"
+ }
+}

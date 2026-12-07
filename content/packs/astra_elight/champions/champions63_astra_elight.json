@@ -10,7 +10,7 @@
       "description": "Odile rings the great bell of the Dawnspire for every knight of the order who falls. The bell has never rung for nothing: each toll calls the fallen one's courage down onto everyone still standing.",
       "playstyle": "midrange",
       "themes": [
-        "hallowed",
+        "death",
         "growth"
       ],
       "difficulty": "beginner",
@@ -136,7 +136,7 @@
       "playstyle": "midrange",
       "themes": [
         "equipment",
-        "heirlooms"
+        "death"
       ],
       "difficulty": "intermediate",
       "starter_deck": "astra_elight:starter_benedikt",
@@ -260,7 +260,7 @@
       "description": "Ysmeine leads the great choir of the order. She teaches one rule above all others: begin softly, and rise. A battle line that sings in order fights like one voice.",
       "playstyle": "combo",
       "themes": [
-        "sequencing",
+        "spells",
         "growth"
       ],
       "difficulty": "expert",
@@ -385,8 +385,8 @@
       "description": "Lumen walks the long road between the order's chapels at night, lighting the beacons as he goes. Where a beacon burns, the order's soldiers march under a shield of light.",
       "playstyle": "midrange",
       "themes": [
-        "landmarks",
-        "protection"
+        "engine",
+        "defence"
       ],
       "difficulty": "intermediate",
       "starter_deck": "astra_elight:starter_lumen",

@@ -36,7 +36,7 @@
       "id": "astra_rev:relic_shard_of_nothing",
       "name": "Shard of Nothing",
       "rarity": "epic",
-      "text": "Null, only. Round Start: Grant your champions +1|+1 for each 6 Void.",
+      "text": "Null only. Round Start: Grant your champions +1|+1 for each 6 Void.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -78,7 +78,7 @@
       "id": "astra_rev:relic_bell_of_return",
       "name": "Bell of Return",
       "rarity": "epic",
-      "text": "Orvanne, only. When an ally Recurs, grant your champions +1|+1.",
+      "text": "Orvanne only. When an ally Recurs, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -99,7 +99,7 @@
       "id": "astra_rev:relic_golden_pan",
       "name": "Golden Pan",
       "rarity": "epic",
-      "text": "Kethra, only. When an enemy dies, grant your champions +1|+0.",
+      "text": "Kethra only. When an enemy dies, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",

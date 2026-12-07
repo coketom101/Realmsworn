@@ -153,7 +153,7 @@ ch = B.champion("benedikt", "Brother Benedikt of the Lightforge", "Lightforger",
                 "Benedikt forges the order's arms, and he forges them to last longer than the knights who carry them. "
                 "When a templar falls, Benedikt's blade is already in the next one's hands, a little heavier with the "
                 "memory.",
-                "midrange", ["equipment", "heirlooms"], "intermediate", ["equipment", "empower"], "smith", "anvil")
+                "midrange", ["equipment", "death"], "intermediate", ["equipment", "empower"], "smith", "anvil")
 B.form("benedikt", "Brother Benedikt", 3, 2, 4, [RQ],
        "When summoned: Create a Lightforged Mace in hand. Level up: Equipment has passed on 3 times.",
        [ab("on_summon", create(E + "lightforged_mace"))],
@@ -317,6 +317,7 @@ ch = B.champion("ysmeine", "Lady Ysmeine, the Choir-Mistress", "Choir-Mistress",
                 "Ysmeine leads the great choir of the order. She teaches one rule above all others: begin softly, and "
                 "rise. A battle line that sings in order fights like one voice.",
                 "combo", ["spells", "growth"], "expert", ["empower", "engine"], "pilgrim", "sun")
+ch.short = "Ysmeine"
 B.form("ysmeine", "Lady Ysmeine", 3, 2, 4, [HY],
        "Round Start: Create a Fleeting Opening Note in hand. Level up: Sing 2 Crescendos.",
        [ab("on_play", hymn(3)), rs(create(E + "opening_note", fleeting=True))],
@@ -435,6 +436,7 @@ ch = B.champion("lumen", "Sir Lumen, the Lantern Knight", "Lantern Knight", OL, 
                 "Lumen walks the long road between the order's chapels at night, lighting the beacons as he goes. Where "
                 "a beacon burns, the order's soldiers march under a shield of light.",
                 "midrange", ["engine", "defence"], "intermediate", ["landmarks", "bulwark"], "knight", "lantern")
+ch.short = "Lumen"
 B.form("lumen", "Sir Lumen", 3, 3, 3, [LW],
        "When summoned: Play an Unlit Beacon. Level up: You've lit 2 Beacons.",
        [ab("on_summon", summon(E + "unlit_beacon"))],

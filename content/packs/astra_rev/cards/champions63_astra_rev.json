@@ -1611,9 +1611,6 @@
       "power": 2,
       "health": 4,
       "champion": true,
-      "keywords": [
-        "astra_rev:recur"
-      ],
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -1651,9 +1648,6 @@
       "health": 5,
       "champion": true,
       "token": true,
-      "keywords": [
-        "astra_rev:recur"
-      ],
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -1704,7 +1698,7 @@
       "champion": true,
       "token": true,
       "keywords": [
-        "astra_rev:recur"
+        "tough"
       ],
       "abilities": [
         {

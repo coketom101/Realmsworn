@@ -17,7 +17,7 @@
       "name": "Unmake",
       "text": "Unmade cards are obliterated: no Last Breath, no revival. Each adds Void.",
       "ai_value": 0.6,
-      "board_fx": "void"
+      "board_fx": "hush"
     },
     {
       "id": "astra_rev:recur",

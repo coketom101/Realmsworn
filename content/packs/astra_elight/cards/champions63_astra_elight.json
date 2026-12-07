@@ -5236,8 +5236,8 @@
       }
     },
     {
-      "id": "astra_elight:shield_of_dawn",
-      "name": "Shield of Dawn",
+      "id": "astra_elight:lanternlight_ward",
+      "name": "Lanternlight Ward",
       "type": "spell",
       "cost": 3,
       "speed": "fast",

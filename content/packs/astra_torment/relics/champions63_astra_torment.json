@@ -49,7 +49,7 @@
       "id": "astra_torment:relic_censer_of_ash",
       "name": "Censer of Ash",
       "rarity": "epic",
-      "text": "Hollowmaw, only. When an ally dies, grant your champions +1|+0.",
+      "text": "Hollowmaw only. When an ally dies, grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -70,7 +70,7 @@
       "id": "astra_torment:relic_flask_of_first_fever",
       "name": "Flask of First Fever",
       "rarity": "epic",
-      "text": "Seratha, only. When an enemy with Contagion dies, grant your champions +1|+1.",
+      "text": "Seratha only. When an enemy with Contagion dies, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_dies",

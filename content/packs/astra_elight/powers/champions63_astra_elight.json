@@ -551,7 +551,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Ysmeine, carries Ysmeine's Baton (+1|+1, Barrier). When you summon a Pilgrim or a Templar, grant it +1|+1.",
+      "text": "Ysmeine carries Ysmeine's Baton (+1|+1, Barrier). When you summon a Pilgrim or a Templar, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -742,7 +742,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Lumen, carries Lumen's Lantern (+1|+1, Barrier). Your Knights have Lightwatch.",
+      "text": "Lumen carries Lumen's Lantern (+1|+1, Barrier). Your Knights have Lightwatch.",
       "abilities": [
         {
           "trigger": "ally_summoned",

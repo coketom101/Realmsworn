@@ -10,8 +10,8 @@
       "description": "Vexis keeps the keys to every cell beneath the throne. She never kills a prisoner. She chains them, and lets every blow they take ring all the way up to the throne of whoever sent them.",
       "playstyle": "control",
       "themes": [
-        "lockdown",
-        "removal"
+        "removal",
+        "sacrifice"
       ],
       "difficulty": "intermediate",
       "starter_deck": "astra_torment:starter_vexis",
@@ -136,7 +136,7 @@
       "playstyle": "combo",
       "themes": [
         "sacrifice",
-        "last breath"
+        "death"
       ],
       "difficulty": "expert",
       "starter_deck": "astra_torment:starter_hollowmaw",
@@ -260,8 +260,8 @@
       "description": "When the tyrant needs a city emptied, he does not send soldiers. He sends Seratha and her children: rats, flies and fevers, all of whom love her dearly.",
       "playstyle": "control",
       "themes": [
-        "plague",
-        "position"
+        "removal",
+        "defence"
       ],
       "difficulty": "intermediate",
       "starter_deck": "astra_torment:starter_seratha",
@@ -385,8 +385,8 @@
       "description": "Dreadmaw is what the tyrant's children dream of when they have been bad. Some nights it does not stay in the dream. It grows on fear, and the court is very afraid.",
       "playstyle": "aggro",
       "themes": [
-        "giants",
-        "fear"
+        "growth",
+        "evasion"
       ],
       "difficulty": "beginner",
       "starter_deck": "astra_torment:starter_dreadmaw",

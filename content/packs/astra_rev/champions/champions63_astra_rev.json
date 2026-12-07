@@ -10,8 +10,8 @@
       "description": "The Unburdened was once a king who carried a crown, a kingdom and a grudge. At the end of the world he set them down one by one, and found he could fly.",
       "playstyle": "combo",
       "themes": [
-        "cost reduction",
-        "patience"
+        "engine",
+        "growth"
       ],
       "difficulty": "expert",
       "starter_deck": "astra_rev:starter_unburdened",
@@ -136,7 +136,7 @@
       "playstyle": "control",
       "themes": [
         "removal",
-        "void"
+        "alt_win"
       ],
       "difficulty": "intermediate",
       "starter_deck": "astra_rev:starter_null",
@@ -259,8 +259,8 @@
       "description": "When the world ends, something has to remember it. Orvanne is that memory: every soldier who falls beside her echoes back, and the echo marches again.",
       "playstyle": "midrange",
       "themes": [
-        "recursion",
-        "summon"
+        "death",
+        "swarm"
       ],
       "difficulty": "intermediate",
       "starter_deck": "astra_rev:starter_orvanne",
@@ -384,8 +384,8 @@
       "description": "At the end of all things, every side gets the same. Kethra holds the scale, and she does not cheat, even for her friends. The army with fewer soldiers simply never stays smaller for long.",
       "playstyle": "control",
       "themes": [
-        "board control",
-        "big units"
+        "removal",
+        "defence"
       ],
       "difficulty": "expert",
       "starter_deck": "astra_rev:starter_kethra",

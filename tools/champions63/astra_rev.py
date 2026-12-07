@@ -162,6 +162,7 @@ ch = B.champion("null", "Null, the Unmaker", "Unmaker", FR, "the Space Between S
                 "Null is the silence after the last word of the last prophecy. It does not destroy things. It makes it so "
                 "they never were, and keeps the empty places they leave behind.",
                 "control", ["removal", "alt_win"], "intermediate", ["removal"], "voidborn", "eye")
+ch.short = "Null"
 B.form("null", "Null", 4, 3, 5, [UM],
        "When summoned: Unmake the weakest enemy follower if it has 2 or less Power. Level up: You've Unmade 4 cards.",
        [ab("on_summon", unmake("weakest_enemy_follower"), cond=SMALL(2))],
@@ -287,6 +288,7 @@ ch = B.champion("orvanne", "Orvanne, the Last Echo", "Last Echo", FR, "the Hall 
                 "When the world ends, something has to remember it. Orvanne is that memory: every soldier who falls "
                 "beside her echoes back, and the echo marches again.",
                 "midrange", ["death", "swarm"], "intermediate", ["death", "engine"], "herald", "spiral")
+ch.short = "Orvanne"
 B.form("orvanne", "Orvanne", 3, 2, 4, [],
        "When an ally Recurs, grant it +1|+1. Level up: Allies have Recurred 4 times.",
        [ab("ally_recurs", perm("event_unit", 1, 1))],
@@ -360,7 +362,7 @@ ch.stars = {
     4: S("Nothing Is Forgotten", "When you summon a follower, grant it Recur.",
          ab("ally_summoned", grant("event_unit", RC), cond=NOT(cond("event_unit_is_champion")))),
     5: S("Heralds of the Echo", "When a Herald ally Recurs, Rally.",
-         ab("ally_recurs", rally(), cond=sub_is("herald"), per_round=1)),
+         ab("ally_recurs", rally(), cond=sub_is("herald"))),
     6: S("The Echo Eternal", "When an ally Recurs, grant all allies +1|+0 and deal 1 to the enemy Nexus.",
          ab("ally_recurs", perm("all_allies", 1, 0), dmg("enemy_nexus", 1))),
 }
@@ -411,6 +413,7 @@ ch = B.champion("kethra", "Kethra, the Final Scale", "Final Scale", FR, "the Cou
                 "At the end of all things, every side gets the same. Kethra holds the scale, and she does not cheat, "
                 "even for her friends. The army with fewer soldiers simply never stays smaller for long.",
                 "control", ["removal", "defence"], "expert", ["removal", "bulwark"], "herald", "eye")
+ch.short = "Kethra"
 B.form("kethra", "Kethra", 4, 3, 5, [EQV],
        "Round Start: If you have fewer units than the enemy, draw 1. Level up: 4 enemies weighed away.",
        [rs(draw(1), cond=FEWER)],

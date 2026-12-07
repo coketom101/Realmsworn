@@ -393,7 +393,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Hollowmaw, carries Hollowmaw's Bone Knife (+1|+1, Last Breath). When an Acolyte ally dies, deal 1 to the enemy Nexus.",
+      "text": "Hollowmaw carries Hollowmaw's Bone Knife (+1|+1, Last Breath). When an Acolyte ally dies, deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -586,7 +586,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_seratha",
-      "text": "Seratha, carries Seratha's Fever Flask (+1|+1, Lifesteal). When a Vermin ally attacks, give the strongest enemy Contagion.",
+      "text": "Seratha carries Seratha's Fever Flask (+1|+1, Lifesteal). When a Vermin ally attacks, give the strongest enemy Contagion.",
       "abilities": [
         {
           "trigger": "ally_attacks",

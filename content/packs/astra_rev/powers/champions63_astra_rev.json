@@ -317,7 +317,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Null, carries Null's Black Mirror (+1|+2, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 5 Void.",
+      "text": "Null carries Null's Black Mirror (+1|+2, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 5 Void.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -511,7 +511,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Orvanne, carries Orvanne's Silver Ring (+1|+1, Tough). When a Herald ally Recurs, Rally.",
+      "text": "Orvanne carries Orvanne's Silver Ring (+1|+1, Tough). When a Herald ally Recurs, Rally.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -525,10 +525,7 @@
               "type": "event_card_subtype",
               "subtype": "herald"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -720,7 +717,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Kethra, carries Kethra's Blindfold (+1|+2, Tough). When you summon a Herald, grant it +1|+1 if you have fewer units than the enemy.",
+      "text": "Kethra carries Kethra's Blindfold (+1|+2, Tough). When you summon a Herald, grant it +1|+1 if you have fewer units than the enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",

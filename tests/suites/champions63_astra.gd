@@ -67,10 +67,10 @@ func test_reliquary_passes_equipment_on():
 	var squire = _put(g, 0, "astra_elight:abbey_squire")
 	var heir = _put(g, 0, "base:recruit")
 	check(_play(g, "astra_elight:lightforged_mace", squire["uid"]), "equip the Mace")
-	check(squire["equip"].has("astra_elight:lightforged_mace"), "the squire carries it")
+	check(str(squire["equip"]) == "astra_elight:lightforged_mace", "the squire carries it")
 	var power = int(heir["power"])
 	_kill(g, squire)
-	check(heir["equip"].has("astra_elight:lightforged_mace"), "the Mace passes to the strongest ally: %s" % [heir["equip"]])
+	check(str(heir["equip"]) == "astra_elight:lightforged_mace", "the Mace passes to the strongest ally: %s" % [heir["equip"]])
 	check(not g.players[0]["hand"].has("astra_elight:lightforged_mace"), "it did not stay in hand")
 	check(int(heir["power"]) > power, "the heir gains power")
 	check(int(g.players[0]["counters"].get("equipment_passed", 0)) == 1, "counter equipment_passed")
@@ -102,7 +102,7 @@ func test_recur_returns_on_the_next_draw():
 func test_hymn_rising_costs_sing_a_crescendo():
 	var g = _game()
 	_put(g, 0, "astra_elight:choir_novice")
-	g.players[0]["counters"]["hymn_round"] = g.round
+	g.players[0]["counters"]["hymn_round"] = g.round_num
 	check(_play(g, "astra_elight:canticle", g.players[0]["board"][0]["uid"]), "1-cost Hymn")
 	check(_play(g, "astra_elight:cantor_of_the_order"), "2-cost Hymn")
 	check(int(g.players[0]["counters"].get("verse", 0)) == 2, "two verses: %s" % g.players[0]["counters"].get("verse", 0))
@@ -127,7 +127,7 @@ func test_contagion_spreads_at_round_start():
 		if g.has_kw(u, "astra_torment:contagion"):
 			infected += 1
 	check(infected == 3, "it spreads to both neighbours: %d" % infected)
-	check(int(mid["health"]) < 5, "and hurts its carrier")
+	check(g.health_of(mid) < 5, "and hurts its carrier")
 	check(str(g.error) == "", "no engine errors: %s" % g.error)
 	completed = true
 

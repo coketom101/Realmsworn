@@ -51,7 +51,7 @@
       "id": "astra_elight:relic_golden_tuning_fork",
       "name": "Golden Tuning Fork",
       "rarity": "epic",
-      "text": "Ysmeine, only. Round Start: Create a Fleeting Canticle in hand.",
+      "text": "Ysmeine only. Round Start: Create a Fleeting Canticle in hand.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -70,7 +70,7 @@
       "id": "astra_elight:relic_everburning_wick",
       "name": "Everburning Wick",
       "rarity": "epic",
-      "text": "Lumen, only. When a Beacon is lit, grant your champions +1|+1.",
+      "text": "Lumen only. When a Beacon is lit, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",

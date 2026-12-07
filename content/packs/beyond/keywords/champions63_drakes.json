@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:eggbound",
+      "name": "Eggbound",
+      "text": "Last Breath: Lay a Drake Egg.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "embers"
+    },
+    {
+      "id": "beyond:mount",
+      "name": "Mount",
+      "text": "When summoned: If I'm a follower and you have a drake, I mount your strongest other ally: it gains my Power, Health and keywords and I leave play.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "self",
+              "into": "strongest_other_ally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "source_is_champion"
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "drake"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "wind"
+    },
+    {
+      "id": "beyond:wyrmcall",
+      "name": "Wyrmcall",
+      "text": "When summoned: The costliest unit in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "wyrmcalls",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "heat"
+    },
+    {
+      "id": "beyond:clanbond",
+      "name": "Clanbond",
+      "text": "When summoned: I get +1|+1 for each other drake you have (up to +3).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "sub": [
+                      {
+                        "subtype_count": "drake"
+                      },
+                      1
+                    ]
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "sub": [
+                      {
+                        "subtype_count": "drake"
+                      },
+                      1
+                    ]
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "clanbonds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.7,
+      "board_fx": "bloodglow"
+    },
+    {
+      "id": "beyond:glint",
+      "name": "Glint",
+      "text": "When I attack: I get +1|+0 this round for each Hoard Coin in your hand.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "subtype_count": "hoard",
+                "in": "hand"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "gilded"
+    },
+    {
+      "id": "beyond:breath",
+      "name": "Breath",
+      "text": "When I attack: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "breaths",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "heat"
+    },
+    {
+      "id": "beyond:wingborne",
+      "name": "Wingborne",
+      "text": "When I strike the enemy Nexus: If I'm a follower, return me to hand. I cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "self"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "wingborne",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "source_is_champion"
+              }
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "wind"
+    },
+    {
+      "id": "beyond:scaled",
+      "name": "Scaled",
+      "text": "Last Breath: Create a Drakescale Mail in hand.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            },
+            {
+              "op": "add_counter",
+              "counter": "scales",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "gilded"
+    },
+    {
+      "id": "beyond:imprint",
+      "name": "Imprint",
+      "text": "When summoned: I copy the Power, Health and keywords of your strongest other drake.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mirror_strongest",
+              "target": "self",
+              "with_subtype": "drake"
+            },
+            {
+              "op": "add_counter",
+              "counter": "imprints",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.7,
+      "board_fx": "regrowth"
+    },
+    {
+      "id": "beyond:molt",
+      "name": "Molt",
+      "text": "Last Breath: Summon a drake from your deck costing up to 2 more than me.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": {
+                "add": [
+                  {
+                    "event_cost": true
+                  },
+                  2
+                ]
+              },
+              "subtype": "drake"
+            },
+            {
+              "op": "add_counter",
+              "counter": "molts",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "regrowth"
+    }
+  ]
+}

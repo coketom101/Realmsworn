@@ -177,6 +177,22 @@
       ]
     },
     {
+      "id": "beyond:sig_durga",
+      "name": "Scale-Smith's Hammer",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_durga",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Overwhelm.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
       "id": "beyond:sig_edmund",
       "name": "Silver Collar",
       "rarity": "legendary",
@@ -204,6 +220,22 @@
       "text": "+1|+1 and Tough.",
       "power": 1,
       "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_glimmerscale",
+      "name": "Glimmering Scales",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_glimmerscale",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
       "keywords": [
         "tough"
       ]
@@ -459,6 +491,22 @@
       "health": 1,
       "keywords": [
         "spellshield"
+      ]
+    },
+    {
+      "id": "beyond:sig_kestrel",
+      "name": "Ashwing Harness",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kestrel",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
       ]
     },
     {
@@ -780,6 +828,22 @@
       ]
     },
     {
+      "id": "beyond:sig_pip_and_cinder",
+      "name": "Cinder's Little Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_pip_and_cinder",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Quick Attack.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "beyond:sig_quorra",
       "name": "Hull Plating",
       "rarity": "legendary",
@@ -792,6 +856,22 @@
       "health": 2,
       "keywords": [
         "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_rangva",
+      "name": "Chieftain's Torc",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_rangva",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
       ]
     },
     {
@@ -923,6 +1003,22 @@
       ]
     },
     {
+      "id": "beyond:sig_tavi",
+      "name": "Skyclaw Feathers",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_tavi",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "beyond:sig_teremun",
       "name": "Crook of Office",
       "rarity": "legendary",
@@ -952,6 +1048,22 @@
       "health": 1,
       "keywords": [
         "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_thorvaxis",
+      "name": "Elder Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_thorvaxis",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Tough.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "tough"
       ]
     },
     {
@@ -1034,6 +1146,22 @@
       ]
     },
     {
+      "id": "beyond:sig_vashka",
+      "name": "Brood Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_vashka",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "beyond:sig_velorrun",
       "name": "Gravity Core",
       "rarity": "legendary",
@@ -1081,6 +1209,22 @@
       ]
     },
     {
+      "id": "beyond:sig_vyrrith",
+      "name": "Shed Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_vyrrith",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
       "id": "beyond:sig_wren",
       "name": "Lasso",
       "rarity": "legendary",
@@ -1094,6 +1238,22 @@
       "health": 1,
       "keywords": [
         "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_ysra",
+      "name": "Flamecaller's Brand",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ysra",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Overwhelm.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
       ]
     },
     {

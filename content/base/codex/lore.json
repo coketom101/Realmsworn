@@ -293,6 +293,18 @@
    "unit": [],
    "spell": []
   },
+  "The Drake Clans": {
+   "lore": "Fire mountains where the Drake Clans nest, ride and squabble over gold. Every child gets an egg; every egg, sooner or later, gets a rider.",
+   "unit": [
+    "Raised on fire and mountain wind.",
+    "The clans count wealth in eggs, then gold, then friends.",
+    "Every scale tells a story, usually about a fight."
+   ],
+   "spell": [
+    "The clans settle arguments from the air.",
+    "Breathe in. Breathe out. Mind the fire."
+   ]
+  },
   "The Hollow Carnival": {
    "lore": "A travelling carnival that arrives with the fog and leaves before the sun. Its tents are always lit, its barkers always smiling, and every ticket costs a little more than the coin you paid for it.",
    "unit": [

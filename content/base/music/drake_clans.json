@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "music": [
+  {
+   "id": "base:music_drake_clans_map",
+   "name": "Entering the Volcano",
+   "author": "Umplix",
+   "license": "CC0",
+   "source_url": "https://opengameart.org/content/ambience-of-a-fallen-age",
+   "file": "regions/drake_clans_map.ogg",
+   "regions": [
+    "The Drake Clans"
+   ],
+   "region_slots": [
+    "map"
+   ],
+   "start": 0.15
+  },
+  {
+   "id": "base:music_drake_clans_battle",
+   "name": "The Fire Dragon",
+   "author": "Umplix",
+   "license": "CC0",
+   "source_url": "https://opengameart.org/content/the-fire-dragon",
+   "file": "regions/drake_clans_battle.ogg",
+   "regions": [
+    "The Drake Clans"
+   ],
+   "region_slots": [
+    "battle"
+   ],
+   "start": 0.93
+  }
+ ]
+}

@@ -1890,6 +1890,276 @@
           "outro": "He opened his mouth at midnight. They say the glow could be seen three towns away."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_vashka",
+      "name": "The Journey of Broodmother Vashka",
+      "champion": "beyond:champ_vashka",
+      "story": [
+        {
+          "name": "Cold Nests",
+          "intro": "The nests of the Ember Aerie have gone cold. The heat is being drawn off from {adventure}.",
+          "outro": "Something below was drinking the mountain's fire. Vashka took it back, and the eggs warmed again."
+        },
+        {
+          "name": "Egg Thieves",
+          "intro": "Thieves took a clutch of Vashka's eggs and fled to {adventure}.",
+          "outro": "Every egg came home. The thieves did not."
+        },
+        {
+          "name": "The Wild Brood",
+          "intro": "A wild brood with no mother is burning the valleys around {adventure}.",
+          "outro": "Vashka called the wild young drakes to her, and they came. The Aerie is louder than ever."
+        },
+        {
+          "name": "A Thousand Wings",
+          "intro": "Vashka leads every clan of the Aerie into the sky over {adventure}.",
+          "outro": "The sky went dark with wings from one horizon to the other. Songs about that day are still sung."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kestrel",
+      "name": "The Journey of Kestrel Ashwing",
+      "champion": "beyond:champ_kestrel",
+      "story": [
+        {
+          "name": "Empty Saddles",
+          "intro": "Young riders keep vanishing on their first flights over {adventure}. Kestrel goes to look.",
+          "outro": "A rogue drake had been hunting the newcomers. Ashwing chased it off the mountain for good."
+        },
+        {
+          "name": "The Long Flight",
+          "intro": "A message must reach the far clans across {adventure} before the passes close.",
+          "outro": "Kestrel flew it through a storm in a day and a night. The far clans still talk about it."
+        },
+        {
+          "name": "Rival Wings",
+          "intro": "A rival roost says its riders are the best in the Clans, and dares Kestrel's to {adventure}.",
+          "outro": "Kestrel's lancers won every race and every joust. The rivals now train at the Ashwing Roost."
+        },
+        {
+          "name": "Wing-Marshal",
+          "intro": "Every roost sends its riders to Kestrel for one great flight over {adventure}.",
+          "outro": "Wing after wing filled the sky behind her. The clans gave her the marshal's banner that night."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_thorvaxis",
+      "name": "The Journey of Thorvaxis",
+      "champion": "beyond:champ_thorvaxis",
+      "story": [
+        {
+          "name": "Restless Sleep",
+          "intro": "Thorvaxis turns in his sleep, and avalanches bury the roads to {adventure}.",
+          "outro": "Something was gnawing at the roots of the mountain. One snort of the old wyrm's breath ended it."
+        },
+        {
+          "name": "The Calling",
+          "intro": "The young drakes gather in {adventure} to call the elder awake.",
+          "outro": "They called for a night and a day, and the mountain answered."
+        },
+        {
+          "name": "Old Debts",
+          "intro": "Something that wronged Thorvaxis a thousand years ago still lives in {adventure}.",
+          "outro": "It had grown old and small. Thorvaxis had not. The debt is paid."
+        },
+        {
+          "name": "The Mountain Flies",
+          "intro": "Thorvaxis lifts the ridge from his back and flies for {adventure}.",
+          "outro": "The clans watched a mountain cross the sky. There is a new valley where he used to sleep."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_rangva",
+      "name": "The Journey of Rangva Scalebreaker",
+      "champion": "beyond:champ_rangva",
+      "story": [
+        {
+          "name": "A Chief Falls",
+          "intro": "The chief of a small clan was killed in {adventure}. Rangva goes to avenge him.",
+          "outro": "The killer was a hired beast. Rangva found who hired it, and the small clan joined hers."
+        },
+        {
+          "name": "Three Chiefs",
+          "intro": "Three rival chiefs refuse Rangva's peace and wait for her in {adventure}.",
+          "outro": "Rangva broke a scale from each of them. All three fly under her banner now."
+        },
+        {
+          "name": "The Old Feud",
+          "intro": "Two clans have fought over {adventure} for a hundred years. Rangva says it ends now.",
+          "outro": "She made both clans share the valley. They grumble, but they share it."
+        },
+        {
+          "name": "Chief of All Clans",
+          "intro": "Every clan of the Drake Clans gathers in {adventure} for the Great Moot.",
+          "outro": "The Moot named Rangva chief of all clans. She roared so loudly the snow fell from every peak."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_glimmerscale",
+      "name": "The Journey of Glimmerscale",
+      "champion": "beyond:champ_glimmerscale",
+      "story": [
+        {
+          "name": "One Coin Missing",
+          "intro": "One coin is missing from Glimmerscale's hoard. She tracks its smell to {adventure}.",
+          "outro": "She found the coin, and the thief, and a second hoard the thief had been hiding. She took that too."
+        },
+        {
+          "name": "Bad Debts",
+          "intro": "A clan that borrowed from Glimmerscale has stopped paying. Its chief hides in {adventure}.",
+          "outro": "The chief paid in full, with interest, and a song in Glimmerscale's honour."
+        },
+        {
+          "name": "The Rival Hoard",
+          "intro": "Rumour says a hoard bigger than hers lies under {adventure}.",
+          "outro": "It was not bigger. It is now part of hers, which is bigger still."
+        },
+        {
+          "name": "The Golden Wyrm",
+          "intro": "Glimmerscale rises from the Gilded Deep for {adventure}, every coin she owns trailing behind.",
+          "outro": "The sky rained gold for an hour. Every coin found its way home by morning."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ysra",
+      "name": "The Journey of Ysra Flamecaller",
+      "champion": "beyond:champ_ysra",
+      "story": [
+        {
+          "name": "The Cold Drake",
+          "intro": "A young drake in {adventure} has lost its fire. Ysra goes to sing it back.",
+          "outro": "It took three days of singing. When the drake finally breathed, it set Ysra's sleeve alight. She laughed."
+        },
+        {
+          "name": "Stolen Songs",
+          "intro": "Someone has been teaching the flame songs to strangers in {adventure}.",
+          "outro": "The teacher was one of Ysra's own novices. She is now teaching only the clans, and much more carefully."
+        },
+        {
+          "name": "The Fireless Winter",
+          "intro": "A winter with no fire grips {adventure}. The clans are freezing.",
+          "outro": "Ysra called the flames down from the sky. That valley has never been cold since."
+        },
+        {
+          "name": "Firestorm",
+          "intro": "Ysra climbs to the top of {adventure} to sing the greatest flame song of all.",
+          "outro": "The whole sky caught fire, and then went out, gently, like a candle. Every drake in the Clans heard it."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_tavi",
+      "name": "The Journey of Tavi Skyclaw",
+      "champion": "beyond:champ_tavi",
+      "story": [
+        {
+          "name": "A Dare",
+          "intro": "Another flight dares Tavi to touch the far peak of {adventure} and be back by sundown.",
+          "outro": "She was back by midday, with a pine cone from the peak to prove it."
+        },
+        {
+          "name": "The Raid",
+          "intro": "A warlord's fort in {adventure} has been stealing the clans' cattle. Tavi plans a raid.",
+          "outro": "The raiders hit the fort ten times in one night. In the morning the cattle were home and the fort was empty."
+        },
+        {
+          "name": "Grounded",
+          "intro": "A storm in {adventure} has grounded every drake in the Clans except one.",
+          "outro": "Tavi flew through it to find what was making it. The storm stopped the moment she did."
+        },
+        {
+          "name": "Queen of the High Winds",
+          "intro": "Tavi races every flight of the Clans across {adventure}.",
+          "outro": "Nobody else even saw the finish line. The winds have been called hers ever since."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_durga",
+      "name": "The Journey of Durga Scale-Smith",
+      "champion": "beyond:champ_durga",
+      "story": [
+        {
+          "name": "Cold Furnace",
+          "intro": "The great furnace of the Anvil Caves has gone out. Its fire came from {adventure}.",
+          "outro": "Durga carried a coal back from the heart of the mountain in her bare hands. The furnace has burned ever since."
+        },
+        {
+          "name": "The Broken Line",
+          "intro": "An old drake fell in {adventure}, and nobody brought back its scales.",
+          "outro": "Durga brought them back herself, and made armour for its grandchildren."
+        },
+        {
+          "name": "A Smith's Challenge",
+          "intro": "A boastful smith from beyond the Clans says he can out-forge Durga in {adventure}.",
+          "outro": "His armour was beautiful. Hers stopped his hammer. He went home quietly."
+        },
+        {
+          "name": "The Last Coat",
+          "intro": "Durga forges armour for every drake in the Clans before the march on {adventure}.",
+          "outro": "Not one drake in her armour fell that day. The clans call it the Day of the Scale."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_pip_and_cinder",
+      "name": "The Journey of Pip and Cinder",
+      "champion": "beyond:champ_pip_and_cinder",
+      "story": [
+        {
+          "name": "Runaway",
+          "intro": "Cinder followed a big drake all the way to {adventure}. Pip goes after him.",
+          "outro": "Pip found Cinder copying a wyrm's roar. It came out as a squeak. They walked home together."
+        },
+        {
+          "name": "First Flight",
+          "intro": "Cinder is finally big enough to carry Pip. Their first flight is over {adventure}.",
+          "outro": "They crashed twice, and flew home the third time. Pip says the crashes were on purpose."
+        },
+        {
+          "name": "The Lost Hatchlings",
+          "intro": "A clutch of hatchlings has wandered off into {adventure}.",
+          "outro": "Cinder called and every one of them followed him home, copying his walk."
+        },
+        {
+          "name": "All Grown Up",
+          "intro": "Pip and Cinder fly with the grown-up riders for the first time, to {adventure}.",
+          "outro": "They came home as riders of the clan. Pip's mother cried. Cinder copied her."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_vyrrith",
+      "name": "The Journey of Vyrrith",
+      "champion": "beyond:champ_vyrrith",
+      "story": [
+        {
+          "name": "The Stuck Skin",
+          "intro": "A young drake in {adventure} cannot finish its molt, and it is getting weak.",
+          "outro": "Vyrrith helped it out of its old skin. It came out twice its size and very grateful."
+        },
+        {
+          "name": "Skin Thieves",
+          "intro": "Somebody is stealing shed skins from the Shedding Hollow and selling them in {adventure}.",
+          "outro": "The skins were being made into fake drake armour. Durga was told. The thieves have retired."
+        },
+        {
+          "name": "A Thousand Skins",
+          "intro": "Vyrrith goes to {adventure} to shed her thousandth skin in the place she shed her first.",
+          "outro": "The thousandth skin was as big as a ship. The clans hung it in the Hollow as a banner."
+        },
+        {
+          "name": "The Endless Molt",
+          "intro": "Vyrrith leads the drakes of the Clans through {adventure} in the great molting.",
+          "outro": "Every drake came out larger. Vyrrith came out shining white. Nobody has seen a drake like her since."
+        }
+      ]
     }
   ]
 }

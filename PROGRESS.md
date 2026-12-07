@@ -2757,6 +2757,27 @@ come with an item, items on every copy), which merged while the release was prep
 - Engine words: see EFFECT_ENGINE.md "Words for the 63 new champions"; tests tests/suites/champions63_engine.gd.
   kit_audit knows the line targets as one plan ("position").
 
+## The Drake Clans: a seventh Worlds Beyond set (2026-12-07, thread "Build the Drake Clans champions")
+- Ten dragon-rider champions (designs 44-53) in the beyond pack, region "The Drake Clans", kits in
+  tools/champions63/drakes.py (same framework as batch 1; eight support cards each, two in the starting deck):
+  Vashka (Eggbound: Drake Eggs hatch Ember Whelps; six drakes at Round End win), Kestrel (Mount: a rider grafts into
+  the strongest drake), Thorvaxis (Wyrmcall: cheaper big units; renamed from the design's "Colossal"), Rangva
+  (Clanbond), Glimmerscale (Glint: Hoard Coins in hand), Ysra (Breath: 1 to all enemies on attack), Tavi (Wingborne:
+  a Nexus strike recalls it cheaper), Durga (Scaled: Drakescale Mail on death), Pip and Cinder (Imprint: copy the
+  strongest drake's stats) and Vyrrith (Molt: on death call a drake costing up to 2 more). New pack subtypes rider and
+  hoard (Batch.pack_subtypes, read by tools/subtype_tagging.py).
+- Set extras: `python tools/champions63/drakes_extras.py` writes only its own fragments: 17 relics and 17 powers
+  (drakes_set.json), 5 foes (foes/drakes_set.json + powers/drakes_foes.json, decks via tools/foes_packs.py helpers),
+  the 6-star adventure "The Burning Aeries" (adventures/drakes_set.json + its boss power, built with
+  tools/pack_adventures.py's make()), the region's Codex lore, CC0 map/battle music (content/base/music/drake_clans.json,
+  `--music`), the themed looks file and the four regional picture prompts; `--art` places the adventure picture.
+  Its SET_ITEMS (4 subtype items) reach tools/make_items_batch2.py through champions63.items(). Order:
+  run_chain.sh, drakes_extras.py, run_chain.sh.
+- Tests tests/suites/drake_clans.gd (roster, Mount, Molt, eggs hatching, Breath, the six-drake win). Art 387
+  pictures, $12.59. Sims (tools/champion_matchups.gd games=4 vs the 40 base champions): Glimmerscale 29% before its
+  last lift, Ysra 36%, Vyrrith 41%, Vashka 56%, Durga 56%, Pip and Cinder 59%, Tavi 62%, Rangva 63%, Kestrel 63%,
+  Thorvaxis 77% (no nerfs).
+
 ## The Hollow Carnival, 10 Worlds Beyond champions (2026-12-07, thread "Build the Hollow Carnival champions")
 - A new Worlds Beyond set and region, "The Hollow Carnival" (a 1900s travelling carnival at night, eerie but never
   gory; no clown in a raincoat, no single red balloon, no sewers). Designs 54-63 of

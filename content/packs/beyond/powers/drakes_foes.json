@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:foe_wild_whelps",
+   "name": "Whelp Nest",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Summon a Clan Whelp.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:clan_whelp"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_flame_riders",
+   "name": "Riders' Flame",
+   "rarity": "rare",
+   "text": "Enemy power. When you summon an ally that costs 4 or more, grant it Breath.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:breath",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_egg_hoarders",
+   "name": "Ember Clutch",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Summon an Ember Whelp and grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:ember_whelp"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_sky_raiders",
+   "name": "Dive From Above",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Grant your strongest ally Quick Attack and +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "quick_attack",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_the_ash_wyrm",
+   "name": "Ash Breath",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  }
+ ]
+}

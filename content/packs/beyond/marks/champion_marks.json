@@ -842,6 +842,126 @@
    "text": "A penny a show, and the fire is free."
   },
   {
+   "id": "beyond:mark_vashka",
+   "name": "Mark of the Clutch",
+   "champion": "beyond:champ_vashka",
+   "power": "beyond:power_mark_vashka",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "There is always another egg."
+  },
+  {
+   "id": "beyond:mark_kestrel",
+   "name": "Mark of the Saddle",
+   "champion": "beyond:champ_kestrel",
+   "power": "beyond:power_mark_kestrel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "First the saddle, then the sky."
+  },
+  {
+   "id": "beyond:mark_thorvaxis",
+   "name": "Mark of the Sleeping Peaks",
+   "champion": "beyond:champ_thorvaxis",
+   "power": "beyond:power_mark_thorvaxis",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Small voices wake big things."
+  },
+  {
+   "id": "beyond:mark_rangva",
+   "name": "Mark of the Iron Crag",
+   "champion": "beyond:champ_rangva",
+   "power": "beyond:power_mark_rangva",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Lose one, and the clan grows angrier."
+  },
+  {
+   "id": "beyond:mark_glimmerscale",
+   "name": "Mark of the Gilded Deep",
+   "champion": "beyond:champ_glimmerscale",
+   "power": "beyond:power_mark_glimmerscale",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every coin comes home."
+  },
+  {
+   "id": "beyond:mark_ysra",
+   "name": "Mark of the Burning Steps",
+   "champion": "beyond:champ_ysra",
+   "power": "beyond:power_mark_ysra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Big lungs, big fire."
+  },
+  {
+   "id": "beyond:mark_tavi",
+   "name": "Mark of the High Winds",
+   "champion": "beyond:champ_tavi",
+   "power": "beyond:power_mark_tavi",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Fast is good. Faster is better."
+  },
+  {
+   "id": "beyond:mark_durga",
+   "name": "Mark of the Anvil Caves",
+   "champion": "beyond:champ_durga",
+   "power": "beyond:power_mark_durga",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every scale has a second life."
+  },
+  {
+   "id": "beyond:mark_pip_and_cinder",
+   "name": "Mark of the Little Aerie",
+   "champion": "beyond:champ_pip_and_cinder",
+   "power": "beyond:power_mark_pip_and_cinder",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everyone helps the little ones."
+  },
+  {
+   "id": "beyond:mark_vyrrith",
+   "name": "Mark of the Shedding Hollow",
+   "champion": "beyond:champ_vyrrith",
+   "power": "beyond:power_mark_vyrrith",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every fall leaves something behind."
+  },
+  {
    "id": "beyond:mark_ixa_6",
    "name": "Mark of the Singing Spires",
    "champion": "beyond:champ_ixa",
@@ -1680,6 +1800,126 @@
     "gemstones": 150
    },
    "text": "The sky goes orange."
+  },
+  {
+   "id": "beyond:mark_vashka_6",
+   "name": "Mark of the Brood Sky",
+   "champion": "beyond:champ_vashka",
+   "power": "beyond:power_mark_vashka_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Look up. All of them are hers."
+  },
+  {
+   "id": "beyond:mark_kestrel_6",
+   "name": "Mark of the Wing-Marshal",
+   "champion": "beyond:champ_kestrel",
+   "power": "beyond:power_mark_kestrel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When she flies, the whole clan flies."
+  },
+  {
+   "id": "beyond:mark_thorvaxis_6",
+   "name": "Mark of the Mountain That Flies",
+   "champion": "beyond:champ_thorvaxis",
+   "power": "beyond:power_mark_thorvaxis_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When he moves, the map changes."
+  },
+  {
+   "id": "beyond:mark_rangva_6",
+   "name": "Mark of the Chief of Chiefs",
+   "champion": "beyond:champ_rangva",
+   "power": "beyond:power_mark_rangva_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She calls, and the young ones come."
+  },
+  {
+   "id": "beyond:mark_glimmerscale_6",
+   "name": "Mark of the Golden Wyrm",
+   "champion": "beyond:champ_glimmerscale",
+   "power": "beyond:power_mark_glimmerscale_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Rich enough to buy the sky."
+  },
+  {
+   "id": "beyond:mark_ysra_6",
+   "name": "Mark of the Firestorm",
+   "champion": "beyond:champ_ysra",
+   "power": "beyond:power_mark_ysra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "She calls, and the sky burns."
+  },
+  {
+   "id": "beyond:mark_tavi_6",
+   "name": "Mark of the Storm Queen",
+   "champion": "beyond:champ_tavi",
+   "power": "beyond:power_mark_tavi_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nobody sees her coming. Nobody sees her go."
+  },
+  {
+   "id": "beyond:mark_durga_6",
+   "name": "Mark of the Forge-Queen",
+   "champion": "beyond:champ_durga",
+   "power": "beyond:power_mark_durga_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Her armour has never failed a drake."
+  },
+  {
+   "id": "beyond:mark_pip_and_cinder_6",
+   "name": "Mark of Growing Up",
+   "champion": "beyond:champ_pip_and_cinder",
+   "power": "beyond:power_mark_pip_and_cinder_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One day they'll be the biggest of all."
+  },
+  {
+   "id": "beyond:mark_vyrrith_6",
+   "name": "Mark of the Pearl Wyrm",
+   "champion": "beyond:champ_vyrrith",
+   "power": "beyond:power_mark_vyrrith_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "What climbs out is always bigger."
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 The shared tools read these rows through champions63.set_rows(<field>) (every tools/champions63/*_set_extras.py):
   music          tools/music/region_music.py TRACKS rows (CC0, OpenGameArt; licence checked on each page 2026-12-07)
-  region_art     tools/art/region_art.py REGIONS rows {region: description}
+  region_picturestools/art/region_art.py REGIONS rows {region: description}
   foes           tools/foes_packs.py GROUPS entries
   adventures     tools/pack_adventures.py ADVENTURES entries, each with its "boss_power"
   lore           content/base/codex/lore.json regions entries (tools/champions63/carnival_set_extras.py --lore writes it)
@@ -23,7 +23,7 @@ music = [
      "ring-master", "battle - ring master black.mp3", None),
 ]
 
-region_art = [{HC: "a sinister travelling carnival at night in an invented land, striped big-top tents and painted wagons, "
+region_pictures = [{HC: "a sinister travelling carnival at night in an invented land, striped big-top tents and painted wagons, "
                    "a creaking ferris wheel, strings of warm bulbs and gas lamps, coloured paper lanterns, fog drifting across "
                    "a muddy midway lit purple and amber"}]
 

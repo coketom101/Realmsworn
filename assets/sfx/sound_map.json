@@ -1632,6 +1632,17 @@
    "len": 0.35,
    "gain": 0.4
   },
+  "beyond:godspark": {
+   "v": "glass",
+   "root": 83,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "beyond:growth_spurt": {
    "v": "pluck",
    "root": 72,
@@ -4309,6 +4320,15 @@
     17
    ]
   },
+  "beyond:hinako": {
+   "theme": "hikari academy",
+   "notes": [
+    2,
+    12,
+    14,
+    19
+   ]
+  },
   "beyond:hisoka": {
    "theme": "the moonward isles",
    "notes": [
@@ -5681,6 +5701,10 @@
   "beyond:hekau_3": "beyond:hekau",
   "beyond:hettie_2": "beyond:hettie",
   "beyond:hettie_3": "beyond:hettie",
+  "beyond:hinako_2": "beyond:hinako",
+  "beyond:hinako_3": "beyond:hinako",
+  "beyond:hinako_4": "beyond:hinako",
+  "beyond:hinako_5": "beyond:hinako",
   "beyond:hisoka_2": "beyond:hisoka",
   "beyond:hisoka_3": "beyond:hisoka",
   "beyond:hosea_2": "beyond:hosea",

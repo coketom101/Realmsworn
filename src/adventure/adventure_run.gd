@@ -2300,9 +2300,14 @@ func roll_unit_item(card_id, salt = "") -> String:
 	if c.get("type", "") != "unit" or c.get("champion", false):
 		return ""
 	var fits = []
-	for i in _pool("item", ""):
-		if db.items.has(i) and item_offered(i) and why_no_item_offer(i) == "" and db.why_no_item(card_id, i) == "":
+	# A champion can name the items its runs' units arrive with (champion field unit_items: Hinako's Devotee's Charm).
+	for i in db.champions.get(str(state.get("champion_id", "")), {}).get("unit_items", []):
+		if db.items.has(i) and db.why_no_item(card_id, i) == "":
 			fits.append(i)
+	if fits.is_empty():
+		for i in _pool("item", ""):
+			if db.items.has(i) and item_offered(i) and why_no_item_offer(i) == "" and db.why_no_item(card_id, i) == "":
+				fits.append(i)
 	if fits.is_empty():
 		return ""
 	var want = int(RARITY_RANK.get(str(c.get("rarity", "common")), 0))

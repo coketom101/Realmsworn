@@ -410,6 +410,8 @@ def champion_entry(ch):
          "signature_relic": relic_entry(ch)["id"], "unlock": {"adventures_won": 2},
          "support_cards": ch.support_ids[:2], "level_rewards": level_rewards(ch),
          "synergies": ["base:syn_" + s for s in ch.synergies], "reward_cards": list(ch.reward_cards)}
+    if getattr(ch, "unit_items", None):
+        e["unit_items"] = list(ch.unit_items)   # items every unit picked up in this champion's runs comes with
     return e
 
 

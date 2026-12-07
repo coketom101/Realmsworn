@@ -1,0 +1,3690 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:hinako",
+      "name": "Hinako Sorano",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "beyond:godspark",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_endure",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_guard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Level up: Survive damage twice, or block once.",
+      "level_paths": [
+        {
+          "id": "endure",
+          "name": "Trial of Endurance",
+          "counter": "hinako_endure",
+          "at_least": 2,
+          "into": "beyond:hinako_2",
+          "text": "Survive damage twice."
+        },
+        {
+          "id": "guard",
+          "name": "Trial of the Shield",
+          "counter": "hinako_guard",
+          "at_least": 1,
+          "into": "beyond:hinako_2",
+          "text": "Block once."
+        }
+      ],
+      "subtypes": [
+        "student"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:hinako_2",
+      "name": "Hinako, Unbraided",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:godspark",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_conquer",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_breach",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Level up: Kill a unit, or strike the enemy Nexus once.",
+      "level_paths": [
+        {
+          "id": "conquer",
+          "name": "Trial of Conquest",
+          "counter": "hinako_conquer",
+          "at_least": 1,
+          "into": "beyond:hinako_3",
+          "text": "Kill a unit."
+        },
+        {
+          "id": "breach",
+          "name": "Trial of the Gate",
+          "counter": "hinako_breach",
+          "at_least": 1,
+          "into": "beyond:hinako_3",
+          "text": "Strike the enemy Nexus once."
+        }
+      ],
+      "subtypes": [
+        "student"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:hinako_3",
+      "name": "Hinako, Lightwoven",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:godspark",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_calm",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Barrier. Level up: Receive 3 Devotions, or cast 2 spells.",
+      "level_paths": [
+        {
+          "id": "devotion",
+          "name": "Trial of Devotion",
+          "counter": "hinako_devotion",
+          "at_least": 3,
+          "into": "beyond:hinako_4",
+          "text": "Receive 3 Devotions."
+        },
+        {
+          "id": "calm",
+          "name": "Trial of Stillness",
+          "counter": "hinako_calm",
+          "at_least": 2,
+          "into": "beyond:hinako_4",
+          "text": "Cast 2 spells."
+        }
+      ],
+      "subtypes": [
+        "student"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:hinako_4",
+      "name": "Hinako, Skyborne",
+      "type": "unit",
+      "cost": 3,
+      "power": 9,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:godspark",
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_vigil",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_zenith",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "self"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Barrier and SpellShield. Level up: Be here at a Round End, or strike with 12+ Power.",
+      "level_paths": [
+        {
+          "id": "vigil",
+          "name": "Trial of the Vigil",
+          "counter": "hinako_vigil",
+          "at_least": 1,
+          "into": "beyond:hinako_5",
+          "text": "Be on the board at a Round End."
+        },
+        {
+          "id": "zenith",
+          "name": "Trial of the Zenith",
+          "counter": "hinako_zenith",
+          "at_least": 1,
+          "into": "beyond:hinako_5",
+          "text": "Strike with 12+ Power."
+        }
+      ],
+      "subtypes": [
+        "student"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:hinako_5",
+      "name": "Hinako, Goddess of the Open Sky",
+      "type": "unit",
+      "cost": 3,
+      "power": 12,
+      "health": 12,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:godspark",
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "overwhelm"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent",
+                    "without_keyword": "overwhelm"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "lifesteal"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent",
+                    "without_keyword": "lifesteal"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "regeneration"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent",
+                    "without_keyword": "regeneration"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "tough"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent",
+                    "without_keyword": "tough"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "spellshield"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent",
+                    "without_keyword": "spellshield"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "double_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "double_attack",
+                    "duration": "permanent",
+                    "without_keyword": "double_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "fearsome"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent",
+                    "without_keyword": "fearsome"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "elusive"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "elusive",
+                    "duration": "permanent",
+                    "without_keyword": "elusive"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "challenger"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent",
+                    "without_keyword": "challenger"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "deathless"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "deathless",
+                    "duration": "permanent",
+                    "without_keyword": "deathless"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "momentum"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "momentum",
+                    "duration": "permanent",
+                    "without_keyword": "momentum"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "quick_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent",
+                    "without_keyword": "quick_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "bloom",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "thorns",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "sunder",
+                    "amount": 2
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "overwhelm"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent",
+                    "without_keyword": "overwhelm"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "lifesteal"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent",
+                    "without_keyword": "lifesteal"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "regeneration"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent",
+                    "without_keyword": "regeneration"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "tough"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent",
+                    "without_keyword": "tough"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "spellshield"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent",
+                    "without_keyword": "spellshield"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "double_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "double_attack",
+                    "duration": "permanent",
+                    "without_keyword": "double_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "fearsome"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent",
+                    "without_keyword": "fearsome"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "elusive"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "elusive",
+                    "duration": "permanent",
+                    "without_keyword": "elusive"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "challenger"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent",
+                    "without_keyword": "challenger"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "deathless"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "deathless",
+                    "duration": "permanent",
+                    "without_keyword": "deathless"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "momentum"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "momentum",
+                    "duration": "permanent",
+                    "without_keyword": "momentum"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "quick_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent",
+                    "without_keyword": "quick_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "bloom",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "thorns",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "sunder",
+                    "amount": 2
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "overwhelm"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent",
+                    "without_keyword": "overwhelm"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "lifesteal"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent",
+                    "without_keyword": "lifesteal"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "regeneration"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent",
+                    "without_keyword": "regeneration"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "tough"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent",
+                    "without_keyword": "tough"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "spellshield"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent",
+                    "without_keyword": "spellshield"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "double_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "double_attack",
+                    "duration": "permanent",
+                    "without_keyword": "double_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "fearsome"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent",
+                    "without_keyword": "fearsome"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "elusive"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "elusive",
+                    "duration": "permanent",
+                    "without_keyword": "elusive"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "challenger"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent",
+                    "without_keyword": "challenger"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "deathless"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "deathless",
+                    "duration": "permanent",
+                    "without_keyword": "deathless"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "momentum"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "momentum",
+                    "duration": "permanent",
+                    "without_keyword": "momentum"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "quick_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent",
+                    "without_keyword": "quick_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "bloom",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "thorns",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "sunder",
+                    "amount": 2
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "overwhelm"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent",
+                    "without_keyword": "overwhelm"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "lifesteal"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent",
+                    "without_keyword": "lifesteal"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "regeneration"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent",
+                    "without_keyword": "regeneration"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "tough"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent",
+                    "without_keyword": "tough"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "spellshield"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent",
+                    "without_keyword": "spellshield"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "double_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "double_attack",
+                    "duration": "permanent",
+                    "without_keyword": "double_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "fearsome"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent",
+                    "without_keyword": "fearsome"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "elusive"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "elusive",
+                    "duration": "permanent",
+                    "without_keyword": "elusive"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "challenger"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent",
+                    "without_keyword": "challenger"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "deathless"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "deathless",
+                    "duration": "permanent",
+                    "without_keyword": "deathless"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "momentum"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "momentum",
+                    "duration": "permanent",
+                    "without_keyword": "momentum"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "quick_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent",
+                    "without_keyword": "quick_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "bloom",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "thorns",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "sunder",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hinako_heaven"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "overwhelm"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent",
+                    "without_keyword": "overwhelm"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "lifesteal"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent",
+                    "without_keyword": "lifesteal"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "regeneration"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent",
+                    "without_keyword": "regeneration"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "tough"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent",
+                    "without_keyword": "tough"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "spellshield"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent",
+                    "without_keyword": "spellshield"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "double_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "double_attack",
+                    "duration": "permanent",
+                    "without_keyword": "double_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "fearsome"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent",
+                    "without_keyword": "fearsome"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "elusive"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "elusive",
+                    "duration": "permanent",
+                    "without_keyword": "elusive"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "challenger"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent",
+                    "without_keyword": "challenger"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "deathless"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "deathless",
+                    "duration": "permanent",
+                    "without_keyword": "deathless"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "momentum"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "momentum",
+                    "duration": "permanent",
+                    "without_keyword": "momentum"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "self",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "quick_attack"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent",
+                    "without_keyword": "quick_attack"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "bloom",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "thorns",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "self",
+                    "keyword": "sunder",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hinako_heaven"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_worship",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_worship",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hinako_heaven"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "win_game",
+              "reason": "The sky answers Hinako's prayer",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hinako_worship"
+                  },
+                  "op": ">=",
+                  "right": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Barrier and receive 3 Divine Gifts (a random keyword, or +2|+2 if I have it). Round End: Add 1 Worship. At 3 Worship, you win.",
+      "subtypes": [
+        "student"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:shrine_sweeper",
+      "name": "Shrine Sweeper",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:godspark"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_devotion",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_3"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_4"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant Hinako +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "student",
+        "devotion"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sparring_partner",
+      "name": "Sparring Partner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "beyond:godspark"
+            },
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 2,
+              "with_keyword": "beyond:godspark"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_devotion",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_3"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_4"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant Hinako +1|+2, then deal 2 to her.",
+      "rarity": "common",
+      "subtypes": [
+        "student",
+        "devotion"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:morning_kata",
+      "name": "Morning Kata",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Grant Hinako +2|+1.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:prayer_ribbon",
+      "name": "Prayer Ribbon",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "overwhelm",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "lifesteal",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "regeneration",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "tough",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "spellshield",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "double_attack",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "fearsome",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "elusive",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "challenger",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "deathless",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "momentum",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "quick_attack",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "bloom",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "thorns",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "sunder",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Give Hinako a Divine Gift: +1|+1 and a random keyword.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:old_shrine_keeper",
+      "name": "Old Shrine Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round",
+              "with_keyword": "beyond:godspark"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant Hinako Barrier this round.",
+      "rarity": "rare",
+      "subtypes": [
+        "student",
+        "devotion"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:hilltop_shrine",
+      "name": "Hilltop Shrine",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:godspark"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_devotion",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_3"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_4"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "beyond:hinako",
+              "unless_in_hand": true,
+              "conditions": [
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "any",
+                    "conditions": [
+                      {
+                        "type": "champion_on_board",
+                        "card": "beyond:hinako"
+                      },
+                      {
+                        "type": "champion_on_board",
+                        "card": "beyond:hinako_2"
+                      },
+                      {
+                        "type": "champion_on_board",
+                        "card": "beyond:hinako_3"
+                      },
+                      {
+                        "type": "champion_on_board",
+                        "card": "beyond:hinako_4"
+                      },
+                      {
+                        "type": "champion_on_board",
+                        "card": "beyond:hinako_5"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant Hinako +1|+1. If she isn't on the board and no champion is in hand, draw her.",
+      "rarity": "rare",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:iron_palm_drill",
+      "name": "Iron Palm Drill",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "duel",
+          "target": "chosen",
+          "fighter": "strongest_ally"
+        }
+      ],
+      "text": "Grant your strongest ally +2|+1, then it duels an enemy.",
+      "rarity": "rare",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sky_lantern_night",
+      "name": "Sky Lantern Night",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "overwhelm",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "lifesteal",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "regeneration",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "tough",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "spellshield",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "double_attack",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "fearsome",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "elusive",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "challenger",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "deathless",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "momentum",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "quick_attack",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "bloom",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "thorns",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "sunder",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "overwhelm",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "lifesteal",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "regeneration",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "tough",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "spellshield",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "double_attack",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "fearsome",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "elusive",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "challenger",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "deathless",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "momentum",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "quick_attack",
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "bloom",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "thorns",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_keyword": "beyond:godspark"
+              },
+              {
+                "op": "add_stacks",
+                "target": "all_allies",
+                "keyword": "sunder",
+                "amount": 1,
+                "with_keyword": "beyond:godspark"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Give Hinako 2 Divine Gifts and grant her +2|+2.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "epic",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:first_year_pilgrim",
+      "name": "First-Year Pilgrim",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hinako_endure",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_guard",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_conquer",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_breach",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_calm",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_vigil",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Add 1 to each of Hinako's Trials in progress.",
+      "rarity": "epic",
+      "subtypes": [
+        "student",
+        "devotion"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:halo_vow",
+      "name": "Halo Vow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "card": "beyond:hinako",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_3"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_4"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_5"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "round",
+          "with_keyword": "beyond:godspark",
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "round",
+          "with_keyword": "beyond:godspark",
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Draw Hinako. If she's on the board instead, grant her Barrier and SpellShield this round.",
+      "champion_spell_of": "beyond:hinako",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "epic",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:bento_for_two",
+      "name": "Bento for Two",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 99,
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Heal Hinako fully and grant her +0|+2.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "common",
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:cheer_squad",
+      "name": "Cheer Squad",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:godspark"
+            }
+          ]
+        }
+      ],
+      "text": "When Hinako attacks: Grant her +2|+0 this round.",
+      "rarity": "common",
+      "subtypes": [
+        "student",
+        "devotion"
+      ],
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:council_seal",
+      "name": "Council Seal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "permanent",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "tough",
+          "duration": "permanent",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Grant Hinako SpellShield and Tough.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "common",
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:trial_notes",
+      "name": "Trial Notes",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hinako_endure",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_guard",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_conquer",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_breach",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_calm",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_vigil",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Add 1 to each of Hinako's Trials in progress. Draw 1.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "common",
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:second_wind",
+      "name": "Second Wind",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:hinako",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_3"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_4"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_5"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hinako_rises"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "beyond:hinako_2",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_3"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_4"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_5"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hinako_rises"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "beyond:hinako_3",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_3"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_4"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_5"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hinako_rises"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "beyond:hinako_4",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_3"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_4"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_5"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hinako_rises"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "op": "summon",
+          "card": "beyond:hinako_5",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_3"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_4"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "beyond:hinako_5"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hinako_rises"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "If Hinako isn't on the board, summon her in the highest form she has reached.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "epic",
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:late_for_class",
+      "name": "Late for Class",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "card": "beyond:hinako"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Draw Hinako. Draw 1.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "common",
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:mirror_practice",
+      "name": "Mirror Practice",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "share_keywords",
+          "target": "all_allies"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "beyond:godspark"
+        },
+        {
+          "op": "add_counter",
+          "counter": "hinako_devotion",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_3"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_4"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:hinako_5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Hinako and your other allies share their keywords. Grant Hinako +1|+1.",
+      "subtypes": [
+        "devotion"
+      ],
+      "rarity": "rare",
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:pilgrim_choir",
+      "name": "Pilgrim Choir",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:godspark"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_devotion",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_3"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_4"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "beyond:hinako_5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant Hinako +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "student",
+        "devotion"
+      ],
+      "support_of": "beyond:champ_hinako",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:paper_omamori",
+      "name": "Paper Omamori",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +1|+1 and Barrier this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:lantern_bearer",
+      "name": "Lantern Bearer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "student"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    }
+  ]
+}

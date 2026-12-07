@@ -92,6 +92,17 @@
     "rin_2": "standing over a glowing game board whose pieces have become small ghostly soldiers, three shining move-lines already drawn ahead of them",
     "rin_3": "seated calmly above a battlefield laid out as a vast glowing game board, students in formation on its squares turning gold as they cross the far line"
    }
+  },
+  "hinako": {
+   "look": "a quiet first-year academy student, a slender young woman of eighteen with calm grey eyes, navy academy blazer with gold trim and rolled-up sleeves, bandaged palms, framed from the waist up",
+   "own_looks": true,
+   "forms": {
+    "hinako": "one single scene: a quiet first-year academy student, a young woman of eighteen, with a long dark plum braid tied with red temple cord, navy academy blazer with the sleeves rolled up, bandaged palms, striking an open palm at the dawn mist on old stone shrine steps, an original character, her hair never gold, never spiky, never silver",
+    "hinako_2": "one single scene: the same plum-haired student mid palm strike on the shrine steps, her braid come loose, the dark plum strands drifting slowly upward with no weight as if she were underwater, a few rose motes of light rising around her, an original character, her hair never gold, never spiky, never silver",
+    "hinako_3": "one single scene: the young student standing calm at the top of the shrine steps, the ends of her long plum hair unravelling into rose and teal ribbons of light that rise far above her head, a thin halo of floating glass petals behind her, an original character, her hair never gold, never spiky, never silver",
+    "hinako_4": "one single scene: the young student floating above the shrine roof in her academy uniform, her hair a rising column of rose, teal and indigo aurora mist full of tiny stars, a full ring of orbiting stone petals as her halo, the town lights far below, an original character, her hair never gold, never spiky, never silver",
+    "hinako_5": "one single scene: a serene young goddess who was once an academy student, floating in an open sky at dawn, her hair become a vast crown of rose, teal and indigo aurora light and starlight pouring upward into the heavens like a waterfall in reverse, her skin faintly see-through like stained glass, three slow halos of stone petals turning behind her, the academy tiny far below, an original character, her hair never gold, never spiky, never silver"
+   }
   }
  },
  "cards": {
@@ -222,7 +233,27 @@
   "pawn_runner": "a student dressed as a shogi pawn racing across a game board",
   "knights_jump": "a glowing shogi piece leaping diagonally across a board",
   "silver_lancer": "a student shogi club ace holding a silver piece",
-  "checkmate_line": "a shogi board where every piece glows and moves forward"
+  "checkmate_line": "a shogi board where every piece glows and moves forward",
+  "shrine_sweeper": "a first-year in an apron sweeping cherry petals off old shrine steps with a bamboo broom",
+  "sparring_partner": "a grinning club senior in a padded practice vest holding up striking pads for a partner",
+  "morning_kata": "a student's silhouette moving through a slow palm kata on shrine steps at sunrise",
+  "prayer_ribbon": "a white paper prayer ribbon tied to a shrine rope, glowing faintly rose and teal",
+  "old_shrine_keeper": "a tiny old shrine keeper with a lantern and a kind smile, waiting at the top of the steps",
+  "hilltop_shrine": "a small weathered hilltop shrine behind a school, red gate and stone lanterns, the sky very close",
+  "iron_palm_drill": "an open palm strike stopping a hair from a startled rival's face, the air rippling",
+  "sky_lantern_night": "hundreds of paper lanterns rising over a school festival at night, one girl watching them go",
+  "first_year_pilgrim": "a determined first-year with a hiking pack climbing the thousand shrine steps at dawn",
+  "halo_vow": "a student's hands pressed together in a vow, a thin halo of light forming over her bowed head",
+  "bento_for_two": "two lunch boxes shared on the shrine steps, rice balls and tamagoyaki, cherry petals falling",
+  "cheer_squad": "three classmates with paper fans and a hand-painted banner cheering from the shrine wall",
+  "council_seal": "a red student council seal stamped on a permission slip that glows like a ward",
+  "trial_notes": "a battered notebook full of training notes and diagrams of palm strikes, a pencil tucked in it",
+  "second_wind": "a fallen student's ribbon lifting off the shrine steps on a sudden wind of rose light",
+  "late_for_class": "a student sprinting up the shrine steps with toast in her mouth and her bag flying",
+  "mirror_practice": "a student copying the stance of her reflection in a tall dojo mirror, both glowing faintly",
+  "pilgrim_choir": "a school choir in robes singing on the shrine steps at dusk, lanterns in their hands",
+  "paper_omamori": "a little paper good-luck charm in a silk pouch, glowing softly",
+  "lantern_bearer": "an academy student carrying a paper lantern up a dark stairway"
  },
  "relics": {
   "relic_wardens_bookmark": "a long silk bookmark with a brass key charm and a glowing brush-written seal mark",
@@ -251,7 +282,8 @@
   "relic_class_rewind_clock": "a round classroom wall clock with its hands spinning backwards, chalk dust floating",
   "relic_rooftop_wind": "a school rooftop fence with a scarf caught in a strong sunset wind",
   "relic_festival_fireworks": "a bundle of festival firework tubes wrapped in colourful paper, sparks fizzing",
-  "relic_ace_of_the_academy": "a golden academy crest badge with a shining star, ribbons of light streaming from it"
+  "relic_ace_of_the_academy": "a golden academy crest badge with a shining star, ribbons of light streaming from it",
+  "relic_temple_prayer_bell": "a small bronze temple prayer bell on a red cord with a white paper prayer slip"
  },
  "powers": {
   "foe_track_club": "an emblem of starting gun, surging with menacing power, an enemy war sigil, sinister and menacing",

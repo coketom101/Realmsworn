@@ -945,6 +945,276 @@
           "outro": "The army broke on Ulfra's line like water on a mountain. Its general asked to join."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_isveig",
+      "name": "The Journey of Queen Isveig of the Long Winter",
+      "champion": "expansion1:champ_isveig",
+      "story": [
+        {
+          "name": "The First Snow",
+          "intro": "Snow fell in summer at {adventure}. Isveig goes to see who dared to copy her.",
+          "outro": "It was a young frost spirit. Isveig taught it patience, and it follows her now."
+        },
+        {
+          "name": "The Thaw",
+          "intro": "A fire cult in {adventure} wants to melt the north for good.",
+          "outro": "The fires went out one by one. The cult is still there, frozen mid-chant."
+        },
+        {
+          "name": "The Warm Heart",
+          "intro": "A hero in {adventure} carries a heart of fire that no cold can touch.",
+          "outro": "Isveig did not touch the heart. She simply waited, and winter is very patient."
+        },
+        {
+          "name": "The Long Winter",
+          "intro": "The southern kingdoms gather at {adventure} to drive the winter back.",
+          "outro": "The armies stayed home the next year, and the year after. The snow did not leave."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_brynja",
+      "name": "The Journey of Skald Brynja Ashvoice",
+      "champion": "expansion1:champ_brynja",
+      "story": [
+        {
+          "name": "A Song Unsung",
+          "intro": "An old saga ends half way. The rest is said to be written in {adventure}.",
+          "outro": "Brynja found the ending carved on a cliff. She sang it, and the hero of the saga woke to hear it."
+        },
+        {
+          "name": "The Rival Skald",
+          "intro": "A skald in {adventure} sings songs that make the deeds in them fail.",
+          "outro": "Brynja out-sang him for a night and a day. His songs work again now, but only the kind ones."
+        },
+        {
+          "name": "The Silent Hall",
+          "intro": "Something in {adventure} has eaten every song in the north.",
+          "outro": "It ate one song too many. Brynja's last verse came back out of it twice as loud."
+        },
+        {
+          "name": "The Last Saga",
+          "intro": "The old heroes are gathering in {adventure} for one more song.",
+          "outro": "Brynja sang them home. Every skald in Frostmere now ends a saga with her name."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_tharald",
+      "name": "The Journey of Tharald Runecarver",
+      "champion": "expansion1:champ_tharald",
+      "story": [
+        {
+          "name": "The Broken Rune",
+          "intro": "A rune stone in {adventure} has cracked, and the cold pours out of it.",
+          "outro": "Tharald carved a new rune over the crack. The cold went back where it belongs."
+        },
+        {
+          "name": "Stolen Runes",
+          "intro": "Thieves have chiselled runes off the old stones and carried them to {adventure}.",
+          "outro": "The runes were heavier than the thieves thought. Tharald found them stuck where they fell."
+        },
+        {
+          "name": "The Fifth Rune",
+          "intro": "Nobody has carved the Star rune in a hundred years. Its stone stands in {adventure}.",
+          "outro": "Tharald carved it on the first try. He says the stone did most of the work."
+        },
+        {
+          "name": "The Worldstone",
+          "intro": "The Worldstone of {adventure} is waking, and it wants a carver.",
+          "outro": "Tharald carved all five runes into it, and the north felt the ground hum for a week."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ulla",
+      "name": "The Journey of Ulla Barrowmother",
+      "champion": "expansion1:champ_ulla",
+      "story": [
+        {
+          "name": "The Restless Bear",
+          "intro": "A great bear in {adventure} will not sleep, and it is wrecking the valley.",
+          "outro": "Ulla sang until it yawned. It sleeps now, and it will wake twice the size."
+        },
+        {
+          "name": "Barrow Robbers",
+          "intro": "Robbers have broken into a barrow in {adventure}, looking for gold.",
+          "outro": "They found a bear instead. Ulla let them run before she woke it all the way."
+        },
+        {
+          "name": "The Early Thaw",
+          "intro": "A warm wind in {adventure} is waking the bears too soon.",
+          "outro": "Ulla turned the wind back with a lullaby, and the bears slept on until true spring."
+        },
+        {
+          "name": "Mother of Bears",
+          "intro": "The oldest bear of the north is ready to wake in {adventure}.",
+          "outro": "It woke as big as a hill and walked beside Ulla all the way home."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_sigrun",
+      "name": "The Journey of Sigrun Ice-Reader",
+      "champion": "expansion1:champ_sigrun",
+      "story": [
+        {
+          "name": "The Clouded Ice",
+          "intro": "The ice of {adventure} shows nothing but fog. Sigrun goes to clear it.",
+          "outro": "Something below the ice was breathing on it. Sigrun asked it politely to stop."
+        },
+        {
+          "name": "The False Seer",
+          "intro": "A seer in {adventure} sells futures that never come true.",
+          "outro": "Sigrun told him what would happen next. It did, and he left town."
+        },
+        {
+          "name": "Two Futures",
+          "intro": "In {adventure} the ice shows two futures at once, and they are fighting.",
+          "outro": "Sigrun chose the kinder one. The other cracked and sank."
+        },
+        {
+          "name": "The Thaw",
+          "intro": "The ice of the Mirror Lake shows a spring that never comes. The answer is in {adventure}.",
+          "outro": "The thaw came the next morning, exactly as Sigrun had seen it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ignatia",
+      "name": "The Journey of Ignatia Cole",
+      "champion": "expansion1:champ_ignatia",
+      "story": [
+        {
+          "name": "The Damp Library",
+          "intro": "A library in {adventure} will not burn, and Ignatia takes that personally.",
+          "outro": "The books were soaked in river water. She dried them one page at a time, then read them aloud."
+        },
+        {
+          "name": "The Ink Thief",
+          "intro": "Someone in {adventure} has stolen her burning ink.",
+          "outro": "The thief tried to write with it. Ignatia found him by the smoke."
+        },
+        {
+          "name": "The Fireproof Scribe",
+          "intro": "A rival scribe in {adventure} writes in ink that cannot burn.",
+          "outro": "Ignatia read his pages aloud anyway. They burned beautifully."
+        },
+        {
+          "name": "The Last Page",
+          "intro": "The last page of the oldest book in Cinderholt is kept in {adventure}.",
+          "outro": "Ignatia read it once. The whole sky over Cinderholt glowed for a night."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hadda",
+      "name": "The Journey of Kilnmother Hadda",
+      "champion": "expansion1:champ_hadda",
+      "story": [
+        {
+          "name": "Cracked Clay",
+          "intro": "Golems in {adventure} are cracking before they wake. Hadda goes to see why.",
+          "outro": "The clay pit was poisoned. Hadda dug a new one and the golems woke strong."
+        },
+        {
+          "name": "The Runaway Golem",
+          "intro": "One of Hadda's golems has wandered off to {adventure}.",
+          "outro": "It had gone to find more clay to make friends. Hadda brought them all home."
+        },
+        {
+          "name": "The Cold Kiln",
+          "intro": "The great kiln of {adventure} has gone cold for the first time in a century.",
+          "outro": "Hadda lit it with her own hands, and it has not gone out since."
+        },
+        {
+          "name": "The Great Kiln",
+          "intro": "Cinderholt needs an army, and the only kiln big enough is in {adventure}.",
+          "outro": "Hadda baked a hundred golems in one night. Each was bigger than the last."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_caldera",
+      "name": "The Journey of Mother Caldera",
+      "champion": "expansion1:champ_caldera",
+      "story": [
+        {
+          "name": "The Silent Mountain",
+          "intro": "The mountain at {adventure} has stopped smoking. Caldera fears what that means.",
+          "outro": "Something had sealed the crater. Caldera opened it, and the mountain breathed again."
+        },
+        {
+          "name": "Fire Thieves",
+          "intro": "Raiders in {adventure} are stealing the mountain's fire in iron jars.",
+          "outro": "Caldera let them keep one jar. It is still burning their camp."
+        },
+        {
+          "name": "The Cold Lake",
+          "intro": "A lake in {adventure} is creeping toward the mountain, cooling everything it touches.",
+          "outro": "The lake boiled away in one night. The mountain was very pleased."
+        },
+        {
+          "name": "The Great Eruption",
+          "intro": "The mountain is ready to wake fully in {adventure}.",
+          "outro": "Caldera spoke for it one last time. The new land it made is still warm under your feet."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_garn",
+      "name": "The Journey of Garn Sootbeard",
+      "champion": "expansion1:champ_garn",
+      "story": [
+        {
+          "name": "The Unquenched Blade",
+          "intro": "A blade in {adventure} glows red and will not cool.",
+          "outro": "Garn quenched it in the river. The river hissed for a mile downstream."
+        },
+        {
+          "name": "The Rival Forge",
+          "intro": "A forge in {adventure} claims its blades never break.",
+          "outro": "Garn broke one on the first swing, then showed the smith how to make it better."
+        },
+        {
+          "name": "Dry Season",
+          "intro": "There is no water left in {adventure} to quench a blade.",
+          "outro": "Garn quenched his blades in the enemy's moat instead."
+        },
+        {
+          "name": "The Last Quench",
+          "intro": "The greatest blade Garn ever made waits unfinished in {adventure}.",
+          "outro": "He quenched it in battle, as he always said he would. It is finished now, and so is the war."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hulda",
+      "name": "The Journey of Smelter Hulda",
+      "champion": "expansion1:champ_hulda",
+      "story": [
+        {
+          "name": "Cold Furnaces",
+          "intro": "The furnaces of {adventure} have run out of metal to melt.",
+          "outro": "Hulda brought them an enemy army's worth. They are warm again."
+        },
+        {
+          "name": "The Iron Knight",
+          "intro": "A knight in {adventure} boasts that his armour cannot melt.",
+          "outro": "It could. Hulda poured it into twelve good ingots."
+        },
+        {
+          "name": "Slag Floods",
+          "intro": "A slag pit in {adventure} has overflowed and is burning the fields.",
+          "outro": "Hulda poured the slag into a wall, and the wall still keeps the raiders out."
+        },
+        {
+          "name": "The Crucible",
+          "intro": "The greatest crucible in Cinderholt waits to be filled in {adventure}.",
+          "outro": "Hulda filled it in one battle. The bell they cast from it rings over the Slag Pits now."
+        }
+      ]
     }
   ]
 }

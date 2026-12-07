@@ -1,0 +1,3878 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:ignatia",
+      "name": "Ignatia Cole",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:blaze"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you cast 2 or more spells this round, create a Cinder Script in hand. Level up: Cast 6 spells.",
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 6,
+        "into": "expansion1:ignatia_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ignatia_2",
+      "name": "Ignatia, Ink of Embers",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:blaze"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you cast a spell this round, create a Cinder Script. When you cast a spell: Your hand's spells cost 1 less. Level up: Cast 15 spells.",
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 15,
+        "into": "expansion1:ignatia_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ignatia_3",
+      "name": "Ignatia, the Last Page",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:blaze",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:the_last_page"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "text": "Round End: Create a Cinder Script. When you cast a spell: Your hand's spells cost 1 less. Round Start: Once a game, create The Last Page.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:cinder_script",
+      "name": "Cinder Script",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege",
+        "expansion1:blaze"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "counter": "spells_cast"
+                  },
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 1 to an enemy or the enemy Nexus, plus 1 for every 3 spells you have cast.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:the_last_page",
+      "name": "The Last Page",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "counter": "spells_cast"
+          }
+        }
+      ],
+      "text": "Deal damage equal to the spells you have cast this game to an enemy or the enemy Nexus.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ember_line",
+      "name": "Ember Line",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege",
+        "expansion1:blaze"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "counter": "spells_cast"
+                  },
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 1 to an enemy or the enemy Nexus, plus 1 for every 3 spells you have cast.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:searing_sentence",
+      "name": "Searing Sentence",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege",
+        "expansion1:blaze"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              3,
+              {
+                "div": [
+                  {
+                    "counter": "spells_cast"
+                  },
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 3 to an enemy or the enemy Nexus, plus 1 for every 3 spells you have cast.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:pyre_verse",
+      "name": "Pyre Verse",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to all enemies. Draw 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ash_page",
+      "name": "Ash Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:library_warden",
+      "name": "Library Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Cinder Script in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:burning_scholar",
+      "name": "Burning Scholar",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:blaze"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Deal 1 to the strongest enemy.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:index_of_flames",
+      "name": "Index of Flames",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Draw 2.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:burn_the_library",
+      "name": "Burn the Library",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:blaze"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "add": [
+              4,
+              {
+                "div": [
+                  {
+                    "counter": "spells_cast"
+                  },
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 4 to every enemy, plus 1 for every 3 spells you have cast.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:pyre_scribes_quill",
+      "name": "Pyre-Scribe's Quill",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "create",
+          "card": "expansion1:cinder_script"
+        }
+      ],
+      "text": "Deal 3 to an enemy or the enemy Nexus. Create a Cinder Script in hand.",
+      "champion_spell_of": "expansion1:ignatia",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ink_imp",
+      "name": "Ink Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:scorch_note",
+      "name": "Scorch Note",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Draw 1 if it dies.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:candle_keeper",
+      "name": "Candle Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Reduce the cost of your hand's spells by 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:bonfire_of_pages",
+      "name": "Bonfire of Pages",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 4 to an enemy or the enemy Nexus. Deal 1 to all other enemies.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hadda",
+      "name": "Kilnmother Hadda",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "golems",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem. Level up: 4 Golems.",
+      "level_up": {
+        "counter": "golems",
+        "at_least": 4,
+        "into": "expansion1:hadda_2"
+      },
+      "subtypes": [
+        "construct"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hadda_2",
+      "name": "Hadda, Mother of Clay",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "golems",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem and grant it +1|+0. Level up: 10 Golems.",
+      "level_up": {
+        "counter": "golems",
+        "at_least": 10,
+        "into": "expansion1:hadda_3"
+      },
+      "subtypes": [
+        "construct"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hadda_3",
+      "name": "Hadda, the Great Kiln",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 2,
+              "health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +2|+2. When you summon a Construct, grant all your Constructs +1|+1.",
+      "subtypes": [
+        "construct"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:clay_golem",
+      "name": "Clay Golem",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:brick_golem",
+      "name": "Brick Golem",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:kiln_golem",
+      "name": "Kiln Golem",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:clay_golem"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Clay Golem.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:terracotta_giant",
+      "name": "Terracotta Giant",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "expansion1:kiln",
+        "overwhelm"
+      ],
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:kiln_apprentice",
+      "name": "Kiln Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the units in your hand +1|+0.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:fire_the_kiln",
+      "name": "Fire the Kiln",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff_hand",
+          "cards": "hand_units",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant the units in your hand +1|+1. Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:glaze",
+      "name": "Glaze",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "permanent",
+          "with_subtype": "construct"
+        }
+      ],
+      "text": "Grant an ally +1|+2. If it is a Construct, also Tough.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:golem_army",
+      "name": "Golem Army",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:clay_golem",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Clay Golems.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:great_kiln",
+      "name": "The Great Kiln",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +1|+1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:kilnmothers_call",
+      "name": "Kilnmother's Call",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:clay_golem"
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:brick_golem"
+        }
+      ],
+      "text": "Summon a Clay Golem and a Brick Golem.",
+      "champion_spell_of": "expansion1:hadda",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:pot_shard_sprite",
+      "name": "Pot-Shard Sprite",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:wet_clay",
+      "name": "Wet Clay",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "construct"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. Draw 1 if it is a Construct.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:kiln_tender",
+      "name": "Kiln Tender",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:clay_golem"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Clay Golem.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:firing_day",
+      "name": "Firing Day",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "construct"
+        }
+      ],
+      "text": "Grant all Constructs +2|+1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:caldera",
+      "name": "Mother Caldera",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eruption",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_units",
+              "amount": {
+                "min": [
+                  {
+                    "counter": "eruption"
+                  },
+                  2
+                ]
+              },
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 2. Level up: Erupt 3 times.",
+      "level_up": {
+        "counter": "eruption",
+        "at_least": 3,
+        "into": "expansion1:caldera_2"
+      },
+      "subtypes": [
+        "elemental"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:caldera_2",
+      "name": "Caldera, the Mountain's Voice",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eruption",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_units",
+              "amount": {
+                "min": [
+                  {
+                    "counter": "eruption"
+                  },
+                  3
+                ]
+              },
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 3. Grant your Fireproof allies +1|+0. Level up: Erupt 6 times.",
+      "level_up": {
+        "counter": "eruption",
+        "at_least": 6,
+        "into": "expansion1:caldera_3"
+      },
+      "subtypes": [
+        "elemental"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:caldera_3",
+      "name": "Caldera, Heart of the Mountain",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eruption",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_units",
+              "amount": {
+                "min": [
+                  {
+                    "counter": "eruption"
+                  },
+                  4
+                ]
+              },
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 4. Grant your Fireproof allies +1|+1.",
+      "subtypes": [
+        "elemental"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ash_walker",
+      "name": "Ash Walker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:lava_hound",
+      "name": "Lava Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:cinder_priest",
+      "name": "Cinder Priest",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "expansion1:fireproof",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies Fireproof this round.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:magma_brute",
+      "name": "Magma Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_units",
+              "amount": 1,
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to every unit without Fireproof.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:rain_of_ash",
+      "name": "Rain of Ash",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 2,
+          "without_keyword": "expansion1:fireproof"
+        }
+      ],
+      "text": "Deal 2 to every unit without Fireproof.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:obsidian_skin",
+      "name": "Obsidian Skin",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:fireproof",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Fireproof and +0|+2.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:fissure",
+      "name": "Fissure",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy without Fireproof.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:smoking_vent",
+      "name": "Smoking Vent",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Deal 1 to every enemy without Fireproof.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:mountain_wrath",
+      "name": "Mountain's Wrath",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "expansion1:fireproof",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_units",
+              "amount": 2,
+              "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to every unit without Fireproof.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:calderas_eruption",
+      "name": "Caldera's Eruption",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:fireproof",
+          "duration": "round"
+        },
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 2,
+          "without_keyword": "expansion1:fireproof"
+        }
+      ],
+      "text": "Grant all allies Fireproof this round. Deal 2 to every unit without Fireproof.",
+      "champion_spell_of": "expansion1:caldera",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ember_child",
+      "name": "Ember Child",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:cooling_crust",
+      "name": "Cooling Crust",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 3,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:fireproof",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+3 and Fireproof.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:crater_guard",
+      "name": "Crater Guard",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "expansion1:fireproof",
+        "tough"
+      ],
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:pyroclast",
+      "name": "Pyroclast",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 3,
+          "without_keyword": "expansion1:fireproof"
+        }
+      ],
+      "text": "Deal 3 to every unit without Fireproof.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:garn",
+      "name": "Garn Sootbeard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": {
+                "add": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "counter": "quenches"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally: Forge it by 1, plus 1 for every 2 quenches. Level up: Quench 3 times.",
+      "level_up": {
+        "counter": "quenches",
+        "at_least": 3,
+        "into": "expansion1:garn_2"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:garn_2",
+      "name": "Garn, Master of the Quench",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "div": [
+                      {
+                        "counter": "quenches"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally: Forge it by 2, plus 1 for every 2 quenches. Round Start: Create a Rough Blade in hand. Level up: Quench 7 times.",
+      "level_up": {
+        "counter": "quenches",
+        "at_least": 7,
+        "into": "expansion1:garn_3"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:garn_3",
+      "name": "Garn, the Last Quench",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:quenchfire",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "counter": "quenches"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally: Forge it by 2, plus 1 for each quench. Round Start: Create a Rough Blade in hand.",
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:rough_blade",
+      "name": "Rough Blade",
+      "type": "equipment",
+      "cost": 1,
+      "power": 2,
+      "health": 0,
+      "text": "",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:tempered_axe",
+      "name": "Tempered Axe",
+      "type": "equipment",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "text": "",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:forge_hammer",
+      "name": "Forge Hammer",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Forge me by 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:quench",
+      "name": "Quench",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "stat": "power",
+            "of": "chosen"
+          }
+        },
+        {
+          "op": "unequip",
+          "target": "chosen",
+          "into": "destroy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "quenches",
+          "amount": 1
+        }
+      ],
+      "text": "Quench: An ally deals its Power to an enemy, then its equipment is destroyed. Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hiss_and_steam",
+      "name": "Hiss and Steam",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "add": [
+              {
+                "stat": "power",
+                "of": "chosen"
+              },
+              2
+            ]
+          }
+        },
+        {
+          "op": "unequip",
+          "target": "chosen",
+          "into": "destroy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "quenches",
+          "amount": 1
+        }
+      ],
+      "text": "Quench: An ally deals its Power +2 to an enemy, then its equipment is destroyed. Draw 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:bellows_boy",
+      "name": "Bellows Boy",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:anvil_guard",
+      "name": "Anvil Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Rough Blade in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:steam_smith",
+      "name": "Steam Smith",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Forge your strongest equipped ally by 2.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:quench_master_apprentice",
+      "name": "Quench Apprentice",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:quench"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Quench in hand.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:second_temper",
+      "name": "Second Temper",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "forge",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Forge an ally by 2.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:sootbeards_quench",
+      "name": "Sootbeard's Quench",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "stat": "power",
+            "of": "chosen"
+          }
+        },
+        {
+          "op": "unequip",
+          "target": "chosen",
+          "into": "destroy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "quenches",
+          "amount": 1
+        },
+        {
+          "op": "create",
+          "card": "expansion1:rough_blade"
+        }
+      ],
+      "text": "Quench: An ally deals its Power to an enemy, then its equipment is destroyed. Draw 1. Create a Rough Blade in hand.",
+      "champion_spell_of": "expansion1:garn",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ash_scraper",
+      "name": "Ash Scraper",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Rough Blade in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:water_cured_spear",
+      "name": "Water-Cured Spear",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hissing_forge_keeper",
+      "name": "Forge Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally: Forge it by 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:white_heat",
+      "name": "White Heat",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "forge",
+          "target": "all_equipped_allies",
+          "amount": 2
+        }
+      ],
+      "text": "Forge all equipped allies by 2.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hulda",
+      "name": "Smelter Hulda",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0. Level up: Smelt 4 Ingots.",
+      "level_up": {
+        "counter": "ingots",
+        "at_least": 4,
+        "into": "expansion1:hulda_2"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hulda_2",
+      "name": "Hulda, Mistress of Slag",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0. Round Start: Create an Ingot in hand. Level up: Smelt 10 Ingots.",
+      "level_up": {
+        "counter": "ingots",
+        "at_least": 10,
+        "into": "expansion1:hulda_3"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hulda_3",
+      "name": "Hulda, the Crucible",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:smelt",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Create an Ingot in hand. Round Start: Create an Ingot in hand.",
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ingot",
+      "name": "Ingot",
+      "type": "equipment",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "text": "",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slag_spray",
+      "name": "Slag Spray",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. If it dies, create an Ingot.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:crucible_pour",
+      "name": "Crucible Pour",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 4 to an enemy. If it dies, create an Ingot.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:melt_down",
+      "name": "Melt Down",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:ingot"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ingots",
+          "amount": 1
+        }
+      ],
+      "text": "Kill an enemy. Create an Ingot.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slag_pit_worker",
+      "name": "Slag Pit Worker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Ingot in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ingot_hauler",
+      "name": "Ingot Hauler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:crucible_golem",
+      "name": "Crucible Golem",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hot_shrapnel",
+      "name": "Hot Shrapnel",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy. If it dies, create an Ingot.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:pour_the_mould",
+      "name": "Pour the Mould",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "create",
+          "card": "expansion1:ingot"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ingots",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to all enemies. Create an Ingot.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:smelters_crucible",
+      "name": "Smelter's Crucible",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy. If it dies, create 2 Ingots.",
+      "champion_spell_of": "expansion1:hulda",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:smelting_apprentice",
+      "name": "Smelting Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:scrap_salvage",
+      "name": "Scrap Salvage",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:ingot"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create an Ingot in hand. Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slag_giant",
+      "name": "Slag Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:molten_tide",
+      "name": "Molten Tide",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to all enemies.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:flash_fire",
+      "name": "Flash Fire",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to an enemy or the enemy Nexus.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:torch_scholar",
+      "name": "Torch Scholar",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:clay_sentry",
+      "name": "Clay Sentry",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:potters_gift",
+      "name": "Potter's Gift",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff_hand",
+          "cards": "hand_units",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant the units in your hand +1|+1. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:cinder_monk",
+      "name": "Cinder Monk",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ash_storm",
+      "name": "Ash Storm",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 2,
+          "without_keyword": "expansion1:fireproof"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to every unit without Fireproof. Draw 1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:forged_cleaver",
+      "name": "Forged Cleaver",
+      "type": "equipment",
+      "cost": 2,
+      "power": 3,
+      "health": 1,
+      "text": "",
+      "general": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:forge_hand",
+      "name": "Forge Hand",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Forge your strongest ally by 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:molten_splash",
+      "name": "Molten Splash",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy. If it dies, draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slag_hound",
+      "name": "Slag Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:burning_page_kite",
+      "name": "Burning Page Kite",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:footnote",
+      "name": "Footnote",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_spells",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1. Reduce the cost of your hand's spells by 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:archive_flame",
+      "name": "Archive Flame",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:blaze"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Cinder Script in hand.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:closing_chapter",
+      "name": "Closing Chapter",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "siege"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 5
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 5 to an enemy or the enemy Nexus. Draw 1.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_ignatia",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:mud_golem",
+      "name": "Mud Golem",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:reshape",
+      "name": "Reshape",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant a Construct +2|+2.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:kiln_warden",
+      "name": "Kiln Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:kiln"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the units in your hand +1|+1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:mass_firing",
+      "name": "Mass Firing",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:clay_golem"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "construct"
+        }
+      ],
+      "text": "Summon a Clay Golem. Grant all Constructs +1|+1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hadda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:smoke_seer",
+      "name": "Smoke Seer",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "expansion1:fireproof"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:lava_wall",
+      "name": "Lava Wall",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "expansion1:fireproof"
+        }
+      ],
+      "text": "Grant all allies with Fireproof +0|+2.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:caldera_drake",
+      "name": "Caldera Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:fireproof",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:earthquake",
+      "name": "Earthquake",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_units",
+          "amount": 3,
+          "without_keyword": "expansion1:fireproof"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to every unit without Fireproof. Draw 1.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_caldera",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:rivet_runner",
+      "name": "Rivet Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you equip an ally: Draw 1 (once a round).",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:quenched_shield",
+      "name": "Quenched Shield",
+      "type": "equipment",
+      "cost": 2,
+      "power": 0,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "text": "",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:old_anvil",
+      "name": "Old Anvil",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Forge your strongest equipped ally by 1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:steam_burst",
+      "name": "Steam Burst",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "keywords": [
+        "expansion1:quenchfire"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "add": [
+              {
+                "stat": "power",
+                "of": "chosen"
+              },
+              3
+            ]
+          }
+        },
+        {
+          "op": "unequip",
+          "target": "chosen",
+          "into": "destroy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "quenches",
+          "amount": 1
+        }
+      ],
+      "text": "Quench: An ally deals its Power +3 to an enemy, then its equipment is destroyed. Draw 1.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_garn",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ingot_smith",
+      "name": "Ingot Smith",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Ingot in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:molten_drip",
+      "name": "Molten Drip",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy. If it dies, create an Ingot.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:furnace_brute",
+      "name": "Furnace Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:render",
+      "name": "Render",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:smelt"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ingot",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "ingots",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy. If it dies, create 2 Ingots.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_hulda",
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    }
+  ]
+}

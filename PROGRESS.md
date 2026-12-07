@@ -2757,6 +2757,20 @@ come with an item, items on every copy), which merged while the release was prep
 - Engine words: see EFFECT_ENGINE.md "Words for the 63 new champions"; tests tests/suites/champions63_engine.gd.
   kit_audit knows the line targets as one plan ("position").
 
+## The 63 new champions, batch 2: Frostmere and Cinderholt (2026-12-07, thread "Build the 31 regional champions")
+- Ten Expansion 1 champions from tools/champions63/b2_frostmere.py and b3_cinderholt.py, each with the full kit
+  (three forms, champion spell, 20-card deck, 8 support cards, 2 general cards, stars, signature item and relic,
+  3-star and 6-star Marks, champion item, level rewards, Journey story, art):
+  - Frostmere: Queen Isveig (Rime, a harmful stacking keyword that re-Frostbites enemies each Round Start; WIN when the
+    enemy has no units and no cards in hand at Round End), Skald Brynja (Saga recasts the last spell at Round End),
+    Tharald Runecarver (five Rune spells, all five carved unleash the Worldstone), Ulla Barrowmother (Slumber,
+    Frostbitten/Stunned allies grow at Round End), Sigrun Ice-Reader (Augury, top-of-deck payoffs with Foresee).
+  - Cinderholt: Ignatia Cole (Blaze, Siege burn spells that grow every 3 spells cast; The Last Page deals the spells
+    cast this game), Kilnmother Hadda (Kiln, Constructs grow with every other Construct; units in hand bake),
+    Mother Caldera (Fireproof, a growing Round End eruption), Garn Sootbeard (Quenchfire, destroy equipment to strike
+    with its bearer's Power; quenches make Forge hotter), Smelter Hulda (Smelt, spells that kill create Ingots).
+- kit_audit: your own Frostbitten/Stunned targets and source_has_status count as a lockdown plan.
+
 ## The Drake Clans: a seventh Worlds Beyond set (2026-12-07, thread "Build the Drake Clans champions")
 - Ten dragon-rider champions (designs 44-53) in the beyond pack, region "The Drake Clans", kits in
   tools/champions63/drakes.py (same framework as batch 1; eight support cards each, two in the starting deck):

@@ -34,10 +34,51 @@ def outputs():
     return out
 
 
+def problems(outs):
+    """What the Godot pack loader would refuse but validate_content.py lets through: an id used by any other content
+    file, and champion themes that champion_filters.gd does not know."""
+    import glob
+    import re
+    ours = set(outs)
+    seen = {}
+    for path in glob.glob(os.path.join(CONTENT, "**", "*.json"), recursive=True):
+        if path in ours:
+            continue
+        try:
+            data = json.load(open(path, encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if isinstance(data, dict):
+            for v in data.values():
+                for e in v if isinstance(v, list) else []:
+                    if isinstance(e, dict) and isinstance(e.get("id"), str):
+                        seen.setdefault(e["id"], path)
+    filters = open(os.path.join(os.path.dirname(CONTENT), "src", "content", "champion_filters.gd"), encoding="utf-8").read()
+    block = filters[filters.find("const THEMES"):]
+    themes = set(re.findall(r'^\t\["([a-z_]+)"', block[:block.find("\n]")], re.M))
+    out = []
+    for path, data in outs.items():
+        for v in data.values():
+            for e in v if isinstance(v, list) else []:
+                if not isinstance(e, dict):
+                    continue
+                if e.get("id") in seen:
+                    out.append("%s: id already used in %s" % (e["id"], os.path.relpath(seen[e["id"]], CONTENT)))
+                for t in e.get("themes", []):
+                    if t not in themes:
+                        out.append("%s: unknown theme %s (champion_filters.gd THEMES)" % (e.get("id"), t))
+    return out
+
+
 def main():
     check = "--check" in sys.argv
     bad = []
-    for path, data in outputs().items():
+    outs = outputs()
+    issues = problems(outs)
+    if issues:
+        print("\n".join("PROBLEM: " + x for x in issues))
+        return 1
+    for path, data in outs.items():
         text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
         if old == text:

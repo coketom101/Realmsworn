@@ -55,6 +55,7 @@ const TARGETS = {
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
 	"neighbours": "the allies beside me", "event_neighbours": "the units beside that unit", "leftmost_ally": "your leftmost ally",
 	"rightmost_ally": "your rightmost ally", "centre_ally": "your ally in the middle", "chosen_neighbours": "the units beside the chosen one",
+	"frostbitten_allies": "each Frostbitten ally", "stunned_allies": "each Stunned ally",
 }
 
 const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "ally_landmark", "enemy_landmark", "ally_countdown",
@@ -147,6 +148,7 @@ const OPS = {
 	"toss": {"params": {"amount": "value"}, "required": ["amount"], "text": "Toss {amount} (obliterate non-champion cards from the bottom of your deck)"},
 	"forge": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Forge {target} by {amount}"},
 	"copy_spell": {"params": {}, "required": [], "text": "Cast a copy of that spell"},
+	"saga": {"params": {}, "required": [], "text": "Sing your Saga: cast the last spell you cast this round again, free"},
 	"copy_to_hand": {"params": {"count": "value", "amount": "value"}, "required": [], "text": "Create {count} copy of that card in your hand, costing {amount} less"},
 	"foresee": {"params": {"amount": "value"}, "required": ["amount"], "text": "Foresee {amount} (look at the top cards of your deck and put one on top)"},
 	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
@@ -198,6 +200,8 @@ const CONDITIONS = {
 	"on_beat": {"params": {}, "required": [], "text": "this card is On the Beat"},
 	"season_is": {"params": {"season": "season"}, "required": ["season"], "text": "it is {season}"},
 	"event_rarity_at_least": {"params": {"rarity": "rarity"}, "required": ["rarity"], "text": "the Talisman or Hone reached {rarity} or better"},
+	"source_has_status": {"params": {"status": "string"}, "required": ["status"], "text": "I am {status}"},
+	"top_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the top card of your deck is a {card_type}"},
 	"took_path": {"params": {"path": "string"}, "required": ["path"], "text": "your champion took the {path} path"},
 	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
 	"not": {"params": {"condition": "condition"}, "required": ["condition"], "text": "NOT ({condition})"},

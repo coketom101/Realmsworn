@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_isveig",
+      "name": "Queen Isveig of the Long Winter",
+      "card": "expansion1:isveig",
+      "region": "Frostmere",
+      "homeland": "the Black Ice Throne",
+      "description": "Isveig has ruled the far north for longer than the oldest songs. Her cold does not bite and let go. It settles in and stays, and the lands she visits wait for a spring that does not come.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "alt_win"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_isveig",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_antler_of_black_ice",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:winters_hand",
+        "expansion1:black_ice"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rime_maiden",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rime Maidens start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:whiteout"
+            ]
+          },
+          "text": "Add a Whiteout to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ice_shackles",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Ice Shackles start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_antler_of_black_ice"
+            ]
+          },
+          "text": "Unlock the Antler of Black Ice relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:winter_herald",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Winter Heralds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:isveig",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hailstorm",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hailstorms start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glacier_giant",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Glacier Giants start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:whiteout",
+        "expansion1:the_long_night",
+        "expansion1:frost_warden"
+      ]
+    },
+    {
+      "id": "expansion1:champ_brynja",
+      "name": "Skald Brynja Ashvoice",
+      "card": "expansion1:brynja",
+      "region": "Frostmere",
+      "homeland": "the Singing Fjord",
+      "description": "Brynja sings the old sagas, and the old sagas listen. When she sings a deed, it happens again: the spear flies twice, the shield holds twice, the storm breaks twice.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_brynja",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_harp_of_the_fjord",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:saga_keeper",
+        "expansion1:sung_storm"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:verse_of_frost",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Verses of Frost start with Insight Rune"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:the_great_saga"
+            ]
+          },
+          "text": "Add a The Great Saga to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hero_song",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hero Songs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_harp_of_the_fjord"
+            ]
+          },
+          "text": "Unlock the Harp of the Fjord relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:saga_singer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Saga Singers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:brynja",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spear_verse",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spear Verses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fjord_chorus",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Fjord Choruses start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:the_great_saga",
+        "expansion1:hall_of_echoes_skald",
+        "expansion1:mead_hall_bard"
+      ]
+    },
+    {
+      "id": "expansion1:champ_tharald",
+      "name": "Tharald Runecarver",
+      "card": "expansion1:tharald",
+      "region": "Frostmere",
+      "homeland": "the Stone Circle of Hvar",
+      "description": "Tharald carves the five runes of the north into anything that will hold still. Each rune is a promise, and when all five are carved together the Worldstone answers.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_tharald",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_hvar_rune_stone",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:rune_golem",
+        "expansion1:circle_of_hvar"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rune_of_iron",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Runes of Iron start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:runebound_guard"
+            ]
+          },
+          "text": "Add a Runebound Guard to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:stone_circle_acolyte",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Stone Circle Acolytes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_hvar_rune_stone"
+            ]
+          },
+          "text": "Unlock the Hvar Rune Stone relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rune_of_ash",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Runes of Ash start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tharald",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:chisel_apprentice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Chisel Apprentices start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rune_of_wolf",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Runes of Wolf start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:runebound_guard",
+        "expansion1:standing_stone_giant",
+        "expansion1:circle_of_hvar"
+      ]
+    },
+    {
+      "id": "expansion1:champ_ulla",
+      "name": "Ulla Barrowmother",
+      "card": "expansion1:ulla",
+      "region": "Frostmere",
+      "homeland": "the Bear Barrows",
+      "description": "Ulla keeps the barrows where the great bears sleep through the winter. She sings them to sleep with frost, and every bear that wakes in spring is bigger than the one that lay down.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_ulla",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_barrow_lantern",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:den_mother",
+        "expansion1:long_sleep"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:barrow_cub",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Barrow Cubs start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:wake_the_den"
+            ]
+          },
+          "text": "Add a Wake the Den to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hibernate",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hibernates start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_barrow_lantern"
+            ]
+          },
+          "text": "Unlock the Barrow Lantern relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:cave_bear",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Cave Bears start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ulla",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:barrow_keeper",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Barrow Keepers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:frost_bear",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Frost Bears start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "expansion1:wake_the_den",
+        "expansion1:great_white",
+        "expansion1:long_sleep"
+      ]
+    },
+    {
+      "id": "expansion1:champ_sigrun",
+      "name": "Sigrun Ice-Reader",
+      "card": "expansion1:sigrun",
+      "region": "Frostmere",
+      "homeland": "the Mirror Lake",
+      "description": "Sigrun reads the future in the ice of the Mirror Lake. She does not see everything, only what is coming next, but she has never once been wrong about that.",
+      "playstyle": "tempo",
+      "themes": [
+        "engine",
+        "spells"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_sigrun",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_mirror_lake_shard",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:lake_oracle",
+        "expansion1:what_comes_next"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:lake_watcher",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lake Watchers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:seer_of_the_north"
+            ]
+          },
+          "text": "Add a Seer of the North to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glimpse",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Glimpses start with Insight Rune"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_mirror_lake_shard"
+            ]
+          },
+          "text": "Unlock the Mirror Lake Shard relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ice_reader_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ice-Reader Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sigrun",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:read_the_ice",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Read the Ices start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:mirror_lake_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Mirror Lake Guards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_spells"
+      ],
+      "reward_cards": [
+        "expansion1:seer_of_the_north",
+        "expansion1:fate_bound_jarl",
+        "expansion1:frost_oracle"
+      ]
+    }
+  ]
+}

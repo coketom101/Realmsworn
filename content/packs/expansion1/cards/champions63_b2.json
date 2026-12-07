@@ -1,0 +1,4424 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:isveig",
+      "name": "Queen Isveig",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "frost",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the strongest enemy 1 Rime. When you Frostbite an enemy, add 1 Frost. Level up: 6 Frost.",
+      "level_up": {
+        "counter": "frost",
+        "at_least": 6,
+        "into": "expansion1:isveig_2"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:isveig_2",
+      "name": "Isveig, the Deep Cold",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "frost",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The Long Winter outlasted them"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give all enemies 1 Rime. Round End: If the enemy has no units and no cards in hand, you win. Level up: 14 Frost.",
+      "level_up": {
+        "counter": "frost",
+        "at_least": 14,
+        "into": "expansion1:isveig_3"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:isveig_3",
+      "name": "Isveig, Queen of the Long Winter",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "expansion1:rime",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "frostbitten_enemies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The Long Winter outlasted them"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give all enemies 2 Rime. Round End: Deal 2 to each Frostbitten enemy. If the enemy has no units and no cards in hand, you win.",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rime_maiden",
+      "name": "Rime Maiden",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Rime.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:whiteout_wolf",
+      "name": "Whiteout Wolf",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the weakest enemy.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:winter_herald",
+      "name": "Winter Herald",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give a random enemy 1 Rime.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_shackles",
+      "name": "Ice Shackles",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "expansion1:rime",
+          "amount": 2
+        }
+      ],
+      "text": "Frostbite an enemy and give it 2 Rime.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hailstorm",
+      "name": "Hailstorm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_enemies",
+          "keyword": "expansion1:rime",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to all enemies and give them 1 Rime.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:whiteout",
+      "name": "Whiteout",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "all_enemies"
+        },
+        {
+          "op": "discard",
+          "amount": 1,
+          "side": "enemy",
+          "pick": "random"
+        }
+      ],
+      "text": "Frostbite all enemies. The enemy discards 1 card.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_giant",
+      "name": "Glacier Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give all enemies 1 Rime.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:the_long_night",
+      "name": "The Long Night",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "frostbitten_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Deal 1 to each Frostbitten enemy.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:crown_of_winter",
+      "name": "Crown of Winter",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "frostbite",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_enemies",
+          "keyword": "expansion1:rime",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite the 2 strongest enemies. Give all enemies 1 Rime.",
+      "champion_spell_of": "expansion1:isveig",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snow_sentry",
+      "name": "Snow Sentry",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the strongest enemy.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frozen_tear",
+      "name": "Frozen Tear",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frost_warden",
+      "name": "Frost Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "frostbitten_enemies",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give each Frostbitten enemy 1 Rime.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:deep_freeze",
+      "name": "Deep Freeze",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "expansion1:rime",
+          "amount": 3
+        },
+        {
+          "op": "discard",
+          "amount": 1,
+          "side": "enemy",
+          "pick": "random"
+        }
+      ],
+      "text": "Give an enemy 3 Rime. The enemy discards 1 card.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:brynja",
+      "name": "Skald Brynja",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0. Level up: Sing 3 Sagas.",
+      "level_up": {
+        "counter": "sagas",
+        "at_least": 3,
+        "into": "expansion1:brynja_2"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:brynja_2",
+      "name": "Brynja, Voice of the Fjord",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:verse_of_frost"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+1. Round Start: Create a Verse of Frost in hand. Level up: Sing 8 Sagas.",
+      "level_up": {
+        "counter": "sagas",
+        "at_least": 8,
+        "into": "expansion1:brynja_3"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:brynja_3",
+      "name": "Brynja, the Last Saga",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:saga",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant all allies +1|+0. Round End: If you cast a spell this round, draw 1.",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:verse_of_frost",
+      "name": "Verse of Frost",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "frostbite",
+          "target": "chosen",
+          "max_power": 3
+        }
+      ],
+      "text": "Deal 1 to an enemy. Frostbite it if it has 3 or less Power.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:saga_singer",
+      "name": "Saga Singer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:fjord_chorus",
+      "name": "Fjord Chorus",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:verse_of_frost"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Verse of Frost in hand.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hero_song",
+      "name": "Hero Song",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:spear_verse",
+      "name": "Spear Verse",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. If you cast another spell this round, deal 3 instead.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shield_verse",
+      "name": "Shield Verse",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Barrier this round and +0|+2.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hall_of_echoes_skald",
+      "name": "Echo Hall Skald",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:the_great_saga",
+      "name": "The Great Saga",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Deal 2 to all enemies. Grant all allies +2|+2.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ashvoice_ballad",
+      "name": "Ashvoice Ballad",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Deal 2 to an enemy and grant an ally +2|+0.",
+      "champion_spell_of": "expansion1:brynja",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:harp_bearer",
+      "name": "Harp Bearer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:second_verse",
+      "name": "Second Verse",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Draw 1. Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:mead_hall_bard",
+      "name": "Mead Hall Bard",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a spell that costs 1 or less.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sung_storm",
+      "name": "Sung Storm",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy and 1 to the other enemies.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tharald",
+      "name": "Tharald Runecarver",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Rune in hand. Level up: Carve 3 different Runes.",
+      "level_up": {
+        "counter": "runes",
+        "at_least": 3,
+        "into": "expansion1:tharald_2"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tharald_2",
+      "name": "Tharald, Keeper of the Five",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a random Rune in hand. Level up: Carve all 5 Runes.",
+      "level_up": {
+        "counter": "runes",
+        "at_least": 5,
+        "into": "expansion1:tharald_3"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tharald_3",
+      "name": "Tharald, Voice of the Worldstone",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": {
+                "counter": "runes"
+              },
+              "health": {
+                "counter": "runes"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a random Rune in hand. Grant your strongest ally +1|+1 for each Rune carved.",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_of_ice",
+      "name": "Rune of Ice",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "counter": "runes"
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "runes",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rune_ice"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "rune_ice",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:the_worldstone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "worldstone",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "worldstone"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Frostbite an enemy. Deal 1 to it for each Rune carved. Carve Ice.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_of_iron",
+      "name": "Rune of Iron",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "counter": "runes"
+          },
+          "health": {
+            "counter": "runes"
+          },
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "runes",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rune_iron"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "rune_iron",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:the_worldstone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "worldstone",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "worldstone"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +1|+2, and +1|+1 more for each Rune carved. Carve Iron.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_of_ash",
+      "name": "Rune of Ash",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "counter": "runes"
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "runes",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rune_ash"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "rune_ash",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:the_worldstone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "worldstone",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "worldstone"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy, plus 1 for each Rune carved. Carve Ash.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_of_wolf",
+      "name": "Rune of Wolf",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:rune_wolf"
+        },
+        {
+          "op": "buff",
+          "target": "summoned",
+          "power": {
+            "counter": "runes"
+          },
+          "health": {
+            "counter": "runes"
+          },
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "runes",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rune_wolf"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "rune_wolf",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:the_worldstone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "worldstone",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "worldstone"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Summon a Rune Wolf. Grant it +1|+1 for each Rune carved. Carve Wolf.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_of_star",
+      "name": "Rune of Star",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "runes",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rune_star"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "rune_star",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:the_worldstone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "worldstone",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "runes"
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "worldstone"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1, plus 1 more if 3 or more Runes are carved. Carve Star.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_wolf",
+      "name": "Rune Wolf",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:the_worldstone",
+      "name": "The Worldstone",
+      "type": "landmark",
+      "cost": 0,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant all allies +2|+2.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:stone_circle_acolyte",
+      "name": "Stone Circle Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Rune in hand.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:runebound_guard",
+      "name": "Runebound Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "counter": "runes"
+              },
+              "health": {
+                "counter": "runes"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+1 for each Rune carved.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:standing_stone_giant",
+      "name": "Standing Stone Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "counter": "runes"
+              },
+              "health": {
+                "counter": "runes"
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+1 for each Rune carved. Create a random Rune in hand.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:runecarvers_chisel",
+      "name": "Runecarver's Chisel",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_ice"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_iron"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_ash"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_wolf"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_star"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_ice"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_iron"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_ash"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_wolf"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:rune_of_star"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        }
+      ],
+      "text": "Create 2 random Runes in hand. They cost 1 less.",
+      "champion_spell_of": "expansion1:tharald",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:chisel_apprentice",
+      "name": "Chisel Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:carved_ward",
+      "name": "Carved Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Spellshield and +0|+2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_seer",
+      "name": "Rune Seer",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a spell.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:circle_of_hvar",
+      "name": "Circle of Hvar",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a random Rune in hand.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ulla",
+      "name": "Ulla Barrowmother",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_other_ally"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite your weakest other ally. Level up: 5 Slumbers.",
+      "level_up": {
+        "counter": "slumbers",
+        "at_least": 5,
+        "into": "expansion1:ulla_2"
+      },
+      "subtypes": [
+        "beast"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ulla_2",
+      "name": "Ulla, Keeper of the Barrows",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_other_ally"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite your weakest other ally and grant it +0|+2. Level up: 12 Slumbers.",
+      "level_up": {
+        "counter": "slumbers",
+        "at_least": 12,
+        "into": "expansion1:ulla_3"
+      },
+      "subtypes": [
+        "beast"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ulla_3",
+      "name": "Ulla, Mother of Bears",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:slumber",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_other_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "frostbitten_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "stunned_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite your weakest other ally. Round End: Grant each Frostbitten or Stunned ally +1|+1.",
+      "subtypes": [
+        "beast"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:barrow_cub",
+      "name": "Barrow Cub",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite me.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:cave_bear",
+      "name": "Cave Bear",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frost_bear",
+      "name": "Frost Bear",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:slumber",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite me.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hibernate",
+      "name": "Hibernate",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite an ally and grant it +0|+3.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:wake_the_den",
+      "name": "Wake the Den",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "frostbitten_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "stunned_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant each Frostbitten or Stunned ally +2|+2.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:barrow_keeper",
+      "name": "Barrow Keeper",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "frostbitten_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant each Frostbitten ally +0|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:lullaby_of_frost",
+      "name": "Lullaby of Frost",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen2"
+        },
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "text": "Frostbite an enemy and an ally.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:great_white",
+      "name": "The Great White",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "expansion1:slumber",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "self"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite me and grant me +0|+2.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:barrowmothers_song",
+      "name": "Barrowmother's Song",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "all_allies"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite all allies. Grant all allies +1|+2.",
+      "champion_spell_of": "expansion1:ulla",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snow_hare",
+      "name": "Snow Hare",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest other ally +0|+2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:warm_furs",
+      "name": "Warm Furs",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite an ally and grant it +1|+2. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:den_mother",
+      "name": "Den Mother",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite me.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:long_sleep",
+      "name": "Long Sleep",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen2"
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Stun an enemy and an ally. Grant the ally +3|+3.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sigrun",
+      "name": "Sigrun Ice-Reader",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 2. If the top card is a unit, grant me +1|+1 and add 1 Augury. Level up: 6 Auguries.",
+      "level_up": {
+        "counter": "auguries",
+        "at_least": 6,
+        "into": "expansion1:sigrun_2"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sigrun_2",
+      "name": "Sigrun, Reader of Ice",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 2. If the top card is a unit, grant all allies +1|+0. If it is a spell, deal 1 to the strongest enemy. Level up: 14 Auguries.",
+      "level_up": {
+        "counter": "auguries",
+        "at_least": 14,
+        "into": "expansion1:sigrun_3"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sigrun_3",
+      "name": "Sigrun, Who Sees the Thaw",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:augury",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 3. If the top card is a unit, grant all allies +1|+1. If it is a spell, deal 2 to the strongest enemy.",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:lake_watcher",
+      "name": "Lake Watcher",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If the top card of your deck is a unit, grant me +2|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_reader_novice",
+      "name": "Ice-Reader Novice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 2. If the top card is a spell, draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:mirror_lake_guard",
+      "name": "Mirror Lake Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If the top card of your deck is a unit, grant me +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glimpse",
+      "name": "Glimpse",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "Foresee 3. If the top card is a spell, draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:read_the_ice",
+      "name": "Read the Ice",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "top_card_type",
+                "card_type": "spell"
+              }
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. If the top card of your deck is a spell, deal 4 instead.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:foretold_strength",
+      "name": "Foretold Strength",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "chosen",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2. If the top card of your deck is a unit, also Barrier.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:seer_of_the_north",
+      "name": "Seer of the North",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:lake_watcher"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 3. If the top card is a unit, summon a Lake Watcher.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:fate_bound_jarl",
+      "name": "Fate-Bound Jarl",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "add_counter",
+              "counter": "auguries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If the top card of your deck is a unit, Rally.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_readers_vision",
+      "name": "Ice-Reader's Vision",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "Foresee 3. Draw 1. If the top card is a unit, grant all allies +1|+0 this round.",
+      "champion_spell_of": "expansion1:sigrun",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_fisher",
+      "name": "Ice Fisher",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:cold_omen",
+      "name": "Cold Omen",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Foresee 2. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frost_oracle",
+      "name": "Frost Oracle",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 2.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:what_comes_next",
+      "name": "What Comes Next",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "foresee",
+          "amount": 2
+        }
+      ],
+      "text": "Draw 2. Foresee 2.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rimebound_raider",
+      "name": "Rimebound Raider",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the weakest enemy 1 Rime.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:bitter_wind",
+      "name": "Bitter Wind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite an enemy. Deal 1 to it.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:wandering_skald",
+      "name": "Wandering Skald",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:battle_hymn",
+      "name": "Battle Hymn",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant all allies +1|+1 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:runestone_bearer",
+      "name": "Runestone Bearer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Spellshield.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_flare",
+      "name": "Rune Flare",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snowfield_bear",
+      "name": "Snowfield Bear",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:winter_rest",
+      "name": "Winter Rest",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite an ally and grant it +1|+3.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:omen_reader",
+      "name": "Omen Reader",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 2. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:foretold_strike",
+      "name": "Foretold Strike",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "foresee",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 3 to an enemy. Foresee 2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_crowned_guard",
+      "name": "Ice-Crowned Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Rime.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frozen_court",
+      "name": "Frozen Court",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "frostbite",
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite the 2 weakest enemies. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:winters_hand",
+      "name": "Winter's Hand",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "side": "enemy",
+              "pick": "random"
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards 1 card. Give the strongest enemy 2 Rime.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:black_ice",
+      "name": "Black Ice",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen",
+          "max_power": 3
+        }
+      ],
+      "text": "Kill an enemy with 3 or less Power.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_isveig",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:drum_skald",
+      "name": "Drum Skald",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rallying_verse",
+      "name": "Rallying Verse",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "rally"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Rally. Grant all allies +1|+0 this round.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frost_chant",
+      "name": "Frost Chant",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen2"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite an enemy. Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:saga_keeper",
+      "name": "Saga Keeper",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:saga"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a spell.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_brynja",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_wolf_pack",
+      "name": "Rune Wolf Packleader",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:rune_wolf"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Rune Wolf.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:etch",
+      "name": "Etch",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +1|+1. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_golem",
+      "name": "Rune Golem",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:rune"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Spellshield.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:five_fold_ward",
+      "name": "Five-Fold Ward",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies Spellshield and +0|+1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_tharald",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:barrow_wolf",
+      "name": "Barrow Wolf",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the weakest enemy.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:bears_embrace",
+      "name": "Bear's Embrace",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +2|+2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sleeping_giant",
+      "name": "Sleeping Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "expansion1:slumber"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun me.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:first_light_of_spring",
+      "name": "First Light of Spring",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "frostbitten_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies +1|+1. Grant each Frostbitten ally +1|+1 more.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_ulla",
+      "art": {
+        "motif": "claw",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:raven_watcher",
+      "name": "Raven Watcher",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:sign_in_the_ice",
+      "name": "Sign in the Ice",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "Foresee 3. If the top card is a unit, grant your champions +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:lake_oracle",
+      "name": "Lake Oracle",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:augury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1. If the top card is a spell, draw 1 more.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:seen_it_coming",
+      "name": "Seen It Coming",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "foresee",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 3 to an enemy. Foresee 2.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_sigrun",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    }
+  ]
+}

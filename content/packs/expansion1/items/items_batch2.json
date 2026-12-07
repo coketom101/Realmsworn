@@ -1835,6 +1835,330 @@
       "champions": [
         "expansion1:champ_ulfra"
       ]
+    },
+    {
+      "id": "expansion1:item_rime_brooch",
+      "name": "Rime Brooch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "+0|+2. When summoned: Give the strongest enemy 2 Rime.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_isveig"
+      ]
+    },
+    {
+      "id": "expansion1:item_skalds_torque",
+      "name": "Skald's Torque",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "Round End: Sing your Saga (cast the last spell you cast this round again).",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "saga"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_brynja"
+      ]
+    },
+    {
+      "id": "expansion1:item_rune_chisel",
+      "name": "Rune Chisel",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Create a random Rune in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ice"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_iron"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_ash"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_wolf"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:rune_of_star"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_tharald"
+      ]
+    },
+    {
+      "id": "expansion1:item_bear_tooth_charm",
+      "name": "Bear Tooth Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+0|+2. Round End: If I'm Frostbitten or Stunned, grant me +2|+2.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "source_has_status",
+                  "status": "frostbitten"
+                },
+                {
+                  "type": "source_has_status",
+                  "status": "stunned"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ulla"
+      ]
+    },
+    {
+      "id": "expansion1:item_seers_lens",
+      "name": "Seer's Lens",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Foresee 2. If the top card is a unit, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_sigrun"
+      ]
+    },
+    {
+      "id": "expansion1:item_ember_inkwell",
+      "name": "Ember Inkwell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Create a Cinder Script in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ignatia"
+      ]
+    },
+    {
+      "id": "expansion1:item_kiln_brick",
+      "name": "Kiln Brick",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1. When summoned: Grant the units in your hand +1|+0.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_hadda"
+      ]
+    },
+    {
+      "id": "expansion1:item_obsidian_charm",
+      "name": "Obsidian Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2. When summoned: Grant me Fireproof.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_caldera"
+      ]
+    },
+    {
+      "id": "expansion1:item_steaming_bucket",
+      "name": "Steaming Bucket",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "When summoned: Create a Rough Blade in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:rough_blade"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_garn"
+      ]
+    },
+    {
+      "id": "expansion1:item_slag_gauntlet",
+      "name": "Slag Gauntlet",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0. When an enemy dies: Grant me +1|+1 (once a round).",
+      "power": 1,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champions": [
+        "expansion1:champ_hulda"
+      ]
     }
   ]
 }

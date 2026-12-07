@@ -51,6 +51,8 @@ SOFT_FILLER = {"base:bolt": "base:syn_spells", "base:spark": "base:syn_spells", 
                "base:iron_edge": "base:syn_equipment"}
 
 
+STATUS_TARGETS = {"frostbitten_allies": "frostbite", "stunned_allies": "stun", "frostbitten_enemies": "frostbite",
+                  "stunned_enemies": "stun"}
 POSITION_TARGETS = {"neighbours", "event_neighbours", "chosen_neighbours", "leftmost_ally", "rightmost_ally", "centre_ally"}
 
 
@@ -225,6 +227,11 @@ def hooks_of(db, entry, follow_tokens=True):
             # Position (63 new champions, Flank): the allies beside a unit and the ends or centre of the line.
             if x.get("target") in POSITION_TARGETS:
                 h.ops.add("position")
+            # Slumber (63 new champions batch 2): your own Frostbitten / Stunned allies belong to a lockdown plan.
+            if x.get("target") in STATUS_TARGETS:
+                h.ops.add(STATUS_TARGETS[x["target"]])
+            if x.get("type") == "source_has_status":
+                h.ops.add("frostbite" if x.get("status") == "frostbitten" else "stun")
             if isinstance(x.get("type"), str) and ("conditions" not in x or x.get("type") in ("any", "all")):
                 h.conds.add(x["type"])
             for key in ("card", "into", "item"):

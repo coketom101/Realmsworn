@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_unburnt_codex",
+      "name": "Unburnt Codex",
+      "rarity": "epic",
+      "text": "Ignatia only. When you cast your third spell each round, create a Cinder Script in hand.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_script"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_ignatia"
+    },
+    {
+      "id": "expansion1:relic_red_clay_pot",
+      "name": "Red Clay Pot",
+      "rarity": "epic",
+      "text": "Hadda only. When you summon a Construct, grant the units in your hand +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_hadda"
+    },
+    {
+      "id": "expansion1:relic_heart_of_obsidian",
+      "name": "Heart of Obsidian",
+      "rarity": "epic",
+      "text": "Caldera only. Round Start: Grant your champions Fireproof and +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "expansion1:fireproof",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_caldera"
+    },
+    {
+      "id": "expansion1:relic_hissing_trough",
+      "name": "Hissing Trough",
+      "rarity": "epic",
+      "text": "Garn only. When you equip an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_garn"
+    },
+    {
+      "id": "expansion1:relic_slag_pit_crucible",
+      "name": "Slag Pit Crucible",
+      "rarity": "epic",
+      "text": "Hulda only. When an enemy dies, grant your champions and equipped allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_hulda"
+    }
+  ]
+}

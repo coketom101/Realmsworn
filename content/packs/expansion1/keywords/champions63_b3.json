@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:blaze",
+      "name": "Blaze",
+      "text": "My damage grows by 1 for every 3 spells you have cast this game.",
+      "ai_value": 0.6,
+      "board_fx": "embers"
+    },
+    {
+      "id": "expansion1:kiln",
+      "name": "Kiln",
+      "text": "When summoned: Grant me +1|+1 for each other Construct you have.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "sub": [
+                  {
+                    "subtype_count": "construct"
+                  },
+                  1
+                ]
+              },
+              "health": {
+                "sub": [
+                  {
+                    "subtype_count": "construct"
+                  },
+                  1
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "stone"
+    },
+    {
+      "id": "expansion1:fireproof",
+      "name": "Fireproof",
+      "text": "Eruptions don't hurt me.",
+      "ai_value": 0.6,
+      "board_fx": "heat"
+    },
+    {
+      "id": "expansion1:quenchfire",
+      "name": "Quenchfire",
+      "text": "My Quench clause has an ally strike an enemy with its Power, then destroys its equipment.",
+      "ai_value": 0.4,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "expansion1:smelt",
+      "name": "Smelt",
+      "text": "My Smelt clause creates an Ingot when this spell kills its target.",
+      "ai_value": 0.5,
+      "board_fx": "gilded"
+    }
+  ]
+}

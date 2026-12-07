@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_isveig",
+      "name": "Long Winter (starter)",
+      "champion": "expansion1:isveig",
+      "format": "starter",
+      "cards": {
+        "expansion1:isveig": 2,
+        "expansion1:crown_of_winter": 2,
+        "expansion1:rime_maiden": 2,
+        "expansion1:whiteout_wolf": 2,
+        "expansion1:winter_herald": 2,
+        "expansion1:ice_shackles": 2,
+        "expansion1:hailstorm": 2,
+        "expansion1:glacier_giant": 2,
+        "expansion1:snow_sentry": 2,
+        "expansion1:frozen_tear": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_brynja",
+      "name": "Ashvoice (starter)",
+      "champion": "expansion1:brynja",
+      "format": "starter",
+      "cards": {
+        "expansion1:brynja": 2,
+        "expansion1:ashvoice_ballad": 2,
+        "expansion1:saga_singer": 2,
+        "expansion1:fjord_chorus": 2,
+        "expansion1:verse_of_frost": 2,
+        "expansion1:hero_song": 2,
+        "expansion1:spear_verse": 2,
+        "expansion1:shield_verse": 2,
+        "expansion1:harp_bearer": 2,
+        "expansion1:second_verse": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_tharald",
+      "name": "Runecarver (starter)",
+      "champion": "expansion1:tharald",
+      "format": "starter",
+      "cards": {
+        "expansion1:tharald": 2,
+        "expansion1:runecarvers_chisel": 2,
+        "expansion1:rune_of_ice": 2,
+        "expansion1:rune_of_iron": 2,
+        "expansion1:rune_of_ash": 2,
+        "expansion1:rune_of_wolf": 2,
+        "expansion1:rune_of_star": 2,
+        "expansion1:stone_circle_acolyte": 2,
+        "expansion1:chisel_apprentice": 2,
+        "expansion1:carved_ward": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_ulla",
+      "name": "Barrowmother (starter)",
+      "champion": "expansion1:ulla",
+      "format": "starter",
+      "cards": {
+        "expansion1:ulla": 2,
+        "expansion1:barrowmothers_song": 2,
+        "expansion1:barrow_cub": 2,
+        "expansion1:cave_bear": 2,
+        "expansion1:frost_bear": 2,
+        "expansion1:hibernate": 2,
+        "expansion1:barrow_keeper": 2,
+        "expansion1:lullaby_of_frost": 2,
+        "expansion1:snow_hare": 2,
+        "expansion1:den_mother": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_sigrun",
+      "name": "Ice-Reader (starter)",
+      "champion": "expansion1:sigrun",
+      "format": "starter",
+      "cards": {
+        "expansion1:sigrun": 2,
+        "expansion1:ice_readers_vision": 2,
+        "expansion1:lake_watcher": 2,
+        "expansion1:ice_reader_novice": 2,
+        "expansion1:mirror_lake_guard": 2,
+        "expansion1:glimpse": 2,
+        "expansion1:read_the_ice": 2,
+        "expansion1:foretold_strength": 2,
+        "expansion1:ice_fisher": 2,
+        "expansion1:cold_omen": 2
+      }
+    }
+  ]
+}

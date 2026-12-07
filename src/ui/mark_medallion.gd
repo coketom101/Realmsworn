@@ -29,7 +29,7 @@ func _draw():
 	var gold = UITheme.GOLD if lit else Color(0.45, 0.42, 0.36)
 	draw_colored_polygon(_ring(c, r + 1), Color("#0a0f26"))
 	var inner = r - 6
-	var tex = CardWidget.card_texture(art_file, 256, false) if art_file != "" else null
+	var tex = CardWidget.texture_for(self, art_file, 256) if art_file != "" else null
 	var face = _ring(c, inner)
 	var shade = Color(1, 1, 1) if lit else Color(0.4, 0.4, 0.5)
 	if tex != null:

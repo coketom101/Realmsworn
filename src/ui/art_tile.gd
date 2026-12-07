@@ -42,7 +42,7 @@ func _draw():
 	body.bg_color = Color("#0a0f26")
 	body.set_corner_radius_all(radius)
 	draw_style_box(body, rect)
-	var tex = CardWidget.card_texture(art_file, size.x, false) if art_file != "" else null
+	var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
 	var art = rect.grow(-2)
 	if tex != null:
 		var ts = tex.get_size()

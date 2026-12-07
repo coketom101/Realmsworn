@@ -117,7 +117,7 @@ class Slot extends Container:
 				make()
 				return
 			_watcher = Watcher.of(sc)
-			_watcher.slots.append(self)
+			_watcher.slots[self] = true
 			if not item_rect_changed.is_connected(_moved):
 				item_rect_changed.connect(_moved)
 			_watcher.poke()
@@ -159,7 +159,7 @@ class LazyListCounter:
 # One per ScrollContainer: checks its slots after a scroll, a resize or a layout change (once per frame).
 class Watcher extends RefCounted:
 	var scroll: ScrollContainer
-	var slots = []
+	var slots = {}   # slot -> true, in the order they joined (a dictionary: freeing a list of thousands erases each in O(1))
 	var queued = false
 
 	static func of(sc: ScrollContainer) -> Watcher:

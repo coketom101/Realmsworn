@@ -198,7 +198,7 @@ func test_sandbox_lists_fill_when_opened():
 	ui._ready()
 	ui.show_sandbox()
 	var lazy = ui.screen_root.find_children("*", "OptionButton", true, false).filter(func(o): return o.has_meta("fill"))
-	check(lazy.size() == 6, "three add lists a side: %d" % lazy.size())
+	check(lazy.size() == 2, "a powers list a side (cards come from the picker): %d" % lazy.size())
 	if lazy.size() > 0:
 		var o = lazy[0]
 		check(o.item_count == 1, "only the prompt before opening")

@@ -156,7 +156,7 @@ B.unit("balloon_seller", "Balloon Barker", 2, 2, 2, [SPOT], "When summoned: Summ
        "common", "a barker in a striped waistcoat waving a fistful of balloons at passers-by")
 B.unit("stilt_walker", "Stilt Walker", 4, 3, 5, [SPOT], "When summoned: Summon 2 Balloons.",
        [ab("on_summon", balloon(n=2))], "common", "a towering stilt walker in a long coat over the crowd, balloons in hand")
-B.spell("encore", "Encore!", 2, "fast", "Grant the centre ally +2|+2 this round. Summon a Balloon.",
+B.spell("bravo", "Bravo!", 2, "fast", "Grant the centre ally +2|+2 this round. Summon a Balloon.",
         [temp("centre_ally", 2, 2), balloon()], "common", "a crowd of shadowy hands applauding under a spotlight")
 B.unit("hoop_dancer", "Fire Hoop Dancer", 3, 3, 3, [SPOT], "When a Balloon pops, grant me +1|+0.",
        [ab("balloon_pops", perm("self", 1, 0))], "rare", "a dancer leaping through a burning hoop in the ring")
@@ -191,7 +191,7 @@ B.spell("intermission", "Intermission", 3, "slow", "Draw 2. Summon a Balloon.", 
 B.landmark("ticket_booth", "Ticket Booth", 2, "Round End: Summon a Balloon. If 10 Balloons have popped, draw 1.",
            [re_(balloon(), when(draw(1), at_least("pops", 10)))], "rare",
            "a little gilded ticket booth with a cracked glass window", support=True)
-ch.deck = {X + "corvo": 2, X + "showstopper": 2, X + "balloon_seller": 2, X + "stilt_walker": 2, X + "encore": 2,
+ch.deck = {X + "corvo": 2, X + "showstopper": 2, X + "balloon_seller": 2, X + "stilt_walker": 2, X + "bravo": 2,
            X + "hoop_dancer": 2, X + "brass_band": 2, X + "grand_finale": 2, X + "usher_of_the_ring": 2,
            X + "roll_up": 2}
 ch.reward_cards = [X + "the_big_top", X + "sell_out_crowd", X + "ticket_booth"]
@@ -221,7 +221,7 @@ ch.item = dict(slug="ringmasters_cane", name="Ringmaster's Cane", rarity="rare",
                look="a black cane with a tarnished silver ball top", arch="swarm",
                abilities=[rs(balloon(), perm("centre_ally", 1, 0))])
 ch.level_items = [(X + "balloon_seller", "base:item_padded_vest", "Your Balloon Barkers start with Padded Vest (+0|+3)"),
-                  (X + "encore", "base:item_thrift_rune", "Your Encores start with Thrift Rune (cost 1 less)"),
+                  (X + "bravo", "base:item_thrift_rune", "Your Bravos start with Thrift Rune (cost 1 less)"),
                   (X + "stilt_walker", "base:item_lean_build", "Your Stilt Walkers start with Lean Build (cost 1 less)"),
                   (X + "grand_finale", "base:item_insight_rune", "Your Grand Finales start with Insight Rune (also draw 1)"),
                   (X + "brass_band", "base:item_giants_pulse", "Your Ringside Brass Bands start with Giant's Pulse (+3|+3 and Regeneration)")]

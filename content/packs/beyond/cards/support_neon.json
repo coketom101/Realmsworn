@@ -1,0 +1,2609 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "beyond:packet_sniffer",
+   "name": "Packet Sniffer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Hack the strongest enemy.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:firewall_breach",
+   "name": "Firewall Breach",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_enemies",
+     "keyword": "cant_block",
+     "duration": "round",
+     "max_power": 3
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_enemies",
+     "keyword": "beyond:hacked",
+     "duration": "round",
+     "max_power": 3
+    },
+    {
+     "op": "add_counter",
+     "counter": "hacks",
+     "amount": 1
+    }
+   ],
+   "text": "Hack every enemy with 3 or less Power.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:netrunner_den_boss",
+   "name": "Den Mother of the Undergrid",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "beyond:backdoor"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:backdoor"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally with Backdoor attacks, grant it +1|+0 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:daemon_swarm",
+   "name": "Daemon Swarm",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:script_kiddie",
+     "count": 2
+    }
+   ],
+   "text": "Summon two Script Kiddies.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:overclock_junkie",
+   "name": "Overclock Junkie",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "beyond:overclock",
+    "quick_attack"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:nanite_patch",
+   "name": "Nanite Patch",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "chosen",
+     "amount": 5
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "text": "Heal an ally 5 and grant it +2|+0 this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:pit_champion",
+   "name": "Pit Champion",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "beyond:overclock"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, heal your Nexus 2.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:hydraulic_slam",
+   "name": "Hydraulic Slam",
+   "type": "spell",
+   "cost": 2,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_units",
+     "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "text": "Deal 1 to all units. Grant your allies +2|+0 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:echo_android",
+   "name": "Echo Android",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:sync"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:sync"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Grant your strongest Sync ally +2|+2.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:spare_body",
+   "name": "Spare Body",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "beyond:sync"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "mirror_strongest",
+       "target": "self",
+       "with_keyword": "beyond:sync"
+      },
+      {
+       "op": "add_counter",
+       "counter": "syncs",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Sync now.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:cloud_backup",
+   "name": "Cloud Backup",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:sync_node"
+    },
+    {
+     "op": "mirror_strongest",
+     "target": "all_allies",
+     "with_keyword": "beyond:sync"
+    },
+    {
+     "op": "add_counter",
+     "counter": "syncs",
+     "amount": 1
+    }
+   ],
+   "text": "Summon a Sync Node. Your Sync allies Sync now.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:mass_upload",
+   "name": "Mass Upload",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    },
+    {
+     "op": "mirror_strongest",
+     "target": "all_allies",
+     "with_keyword": "beyond:sync"
+    },
+    {
+     "op": "add_counter",
+     "counter": "syncs",
+     "amount": 1
+    }
+   ],
+   "text": "Grant your allies +1|+1. Your Sync allies Sync now.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:cyber_junkie",
+   "name": "Cyber Junkie",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "beyond:install"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:upgrade_package",
+   "name": "Upgrade Package",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff_hand",
+     "cards": "hand_units",
+     "power": 1,
+     "health": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Grant the units in your hand +1|+1. Draw 1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:ripper_nurse",
+   "name": "Ripper Nurse",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 4,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Install.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:walking_arsenal",
+   "name": "Walking Arsenal",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Install twice.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:intern_bot",
+   "name": "Intern Bot",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "beyond:patch"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "transform",
+       "target": "self",
+       "card": "beyond:courier_bot_2"
+      },
+      {
+       "op": "add_counter",
+       "counter": "patches",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Upgrade to Courier Bot Mk II.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:shareholder_meeting",
+   "name": "Shareholder Meeting",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:guard_unit_1"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Summon a Guard Unit Mk I. Draw 1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:security_contractor",
+   "name": "Security Contractor",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 6,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:courier_bot_1"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Courier Bot Mk I.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:overnight_patch",
+   "name": "Overnight Patch",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "round",
+     "with_subtype": "construct"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Grant your Constructs +1|+1 this round. Draw 1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:drone_mechanic",
+   "name": "Drone Mechanic",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:scout_drone"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Scout Drone.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   },
+   "subtypes": [
+    "mecha",
+    "drone"
+   ]
+  },
+  {
+   "id": "beyond:swarm_protocol",
+   "name": "Swarm Protocol",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent",
+     "with_subtype": "drone"
+    }
+   ],
+   "text": "Grant your Drones +1|+1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:spark_drone",
+   "name": "Spark Drone",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "beyond:uplink"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Deal 2 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "drone"
+   ],
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:carrier_drone",
+   "name": "Carrier Drone",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "beyond:uplink"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:scout_drone",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Scout Drones.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "drone"
+   ],
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:getaway_car",
+   "name": "Getaway Car",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:getaway"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant an ally Elusive this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:joyride",
+   "name": "Joyride",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "recall",
+     "target": "chosen"
+    },
+    {
+     "op": "reduce_cost",
+     "cards": "newest_hand_card",
+     "amount": 1
+    }
+   ],
+   "text": "Recall an ally. It costs 1 less.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:tunnel_runner",
+   "name": "Tunnel Runner",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "beyond:getaway",
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:police_scanner",
+   "name": "Police Scanner",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "elusive",
+     "duration": "round"
+    }
+   ],
+   "text": "Grant your allies Elusive this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:street_dancer",
+   "name": "Street Dancer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:hype"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:glowstick_wave",
+   "name": "Glowstick Wave",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "all_allies",
+     "keyword": "beyond:hype",
+     "amount": 2
+    }
+   ],
+   "text": "Give your allies 2 Hype.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:duet_partner",
+   "name": "Duet Partner",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:hype"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "beyond:hype",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give me 3 Hype.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:laser_rig",
+   "name": "Laser Rig",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:hype",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Give your allies 1 Hype.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:checkpoint_bot",
+   "name": "Checkpoint Bot",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 4,
+   "keywords": [
+    "beyond:sentry"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your weakest ally +0|+2.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:security_sweep",
+   "name": "Security Sweep",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 1 to all enemies. Draw 1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:sentry_mech",
+   "name": "Sentry Mech",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 6,
+   "keywords": [
+    "beyond:sentry"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:watchtower_cam",
+   "name": "Watchtower Camera",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sentry"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your allies with Sentry +0|+1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:script_worm",
+   "name": "Script Worm",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:payload"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "drone"
+   ],
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:firmware_rot",
+   "name": "Firmware Rot",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "beyond:virus",
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "infections",
+     "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": -2,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "text": "Give an enemy Virus and -2|-0 this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:botnet_zombie",
+   "name": "Botnet Zombie",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:virus"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Enemies with Virus get -1|-0 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:system_purge",
+   "name": "System Purge",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2,
+     "with_keyword": "beyond:virus"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Deal 2 to each enemy with Virus. Draw 1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:signal_jammer",
+   "name": "Signal Jammer",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "beyond:backdoor"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Hack the weakest enemy.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:ghost_login",
+   "name": "Ghost Login",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "strongest_enemy",
+     "keyword": "cant_block",
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "strongest_enemy",
+     "keyword": "beyond:hacked",
+     "duration": "round"
+    },
+    {
+     "op": "add_counter",
+     "counter": "hacks",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Hack the strongest enemy. Draw 1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:rooftop_rigger",
+   "name": "Rooftop Rigger",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Hack the strongest enemy.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:abandoned_server",
+   "name": "Abandoned Server Room",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_subtype": "netrunner"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Netrunners +1|+0 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_juno",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:cage_scrapper",
+   "name": "Cage Scrapper",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "beyond:overclock"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:adrenal_shot",
+   "name": "Adrenal Shot",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "regeneration",
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally +2|+0 and Regeneration this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:pit_headliner",
+   "name": "Pit Headliner",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "beyond:overclock",
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "cyborg"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Cyborgs +1|+0.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:piston_overload",
+   "name": "Piston Overload",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 1,
+     "duration": "round",
+     "with_keyword": "beyond:overclock"
+    }
+   ],
+   "text": "Grant your allies with Overclock +2|+1 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_brakka",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:mirror_doll",
+   "name": "Mirror Doll",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "beyond:sync"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sync"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Sync allies +0|+1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:handshake_protocol",
+   "name": "Handshake Protocol",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "mirror_strongest",
+     "target": "all_allies",
+     "with_keyword": "beyond:sync"
+    },
+    {
+     "op": "add_counter",
+     "counter": "syncs",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Your Sync allies copy your strongest Sync ally. Draw 1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:shell_android",
+   "name": "Shell Android",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 6,
+   "keywords": [
+    "beyond:sync",
+    "tough"
+   ],
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:factory_line",
+   "name": "Factory Line",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent",
+     "with_subtype": "synth"
+    }
+   ],
+   "text": "Grant your Synths +1|+1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_nyx",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:nurse_unit",
+   "name": "Nurse Unit",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 4,
+   "keywords": [
+    "beyond:install"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:spare_parts_kit",
+   "name": "Spare Parts Kit",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "choose_random",
+     "options": [
+      [
+       {
+        "op": "give_item",
+        "cards": "costliest_hand_unit",
+        "item": "beyond:item_chrome_arm"
+       }
+      ],
+      [
+       {
+        "op": "give_item",
+        "cards": "costliest_hand_unit",
+        "item": "beyond:item_dermal_plating"
+       }
+      ],
+      [
+       {
+        "op": "give_item",
+        "cards": "costliest_hand_unit",
+        "item": "beyond:item_reflex_wiring"
+       }
+      ],
+      [
+       {
+        "op": "give_item",
+        "cards": "costliest_hand_unit",
+        "item": "beyond:item_optic_suite"
+       }
+      ]
+     ]
+    },
+    {
+     "op": "add_counter",
+     "counter": "installs",
+     "amount": 1
+    },
+    {
+     "op": "heal",
+     "target": "chosen",
+     "amount": 3
+    }
+   ],
+   "text": "Install. Heal an ally 3.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:chrome_surgeon",
+   "name": "Chrome Surgeon",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "beyond:install"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Install again.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:recovery_ward",
+   "name": "Recovery Ward",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 1. Install.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ines",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:assembly_arm",
+   "name": "Assembly Arm",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "beyond:launch"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:firmware_update",
+   "name": "Firmware Update",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent",
+     "with_keyword": "beyond:patch"
+    }
+   ],
+   "text": "Grant your allies with Patch +1|+1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:quality_inspector",
+   "name": "Quality Inspector",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_subtype": "construct"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Constructs +1|+0 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:mass_production",
+   "name": "Mass Production",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "beyond:courier_bot_1",
+     "count": 3
+    }
+   ],
+   "text": "Summon three Courier Bots Mk I.",
+   "rarity": "epic",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_halden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:nano_drone",
+   "name": "Nano Drone",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "beyond:uplink"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "drone"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Drones +0|+1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "drone"
+   ],
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:formation_flight",
+   "name": "Formation Flight",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 1,
+     "duration": "round",
+     "with_subtype": "drone"
+    }
+   ],
+   "text": "Grant your Drones +2|+1 this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:relay_drone",
+   "name": "Relay Drone",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:uplink"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:scout_drone"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Scout Drone.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "drone"
+   ],
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:rooftop_launchpad",
+   "name": "Rooftop Launchpad",
+   "type": "landmark",
+   "cost": 3,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:scout_drone"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Summon a Scout Drone.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_ozzie",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:lookout_kid",
+   "name": "Lookout Kid",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "beyond:getaway"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:smash_and_grab",
+   "name": "Smash and Grab",
+   "type": "spell",
+   "cost": 1,
+   "speed": "fast",
+   "target": "ally_unit",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "beyond:getaway",
+     "duration": "round"
+    }
+   ],
+   "text": "Grant an ally +2|+0 and Getaway this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:getaway_van",
+   "name": "Getaway Van",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "beyond:getaway",
+    "overwhelm"
+   ],
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:floor_it",
+   "name": "Floor It",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "quick_attack",
+     "duration": "round",
+     "with_keyword": "beyond:getaway"
+    }
+   ],
+   "text": "Grant your allies with Getaway Quick Attack this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_kaz",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:glowstick_raver",
+   "name": "Glowstick Raver",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "beyond:hype"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:spotlight_moment",
+   "name": "Spotlight Moment",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "all_allies",
+     "keyword": "beyond:hype",
+     "amount": 2,
+     "with_keyword": "beyond:hype"
+    }
+   ],
+   "text": "Give your allies with Hype 2 Hype.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:encore_dancer",
+   "name": "Encore Dancer",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "beyond:hype"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:hype",
+       "amount": 1,
+       "with_keyword": "beyond:hype"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give your other allies with Hype 1 Hype.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:rooftop_rave",
+   "name": "Rooftop Rave",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:hype",
+       "amount": 1,
+       "with_keyword": "beyond:hype"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Give your allies with Hype 1 Hype.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_lumen",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:tripwire_drone",
+   "name": "Tripwire Drone",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "beyond:sentry"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:lockdown_order",
+   "name": "Lockdown Order",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "stun",
+     "target": "chosen"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 0,
+     "health": 2,
+     "duration": "round",
+     "with_subtype": "construct"
+    }
+   ],
+   "text": "Stun an enemy. Your Constructs get +0|+2 this round.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:turret_nest",
+   "name": "Turret Nest",
+   "type": "unit",
+   "cost": 4,
+   "power": 2,
+   "health": 7,
+   "keywords": [
+    "beyond:sentry",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sentry"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies with Sentry +1|+1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:watch_post",
+   "name": "Checkpoint Watch Post",
+   "type": "landmark",
+   "cost": 2,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:sentry"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your allies with Sentry +1|+0 this round.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_warden",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:infected_mule",
+   "name": "Infected Mule",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "beyond:payload"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:zero_hour_exploit",
+   "name": "Zero-Hour Exploit",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "target": "enemy_unit",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "beyond:virus",
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "infections",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "text": "Give an enemy Virus. Draw 1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:zombie_server",
+   "name": "Zombie Server",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "beyond:payload",
+    "tough"
+   ],
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:pandemic",
+   "name": "Pandemic",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_enemies",
+     "keyword": "beyond:virus",
+     "duration": "permanent"
+    },
+    {
+     "op": "add_counter",
+     "counter": "infections",
+     "amount": {
+      "count": "enemies"
+     }
+    }
+   ],
+   "text": "Give all enemies Virus.",
+   "rarity": "epic",
+   "region": "Neon Verge",
+   "support_of": "beyond:champ_sev",
+   "art": {
+    "motif": "spiral",
+    "hue": 290
+   }
+  }
+ ]
+}

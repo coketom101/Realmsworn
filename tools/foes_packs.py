@@ -318,6 +318,10 @@ GROUPS = [
           [rs({"op": "tax", "cards": "hand", "amount": 1}, dmg("enemy_nexus", 1))]),
      ]},
 ]
+# Second-wave Worlds Beyond sets keep their rows with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402
+GROUPS += _worlds2.set_field("foes")
 
 # New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
 import champions63  # noqa: E402

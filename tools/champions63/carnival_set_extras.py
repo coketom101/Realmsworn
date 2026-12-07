@@ -23,6 +23,7 @@ music = [
      "ring-master", "battle - ring master black.mp3", None),
 ]
 
+music_mono = ["carnival_map", "carnival_battle"]   # mono keeps assets/music under the size test
 region_pictures = [{HC: "a sinister travelling carnival at night in an invented land, striped big-top tents and painted wagons, "
                    "a creaking ferris wheel, strings of warm bulbs and gas lamps, coloured paper lanterns, fog drifting across "
                    "a muddy midway lit purple and amber"}]

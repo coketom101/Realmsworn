@@ -336,6 +336,13 @@ ADVENTURES = [
          "treasure": ["Fallen Star Core", "Prophet's Cache"], "relic": ["Vault of Ages", "Temple of the First Star"], "upgrade": ["Seer's Tower"],
          "removal": ["Void Rift"], "gold": ["Ash Offering"]}},
 ]
+# Second-wave Worlds Beyond sets keep their rows with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402
+ENEMY_SKIP |= {cid for skip in _worlds2.set_field("enemy_skip") for cid in skip}
+for _adv in _worlds2.set_field("adventure"):
+    BOSS_POWERS[_adv["id"]] = _adv["boss_power"]
+    ADVENTURES.append({key: v for key, v in _adv.items() if key != "boss_power"})
 # New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
 import champions63  # noqa: E402
 for _adv in champions63.set_rows("adventures"):
@@ -371,7 +378,7 @@ class Lists:
                                       and self.check(out) > self.line):
             top = max(out, key=lambda c: (self.ratio(c), c))
             out.remove(top)
-        if self.check(out) > self.line:
+        if self.check(out) > self.line or len(out) < 12:
             out = self._top_up(champ_id, out)
         out.sort()
         assert len(out) >= 12, "archetype list too small for " + champ_id
@@ -390,7 +397,7 @@ class Lists:
                               or cid in self.db.champion_cards):
                     pool.add(cid)
         for cid in sorted(pool, key=lambda c: (self.ratio(c), c)):
-            if len(out) >= LIST_MAX or self.check(out) <= self.line:
+            if len(out) >= LIST_MAX or (self.check(out) <= self.line and len(out) >= 12):
                 break
             out += [cid] * min(2, LIST_MAX - len(out))
         return out

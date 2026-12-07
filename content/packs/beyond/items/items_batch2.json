@@ -1913,6 +1913,710 @@
       ]
     },
     {
+      "id": "beyond:item_chrome_arm",
+      "name": "Chrome Arm",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+2|+0.",
+      "power": 2
+    },
+    {
+      "id": "beyond:item_dermal_plating",
+      "name": "Dermal Plating",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2 and Tough.",
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:item_reflex_wiring",
+      "name": "Reflex Wiring",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0 and Quick Attack.",
+      "power": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:item_optic_suite",
+      "name": "Optic Suite",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+1 and Challenger.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "challenger"
+      ]
+    },
+    {
+      "id": "beyond:item_street_chrome",
+      "name": "Street Chrome",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Grant your other Cyborgs +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "cyborg"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "cyborg"
+      ],
+      "requires": [
+        {
+          "deck": "cyborg",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_ice_pick_program",
+      "name": "ICE Pick Program",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Hack the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "cant_block",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:hacked",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hacks",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "netrunner"
+      ],
+      "requires": [
+        {
+          "deck": "netrunner",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_firmware_chip",
+      "name": "Firmware Chip",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+1|+1 and Sync.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:sync"
+      ],
+      "subtypes": [
+        "synth"
+      ],
+      "requires": [
+        {
+          "deck": "synth",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_armour_plating",
+      "name": "Armour Plating",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+0|+3 and Tough.",
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "subtypes": [
+        "construct"
+      ],
+      "requires": [
+        {
+          "deck": "construct",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_spliced_deck",
+      "name": "Spliced Deck",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Hack the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "cant_block",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:hacked",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hacks",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_juno"
+      ]
+    },
+    {
+      "id": "beyond:item_turbo_heart",
+      "name": "Turbo Heart",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0 and Overclock.",
+      "power": 1,
+      "keywords": [
+        "beyond:overclock"
+      ],
+      "champions": [
+        "beyond:champ_brakka"
+      ]
+    },
+    {
+      "id": "beyond:item_sync_port",
+      "name": "Sync Port",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+0|+1 and Sync.",
+      "health": 1,
+      "keywords": [
+        "beyond:sync"
+      ],
+      "champions": [
+        "beyond:champ_nyx"
+      ]
+    },
+    {
+      "id": "beyond:item_implant_kit",
+      "name": "Spare Implant Kit",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Install.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "give_item",
+                    "cards": "costliest_hand_unit",
+                    "item": "beyond:item_chrome_arm"
+                  }
+                ],
+                [
+                  {
+                    "op": "give_item",
+                    "cards": "costliest_hand_unit",
+                    "item": "beyond:item_dermal_plating"
+                  }
+                ],
+                [
+                  {
+                    "op": "give_item",
+                    "cards": "costliest_hand_unit",
+                    "item": "beyond:item_reflex_wiring"
+                  }
+                ],
+                [
+                  {
+                    "op": "give_item",
+                    "cards": "costliest_hand_unit",
+                    "item": "beyond:item_optic_suite"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "installs",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_ines"
+      ]
+    },
+    {
+      "id": "beyond:item_shareholder_pin",
+      "name": "Shareholder Pin",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Launch.",
+      "keywords": [
+        "beyond:launch"
+      ],
+      "champions": [
+        "beyond:champ_halden"
+      ]
+    },
+    {
+      "id": "beyond:item_spare_rotor",
+      "name": "Spare Rotor",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+0 and Uplink.",
+      "power": 1,
+      "keywords": [
+        "beyond:uplink"
+      ],
+      "champions": [
+        "beyond:champ_ozzie"
+      ]
+    },
+    {
+      "id": "beyond:item_nitro_tank",
+      "name": "Nitro Tank",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Getaway.",
+      "keywords": [
+        "beyond:getaway"
+      ],
+      "champions": [
+        "beyond:champ_kaz"
+      ]
+    },
+    {
+      "id": "beyond:item_glow_earrings",
+      "name": "Glow Earrings",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Hype.",
+      "keywords": [
+        "beyond:hype"
+      ],
+      "champions": [
+        "beyond:champ_lumen"
+      ]
+    },
+    {
+      "id": "beyond:item_motion_tracker",
+      "name": "Motion Tracker",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Sentry.",
+      "keywords": [
+        "beyond:sentry"
+      ],
+      "champions": [
+        "beyond:champ_warden"
+      ]
+    },
+    {
+      "id": "beyond:item_rootkit",
+      "name": "Rootkit",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Payload.",
+      "keywords": [
+        "beyond:payload"
+      ],
+      "champions": [
+        "beyond:champ_sev"
+      ]
+    },
+    {
+      "id": "beyond:item_titan_harness",
+      "name": "Titan Harness",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When I attack: Grant your other Titans +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "titan"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "titan"
+      ],
+      "requires": [
+        {
+          "deck": "titan",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_giants_club",
+      "name": "Giant's Club",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+2|+0 and Overwhelm.",
+      "power": 2,
+      "keywords": [
+        "overwhelm"
+      ],
+      "subtypes": [
+        "giant"
+      ],
+      "requires": [
+        {
+          "deck": "giant",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_amber_core",
+      "name": "Amber Core",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+1|+1 and Splinter.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:splinter"
+      ],
+      "subtypes": [
+        "elemental"
+      ],
+      "requires": [
+        {
+          "deck": "elemental",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_beast_collar",
+      "name": "Beast Collar",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "+1|+2 and Trample.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:trample"
+      ],
+      "subtypes": [
+        "beast"
+      ],
+      "requires": [
+        {
+          "deck": "beast",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_moss_cloak",
+      "name": "Moss Cloak",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2 and Dormant.",
+      "health": 2,
+      "keywords": [
+        "beyond:dormant"
+      ],
+      "champions": [
+        "beyond:champ_ommu"
+      ]
+    },
+    {
+      "id": "beyond:item_thunder_greaves",
+      "name": "Thunder Greaves",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0 and Footfall.",
+      "power": 1,
+      "keywords": [
+        "beyond:footfall"
+      ],
+      "champions": [
+        "beyond:champ_hrafa"
+      ]
+    },
+    {
+      "id": "beyond:item_faultline_core",
+      "name": "Faultline Core",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+1 and Splinter.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:splinter"
+      ],
+      "champions": [
+        "beyond:champ_grenna"
+      ]
+    },
+    {
+      "id": "beyond:item_herd_bells",
+      "name": "Herd Bells",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1 and Titanborn.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:titanborn"
+      ],
+      "champions": [
+        "beyond:champ_kethra"
+      ]
+    },
+    {
+      "id": "beyond:item_cave_jaw",
+      "name": "Cave Jaw",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+1 and Engulf.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:engulf"
+      ],
+      "champions": [
+        "beyond:champ_uvvu"
+      ]
+    },
+    {
+      "id": "beyond:item_sling_strap",
+      "name": "Sling Strap",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+0 and Hurl.",
+      "power": 1,
+      "keywords": [
+        "beyond:hurl"
+      ],
+      "champions": [
+        "beyond:champ_ragna"
+      ]
+    },
+    {
+      "id": "beyond:item_iron_shoes",
+      "name": "Iron Shoes",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+1 and Trample.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:trample"
+      ],
+      "champions": [
+        "beyond:champ_brunhar"
+      ]
+    },
+    {
+      "id": "beyond:item_ember_tusk",
+      "name": "Ember Tusk",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0 and Roar.",
+      "power": 1,
+      "keywords": [
+        "beyond:roar"
+      ],
+      "champions": [
+        "beyond:champ_gaurok"
+      ]
+    },
+    {
+      "id": "beyond:item_sun_seed",
+      "name": "Sun Seed",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1 and Growth Spurt.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:growth_spurt"
+      ],
+      "champions": [
+        "beyond:champ_tiko"
+      ]
+    },
+    {
+      "id": "beyond:item_bronze_rivets",
+      "name": "Bronze Rivets",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+0|+2 and Assemble.",
+      "health": 2,
+      "keywords": [
+        "beyond:assemble"
+      ],
+      "champions": [
+        "beyond:champ_vellka"
+      ]
+    },
+    {
       "id": "beyond:item_mothership_link",
       "name": "Mothership Link",
       "rarity": "rare",

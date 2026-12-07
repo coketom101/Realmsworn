@@ -13,6 +13,9 @@ def test_every_champion_has_four_support_cards():
     have eight."""
     import champions63
     new = {c.cid for c in champions63.champions()}
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+    from worlds2 import build as worlds2
+    new |= {c["cid"] for c in worlds2.all_champs()}
     db = card_curve.Db()
     count = {}
     for c in db.cards.values():

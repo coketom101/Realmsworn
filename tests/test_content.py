@@ -298,7 +298,7 @@ def test_region_music_covers_every_region():
     lore = json.loads((PACK / "codex" / "lore.json").read_text(encoding="utf-8"))["regions"]
     regions = ["Crimson Reach", "Iron Dominion", "Frostmere", "Gearhaven", "Cinderholt", "Hollowfen", "Saltspire",
                "Starweald", "Thornwild", "The Starfall", "The Moonward Isles", "Hikari Academy", "The Ashfall Frontier",
-               "The Gaslit Veil", "The Gilded Necropolis", "The Hollow Carnival"]
+               "The Gaslit Veil", "The Gilded Necropolis", "Neon Verge", "The Worldspine", "The Hollow Carnival"]
     for r in regions:
         assert r in lore, f"{r} is a region"
         assert any(r in m.get("regions", []) and "map" in m.get("region_slots", ["map"]) for m in music), f"{r} has map music"

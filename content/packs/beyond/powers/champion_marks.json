@@ -2270,6 +2270,600 @@
    ]
   },
   {
+   "id": "beyond:power_mark_juno",
+   "name": "Mark of the Ghostwire",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Netrunner, Hack the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "netrunner"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_brakka",
+   "name": "Mark of the Chrome Pit",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Overclock attacks, heal it 2.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "event_unit",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:overclock"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_nyx",
+   "name": "Mark of the Mirror Mind",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Sync dies, grant your other Sync allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sync"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:sync"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ines",
+   "name": "Mark of the Back Alley",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a spell, Install.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_halden",
+   "name": "Mark of the Boardroom",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Construct, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ozzie",
+   "name": "Mark of the Swarm Pilot",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally attacks, grant your Drones +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_subtype": "drone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_kaz",
+   "name": "Mark of the Night Roads",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally that costs 2 or less, grant it Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_lumen",
+   "name": "Mark of the Holo-Star",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a spell, grant your allies with Hype +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:hype"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_warden",
+   "name": "Mark of the Sentry",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy dies, grant your allies with Sentry +1|+0.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:sentry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_sev",
+   "name": "Mark of Patient Zero",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Netrunner, give the strongest enemy Virus.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "infections",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "netrunner"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ommu",
+   "name": "Mark of the Long Sleep",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Titan, grant it Dormant.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:dormant",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_hrafa",
+   "name": "Mark of the Stormstride",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Titan, grant it Footfall.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:footfall",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_grenna",
+   "name": "Mark of the Split Stone",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Stone Shard, grant it +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:stone_shard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_kethra",
+   "name": "Mark of the Titan-Caller",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Your Titans in hand cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:titan",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_uvvu",
+   "name": "Mark of the Deep Maw",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Beast, the strongest enemy gets -1|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "beast"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ragna",
+   "name": "Mark of the Hornbreaker",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Giant, create a Boulder in hand.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "giant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_brunhar",
+   "name": "Mark of the Ironhoof",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Beast, grant it Trample.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:trample",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "beast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_gaurok",
+   "name": "Mark of the Roaring Peak",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Titan, grant it Roar.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:roar",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_tiko",
+   "name": "Mark of the Titan-Child",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Titan, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_vellka",
+   "name": "Mark of the Stonewright",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Smith, count a Part.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "parts",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "smith"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "beyond:power_mark_ixa_6",
    "name": "Mark of the Singing Spires",
    "rarity": "legendary",
@@ -4292,7 +4886,7 @@
   },
   {
    "id": "beyond:power_mark_calliope_6",
-   "name": "Mark of the Long Sleep",
+   "name": "Mark of the Last Waltz",
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
@@ -4640,6 +5234,668 @@
       {
        "type": "event_card_subtype",
        "subtype": "drake"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_juno_6",
+   "name": "Mark of the Dead Grid",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally strikes the enemy Nexus, Hack the strongest enemy and draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_brakka_6",
+   "name": "Mark of the Meltdown",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally survives damage, grant it +1|+1 and deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_nyx_6",
+   "name": "Mark of the Thousand Shells",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your strongest ally +2|+2. Your other Sync allies Sync.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "mirror_strongest",
+       "target": "all_allies",
+       "with_keyword": "beyond:sync"
+      },
+      {
+       "op": "add_counter",
+       "counter": "syncs",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ines_6",
+   "name": "Mark of the Chrome Saint",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Install twice. The units in your hand get +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_chrome_arm"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_dermal_plating"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_reflex_wiring"
+         }
+        ],
+        [
+         {
+          "op": "give_item",
+          "cards": "costliest_hand_unit",
+          "item": "beyond:item_optic_suite"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "installs",
+       "amount": 1
+      },
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_halden_6",
+   "name": "Mark of the Megacorp",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Summon a Courier Bot Mk I and grant your Constructs +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:courier_bot_1"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ozzie_6",
+   "name": "Mark of the Blackened Sky",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Summon a Buzzer Drone.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:buzzer_drone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_kaz_6",
+   "name": "Mark of the Redline",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus and grant your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_lumen_6",
+   "name": "Mark of the Sold-Out Arena",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Give your allies 2 Hype.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:hype",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_warden_6",
+   "name": "Mark of the Lockdown",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Deal 1 to all enemies and grant your allies with Sentry +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:sentry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_sev_6",
+   "name": "Mark of the Pandemic",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Give all enemies Virus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_enemies",
+       "keyword": "beyond:virus",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "infections",
+       "amount": {
+        "count": "enemies"
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ommu_6",
+   "name": "Mark of the Waking Range",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Dormant attacks, grant your other allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_hrafa_6",
+   "name": "Mark of the Hurricane",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your allies with Footfall +1|+1 and Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "round",
+       "with_keyword": "beyond:footfall"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "quick_attack",
+       "duration": "round",
+       "with_keyword": "beyond:footfall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_grenna_6",
+   "name": "Mark of the Shattered Colossus",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Splinter dies, summon a Stone Shard and grant it Splinter.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "summoned",
+       "keyword": "beyond:splinter",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:splinter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_kethra_6",
+   "name": "Mark of the Great Herd",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Titan, grant your other Titans +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_uvvu_6",
+   "name": "Mark of the Mouth Below",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Grant your allies with Engulf +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:engulf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_ragna_6",
+   "name": "Mark of the Broken Peaks",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Reduce the cost of spells in your hand by 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_spells",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_brunhar_6",
+   "name": "Mark of the Endless Stampede",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Trample attacks, grant it +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:trample"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_gaurok_6",
+   "name": "Mark of the Burning Range",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with Roar, grant your allies +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_tiko_6",
+   "name": "Mark of the Growing World",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant all allies Growth Spurt.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_vellka_6",
+   "name": "Mark of the Colossus-Maker",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Stone Colossus, grant it +3|+3 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:stone_colossus"
       }
      ]
     }

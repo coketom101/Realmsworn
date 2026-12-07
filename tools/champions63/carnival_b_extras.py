@@ -482,7 +482,7 @@ ch.relic = ("Brass Organ Pipe", "When you summon a Lullaby ally, heal your Nexus
             [ab("ally_summoned", heal("own_nexus", 2), cond=LULLS)])
 ch.mark3 = ("Mark of the Lullaby", "Close your eyes.", "Round End: Put a random enemy to Sleep.",
             [re_(*sleep("random_enemy"), cond=HAS_ENEMY)])
-ch.mark6 = ("Mark of the Long Sleep", "Nobody hears the end of it.",
+ch.mark6 = ("Mark of the Last Waltz", "Nobody hears the end of it.",
             "Round Start: Put the weakest enemy to Sleep and grant all allies +1|+0 this round.",
             [rs(*sleep("weakest_enemy"), cond=HAS_ENEMY), rs(temp("all_allies", 1, 0))])
 ch.item = dict(slug="organ_stop", name="Organ Stop", rarity="rare", slots=["unit"],

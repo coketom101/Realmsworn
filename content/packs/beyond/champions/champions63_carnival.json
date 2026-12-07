@@ -176,12 +176,12 @@
           "reward": {
             "items": [
               {
-                "card": "beyond:encore",
+                "card": "beyond:bravo",
                 "item": "base:item_thrift_rune"
               }
             ]
           },
-          "text": "Your Encores start with Thrift Rune (cost 1 less)"
+          "text": "Your Bravos start with Thrift Rune (cost 1 less)"
         },
         {
           "level": 9,

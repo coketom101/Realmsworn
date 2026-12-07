@@ -1,0 +1,1201 @@
+{
+ "schema_version": 1,
+ "champions": [
+  {
+   "id": "beyond:champ_juno",
+   "name": "Juno Kessler",
+   "card": "beyond:juno",
+   "region": "Neon Verge",
+   "homeland": "The Undergrid",
+   "description": "Juno learned to code on a stolen deck in the flooded tunnels under the city. Now no door, camera or turret in Neon Verge is really locked to her: she just hasn't decided to open it yet.",
+   "playstyle": "tempo",
+   "themes": [
+    "evasion",
+    "removal"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_juno",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_ghost_sim",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:rooftop_rigger",
+    "beyond:firewall_breach"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:script_kiddie",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Script Kiddies start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:chrome_phantom"
+      ]
+     },
+     "text": "Add a Chrome Phantom to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:zero_day",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Zero-Days start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_ghost_sim"
+      ]
+     },
+     "text": "Unlock the Ghost SIM Card relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ghost_proxy",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Ghost Proxys start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:juno",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:system_crash",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your System Crashes start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ice_breaker",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your ICE Breakers start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_evasion"
+   ]
+  },
+  {
+   "id": "beyond:champ_brakka",
+   "name": "Brakka Holt",
+   "card": "beyond:brakka",
+   "region": "Neon Verge",
+   "homeland": "The Rustpit Arena",
+   "description": "Brakka has sold every part of herself that the pit doctors would buy and replaced it with chrome. She fights with the safety limits switched off, and the hotter she runs, the harder she hits.",
+   "playstyle": "aggro",
+   "themes": [
+    "growth"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_brakka",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_chrome_knuckles",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:pit_headliner",
+    "beyond:piston_overload"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:pit_fighter",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Pit Fighters start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:steel_juggernaut"
+      ]
+     },
+     "text": "Add a Steel Juggernaut to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:coolant_shot",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Coolant Shots start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_chrome_knuckles"
+      ]
+     },
+     "text": "Unlock the Chrome Gauntlets relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:chrome_bruiser",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Chrome Bruisers start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:brakka",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:redline_punch",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Redline Punches start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:pain_dampener",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Pain Dampeners start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_healing"
+   ]
+  },
+  {
+   "id": "beyond:champ_nyx",
+   "name": "Nyx-7",
+   "card": "beyond:nyx",
+   "region": "Neon Verge",
+   "homeland": "The White Labs",
+   "description": "Nyx-7 was built to run one body. She woke up running forty. Every android she reaches learns from the strongest of the others, and none of them ever forgets what the rest have learned.",
+   "playstyle": "midrange",
+   "themes": [
+    "growth",
+    "engine"
+   ],
+   "difficulty": "expert",
+   "starter_deck": "beyond:starter_nyx",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_mirror_chip",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:echo_android",
+    "beyond:mass_upload"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:sync_node",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Sync Nodes start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:prime_chassis"
+      ]
+     },
+     "text": "Add a Prime Chassis to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:firmware_push",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Firmware Pushes start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_mirror_chip"
+      ]
+     },
+     "text": "Unlock the Mirror Chip relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:android_courier",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Android Couriers start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:nyx",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:total_sync",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Total Syncs start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:mirror_frame",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Mirror Frames start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_swarm"
+   ]
+  },
+  {
+   "id": "beyond:champ_ines",
+   "name": "Ines Tamura",
+   "card": "beyond:ines",
+   "region": "Neon Verge",
+   "homeland": "Lantern Row",
+   "description": "Ines lost her licence for giving corporate cyberware to people who couldn't pay. She kept her tools. Half the street fighters in Neon Verge walk on legs she built in a room behind a noodle stall.",
+   "playstyle": "midrange",
+   "themes": [
+    "growth",
+    "engine"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_ines",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_bone_saw",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:walking_arsenal",
+    "beyond:recovery_ward"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:street_medic",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Street Medics start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:full_conversion"
+      ]
+     },
+     "text": "Add a Full Conversion to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:black_market_ware",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Black Market Wares start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_bone_saw"
+      ]
+     },
+     "text": "Unlock the Chrome Bone Saw relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:clinic_orderly",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Clinic Orderlys start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ines",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:emergency_surgery",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Emergency Surgerys start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:chrome_mercenary",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Chrome Mercenarys start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_healing"
+   ]
+  },
+  {
+   "id": "beyond:champ_halden",
+   "name": "Halden Crane",
+   "card": "beyond:halden",
+   "region": "Neon Verge",
+   "homeland": "Crane Tower",
+   "description": "Halden Crane never builds anything finished. He ships it, sells it, and patches it overnight, and by morning every robot he sold is a better model than the one you paid for. That is how he owns half of Neon Verge.",
+   "playstyle": "ramp",
+   "themes": [
+    "swarm",
+    "growth"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_halden",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_golden_keycard",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:security_contractor",
+    "beyond:mass_production"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:courier_bot_1",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Courier Bot Mk Is start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:mech_prototype"
+      ]
+     },
+     "text": "Add a Mech Prototype to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:beta_test",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Beta Tests start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_golden_keycard"
+      ]
+     },
+     "text": "Unlock the Golden Keycard relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:guard_unit_1",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Guard Unit Mk Is start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:halden",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:product_launch",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Product Launches start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:sales_rep",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Smiling Sales Reps start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_giants"
+   ]
+  },
+  {
+   "id": "beyond:champ_ozzie",
+   "name": "Ozzie Pell",
+   "card": "beyond:ozzie",
+   "region": "Neon Verge",
+   "homeland": "The Rooftops",
+   "description": "Ozzie builds drones out of whatever falls off delivery trucks. One drone is a toy. Ten is a nuisance. When he flies a hundred at once, the whole sky over Neon Verge goes dark and starts to buzz.",
+   "playstyle": "aggro",
+   "themes": [
+    "swarm"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_ozzie",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_drone_remote",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:carrier_drone",
+    "beyond:rooftop_launchpad"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:scout_drone",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Scout Drones start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:gunship_drone"
+      ]
+     },
+     "text": "Add a Gunship Drone to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:drone_swarm",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Drone Swarms start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_drone_remote"
+      ]
+     },
+     "text": "Unlock the Drone Remote relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:buzzer_drone",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Buzzer Drones start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ozzie",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:launch_codes",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Launch Codeses start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:repair_drone",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Repair Drones start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_assault"
+   ]
+  },
+  {
+   "id": "beyond:champ_kaz",
+   "name": "Kaz Moreno",
+   "card": "beyond:kaz",
+   "region": "Neon Verge",
+   "homeland": "The Night Roads",
+   "description": "Kaz has never been caught, because Kaz never stays. She hits the target, she's gone before the alarms finish their first ring, and by the time the police drones arrive she's already coming round for another pass.",
+   "playstyle": "tempo",
+   "themes": [
+    "evasion"
+   ],
+   "difficulty": "expert",
+   "starter_deck": "beyond:starter_kaz",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_neon_keychain",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:getaway_van",
+    "beyond:police_scanner"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:wheelman",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Wheelmans start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:armoured_hauler"
+      ]
+     },
+     "text": "Add a Armoured Hauler to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:nitro_boost",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Nitro Boosts start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_neon_keychain"
+      ]
+     },
+     "text": "Unlock the Neon Keychain relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:bike_courier",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Bike Couriers start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:kaz",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:smash_and_dash",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Smash and Dashes start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:street_racer",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Street Racers start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_evasion",
+    "base:syn_assault"
+   ]
+  },
+  {
+   "id": "beyond:champ_lumen",
+   "name": "Lumen Rae",
+   "card": "beyond:lumen",
+   "region": "Neon Verge",
+   "homeland": "The Prism Stage",
+   "description": "Lumen was a backing track hologram until a glitch gave her a voice of her own. Now she sells out arenas every night, and every song she sings makes the crowd louder, and every cheer makes her shine brighter.",
+   "playstyle": "combo",
+   "themes": [
+    "engine",
+    "growth"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_lumen",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_holo_mic",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:duet_partner",
+    "beyond:rooftop_rave"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:backup_dancer",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Backup Dancers start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:superfan_mob"
+      ]
+     },
+     "text": "Add a Superfan Mob to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:encore",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Encore!s start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_holo_mic"
+      ]
+     },
+     "text": "Unlock the Golden Holo-Mic relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:hologram_fan",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Hologram Fans start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:lumen",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:sold_out_show",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Sold-Out Shows start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:stage_manager",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Stage Managers start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_spells"
+   ]
+  },
+  {
+   "id": "beyond:champ_warden",
+   "name": "Warden-77",
+   "card": "beyond:warden",
+   "region": "Neon Verge",
+   "homeland": "District Seven Checkpoint",
+   "description": "Warden-77 was built to guard one gate and was never told to stop. Its owners went bankrupt years ago. It still shoots at anything that tries to come through, and lately it has started choosing its own side.",
+   "playstyle": "control",
+   "themes": [
+    "defence",
+    "removal"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_warden",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_override_key",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:turret_nest",
+    "beyond:watch_post"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:patrol_bot",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Patrol Bots start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:heavy_sentinel"
+      ]
+     },
+     "text": "Add a Heavy Sentinel to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:lockdown_protocol",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Lockdown Protocols start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_override_key"
+      ]
+     },
+     "text": "Unlock the Security Override Key relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:auto_turret",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Auto-Turrets start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:warden",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:kill_zone",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Kill Zones start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:barricade_drone",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Barricade Drones start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_removal"
+   ]
+  },
+  {
+   "id": "beyond:champ_sev",
+   "name": "Sev Arkady",
+   "card": "beyond:sev",
+   "region": "Neon Verge",
+   "homeland": "The Static Quarter",
+   "description": "Sev writes viruses the way other people write poems. His code doesn't break things at once: it settles in, makes them weaker every night, and quietly passes itself on to whatever stands next to them.",
+   "playstyle": "control",
+   "themes": [
+    "removal"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_sev",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_thumb_drive",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:zombie_server",
+    "beyond:pandemic"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:malware_kid",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Malware Kids start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:botnet_farm"
+      ]
+     },
+     "text": "Add a Botnet Farm to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:code_injection",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Code Injections start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_thumb_drive"
+      ]
+     },
+     "text": "Unlock the Cracked Thumb Drive relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:worm_drone",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Worm Drones start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:sev",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:outbreak",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Outbreaks start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:black_ice",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Black ICEs start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_lockdown"
+   ]
+  }
+ ]
+}

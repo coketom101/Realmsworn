@@ -44,6 +44,10 @@ PACK_SUBTYPES = {
         ("phantom", "Phantom", "Phantoms", ["The Gaslit Veil"], "Ghosts, dolls and the things that walk the Veil at night."),
         ("mummy", "Mummy", "Mummies", ["The Gilded Necropolis"], "The wrapped dead of the Necropolis and those who serve them."),
         ("sentinel", "Sentinel", "Sentinels", ["The Gilded Necropolis"], "Statues, sphinxes and colossi that guard the tombs."),
+        ("cyborg", "Cyborg", "Cyborgs", ["Neon Verge"], "Street fighters and mercenaries more chrome than flesh."),
+        ("netrunner", "Netrunner", "Netrunners", ["Neon Verge"], "Hackers who walk through the city's locked doors."),
+        ("synth", "Synth", "Synths", ["Neon Verge"], "Androids, holograms and runaway minds of the megacity."),
+        ("titan", "Titan", "Titans", ["The Worldspine"], "Colossal primordial giants whose bodies are the mountains."),
         # The Hollow Carnival (2026-12-07, tools/champions63/carnival_*_extras.py)
         ("performer", "Performer", "Performers", ["The Hollow Carnival"], "Acts of the Hollow Carnival who never stop performing."),
         ("balloon", "Balloon", "Balloons", ["The Hollow Carnival"], "Paper balloons of the carnival. They pop, and what they copy happens again."),
@@ -147,6 +151,10 @@ CHAMPION_SUBTYPE = {
     "beyond:champ_abaket": ["beast"], "beyond:champ_teremun": ["mummy"], "beyond:champ_nefrekka": ["mummy"],
     "beyond:champ_takharu": ["vermin"],
 }
+# Second-wave Worlds Beyond sets (tools/worlds2/): their designs hold each champion's subtypes.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402
+CHAMPION_SUBTYPE.update(_worlds2.table("subtypes"))
 
 # The 63 new champions (2026-12-07): their subtypes live with each kit in tools/champions63/.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

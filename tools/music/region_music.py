@@ -96,10 +96,15 @@ TRACKS = [
     ("necropolis_battle", "The Gilded Necropolis", "battle", "Hidden Temple", "Eldritch Grim",
      "hidden-temple", "hidden_temple_0.wav", None),
 ]
+# Second-wave Worlds Beyond sets keep their rows with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from worlds2 import build as _worlds2  # noqa: E402
+TRACKS += [row for rows in _worlds2.set_field("music") for row in rows]
 # New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import champions63  # noqa: E402
 TRACKS += [tuple(t) for t in champions63.set_rows("music")]
+MONO = set(champions63.set_rows("music_mono"))   # set tracks encoded in mono at 32 kHz to keep the repository small
 # Older adventure regions that share a track with one of the nine.
 EXTRA_REGIONS = {"iron_dominion_battle": ["Ashfall Keep"]}
 QUALITY = "0"       # libvorbis -q:a (the first batch used 1)
@@ -143,7 +148,7 @@ def source_file(t, work):
 
 def encode(src, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-af", LOUDNESS, "-ar", "44100", "-ac", "2",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vn", "-af", LOUDNESS, "-ar", "32000" if dest.stem in MONO else "44100", "-ac", "1" if dest.stem in MONO else "2",
                     "-c:a", "libvorbis", "-q:a", QUALITY, str(dest)], check=True)
 
 

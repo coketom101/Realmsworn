@@ -305,6 +305,30 @@
     "Breathe in. Breathe out. Mind the fire."
    ]
   },
+  "Neon Verge": {
+   "lore": "A megacity that never sleeps and never dries. Corporations own the towers, gangs own the streets, and between them runners, ripperdocs and robots sell whatever the night will buy.",
+   "unit": [
+    "Upgraded twice, paid for once.",
+    "In Neon Verge, everyone is for hire. The good ones are booked.",
+    "Half chrome, half rent, all attitude."
+   ],
+   "spell": [
+    "The firewall was never the problem. The password was.",
+    "Somewhere in the Arcology, an alarm goes off and nobody looks up."
+   ]
+  },
+  "The Worldspine": {
+   "lore": "A land of mountains that are not quite mountains. The Worldspine is a titan asleep for a thousand years, and on its back live the giants, the herds and the little people who farm its moss.",
+   "unit": [
+    "Big things grow slowly. Then very fast.",
+    "Every hill here has a heartbeat, if you listen long enough.",
+    "They do not fight. They just keep walking."
+   ],
+   "spell": [
+    "The mountain moved, and the map was wrong forever.",
+    "Somewhere a titan rolled over in its sleep. Somewhere a valley was gone."
+   ]
+  },
   "The Hollow Carnival": {
    "lore": "A travelling carnival that arrives with the fog and leaves before the sun. Its tents are always lit, its barkers always smiling, and every ticket costs a little more than the coin you paid for it.",
    "unit": [

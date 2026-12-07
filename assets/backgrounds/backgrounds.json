@@ -214,6 +214,21 @@
       ]
     },
     {
+      "id": "beyond_burning_aeries",
+      "title": "The Burning Aeries",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_burning_aeries"
+      ],
+      "regions": [
+        "The Drake Clans"
+      ]
+    },
+    {
       "id": "beyond_hikari_festival",
       "title": "The Hikari School Festival",
       "artist": "Made for this game (OpenAI image model)",
@@ -352,18 +367,33 @@
       ]
     },
     {
-      "id": "beyond_burning_aeries",
-      "title": "The Burning Aeries",
+      "id": "beyond_neon_arcology",
+      "title": "Climb the Arcology",
       "artist": "Made for this game (OpenAI image model)",
       "year": "2026",
       "license": "Original",
       "source_url": "",
       "prompt_csv": "tools/art/art_list/pack_adventures.csv",
       "adventures": [
-        "beyond:adv_burning_aeries"
+        "beyond:adv_neon_arcology"
       ],
       "regions": [
-        "The Drake Clans"
+        "Neon Verge"
+      ]
+    },
+    {
+      "id": "beyond_spine_climb",
+      "title": "Walk the Worldspine",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_spine_climb"
+      ],
+      "regions": [
+        "The Worldspine"
       ]
     },
     {

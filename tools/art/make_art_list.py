@@ -754,6 +754,10 @@ PLAIN_STAR_MOTIFS = {k: v for k, v in (json.load(open(_PLAIN_MOTIF_FILE, encodin
                      if not k.startswith("_")}
 STAR_MOTIFS.update(PLAIN_STAR_MOTIFS)
 _new63()
+# Second-wave Worlds Beyond sets keep each champion's emblem motif in its design (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from worlds2 import build as _worlds2  # noqa: E402
+STAR_MOTIFS.update({cid.split("champ_", 1)[1]: m for cid, m in _worlds2.table("star_motif").items()})
 STAR_RIMS = {1: "a plain bronze rim, soft glow", 2: "a silver rim", 3: "a silver rim set with one gem, brighter glow",
              4: "a gold rim", 5: "an ornate gold rim, radiant", 6: "a blazing legendary gold rim with rays"}
 STAR_CUES = {

@@ -206,6 +206,70 @@
       ]
     },
     {
+      "id": "beyond:boss_lockdown_override",
+      "name": "Lockdown Override",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Your weakest ally gets +1|+1 and Sentry. At half health: Summon a Heavy Sentinel.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:sentry",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:heavy_sentinel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:boss_spine_quake",
+      "name": "The Spine Stirs",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Your strongest ally gets +1|+1. At half health: Summon a Stone Colossus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:stone_colossus"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "beyond:boss_grand_finale",
       "name": "The Grand Finale",
       "rarity": "legendary",

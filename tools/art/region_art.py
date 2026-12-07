@@ -59,6 +59,10 @@ REGIONS = {
     "Reign of Torment": ("a cruel tyrant's realm of black iron castles, spiked walls and violet silk banners, cold purple torchlight "
                          "with crimson glints", STYLE),
 }
+# Second-wave Worlds Beyond sets keep their rows with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from worlds2 import build as _worlds2  # noqa: E402
+REGIONS.update({s.region: (s.region_art, STYLE) for s in _worlds2.all_sets() if s.region_art})
 # New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import champions63  # noqa: E402

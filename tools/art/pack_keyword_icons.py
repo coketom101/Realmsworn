@@ -120,6 +120,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import champions63  # noqa: E402
 
 PACK_GLYPHS.update(champions63.keyword_glyphs())
+# Second-wave Worlds Beyond sets keep their keyword symbols with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from worlds2 import build as _worlds2  # noqa: E402
+PACK_GLYPHS.update(_worlds2.glyphs())
 
 
 def pack_keywords():

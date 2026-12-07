@@ -910,8 +910,8 @@
       }
     },
     {
-      "id": "beyond:encore",
-      "name": "Encore!",
+      "id": "beyond:bravo",
+      "name": "Bravo!",
       "type": "spell",
       "cost": 2,
       "speed": "fast",

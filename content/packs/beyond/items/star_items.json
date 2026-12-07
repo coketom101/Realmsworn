@@ -114,6 +114,36 @@
       ]
     },
     {
+      "id": "beyond:sig_brakka",
+      "name": "Piston Fist",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_brakka",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Regeneration.",
+      "power": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_brunhar",
+      "name": "Iron Hooves",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_brunhar",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Overwhelm.",
+      "power": 2,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
       "id": "beyond:sig_calliope",
       "name": "Calliope's Music Box",
       "rarity": "legendary",
@@ -225,6 +255,22 @@
       ]
     },
     {
+      "id": "beyond:sig_gaurok",
+      "name": "Lava Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_gaurok",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Quick Attack.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "beyond:sig_glimmerscale",
       "name": "Glimmering Scales",
       "rarity": "legendary",
@@ -256,6 +302,22 @@
       ]
     },
     {
+      "id": "beyond:sig_grenna",
+      "name": "Basalt Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_grenna",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "beyond:sig_grimwald",
       "name": "Watchman's Lantern",
       "rarity": "legendary",
@@ -284,6 +346,22 @@
       "health": 1,
       "keywords": [
         "impact"
+      ]
+    },
+    {
+      "id": "beyond:sig_halden",
+      "name": "Platinum Pen",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_halden",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
       ]
     },
     {
@@ -414,6 +492,37 @@
       ]
     },
     {
+      "id": "beyond:sig_hrafa",
+      "name": "Stormstride Boots",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hrafa",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Quick Attack.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "beyond:sig_ines",
+      "name": "Surgeon's Loupe",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ines",
+      "archetype": "star_signature",
+      "text": "+0|+2 and Regeneration.",
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
       "id": "beyond:sig_ixa",
       "name": "Signal Antenna",
       "rarity": "legendary",
@@ -446,6 +555,21 @@
       ]
     },
     {
+      "id": "beyond:sig_juno",
+      "name": "Ghost Deck",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_juno",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Quick Attack.",
+      "power": 2,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "beyond:sig_kaiden",
       "name": "Defence Force Badge",
       "rarity": "legendary",
@@ -459,6 +583,21 @@
       "health": 2,
       "keywords": [
         "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_kaz",
+      "name": "Lucky Dice",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kaz",
+      "archetype": "star_signature",
+      "text": "+1|+0 and Quick Attack.",
+      "power": 1,
+      "keywords": [
+        "quick_attack"
       ]
     },
     {
@@ -507,6 +646,22 @@
       "health": 1,
       "keywords": [
         "overwhelm"
+      ]
+    },
+    {
+      "id": "beyond:sig_kethra",
+      "name": "Herd Horn",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_kethra",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
       ]
     },
     {
@@ -587,6 +742,22 @@
       "health": 1,
       "keywords": [
         "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_lumen",
+      "name": "Stage Glow",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_lumen",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
       ]
     },
     {
@@ -733,6 +904,22 @@
       ]
     },
     {
+      "id": "beyond:sig_nyx",
+      "name": "Core Shard",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_nyx",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
       "id": "beyond:sig_odessa",
       "name": "Fang Necklace",
       "rarity": "legendary",
@@ -746,6 +933,21 @@
       "health": 1,
       "keywords": [
         "lifesteal"
+      ]
+    },
+    {
+      "id": "beyond:sig_ommu",
+      "name": "Moss Mantle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ommu",
+      "archetype": "star_signature",
+      "text": "+0|+3 and Regeneration.",
+      "health": 3,
+      "keywords": [
+        "regeneration"
       ]
     },
     {
@@ -812,6 +1014,22 @@
       ]
     },
     {
+      "id": "beyond:sig_ozzie",
+      "name": "Pilot's Visor",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ozzie",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Quick Attack.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "beyond:sig_pike",
       "name": "Surgeon's Needle",
       "rarity": "legendary",
@@ -856,6 +1074,22 @@
       "health": 2,
       "keywords": [
         "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_ragna",
+      "name": "Horned Helm",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_ragna",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Challenger.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "challenger"
       ]
     },
     {
@@ -936,6 +1170,22 @@
       "health": 1,
       "keywords": [
         "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_sev",
+      "name": "Infected Drive",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_sev",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
       ]
     },
     {
@@ -1067,6 +1317,22 @@
       ]
     },
     {
+      "id": "beyond:sig_tiko",
+      "name": "Flower Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_tiko",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Regeneration.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
       "id": "beyond:sig_tilda",
       "name": "Tilda's Spangled Leotard",
       "rarity": "legendary",
@@ -1146,6 +1412,22 @@
       ]
     },
     {
+      "id": "beyond:sig_uvvu",
+      "name": "Stalactite Fangs",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_uvvu",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Tough.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "beyond:sig_vashka",
       "name": "Brood Crown",
       "rarity": "legendary",
@@ -1153,6 +1435,22 @@
         "champion"
       ],
       "champion": "beyond:champ_vashka",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "beyond:sig_vellka",
+      "name": "Bronze Hammer",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_vellka",
       "archetype": "star_signature",
       "text": "+1|+2 and Tough.",
       "power": 1,
@@ -1222,6 +1520,22 @@
       "health": 2,
       "keywords": [
         "regeneration"
+      ]
+    },
+    {
+      "id": "beyond:sig_warden",
+      "name": "Targeting Lens",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_warden",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Challenger.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "challenger"
       ]
     },
     {

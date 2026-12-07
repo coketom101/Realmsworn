@@ -1,0 +1,986 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "astra_rev:const_unburdened",
+      "name": "Unburdened Path",
+      "champion": "astra_rev:champ_unburdened",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Lighter Steps",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_unburdened_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Nothing to Carry",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_rev:star_unburdened_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Lighter Steps III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_unburdened_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: All Weight Falls",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:unburdened",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_rev:star_unburdened_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Heralds Unbound",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_unburdened_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:unburdened",
+                "item": "astra_rev:sig_unburdened"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Weightless World",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_unburdened_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:let_it_fall",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_giants",
+                "item": "base:bonus_item_giants_unit"
+              },
+              {
+                "bucket": "base:syn_giants",
+                "item": "base:bonus_item_giants_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_engine"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_combo"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:unburdened",
+                "item": "base:bonus_legend_combo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:const_null",
+      "name": "Unmaker Path",
+      "champion": "astra_rev:champ_null",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Empty Places",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_null_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: A Quiet Start",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_rev:star_null_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Empty Places III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_null_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Nothing Returns",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:null",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_rev:star_null_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Children of the Void",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_null_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:null",
+                "item": "astra_rev:sig_null"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Last Silence",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_null_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:unmaking_word",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_removal"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:null",
+                "item": "base:bonus_legend_control"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:const_orvanne",
+      "name": "Last Echo Path",
+      "champion": "astra_rev:champ_orvanne",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Faint Echo",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_orvanne_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Remembered",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_rev:star_orvanne_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Faint Echo III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_orvanne_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Nothing Is Forgotten",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:orvanne",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_rev:star_orvanne_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Heralds of the Echo",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_orvanne_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:orvanne",
+                "item": "astra_rev:sig_orvanne"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Echo Eternal",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_orvanne_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:call_the_echoes",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "support_options": 1,
+              "support_item_bonus": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_engine",
+                "item": "base:bonus_item_engine_unit"
+              },
+              {
+                "bucket": "base:syn_engine",
+                "item": "base:bonus_item_engine_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_death"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:orvanne",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:const_kethra",
+      "name": "Final Scale Path",
+      "champion": "astra_rev:champ_kethra",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Level Pans",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_kethra_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Even Odds",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_rev:star_kethra_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Level Pans III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_kethra_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: A Thumb on the Scale",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:kethra",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_rev:star_kethra_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Heralds of Judgement",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_kethra_5"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:kethra",
+                "item": "astra_rev:sig_kethra"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Scale Never Lies",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_rev:star_kethra_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_rev:equal_measure",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_bulwark",
+                "item": "base:bonus_item_bulwark_unit"
+              },
+              {
+                "bucket": "base:syn_bulwark",
+                "item": "base:bonus_item_bulwark_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_removal"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "astra_rev:kethra",
+                "item": "base:bonus_legend_control"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

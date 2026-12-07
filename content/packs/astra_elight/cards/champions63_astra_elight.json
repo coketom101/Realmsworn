@@ -1,0 +1,5357 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "astra_elight:odile",
+      "name": "Saint Odile",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "astra_elight:bellsong"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies Hallowed. Level up: The bell has tolled 3 times.",
+      "level_up": {
+        "counter": "tolls",
+        "at_least": 3,
+        "into": "astra_elight:odile_2"
+      },
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:odile_2",
+      "name": "Odile, Voice of the Bell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:bellsong"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Hallowed and +1|+1. Level up: The bell has tolled 8 times.",
+      "level_up": {
+        "counter": "tolls",
+        "at_least": 8,
+        "into": "astra_elight:odile_3"
+      },
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:odile_3",
+      "name": "Odile, the Dawn Bell",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:bellsong"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Hallowed and +1|+1. When a Hallowed ally dies, deal 1 to all enemies.",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:bell_novice",
+      "name": "Bell Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "hallowed"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:vigil_templar",
+      "name": "Vigil Templar",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "hallowed"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant an ally +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:last_rites",
+      "name": "Last Rites",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hallowed",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Hallowed and +1|+1.",
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:knight_of_the_knell",
+      "name": "Knight of the Knell",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "hallowed",
+        "tough"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:dawnspire_belfry",
+      "name": "Dawnspire Belfry",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Grant your allies Hallowed. When a Hallowed ally dies, grant your champions +1|+1.",
+      "rarity": "rare",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:death_knell",
+      "name": "Death Knell",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 3
+        }
+      ],
+      "text": "Kill an ally with Hallowed. Deal 3 to an enemy.",
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:bell_choir_martyr",
+      "name": "Bell-Choir Martyr",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hallowed",
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Draw 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:toll_the_great_bell",
+      "name": "Toll the Great Bell",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "hallowed",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies Hallowed and +0|+1.",
+      "champion_spell_of": "astra_elight:odile",
+      "rarity": "epic",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:candle_bearer",
+      "name": "Candle Bearer",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "hallowed"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:ring_for_the_fallen",
+      "name": "Ring for the Fallen",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hallowed",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Hallowed. Draw 1.",
+      "rarity": "common",
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:belltower_guard",
+      "name": "Belltower Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "hallowed",
+        "tough"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:mourning_sister",
+      "name": "Mourning Sister",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ],
+      "text": "When a Hallowed ally dies, grant me +2|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:chapel_of_echoes",
+      "name": "Chapel of Echoes",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Hallowed.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:knight_of_the_long_vigil",
+      "name": "Knight of the Long Vigil",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "hallowed"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies Hallowed.",
+      "rarity": "epic",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:hymn_of_the_fallen",
+      "name": "Requiem",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "round",
+          "with_keyword": "hallowed"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "without_keyword": "hallowed"
+        }
+      ],
+      "text": "Grant all allies +1|+1 this round. Hallowed allies get +2|+2 instead.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:bellringers_hound",
+      "name": "Bellringer's Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "hallowed",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_odile",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:dawn_acolyte",
+      "name": "Dawn Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hallowed"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:final_blessing",
+      "name": "Final Blessing",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2. If it has Hallowed, draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:benedikt",
+      "name": "Brother Benedikt",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:lightforged_mace"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Lightforged Mace in hand. Level up: Equipment has passed on 3 times.",
+      "level_up": {
+        "counter": "equipment_passed",
+        "at_least": 3,
+        "into": "astra_elight:benedikt_2"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:benedikt_2",
+      "name": "Benedikt, Keeper of Relics",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:reliquary",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it Reliquary and +1|+0. Level up: Equipment has passed on 7 times.",
+      "level_up": {
+        "counter": "equipment_passed",
+        "at_least": 7,
+        "into": "astra_elight:benedikt_3"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:benedikt_3",
+      "name": "Benedikt, Abbot of the Lightforge",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:reliquary",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:lightforged_mace",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it Reliquary and +1|+1. Round Start: Create a Fleeting Lightforged Mace in hand.",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lightforged_mace",
+      "name": "Lightforged Mace",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "text": "Equip to an ally.",
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:reliquary_shield",
+      "name": "Reliquary Shield",
+      "type": "equipment",
+      "cost": 3,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "barrier"
+      ],
+      "text": "Equip to an ally.",
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:saints_hammer",
+      "name": "Saint's Hammer",
+      "type": "equipment",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "overwhelm"
+      ],
+      "text": "Equip to an ally.",
+      "rarity": "rare",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:forge_novice",
+      "name": "Forge Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Draw 1.",
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lightforge_templar",
+      "name": "Lightforge Templar",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:lightforged_mace"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Lightforged Mace in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:blessing_of_the_anvil",
+      "name": "Blessing of the Anvil",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an equipped ally +2|+2.",
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lightforge_abbey",
+      "name": "Lightforge Abbey",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:lightforged_mace"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Create a Lightforged Mace in hand. When you equip an ally, grant it +1|+1.",
+      "rarity": "rare",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:hand_down_the_relic",
+      "name": "Hand Down the Relic",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "astra_elight:reliquary",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an equipped ally +2|+2 and Reliquary. Draw 1.",
+      "champion_spell_of": "astra_elight:benedikt",
+      "rarity": "epic",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:abbey_squire",
+      "name": "Abbey Squire",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:censer_flail",
+      "name": "Censer Flail",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Heal your Nexus 2.",
+      "rarity": "common",
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:armourer_of_the_order",
+      "name": "Armourer of the Order",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you equip an ally, draw 1 (once a round).",
+      "rarity": "rare",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:temper_the_blade",
+      "name": "Temper the Blade",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an equipped ally +2|+1.",
+      "rarity": "common",
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:heirloom_blade",
+      "name": "Heirloom Blade",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "counter": "equipment_passed"
+                  },
+                  5
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "counter": "equipment_passed"
+                  },
+                  5
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Grant me +1|+1 for each time equipment has passed on.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:reliquary_warden",
+      "name": "Reliquary Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "astra_elight:reliquary",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:reliquary_shield"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Reliquary Shield in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:hall_of_heirlooms",
+      "name": "Hall of Heirlooms",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your equipped allies +1|+0.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:knight_of_the_inheritance",
+      "name": "Knight of Inheritance",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "astra_elight:reliquary"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:saints_hammer"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Saint's Hammer in hand. It costs 0.",
+      "rarity": "epic",
+      "subtypes": [
+        "templar"
+      ],
+      "support_of": "astra_elight:champ_benedikt",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:pilgrims_staff",
+      "name": "Pilgrim's Staff",
+      "type": "equipment",
+      "cost": 1,
+      "power": 0,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Draw 1.",
+      "general": true,
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:forge_acolyte",
+      "name": "Forge Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it +1|+0.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:ysmeine",
+      "name": "Lady Ysmeine",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  3,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:opening_note",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Opening Note in hand. Level up: Sing 2 Crescendos.",
+      "level_up": {
+        "counter": "crescendos",
+        "at_least": 2,
+        "into": "astra_elight:ysmeine_2"
+      },
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:ysmeine_2",
+      "name": "Ysmeine, Voice of the Choir",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:opening_note",
+              "fleeting": true
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Opening Note in hand and grant me +1|+1. Level up: Sing 5 Crescendos.",
+      "level_up": {
+        "counter": "crescendos",
+        "at_least": 5,
+        "into": "astra_elight:ysmeine_3"
+      },
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:ysmeine_3",
+      "name": "Ysmeine, the Last Chorus",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:opening_note",
+              "fleeting": true
+            },
+            {
+              "op": "create",
+              "card": "astra_elight:rising_note",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Opening Note and a Fleeting Rising Note in hand.",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:opening_note",
+      "name": "Opening Note",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              1,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+0.",
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:rising_note",
+      "name": "Rising Note",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              2,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:choir_novice",
+      "name": "Choir Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  1,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "",
+      "rarity": "common",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:cantor_of_the_order",
+      "name": "Cantor of the Order",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 2
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  2,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant an ally +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:chorister_knight",
+      "name": "Chorister Knight",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  3,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Barrier this round.",
+      "rarity": "common",
+      "subtypes": [
+        "templar"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:antiphon",
+      "name": "Antiphon",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              3,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant all allies +1|+0 this round. Draw 1.",
+      "rarity": "rare",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:organ_master",
+      "name": "Organ Master",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 4
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  4,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant all allies +0|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:gloria",
+      "name": "Gloria",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              5,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies +2|+2.",
+      "rarity": "epic",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:crescendo",
+      "name": "Crescendo",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              3,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Add a Verse. Grant all allies +1|+0 this round.",
+      "champion_spell_of": "astra_elight:ysmeine",
+      "rarity": "epic",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:bell_choirboy",
+      "name": "Bell Choirboy",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  1,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "",
+      "rarity": "common",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:psalm_of_steel",
+      "name": "Psalm of Steel",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              2,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round.",
+      "rarity": "common",
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:precentor",
+      "name": "Precentor",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  3,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:vespers",
+      "name": "Vespers",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 4
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              4,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 3
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        }
+      ],
+      "text": "Heal all allies and your Nexus 3.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:cathedral_tenor",
+      "name": "Cathedral Tenor",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 4
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  4,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "",
+      "rarity": "common",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:choir_loft",
+      "name": "Choir Loft",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:rising_note",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Rising Note in hand.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:soaring_seraph",
+      "name": "Soaring Seraph",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "astra_elight:hymn",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "hymn_last"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "verse"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_round",
+              "amount": {
+                "sub": [
+                  {
+                    "round": true
+                  },
+                  {
+                    "counter": "hymn_round"
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_round"
+                  },
+                  "op": "<",
+                  "right": {
+                    "round": true
+                  }
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "hymn_last"
+                  },
+                  "op": "<",
+                  "right": 5
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "hymn_last",
+              "amount": {
+                "sub": [
+                  5,
+                  {
+                    "counter": "hymn_last"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                },
+                {
+                  "type": "counter_at_least",
+                  "counter": "endless_hymn",
+                  "value": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "crescendos",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "verse",
+              "amount": -3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "verse",
+                  "value": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "",
+      "rarity": "epic",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:canticle",
+      "name": "Canticle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "astra_elight:hymn"
+      ],
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "mul": [
+              {
+                "counter": "hymn_last"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": {
+            "mul": [
+              {
+                "counter": "verse"
+              },
+              -1
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_round",
+          "amount": {
+            "sub": [
+              {
+                "round": true
+              },
+              {
+                "counter": "hymn_round"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_round"
+              },
+              "op": "<",
+              "right": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hymn_last"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "hymn_last",
+          "amount": {
+            "sub": [
+              1,
+              {
+                "counter": "hymn_last"
+              }
+            ]
+          }
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "endless_hymn",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "crescendos",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "verse",
+          "amount": -3,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "verse",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1.",
+      "rarity": "common",
+      "support_of": "astra_elight:champ_ysmeine",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:wandering_minstrel",
+      "name": "Wandering Minstrel",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant an ally +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "pilgrim"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:rising_chorus",
+      "name": "Rising Chorus",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant all allies +1|+1 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "sun",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lumen",
+      "name": "Sir Lumen",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "astra_elight:lightwatch"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:unlit_beacon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Play an Unlit Beacon. Level up: You've lit 2 Beacons.",
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 2,
+        "into": "astra_elight:lumen_2"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lumen_2",
+      "name": "Lumen, Watch of the Road",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:lightwatch"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When a Beacon is lit, Rally. Round Start: Grant me Barrier. Level up: You've lit 4 Beacons.",
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 4,
+        "into": "astra_elight:lumen_3"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lumen_3",
+      "name": "Lumen, the Lantern Everlasting",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "astra_elight:lightwatch"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:lantern_bearer"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When a Beacon is lit, Rally and summon a Lantern Bearer. Round Start: Grant me Barrier.",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:unlit_beacon",
+      "name": "Unlit Beacon",
+      "type": "landmark",
+      "cost": 1,
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:lit_beacon"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3: Play a Lit Beacon.",
+      "rarity": "common",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lit_beacon",
+      "name": "Lit Beacon",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an ally, grant it Barrier. Round Start: Heal your Nexus 1.",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lantern_bearer",
+      "name": "Lantern Bearer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "astra_elight:lightwatch"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:beacon_squire",
+      "name": "Beacon Squire",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:unlit_beacon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Play an Unlit Beacon.",
+      "rarity": "common",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:kindle",
+      "name": "Kindle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your Beacons 1. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:night_patrol",
+      "name": "Night Patrol",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "astra_elight:lightwatch"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Barrier this round.",
+      "rarity": "common",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:watchfire_tower",
+      "name": "Watchfire Tower",
+      "type": "landmark",
+      "cost": 4,
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:lit_beacon"
+            },
+            {
+              "op": "summon",
+              "card": "astra_elight:lantern_bearer",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Play a Lit Beacon and summon 2 Lantern Bearers.",
+      "rarity": "rare",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:light_the_way",
+      "name": "Light the Way",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "countdowns_completed",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+1 this round. If you've lit a Beacon, also Barrier.",
+      "rarity": "rare",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:warden_of_the_road",
+      "name": "Warden of the Road",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "astra_elight:lightwatch",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your Beacons 1.",
+      "rarity": "epic",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lantern_oath",
+      "name": "Lantern Oath",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your Beacons 1. Grant an ally Barrier and +1|+1.",
+      "champion_spell_of": "astra_elight:lumen",
+      "rarity": "epic",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:torch_runner",
+      "name": "Torch Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your Beacons 1.",
+      "rarity": "common",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:oil_and_flint",
+      "name": "Oil and Flint",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your Beacons 2.",
+      "rarity": "common",
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:lamplighter",
+      "name": "Lamplighter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a Beacon is lit, draw 1 (once a round).",
+      "rarity": "rare",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:shieldbearer_of_dawn",
+      "name": "Shieldbearer of Dawn",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "barrier"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:waystation",
+      "name": "Waystation",
+      "type": "landmark",
+      "cost": 1,
+      "countdown": 1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:lit_beacon"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 1: Play a Lit Beacon.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:beacon_keeper",
+      "name": "Beacon Keeper",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "astra_elight:lightwatch"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:unlit_beacon"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Play an Unlit Beacon.",
+      "rarity": "rare",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:shield_of_dawn",
+      "name": "Shield of Dawn",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant all allies Barrier this round.",
+      "rarity": "rare",
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:knight_of_the_long_road",
+      "name": "Knight of the Long Road",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your Beacons 2.",
+      "rarity": "epic",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "astra_elight:champ_lumen",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:roadside_guard",
+      "name": "Roadside Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Barrier this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    },
+    {
+      "id": "astra_elight:shrine_lamp",
+      "name": "Shrine Lamp",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 1 and grant your weakest ally +0|+1.",
+      "general": true,
+      "rarity": "common",
+      "art": {
+        "motif": "lantern",
+        "hue": 48
+      }
+    }
+  ]
+}

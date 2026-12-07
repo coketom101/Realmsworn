@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_elight:relic_bronze_clapper",
+      "name": "Bronze Clapper",
+      "rarity": "epic",
+      "text": "Odile only. When a Hallowed ally dies, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_odile"
+    },
+    {
+      "id": "astra_elight:relic_anvil_of_the_saints",
+      "name": "Anvil of the Saints",
+      "rarity": "epic",
+      "text": "Benedikt only. When you equip an ally, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_benedikt"
+    },
+    {
+      "id": "astra_elight:relic_golden_tuning_fork",
+      "name": "Golden Tuning Fork",
+      "rarity": "epic",
+      "text": "Ysmeine, only. Round Start: Create a Fleeting Canticle in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:canticle",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_ysmeine"
+    },
+    {
+      "id": "astra_elight:relic_everburning_wick",
+      "name": "Everburning Wick",
+      "rarity": "epic",
+      "text": "Lumen, only. When a Beacon is lit, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_lumen"
+    }
+  ]
+}

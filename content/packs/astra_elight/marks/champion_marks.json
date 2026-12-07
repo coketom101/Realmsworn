@@ -74,6 +74,54 @@
    "text": "He held the banner until morning."
   },
   {
+   "id": "astra_elight:mark_odile",
+   "name": "Mark of the Belfry",
+   "champion": "astra_elight:champ_odile",
+   "power": "astra_elight:power_mark_odile",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The bell remembers every name."
+  },
+  {
+   "id": "astra_elight:mark_benedikt",
+   "name": "Mark of the Lightforge",
+   "champion": "astra_elight:champ_benedikt",
+   "power": "astra_elight:power_mark_benedikt",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Good iron remembers the hand that held it."
+  },
+  {
+   "id": "astra_elight:mark_ysmeine",
+   "name": "Mark of the Choir",
+   "champion": "astra_elight:champ_ysmeine",
+   "power": "astra_elight:power_mark_ysmeine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One voice is a prayer. A hundred is a hymn."
+  },
+  {
+   "id": "astra_elight:mark_lumen",
+   "name": "Mark of the Lantern Road",
+   "champion": "astra_elight:champ_lumen",
+   "power": "astra_elight:power_mark_lumen",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Walk the road at night, and walk it lit."
+  },
+  {
    "id": "astra_elight:mark_elight_aurelian_6",
    "name": "Mark of the Dawn Tribunal",
    "champion": "astra_elight:champ_elight_aurelian",
@@ -144,6 +192,54 @@
     "gemstones": 150
    },
    "text": "With his back to the wall, the wall moves forward."
+  },
+  {
+   "id": "astra_elight:mark_odile_6",
+   "name": "Mark of the Dawn Bell",
+   "champion": "astra_elight:champ_odile",
+   "power": "astra_elight:power_mark_odile_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the great bell rings, the dead stand guard."
+  },
+  {
+   "id": "astra_elight:mark_benedikt_6",
+   "name": "Mark of the Abbot",
+   "champion": "astra_elight:champ_benedikt",
+   "power": "astra_elight:power_mark_benedikt_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "No blade of the order is ever laid in a grave."
+  },
+  {
+   "id": "astra_elight:mark_ysmeine_6",
+   "name": "Mark of the Last Chorus",
+   "champion": "astra_elight:champ_ysmeine",
+   "power": "astra_elight:power_mark_ysmeine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The final note is held until the walls fall."
+  },
+  {
+   "id": "astra_elight:mark_lumen_6",
+   "name": "Mark of the Everlasting Lantern",
+   "champion": "astra_elight:champ_lumen",
+   "power": "astra_elight:power_mark_lumen_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The last lantern is never put out."
   }
  ]
 }

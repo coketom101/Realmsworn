@@ -162,6 +162,137 @@
    ]
   },
   {
+   "id": "astra_torment:power_mark_vexis",
+   "name": "Mark of the Gaoler",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Tormentor, deal 1 to each Shackled enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "with_keyword": "astra_torment:shackle"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "tormentor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_hollowmaw",
+   "name": "Mark of the Bone Chapel",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Last Breath dies, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "last_breath"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_seratha",
+   "name": "Mark of the Sickhouse",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally that costs 2 or less, give a random enemy Contagion.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "astra_torment:contagion",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "contagion",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": "<=",
+       "right": 2
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_dreadmaw",
+   "name": "Mark of the Night Kennels",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with 5 or more Power, grant it Terror.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "astra_torment:terror",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "astra_torment:power_mark_torment_king_6",
    "name": "Mark of the Iron Maiden",
    "rarity": "legendary",
@@ -320,6 +451,133 @@
          "duration": "permanent"
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_vexis_6",
+   "name": "Mark of the Oubliette",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Shackle the strongest enemy and the strongest enemy follower.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "astra_torment:shackle",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "shackled",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy_follower",
+       "keyword": "cant_block",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy_follower",
+       "keyword": "astra_torment:shackle",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "shackled",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_hollowmaw_6",
+   "name": "Mark of the Opened Altar",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Revive your two most recently dead allies as Ephemeral.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 2,
+       "ephemeral": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_seratha_6",
+   "name": "Mark of the Pale Mother",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Deal 1 to each enemy with Contagion and heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "with_keyword": "astra_torment:contagion"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_dreadmaw_6",
+   "name": "Mark of the Devourer",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally strikes the enemy Nexus, grant it +2|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "astra_torment:starter_vexis",
+      "name": "Chain Warden (starter)",
+      "champion": "astra_torment:vexis",
+      "format": "starter",
+      "cards": {
+        "astra_torment:vexis": 2,
+        "astra_torment:tighten_the_chains": 2,
+        "astra_torment:chain_gaoler": 2,
+        "astra_torment:manacle_hound": 2,
+        "astra_torment:rusted_fetters": 2,
+        "astra_torment:dungeon_inquisitor": 2,
+        "astra_torment:drag_below": 2,
+        "astra_torment:iron_oubliette": 2,
+        "astra_torment:turnkey": 2,
+        "astra_torment:heavy_irons": 2
+      }
+    },
+    {
+      "id": "astra_torment:starter_hollowmaw",
+      "name": "Offering Priest (starter)",
+      "champion": "astra_torment:hollowmaw",
+      "format": "starter",
+      "cards": {
+        "astra_torment:hollowmaw": 2,
+        "astra_torment:unholy_communion": 2,
+        "astra_torment:lamb_of_the_altar": 2,
+        "astra_torment:votive_bearer": 2,
+        "astra_torment:blood_offering": 2,
+        "astra_torment:rite_of_exchange": 2,
+        "astra_torment:altar_butcher": 2,
+        "astra_torment:hungering_altar": 2,
+        "astra_torment:ashen_novice": 2,
+        "astra_torment:martyr_of_the_maw": 2
+      }
+    },
+    {
+      "id": "astra_torment:starter_seratha",
+      "name": "Plague Mother (starter)",
+      "champion": "astra_torment:seratha",
+      "format": "starter",
+      "cards": {
+        "astra_torment:seratha": 2,
+        "astra_torment:plague_bloom": 2,
+        "astra_torment:rat_herald": 2,
+        "astra_torment:fever_nurse": 2,
+        "astra_torment:pox_censer": 2,
+        "astra_torment:miasma": 2,
+        "astra_torment:blight_brood": 2,
+        "astra_torment:carrion_priest": 2,
+        "astra_torment:fever_leech": 2,
+        "astra_torment:bad_air": 2
+      }
+    },
+    {
+      "id": "astra_torment:starter_dreadmaw",
+      "name": "Nightmare Beast (starter)",
+      "champion": "astra_torment:dreadmaw",
+      "format": "starter",
+      "cards": {
+        "astra_torment:dreadmaw": 2,
+        "astra_torment:nightmare_roar": 2,
+        "astra_torment:shadow_jackal": 2,
+        "astra_torment:nightmare_stalker": 2,
+        "astra_torment:dread_packleader": 2,
+        "astra_torment:feast_of_fear": 2,
+        "astra_torment:bad_dream": 2,
+        "astra_torment:mire_horror": 2,
+        "astra_torment:whimpering_cur": 2,
+        "astra_torment:night_mare": 2
+      }
+    }
+  ]
+}

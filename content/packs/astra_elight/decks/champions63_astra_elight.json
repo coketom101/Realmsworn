@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "astra_elight:starter_odile",
+      "name": "Bellwarden (starter)",
+      "champion": "astra_elight:odile",
+      "format": "starter",
+      "cards": {
+        "astra_elight:odile": 2,
+        "astra_elight:toll_the_great_bell": 2,
+        "astra_elight:bell_novice": 2,
+        "astra_elight:vigil_templar": 2,
+        "astra_elight:last_rites": 2,
+        "astra_elight:knight_of_the_knell": 2,
+        "astra_elight:death_knell": 2,
+        "astra_elight:bell_choir_martyr": 2,
+        "astra_elight:candle_bearer": 2,
+        "astra_elight:ring_for_the_fallen": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_benedikt",
+      "name": "Lightforger (starter)",
+      "champion": "astra_elight:benedikt",
+      "format": "starter",
+      "cards": {
+        "astra_elight:benedikt": 2,
+        "astra_elight:hand_down_the_relic": 2,
+        "astra_elight:lightforged_mace": 2,
+        "astra_elight:reliquary_shield": 2,
+        "astra_elight:forge_novice": 2,
+        "astra_elight:lightforge_templar": 2,
+        "astra_elight:blessing_of_the_anvil": 2,
+        "astra_elight:saints_hammer": 2,
+        "astra_elight:abbey_squire": 2,
+        "astra_elight:temper_the_blade": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_ysmeine",
+      "name": "Choir-Mistress (starter)",
+      "champion": "astra_elight:ysmeine",
+      "format": "starter",
+      "cards": {
+        "astra_elight:ysmeine": 2,
+        "astra_elight:crescendo": 2,
+        "astra_elight:choir_novice": 2,
+        "astra_elight:cantor_of_the_order": 2,
+        "astra_elight:chorister_knight": 2,
+        "astra_elight:antiphon": 2,
+        "astra_elight:organ_master": 2,
+        "astra_elight:rising_note": 2,
+        "astra_elight:canticle": 2,
+        "astra_elight:psalm_of_steel": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_lumen",
+      "name": "Lantern Knight (starter)",
+      "champion": "astra_elight:lumen",
+      "format": "starter",
+      "cards": {
+        "astra_elight:lumen": 2,
+        "astra_elight:lantern_oath": 2,
+        "astra_elight:unlit_beacon": 2,
+        "astra_elight:lantern_bearer": 2,
+        "astra_elight:beacon_squire": 2,
+        "astra_elight:kindle": 2,
+        "astra_elight:night_patrol": 2,
+        "astra_elight:light_the_way": 2,
+        "astra_elight:torch_runner": 2,
+        "astra_elight:shieldbearer_of_dawn": 2
+      }
+    }
+  ]
+}

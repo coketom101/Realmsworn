@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "astra_elight:bellsong",
+      "name": "Bellsong",
+      "text": "When a Hallowed ally dies, the bell tolls: grant all allies +0|+1. Draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "tolls",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hallowed"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "holy"
+    },
+    {
+      "id": "astra_elight:reliquary",
+      "name": "Reliquary",
+      "text": "When I die, my equipment passes to your strongest ally, and that ally gets +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "pass_equipment",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.4,
+      "board_fx": "holy"
+    },
+    {
+      "id": "astra_elight:hymn",
+      "name": "Hymn",
+      "text": "When played: If I cost more than the last Hymn card you played this round, add a Verse. Every 3 Verses in a round sing a Crescendo: grant all allies +1|+1.",
+      "ai_value": 0.3,
+      "board_fx": "holy"
+    },
+    {
+      "id": "astra_elight:lightwatch",
+      "name": "Lightwatch",
+      "text": "Round Start: Advance your Beacons 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.4,
+      "board_fx": "holy"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_torment:relic_black_iron_keyring",
+      "name": "Black Iron Keyring",
+      "rarity": "epic",
+      "text": "Vexis only. When one of your champions attacks, Shackle the weakest enemy follower.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy_follower",
+              "keyword": "cant_block",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy_follower",
+              "keyword": "astra_torment:shackle",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shackled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_vexis"
+    },
+    {
+      "id": "astra_torment:relic_censer_of_ash",
+      "name": "Censer of Ash",
+      "rarity": "epic",
+      "text": "Hollowmaw, only. When an ally dies, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_hollowmaw"
+    },
+    {
+      "id": "astra_torment:relic_flask_of_first_fever",
+      "name": "Flask of First Fever",
+      "rarity": "epic",
+      "text": "Seratha, only. When an enemy with Contagion dies, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:contagion"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_seratha"
+    },
+    {
+      "id": "astra_torment:relic_collar_of_bad_dreams",
+      "name": "Collar of Bad Dreams",
+      "rarity": "epic",
+      "text": "Dreadmaw only. Round Start: Grant your champions +1|+0 and your strongest ally Terror this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "astra_torment:terror",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_dreadmaw"
+    }
+  ]
+}

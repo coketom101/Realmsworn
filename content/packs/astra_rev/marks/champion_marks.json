@@ -74,6 +74,54 @@
    "text": "Only what endures is still there when she has passed."
   },
   {
+   "id": "astra_rev:mark_unburdened",
+   "name": "Mark of the Open Hand",
+   "champion": "astra_rev:champ_unburdened",
+   "power": "astra_rev:power_mark_unburdened",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What you let go of cannot be taken."
+  },
+  {
+   "id": "astra_rev:mark_null",
+   "name": "Mark of the Space Between",
+   "champion": "astra_rev:champ_null",
+   "power": "astra_rev:power_mark_null",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Look long enough, and the stars go out."
+  },
+  {
+   "id": "astra_rev:mark_orvanne",
+   "name": "Mark of the Hall of Echoes",
+   "champion": "astra_rev:champ_orvanne",
+   "power": "astra_rev:power_mark_orvanne",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every footstep in the hall is answered."
+  },
+  {
+   "id": "astra_rev:mark_kethra",
+   "name": "Mark of the Last Weighing",
+   "champion": "astra_rev:champ_kethra",
+   "power": "astra_rev:power_mark_kethra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Weigh yourself first. Then weigh the rest."
+  },
+  {
    "id": "astra_rev:mark_rev_eternus_6",
    "name": "Mark of the Final Seal",
    "champion": "astra_rev:champ_rev_eternus",
@@ -144,6 +192,54 @@
     "gemstones": 150
    },
    "text": "Everything ends. He just helps it along."
+  },
+  {
+   "id": "astra_rev:mark_unburdened_6",
+   "name": "Mark of the Weightless Stair",
+   "champion": "astra_rev:champ_unburdened",
+   "power": "astra_rev:power_mark_unburdened_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "At the top of the stair there is nothing left to carry."
+  },
+  {
+   "id": "astra_rev:mark_null_6",
+   "name": "Mark of the Unmaker",
+   "champion": "astra_rev:champ_null",
+   "power": "astra_rev:power_mark_null_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It was never here. You only thought it was."
+  },
+  {
+   "id": "astra_rev:mark_orvanne_6",
+   "name": "Mark of the Last Echo",
+   "champion": "astra_rev:champ_orvanne",
+   "power": "astra_rev:power_mark_orvanne_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The world ended. The echo did not."
+  },
+  {
+   "id": "astra_rev:mark_kethra_6",
+   "name": "Mark of the Final Scale",
+   "champion": "astra_rev:champ_kethra",
+   "power": "astra_rev:power_mark_kethra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "In the end, everything is equal."
   }
  ]
 }

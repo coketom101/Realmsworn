@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "astra_torment:shackle",
+      "name": "Shackle",
+      "text": "I can't block. When I take damage, my Nexus takes the same.",
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ]
+        }
+      ],
+      "ai_value": -1.2,
+      "board_fx": "chains",
+      "harmful": true
+    },
+    {
+      "id": "astra_torment:offering",
+      "name": "Offering",
+      "text": "To play me, you Offer one of your allies: it dies, and my effect grows from it.",
+      "ai_value": 0.3,
+      "board_fx": "bloodglow"
+    },
+    {
+      "id": "astra_torment:contagion",
+      "name": "Contagion",
+      "text": "Round Start: I take 1, and the units beside me catch Contagion.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "neighbours",
+              "keyword": "astra_torment:contagion",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "contagion",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "ai_value": -1.0,
+      "board_fx": "bloodglow",
+      "harmful": true
+    },
+    {
+      "id": "astra_torment:terror",
+      "name": "Terror",
+      "text": "When I attack: Enemies with less Power than me can't block this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round",
+              "max_power": {
+                "sub": [
+                  {
+                    "stat": "power",
+                    "of": "self"
+                  },
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "shadow"
+    }
+  ]
+}

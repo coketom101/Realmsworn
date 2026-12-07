@@ -36,6 +36,57 @@
       ]
     },
     {
+      "id": "hellbreak:sig_cressida",
+      "name": "Violet Vial",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_cressida",
+      "archetype": "star_signature",
+      "text": "+1|+1, Regeneration and Lifesteal.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "regeneration",
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_gorrow",
+      "name": "Headlight Eye",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_gorrow",
+      "archetype": "star_signature",
+      "text": "+2|+3, Overwhelm and Tough.",
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "overwhelm",
+        "tough"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_harrow",
+      "name": "Scarred Eye",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_harrow",
+      "archetype": "star_signature",
+      "text": "+2|+1, Challenger and Overwhelm.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "challenger",
+        "overwhelm"
+      ]
+    },
+    {
       "id": "hellbreak:sig_rhea",
       "name": "Mirrored Shades",
       "rarity": "legendary",
@@ -81,6 +132,39 @@
       "power": 2,
       "keywords": [
         "double_attack"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_vaultmaw",
+      "name": "Gold Tooth",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_vaultmaw",
+      "archetype": "star_signature",
+      "text": "+0|+3, SpellShield and Tough.",
+      "health": 3,
+      "keywords": [
+        "spellshield",
+        "tough"
+      ]
+    },
+    {
+      "id": "hellbreak:sig_velvetine",
+      "name": "Red Lipstick",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "hellbreak:champ_velvetine",
+      "archetype": "star_signature",
+      "text": "+1|+2, Elusive and Lifesteal.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "elusive",
+        "lifesteal"
       ]
     }
   ]

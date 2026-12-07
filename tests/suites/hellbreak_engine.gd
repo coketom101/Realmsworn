@@ -108,3 +108,12 @@ func test_ally_equipped_carries_the_equipment():
 	check(int(g.players[0]["counters"].get("sabres", 0)) == 1, "event_card is the equipment just put on")
 	g.db.powers.erase("t_equip")
 	completed = true
+
+func test_stat_equipped_value():
+	var g = _game()
+	var me = runner.put(g, 0, "base:recruit")
+	var v = {"stat": "equipped", "of": "self"}
+	check(Effects.value(g, v, {"player": 0, "source": me["uid"]}) == 0, "bare unit reads 0")
+	g.equip(me, "base:iron_edge")
+	check(Effects.value(g, v, {"player": 0, "source": me["uid"]}) == 1, "equipped unit reads 1")
+	completed = true

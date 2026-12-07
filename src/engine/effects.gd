@@ -11,7 +11,7 @@ const MAX_DEPTH = 8
 #   5 | {"counter": name, "scope": "game"|"adventure"} | {"count": what} | {"stat": "power"|"health", "of": target}
 #   {"round": true} | {"nexus": "own"|"enemy"} | {"random": [min, max]}
 #   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
-#   {"stat": "cost", "of": target} (a unit's card cost) | {"event_cost": true} (cost of the event card)
+#   {"stat": "cost", "of": target} (a unit's card cost) | {"stat": "equipped", "of": target} (1 if it carries equipment) | {"event_cost": true} (cost of the event card)
 #   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
 #   {"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
 #   {"region_count": region name, "in": "board"|"hand"|"deck"|"dead"} (your cards that print that region)
@@ -55,6 +55,8 @@ static func value(c, v, ctx, depth = 0) -> int:
 			return 0
 		if v["stat"] == "cost":
 			return int(c.card(u["card"]).get("cost", 0))
+		if v["stat"] == "equipped":
+			return 1 if u["equip"] != "" else 0
 		return c.power_of(u) if v["stat"] == "power" else max(0, c.health_of(u))
 	if v.has("round"):
 		return c.round_num

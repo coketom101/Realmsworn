@@ -367,4 +367,5 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
   round). The equipment it replaces goes back to your hand; each replacement counts `equip_swaps`. The new
   equipment's `on_equip` abilities and `ally_equipped` fire as for a normal play.
 - `on_equip` and `ally_equipped` now carry `event_card` = the equipment, so `event_card_subtype` can tell guns from
-  blades. Tests: tests/suites/hellbreak_engine.gd.
+  blades. Value `{"stat": "equipped", "of": target}` is 1 when that unit carries equipment, else 0.
+  Tests: tests/suites/hellbreak_engine.gd.

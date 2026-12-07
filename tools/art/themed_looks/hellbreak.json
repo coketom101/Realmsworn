@@ -49,6 +49,51 @@
         "rhea_2": "one single scene: the warrior pulling off her sunglasses, eyes blazing white, lightning wrapping her arms and greatsword",
         "rhea_3": "one single scene: a storm demon woman with violet hair crackling, wings of storm cloud, a halo of spinning knives, a greatsword split with lightning"
       }
+    },
+    "vaultmaw": {
+      "look": "a tall demon in an immaculate black three-piece suit, his head a swirling cloud of black smoke with a grinning gold-toothed mouth, a gold pocket-watch chain and a black ledger, a marble bank vault lit by gold",
+      "own_looks": true,
+      "forms": {
+        "vaultmaw": "one single scene: a tall demon in an immaculate black three-piece suit whose head is a swirling cloud of black smoke with a grinning gold-toothed mouth, a gold pocket-watch chain and a ledger in one hand",
+        "vaultmaw_2": "one single scene: the smoke-headed demon grown huge, his suit splitting over a body of stacked gold coins, contracts swirling around him like a storm",
+        "vaultmaw_3": "one single scene: a colossal demon of gold and smoke seated on a throne of bank vaults over the city, a crown of floating coins"
+      }
+    },
+    "cressida": {
+      "look": "an elegant scientist woman with dark hair in a sharp bob with one white streak, a white lab coat over a dark green dress, a glowing violet syringe, a dark high-tech laboratory with glass tanks of violet blood",
+      "own_looks": true,
+      "forms": {
+        "cressida": "one single scene: an elegant scientist woman with dark hair in a sharp bob with one white streak, a white lab coat over a dark green dress, a glowing violet syringe in her hand",
+        "cressida_2": "one single scene: the scientist half-turned demon: violet veins glowing under her skin, extra clawed arms holding syringes unfolding from her back, lab coat torn",
+        "cressida_3": "one single scene: a six-armed demon queen of glass and violet blood with a crown of syringes, floating in a shattered lab"
+      }
+    },
+    "harrow": {
+      "look": "a weathered old hunter with a grey beard and long grey hair, a long brown oilskin coat, a revolver and a wood-axe, a scar across one eye, an overgrown city park at night",
+      "own_looks": true,
+      "forms": {
+        "harrow": "one single scene: a weathered old hunter with a grey beard and long grey hair, a long brown oilskin coat, a revolver and a wood-axe, a scar across one eye",
+        "harrow_2": "one single scene: the old hunter half-turned demon: bone antlers bursting from his head, bark growing over one arm, eyes glowing green",
+        "harrow_3": "one single scene: a towering faceless forest demon with a stag skull for a head, huge antlers hung with trophies, a ragged coat of moss and a great axe"
+      }
+    },
+    "velvetine": {
+      "look": "a glamorous nightclub singer with long wavy crimson hair, a red velvet off-shoulder gown and long black gloves, an old-fashioned microphone, a smoky red-lit nightclub stage",
+      "own_looks": true,
+      "forms": {
+        "velvetine": "one single scene: a glamorous nightclub singer with long wavy crimson hair, a red velvet off-shoulder gown and long black gloves, an old-fashioned microphone, red smoke and moths swirling around her",
+        "velvetine_2": "one single scene: the singer half-turned demon: wings of red smoke and moth wings, wax dripping from her gloves like candles, glowing red eyes",
+        "velvetine_3": "one single scene: a demon queen of red smoke and candle wax with a crown of candles and moth wings filling the whole club"
+      }
+    },
+    "gorrow": {
+      "look": "a huge demon centipede made of a rusted subway train, carriage segments for a body, a single glaring headlight eye and a jaw of twisted rails, a flooded subway tunnel at night",
+      "own_looks": true,
+      "forms": {
+        "gorrow": "one single scene: a huge demon centipede made of a rusted subway train, carriage segments for a body, a single glaring headlight eye and a jaw of twisted rails, crawling out of a tunnel",
+        "gorrow_2": "one single scene: the train-centipede longer and burning, sparks flying from its legs, carriage windows glowing with hellfire",
+        "gorrow_3": "one single scene: a colossal train-centipede coiled around a whole subway station, a giant fanged maw of rails and a ring of headlights"
+      }
     }
   },
   "cards": {
@@ -143,14 +188,112 @@
     "hunting_rifle": "a bolt-action hunting rifle with a long scope and demon-bone stock",
     "rooftop_gunner": "a hunter crouched on a rooftop ledge with a rifle in the rain",
     "bolas_of_static": "a pair of weighted bolas linked by a crackling cord",
-    "throw_and_catch": "a knife spinning away and back into a waiting hand"
+    "throw_and_catch": "a knife spinning away and back into a waiting hand",
+    "loan_shark_imp": "a small grinning imp in a loud suit counting cash with sharp claws",
+    "debt_collector": "a hulking demon with a brass knuckled fist and a clipboard, knocking on a door",
+    "fine_print": "a contract with tiny glowing gold words crawling off the page",
+    "foreclosure": "a demon's house folding shut like a ledger with the demon inside",
+    "gilded_contract": "a huge gold-framed contract hanging in a marble hall, signatures glowing",
+    "vault_guardian": "a demon of riveted steel shaped like a walking bank vault door",
+    "soul_ledger": "an open black ledger with souls trapped between its pages",
+    "call_in_the_debt": "a smoke-headed demon snapping his fingers as every debtor in the room drops to their knees",
+    "coin_eyed_clerk": "a thin demon clerk with gold coins for eyes behind a teller's window",
+    "late_fee": "a red stamp reading nothing but a skull, slammed onto a bill",
+    "smoke_accountant": "a demon of grey smoke in half-moon glasses tapping an abacus",
+    "penny_wraith": "a tiny ghost made of tarnished copper pennies",
+    "repossess": "smoke hands dragging a demon across the floor into a gold vault",
+    "collateral": "a demon holding a glowing gold deed as a shield",
+    "ledger_golem": "a golem of stacked leather ledgers bound with gold chains",
+    "compound_interest": "gold numbers doubling and doubling in the air over a terrified crowd",
+    "test_subject": "a young man in a hospital gown with glowing violet veins",
+    "lab_orderly": "a big orderly in scrubs pushing a cart of glowing vials",
+    "syringe_volley": "three violet syringes flying across a lab",
+    "containment_breach": "alarm lights flashing as glass tanks crack open and glowing figures step out",
+    "failed_experiment": "a hulking mismatched demon stitched together in a lab, oozing violet",
+    "bloodwork_lab": "a white laboratory with rows of glowing violet blood bags",
+    "hybrid_brute": "a huge man half-turned to demon, horns breaking through a security uniform",
+    "overdose": "a scientist driving a huge glowing syringe into a demon's chest",
+    "night_nurse": "a calm nurse in a dark uniform with a lantern and glowing vials",
+    "booster_shot": "a small glowing syringe on a steel tray",
+    "volunteer": "a broke student signing a consent form under a flickering lamp",
+    "lab_chimera": "a chimera of three demon animals stitched into one, glowing tubes in its back",
+    "stabilise": "a scientist's gloved hands pressing a glowing patch onto a demon's wound",
+    "blood_courier": "a motorbike courier with a cooler box of glowing blood bags",
+    "trial_results": "a clipboard of charts beside a cage that has burst open",
+    "apex_specimen": "a towering perfect demon in a shattered glass tank, violet blood dripping",
+    "hunting_stag": "a black stag with burning green eyes and thorned antlers",
+    "bloodhound": "a gaunt demon hound with its nose to the wet pavement",
+    "bone_arrow": "a carved bone arrow trailing green fire",
+    "old_snare": "a rusted wire snare tightening around a demon's leg",
+    "taxidermist": "a hunched demon stitching a stuffed demon head onto a plaque",
+    "trap_line": "a line of rusted bear traps across a park path at night",
+    "thorn_stalker": "a lean demon of thorns and bark crouched on a park statue",
+    "trophy_wall": "a lodge wall covered in mounted demon heads and antlers",
+    "call_the_hunt": "an old hunter blowing a bone horn as green-eyed beasts pour out of the trees",
+    "park_ranger": "a park ranger with moss growing over her uniform and a rifle",
+    "tracking": "muddy demon tracks lit by a torch",
+    "crow_caller": "a ragged demon with crows on its arms in a dead tree",
+    "skinning_knife": "an old hunter stitching a wound by lantern light, trophies on the wall",
+    "antler_brute": "a huge bark-skinned demon with antlers like a dead tree",
+    "drive_the_herd": "black stags charging out of the dark between parked cars",
+    "lodge_keeper": "an old woman with a shotgun by a lodge fireplace full of trophies",
+    "last_stand_of_the_prey": "an antlered demon running down a fleeing creature in the rain",
+    "velvet_moth": "a large crimson moth with velvet wings and glowing red eyes",
+    "coat_check_girl": "a smiling demon girl behind a coat check counter full of moths",
+    "last_song": "a red spotlight on a singer as a demon walks toward her, dazed",
+    "wax_bouncer": "a hulking bouncer made of half-melted red wax",
+    "red_smoke_machine": "a brass smoke machine on a club stage pouring out red smoke",
+    "one_more_song": "a singer raising a gloved hand as the crowd sways",
+    "dance_floor_fiend": "a demon dancing alone under a disco ball full of moths",
+    "chandelier_drop": "a huge candle chandelier crashing down onto a demon",
+    "velvet_kiss": "a red lipstick kiss glowing on a demon's cheek as red smoke pulls it away",
+    "cigarette_girl": "a smiling demon with a tray of glowing red sweets",
+    "dim_the_lights": "a club going dark except for red eyes",
+    "moth_keeper": "a pale demon with a lantern full of crimson moths",
+    "call_and_response": "a crowd of demons singing along, eyes glazed red",
+    "velvet_rope_guard": "a demon bouncer behind a red velvet rope",
+    "swarm_of_moths": "a cloud of crimson moths bursting out of a club door into the rain",
+    "torch_singer": "a sad demon singer in a sequinned dress at a piano",
+    "encore_please": "a demon crowd on its feet clapping, moths rising like confetti",
+    "rusted_carriage": "a single rusted subway carriage on stubby demon legs",
+    "passenger_fiend": "a grey demon commuter with a newspaper melting into a train seat",
+    "freight_car": "a heavy steel freight wagon with claws for wheels",
+    "third_rail": "a blue spark arcing from a subway rail into a demon",
+    "signal_box": "an old brick signal box on a dark railway with one red light glowing",
+    "track_worker": "a tired demon track worker in an orange vest with a lantern",
+    "full_steam": "a train's headlight blazing as it bursts out of a tunnel",
+    "tunnel_crawler": "a demon with a train's bogie for legs scuttling down a tunnel wall",
+    "mind_the_gap": "a subway platform edge glowing as the gap fills with hungry rusted carriages",
+    "ticket_inspector": "a demon ticket inspector with a hole punch and a lantern",
+    "coupling": "two subway carriages clanking together in a shower of sparks",
+    "dining_car": "an old dining carriage with tables set for ghosts",
+    "night_bus_fiend": "a double-decker bus demon with headlight eyes",
+    "rush_hour": "a flood of rusted carriages pouring out of a tunnel",
+    "conductor": "a faceless conductor in a peaked cap with a lantern",
+    "emergency_brake": "a red emergency brake handle pulled down in sparks",
+    "sleeper_car": "a long sleeper carriage with glowing eyes in every bunk",
+    "gold_teeth_imp": "a grinning imp with a mouth full of gold teeth",
+    "ious": "a crumpled IOU note glowing gold",
+    "glowing_volunteer": "a runner with violet glowing veins sprinting through traffic",
+    "adrenaline": "a cracked adrenaline pen leaking violet light",
+    "trapper": "a trapper in waders setting a snare in a sewer tunnel",
+    "mark_the_prey": "a smear of green paint on a demon's back",
+    "club_moth": "a swirl of crimson moths around a neon club sign",
+    "spotlight": "a red spotlight pinning a demon in place on stage",
+    "rail_rat": "a rat-like demon riding a sparking rail",
+    "signal_failure": "a broken red signal light flickering over a dark tunnel"
   },
   "relics": {
     "relic_lucky_bottle_cap": "a bent bottle cap on a leather cord with a tiny glowing demon eye in its centre",
     "relic_silver_hourglass": "a small silver hourglass whose sand flows upward, glowing gold",
     "relic_grease_stained_toolbelt": "a grease-stained leather toolbelt full of glowing robot parts",
     "relic_cast_iron_bullet_mould": "a cast-iron bullet mould glowing red-hot, a fresh round inside",
-    "relic_copper_lightning_rod": "a short copper lightning rod crackling with violet sparks"
+    "relic_copper_lightning_rod": "a short copper lightning rod crackling with violet sparks",
+    "relic_bottomless_coin_purse": "a black velvet coin purse with gold coins spilling out that never empties",
+    "relic_unmarked_blood_bag": "a plain hospital blood bag glowing violet with no label",
+    "relic_antler_charm": "a small charm of carved antler and twine with a green glowing bead",
+    "relic_cracked_gramophone": "a cracked brass gramophone horn spilling red smoke and moths",
+    "relic_punched_ticket": "a punched paper subway ticket glowing at the holes"
   },
   "powers": {}
 }

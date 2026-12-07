@@ -149,6 +149,143 @@
    ]
   },
   {
+   "id": "hellbreak:power_mark_vaultmaw",
+   "name": "Mark of the Gold Tooth",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Give the weakest enemy 1 Debt.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_enemy",
+       "keyword": "hellbreak:debt",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_cressida",
+   "name": "Mark of the Needle",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally with Infused, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "hellbreak:infused"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_harrow",
+   "name": "Mark of the Hunter",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Make the strongest enemy Quarry (first round only).",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:quarry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_velvetine",
+   "name": "Mark of the Kiss",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you borrow a unit, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_gorrow",
+   "name": "Mark of the Rails",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Summon a Rusted Carriage (first round only).",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "hellbreak:rusted_carriage"
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ]
+  },
+  {
    "id": "hellbreak:power_mark_sol_6",
    "name": "Mark of the Hellbloom",
    "rarity": "legendary",
@@ -282,6 +419,138 @@
       {
        "type": "event_unit_has_keyword",
        "keyword": "hellbreak:pinned"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_vaultmaw_6",
+   "name": "Mark of the Vault",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy with Debt dies, gain 1 more Soul.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "souls",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_stacks",
+       "keyword": "hellbreak:debt",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_cressida_6",
+   "name": "Mark of the Bloodline",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an Infused ally dies, give your strongest ally 1 Infused.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "hellbreak:infused",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "infusions",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "hellbreak:infused"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_harrow_6",
+   "name": "Mark of the Antlers",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Quarry dies, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "hellbreak:quarry"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_velvetine_6",
+   "name": "Mark of the Red Smoke",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Grant your Elusive allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "elusive"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_mark_gorrow_6",
+   "name": "Mark of the Last Train",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Graft, grant your other allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }

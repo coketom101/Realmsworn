@@ -1678,8 +1678,8 @@ func _value(v, depth):
 			if not Vocab.COUNTS.has(v["count"]):
 				_err("unknown count " + str(v["count"]))
 		"stat":
-			if not v["stat"] in ["power", "health", "cost"]:
-				_err("stat must be power, health or cost")
+			if not v["stat"] in ["power", "health", "cost", "equipped"]:
+				_err("stat must be power, health, cost or equipped")
 		"stacks":
 			if not _is_keyword(v["stacks"], _extra):
 				_err("unknown keyword " + str(v["stacks"]))

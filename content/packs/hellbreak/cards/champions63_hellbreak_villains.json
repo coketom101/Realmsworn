@@ -1,0 +1,3776 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "hellbreak:vaultmaw",
+      "name": "Vaultmaw, the Debt Emperor",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give every enemy 1 Debt. Level up: You have 4 Souls.",
+      "level_up": {
+        "counter": "souls",
+        "at_least": 4,
+        "into": "hellbreak:vaultmaw_2"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:vaultmaw_2",
+      "name": "Vaultmaw, Interest Compounding",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give every enemy 1 Debt. Level up: You have 10 Souls.",
+      "level_up": {
+        "counter": "souls",
+        "at_least": 10,
+        "into": "hellbreak:vaultmaw_3"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:vaultmaw_3",
+      "name": "Vaultmaw, Lord of the Ledger",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give every enemy 2 Debt. When an enemy dies, grant me +1|+1.",
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:loan_shark_imp",
+      "name": "Loan Shark Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Debt.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:debt_collector",
+      "name": "Bailiff Fiend",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "hellbreak:debt",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy with Debt dies, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:fine_print",
+      "name": "Small Print Clause",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:debt",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy 2 Debt. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:foreclosure",
+      "name": "Foreclosure",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              2,
+              {
+                "stacks": "hellbreak:debt",
+                "of": "chosen"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 2 plus its Debt to an enemy.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:gilded_contract",
+      "name": "Gilded Contract",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the strongest enemy 1 Debt.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:vault_guardian",
+      "name": "Vault Guardian",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give every enemy 1 Debt.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:soul_ledger",
+      "name": "Soul Ledger",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "souls",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:debt",
+          "amount": 2
+        }
+      ],
+      "text": "Gain 2 Souls. Give an enemy 2 Debt.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:call_in_the_debt",
+      "name": "Call in the Debt",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_enemies",
+          "keyword": "hellbreak:debt",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Give every enemy 1 Debt, then deal 1 to every enemy.",
+      "champion_spell_of": "hellbreak:vaultmaw",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:coin_eyed_clerk",
+      "name": "Coin-Eyed Clerk",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the weakest enemy 1 Debt.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:late_fee",
+      "name": "Late Fee",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:debt",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy 1 Debt and deal 1 to it.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:smoke_accountant",
+      "name": "Smoke Accountant",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give a random enemy 1 Debt.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:penny_wraith",
+      "name": "Penny Wraith",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "souls",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I die: Gain 1 Soul.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:repossess",
+      "name": "Repossess",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen"
+        }
+      ],
+      "text": "Take control of an enemy follower.",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:collateral",
+      "name": "Collateral",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "add_stacks",
+          "target": "strongest_enemy",
+          "keyword": "hellbreak:debt",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. Give the strongest enemy 1 Debt.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ledger_golem",
+      "name": "Ledger Golem",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "souls",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "hellbreak:debt",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy with Debt dies, gain 1 Soul.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:compound_interest",
+      "name": "Interest on Interest",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_enemies",
+          "keyword": "hellbreak:debt",
+          "amount": 2
+        }
+      ],
+      "text": "Give every enemy 2 Debt.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_vaultmaw",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:cressida",
+      "name": "Cressida Lune",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_other_ally",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your strongest other ally 1 Infused. Level up: You've Infused 6 times.",
+      "level_up": {
+        "counter": "infusions",
+        "at_least": 6,
+        "into": "hellbreak:cressida_2"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:cressida_2",
+      "name": "Cressida, Bloodline Director",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:infused"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your other allies 1 Infused. Level up: You've Infused 15 times.",
+      "level_up": {
+        "counter": "infusions",
+        "at_least": 15,
+        "into": "hellbreak:cressida_3"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:cressida_3",
+      "name": "Cressida, the Perfected",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "hellbreak:infused",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "other_allies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your other allies 1 Infused, then heal them 2.",
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:test_subject",
+      "name": "Test Subject",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give me 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:lab_orderly",
+      "name": "Lab Orderly",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_other_ally",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your strongest other ally 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:syringe_volley",
+      "name": "Syringe Volley",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:infused",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "infusions",
+          "amount": 2
+        }
+      ],
+      "text": "Give an ally 2 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:containment_breach",
+      "name": "Containment Breach",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "hellbreak:infused",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "infusions",
+          "amount": 1
+        }
+      ],
+      "text": "Give your allies 1 Infused.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:failed_experiment",
+      "name": "Failed Experiment",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_ally",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give a random ally 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bloodwork_lab",
+      "name": "Bloodwork Lab",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your weakest ally 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hybrid_brute",
+      "name": "Hybrid Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "hellbreak:infused"
+      ],
+      "stacks": {
+        "hellbreak:infused": 1
+      },
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:overdose",
+      "name": "Overdose",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:infused",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "infusions",
+          "amount": 3
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "overwhelm",
+          "duration": "round"
+        }
+      ],
+      "text": "Give an ally 3 Infused. It gains Overwhelm this round.",
+      "champion_spell_of": "hellbreak:cressida",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:night_nurse",
+      "name": "Night Nurse",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your allies 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:booster_shot",
+      "name": "Booster Shot",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:infused",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "infusions",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an ally 1 Infused. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:volunteer",
+      "name": "Paid Volunteer",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give me 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:lab_chimera",
+      "name": "Lab Chimera",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "hellbreak:infused"
+      ],
+      "stacks": {
+        "hellbreak:infused": 1
+      },
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your other allies 1 Infused.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:stabilise",
+      "name": "Stabilise",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal an ally 3 and grant it +1|+2.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:blood_courier",
+      "name": "Blood Courier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_other_ally",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your weakest other ally 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:trial_results",
+      "name": "Trial Results",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "random_ally",
+          "keyword": "hellbreak:infused",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "infusions",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 2. Give a random ally 1 Infused.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:apex_specimen",
+      "name": "Apex Specimen",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "hellbreak:infused",
+        "overwhelm"
+      ],
+      "stacks": {
+        "hellbreak:infused": 2
+      },
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_cressida",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:harrow",
+      "name": "Harrow Crane",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Make the strongest enemy Quarry. Level up: You have 2 Trophies.",
+      "level_up": {
+        "counter": "trophies",
+        "at_least": 2,
+        "into": "hellbreak:harrow_2"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:harrow_2",
+      "name": "Harrow, Antlered",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Make the strongest enemy Quarry. When a Quarry dies, grant me +1|+1. Level up: You have 5 Trophies.",
+      "level_up": {
+        "counter": "trophies",
+        "at_least": 5,
+        "into": "hellbreak:harrow_3"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:harrow_3",
+      "name": "Harrow, the Wild Hunt",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "challenger",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:hunting_stag"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Make the strongest and the weakest enemy Quarry. When a Quarry dies, summon a Hunting Stag.",
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:hunting_stag",
+      "name": "Hunting Stag",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bloodhound",
+      "name": "Bloodhound Fiend",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Make the weakest enemy Quarry.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:bone_arrow",
+      "name": "Bone Arrow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:quarry",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Deal 2 to an enemy and make it Quarry.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:old_snare",
+      "name": "Old Snare",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:quarry",
+          "duration": "permanent"
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "text": "Make an enemy Quarry and Stun it.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:taxidermist",
+      "name": "Taxidermist",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a Quarry dies, draw 1 (once a round).",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:trap_line",
+      "name": "Trap Line",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Make the weakest enemy Quarry.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:thorn_stalker",
+      "name": "Thorn Stalker",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ],
+      "text": "When a Quarry dies, grant me +2|+0.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:trophy_wall",
+      "name": "Lodge of Antlers",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "trophies"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies +1|+0 this round. With 3+ Trophies, +1|+1 instead.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:call_the_hunt",
+      "name": "Call the Hunt",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:quarry",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        }
+      ],
+      "text": "Make an enemy Quarry. Grant your allies +1|+1 this round.",
+      "champion_spell_of": "hellbreak:harrow",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:park_ranger",
+      "name": "Fallen Ranger",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Make the strongest enemy Quarry.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:tracking",
+      "name": "Tracking",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:quarry",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Make an enemy Quarry. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:crow_caller",
+      "name": "Crow Caller",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ],
+      "text": "When a Quarry dies, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:skinning_knife",
+      "name": "Field Dressing",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "trophies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Heal an ally 3. If you have 2+ Trophies, draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:antler_brute",
+      "name": "Antler Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Make every enemy Quarry.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:drive_the_herd",
+      "name": "Drive the Herd",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "hellbreak:hunting_stag",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Hunting Stags.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:lodge_keeper",
+      "name": "Lodge Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "trophies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have 2+ Trophies, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:last_stand_of_the_prey",
+      "name": "Run It Down",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "duel",
+          "target": "chosen2",
+          "fighter": "chosen",
+          "on_win": [
+            {
+              "op": "add_counter",
+              "counter": "trophies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "An ally duels an enemy (it strikes first). If it wins, gain 1 Trophy.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_harrow",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:velvetine",
+      "name": "Velvetine",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "hellbreak:bewitched"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Borrow the weakest enemy follower until Round End. Level up: You've borrowed 3 units.",
+      "level_up": {
+        "counter": "units_borrowed",
+        "at_least": 3,
+        "into": "hellbreak:velvetine_2"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:velvetine_2",
+      "name": "Velvetine, Red Smoke Queen",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "hellbreak:bewitched"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Borrow the weakest enemy follower until Round End and summon a Velvet Moth. Level up: You've borrowed 7 units.",
+      "level_up": {
+        "counter": "units_borrowed",
+        "at_least": 7,
+        "into": "hellbreak:velvetine_3"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:velvetine_3",
+      "name": "Velvetine, the Last Dance",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "strongest_enemy_follower",
+              "until": "round_end",
+              "mark": "hellbreak:bewitched"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Borrow the strongest enemy follower until Round End and summon a Velvet Moth. When you borrow a unit, grant it +1|+0.",
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:velvet_moth",
+      "name": "Velvet Moth",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:coat_check_girl",
+      "name": "Coat Check Fiend",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Velvet Moth.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:last_song",
+      "name": "Last Song",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen",
+          "until": "round_end",
+          "mark": "hellbreak:bewitched",
+          "max_power": 3
+        },
+        {
+          "op": "summon",
+          "card": "hellbreak:velvet_moth"
+        }
+      ],
+      "text": "Borrow an enemy follower with 3 or less Power until Round End. Summon a Velvet Moth.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:wax_bouncer",
+      "name": "Wax Bouncer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you borrow a unit, grant me +1|+0.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:red_smoke_machine",
+      "name": "Red Smoke Machine",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Velvet Moth.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:one_more_song",
+      "name": "One More Song",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "summon",
+          "card": "hellbreak:velvet_moth"
+        }
+      ],
+      "text": "Grant an ally +2|+1 this round. Summon a Velvet Moth.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:dance_floor_fiend",
+      "name": "Dance Floor Fiend",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "When you borrow a unit, summon a Velvet Moth.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:chandelier_drop",
+      "name": "Chandelier Drop",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "summon",
+          "card": "hellbreak:velvet_moth"
+        }
+      ],
+      "text": "Deal 3 to an enemy. Summon a Velvet Moth.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:velvet_kiss",
+      "name": "Smoke-Red Kiss",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen",
+          "until": "round_end",
+          "mark": "hellbreak:bewitched"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Borrow an enemy follower until Round End. Grant it +1|+0.",
+      "champion_spell_of": "hellbreak:velvetine",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:cigarette_girl",
+      "name": "Tray Girl",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Velvet Moth.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:dim_the_lights",
+      "name": "Dim the Lights",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant your allies Elusive this round.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:moth_keeper",
+      "name": "Moth Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Velvet Moth.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:call_and_response",
+      "name": "Call and Response",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "weakest_enemy_follower",
+          "until": "round_end",
+          "mark": "hellbreak:bewitched"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Borrow the weakest enemy follower until Round End. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:velvet_rope_guard",
+      "name": "Velvet Rope Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you borrow a unit, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:swarm_of_moths",
+      "name": "Swarm of Moths",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "hellbreak:velvet_moth",
+          "count": 3
+        }
+      ],
+      "text": "Summon 3 Velvet Moths.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:torch_singer",
+      "name": "Torch Singer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "hellbreak:bewitched"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Borrow the weakest enemy follower until Round End.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:encore_please",
+      "name": "Roaring Applause",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round",
+          "with_keyword": "elusive"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your Elusive allies +2|+1 this round. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_velvetine",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:gorrow",
+      "name": "Gorrow, the Last Train",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Graft, grant me +1|+1. Level up: You've Grafted 3 times.",
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 3,
+        "into": "hellbreak:gorrow_2"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:gorrow_2",
+      "name": "Gorrow, Night Express",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:rusted_carriage"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Rusted Carriage. When you Graft, grant me +1|+1. Level up: You've Grafted 7 times.",
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 7,
+        "into": "hellbreak:gorrow_3"
+      },
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:gorrow_3",
+      "name": "Gorrow, End of the Line",
+      "type": "unit",
+      "cost": 5,
+      "power": 9,
+      "health": 11,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:rusted_carriage",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Rusted Carriages. When you Graft, grant me +1|+1 and deal 1 to every enemy.",
+      "subtypes": [
+        "fiend"
+      ],
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rusted_carriage",
+      "name": "Rusted Carriage",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:passenger_fiend",
+      "name": "Passenger Fiend",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:freight_car",
+      "name": "Freight Car",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "hellbreak:carriage",
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:third_rail",
+      "name": "Third Rail",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Deal 2 to an enemy. Grant your strongest ally +1|+0.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:signal_box",
+      "name": "Signal Box",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:rusted_carriage"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Rusted Carriage.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:track_worker",
+      "name": "Track Worker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:passenger_fiend"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Passenger Fiend in hand.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:full_steam",
+      "name": "Open Throttle",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "strongest_ally",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant your strongest ally +2|+2 and Overwhelm.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:tunnel_crawler",
+      "name": "Tunnel Crawler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:mind_the_gap",
+      "name": "Mind the Gap",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "hellbreak:rusted_carriage",
+          "count": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "strongest_ally",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon 2 Rusted Carriages. Grant your strongest ally Overwhelm.",
+      "champion_spell_of": "hellbreak:gorrow",
+      "rarity": "epic",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ticket_inspector",
+      "name": "Ticket Inspector",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:rusted_carriage"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Rusted Carriage.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:coupling",
+      "name": "Coupling",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "hellbreak:rusted_carriage"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Summon a Rusted Carriage. Draw 1.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:dining_car",
+      "name": "Dining Car",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your allies 2.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:night_bus_fiend",
+      "name": "Night Bus Fiend",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "hellbreak:carriage",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rush_hour",
+      "name": "Rush Hour",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "hellbreak:rusted_carriage",
+          "count": 3
+        }
+      ],
+      "text": "Summon 3 Rusted Carriages.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:conductor",
+      "name": "Ghost Conductor",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you Graft, draw 1 (once a round).",
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:emergency_brake",
+      "name": "Emergency Brake",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Stun an enemy. Grant your strongest ally +0|+2.",
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:sleeper_car",
+      "name": "Sleeper Car",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "keywords": [
+        "hellbreak:carriage",
+        "tough"
+      ],
+      "rarity": "rare",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "support_of": "hellbreak:champ_gorrow",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:gold_teeth_imp",
+      "name": "Gold-Teeth Imp",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Debt.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:ious",
+      "name": "IOU",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:debt",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy 1 Debt. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "crown",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:glowing_volunteer",
+      "name": "Glow-Vein Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hellbreak:infused"
+      ],
+      "stacks": {
+        "hellbreak:infused": 1
+      },
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:adrenaline",
+      "name": "Demon Adrenaline",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "hellbreak:infused",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "infusions",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Give an ally 1 Infused and +1|+0 this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "helix",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:trapper",
+      "name": "Sewer Trapper",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Make the weakest enemy Quarry.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:mark_the_prey",
+      "name": "Paint the Prey",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "hellbreak:quarry",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Make an enemy Quarry. Grant an ally +1|+0 this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "horns",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:club_moth",
+      "name": "Club Moth Swarm",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Velvet Moth.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:spotlight",
+      "name": "Red Spotlight",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "summon",
+          "card": "hellbreak:velvet_moth"
+        }
+      ],
+      "text": "Stun an enemy. Summon a Velvet Moth.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "lantern",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:rail_rat",
+      "name": "Rail Rat",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "subtypes": [
+        "fiend"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "hellbreak:signal_failure",
+      "name": "Signal Failure",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "summon",
+          "card": "hellbreak:rusted_carriage"
+        }
+      ],
+      "text": "Stun an enemy. Summon a Rusted Carriage.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Hellbreak",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    }
+  ]
+}

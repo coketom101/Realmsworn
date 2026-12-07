@@ -80,6 +80,134 @@
       "champions": [
         "hellbreak:champ_rhea"
       ]
+    },
+    {
+      "id": "hellbreak:item_gold_pocket_watch",
+      "name": "Debtor's Pocket Watch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give the strongest enemy 1 Debt.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "hellbreak:champ_vaultmaw"
+      ]
+    },
+    {
+      "id": "hellbreak:item_steel_syringe",
+      "name": "Steel Syringe",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Infused.",
+      "keywords": [
+        "hellbreak:infused"
+      ],
+      "champions": [
+        "hellbreak:champ_cressida"
+      ]
+    },
+    {
+      "id": "hellbreak:item_bone_whistle",
+      "name": "Bone Whistle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Make the weakest enemy Quarry.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "hellbreak:champ_harrow"
+      ]
+    },
+    {
+      "id": "hellbreak:item_velvet_glove",
+      "name": "Velvet Glove",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Velvet Moth.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "hellbreak:champ_velvetine"
+      ]
+    },
+    {
+      "id": "hellbreak:item_rail_spike",
+      "name": "Rail Spike",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Carriage.",
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "champions": [
+        "hellbreak:champ_gorrow"
+      ]
     }
   ]
 }

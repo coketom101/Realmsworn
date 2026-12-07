@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "hellbreak:starter_vaultmaw",
+      "name": "The Debt Emperor (starter)",
+      "champion": "hellbreak:vaultmaw",
+      "format": "starter",
+      "cards": {
+        "hellbreak:vaultmaw": 2,
+        "hellbreak:call_in_the_debt": 2,
+        "hellbreak:loan_shark_imp": 2,
+        "hellbreak:debt_collector": 2,
+        "hellbreak:fine_print": 2,
+        "hellbreak:foreclosure": 2,
+        "hellbreak:gilded_contract": 2,
+        "hellbreak:vault_guardian": 2,
+        "hellbreak:coin_eyed_clerk": 2,
+        "hellbreak:late_fee": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_cressida",
+      "name": "Director of Bloodwork (starter)",
+      "champion": "hellbreak:cressida",
+      "format": "starter",
+      "cards": {
+        "hellbreak:cressida": 2,
+        "hellbreak:overdose": 2,
+        "hellbreak:test_subject": 2,
+        "hellbreak:lab_orderly": 2,
+        "hellbreak:syringe_volley": 2,
+        "hellbreak:failed_experiment": 2,
+        "hellbreak:containment_breach": 2,
+        "hellbreak:bloodwork_lab": 2,
+        "hellbreak:night_nurse": 2,
+        "hellbreak:booster_shot": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_harrow",
+      "name": "The Hunter Who Turned (starter)",
+      "champion": "hellbreak:harrow",
+      "format": "starter",
+      "cards": {
+        "hellbreak:harrow": 2,
+        "hellbreak:call_the_hunt": 2,
+        "hellbreak:bloodhound": 2,
+        "hellbreak:bone_arrow": 2,
+        "hellbreak:old_snare": 2,
+        "hellbreak:taxidermist": 2,
+        "hellbreak:trap_line": 2,
+        "hellbreak:thorn_stalker": 2,
+        "hellbreak:park_ranger": 2,
+        "hellbreak:tracking": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_velvetine",
+      "name": "Queen of the Red Smoke (starter)",
+      "champion": "hellbreak:velvetine",
+      "format": "starter",
+      "cards": {
+        "hellbreak:velvetine": 2,
+        "hellbreak:velvet_kiss": 2,
+        "hellbreak:coat_check_girl": 2,
+        "hellbreak:last_song": 2,
+        "hellbreak:wax_bouncer": 2,
+        "hellbreak:red_smoke_machine": 2,
+        "hellbreak:one_more_song": 2,
+        "hellbreak:dance_floor_fiend": 2,
+        "hellbreak:cigarette_girl": 2,
+        "hellbreak:call_and_response": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_gorrow",
+      "name": "The Last Train (starter)",
+      "champion": "hellbreak:gorrow",
+      "format": "starter",
+      "cards": {
+        "hellbreak:gorrow": 2,
+        "hellbreak:mind_the_gap": 2,
+        "hellbreak:passenger_fiend": 2,
+        "hellbreak:freight_car": 2,
+        "hellbreak:third_rail": 2,
+        "hellbreak:signal_box": 2,
+        "hellbreak:track_worker": 2,
+        "hellbreak:full_steam": 2,
+        "hellbreak:ticket_inspector": 2,
+        "hellbreak:coupling": 2
+      }
+    }
+  ]
+}

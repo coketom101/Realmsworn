@@ -57,6 +57,10 @@ jobs:
           unzip -oqj /tmp/templates.tpz 'templates/version.txt' 'templates/windows_*_x86_64*.exe' -d "$dest"
           rm /tmp/templates.tpz
           ls -la "$dest"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow   # tools/windows/pc_art.py stores the pictures as WebP
       - name: Build
         id: build
         run: |

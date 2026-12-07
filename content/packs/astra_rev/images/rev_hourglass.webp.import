@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/rev_hourglass.webp-a80e26f6709cb6aec2a56af914
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

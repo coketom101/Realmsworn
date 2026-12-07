@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/rev_gateway.webp-d1c85ac09e62b7f1299a4c85af83
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

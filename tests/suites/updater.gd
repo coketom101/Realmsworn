@@ -182,6 +182,30 @@ func test_apply_moves_new_files_in_and_keeps_player_files():
 	_done()
 	completed = true
 
+# Builds after 2.3 ship the pictures as .webp: the old .jpg of the same name goes aside (else ArtFolder would still pick it),
+# while the player's own pictures and a .jpg the update itself ships stay.
+func test_apply_drops_old_jpg_art_replaced_by_webp():
+	var root = _fresh()
+	var install = _old_install(root)
+	_write(install.path_join("art/powers/p.jpeg"), "power p 0.38")
+	_write(install.path_join("art/cards/c.jpg"), "art c 0.38")
+	var stage = Updater.stage_root(install).path_join("new")
+	_write(stage.path_join("Realmsworn.exe"), "exe 2.4")
+	_write(stage.path_join("Realmsworn.pck"), "pck 2.4")
+	_write(stage.path_join("art/cards/a.webp"), "art a 2.4")
+	_write(stage.path_join("art/powers/p.webp"), "power p 2.4")
+	_write(stage.path_join("art/cards/c.webp"), "art c 2.4")
+	_write(stage.path_join("art/cards/c.jpg"), "art c jpg 2.4")
+	var backup = Updater.stage_root(install).path_join("previous")
+	var done = Updater.apply_files(stage, install, backup, ["Realmsworn.exe", "Realmsworn.pck"])
+	check(done["ok"] and done["dropped"] == 2, "two old pictures set aside: " + str(done))
+	check(not FileAccess.file_exists(install.path_join("art/cards/a.jpg")) and _read(install.path_join("art/cards/a.webp")) == "art a 2.4", "a.jpg gone, a.webp in")
+	check(not FileAccess.file_exists(install.path_join("art/powers/p.jpeg")) and _read(backup.path_join("art/powers/p.jpeg")) == "power p 0.38", "p.jpeg kept aside with the backup")
+	check(_read(install.path_join("art/cards/c.jpg")) == "art c jpg 2.4", "a .jpg the update ships stays")
+	check(_read(install.path_join("art/cards/mine.jpg")) == "my own picture", "the player's own picture stays")
+	_done()
+	completed = true
+
 func test_apply_rolls_back_on_failure():
 	var root = _fresh()
 	var install = _old_install(root)

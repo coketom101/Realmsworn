@@ -19,7 +19,8 @@ extends RefCounted
 #      and this game quits. The new exe (main._ready -> run_apply) waits for the old one to close, moves each new
 #      file over the old one (the old one goes to _update/previous; everything is put back if any step fails), then
 #      starts <game folder>/Realmsworn.exe and quits. The next start removes _update/. Files only in the old folder,
-#      such as pictures the player dropped into art/, stay. No script or PowerShell is involved, and the files never
+#      such as pictures the player dropped into art/, stay (except old .jpg pictures that a new .webp of the same
+#      name replaces: drop_replaced_art). No script or PowerShell is involved, and the files never
 #      pass through a browser. Keep the --apply-update arguments the same in every version: the version being
 #      installed is the one that runs them.
 #   3b. Android: the APK is saved in the app's own storage and handed to the system installer (OS.shell_open on an
@@ -378,7 +379,31 @@ static func apply_files(stage, install, backup, copy_only = []) -> Dictionary:
 			_roll_back(done, stage, install, backup, copy_only)
 			return {"ok": false, "error": "Could not put %s in place (error %d)." % [rel, err]}
 		done.append([rel, had_old])
-	return {"ok": true, "error": "", "moved": done.size()}
+	return {"ok": true, "error": "", "moved": done.size(), "dropped": drop_replaced_art(files, install, backup)}
+
+# Builds after 2.3 ship their pictures as .webp (tools/windows/pc_art.py); older builds left .jpg files under the
+# same names, which ArtFolder would still find first. Once the new files are in, every art/.../<name>.jpg or .jpeg
+# whose <name>.webp came with the update (and that the update doesn't ship itself) goes to `backup` like a replaced
+# file, so it is removed with _update/ on the next start. Pictures under other names (the player's own) stay.
+# A file that can't be moved stays where it is (the old picture still shows). Returns how many were moved.
+static func drop_replaced_art(files, install, backup) -> int:
+	var shipped = {}
+	for rel in files:
+		shipped[rel] = true
+	var n = 0
+	for rel in files:
+		if not (rel.begins_with("art/") and rel.get_extension().to_lower() == "webp"):
+			continue
+		for ext in ["jpg", "jpeg", "JPG", "JPEG"]:
+			var old_rel = rel.get_basename() + "." + ext
+			var dst = install.path_join(old_rel)
+			if shipped.has(old_rel) or not FileAccess.file_exists(dst):
+				continue
+			var old = backup.path_join(old_rel)
+			DirAccess.make_dir_recursive_absolute(old.get_base_dir())
+			if DirAccess.rename_absolute(dst, old) == OK:
+				n += 1
+	return n
 
 static func _roll_back(done, stage, install, backup, copy_only):
 	for i in range(done.size() - 1, -1, -1):

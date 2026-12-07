@@ -1,7 +1,8 @@
 name: Android build
 
 # Builds the release APK (signed with the committed key) (tools/android/build_apk.sh) and uploads it, with the phone
-# card art pack built beside it (realmsworn-<version>-phone-art.pck), as the "android-apk" artifact.
+# card art and music packs built beside it (realmsworn-<version>-phone-art.pck, -phone-music.pck), as the
+# "android-apk" artifact.
 on:
   pull_request:
   push:
@@ -75,6 +76,7 @@ jobs:
           path: |
             build/android/realmsworn-android.apk
             build/android/realmsworn-*-phone-art.pck
+            build/android/realmsworn-*-phone-music.pck
           if-no-files-found: error
           retention-days: 14
       - name: Upload the export log
@@ -86,4 +88,5 @@ jobs:
             build/android_stage/export.log
             build/android_stage/import.log
             build/android_stage/art_pack.log
+            build/android_stage/music_pack.log
           if-no-files-found: ignore

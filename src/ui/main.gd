@@ -73,6 +73,7 @@ const Backgrounds = preload("res://src/content/backgrounds.gd")
 const Backdrop = preload("res://src/ui/backdrop.gd")
 const CentreLine = preload("res://src/ui/centre_line.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
+const MusicPack = preload("res://src/content/music_pack.gd")
 const ArtDownload = preload("res://src/ui/art_download.gd")
 const Updater = preload("res://src/update/updater.gd")
 const UpdateService = preload("res://src/update/update_service.gd")
@@ -179,6 +180,8 @@ var battle_effect = ""    # the enemy effect of the adventure stop being fought 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
 var art_offer_hidden = false   # "Later" on the main menu's card art panel (until the next start)
+var music_download = null   # ArtDownload for the phone music (src/content/music_pack.gd), made on first use
+var music_offer_hidden = false   # "Later" on the main menu's music panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
 var updater = null       # UpdateService (src/update/update_service.gd): in-game updates, only in the real game
@@ -195,6 +198,7 @@ func _ready():
 	if save_root == "user://profiles" and packs_root == "user://packs":
 		UserDirMigration.migrate(UserDirMigration.old_dir(), OS.get_user_data_dir())
 		ArtPack.mount_installed()   # phones: the card art pack downloaded beside the APK
+		MusicPack.mount_installed()   # and the music pack (before the music library is made)
 	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
 	# Realmsworn 2.0: switches and drop-down lists anywhere in the game make astralab-style sounds
@@ -259,8 +263,30 @@ func start_art_download() -> bool:
 
 func install_art_file(path) -> Dictionary:
 	var done = ArtPack.install(path)
-	_on_art_installed(done["ok"], "Card art installed." if done["ok"] else str(done["error"]))
+	_on_art_installed(done["ok"], ArtDownload.installed_text(ArtPack) if done["ok"] else str(done["error"]))
 	return done
+
+# ---------- phone music (src/content/music_pack.gd) ----------
+func start_music_download() -> bool:
+	if music_download == null:
+		music_download = ArtDownload.new()
+		music_download.pack = MusicPack
+		add_child(music_download)
+		music_download.finished.connect(_on_music_installed)
+	return music_download.start()
+
+func install_music_file(path) -> Dictionary:
+	var done = MusicPack.install(path)
+	_on_music_installed(done["ok"], ArtDownload.installed_text(MusicPack) if done["ok"] else str(done["error"]))
+	return done
+
+func _on_music_installed(ok, text):
+	if ok and music != null:
+		music.current_key = ""   # ask again: the region and battle music is here now
+		update_music()
+	message = text
+	if screen == "menu":
+		show_menu()
 
 func _on_art_installed(ok, text):
 	if ok:

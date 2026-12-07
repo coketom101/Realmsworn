@@ -21,7 +21,13 @@ folder except the keyword icons (KEEP_IN_APK) out of the Android preset, and art
 (written to <stage>/build_art_id.txt). build_apk.sh then packs them into realmsworn-<version>-phone-art.pck with
 tools/android/make_art_pack.gd and writes res://art_pack.json for src/content/art_pack.gd.
 
-Usage: python tools/android/stage_project.py <stage dir> [project dir] [--full-art] [--split-art]
+Phone music as a separate download (2026-12-07): the ElevenLabs music took the APK to about 93 MB. With --split-music
+every music folder except KEEP_MUSIC_IN_APK (core: one track for every moment) is left out of the Android preset
+too, and music_id() names the phone music (<stage>/build_music_id.txt). build_apk.sh packs it into
+realmsworn-<version>-phone-music.pck (make_art_pack.gd with the music root) and writes res://music_pack.json for
+src/content/music_pack.gd.
+
+Usage: python tools/android/stage_project.py <stage dir> [project dir] [--full-art] [--split-art] [--split-music]
 """
 import json
 import os
@@ -222,10 +228,59 @@ def art_id(project_dir):
 
 def split_art(stage_dir):
     """Leaves the art folders (except KEEP_IN_APK) out of the staged Android preset. Returns the kinds left out."""
-    import re
     art = os.path.join(stage_dir, "art")
     kinds = sorted(d for d in os.listdir(art) if os.path.isdir(os.path.join(art, d)) and d not in KEEP_IN_APK) \
         if os.path.isdir(art) else []
+    exclude_from_android(stage_dir, ["art/%s/*" % k for k in kinds])
+    return kinds
+
+
+# Music folders that stay inside the APK when the music is split out: core has one track for each moment (menu,
+# map, battle, boss, final boss, victory, defeat, shop, healer; about 4 MB on a phone), so the game is never silent.
+KEEP_MUSIC_IN_APK = {"core"}
+
+
+def music_folders(stage_dir):
+    """The staged music folders that go in the music pack."""
+    music = os.path.join(stage_dir, "assets", "music")
+    if not os.path.isdir(music):
+        return []
+    return sorted(d for d in os.listdir(music) if os.path.isdir(os.path.join(music, d)) and d not in KEEP_MUSIC_IN_APK
+                  and any(f.endswith(".ogg") for f in os.listdir(os.path.join(music, d))))
+
+
+def split_music(stage_dir):
+    """Leaves the music folders (except KEEP_MUSIC_IN_APK) out of the staged Android preset. Returns them."""
+    folders = music_folders(stage_dir)
+    if folders:
+        exclude_from_android(stage_dir, ["assets/music/%s/*" % d for d in folders])
+    return folders
+
+
+def music_id(project_dir, stage_dir):
+    """A name for the phone music: changes when a packed track's source file, the set of packed tracks or the phone
+    encoding changes. Hashes the project's own files (the phone copies are re-encoded at every build, and Ogg
+    streams get random serial numbers, so their bytes differ from build to build)."""
+    import hashlib
+    h = hashlib.sha256()
+    h.update(repr((PHONE_MUSIC_KBPS, os.environ.get("PHONE_MUSIC", ""), sorted(KEEP_MUSIC_IN_APK))).encode())
+    staged = os.path.join(os.path.abspath(stage_dir), "assets", "music")
+    source = os.path.join(os.path.abspath(project_dir), "assets", "music")
+    for folder in music_folders(stage_dir):
+        for f in sorted(os.listdir(os.path.join(staged, folder))):
+            if not f.endswith(".ogg"):
+                continue
+            h.update(("%s/%s" % (folder, f)).encode() + b"\0")
+            with open(os.path.join(source, folder, f), "rb") as fh:
+                h.update(hashlib.sha256(fh.read()).digest())
+    return h.hexdigest()
+
+
+def exclude_from_android(stage_dir, patterns):
+    """Adds patterns to the staged Android preset's exclude_filter."""
+    import re
+    if not patterns:
+        return
     path = os.path.join(stage_dir, "export_presets.cfg")
     with open(path) as fh:
         text = fh.read()
@@ -234,7 +289,7 @@ def split_art(stage_dir):
     for i, block in enumerate(blocks):
         if not re.search(r'(?m)^name="Android"\s*$', block):
             continue
-        extra = ", ".join("art/%s/*" % k for k in kinds)
+        extra = ", ".join(patterns)
         def add(m):
             old = m.group(1)
             return 'exclude_filter="%s"' % (old + (", " if old else "") + extra)
@@ -244,7 +299,6 @@ def split_art(stage_dir):
         sys.exit("stage_project.py: no Android preset with an exclude_filter in export_presets.cfg")
     with open(path, "w", newline="\n") as fh:
         fh.write("".join(blocks))
-    return kinds
 
 
 def stage(stage_dir, project_dir, shrink=False):
@@ -303,3 +357,8 @@ if __name__ == "__main__":
         with open(os.path.join(args[0], "build_art_id.txt"), "w") as fh:
             fh.write(art_id(project))
         print("Art left out of the APK for the art pack: %s" % ", ".join(kinds))
+    if "--split-music" in sys.argv:
+        folders = split_music(args[0])
+        with open(os.path.join(args[0], "build_music_id.txt"), "w") as fh:
+            fh.write(music_id(project, args[0]))
+        print("Music left out of the APK for the music pack: %s" % ", ".join(folders))

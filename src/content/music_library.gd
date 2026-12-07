@@ -21,13 +21,18 @@ extends RefCounted
 # an encounter or a map node can set "music" to a track id or a slot name ("boss").
 # Base tracks live in res://assets/music (imported by Godot, so they are exported with the game);
 # pack tracks are .ogg files in the pack folder (CardDB.music_files).
+# Phones (2026-12-07): most base music is a separate download (src/content/music_pack.gd); until it is in, only the
+# tracks whose files are in the build can play (available()), so every pool falls back to the core tracks.
 const Vocab = preload("res://src/content/vocabulary.gd")
+const MusicPack = preload("res://src/content/music_pack.gd")
 const BASE_ROOT = "res://assets/music"
 const ONE_SHOT = ["victory", "defeat"]
 
 var db
 var _cursor = {}   # pool key -> how many picks so far (pools rotate, so each visit plays the next track)
 var retired = {}   # track id -> true for tracks another track "replaces"
+var _have = {}     # base music file -> whether the build has it (phones without the music pack)
+var _have_mounts = -1
 
 func _init(card_db):
 	db = card_db
@@ -37,9 +42,25 @@ func _init(card_db):
 			for old in r:
 				retired[str(old)] = true
 
-# A track that can play: known and not replaced by another.
+# A track that can play: known, not replaced by another and its file in the build.
 func live(id) -> bool:
-	return db.music.has(id) and not retired.has(id)
+	return db.music.has(id) and not retired.has(id) and available(id)
+
+# Whether a track's file is here. Always true except in a phone build whose music pack (src/content/music_pack.gd)
+# is not installed: then base tracks outside the APK (all but assets/music/core) are missing. Looked up once per file
+# and again after a pack is mounted.
+func available(id) -> bool:
+	if not MusicPack.split():
+		return true
+	var path = file_of(id)
+	if not path.begins_with(BASE_ROOT + "/"):
+		return true
+	if _have_mounts != MusicPack.mounts:
+		_have = {}
+		_have_mounts = MusicPack.mounts
+	if not _have.has(path):
+		_have[path] = ResourceLoader.exists(path)
+	return _have[path]
 
 func has_music():
 	return not db.music.is_empty()
@@ -115,7 +136,7 @@ func track_for(ctx) -> String:
 		var src = ctx.get(key)
 		if typeof(src) == TYPE_DICTIONARY and src.has("music"):
 			var m = str(src["music"])
-			if db.music.has(m):
+			if db.music.has(m) and available(m):
 				return m
 			if Vocab.MUSIC_SLOTS.has(m):
 				slot = m

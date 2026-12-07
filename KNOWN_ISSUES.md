@@ -511,3 +511,7 @@
   27 dp); the phone board has no height to spare.
 - tools/monkey.gd and tools/playtest.gd have no phone-layout option yet; the 2.3 sweep used scratch copies (see
   PROGRESS.md "2.3 release sweep").
+
+## Phone music download (2026-12-07)
+- The music pack has only been mounted in a headless stage here, not on a real phone; the CI APK is checked for the
+  core tracks and music_pack.json. Phones without the pack hear only the core tracks (no region music).

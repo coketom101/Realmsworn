@@ -43,6 +43,8 @@ func with_region(region_name) -> Button:
 	region = str(region_name)
 	if region != "":
 		region_colour = RegionIcon.colour(region)
+	return self
+
 # Prestige (2026-12-07): lit = main stars lit again at this tier; the badge is the region crest in the tier colour.
 func set_prestige(tier: int, lit: int, region_name: String) -> Button:
 	prestige_tier = int(tier)
@@ -103,15 +105,14 @@ func _draw():
 	draw_rect(Rect2(x0 - 10, pip_y - 8, step * (STAR_MAX - 1) + 20, 16), Color(0, 0, 0, 0.45))
 	for i in range(STAR_MAX):
 		var c = Vector2(x0 + i * step, pip_y)
-		_star(c, 5.2, UITheme.GOLD_BRIGHT if i < stars else Color(1, 1, 1, 0.18))
-	# the region's crest, under the star pips on the right
-	if region != "":
-		RegionIcon.draw_crest(self, Vector2(inner.end.x - 13, inner.position.y + 32), 10.5, region)
 		if prestige_tier > 0:
 			var pc = PrestigeLook.colour(prestige_tier if i < stars else prestige_tier - 1)
 			_star(c, 5.2, pc if i < stars else pc.darkened(0.4))
 		else:
 			_star(c, 5.2, UITheme.GOLD_BRIGHT if i < stars else Color(1, 1, 1, 0.18))
+	# the region's crest, under the star pips on the right
+	if region != "":
+		RegionIcon.draw_crest(self, Vector2(inner.end.x - 13, inner.position.y + 32), 10.5, region)
 	# level badge, or a lock
 	var bc = Vector2(inner.position.x + 17, inner.end.y - 46)
 	draw_circle(bc, 15, Color("#070a1a"))

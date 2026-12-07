@@ -1011,7 +1011,6 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 		go = open_setup.bind(adv_id, mode_id, first, champ)
 	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
-	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
 	prestige_portrait(w, champ)
 	w.name = "Portrait_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])

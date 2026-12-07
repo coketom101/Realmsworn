@@ -615,7 +615,6 @@ func _journey_champion_card(slot, champ):
 	slot.add_child(holder)
 	# the same portrait as the adventure champion choice; the full card opens with the card view
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
-	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "")
 	menus.prestige_portrait(w, champ)
 	w.name = "JourneyPick_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])

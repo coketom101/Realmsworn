@@ -1422,6 +1422,480 @@
    "regions": [
     "The Gilded Necropolis"
    ]
+  },
+  {
+   "id": "beyond:foe_chrome_gang",
+   "name": "Chrome Gang",
+   "archetype": "raiders",
+   "style": "Neon Verge: street gangs, hackers and corporate security in the rain",
+   "description": "Kids with second-hand arms and first-hand grudges.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_chrome_gang"
+   ],
+   "cards": [
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:arena_hydraulics",
+    "beyond:arena_hydraulics",
+    "beyond:arena_hydraulics",
+    "beyond:buzzer_drone",
+    "beyond:buzzer_drone",
+    "beyond:buzzer_drone",
+    "beyond:hologram_fan",
+    "beyond:hologram_fan",
+    "beyond:hologram_fan",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:smash_and_dash",
+    "beyond:smash_and_dash",
+    "beyond:smash_and_dash",
+    "beyond:clinic_orderly",
+    "beyond:full_conversion",
+    "beyond:zombie_server"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_street_runners",
+   "name": "Street Runners",
+   "archetype": "raiders",
+   "style": "Neon Verge: street gangs, hackers and corporate security in the rain",
+   "description": "They hack the doors, then the guards.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_street_runners"
+   ],
+   "cards": [
+    "beyond:backup_dancer",
+    "beyond:backup_dancer",
+    "beyond:backup_dancer",
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:neon_raceway",
+    "beyond:neon_raceway",
+    "beyond:neon_raceway",
+    "beyond:watch_post",
+    "beyond:watch_post",
+    "beyond:watch_post",
+    "beyond:duet_partner",
+    "beyond:duet_partner",
+    "beyond:duet_partner",
+    "beyond:full_conversion",
+    "beyond:full_conversion",
+    "beyond:zombie_server",
+    "beyond:zombie_server",
+    "beyond:superfan_mob",
+    "beyond:superfan_mob",
+    "beyond:total_sync",
+    "beyond:total_sync",
+    "beyond:walking_arsenal"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_corp_security",
+   "name": "Corp Security",
+   "archetype": "raiders",
+   "style": "Neon Verge: street gangs, hackers and corporate security in the rain",
+   "description": "Armour, drones and lawyers.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_corp_security"
+   ],
+   "cards": [
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:malware_kid",
+    "beyond:malware_kid",
+    "beyond:malware_kid",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:worm_drone",
+    "beyond:worm_drone",
+    "beyond:worm_drone",
+    "beyond:duet_partner",
+    "beyond:duet_partner",
+    "beyond:duet_partner",
+    "beyond:chrome_mercenary",
+    "beyond:superfan_mob",
+    "beyond:heavy_sentinel"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_drone_swarm_foe",
+   "name": "Rooftop Drone Swarm",
+   "archetype": "raiders",
+   "style": "Neon Verge: street gangs, hackers and corporate security in the rain",
+   "description": "Elite. The sky above the alley is buzzing.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_drone_swarm_foe",
+    "beyond:foe_corp_security"
+   ],
+   "cards": [
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:script_kiddie",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:barricade_drone",
+    "beyond:barricade_drone",
+    "beyond:barricade_drone",
+    "beyond:clinic_orderly",
+    "beyond:clinic_orderly",
+    "beyond:clinic_orderly",
+    "beyond:outbreak",
+    "beyond:outbreak",
+    "beyond:zombie_server",
+    "beyond:zombie_server",
+    "beyond:chrome_mercenary",
+    "beyond:chrome_mercenary",
+    "beyond:superfan_mob",
+    "beyond:heavy_sentinel",
+    "beyond:heavy_sentinel"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_black_ice_daemon",
+   "name": "The Black ICE Daemon",
+   "archetype": "raiders",
+   "style": "Neon Verge: street gangs, hackers and corporate security in the rain",
+   "description": "Elite. A security program that learned to hate.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_black_ice_daemon",
+    "beyond:foe_corp_security"
+   ],
+   "cards": [
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:coolant_shot",
+    "beyond:malware_kid",
+    "beyond:malware_kid",
+    "beyond:malware_kid",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:patrol_bot",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:piston_overload",
+    "beyond:barricade_drone",
+    "beyond:barricade_drone",
+    "beyond:barricade_drone",
+    "beyond:duet_partner",
+    "beyond:duet_partner",
+    "beyond:duet_partner",
+    "beyond:zombie_server",
+    "beyond:zombie_server",
+    "beyond:chrome_mercenary",
+    "beyond:chrome_mercenary",
+    "beyond:superfan_mob",
+    "beyond:heavy_sentinel"
+   ],
+   "regions": [
+    "Neon Verge"
+   ]
+  },
+  {
+   "id": "beyond:foe_hill_clan",
+   "name": "Hill Clan",
+   "archetype": "giants",
+   "style": "The Worldspine: giants, titans and the beasts that walk beside them",
+   "description": "Young giants looking for a fight.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_hill_clan"
+   ],
+   "cards": [
+    "beyond:ash_hound",
+    "beyond:ash_hound",
+    "beyond:ash_hound",
+    "beyond:ridge_crew",
+    "beyond:ridge_crew",
+    "beyond:ridge_crew",
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:storm_eagle",
+    "beyond:storm_eagle",
+    "beyond:storm_eagle",
+    "beyond:titan_youngster",
+    "beyond:titan_youngster",
+    "beyond:titan_youngster",
+    "beyond:caldera",
+    "beyond:caldera",
+    "beyond:caldera",
+    "beyond:final_rivet",
+    "beyond:skybreaker_throw",
+    "beyond:skybreaker_throw",
+    "beyond:skybreaker_throw",
+    "beyond:titan_arm",
+    "beyond:titan_forge"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
+  },
+  {
+   "id": "beyond:foe_boulder_throwers",
+   "name": "Boulder Throwers",
+   "archetype": "giants",
+   "style": "The Worldspine: giants, titans and the beasts that walk beside them",
+   "description": "Duck.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_boulder_throwers"
+   ],
+   "cards": [
+    "beyond:thunder_drum",
+    "beyond:thunder_drum",
+    "beyond:thunder_drum",
+    "beyond:titan_youngster",
+    "beyond:titan_youngster",
+    "beyond:titan_youngster",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:mountain_sling",
+    "beyond:mountain_sling",
+    "beyond:mountain_sling",
+    "beyond:titan_arm",
+    "beyond:titan_arm",
+    "beyond:titan_arm",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:into_the_maw",
+    "beyond:mountain_bellow",
+    "beyond:mountain_bellow",
+    "beyond:spine_titan",
+    "beyond:spine_titan",
+    "beyond:charging_titan"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
+  },
+  {
+   "id": "beyond:foe_titan_herd",
+   "name": "Titan Herd",
+   "archetype": "giants",
+   "style": "The Worldspine: giants, titans and the beasts that walk beside them",
+   "description": "The ground is shaking and it is not stopping.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_titan_herd"
+   ],
+   "cards": [
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:rock_tosser",
+    "beyond:rock_tosser",
+    "beyond:rock_tosser",
+    "beyond:titan_road",
+    "beyond:titan_road",
+    "beyond:titan_road",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:mountain_bellow",
+    "beyond:colossus_frame",
+    "beyond:colossus_frame",
+    "beyond:spine_titan",
+    "beyond:spine_titan",
+    "beyond:charging_titan"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
+  },
+  {
+   "id": "beyond:foe_sleeping_colossus_foe",
+   "name": "The Sleeping Colossus",
+   "archetype": "giants",
+   "style": "The Worldspine: giants, titans and the beasts that walk beside them",
+   "description": "Elite. Do not wake it. You will wake it.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_sleeping_colossus_foe",
+    "beyond:foe_titan_herd"
+   ],
+   "cards": [
+    "beyond:ash_howl",
+    "beyond:ash_howl",
+    "beyond:ash_howl",
+    "beyond:echoing_crag",
+    "beyond:echoing_crag",
+    "beyond:echoing_crag",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:war_horn",
+    "beyond:titan_arm",
+    "beyond:titan_arm",
+    "beyond:titan_arm",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:titan_forge",
+    "beyond:growing_guardian",
+    "beyond:growing_guardian",
+    "beyond:cloud_strider",
+    "beyond:cloud_strider",
+    "beyond:lava_titan",
+    "beyond:charging_titan"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
+  },
+  {
+   "id": "beyond:foe_maw_of_the_deep",
+   "name": "The Maw of the Deep",
+   "archetype": "giants",
+   "style": "The Worldspine: giants, titans and the beasts that walk beside them",
+   "description": "Elite. Something enormous is breathing under the floor.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "powers": [
+    "beyond:foe_maw_of_the_deep",
+    "beyond:foe_titan_herd"
+   ],
+   "cards": [
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:sprout_titan",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:trampled_road",
+    "beyond:thunderhoof_giant",
+    "beyond:thunderhoof_giant",
+    "beyond:thunderhoof_giant",
+    "beyond:titan_arm",
+    "beyond:titan_arm",
+    "beyond:titan_arm",
+    "beyond:into_the_maw",
+    "beyond:into_the_maw",
+    "beyond:mountain_bellow",
+    "beyond:mountain_bellow",
+    "beyond:lava_titan",
+    "beyond:lava_titan",
+    "beyond:spine_titan",
+    "beyond:spine_titan",
+    "beyond:charging_titan",
+    "beyond:charging_titan",
+    "base:trench_behemoth",
+    "base:trench_behemoth"
+   ],
+   "regions": [
+    "The Worldspine"
+   ]
   }
  ]
 }

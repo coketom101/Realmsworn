@@ -287,4 +287,5 @@ def necropolis():
 
 
 def items():
-    return starfall() + moonward() + hikari() + ashfall() + gaslit() + necropolis()
+    import worlds2.build  # second-wave sets (tools/worlds2/): their set items and champion items
+    return starfall() + moonward() + hikari() + ashfall() + gaslit() + necropolis() + worlds2.build.batch2_items()

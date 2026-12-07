@@ -1,0 +1,165 @@
+{
+ "schema_version": 1,
+ "decks": [
+  {
+   "id": "beyond:starter_ommu",
+   "name": "the Mountain That Wakes (starter)",
+   "champion": "beyond:ommu",
+   "format": "starter",
+   "cards": {
+    "beyond:ommu": 2,
+    "beyond:the_mountain_wakes": 2,
+    "beyond:moss_giant": 3,
+    "beyond:pebble_sprite": 3,
+    "beyond:sleeping_hill": 3,
+    "beyond:awakening_tremor": 3,
+    "beyond:cradle_of_moss": 2,
+    "beyond:stone_slumberer": 2
+   }
+  },
+  {
+   "id": "beyond:starter_hrafa",
+   "name": "Titan of Thunder (starter)",
+   "champion": "beyond:hrafa",
+   "format": "starter",
+   "cards": {
+    "beyond:hrafa": 2,
+    "beyond:thunder_stride": 2,
+    "beyond:gale_runner": 3,
+    "beyond:storm_eagle": 3,
+    "beyond:thunderhoof_giant": 3,
+    "beyond:static_charge": 3,
+    "beyond:thunder_drum": 2,
+    "beyond:cloud_strider": 2
+   }
+  },
+  {
+   "id": "beyond:starter_grenna",
+   "name": "the Shattered Colossus (starter)",
+   "champion": "beyond:grenna",
+   "format": "starter",
+   "cards": {
+    "beyond:grenna": 2,
+    "beyond:shattering_blow": 2,
+    "beyond:basalt_golem": 3,
+    "beyond:shard_thrower": 3,
+    "beyond:cracked_colossus": 3,
+    "beyond:splitstone": 3,
+    "beyond:shard_quarry": 2,
+    "beyond:rockslide_titan": 2
+   }
+  },
+  {
+   "id": "beyond:starter_kethra",
+   "name": "the Titan-Caller (starter)",
+   "champion": "beyond:kethra",
+   "format": "starter",
+   "cards": {
+    "beyond:kethra": 2,
+    "beyond:great_calling": 2,
+    "beyond:horn_singer": 3,
+    "beyond:titan_calf": 3,
+    "beyond:call_of_the_horn": 3,
+    "beyond:spine_titan": 3,
+    "beyond:titan_road": 2,
+    "beyond:elder_titan": 2
+   }
+  },
+  {
+   "id": "beyond:starter_uvvu",
+   "name": "the Deep Maw (starter)",
+   "champion": "beyond:uvvu",
+   "format": "starter",
+   "cards": {
+    "beyond:uvvu": 2,
+    "beyond:deep_hunger": 2,
+    "beyond:glowworm_lure": 3,
+    "beyond:maw_spawn": 3,
+    "beyond:cave_lurker": 3,
+    "beyond:into_the_maw": 3,
+    "beyond:sunless_lake": 2,
+    "beyond:deep_horror": 2
+   }
+  },
+  {
+   "id": "beyond:starter_ragna",
+   "name": "the Boulder-Thrower (starter)",
+   "champion": "beyond:ragna",
+   "format": "starter",
+   "cards": {
+    "beyond:ragna": 2,
+    "beyond:skybreaker_throw": 2,
+    "beyond:rock_tosser": 3,
+    "beyond:mountain_sling": 3,
+    "beyond:hill_giant": 3,
+    "beyond:avalanche": 2,
+    "beyond:boulder_field": 2,
+    "beyond:boulder": 3
+   }
+  },
+  {
+   "id": "beyond:starter_brunhar",
+   "name": "the Trampling Titan (starter)",
+   "champion": "beyond:brunhar",
+   "format": "starter",
+   "cards": {
+    "beyond:brunhar": 2,
+    "beyond:unstoppable_charge": 2,
+    "beyond:stampede_calf": 3,
+    "beyond:iron_bull": 3,
+    "beyond:war_horn": 3,
+    "beyond:herd_leader": 3,
+    "beyond:trampled_road": 2,
+    "beyond:charging_titan": 2
+   }
+  },
+  {
+   "id": "beyond:starter_gaurok",
+   "name": "the Roaring Peak (starter)",
+   "champion": "beyond:gaurok",
+   "format": "starter",
+   "cards": {
+    "beyond:gaurok": 2,
+    "beyond:mountain_bellow": 2,
+    "beyond:ash_hound": 3,
+    "beyond:echoing_crag": 3,
+    "beyond:magma_herald": 3,
+    "beyond:ash_howl": 3,
+    "beyond:caldera": 2,
+    "beyond:lava_titan": 2
+   }
+  },
+  {
+   "id": "beyond:starter_tiko",
+   "name": "the Titan-Child (starter)",
+   "champion": "beyond:tiko",
+   "format": "starter",
+   "cards": {
+    "beyond:tiko": 2,
+    "beyond:big_day": 2,
+    "beyond:sprout_titan": 3,
+    "beyond:titan_youngster": 3,
+    "beyond:big_step": 3,
+    "beyond:playmate_giant": 3,
+    "beyond:crater_playground": 2,
+    "beyond:growing_guardian": 2
+   }
+  },
+  {
+   "id": "beyond:starter_vellka",
+   "name": "the Colossus-Builder (starter)",
+   "champion": "beyond:vellka",
+   "format": "starter",
+   "cards": {
+    "beyond:vellka": 2,
+    "beyond:raise_the_colossus": 2,
+    "beyond:ridge_crew": 3,
+    "beyond:crane_ox": 3,
+    "beyond:chisel_and_chain": 3,
+    "beyond:titan_arm": 3,
+    "beyond:titan_forge": 2,
+    "beyond:colossus_frame": 2
+   }
+  }
+ ]
+}

@@ -96,6 +96,10 @@ TRACKS = [
     ("necropolis_battle", "The Gilded Necropolis", "battle", "Hidden Temple", "Eldritch Grim",
      "hidden-temple", "hidden_temple_0.wav", None),
 ]
+# Second-wave Worlds Beyond sets keep their rows with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from worlds2 import build as _worlds2  # noqa: E402
+TRACKS += [row for rows in _worlds2.set_field("music") for row in rows]
 # Older adventure regions that share a track with one of the nine.
 EXTRA_REGIONS = {"iron_dominion_battle": ["Ashfall Keep"]}
 QUALITY = "0"       # libvorbis -q:a (the first batch used 1)

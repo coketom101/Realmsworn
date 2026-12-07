@@ -185,6 +185,9 @@ TABLE = {
     "expansion1:champ_hallam": ["swarm", "assault"],
     "expansion1:champ_ebba": ["swarm", "assault"],
 }
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402  second-wave Worlds Beyond sets keep their buckets in their designs
+TABLE.update(_worlds2.table("synergies"))
 
 
 # The 63 new champions (2026-12-07): their rows live with each kit in tools/champions63/.

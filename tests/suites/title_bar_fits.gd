@@ -60,3 +60,23 @@ func test_a_bar_with_huge_numbers_still_fits():
 	var chips = bar.get_child(0).get_children().filter(func(c): return c is PanelContainer)
 	check(chips.size() == 6 and chips.all(func(c): return c.get_theme_stylebox("panel").content_margin_left == 6), "all six chips are still there, slimmer")
 	completed = true
+
+func test_the_deck_button_keeps_its_width_when_the_drawer_opens_and_closes():
+	# 2.2 sweep: the bar was fitted while the button said HIDE DECK; closing the drawer swapped in the longer
+	# DECK & POWERS without fitting the bar again, and the page ran 61 px past a 1280-wide window
+	var ui = _run(40)
+	var screens = ui.adventure_ui
+	for opened in [false, true]:
+		if screens.drawer_open != opened:
+			screens.toggle_drawer()
+		ui.show_run()
+		var tog = ui.screen_root.find_children("RunPanelToggle", "", true, false)
+		check(not tog.is_empty(), "the map has its DECK & POWERS button")
+		if tog.is_empty():
+			break
+		var b = tog[-1]
+		var wide = AdventureScreens.button_text_w(b, "DECK & POWERS")
+		check(wide > 150, "the longer text is measured (%d)" % wide)
+		check(b.custom_minimum_size.x >= wide and b.custom_minimum_size.x >= AdventureScreens.button_text_w(b, "HIDE DECK"),
+				"built with the drawer %s, the button already has room for both texts (%d, needs %d)" % ["open" if opened else "closed", b.custom_minimum_size.x, wide])
+	completed = true

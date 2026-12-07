@@ -125,8 +125,10 @@ func _layout(title, drawer = false):
 	if drawer_mode:
 		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
 		tog.name = "RunPanelToggle"
+		# sized for the wider of its two texts: the bar is fitted once, and toggle_drawer only swaps the text (2.2
+		# sweep: a bar fitted with HIDE DECK grew 61 px past a 1280-wide window when the drawer closed)
 		tog.text = "HIDE DECK" if drawer_open else "DECK & POWERS"
-		tog.custom_minimum_size.x = 150
+		tog.custom_minimum_size.x = max(150.0, button_text_w(tog, "DECK & POWERS"), button_text_w(tog, "HIDE DECK"))
 		tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
 	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
@@ -205,6 +207,14 @@ func _layout(title, drawer = false):
 	ui.inspect_panel = hover
 	ui.inspect_label = null
 	return [main, side]
+
+# How wide a button is with `text` in it: its font and padding, measured directly (a Button outside the scene tree
+# has no theme cache yet and reports no text width).
+static func button_text_w(b, text) -> float:
+	var font = b.get_theme_font("font")
+	if font == null:
+		return 0.0
+	return ceil(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x + b.get_theme_stylebox("normal").get_minimum_size().x)
 
 # The DECK button: opens or closes the run panel's drawer without redrawing the page.
 func toggle_drawer():

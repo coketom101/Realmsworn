@@ -3,7 +3,7 @@ Unburdened (Unburden), Null (Unmake), Orvanne (Recur) and Kethra (Equivalence). 
 champion's block below (see core.py); helpers in astra_extras.py."""
 from champions63.core import (Batch, S, ab, op, when, cond, cmp, NOT, C, N, at_least, perm, temp, grant, dmg, heal,
                               draw, summon, create, ctr, reset, rally, stun, frost, HAS_ENEMY, OTHER)
-from champions63.astra_extras import lu as _lu, gs, rs, re_, gem, kill, with_kw, with_sub, has_kw, sub_is
+from champions63.astra_extras import boost_deck, lu as _lu, gs, rs, re_, gem, kill, with_kw, with_sub, has_kw, sub_is
 
 B = Batch("astra_rev", "astra_rev")
 V = "astra_rev:"
@@ -529,3 +529,10 @@ ch.look = ("Kethra, a tall serene woman with dark skin and a silver blindfold ov
 ch.final_look = "towering over the end of the world, her golden scale weighing two whole armies of stars"
 ch.star_motif = "a pair of golden scales hanging perfectly level"
 ch.relic_look = "a single golden scale pan engraved with stars, glowing softly"
+
+# Sim tuning (2026-12-07, tools/champion_matchups.gd games=4 vs the 40 base champions): the weakest starting decks get
+# bigger followers (key: (Power, Health, champion's first form too)).
+TUNING = {"kethra": (1, 2, False), "orvanne": (1, 0, False)}
+for _c in B.champions:
+    if _c.key in TUNING:
+        boost_deck(B, _c, *TUNING[_c.key])

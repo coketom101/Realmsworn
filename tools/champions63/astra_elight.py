@@ -3,7 +3,7 @@ Saint Odile (Bellsong), Brother Benedikt (Reliquary), Lady Ysmeine (Hymn) and Si
 each kit lives in its champion's block below (see core.py); helpers in astra_extras.py."""
 from champions63.core import (Batch, S, ab, op, when, cond, cmp, NOT, C, N, at_least, perm, temp, grant, dmg, heal,
                               draw, summon, create, ctr, reset, rally, stun, frost, HAS_ENEMY, OTHER)
-from champions63.astra_extras import lu as _lu, gs, rs, re_, gem, kill, with_kw, with_sub, has_kw, sub_is
+from champions63.astra_extras import boost_deck, lu as _lu, gs, rs, re_, gem, kill, with_kw, with_sub, has_kw, sub_is
 
 B = Batch("astra_elight", "astra_elight")
 E = "astra_elight:"
@@ -20,8 +20,8 @@ def lu(counter, n, into):
 # 36. Saint Odile the Bellwarden: Bellsong. Every Hallowed death rings the bell for the whole line.
 # =====================================================================================================================
 HAL = has_kw("hallowed")
-B.keyword("bellsong", "Bellsong", "When a Hallowed ally dies, the bell tolls: grant all allies +0|+1. Draw 1 (once a round).",
-          [ab("ally_dies", perm("all_allies", 0, 1), ctr("tolls"), cond=HAL), ab("ally_dies", draw(1), cond=HAL, per_round=1)],
+B.keyword("bellsong", "Bellsong", "When a Hallowed ally dies, the bell tolls: grant all allies +1|+1. Draw 1 (once a round).",
+          [ab("ally_dies", perm("all_allies", 1, 1), ctr("tolls"), cond=HAL), ab("ally_dies", draw(1), cond=HAL, per_round=1)],
           glyph="a great bronze bell with a single golden ray ringing out", look="halo", ai_value=0.6)
 BS = E + "bellsong"
 ch = B.champion("odile", "Saint Odile the Bellwarden", "Bellwarden", OL, "the Dawnspire Belfry",
@@ -271,32 +271,24 @@ ch.star_motif = "a golden anvil with a sword laid across it, glowing"
 ch.relic_look = "a small golden anvil engraved with praying saints, glowing white-hot at its edges"
 
 # =====================================================================================================================
-# 38. Lady Ysmeine, the Choir-Mistress: Hymn. Hymn cards played in rising cost in one round add Verses; 3 Verses sing a
-# Crescendo for the whole board.
+# 38. Lady Ysmeine, the Choir-Mistress: Hymn. Hymn cards played at the same or a rising cost add Verses (a cheaper one
+# starts again); 3 Verses sing a Crescendo for the whole board. (First draft reset the song every round: 9% in sims.)
 # =====================================================================================================================
-B.keyword("hymn", "Hymn", "When played: If I cost more than the last Hymn card you played this round, add a Verse. "
-                         "Every 3 Verses in a round sing a Crescendo: grant all allies +1|+1.",
+B.keyword("hymn", "Hymn", "When played: If I cost at least as much as the last Hymn card you played, add a Verse "
+                         "(a cheaper one starts the song again). Every 3 Verses sing a Crescendo: all allies +1|+1.",
           glyph="three golden musical notes rising like a stair", look="gilded_thin", ai_value=0.3)
 HY = E + "hymn"
-RND = {"round": True}
-
-
-def new_round():
-    """Starts this round's song (Verses 0, last Hymn cost 0) unless it already started."""
-    fresh = cmp(C("hymn_round"), "<", RND)
-    return [when(ctr("hymn_last", {"mul": [C("hymn_last"), -1]}), fresh),
-            when(ctr("verse", {"mul": [C("verse"), -1]}), fresh),
-            when(ctr("hymn_round", {"sub": [RND, C("hymn_round")]}), fresh)]
 
 
 def hymn(cost, extra=0):
-    """The Hymn rules, written into each Hymn card with its printed cost (counters hymn_round, hymn_last, verse).
+    """The Hymn rules, written into each Hymn card with its printed cost (counters hymn_last, verse).
     extra: Verses added on top (Crescendo). The Endless Hymn (6-star) sets counter endless_hymn."""
-    out = new_round()
+    out = []
     if extra:
         out.append(ctr("verse", extra))
     sing = at_least("verse", 3)
-    return out + [when(ctr("verse", 1), cmp(C("hymn_last"), "<", cost)),
+    return out + [when(ctr("verse", {"mul": [C("verse"), -1]}), cmp(C("hymn_last"), ">", cost)),
+                  ctr("verse", 1),
                   ctr("hymn_last", {"sub": [cost, C("hymn_last")]}),
                   when(perm("all_allies", 1, 1), sing),
                   when(dmg("all_enemies", 2), sing, at_least("endless_hymn", 1)),
@@ -385,7 +377,7 @@ ch.stars = {
     2: S("Morning Practice", "Game Start: Gain 1 mana gem and create a Canticle in hand.", gs(gem(), create(E + "canticle"))),
     3: S("Tuning Fork III", "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +2|+1.",
          gs(ctr("crescendos", 1)), ab("ally_summoned", perm("event_unit", 2, 1), cond=has_kw(HY))),
-    4: S("Two-Part Harmony", "Round Start: Add a Verse.", rs(new_round() + [ctr("verse", 1)])),
+    4: S("Two-Part Harmony", "Round Start: Add a Verse.", rs([ctr("verse", 1)])),
     5: S("Pilgrim Choir", "When you summon a Pilgrim or a Templar, grant it +1|+1.",
          ab("ally_summoned", perm("event_unit", 1, 1), cond=cond("any", conditions=[sub_is("pilgrim"), sub_is("templar")]))),
     6: S("The Endless Hymn", "Your Crescendos also deal 2 to all enemies. Round Start: Grant all allies +1|+0 this round "
@@ -400,7 +392,7 @@ ch.mark3 = ("Mark of the Choir", "One voice is a prayer. A hundred is a hymn.",
             [ab("ally_summoned", draw(1), cond=has_kw(HY), per_round=1)])
 ch.mark6 = ("Mark of the Last Chorus", "The final note is held until the walls fall.",
             "Round Start: Add a Verse and grant all allies +1|+0.",
-            [rs(new_round() + [ctr("verse", 1), perm("all_allies", 1, 0)])])
+            [rs([ctr("verse", 1), perm("all_allies", 1, 0)])])
 ch.item = dict(slug="hymnal", name="Gilded Hymnal", rarity="rare", slots=["unit"],
                text="When summoned: Grant all allies +1|+0 this round.", look="a small gilded hymn book with a red ribbon",
                arch="empower", abilities=[ab("on_summon", temp("all_allies", 1, 0))])
@@ -558,3 +550,10 @@ ch.look = ("Sir Lumen, a lean knight in his thirties with tousled brown hair and
 ch.final_look = "on a mountain top as a chain of beacons lights up across the whole land behind him"
 ch.star_motif = "a lantern shining a golden beam through darkness"
 ch.relic_look = "a short white candle wick that burns with a golden flame in a crystal holder"
+
+# Sim tuning (2026-12-07, tools/champion_matchups.gd games=4 vs the 40 base champions): the weakest starting decks get
+# bigger followers (key: (Power, Health, champion's first form too)).
+TUNING = {"odile": (1, 1, True), "benedikt": (1, 1, True), "ysmeine": (2, 1, True), "lumen": (1, 1, False)}
+for _c in B.champions:
+    if _c.key in TUNING:
+        boost_deck(B, _c, *TUNING[_c.key])

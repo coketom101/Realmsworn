@@ -2813,3 +2813,9 @@ Thomas: "anywhere possible for everything in the game with both code and free so
   tests/suites/champions63_astra.gd (each word, plus an AI battle with every new starting deck).
 - The Godot pack loader is stricter than tools/validate_content.py: unknown champion themes, board_fx looks outside
   keyword_fx.LOOKS, unknown keyword fields and duplicate ids across a pack's files only fail there. Run the suite.
+- Sims (tools/champion_matchups.gd games=4, starting deck vs the 40 base champions; ids need the champ_ part, e.g.
+  only=champ_vexis): first draft 2% to 60%; after lifting the weakest eight (TUNING tables at the end of each module:
+  bigger followers via astra_extras.boost_deck; Hymn keeps its Verses across rounds; Bellsong +1|+1; Hollowmaw's later
+  forms no longer eat an ally every Round End and his deck plays Bone Bearer and Hollow Choir) all twelve win 41% to
+  60%: Vexis 60, Null 57, Orvanne 57, Dreadmaw 54, Unburdened 52, Seratha 50, Kethra 47, Benedikt 42, Ysmeine 42,
+  Hollowmaw 41, Odile 41, Lumen 41 (the older Astralab champions: 34% to 92%). Nothing was lowered.

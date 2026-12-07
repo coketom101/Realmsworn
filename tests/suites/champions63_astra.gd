@@ -91,7 +91,8 @@ func test_recur_returns_on_the_next_draw():
 	check(not g.players[0]["hand"].has("astra_rev:echo_sentinel"), "not into the hand")
 	check(int(g.players[0]["counters"].get("recurs", 0)) == 1, "counter recurs")
 	var back = g.players[0]["board"][-1]
-	check(int(back["power"]) == 3 and int(back["health"]) == 4, "Orvanne grants a Recurring ally +1|+1 (%d|%d)" % [back["power"], back["health"]])
+	var printed = _pdb().cards["astra_rev:echo_sentinel"]
+	check(int(back["power"]) == int(printed["power"]) + 1 and int(back["health"]) == int(printed["health"]) + 1, "Orvanne grants a Recurring ally +1|+1 (%d|%d)" % [back["power"], back["health"]])
 	# Champions never recur.
 	var champ = _put(g, 0, "astra_rev:orvanne")
 	_kill(g, champ)
@@ -102,13 +103,16 @@ func test_recur_returns_on_the_next_draw():
 func test_hymn_rising_costs_sing_a_crescendo():
 	var g = _game()
 	_put(g, 0, "astra_elight:choir_novice")
-	g.players[0]["counters"]["hymn_round"] = g.round_num
 	check(_play(g, "astra_elight:canticle", g.players[0]["board"][0]["uid"]), "1-cost Hymn")
 	check(_play(g, "astra_elight:cantor_of_the_order"), "2-cost Hymn")
 	check(int(g.players[0]["counters"].get("verse", 0)) == 2, "two verses: %s" % g.players[0]["counters"].get("verse", 0))
 	check(_play(g, "astra_elight:chorister_knight"), "3-cost Hymn")
 	check(int(g.players[0]["counters"].get("crescendos", 0)) == 1, "three rising verses sing a Crescendo")
 	check(int(g.players[0]["counters"].get("verse", 0)) == 0, "the verses start again")
+	check(_play(g, "astra_elight:canticle", g.players[0]["board"][0]["uid"]), "a cheaper Hymn")
+	check(int(g.players[0]["counters"].get("verse", 0)) == 1, "a cheaper Hymn starts the song again at one Verse")
+	check(_play(g, "astra_elight:canticle", g.players[0]["board"][0]["uid"]), "the same cost again")
+	check(int(g.players[0]["counters"].get("verse", 0)) == 2, "the same cost keeps the song going")
 	check(str(g.error) == "", "no engine errors: %s" % g.error)
 	completed = true
 

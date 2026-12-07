@@ -948,8 +948,8 @@
       "name": "Hollowmaw",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "astra_torment:offering"
@@ -1024,35 +1024,19 @@
           ]
         },
         {
-          "trigger": "round_end",
+          "trigger": "ally_dies",
           "effects": [
-            {
-              "op": "kill",
-              "target": "weakest_ally_follower"
-            },
-            {
-              "op": "add_counter",
-              "counter": "offerings",
-              "amount": 1
-            },
             {
               "op": "draw",
               "amount": 1
             }
           ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 2
-            }
-          ]
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. Round End: Offer your weakest follower and draw 1. Level up: You've made 9 Offerings.",
+      "text": "When an ally dies, grant me +1|+0 and draw 1 (once a round). Level up: You've made 9 Offerings.",
       "level_up": {
         "counter": "offerings",
         "at_least": 9,
@@ -1097,35 +1081,19 @@
           ]
         },
         {
-          "trigger": "round_end",
+          "trigger": "ally_dies",
           "effects": [
-            {
-              "op": "kill",
-              "target": "weakest_ally_follower"
-            },
-            {
-              "op": "add_counter",
-              "counter": "offerings",
-              "amount": 1
-            },
             {
               "op": "draw",
               "amount": 1
             }
           ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 2
-            }
-          ]
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
-      "text": "When an ally dies, grant me +1|+1 and deal 1 to the enemy Nexus. Round End: Offer your weakest follower and draw 1.",
+      "text": "When an ally dies, grant me +1|+1 and deal 1 to the enemy Nexus. Draw 1 (once a round).",
       "subtypes": [
         "acolyte"
       ],
@@ -1139,8 +1107,8 @@
       "name": "Lamb of the Altar",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "last_breath"
       ],
@@ -1170,8 +1138,8 @@
       "name": "Votive Bearer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "last_breath"
       ],
@@ -1272,8 +1240,8 @@
       "name": "Altar Butcher",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "astra_torment:offering"
       ],
@@ -1352,8 +1320,8 @@
       "name": "Hollow Choir",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 6,
+      "power": 6,
+      "health": 8,
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1422,8 +1390,8 @@
       "name": "Ashen Novice",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "last_breath"
       ],
@@ -1490,8 +1458,8 @@
       "name": "Bone Bearer",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1522,8 +1490,8 @@
       "name": "Martyr of the Maw",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "last_breath"
       ],
@@ -1998,8 +1966,8 @@
       "name": "Rat Herald",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2044,8 +2012,8 @@
       "name": "Fever Nurse",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -2144,8 +2112,8 @@
       "name": "Blight Brood",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2181,8 +2149,8 @@
       "name": "Carrion Priest",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -2290,8 +2258,8 @@
       "name": "Fever Leech",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],

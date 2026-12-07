@@ -166,10 +166,10 @@
           "level": 5,
           "reward": {
             "cards": [
-              "astra_torment:hollow_choir"
+              "astra_torment:blood_offering"
             ]
           },
-          "text": "Add a Hollow Choir to the starting deck"
+          "text": "Add a Blood Offering to the starting deck"
         },
         {
           "level": 7,
@@ -246,9 +246,9 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "astra_torment:hollow_choir",
+        "astra_torment:blood_offering",
         "astra_torment:tithe_of_flesh",
-        "astra_torment:candle_keeper"
+        "astra_torment:hungering_altar"
       ]
     },
     {

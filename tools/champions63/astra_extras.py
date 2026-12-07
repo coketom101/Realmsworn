@@ -69,6 +69,19 @@ def harmful(batch):
     batch.keywords[-1]["harmful"] = True
 
 
+def boost_deck(batch, ch, p=1, h=1, champion=False):
+    """Sim tuning (2026-12-07, champion_matchups vs the 40 base champions): raises the Power and Health of every
+    follower unit of this batch in the champion's starting deck (and its first form with champion=True). Only ever
+    raises: weak new champions are lifted toward the middle of the roster, never pulled down."""
+    ids = set(ch.deck) - {ch.forms[0]}
+    if champion:
+        ids.add(ch.forms[0])
+    for c in batch.cards:
+        if c["id"] in ids and c.get("type") == "unit":
+            c["power"] += p
+            c["health"] += h
+
+
 STORY_KEYS = ("prefix", "region", "style", "theme", "object_theme")
 THEMES = {
     "astra_torment": "astra_torment.json",

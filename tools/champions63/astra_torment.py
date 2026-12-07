@@ -3,7 +3,7 @@
 champion's block below (see core.py); helpers in astra_extras.py."""
 from champions63.core import (Batch, S, ab, op, when, cond, cmp, NOT, C, N, at_least, perm, temp, grant, dmg, heal,
                               draw, summon, create, ctr, reset, rally, stun, frost, HAS_ENEMY, OTHER)
-from champions63.astra_extras import lu as _lu, gs, rs, re_, gem, kill, with_kw, with_sub, has_kw, sub_is, harmful
+from champions63.astra_extras import boost_deck, lu as _lu, gs, rs, re_, gem, kill, with_kw, with_sub, has_kw, sub_is, harmful
 
 B = Batch("astra_torment", "astra_torment")
 T = "astra_torment:"
@@ -180,13 +180,13 @@ B.form("hollowmaw", "Hollowmaw", 3, 2, 4, [OF],
        "a gaunt hooded priest with a jaw of bare bone, laying a candle on a blood-dark altar",
        level_up=lu("offerings", 4, "hollowmaw_2"))
 B.form("hollowmaw_2", "Hollowmaw, Mouth of the Altar", 3, 4, 5, [OF],
-       "When an ally dies, grant me +1|+0. Round End: Offer your weakest follower and draw 1. Level up: You've made 9 Offerings.",
-       [ab("ally_dies", perm("self", 1, 0)), re_(offer("weakest_ally_follower") + [draw(1)], cond=MANY)],
+       "When an ally dies, grant me +1|+0 and draw 1 (once a round). Level up: You've made 9 Offerings.",
+       [ab("ally_dies", perm("self", 1, 0)), ab("ally_dies", draw(1), per_round=1)],
        "raising a bone knife over a hollow altar as violet smoke pours from the cracks in the floor",
        level_up=lu("offerings", 9, "hollowmaw_3"))
 B.form("hollowmaw_3", "Hollowmaw, the Altar Opened", 3, 6, 7, [OF],
-       "When an ally dies, grant me +1|+1 and deal 1 to the enemy Nexus. Round End: Offer your weakest follower and draw 1.",
-       [ab("ally_dies", perm("self", 1, 1), dmg("enemy_nexus", 1)), re_(offer("weakest_ally_follower") + [draw(1)], cond=MANY)],
+       "When an ally dies, grant me +1|+1 and deal 1 to the enemy Nexus. Draw 1 (once a round).",
+       [ab("ally_dies", perm("self", 1, 1), dmg("enemy_nexus", 1)), ab("ally_dies", draw(1), per_round=1)],
        "standing in the open jaws of a colossal stone altar-beast, the ghosts of the offered kneeling around him")
 B.unit("lamb_of_the_altar", "Lamb of the Altar", 1, 1, 2, ["last_breath"], "Last Breath: Draw 1.",
        [ab("on_death", draw(1))], "common", "a frightened young novice in a white shift holding a candle")
@@ -247,9 +247,9 @@ B.unit("grave_candle", "Grave Candle", 1, 1, 2, ["last_breath"], "Last Breath: H
 B.spell("final_tithe", "Final Tithe", 2, "fast", "Kill an ally. Draw 2.", [kill("chosen"), draw(2)], "common",
         "a coin dropped into an open grave", target="ally_unit", general=True)
 ch.deck = {T + "hollowmaw": 2, T + "unholy_communion": 2, T + "lamb_of_the_altar": 2, T + "votive_bearer": 2,
-           T + "blood_offering": 2, T + "rite_of_exchange": 2, T + "altar_butcher": 2, T + "hungering_altar": 2,
+           T + "reliquary_bearer": 2, T + "rite_of_exchange": 2, T + "altar_butcher": 2, T + "hollow_choir": 2,
            T + "ashen_novice": 2, T + "martyr_of_the_maw": 2}
-ch.reward_cards = [T + "hollow_choir", T + "tithe_of_flesh", T + "candle_keeper"]
+ch.reward_cards = [T + "blood_offering", T + "tithe_of_flesh", T + "hungering_altar"]
 ch.stars = {
     1: S("First Candle", "Game Start: Add 1 Offering toward my level-up. Last Breath allies you summon get +1|+0.",
          gs(ctr("offerings", 1)), ab("ally_summoned", perm("event_unit", 1, 0), cond=LB)),
@@ -566,3 +566,10 @@ ch.look = ("Dreadmaw, a huge wolf-like nightmare beast made of black smoke and s
 ch.final_look = "a colossal shadow beast swallowing the moon over the tyrant's castle"
 ch.star_motif = "a pair of huge glowing violet eyes in black smoke"
 ch.relic_look = "a heavy spiked collar of black iron with a violet gem that looks like an eye"
+
+# Sim tuning (2026-12-07, tools/champion_matchups.gd games=4 vs the 40 base champions): the weakest starting decks get
+# bigger followers (key: (Power, Health, champion's first form too)).
+TUNING = {"hollowmaw": (2, 2, True), "seratha": (1, 1, False)}
+for _c in B.champions:
+    if _c.key in TUNING:
+        boost_deck(B, _c, *TUNING[_c.key])

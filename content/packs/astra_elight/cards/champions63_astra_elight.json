@@ -6,8 +6,8 @@
       "name": "Saint Odile",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "astra_elight:bellsong"
@@ -147,8 +147,8 @@
       "name": "Bell Novice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "hallowed"
       ],
@@ -166,8 +166,8 @@
       "name": "Vigil Templar",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "hallowed"
       ],
@@ -229,8 +229,8 @@
       "name": "Knight of the Knell",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "hallowed",
         "tough"
@@ -320,8 +320,8 @@
       "name": "Bell-Choir Martyr",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "hallowed",
         "last_breath"
@@ -381,8 +381,8 @@
       "name": "Candle Bearer",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 3,
+      "health": 2,
       "keywords": [
         "hallowed"
       ],
@@ -667,8 +667,8 @@
       "name": "Brother Benedikt",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "astra_elight:reliquary"
@@ -848,8 +848,8 @@
       "name": "Forge Novice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "astra_elight:reliquary"
       ],
@@ -879,8 +879,8 @@
       "name": "Lightforge Templar",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "astra_elight:reliquary"
       ],
@@ -1002,8 +1002,8 @@
       "name": "Abbey Squire",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "astra_elight:reliquary"
       ],
@@ -1303,8 +1303,8 @@
       "name": "Lady Ysmeine",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "keywords": [
         "astra_elight:hymn"
@@ -1313,30 +1313,6 @@
         {
           "trigger": "on_play",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
             {
               "op": "add_counter",
               "counter": "verse",
@@ -1352,55 +1328,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 3
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 3
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -1591,30 +1529,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -1628,55 +1542,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 1
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 1
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -1772,30 +1648,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -1809,55 +1661,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 2
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 2
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -1943,8 +1757,8 @@
       "name": "Choir Novice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -1952,30 +1766,6 @@
         {
           "trigger": "on_play",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
             {
               "op": "add_counter",
               "counter": "verse",
@@ -1991,55 +1781,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 1
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 1
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -2126,8 +1878,8 @@
       "name": "Cantor of the Order",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -2135,30 +1887,6 @@
         {
           "trigger": "on_play",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
             {
               "op": "add_counter",
               "counter": "verse",
@@ -2174,55 +1902,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 2
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 2
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -2321,8 +2011,8 @@
       "name": "Chorister Knight",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -2330,30 +2020,6 @@
         {
           "trigger": "on_play",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
             {
               "op": "add_counter",
               "counter": "verse",
@@ -2369,55 +2035,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 3
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 3
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -2522,30 +2150,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -2559,55 +2163,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 3
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 3
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -2700,8 +2266,8 @@
       "name": "Organ Master",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 6,
+      "health": 5,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -2709,30 +2275,6 @@
         {
           "trigger": "on_play",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
             {
               "op": "add_counter",
               "counter": "verse",
@@ -2748,55 +2290,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 4
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 4
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -2902,30 +2406,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -2939,55 +2419,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 5
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 5
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -3083,27 +2525,8 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
+          "counter": "verse",
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -3120,38 +2543,10 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 3
             }
           ]
         },
@@ -3159,21 +2554,6 @@
           "op": "add_counter",
           "counter": "verse",
           "amount": 1
-        },
-        {
-          "op": "add_counter",
-          "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 3
-            }
-          ]
         },
         {
           "op": "add_counter",
@@ -3274,30 +2654,6 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
               "counter": "verse",
               "amount": {
                 "mul": [
@@ -3311,55 +2667,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 1
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 1
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -3455,30 +2773,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -3492,55 +2786,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 2
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 2
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -3641,30 +2897,6 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
               "counter": "verse",
               "amount": {
                 "mul": [
@@ -3678,55 +2910,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 3
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 3
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -3830,30 +3024,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -3867,55 +3037,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 4
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 4
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -4019,30 +3151,6 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
               "counter": "verse",
               "amount": {
                 "mul": [
@@ -4056,55 +3164,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 4
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 4
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -4229,30 +3299,6 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "hymn_last",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "hymn_last"
-                  },
-                  -1
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
               "counter": "verse",
               "amount": {
                 "mul": [
@@ -4266,55 +3312,17 @@
                 {
                   "type": "compare",
                   "left": {
-                    "counter": "hymn_round"
+                    "counter": "hymn_last"
                   },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "hymn_round",
-              "amount": {
-                "sub": [
-                  {
-                    "round": true
-                  },
-                  {
-                    "counter": "hymn_round"
-                  }
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_round"
-                  },
-                  "op": "<",
-                  "right": {
-                    "round": true
-                  }
+                  "op": ">",
+                  "right": 5
                 }
               ]
             },
             {
               "op": "add_counter",
               "counter": "verse",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "hymn_last"
-                  },
-                  "op": "<",
-                  "right": 5
-                }
-              ]
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -4410,30 +3418,6 @@
       "effects": [
         {
           "op": "add_counter",
-          "counter": "hymn_last",
-          "amount": {
-            "mul": [
-              {
-                "counter": "hymn_last"
-              },
-              -1
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
           "counter": "verse",
           "amount": {
             "mul": [
@@ -4447,55 +3431,17 @@
             {
               "type": "compare",
               "left": {
-                "counter": "hymn_round"
+                "counter": "hymn_last"
               },
-              "op": "<",
-              "right": {
-                "round": true
-              }
-            }
-          ]
-        },
-        {
-          "op": "add_counter",
-          "counter": "hymn_round",
-          "amount": {
-            "sub": [
-              {
-                "round": true
-              },
-              {
-                "counter": "hymn_round"
-              }
-            ]
-          },
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_round"
-              },
-              "op": "<",
-              "right": {
-                "round": true
-              }
+              "op": ">",
+              "right": 1
             }
           ]
         },
         {
           "op": "add_counter",
           "counter": "verse",
-          "amount": 1,
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "hymn_last"
-              },
-              "op": "<",
-              "right": 1
-            }
-          ]
+          "amount": 1
         },
         {
           "op": "add_counter",
@@ -4837,8 +3783,8 @@
       "name": "Lantern Bearer",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "astra_elight:lightwatch"
       ],
@@ -4856,8 +3802,8 @@
       "name": "Beacon Squire",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4908,8 +3854,8 @@
       "name": "Night Patrol",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "astra_elight:lightwatch"
       ],
@@ -5073,8 +4019,8 @@
       "name": "Torch Runner",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 3,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -5163,8 +4109,8 @@
       "name": "Shieldbearer of Dawn",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 5,
+      "power": 3,
+      "health": 6,
       "keywords": [
         "barrier"
       ],

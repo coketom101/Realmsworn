@@ -2567,6 +2567,31 @@
       "champions": [
         "expansion1:champ_thyra"
       ]
+    },
+    {
+      "id": "expansion1:item_bone_charm",
+      "name": "Bone Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Call a Spirit.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_odran"
+      ]
     }
   ]
 }

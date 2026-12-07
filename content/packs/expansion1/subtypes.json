@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "spirit_call",
+      "name": "Spirit Call",
+      "plural": "Spirit Calls",
+      "regions": [
+        "Frostmere"
+      ],
+      "text": "The four animal spirits a spirit-walker can call: Boar, Wolf, Elk and Owl."
+    }
+  ]
+}

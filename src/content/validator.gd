@@ -341,7 +341,7 @@ func _economy(e, extra):
 		_err("default_rewards must be an object")
 	else:
 		_outcomes(d, "default", extra)
-	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback", "curses", "prestige"]:
+	for key in ["relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "curses", "prestige"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
 	# What curse heat pays (RunExtras.DEFAULT_PAY) and the duo partner's XP share.
@@ -393,12 +393,29 @@ func _economy(e, extra):
 			last = int(t["points"])
 			_bundle(t.get("rewards", {}), "vault tier", extra, false)
 	if typeof(e.get("relic_upgrades", {})) == TYPE_DICTIONARY and e.get("relic_upgrades", {}).has("max_rank") \
-			and not _int_range(e["relic_upgrades"]["max_rank"], 1, 5):
-		_err("relic_upgrades max_rank must be 1 to 5")
+			and not _int_range(e["relic_upgrades"]["max_rank"], 1, 10):
+		_err("relic_upgrades max_rank must be 1 to 10")
+	for k in ["ascend_rank", "free_levels_to"]:
+		if typeof(e.get("relic_upgrades", {})) == TYPE_DICTIONARY and e.get("relic_upgrades", {}).has(k) \
+				and not _int_range(e["relic_upgrades"][k], 0, 10):
+			_err("relic_upgrades %s must be 0 to 10" % k)
 	if typeof(e.get("relic_upgrades", {})) == TYPE_DICTIONARY and e.get("relic_upgrades", {}).has("scale"):
 		var scale = e["relic_upgrades"]["scale"]
-		if typeof(scale) != TYPE_ARRAY or scale.is_empty() or scale.any(func(x): return not typeof(x) in [TYPE_INT, TYPE_FLOAT] or x < 1 or x > 5):
-			_err("relic_upgrades scale must be a list of numbers from 1 to 5")
+		if typeof(scale) != TYPE_ARRAY or scale.is_empty() or scale.any(func(x): return not typeof(x) in [TYPE_INT, TYPE_FLOAT] or x < 1 or x > 10):
+			_err("relic_upgrades scale must be a list of numbers from 1 to 10")
+	var tu = e.get("treasure_upgrades", {})
+	if typeof(tu) == TYPE_DICTIONARY:
+		for k in tu:
+			if not k in ["max_level", "stat_per_level", "scale", "cost_cut", "echo_level", "free_levels_to", "duplicate", "costs"]:
+				_err("treasure_upgrades unknown field " + str(k))
+		for k in ["max_level", "echo_level", "free_levels_to"]:
+			if tu.has(k) and not _int_range(tu[k], 0, 10):
+				_err("treasure_upgrades %s must be 0 to 10" % k)
+		if tu.has("costs") and typeof(tu["costs"]) != TYPE_ARRAY:
+			_err("treasure_upgrades costs must be a list")
+		elif tu.has("costs"):
+			for c in tu["costs"]:
+				_bundle(c, "treasure_upgrades cost", extra, false)
 	var per = e.get("adventure_rewards", {})
 	if typeof(per) != TYPE_DICTIONARY:
 		_err("adventure_rewards must be an object")
@@ -412,7 +429,7 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
-				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses",
+				"relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses",
 				"prestige"]:
 			_err("unknown field " + str(key))
 

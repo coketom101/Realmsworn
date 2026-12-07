@@ -234,6 +234,8 @@ func why_cannot_use(index, deck_index = -1, power_id = "") -> String:
 			var base = db().base_of(deck[deck_index])
 			if base == run.state["champion"] and s["service"] != "copy_card":
 				return "Your champion cannot leave the deck."
+			if run.is_treasure(deck[deck_index]):
+				return "Your treasure stays with you all adventure."
 			if db().cards.get(base, {}).get("champion", false) and s["service"] == "copy_card":
 				return "Champions cannot be copied here."
 			var leaving = 1

@@ -2,6 +2,7 @@ extends RefCounted
 # Champion levels, XP, unlocks, level rewards and relic loadouts. Works on the profile Dictionary;
 # all numbers come from content (progression.json, champions.json), never from code.
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
+const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const World = preload("res://src/adventure/world.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
@@ -119,7 +120,12 @@ func start_bonuses(champ_id, fixed = {}):
 	if not marks.is_empty():
 		# Champion Marks power up with the champion's prestige tier like its stars do
 		sources.append(Prestige.tier_effect(db, {"powers": marks}, prestige_tier(champ_id)))
-	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
+	var b = combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
+	# The treasure the champion carries (one per adventure); trials with fixed stars leave it out like marks.
+	var tr = chosen_treasure(champ_id) if not fixed.has("stars") else ""
+	if tr != "":
+		b["treasure"] = levelled_treasure(tr)
+	return b
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
 static func combine_bonuses(sources, base_relic_slots = 1):
@@ -457,11 +463,18 @@ func why_adventure_locked(adv_id):
 	return ""
 
 # ---------- relics ----------
-# A relic you already own is not kept twice: the copy turns into currencies (economy "duplicates").
-# Returns what the copy turned into ({} for a new relic).
+# A relic you already own is not kept twice: the copy raises it one level for free up to relic_upgrades
+# "free_levels_to" (5), else it turns into currencies (economy "duplicates").
+# Returns what the copy turned into ({} for a new relic; {"free_level": 1} for a free level).
 func grant_relic(relic_id):
 	var inv = profile["relics"]
 	if int(inv.get(relic_id, 0)) >= 1 and db.relics.has(relic_id):
+		var free_to = min(int(relic_rules().get("free_levels_to", 0)), max_relic_rank())
+		if relic_rank(relic_id) < free_to:
+			var ranks = profile.get("relic_ranks", {})
+			ranks[relic_id] = relic_rank(relic_id) + 1
+			profile["relic_ranks"] = ranks
+			return {"free_level": 1}
 		return _convert_duplicate(relic_id)
 	inv[relic_id] = int(inv.get(relic_id, 0)) + 1
 	return {}
@@ -559,6 +572,7 @@ func relic_rules():
 
 # Puts the active economy's rank rules on the content db; upgraded relics built with other rules are rebuilt.
 func sync_relic_rules():
+	sync_treasure_rules()
 	var rules = relic_rules()
 	if JSON.stringify(rules) == JSON.stringify(db.relic_rank_rules):
 		return
@@ -572,7 +586,11 @@ func relic_rank(relic_id):
 	return clamp(int(ranks.get(RelicRanks.base_of(relic_id), 1)), 1, max_relic_rank())
 
 func max_relic_rank():
-	return max(1, int(relic_rules().get("max_rank", 3)))
+	return max(1, int(relic_rules().get("max_rank", RelicRanks.DEFAULT_RULES["max_rank"])))
+
+# True when the relic is at its Ascended level (every effect happens twice).
+func relic_ascended(relic_id) -> bool:
+	return RelicRanks.is_ascended(relic_rules(), relic_rank(relic_id))
 
 # The cost of raising the relic one rank ({} at max rank).
 func relic_upgrade_cost(relic_id):
@@ -592,7 +610,7 @@ func why_cannot_upgrade_relic(relic_id):
 	if owned(relic_id) <= 0 and not profile.get("sandbox", false):
 		return "You don't own that relic."
 	if relic_rank(relic_id) >= max_relic_rank():
-		return "Already at the highest rank."
+		return "Already at the highest level."
 	var cost = relic_upgrade_cost(relic_id)
 	for name in cost:
 		if currency(name) < int(cost[name]):
@@ -627,12 +645,16 @@ func loadout(champ_id):
 		out.append(id if id == "" or (db.relics.has(id) and id != sig) else "")
 	return out
 
-# ---------- the Treasury (boss loot) ----------
-# Legendary boss loot you have claimed (AdventureRun "boss loot"). Treasury cards can turn up in later runs' card
-# offers. profile["treasury"] = [card ids], in the order claimed.
+# ---------- the Treasure Vault (boss loot; src/progression/treasure_levels.gd) ----------
+# Treasures you have won (AdventureRun "boss loot"), kept for good like relics. profile["treasury"] = [card ids] in
+# the order won, profile["treasure_levels"] = {card id: level} (missing = 1), profile["treasure_pick"] =
+# {champion id: card id}: the one treasure that champion carries into its adventures.
 func treasury() -> Array:
 	var t = profile.get("treasury", [])
-	return t.filter(func(id): return db.cards.has(id)) if typeof(t) == TYPE_ARRAY else []
+	return t.filter(func(id): return db.cards.has(id) and db.cards[id].get("loot", false)) if typeof(t) == TYPE_ARRAY else []
+
+func owns_treasure(card_id) -> bool:
+	return treasury().has(TreasureLevels.strip(card_id))
 
 func add_to_treasury(card_id) -> bool:
 	if typeof(profile.get("treasury")) != TYPE_ARRAY:
@@ -640,6 +662,98 @@ func add_to_treasury(card_id) -> bool:
 	if profile["treasury"].has(card_id) or not db.cards.get(card_id, {}).get("loot", false):
 		return false
 	profile["treasury"].append(card_id)
+	return true
+
+# A treasure won: new ones join the Vault; one you own already gets a free level up to "free_levels_to", past it it
+# turns into the "duplicate" currencies. Returns {"new": true}, {"free_level": 1} or the currencies.
+func win_treasure(card_id) -> Dictionary:
+	if add_to_treasury(card_id):
+		return {"new": true}
+	if not owns_treasure(card_id):
+		return {}
+	var rules = treasure_rules()
+	if treasure_level(card_id) < min(int(rules.get("free_levels_to", 0)), max_treasure_level()):
+		_set_treasure_level(card_id, treasure_level(card_id) + 1)
+		return {"free_level": 1}
+	var gains = rules.get("duplicate", {}).duplicate()
+	for name in gains:
+		add_currency(name, int(gains[name]))
+	return gains
+
+func treasure_rules() -> Dictionary:
+	return TreasureLevels.rules_from(economy())
+
+func sync_treasure_rules():
+	var rules = treasure_rules()
+	if JSON.stringify(rules) == JSON.stringify(db.treasure_rules):
+		return
+	db.treasure_rules = rules
+	for id in db.cards.keys():
+		if str(id).contains(TreasureLevels.SEP):
+			db.cards.erase(id)
+
+func max_treasure_level() -> int:
+	return max(1, int(treasure_rules().get("max_level", 10)))
+
+func treasure_level(card_id) -> int:
+	var lv = profile.get("treasure_levels", {})
+	return clamp(int(lv.get(TreasureLevels.strip(card_id), 1)), 1, max_treasure_level()) if typeof(lv) == TYPE_DICTIONARY else 1
+
+func _set_treasure_level(card_id, level):
+	if typeof(profile.get("treasure_levels")) != TYPE_DICTIONARY:
+		profile["treasure_levels"] = {}
+	profile["treasure_levels"][TreasureLevels.strip(card_id)] = int(level)
+
+# The cost of raising the treasure one level ({} at the top).
+func treasure_upgrade_cost(card_id) -> Dictionary:
+	var lv = treasure_level(card_id)
+	if lv >= max_treasure_level():
+		return {}
+	var list = treasure_rules().get("costs", [])
+	if list.is_empty():
+		return {}
+	return list[clamp(lv - 1, 0, list.size() - 1)].duplicate()
+
+func why_cannot_upgrade_treasure(card_id) -> String:
+	if not owns_treasure(card_id) and not profile.get("sandbox", false):
+		return "You don't own that treasure."
+	if treasure_level(card_id) >= max_treasure_level():
+		return "Already at the highest level."
+	var cost = treasure_upgrade_cost(card_id)
+	for name in cost:
+		if currency(name) < int(cost[name]):
+			return "Not enough %s (%d / %d)." % [str(name).replace("_", " "), currency(name), int(cost[name])]
+	return ""
+
+func upgrade_treasure(card_id) -> bool:
+	if why_cannot_upgrade_treasure(card_id) != "":
+		return false
+	var cost = treasure_upgrade_cost(card_id)
+	for name in cost:
+		add_currency(name, -int(cost[name]))
+	_set_treasure_level(card_id, treasure_level(card_id) + 1)
+	return true
+
+# The treasure as it plays at your level (the level id, built on demand).
+func levelled_treasure(card_id) -> String:
+	var id = TreasureLevels.level_id(card_id, treasure_level(card_id))
+	return id if db.materialize(id) else TreasureLevels.strip(card_id)
+
+# The treasure the champion carries ("" for none, or when it is no longer owned or loaded).
+func chosen_treasure(champ_id) -> String:
+	var picks = profile.get("treasure_pick", {})
+	var id = str(picks.get(champ_id, "")) if typeof(picks) == TYPE_DICTIONARY else ""
+	return id if id != "" and owns_treasure(id) else ""
+
+func choose_treasure(champ_id, card_id) -> bool:
+	if card_id != "" and not owns_treasure(card_id):
+		return false
+	if typeof(profile.get("treasure_pick")) != TYPE_DICTIONARY:
+		profile["treasure_pick"] = {}
+	if card_id == "":
+		profile["treasure_pick"].erase(champ_id)
+	else:
+		profile["treasure_pick"][champ_id] = TreasureLevels.strip(card_id)
 	return true
 
 # ---------- the signature slot ----------
@@ -853,10 +967,15 @@ func apply_run(run_state):
 		result["curse_bonus"] = bonus
 	for relic_id in run_state.get("relics_found", []):
 		_note_conversion(result, grant_relic(relic_id))
-	# Boss loot claimed in the run (won or stolen) joins the Treasury for good, win or lose.
+	# Treasures won in the run (boss rewards or stolen) join the Treasure Vault for good, win or lose.
 	for card_id in run_state.get("loot_claimed", []):
-		if add_to_treasury(card_id):
+		var got = win_treasure(card_id)
+		if got.get("new", false):
 			result["treasury"] = result.get("treasury", []) + [card_id]
+		elif got.has("free_level"):
+			result["treasure_levels"] = result.get("treasure_levels", []) + [card_id]
+		else:
+			_note_conversion(result, got)
 	if not eco.is_empty():
 		# Economy entry first, then the adventure's own "rewards" (pack adventures: base economy can't name them).
 		var own = db.adventures.get(run_state["adventure"], {}).get("rewards", {})

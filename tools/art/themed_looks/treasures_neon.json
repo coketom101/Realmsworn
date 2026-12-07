@@ -1,0 +1,16 @@
+{
+ "region": "Neon Verge",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "cyberpunk megacity theme of an invented future city, rain-slick streets, towering chrome arcologies, glowing neon signs in magenta and cyan, holographic adverts, cables and steam, legendary treasure glow",
+ "object_theme": "cyberpunk high-tech theme, chrome, glowing circuitry and magenta and cyan neon light",
+ "champions": {},
+ "cards": {
+  "loot_black_ice_virus": "a glowing magenta computer virus of jagged black ice spreading over a holographic screen in a rainy alley",
+  "loot_vending_army": "a row of hacked neon vending machine robots marching down a rain-slick megacity street",
+  "loot_chrome_arm": "a gleaming chrome cybernetic arm with glowing circuit lines on a surgeon's table under neon light",
+  "loot_zero_day_exploit": "a hacker's glowing cyberdeck with streams of magenta code bursting out of the screen in a dark room",
+  "loot_chrome_ronin": "a cyborg swordsman with a glowing monoblade standing in neon rain on a rooftop, coat whipping in the wind",
+  "loot_firewall_node": "a humming server tower wrapped in a glowing hexagon shield of light in a megacity data centre"
+ }
+}

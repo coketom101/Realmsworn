@@ -7,6 +7,7 @@ const Rng = preload("res://src/engine/rng.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const World = preload("res://src/adventure/world.gd")
+const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
@@ -116,6 +117,13 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 				var id = db.with_item(deck[i], pair.get("item", ""))
 				if id != "":
 					deck[i] = id
+	# The treasure carried into this adventure (Progression.chosen_treasure, src/progression/treasure_levels.gd):
+	# one copy in the deck, drawn by Round 3 of every battle, never removed.
+	var treasure = str(bonuses.get("treasure", ""))
+	if treasure != "" and (not db.materialize(treasure) or not db.cards[treasure].get("loot", false)):
+		treasure = ""
+	if treasure != "":
+		deck.append(treasure)
 	var powers = begin.get("powers", []).duplicate()
 	for pw in bonuses.get("powers", []):
 		if not powers.has(pw):
@@ -130,6 +138,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
 		"powers_gained": 0, "damage_taken": 0}}
+	if treasure != "":
+		state["treasure"] = treasure
 	if generated != null:
 		state["generated"] = generated
 	else:
@@ -820,7 +830,7 @@ func encounter_config():
 	return {"rules": rules_now, "enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
-			"max_nexus": state["max_nexus"], "powers": player_powers,
+			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 
@@ -1159,12 +1169,12 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if event_fight:
 		reward = state["fight"].get("reward", {})
 		state.erase("fight")
-	# Boss loot stolen during the battle (steal_card) is kept: it joins the deck and the Treasury.
+	# Boss loot stolen during the battle (steal_card) is kept: it joins your Treasure Vault (treasures are only
+	# collected, never added to a run's deck; Thomas, 2026-12-07).
 	for id in state["persist"].get("loot_stolen", []):
-		if db.cards.has(id):
-			_add_card(id)
-			_claim_loot(id)
-			_log("Stolen loot kept: " + db.cards[id]["name"])
+		if db.cards.has(db.base_of(id)):
+			_claim_loot(db.base_of(id))
+			_log("Stolen treasure kept: " + db.cards[db.base_of(id)]["name"])
 	state["persist"].erase("loot_stolen")
 	if not event_fight and current_node().get("type", "") == "boss" and boss_loot_on():
 		reward = _with_loot_choice(reward)
@@ -1209,14 +1219,14 @@ func _with_tail(reward, choice) -> Dictionary:
 	return out
 
 # ---------- boss loot ----------
-# Legendary cards marked "loot": true are never in card pools: a boss fights with one shuffled into its deck (the
-# node's enemy "loot", else one picked from the run seed, favouring the adventure's region). Win the battle and a
-# "loot" choice follows the boss's own reward: its treasure plus other legendary loot, one copy into your deck.
-# Steal it during the fight (steal_card, from "loot" too) and you keep it as well. Every claimed loot card is
-# recorded in state["loot_claimed"]; Progression.apply_run adds it to the profile's Treasury, and Treasury cards
-# can turn up in later runs' card offers (adventure "treasury_chance", percent, default 20).
+# Legendary cards marked "loot": true are treasures (src/progression/treasure_levels.gd). They are never in card
+# pools: a boss fights with one at the bottom of its deck (the node's enemy "loot", else one picked from the run seed,
+# favouring the adventure's region or set). Win the battle and a "loot" choice follows the boss's own reward: its
+# treasure first, then one that fits your champion's playstyle, then any other. The pick (or a treasure stolen during
+# the fight with steal_card "loot") is recorded in state["loot_claimed"] and Progression.apply_run puts it in the
+# Treasure Vault for good; it never joins the run's deck. You carry one treasure per run (state "treasure").
 const LOOT_OFFER = 3
-const TREASURY_CHANCE = 20
+const TREASURY_CHANCE = 0   # was 20; treasures are carried one per run now, never offered as cards (2026-12-07)
 
 # Off when the adventure sets "boss_loot": false (or the run state does, e.g. balance sims comparing without it).
 func boss_loot_on() -> bool:
@@ -1257,19 +1267,49 @@ func _with_loot_choice(reward) -> Dictionary:
 		tail["then"] = loot
 	return out
 
-# Loot options: the boss's own treasure first (unless it is already yours), then other loot at random.
+# Loot options: the boss's own treasure first, then one of your champion's playstyles, then any other; treasures you
+# do not own yet (state "treasury", copied from the profile at run start) come before ones you do.
 func _roll_loot(count, exclude) -> Array:
 	var own = boss_loot_card(current_node())
 	var out = []
-	if own != "" and not exclude.has(own) and not state["deck"].has(own):
+	if own != "" and not exclude.has(own):
 		out.append(own)
-	var rest = loot_pool().filter(func(id): return id != own and not exclude.has(id) and not state["deck"].has(id))
+	var owned = state.get("treasury", [])
+	var claimed = state.get("loot_claimed", [])
+	if claimed.has(own):
+		out.clear()
+	var rest = loot_pool().filter(func(id): return id != own and not exclude.has(id) and not claimed.has(id))
 	rng.shuffle(rest)
-	for id in rest:
+	var fresh = rest.filter(func(id): return not owned.has(id))
+	var known = rest.filter(func(id): return owned.has(id))
+	var ordered = fresh + known
+	var styles = champion_treasure_styles()
+	for id in ordered:
+		if out.size() >= min(count, 2):
+			break
+		if styles.has(str(db.cards[id].get("treasure_style", ""))) and not out.has(id):
+			out.append(id)
+	for id in ordered:
 		if out.size() >= count:
 			break
-		out.append(id)
+		if not out.has(id):
+			out.append(id)
 	return out
+
+# The treasure playstyles that fit the run's champion (its synergy buckets, TreasureLevels.STYLES).
+func champion_treasure_styles() -> Array:
+	var buckets = db.champions.get(state.get("champion_id", ""), {}).get("synergies", [])
+	var out = []
+	for st in TreasureLevels.STYLES:
+		for b in TreasureLevels.STYLES[st]["buckets"]:
+			if buckets.has(b) and not out.has(st):
+				out.append(st)
+	return out
+
+# True for the treasure carried into this run (any copy of its card, with or without items).
+func is_treasure(card_id) -> bool:
+	var tr = str(state.get("treasure", ""))
+	return tr != "" and db.base_of(card_id) == db.base_of(tr)
 
 func _claim_loot(id):
 	var claimed = state.get("loot_claimed", [])
@@ -1736,6 +1776,8 @@ func why_cannot_purge(deck_index):
 		return "No such card."
 	if db.base_of(state["deck"][deck_index]) == state["champion"]:
 		return "Your champion cannot be removed."
+	if is_treasure(state["deck"][deck_index]):
+		return "Your treasure stays with you all adventure."
 	if state["deck"].size() <= MIN_DECK:
 		return "Your deck must keep at least %d cards." % MIN_DECK
 	return ""
@@ -2133,8 +2175,8 @@ func choose_reward(index):
 			if db.cards[id].get("loot", false):
 				_claim_loot(id)
 		elif offer["kind"] == "loot":
-			_add_card(id, [offer_unit_item(id)])
-			_claim_loot(id)
+			_claim_loot(id)   # into the Treasure Vault for good (Progression.apply_run), not into this run's deck
+			_log("Treasure won: " + db.cards[id]["name"])
 		elif offer["kind"] == "champion":
 			_add_support(id, int(offer.get("copies", 2)), offer.get("support_items", {}).get(id, []))
 		elif offer["kind"] in ["item", "upgrade"]:
@@ -2389,6 +2431,8 @@ func why_cannot_remove(deck_index):
 		return "No such card."
 	if db.base_of(state["deck"][deck_index]) == state["champion"]:
 		return "Your champion cannot be removed."
+	if is_treasure(state["deck"][deck_index]):
+		return "Your treasure stays with you all adventure."
 	if state["gold"] < state["offer"]["removal_price"]:
 		return "Not enough gold."
 	return ""

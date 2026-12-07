@@ -515,3 +515,8 @@
 ## Phone music download (2026-12-07)
 - The music pack has only been mounted in a headless stage here, not on a real phone; the CI APK is checked for the
   core tracks and music_pack.json. Phones without the pack hear only the core tracks (no region music).
+## Treasures and levels to 10 (2026-12-07)
+- Level 10 relics run every effect twice; a few relics with once-per-battle draws may feel very strong. That is the
+  intent (Thomas: "silly powerful"); sim numbers will follow in a later balance pass, never a nerf.
+- A treasure carried into a run is a normal deck card in battle: the enemy can still answer it (kill, silence).
+- Old saves keep their Treasury list; those treasures now show in the Vault at level 1.

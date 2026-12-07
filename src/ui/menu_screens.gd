@@ -16,6 +16,7 @@ const HISTORY_SCREEN = "res://src/ui/history_screen.gd"
 const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
@@ -216,7 +217,7 @@ func show_menu():
 		_tutorial_offer(page)
 	# A short list beside the tiles (Thomas, 2026-12-06: "main menu does look cluttered"): play, champions and
 	# quests are the tiles; the rest sits in a few groups that open in place; EXIT closes the game.
-	var go = {"cards": ui.show_cards, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
+	var go = {"cards": ui.show_cards, "treasures": show_treasures, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
 		"exit": open_exit_confirm, "adventures": show_champion_first}
 	# Adventure (or Continue), Champions and Quests head the list: the way into adventures stays the same
@@ -418,9 +419,10 @@ func menu_plan() -> Array:
 	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
 	var cache = _cache_caption()
 	var plan = [
-		{"key": "collection", "title": "COLLECTION", "caption": "Cards, Codex, Weekly Cache" + (("  -  " + cache) if cache != "" else ""),
-			"tip": "Every card and the deckbuilder, the Codex of everything in the game, and the Weekly Cache",
+		{"key": "collection", "title": "COLLECTION", "caption": "Cards, Treasures, Codex, Weekly Cache" + (("  -  " + cache) if cache != "" else ""),
+			"tip": "Every card and the deckbuilder, your treasures, the Codex of everything in the game, and the Weekly Cache",
 			"kids": [{"key": "cards", "title": "CARDS", "tip": "Every card with filters, and the deckbuilder for your own decks"},
+				{"key": "treasures", "title": "TREASURES", "tip": "The Treasure Vault: every treasure you won from bosses, and where they level up to 10"},
 				{"key": "codex", "title": "CODEX", "tip": "Every card, keyword, relic, power, boss and region, with lore and where to find each one"},
 				{"key": "cache", "title": "WEEKLY CACHE", "tip": "The Weekly Cache: it fills as you play this week and opens when the week turns over"}]},
 		{"key": "battles", "title": "BATTLES", "tip": "Play local, simulation, tournaments, history of past battles, set battles"},
@@ -673,6 +675,15 @@ func show_codex():
 
 # ---------- weekly cache ----------
 var cache_screen = null
+
+var treasure_ui = null
+func treasures():
+	if treasure_ui == null:
+		treasure_ui = load(TREASURE_UI).new(ui, self)
+	return treasure_ui
+
+func show_treasures():
+	treasures().show_vault()
 
 func show_cache():
 	if cache_screen == null:
@@ -1930,7 +1941,50 @@ func _relic_icon(parent, rid, side, faded = false):
 	if faded:
 		icon.modulate = Color(1, 1, 1, 0.35)
 	parent.add_child(icon)
+	_relic_level_mark(icon, rid, side)
 	return icon
+
+# An owned relic's level on its picture: a gold rim from level 5 (bright and thicker when Ascended) and the level
+# in a corner badge from level 2. Drawn in code, no art.
+func _relic_level_mark(icon, rid, side):
+	var base = RelicRanks.base_of(rid)
+	if prog() == null or not db().relics.has(base) or prog().owned(base) <= 0:
+		return
+	var rank = prog().relic_rank(base)
+	if rank < 2:
+		return
+	var ascended = prog().relic_ascended(base)
+	if rank >= 5:
+		var rim = Panel.new()
+		rim.name = "LevelRim"
+		rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rim.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var sb = StyleBoxFlat.new()
+		sb.draw_center = false
+		sb.border_color = UITheme.GOLD_BRIGHT if ascended else UITheme.GOLD
+		sb.set_border_width_all(3 if ascended else 2)
+		sb.set_corner_radius_all(4)
+		if ascended:
+			sb.shadow_color = Color(UITheme.GOLD_BRIGHT, 0.55)
+			sb.shadow_size = 6
+		rim.add_theme_stylebox_override("panel", sb)
+		icon.add_child(rim)
+	if side < 40:
+		return
+	var badge = Label.new()
+	badge.name = "LevelBadge"
+	badge.text = "ASC" if ascended else RelicRanks.numeral(rank)
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_theme_font_size_override("font_size", max(10, int(side / 5)))
+	badge.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if rank >= 5 else UITheme.TEXT)
+	badge.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	badge.add_theme_constant_override("outline_size", 4)
+	badge.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	badge.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	badge.offset_right = -3
+	badge.offset_bottom = -1
+	icon.add_child(badge)
 
 # A small square picture for a level reward: the relic, item or card it gives, else a drawn symbol.
 func _reward_icon(parent, reward, side = 34):
@@ -2122,13 +2176,14 @@ func _relic_tab(body, id):
 			rm.name = "RemoveRelic%d" % i
 	if relic_pick_slot >= 0:
 		_relic_picker(body, id, relic_pick_slot)
+	treasures().slot_section(body, id)
 	_relic_set_lines(body, prog().equipped_relics(id))
 	_builds_section(body, id)
 	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
 	if _relic_ids().is_empty():
 		ui._add_label(body, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13, UITheme.DIM)
 	if not _relic_ids().is_empty():
-		ui._add_label(body, "Upgrade a relic to raise its numbers for every champion. A relic you find again turns into wild fragments and gemstones.", 12, UITheme.FAINT)
+		ui._add_label(body, "Level a relic up to 10 to raise its numbers for every champion; at level 10 it is Ascended and every effect happens twice. A relic you find again gives it a free level up to level 5, then turns into wild fragments and gemstones.", 12, UITheme.FAINT)
 	for rid in _sorted_relics(_relic_ids()):
 		var rank = prog().relic_rank(rid)
 		var r = db().ability_source(prog().ranked_relic(rid))
@@ -2149,7 +2204,7 @@ func _relic_tab(body, id):
 		if rank < prog().max_relic_rank():
 			var cost = prog().relic_upgrade_cost(rid)
 			var why = prog().why_cannot_upgrade_relic(rid)
-			var b = ui._add_button(line, "Upgrade to %s" % RelicRanks.numeral(rank + 1), _on_upgrade_relic.bind(id, rid))
+			var b = ui._add_button(line, "Level up to %d" % (rank + 1), _on_upgrade_relic.bind(id, rid))
 			b.name = "Upgrade_" + rid.replace(":", "_")
 			b.disabled = why != ""
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -2157,7 +2212,7 @@ func _relic_tab(body, id):
 			b.tooltip_text = "Costs %s.%s" % [", ".join(PackedStringArray(cost.keys().map(func(k): return "%d %s" % [int(cost[k]), CURRENCY_NAMES.get(k, k).to_lower()]))),
 				("\nNext: " + next["text"]) if next != null else ""] + ("\n" + why if why != "" else "")
 		else:
-			ui._add_label(line, "Max rank", 12, UITheme.GOLD_DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			ui._add_label(line, "Ascended" if prog().relic_ascended(rid) else "Max level", 12, UITheme.GOLD_DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 const RARITY_ORDER = ["legendary", "epic", "rare", "common"]
 
@@ -2298,7 +2353,7 @@ func _relic_detail(detail, id, slot, rid, current, _tiles):
 	name.name = "RelicDetailName"
 	UITheme.heading(name, 18, colour, 2, 800)
 	var rank = prog().relic_rank(rid)
-	var sub = str(r.get("rarity", "common")).capitalize() + " relic" + ("  -  rank %s" % RelicRanks.numeral(rank) if rank > 1 else "")
+	var sub = str(r.get("rarity", "common")).capitalize() + " relic" + ("  -  level %d of %d" % [rank, prog().max_relic_rank()] if rank > 1 else "")
 	var only = str(db().relics[rid].get("champion", ""))
 	if only != "" and db().champions.has(only):
 		sub += "  -  %s only" % db().champions[only]["name"].get_slice(",", 0)

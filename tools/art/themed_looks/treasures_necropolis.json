@@ -1,0 +1,16 @@
+{
+ "region": "The Gilded Necropolis",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "ancient desert tomb-kingdom theme of an invented culture, gold and lapis lazuli, sandstone colossi and torchlit burial halls, legendary treasure glow",
+ "object_theme": "ancient desert tomb-kingdom theme, gold and lapis lazuli",
+ "champions": {},
+ "cards": {
+  "loot_sarcophagus_of_kings": "a vast golden sarcophagus in a lapis-blue tomb chamber, its lid sliding open with golden light pouring out",
+  "loot_colossus_of_the_dunes": "a gigantic sandstone guardian statue with a jackal head rising from desert dunes, gold inlay glowing at sunset",
+  "loot_sun_kings_curse": "a golden sun disc cracked by black lines hovering over a tomb, a curse of dark sand pouring onto fallen raiders",
+  "loot_book_of_the_sands": "an ancient papyrus scroll book bound in gold and lapis, its glyphs rising off the page as glowing sand",
+  "loot_golden_death_mask": "a gleaming golden funeral mask with lapis stripes and glowing eyes resting on a stone pedestal in a tomb",
+  "loot_jackal_warden": "a wrapped tomb guardian with a gilded jackal helm and a curved bronze blade, leaping down temple steps"
+ }
+}

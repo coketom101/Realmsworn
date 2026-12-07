@@ -1,0 +1,16 @@
+{
+ "region": "The Starfall",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology, legendary treasure glow",
+ "object_theme": "",
+ "champions": {},
+ "cards": {
+  "loot_mothership_bay": "the open hangar bay of a crashed alien mothership glowing teal, small probes launching out of it into the night",
+  "loot_abductor_beam": "a column of eerie teal light from a hovering alien craft lifting a startled armoured warrior off the ground",
+  "loot_void_leviathan": "a colossal bioluminescent space leviathan rising out of starship wreckage, tendrils glowing teal against a violet sky",
+  "loot_star_core_shard": "a jagged crystal shard of a starship reactor core humming with teal energy, floating above wreckage",
+  "loot_xenoblade": "an organic alien blade grown from teal chitin and glowing veins, resting on a crashed hull panel",
+  "loot_hive_carapace": "a living alien shell armour of layered teal plates, pulsing softly, on a dark alien altar"
+ }
+}

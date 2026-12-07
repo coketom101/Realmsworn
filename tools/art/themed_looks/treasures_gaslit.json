@@ -1,0 +1,16 @@
+{
+ "region": "The Gaslit Veil",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "gothic horror theme, fog-bound gaslit Victorian streets and decaying manors, sickly green gaslight and candle glow, ominous and macabre, legendary treasure glow",
+ "object_theme": "gothic horror theme, tarnished Victorian metalwork, candle glow",
+ "champions": {},
+ "cards": {
+  "loot_seance_table": "a round seance table in a candlelit Victorian parlour, a crystal ball glowing green and ghostly hands rising from it",
+  "loot_silver_bullets": "a box of engraved silver bullets glowing in gaslight beside a revolver on a monster hunter's desk",
+  "loot_night_hunter": "a grim monster hunter in a long coat and wide hat with a silver crossbow on a foggy cobblestone street at night",
+  "loot_hound_kennels": "iron kennels behind a decaying manor at night, glowing green eyes of hounds peering through the fog",
+  "loot_holy_water_vial": "a small crystal vial of glowing holy water on a chain, warding off dark smoke in a gothic chapel",
+  "loot_cursed_heirloom_blade": "an ornate Victorian rapier with a cracked green gem in the hilt, wisps of ghostly smoke curling around its blade"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "region": "Hikari Academy",
+ "prefix": "beyond:",
+ "style": "anime",
+ "theme": "magical modern academy theme, young adult students in navy and gold school uniforms, glowing spirit magic, sunset and neon light, legendary treasure glow",
+ "object_theme": "magical modern academy theme",
+ "champions": {},
+ "cards": {
+  "loot_student_council_seal": "a large golden academy crest glowing on the wall of a student council room, papers floating in a magic breeze",
+  "loot_club_recruitment_day": "a lively academy courtyard full of club stalls and banners, students in navy and gold uniforms waving flyers",
+  "loot_mecha_core_frame": "a sleek white and gold mecha suit frame on a hangar gantry under the academy, its core glowing blue",
+  "loot_festival_ace": "a confident young athlete in a gold sports uniform sprinting past cheering crowds at a school festival",
+  "loot_detention_slip": "a glowing pink detention slip stamped with the academy seal slapped onto a startled rival student's desk",
+  "loot_infirmary_pass": "a bright academy infirmary with a kind school nurse casting a soft golden healing light over a student on a bed"
+ }
+}

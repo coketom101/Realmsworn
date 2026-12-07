@@ -877,7 +877,7 @@ func show_reward():
 		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
 		"champion": "Choose a support champion. Their card and signature cards join your deck.",
-		"loot": "Boss loot! Take one legendary treasure. One copy joins your deck, and it stays in your Treasury for later runs."}
+		"loot": "Boss treasure! Pick one to keep in your Treasure Vault for good. Carry one treasure into each adventure from a champion's Relics tab; one you own already gains a free level."}
 	if offer["kind"] == "item" and offer.get("target", "") == "champion":
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
@@ -1436,7 +1436,7 @@ func _bundle_text(bundle):
 		if k == "relics":
 			parts.append("%d relic%s" % [bundle[k].size(), "" if bundle[k].size() == 1 else "s"])
 		else:
-			parts.append("%d %s" % [int(bundle[k]), str(k).replace("_", " ")])
+			parts.append("%d %s%s" % [int(bundle[k]), str(k).replace("_", " "), "s" if k == "free_level" and int(bundle[k]) > 1 else ""])
 	return ", ".join(PackedStringArray(parts))
 
 func _on_next_chapter():
@@ -2367,7 +2367,10 @@ func result_lines(result, state, won) -> Array:
 		out.append(["CONVERTED", "Duplicates and spare progress: " + _bundle_text(result["converted"]), UITheme.DIM])
 	if not result.get("treasury", []).is_empty():
 		var names = result["treasury"].map(func(id): return db().cards.get(id, {}).get("name", id))
-		out.append(["TREASURY", "Boss loot claimed for good: %s. It can turn up in later card rewards." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
+		out.append(["TREASURE VAULT", "New treasure won for good: %s. Choose it on a champion's Relics tab to carry it into an adventure." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
+	if not result.get("treasure_levels", []).is_empty():
+		var names = result["treasure_levels"].map(func(id): return db().cards.get(id, {}).get("name", id))
+		out.append(["TREASURE LEVELS", "Won again, so it gained a free level: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
 	if not result.get("journey", {}).is_empty():

@@ -1,0 +1,16 @@
+{
+ "region": "Order of the Eternal Light",
+ "prefix": "astra_elight:",
+ "style": "paint",
+ "theme": "holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order, legendary treasure glow",
+ "object_theme": "holy high fantasy theme, white marble and gold, radiant sunlight",
+ "champions": {},
+ "cards": {
+  "loot_sun_cathedral_bell": "a giant golden bell ringing in a white marble cathedral tower, rings of radiant light spreading over the city",
+  "loot_blade_of_dawn": "a radiant holy longsword of white gold set in a marble altar, sunbeams streaming through stained glass onto it",
+  "loot_crusade_banner": "a white and gold crusade banner raised over a marching column of templars on a sunlit road",
+  "loot_hymnal_of_light": "an open golden hymnal glowing on a cathedral lectern, notes of light rising from its pages",
+  "loot_radiant_colossus": "a gigantic winged knight of white marble and gold, radiating sunlight, stepping over a cathedral wall",
+  "loot_templar_charge": "a line of shining templar knights on white horses charging down a hill in a blaze of golden light"
+ }
+}

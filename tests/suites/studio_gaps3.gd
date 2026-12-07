@@ -108,8 +108,8 @@ func test_reward_profile_blocks_and_adventure_payout_have_forms():
 	copy["curses"]["oops"] = 1
 	check(not v.validate("economy", copy).is_empty(), "unknown curse pay fields are refused")
 	copy = db.economy["base:economy_normal"].duplicate(true)
-	copy["relic_upgrades"]["scale"] = [1, 9]
-	check(not v.validate("economy", copy).is_empty(), "a rank scale above 5 is refused")
+	copy["relic_upgrades"]["scale"] = [1, 11]
+	check(not v.validate("economy", copy).is_empty(), "a rank scale above 10 is refused")
 	# An adventure's own payout.
 	s.select_kind("adventures")
 	s.on_new()

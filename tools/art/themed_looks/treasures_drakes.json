@@ -1,0 +1,16 @@
+{
+ "region": "The Drake Clans",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "dragon-rider clans of volcanic mountains, ember-orange and gold, smoke, scales and leather saddles, legendary treasure glow",
+ "object_theme": "dragon-rider clans theme, ember-orange fire, gold and dark dragon scale",
+ "champions": {},
+ "cards": {
+  "loot_skyfire_lance": "a long dragon-rider lance with a burning crystal tip and red clan pennants, resting against a volcanic rock",
+  "loot_elder_flame_wyrm": "an ancient red and gold dragon breathing a torrent of fire over a mountain clan hold, riders scattering below",
+  "loot_dragon_nest": "a nest of glowing dragon eggs in a volcanic crater, tiny whelps hatching in sparks and smoke",
+  "loot_clan_forge_anvil": "a great black anvil carved with dragon scales in a mountain forge, a smith hammering glowing drakescale",
+  "loot_matriarchs_scale_mail": "a suit of armour made of huge overlapping red dragon scales on a stand in a clan hall, firelight on gold trim",
+  "loot_drake_breath_volley": "a flight of dragon riders sweeping low over a battlefield, a wall of fire raining down from their drakes"
+ }
+}

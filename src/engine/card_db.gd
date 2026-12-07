@@ -2,6 +2,7 @@ extends RefCounted
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 var cards = {}
 var decks = {}
 var powers = {}
@@ -29,6 +30,7 @@ var synergies = {}   # synergy buckets that favour fitting card and champion off
 var subtypes = {}   # unit subtypes (content/base/subtypes.json): plain lowercase ids shared by every pack (cards' "subtypes")
 var foes = {}   # archetype enemies that battle stops roll from, per run (src/adventure/foes.gd)
 var prestige_rules = {}   # champion prestige rules of the active economy ({} = Prestige.DEFAULT_RULES); progression sets it
+var treasure_rules = {}     # treasure level rules of the active economy ({} = TreasureLevels.DEFAULT_RULES); Progression sets it
 var relic_rank_rules = {}   # relic upgrade rules of the active economy ({} = RelicRanks.DEFAULT_RULES); main sets it
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
@@ -179,7 +181,8 @@ const MAX_ITEMS = 3
 
 # Content card ids only (no derived cards with items), for pickers and lists.
 func content_card_ids():
-	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP) and not str(id).begins_with(KNOT_PREFIX))
+	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP) and not str(id).begins_with(KNOT_PREFIX) \
+		and not str(id).contains(TreasureLevels.SEP))
 
 # Champions that can take an adventure: its list, or every loaded champion when "any_champion" is true
 # (so champions from packs can play the base adventures).
@@ -202,6 +205,10 @@ func art_file(id):
 	return art_files.get(base, "")
 
 static func base_of(id):
+	return strip_mods(id).get_slice(ITEM_SEP, 0).get_slice(TreasureLevels.SEP, 0)
+
+# The card under its items and hand changes, keeping a treasure's level ("base:loot_x^5@item~c-1" -> "base:loot_x^5").
+static func core_of(id):
 	return strip_mods(id).get_slice(ITEM_SEP, 0)
 
 static func items_on(id):
@@ -416,13 +423,27 @@ func materialize(id):
 			mc["keywords"] = mc.get("keywords", []) + ["fleeting"]
 		cards[id] = mc
 		return true
+	# Treasure levels: "<card>^<level>" (src/progression/treasure_levels.gd), "^10c" for Echo's copy.
+	if not str(id).contains(ITEM_SEP) and str(id).contains(TreasureLevels.SEP):
+		var plain = TreasureLevels.strip(id)
+		var lv = TreasureLevels.level_of(id)
+		var rules = treasure_rules if not treasure_rules.is_empty() else TreasureLevels.DEFAULT_RULES
+		if not cards.has(plain) or not cards[plain].get("loot", false) or lv < 1 or lv > int(rules.get("max_level", 10)):
+			return false
+		if TreasureLevels.level_id(plain, lv, TreasureLevels.is_copy(id)) != str(id):
+			return false
+		cards[id] = TreasureLevels.build(cards[plain], lv, rules, TreasureLevels.is_copy(id))
+		return true
 	var base_id = base_of(id)
 	if not cards.has(base_id):
 		return false
 	var list = items_on(id)
 	if list.is_empty() or list.size() > MAX_ITEMS:
 		return false
-	var c = cards[base_id].duplicate(true)
+	var core = core_of(id)
+	if not materialize(core):
+		return false
+	var c = cards[core].duplicate(true)
 	var slot = item_slot(base_id)
 	for item_id in list:
 		var item = items.get(item_id)

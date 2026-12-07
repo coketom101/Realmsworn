@@ -347,3 +347,9 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
 
 ## Balloons (The Hollow Carnival, 2026-12-07)
 Op `balloon` {target?, card? (default beyond:balloon), count?}: summons a Balloon token (card field `balloon: true`, 1|1 Ephemeral). With a target, the Balloon copies each target unit (Combat.make_balloon stores `pop_of`; a Balloon of a Balloon copies nothing). When a Balloon dies it pops (Combat._pop, from _check_deaths): counter `pops`, fx keyword "balloon", the copied card's own `on_summon`/`on_play` abilities run again for its owner (keyword abilities such as Pop itself do not, so a Pop unit never loops), then the side trigger `balloon_pops` (event_card = the copied card, or the Balloon). Pack keywords on the same set: Asleep (harmful: stunned at Round Start, wakes on damage or 1 in 3 at Round End), Strongman (Power rises to Health this round on attack/block), Swallow (stacking, spent at Round End on the enemy Nexus). The vocabulary also lets `transform` and `steal_unit` take `max_power`/`with_subtype` and `kill` take `with_subtype` (the target filter in Effects.run already applied them; the Godot pack loader refused them). Tests: tests/suites/champions63_carnival_engine.gd.
+
+## Carried treasure (2026-12-07)
+Side config `treasure` (a card id, level ids like `base:loot_x^5` included) marks the treasure the player carries.
+At the start of Round 3 (Combat.TREASURE_CALL_ROUND), once per game, if that card is neither in hand nor already
+played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an Echo effect: a `create` of the
+"^10c" copy when played.

@@ -1,0 +1,16 @@
+{
+ "region": "The Ashfall Frontier",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "weird-west frontier theme under drifting volcanic ash, weathered leather, brass and gunsmoke, ember-orange sky, legendary treasure glow",
+ "object_theme": "weird-west frontier theme, weathered brass and leather",
+ "champions": {},
+ "cards": {
+  "loot_golden_revolver": "an engraved gold and brass six-shooter on a worn saloon table, ash drifting through a shaft of light",
+  "loot_posse_bugle": "a dented brass bugle sounding on a dusty main street, deputies on horseback galloping in under a grey ash sky",
+  "loot_dead_or_alive": "a weathered wanted poster nailed to a post with a bullet hole through it, a lone gunslinger silhouetted in the ash",
+  "loot_iron_horse": "a massive black steam locomotive with a brass cowcatcher bursting out of a volcanic ash storm, sparks flying",
+  "loot_gunsmiths_bench": "a cluttered frontier gunsmith's workbench with brass tools, revolvers and gleaming bullets under an oil lamp",
+  "loot_dynamite_cache": "a crate of red dynamite sticks with a lit fuse in an abandoned mine shaft, sparks racing along the fuse"
+ }
+}

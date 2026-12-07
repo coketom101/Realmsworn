@@ -470,7 +470,7 @@ func card_where(id) -> Array:
 	var g = _where_groups(id)
 	var out = []
 	if c.get("loot", false):
-		out.append("Boss loot: a boss guards it in its deck. Win it after the fight, or steal it, and it stays in your Treasury.")
+		out.append("Treasure: a boss offers it after the fight. It stays in your Treasure Vault for good, levels up to 10, and a champion carries one into each adventure.")
 	out.append_array(_lines(g))
 	if out.is_empty():
 		out.append("Not offered in any adventure yet. Add it to a deck in the Deckbuilder, Play local or the Sandbox.")

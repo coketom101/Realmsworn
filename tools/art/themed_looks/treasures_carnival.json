@@ -1,0 +1,16 @@
+{
+ "region": "The Hollow Carnival",
+ "prefix": "beyond:",
+ "style": "paint",
+ "theme": "faded travelling carnival horror theme, a 1900s sideshow at night, patched striped tents, many-coloured paper balloons, gas lamps and sawdust, unsettling and eerie but never gory, legendary treasure glow",
+ "object_theme": "faded travelling carnival theme, tarnished brass, striped paper and old painted wood, gas-lamp glow",
+ "champions": {},
+ "cards": {
+  "loot_windup_parade": "a parade of creepy wind-up tin toys marching out of a striped carnival tent at night, keys turning in their backs",
+  "loot_house_of_mirrors": "a carnival hall of warped mirrors lit by flickering bulbs, endless reflections of a grinning figure",
+  "loot_ringmasters_whip": "a ringmaster's red leather whip cracking in a spotlight in an empty big top ring, sawdust flying",
+  "loot_human_cannonball": "a daredevil performer in a striped suit and goggles blasting out of a giant brass circus cannon in a burst of smoke",
+  "loot_fortune_tellers_deck": "a fortune teller's tarot deck fanned out on a velvet table beside a glowing crystal ball in a carnival booth",
+  "loot_big_top_strongman": "a towering moustached circus strongman lifting a huge iron barbell under a faded striped tent, crowd in shadow"
+ }
+}

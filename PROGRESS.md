@@ -3245,3 +3245,30 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
   constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
   frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).
+## Treasures you carry and levels to 10 (2026-12-07, thread "Redesign treasure rewards like relics")
+Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
+categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.
+- Relic levels 1-10 (src/progression/relic_ranks.gd, economy relic_upgrades): numbers x1 .. x6 (scale list), level 10
+  is Ascended (each ability's effects run twice, name "Ascended ...", gold rim from level 5 on the relic picture).
+  Duplicates give a free level up to level 5 (free_levels_to), after that they convert as before. Prices per level
+  (common): 40/60 .. 250/375 gems/stardust plus star crystals at 4 and 7 and a Nova Crystal at 9 and 10; rare x1.5,
+  epic x2.25, legendary x3. Validator, studio form and economy fast profile follow (1-10).
+- Treasure Vault: profile["treasury"] holds owned treasures for good, profile["treasure_levels"] their levels,
+  profile["treasure_pick"] the one treasure each champion carries (Progression treasury/win_treasure/upgrade_treasure/
+  choose_treasure/levelled_treasure; economy treasure_upgrades at epic relic prices). A boss's loot choice puts the
+  pick in the Vault (or a free level up to 5, then currencies); it no longer joins the run deck, and Treasury cards no
+  longer appear in card offers (TREASURY_CHANCE 0).
+- Carried treasure: Progression.start_bonuses adds "treasure" (not in fixed-star trials); AdventureRun.start puts one
+  copy in the deck (state "treasure"); removal stops, purges and traders refuse it. In battle Combat draws it by
+  Round 3 if it is not in hand yet (players[p].treasure, _call_treasure; old battles have no such config field).
+- Treasure levels: derived ids "<card>^<level>" built by src/progression/treasure_levels.gd (CardDB.materialize):
+  +1|+1 per level on units and equipment, effect numbers x the relic scale, cost -1 at level 5 and -2 at 10, and at
+  level 10 Echo: playing it puts a copy ("^10c", no Echo) in hand.
+- 140 treasures (tools/treasures_batch2.py): 6 per base region (18 old + 36 new), 6 per Worlds Beyond set, 6 per
+  Astralab pack, 8 regionless, each with a `treasure_style` (aggro, swarm, giants, spells, control, defence, gear,
+  schemes, mapped onto the synergy buckets in TreasureLevels.STYLES). Boss loot offers: the boss's own treasure, then
+  ones fitting the champion's style, unowned first. Pictures: 122 medium OpenAI pictures, looks in
+  tools/art/themed_looks/treasures_*.json.
+- Screens: champion Relics tab treasure slot + picture picker with region/style filters (src/ui/treasure_ui.gd),
+  Collection > TREASURES (the Vault, level-up buttons), relic level badges.
+- Tests: tests/suites/relic_levels.gd, tests/suites/treasures.gd (every treasure plays at level 1 and 10, Echo).

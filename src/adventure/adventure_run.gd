@@ -1039,9 +1039,9 @@ func enemy_base_nexus(n, foe = null) -> int:
 # pool, all by tier. These sit on top of the normal enemy rules (ENEMY_TUNING, threat). An adventure can change any
 # field with "prestige_enemy" {field: [Normal, Bronze, Silver, Gold, Diamond]}.
 const PRESTIGE_ENEMY = {
-	"nexus": [1.0, 1.5, 2.3, 2.7, 4.0],
-	"stats": [1.0, 1.4, 2.0, 2.2, 3.2],
-	"effects": [1.0, 1.3, 1.75, 1.9, 2.6],
+	"nexus": [1.0, 1.5, 2.5, 3.0, 4.0],
+	"stats": [1.0, 1.4, 2.0, 2.35, 3.2],
+	"effects": [1.0, 1.3, 1.8, 2.0, 2.6],
 	"gems": [0, 1, 2, 3, 4],
 	"encounter_powers": [0, 0, 0, 1, 2],
 	"elite_powers": [0, 0, 1, 1, 2],

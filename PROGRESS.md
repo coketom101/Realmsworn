@@ -3461,3 +3461,7 @@ Thomas asked for an Everywhere buff keyword and for the places that fit it to us
   wins; none lost more than noise. Enemies unchanged.
 - Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
 
+## Prestige re-tune on the unique stars (2026-12-07, thread "Add champion prestige tiers")
+- Gold tier numbers grow x5 (was x4) so Gold is a real step over Silver; Silver and Gold prestige enemies are a
+  little stronger (AdventureRun.PRESTIGE_ENEMY). Sims and numbers: docs/designs/champion_prestige.md
+  "Re-tune on the unique stars".

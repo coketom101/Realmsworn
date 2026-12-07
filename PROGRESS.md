@@ -3456,6 +3456,24 @@ powers that have keywords on them". Like the associated cards a card game shows 
   Full card view: its RELATED CARDS now include cards its items make.
 - Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
   tests/suites/ref_peek.gd.
+## Hinako Sorano, the Girl Who Became the Sky (2026-12-07, thread "Build an ascending goddess transformation champion")
+Thomas asked for a transforming champion "like Goku but not Goku": an original schoolgirl who rises into an eternal
+goddess, her hair turning weightless and ethereal (a silver-grey braid at Thomas's pick, never spiky or gold), a broken goddess form that stacks
+keywords every round, a deck built around her and her as the only win condition. She is a Hikari Academy champion in
+Worlds Beyond (tools/champions63/hinako.py, pack beyond, tag "hinako"; art looks tools/champions63/hinako_looks_extras.py).
+- Five forms, each reached by either of two Trials (level_paths that share the next form): survive damage twice or block
+  once; kill a unit or strike the enemy Nexus; receive 3 Devotions or cast 2 spells; be on the board at a Round End or
+  strike with 12+ Power. Godspark (her keyword) heals her fully on every rise; she keeps every buff and keyword.
+- Goddess of the Open Sky (12|12): Round Start 3 Divine Gifts (a random keyword, +2|+2 when she has it, stacking
+  keywords get 2 stacks); Round End 1 Worship; 3 Worship wins. 6-star Eternal Sky: 2 more Gifts and 1 more Worship.
+- Devotions (pack subtype "devotion"): every card that buffs her adds 1 Devotion while she is on the board. Her 8
+  support cards each buff her a different way (heal, Power on attack, SpellShield + Tough, Trial steps, revive in her
+  highest form, draw her, shared keywords, Round End growth).
+- New champion field `unit_items` (AdventureRun.roll_unit_item): units picked up in her runs arrive with a Devotee's
+  Charm (When summoned: Grant Hinako +1|+1, counts as a Devotion).
+- Tests: tests/suites/hinako_ascent.gd. Sim (tools/champion_matchups.gd games=4, no stars): 74% vs the 40 base
+  champions (41% before the Trials were made quicker and she got Tough). Art: 37 OpenAI pictures plus 8 repaints of her forms, $1.17.
+
 
 
 ## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")

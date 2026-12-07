@@ -41,7 +41,8 @@ func test_beyond11_roster():
 		check(stars.size() == 6, key + " has six star powers")
 		check(d.cards.values().filter(func(c): return c.get("champion_spell_of", "") == ch["card"]).size() == 1, key + " champion spell")
 	var hikari = d.champions.values().filter(func(ch): return ch.get("region", "") == "Hikari Academy")
-	check(hikari.size() == 10, "Hikari Academy has ten champions: " + str(hikari.size()))
+	# Hinako Sorano (tools/champions63/hinako.py, 2026-12-07) joined the ten as an eleventh.
+	check(hikari.size() == 11, "Hikari Academy has eleven champions: " + str(hikari.size()))
 	completed = true
 
 func test_beyond11_detention_stuns_next_round():

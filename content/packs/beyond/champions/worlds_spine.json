@@ -1,0 +1,1200 @@
+{
+ "schema_version": 1,
+ "champions": [
+  {
+   "id": "beyond:champ_ommu",
+   "name": "Ommu",
+   "card": "beyond:ommu",
+   "region": "The Worldspine",
+   "homeland": "The Long Sleep",
+   "description": "Ommu has slept so long that forests grew on its shoulders and villages on its knees. Every year it sleeps, it grows. The villagers pray it never wakes. The ones who know it best pray that it does.",
+   "playstyle": "ramp",
+   "themes": [
+    "growth",
+    "defence"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_ommu",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_seed_of_the_range",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:ancient_sleeper",
+    "beyond:standing_stones"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:moss_giant",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Moss Giants start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:cradle_of_moss"
+      ]
+     },
+     "text": "Add a Cradle of Moss to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:awakening_tremor",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Awakening Tremors start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_seed_of_the_range"
+      ]
+     },
+     "text": "Unlock the Seed of the Range relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:sleeping_hill",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Sleeping Hills start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ommu",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:the_mountain_wakes",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your The Mountain Wakeses start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:stone_slumberer",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Stone Slumberers start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_bulwark"
+   ]
+  },
+  {
+   "id": "beyond:champ_hrafa",
+   "name": "Hrafa Stormstride",
+   "card": "beyond:hrafa",
+   "region": "The Worldspine",
+   "homeland": "The High Ridges",
+   "description": "Hrafa never walks anywhere quietly. Every step she takes is a thunderclap, and the plains below the ridges have learned to look up when the ground starts to hum.",
+   "playstyle": "aggro",
+   "themes": [
+    "removal"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_hrafa",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_thunder_bell",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:skyquake_titan",
+    "beyond:stormfront_ridge"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:gale_runner",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Gale Runners start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:thunder_drum"
+      ]
+     },
+     "text": "Add a Thunder Drum to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:static_charge",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Static Charges start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_thunder_bell"
+      ]
+     },
+     "text": "Unlock the Thunder Bell relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:thunderhoof_giant",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Thunderhoof Giants start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:hrafa",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:thunder_stride",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Thunder Strides start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:cloud_strider",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Cloud Striders start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ]
+  },
+  {
+   "id": "beyond:champ_grenna",
+   "name": "Grenna Splitstone",
+   "card": "beyond:grenna",
+   "region": "The Worldspine",
+   "homeland": "The Black Quarries",
+   "description": "Grenna was carved for a war that ended before she woke. She has been breaking ever since, and every piece of her that falls gets up and keeps fighting.",
+   "playstyle": "midrange",
+   "themes": [
+    "swarm",
+    "sacrifice"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_grenna",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_amber_seam",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:broken_mountain",
+    "beyond:shard_quarry_pit"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:basalt_golem",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Basalt Golems start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:rockslide_titan"
+      ]
+     },
+     "text": "Add a Rockslide Titan to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:splitstone",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Splitstones start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_amber_seam"
+      ]
+     },
+     "text": "Unlock the Amber Seam relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:shard_thrower",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Shard Throwers start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:grenna",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:shattering_blow",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Shattering Blows start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:cracked_colossus",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Cracked Colossuses start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_death"
+   ]
+  },
+  {
+   "id": "beyond:champ_kethra",
+   "name": "Kethra Spinecaller",
+   "card": "beyond:kethra",
+   "region": "The Worldspine",
+   "homeland": "The Herd Roads",
+   "description": "Kethra is the smallest person in her tribe and the only one the titans listen to. When she blows her horn, mountains turn around.",
+   "playstyle": "ramp",
+   "themes": [
+    "growth",
+    "swarm"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_kethra",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_bone_horn",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:herd_matriarch",
+    "beyond:calling_of_the_herd"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:titan_calf",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Titan Calfs start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:titan_road"
+      ]
+     },
+     "text": "Add a Titan Road to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:call_of_the_horn",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Call of the Horns start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_bone_horn"
+      ]
+     },
+     "text": "Unlock the Bone Horn of the Herd relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:horn_singer",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Horn Singers start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:kethra",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:great_calling",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your The Great Callings start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:spine_titan",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Spine Titans start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_empower"
+   ]
+  },
+  {
+   "id": "beyond:champ_uvvu",
+   "name": "Uvvu",
+   "card": "beyond:uvvu",
+   "region": "The Worldspine",
+   "homeland": "The Sunless Deep",
+   "description": "Under the Worldspine there are caves so deep the titans themselves will not enter them. Uvvu lives at the bottom, and it is always, always hungry.",
+   "playstyle": "control",
+   "themes": [
+    "removal",
+    "growth"
+   ],
+   "difficulty": "intermediate",
+   "starter_deck": "beyond:starter_uvvu",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_glowing_lure",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:lake_leviathan",
+    "beyond:the_deep_feeds"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:glowworm_lure",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Glowworm Lures start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:deep_horror"
+      ]
+     },
+     "text": "Add a Deep Horror to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:into_the_maw",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Into the Maws start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_glowing_lure"
+      ]
+     },
+     "text": "Unlock the Glowing Lure relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:maw_spawn",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Maw Spawns start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:uvvu",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:deep_hunger",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Deep Hungers start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:cave_lurker",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Cave Lurkers start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_giants"
+   ]
+  },
+  {
+   "id": "beyond:champ_ragna",
+   "name": "Ragna Hornbreaker",
+   "card": "beyond:ragna",
+   "region": "The Worldspine",
+   "homeland": "The Broken Peaks",
+   "description": "The Broken Peaks are not broken by weather. Ragna has been throwing pieces of them at her enemies for three hundred years, and she has very good aim.",
+   "playstyle": "midrange",
+   "themes": [
+    "removal"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_ragna",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_throwing_stone",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:titan_of_the_quarries",
+    "beyond:rubble_slope"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:rock_tosser",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Rock Tossers start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:avalanche"
+      ]
+     },
+     "text": "Add a Avalanche to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:boulder",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Boulders start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_throwing_stone"
+      ]
+     },
+     "text": "Unlock the First Throwing Stone relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:mountain_sling",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Mountain Slingers start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ragna",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:skybreaker_throw",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Skybreaker Throws start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:hill_giant",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Hill Giants start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_giants"
+   ]
+  },
+  {
+   "id": "beyond:champ_brunhar",
+   "name": "Brunhar Ironhoof",
+   "card": "beyond:brunhar",
+   "region": "The Worldspine",
+   "homeland": "The Wide Plains",
+   "description": "Brunhar does not go around things. Walls, rivers, armies: he goes through, and every time he breaks through he comes out a little bigger.",
+   "playstyle": "aggro",
+   "themes": [
+    "growth"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_brunhar",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_iron_horseshoe",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:great_stampede",
+    "beyond:war_trail"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:stampede_calf",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Stampede Calfs start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:charging_titan"
+      ]
+     },
+     "text": "Add a Charging Titan to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:war_horn",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your War Horns start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_iron_horseshoe"
+      ]
+     },
+     "text": "Unlock the Iron Horseshoe relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:iron_bull",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Iron Bulls start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:brunhar",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:unstoppable_charge",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Unstoppable Charges start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:herd_leader",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Herd Leaders start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_empower"
+   ]
+  },
+  {
+   "id": "beyond:champ_gaurok",
+   "name": "Gaurok",
+   "card": "beyond:gaurok",
+   "region": "The Worldspine",
+   "homeland": "The Burning Range",
+   "description": "When Gaurok roars, every warrior who hears it runs a little faster and hits a little harder. When Gaurok roars twice, nobody on the other side wants to hear the third.",
+   "playstyle": "aggro",
+   "themes": [
+    "swarm"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_gaurok",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_ember_lung",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:caldera_titan",
+    "beyond:eruption"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ash_hound",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Ash Hounds start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:lava_titan"
+      ]
+     },
+     "text": "Add a Lava Titan to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ash_howl",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Ash Howls start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_ember_lung"
+      ]
+     },
+     "text": "Unlock the Ember Lung relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:echoing_crag",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Echoing Crags start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:gaurok",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:mountain_bellow",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Mountain Bellows start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:magma_herald",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Magma Heralds start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ]
+  },
+  {
+   "id": "beyond:champ_tiko",
+   "name": "Tiko",
+   "card": "beyond:tiko",
+   "region": "The Worldspine",
+   "homeland": "The Crater Valley",
+   "description": "Tiko is only three hundred years old, which is very young for a titan. She is already taller than the old oak, and she grows a little more every single day.",
+   "playstyle": "midrange",
+   "themes": [
+    "growth"
+   ],
+   "difficulty": "beginner",
+   "starter_deck": "beyond:starter_tiko",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_growth_chart",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:grown_up_titan",
+    "beyond:snack_time"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:sprout_titan",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Sprout Titans start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:growing_guardian"
+      ]
+     },
+     "text": "Add a Growing Guardian to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:big_step",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Big Steps start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_growth_chart"
+      ]
+     },
+     "text": "Unlock the Growth Chart Stone relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:titan_youngster",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Titan Youngsters start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:tiko",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:big_day",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Big Days start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:playmate_giant",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Playmate Giants start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_giants"
+   ]
+  },
+  {
+   "id": "beyond:champ_vellka",
+   "name": "Vellka Stonewright",
+   "card": "beyond:vellka",
+   "region": "The Worldspine",
+   "homeland": "The Quarry Towns",
+   "description": "The titans are dying out, so Vellka builds new ones. Her colossi are made of quarry stone and bronze, and they are the only titans in the world who say thank you.",
+   "playstyle": "combo",
+   "themes": [
+    "engine",
+    "growth"
+   ],
+   "difficulty": "expert",
+   "starter_deck": "beyond:starter_vellka",
+   "progression": "base:default_levels",
+   "signature_relic": "beyond:relic_master_chisel",
+   "unlock": {
+    "adventures_won": 2
+   },
+   "support_cards": [
+    "beyond:walking_fortress",
+    "beyond:final_rivet"
+   ],
+   "level_rewards": [
+    {
+     "level": 3,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:ridge_crew",
+        "item": "base:item_padded_vest"
+       }
+      ]
+     },
+     "text": "Your Ridge Crews start with Padded Vest (+0|+3)"
+    },
+    {
+     "level": 5,
+     "reward": {
+      "cards": [
+       "beyond:colossus_frame"
+      ]
+     },
+     "text": "Add a Colossus Frame to the starting deck"
+    },
+    {
+     "level": 7,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:chisel_and_chain",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Chisel and Chains start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 9,
+     "reward": {
+      "relics": [
+       "beyond:relic_master_chisel"
+      ]
+     },
+     "text": "Unlock the Master Chisel relic"
+    },
+    {
+     "level": 11,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:crane_ox",
+        "item": "base:item_ward_charm"
+       }
+      ]
+     },
+     "text": "Your Crane Oxes start with Ward Charm (Barrier)"
+    },
+    {
+     "level": 13,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:vellka",
+        "item": "base:item_champions_crest"
+       }
+      ]
+     },
+     "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+    },
+    {
+     "level": 20,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:raise_the_colossus",
+        "item": "base:item_thrift_rune"
+       }
+      ]
+     },
+     "text": "Your Raise the Colossuses start with Thrift Rune (cost 1 less)"
+    },
+    {
+     "level": 24,
+     "reward": {
+      "items": [
+       {
+        "card": "beyond:titan_arm",
+        "item": "base:item_giants_pulse"
+       }
+      ]
+     },
+     "text": "Your Titan Arms start with Giant's Pulse (+3|+3 and Regeneration)"
+    }
+   ],
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_engine"
+   ]
+  }
+ ]
+}

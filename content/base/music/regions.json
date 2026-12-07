@@ -423,6 +423,63 @@
       "region_slots": [
         "battle"
       ]
+    },
+    {
+      "id": "base:music_neon_map",
+      "name": "Electric City (part 1)",
+      "author": "Tsorthan Grove",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/electric-city",
+      "file": "regions/neon_map.ogg",
+      "regions": [
+        "Neon Verge"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_neon_battle",
+      "name": "Open Warfare",
+      "author": "Ruskerdax",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/open-warfare",
+      "file": "regions/neon_battle.ogg",
+      "regions": [
+        "Neon Verge"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 114.03
+    },
+    {
+      "id": "base:music_spine_map",
+      "name": "Ancient Mysteries",
+      "author": "sperrylion",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/ancient-mysteries",
+      "file": "regions/spine_map.ogg",
+      "regions": [
+        "The Worldspine"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_spine_battle",
+      "name": "Epic Combat",
+      "author": "Chester01",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/epic-combat",
+      "file": "regions/spine_battle.ogg",
+      "regions": [
+        "The Worldspine"
+      ],
+      "region_slots": [
+        "battle"
+      ]
     }
   ]
 }

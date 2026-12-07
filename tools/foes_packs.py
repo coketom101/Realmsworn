@@ -318,6 +318,10 @@ GROUPS = [
           [rs({"op": "tax", "cards": "hand", "amount": 1}, dmg("enemy_nexus", 1))]),
      ]},
 ]
+# Second-wave Worlds Beyond sets keep their rows with the rest of each set (tools/worlds2/).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worlds2 import build as _worlds2  # noqa: E402
+GROUPS += _worlds2.set_field("foes")
 
 # Astralab "II" encounters stretch to the top tiers (these packs have only four foes each).
 TIER_OVERRIDE = {"astra_elight": {"II": [3, 13]}, "astra_rev": {"II": [3, 13]}, "astra_torment": {"II": [3, 13]}}

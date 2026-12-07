@@ -1,0 +1,2469 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:star_ommu_1",
+   "name": "Deep Slumber",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ommu",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Dormant allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "wakes",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ommu_2",
+   "name": "Pebble Friends",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ommu",
+   "text": "Game Start: Gain 1 mana gem and summon a Pebble Sprite.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:pebble_sprite"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ommu_3",
+   "name": "Deep Slumber III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ommu",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Dormant allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "wakes",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ommu_4",
+   "name": "Rude Awakening",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ommu",
+   "text": "When an ally with Dormant attacks, it gets +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:dormant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ommu_5",
+   "name": "Living Range",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ommu",
+   "text": "Ommu carries Moss Mantle (+0|+3, Regeneration). Your Titan allies have Dormant.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:dormant",
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ommu_6",
+   "name": "The World Stands Up",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ommu",
+   "text": "Round Start: If 6 or more allies have woken, grant all allies +2|+2 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "wakes",
+       "value": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_hrafa_1",
+   "name": "Rolling Thunder",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_hrafa",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "footfalls",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_hrafa_2",
+   "name": "Eagle Call",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_hrafa",
+   "text": "Game Start: Gain 1 mana gem and create a Static Charge in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "create",
+       "card": "beyond:static_charge"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_hrafa_3",
+   "name": "Rolling Thunder III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_hrafa",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Deal 1 to the weakest and the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "footfalls",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_hrafa_4",
+   "name": "Aftershock",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_hrafa",
+   "text": "When an ally with Footfall attacks, Stun the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:footfall"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_hrafa_5",
+   "name": "Storm Host",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_hrafa",
+   "text": "Hrafa carries Stormstride Boots (+2|+1, Quick Attack). Your Titan allies have Footfall.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:footfall",
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_hrafa_6",
+   "name": "Endless Storm",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_hrafa",
+   "text": "Round Start: If your Footfalls have struck 8 or more times, deal 2 to all enemies and Stun the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "footfalls",
+       "value": 8
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_grenna_1",
+   "name": "Fault Lines",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_grenna",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Summon a Stone Shard.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "splinters",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_grenna_2",
+   "name": "Quarry Gift",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_grenna",
+   "text": "Game Start: Gain 1 mana gem and create a Shatterpoint in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "create",
+       "card": "beyond:splitstone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_grenna_3",
+   "name": "Fault Lines III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_grenna",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards +1|+0.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "splinters",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_grenna_4",
+   "name": "Shards Remember",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_grenna",
+   "text": "When a Stone Shard dies, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:stone_shard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_grenna_5",
+   "name": "Broken Army",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_grenna",
+   "text": "Grenna carries Basalt Heart (+1|+2, Tough). Your Elemental allies have Splinter.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:splinter",
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_grenna_6",
+   "name": "A Thousand Pieces",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_grenna",
+   "text": "Round End: Summon a Stone Shard for each 3 allies that have Splintered this game.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_shard",
+       "count": {
+        "div": [
+         {
+          "counter": "splinters"
+         },
+         3
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_kethra_1",
+   "name": "First Call",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_kethra",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Titans +0|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "titans",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_kethra_2",
+   "name": "Young Herd",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_kethra",
+   "text": "Game Start: Gain 1 mana gem and summon a Titan Calf.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:titan_calf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_kethra_3",
+   "name": "First Call III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_kethra",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Titans +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "titans",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_kethra_4",
+   "name": "Answer the Horn",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_kethra",
+   "text": "When you summon a Titan, your Titans in hand cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:titan",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_kethra_5",
+   "name": "Herd Blood",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_kethra",
+   "text": "Kethra carries Herd Horn (+1|+2, Tough). Your Titan allies have Titanborn.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:titanborn",
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_kethra_6",
+   "name": "The Great Migration",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_kethra",
+   "text": "Round Start: If you have 3 or more Titans, summon a Spine Titan, then grant your Titans +2|+2 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:spine_titan"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "titan"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_uvvu_1",
+   "name": "Patient Hunger",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_uvvu",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: The strongest enemy gets -1|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "engulfs",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_uvvu_2",
+   "name": "Lure Light",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_uvvu",
+   "text": "Game Start: Gain 1 mana gem and summon a Glowworm Lure.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:glowworm_lure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_uvvu_3",
+   "name": "Patient Hunger III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_uvvu",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "engulfs",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_uvvu_4",
+   "name": "Full Belly",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_uvvu",
+   "text": "When an ally with Engulf is summoned, heal your Nexus 2 and grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:engulf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_uvvu_5",
+   "name": "Many Mouths",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_uvvu",
+   "text": "Uvvu carries Stalactite Fangs (+2|+1, Tough). Your Beast allies have Engulf.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:engulf",
+       "duration": "permanent",
+       "with_subtype": "beast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_uvvu_6",
+   "name": "Swallow the World",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_uvvu",
+   "text": "Round Start: If you've Engulfed 6 or more enemies, your strongest ally captures the strongest enemy follower.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "capture",
+       "target": "strongest_enemy_follower",
+       "holder": "strongest_ally"
+      },
+      {
+       "op": "add_counter",
+       "counter": "engulfs",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "engulfs",
+       "value": 6
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ragna_1",
+   "name": "Warm-Up Throw",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ragna",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "hurls",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ragna_2",
+   "name": "Pocket Rock",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ragna",
+   "text": "Game Start: Gain 1 mana gem and create a Boulder in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ragna_3",
+   "name": "Warm-Up Throw III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ragna",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "hurls",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ragna_4",
+   "name": "Rebound",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ragna",
+   "text": "When an ally with Hurl attacks, deal 1 to the strongest enemy too.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:hurl"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ragna_5",
+   "name": "Giant Arms",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ragna",
+   "text": "Ragna carries Horned Helm (+1|+2, Challenger). Your Giant allies have Hurl.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:hurl",
+       "duration": "permanent",
+       "with_subtype": "giant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_ragna_6",
+   "name": "Rain of Mountains",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_ragna",
+   "text": "Round Start: If you've Hurled 10 or more times, deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "hurls",
+       "value": 10
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_brunhar_1",
+   "name": "Head Down",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_brunhar",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Trample +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "tramples",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:trample"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_brunhar_2",
+   "name": "Calf Run",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_brunhar",
+   "text": "Game Start: Gain 1 mana gem and summon a Stampede Calf.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:stampede_calf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_brunhar_3",
+   "name": "Head Down III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_brunhar",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Trample +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "tramples",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "round",
+       "with_keyword": "beyond:trample"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_brunhar_4",
+   "name": "Bulldoze",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_brunhar",
+   "text": "When an ally with Trample strikes the enemy Nexus, grant your other allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:trample"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_brunhar_5",
+   "name": "Iron Herd",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_brunhar",
+   "text": "Brunhar carries Iron Hooves (+2|+0, Overwhelm). Your Beast allies have Trample.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:trample",
+       "duration": "permanent",
+       "with_subtype": "beast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_brunhar_6",
+   "name": "Stampede",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_brunhar",
+   "text": "Round Start: If you've Trampled 8 or more times, grant all allies Trample, Overwhelm and +2|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:trample",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "tramples",
+       "value": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_gaurok_1",
+   "name": "First Rumble",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_gaurok",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest ally +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "roars",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_gaurok_2",
+   "name": "Pup's Howl",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_gaurok",
+   "text": "Game Start: Gain 1 mana gem and summon an Ash Hound.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:ash_hound"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_gaurok_3",
+   "name": "First Rumble III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_gaurok",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "roars",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_gaurok_4",
+   "name": "Echoes",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_gaurok",
+   "text": "When you summon an ally with Roar, grant your allies +0|+1 this round too.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_gaurok_5",
+   "name": "Chorus of Fire",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_gaurok",
+   "text": "Gaurok carries Lava Heart (+2|+2, Quick Attack). Your Elemental allies have Roar.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:roar",
+       "duration": "permanent",
+       "with_subtype": "elemental"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_gaurok_6",
+   "name": "The World Roars",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_gaurok",
+   "text": "Round Start: If you've Roared 10 or more times, grant all allies +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "roars",
+       "value": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_tiko_1",
+   "name": "Little Steps",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_tiko",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Growth Spurt +0|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "spurts",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:growth_spurt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_tiko_2",
+   "name": "Playdate",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_tiko",
+   "text": "Game Start: Gain 1 mana gem and summon a Sprout Titan.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:sprout_titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_tiko_3",
+   "name": "Little Steps III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_tiko",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Growth Spurt +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "spurts",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:growth_spurt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_tiko_4",
+   "name": "Growing Together",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_tiko",
+   "text": "When you summon a Titan, grant it Growth Spurt.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_tiko_5",
+   "name": "Big Family",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_tiko",
+   "text": "Tiko carries Flower Crown (+1|+1, Regeneration). Your Giant allies have Growth Spurt.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent",
+       "with_subtype": "giant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_tiko_6",
+   "name": "Taller Than the Sky",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_tiko",
+   "text": "Round Start: If your allies have had 10 or more Growth Spurts, double my Power and Health.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": {
+        "stat": "power",
+        "of": "self"
+       },
+       "health": {
+        "stat": "health",
+        "of": "self"
+       },
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "spurts",
+       "value": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_vellka_1",
+   "name": "Blueprints",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_vellka",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest Titan +0|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "parts",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_vellka_2",
+   "name": "Spare Hands",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_vellka",
+   "text": "Game Start: Gain 1 mana gem and summon a Scaffold Crew.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "summon",
+       "card": "beyond:ridge_crew"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_vellka_3",
+   "name": "Blueprints III",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_vellka",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest Titan +1|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "parts",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_vellka_4",
+   "name": "Built to Last",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_vellka",
+   "text": "When you summon a Titan, grant it Tough and count a Part.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "parts",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_vellka_5",
+   "name": "Workshop Crew",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_vellka",
+   "text": "Vellka carries Bronze Hammer (+1|+2, Tough). Your Smith allies have Assemble.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:assemble",
+       "duration": "permanent",
+       "with_subtype": "smith"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:star_vellka_6",
+   "name": "The Colossus Walks",
+   "rarity": "legendary",
+   "kind": "star_power",
+   "champion": "beyond:champ_vellka",
+   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan +3|+3 and Tough.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_colossus"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "tough",
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "parts",
+       "value": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_long_slumber",
+   "name": "Long Slumber",
+   "rarity": "rare",
+   "archetype": "dormant",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon an ally that costs 4 or more, grant it Dormant.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:dormant",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:dormant",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_thunder_steps",
+   "name": "Thunder Steps",
+   "rarity": "rare",
+   "archetype": "footfall",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "When you summon a Titan, grant it Footfall.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:footfall",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "titan",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_cracked_earth",
+   "name": "Cracked Earth",
+   "rarity": "rare",
+   "archetype": "splinter",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_death"
+   ],
+   "text": "When you summon a Giant, grant it Splinter.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:splinter",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "giant"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "giant",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_herd_instinct",
+   "name": "Herd Instinct",
+   "rarity": "rare",
+   "archetype": "titanborn",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: If you have 2 or more Titans, grant them +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "titan"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "titan",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_bottomless_maw",
+   "name": "Bottomless Maw",
+   "rarity": "epic",
+   "archetype": "engulf",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When you summon an ally with Engulf, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:engulf"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:engulf",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_rock_pile",
+   "name": "Rock Pile",
+   "rarity": "common",
+   "archetype": "hurl",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Game Start: Create two Boulders in hand.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      },
+      {
+       "op": "create",
+       "card": "beyond:boulder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_stampede_season",
+   "name": "Stampede Season",
+   "rarity": "rare",
+   "archetype": "trample",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When you summon a Beast, grant it Trample and +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:trample",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "beast"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beast",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_war_drums",
+   "name": "War Drums of the Peaks",
+   "rarity": "rare",
+   "archetype": "roar",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon an ally with Roar, grant your allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:roar",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_good_soil",
+   "name": "Good Soil",
+   "rarity": "common",
+   "archetype": "growth",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally that costs 2 or less, grant it Growth Spurt.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "beyond:growth_spurt",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "beyond:growth_spurt",
+    "at_least": 2,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_guild_of_masons",
+   "name": "Guild of Masons",
+   "rarity": "rare",
+   "archetype": "assemble",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine",
+    "base:syn_giants"
+   ],
+   "text": "When you summon a Smith, grant your strongest Titan +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "smith"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "smith",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_shard_storm",
+   "name": "Shard Storm",
+   "rarity": "rare",
+   "archetype": "splinter",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_removal"
+   ],
+   "text": "When an Elemental ally dies, deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "elemental"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "elemental",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_deep_roots",
+   "name": "Deep Roots",
+   "rarity": "common",
+   "archetype": "spine",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon an ally that costs 5 or more, grant it +0|+3.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 3,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_calf_from_the_hills",
+   "name": "Calf from the Hills",
+   "rarity": "common",
+   "archetype": "titanborn",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants"
+   ],
+   "text": "Game Start: Summon a Titan Foal.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:titan_foal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_giants_appetite",
+   "name": "Giant's Appetite",
+   "rarity": "rare",
+   "archetype": "spine",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_engine"
+   ],
+   "text": "Round Start: Your costliest unit in hand costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mountain_heart",
+   "name": "Mountain Heart",
+   "rarity": "epic",
+   "archetype": "spine",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon a Titan, grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "synergy": {
+    "deck": "titan",
+    "at_least": 3,
+    "times": 3
+   }
+  },
+  {
+   "id": "beyond:power_shaking_ground",
+   "name": "Shaking Ground",
+   "rarity": "rare",
+   "archetype": "footfall",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_the_world_awakes",
+   "name": "The World Awakes",
+   "rarity": "legendary",
+   "archetype": "spine",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Grant all allies +1|+1. When you summon a Titan, grant it Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "beyond:power_age_of_titans",
+   "name": "Age of Titans",
+   "rarity": "legendary",
+   "archetype": "spine",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_engine"
+   ],
+   "text": "Round Start: Summon a Titan Foal. Your Titans in hand cost 1 less.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:titan_foal"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:titan",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  }
+ ]
+}

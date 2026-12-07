@@ -3245,6 +3245,9 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
   constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
   frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).
+- Badges (follow-up PR): the adventure title bar shows the run's prestige difficulty (else the champion's tier) beside
+  Back and names it first in the adventure line; battle name plates show YOU (champion tier) and ENEMY (difficulty,
+  no crest). PrestigeBadge.for_run, AdventureScreens._title_prestige, main._plate_prestige; prestige_shot map/battle.
 ## Treasures you carry and levels to 10 (2026-12-07, thread "Redesign treasure rewards like relics")
 Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
 categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.

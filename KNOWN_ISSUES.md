@@ -464,6 +464,8 @@
   platform). If the game is ever sold or funded by ads, ask ElevenLabs for written approval or move to their
   Enterprise plan first, or switch back to the CC0 music (remove content/base/music/ai_music.json). The sound effects
   have no such limit. (Read from search summaries of their terms; elevenlabs.io is not reachable from the cloud.)
-- Phone music grows from about 25 MB to about 43 MB (mono 32 kbps; lower settings save almost nothing), so the APK
-  grows by about 18 MB. If it ever needs to shrink, the music could move into a download like the phone art pack.
+- Phone music grows from about 25 MB to about 44 MB (mono 32 kbps; lower settings save almost nothing). With the AI
+  sound effects the CI APK measured 92 MB after PR 186 (2.1 was 64 MB); phones now get smaller copies of the sound
+  effects (stage_project.shrink_sfx, 8.3 MB -> about 5.5 MB). If the APK needs to shrink further, the music could
+  move into a download like the phone art pack.
 - Sounds and music were chosen from briefs and checked by ear only on the listening page, not on Thomas's devices.

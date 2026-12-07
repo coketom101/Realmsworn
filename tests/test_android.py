@@ -128,6 +128,24 @@ def test_phone_music_is_mono_and_smaller(tmp_path):
     assert not list(music.glob("*.phone.ogg"))
 
 
+def test_phone_sfx_are_smaller(tmp_path):
+    """stage_project.shrink_sfx re-encodes the AI sound effects for phones (mono, PHONE_SFX_RATE)."""
+    import shutil, subprocess
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("ffmpeg is not installed")
+    sfx = tmp_path / "assets" / "sfx" / "ai"
+    sfx.mkdir(parents=True)
+    for name in ["victory.ogg", "land_3.ogg"]:
+        shutil.copy(os.path.join(ROOT, "assets", "sfx", "ai", name), str(sfx / name))
+    n, before, after = stage_project.shrink_sfx(str(tmp_path))
+    assert n == 2 and after < before * 0.8, (before, after)
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=channels,sample_rate", "-of", "csv=p=0",
+                          str(sfx / "victory.ogg")], capture_output=True, text=True).stdout.strip()
+    assert out == "%d,1" % stage_project.PHONE_SFX_RATE, out
+    assert not list(sfx.glob("*.phone.ogg"))
+
+
 def test_split_art_leaves_pictures_out_of_the_apk(tmp_path):
     """Phone art pack (2026-12-06): the staged Android preset excludes every art folder but the keyword icons."""
     import shutil

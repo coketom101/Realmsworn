@@ -20,8 +20,8 @@ LOOKS = os.path.join(ART, "themed_looks", "hellbreak.json")
 MOTIFS = os.path.join(ART, "themed_star_motifs.json")
 THEME = ("modern-day city at night, rain on asphalt, neon signs and streetlights, violet hellfire leaking from cracks "
          "in the street, demon-hunter urban action theme")
-CARD_THEME = ("modern-day city at night, rain and neon, each scene with its own colours and lighting, "
-              "a hint of hellfire, every character with their own distinct look and hair")
+CARD_THEME = ("one main subject, uncluttered background, modern-day city at night, rain and neon, "
+              "the scene's own colours and lighting, a hint of hellfire")
 OBJECT_THEME = "modern-day demon-hunter gear, gunmetal, scratched steel and old brass, violet hellfire glow, rain drops"
 
 
@@ -60,7 +60,10 @@ def build():
         for k, v in json.load(open(LOOKS, encoding="utf-8")).get("powers", {}).items():
             powers.setdefault(k, v)
     # Card pictures (2026-12-07 redo): a lighter theme with varied lighting, and the Arms drawn as the weapon alone.
-    arms = sorted(short(c["id"]) for B in batches() for c in B.cards if "arm" in c.get("subtypes", []))
+    # Firearms drawn alone are refused by the image filter ("illicit"), so those four show a hunter holding them.
+    held = {"grudge_launcher", "harpoon_gun", "hellmouth_shotgun", "rattle_gun"}
+    arms = sorted(short(c["id"]) for B in batches() for c in B.cards
+                  if "arm" in c.get("subtypes", []) and short(c["id"]) not in held)
     return {"region": "The Hellbreak", "prefix": "hellbreak:", "style": "anime", "theme": THEME, "card_theme": CARD_THEME,
             "object_cards": arms, "object_theme": OBJECT_THEME, "champions": champs, "cards": cards, "relics": relics,
             "powers": powers}

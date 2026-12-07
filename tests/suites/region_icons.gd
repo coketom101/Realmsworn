@@ -44,8 +44,7 @@ func test_unknown_region_falls_back_to_the_letter_badge():
 	var c1 = RegionIcon.colour("Nowhere In Particular")
 	check(c1 == RegionIcon.colour("nowhere in particular"), "the made-up colour is stable and ignores case")
 	var canvas = RegionIcon.make("Nowhere In Particular", 24)
-	RegionIcon.draw_crest(canvas, Vector2(12, 12), 10, "Nowhere In Particular")   # the lettered hexagon, no error
-	RegionIcon.draw_crest(canvas, Vector2(12, 12), 10, "Thornwild")
+	check(canvas.region == "Nowhere In Particular" and canvas.tooltip_text == "Nowhere In Particular", "a crest node names its region")
 	canvas.free()
 	check(RegionIcon.slug_of("The Moonward Isles") == "moonward_isles", "slugs come from regions.json")
 	completed = true

@@ -1621,6 +1621,15 @@
    "note": "keyword beyond:glint"
   },
   {
+   "id": "kw_beyond_godspark",
+   "kind": "sfx",
+   "sound": "kw:beyond:godspark",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Godspark: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword beyond:godspark"
+  },
+  {
    "id": "kw_beyond_growth_spurt",
    "kind": "sfx",
    "sound": "kw:beyond:growth_spurt",
@@ -4382,6 +4391,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Hettie Brine. Character: Hettie's wagon rattles into town with forty bottles and forty promises. Sound palette: a revolver hammer click, a twangy guitar note and a whip crack. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion beyond:hettie"
+  },
+  {
+   "id": "champ_beyond_hinako",
+   "kind": "sfx",
+   "sound": "champ:beyond:hinako",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Hinako Sorano. Character: A quiet first-year who trains alone on the old shrine steps behind the school, a hundred palm strikes before every class. Sound palette: a sparkly anime-style magic chime, a school bell and a bright synth swish. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion beyond:hinako"
   },
   {
    "id": "champ_beyond_hisoka",

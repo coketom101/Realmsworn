@@ -926,6 +926,8 @@ def validate_modes(modes, power_ids, adv_ids=None, relic_ids=frozenset()):
     return errs
 
 RARITIES = ("common", "rare", "epic", "legendary")
+# Economy "prestige" (src/progression/prestige.gd DEFAULT_RULES): one number per tier, Normal to Diamond.
+PRESTIGE_LISTS = ("scale", "fires", "extra_copies", "cost_mult", "bounty_rerolls", "reward_mult", "nightmare_nova")
 
 def validate_economy_extras(economy):
     """Economy "relic_upgrades", "duplicates" and "vault" (src/progression/relic_ranks.gd, progression.gd, vault.gd)."""
@@ -955,6 +957,19 @@ def validate_economy_extras(economy):
         errs += [f"{eid}: comeback unknown field {k}" for k in cb if k not in ("max_wins", "count", "rarity", "rerolls")]
         if cb.get("rarity", "common") not in RARITIES:
             errs.append(f"{eid}: comeback rarity must be a rarity")
+        pr = eco.get("prestige", {})
+        if not isinstance(pr, dict):
+            errs.append(f"{eid}: prestige must be an object")
+        else:
+            for k, v in pr.items():
+                if k in PRESTIGE_LISTS:
+                    if not isinstance(v, list) or len(v) != 5 or any(not isinstance(x, (int, float)) or isinstance(x, bool) or x < 0 for x in v):
+                        errs.append(f"{eid}: prestige {k} must be a list of 5 numbers (Normal to Diamond)")
+                elif k in ("shop_discount_step", "shop_discount_max"):
+                    if not isinstance(v, int) or not 0 <= v <= 100:
+                        errs.append(f"{eid}: prestige {k} must be 0 to 100")
+                else:
+                    errs.append(f"{eid}: prestige unknown field {k}")
         ru = eco.get("relic_upgrades", {})
         if ru:
             if not 1 <= int(ru.get("max_rank", 3)) <= 5:

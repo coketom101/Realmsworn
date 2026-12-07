@@ -26,7 +26,7 @@ const RUN_STATUSES = ["map", "combat", "reward", "shop", "healer", "event", "def
 # Other keys are allowed (a newer game may add parts).
 const PROFILE_DICTS = ["adventures", "champions", "relics", "loadouts", "relic_builds", "settings", "currencies",
 	"constellations", "active_constellation", "duplicates", "heat", "journeys", "modes", "relic_ranks", "secrets",
-	"signature_off", "tournament", "tutorials", "goals", "marks", "cosmetics", "vault"]
+	"signature_off", "tournament", "tutorials", "goals", "marks", "cosmetics", "vault", "prestige"]
 const PROFILE_LISTS = ["treasury"]
 
 # ---------- export ----------

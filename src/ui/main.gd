@@ -375,7 +375,7 @@ func show_menu():
 # ---------- adventure flow ----------
 # `who` is a champion id (normal play) or a deck id (tests and sandbox).
 # `second`: a partner champion (duo, src/adventure/run_extras.gd); `curses`: curse ids picked for this run.
-func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = []):
+func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [], prestige = 0):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	if saves.load_run(PROFILE) != null:
@@ -399,10 +399,17 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		message = why_partner
 		menus.show_adventures()
 		return
+	if int(prestige) > 0 and (not db.champions.has(who) or progression.why_no_prestige_run(who, prestige) != ""):
+		message = progression.why_no_prestige_run(who, prestige) if db.champions.has(who) else "Prestige adventures need a champion."
+		menus.show_adventures()
+		return
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
 	if db.champions.has(who):
-		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who), "", _run_extras(second, curses))
+		var extras = _run_extras(second, curses)
+		if int(prestige) > 0:
+			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
+		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who), "", extras)
 		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
 	else:
 		run.start(adventure_id, who, seed_value)
@@ -416,7 +423,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	show_run()
 
 # Starts a champion journey leg (src/progression/journeys.gd): its adventure, marked so a win completes the leg.
-func start_journey(champ_id, index, seed_value = -1, second = "", curses = []):
+func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], prestige = 0):
 	var leg = Journeys.new(db, progression).leg(champ_id, index)
 	if saves.load_run(PROFILE) != null:
 		start_adventure(leg.get("adventure", ""), champ_id, seed_value)   # says to finish the current one first
@@ -425,7 +432,7 @@ func start_journey(champ_id, index, seed_value = -1, second = "", curses = []):
 		message = leg.get("why", "No such journey leg.")
 		menus.show_champions(champ_id)
 		return
-	start_adventure(leg["adventure"], champ_id, seed_value, second, curses)
+	start_adventure(leg["adventure"], champ_id, seed_value, second, curses, prestige)
 	if run != null and run.state.get("adventure", "") == leg["adventure"] and not run.state.has("journey"):
 		run.state["journey"] = {"champion": champ_id, "leg": index}
 		run.state["notice"] = "%s: %s" % [leg["name"], leg["intro"]]
@@ -915,6 +922,7 @@ func apply_settings():
 		run.offer_style = power_offer_style()
 	if progression != null:
 		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
+		progression.sync_prestige_rules()   # and the prestige tier rules
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
 	var vol = SettingsModel.volumes(settings)
 	if sound != null:

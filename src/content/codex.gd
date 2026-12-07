@@ -167,7 +167,7 @@ func _build(kind) -> Array:
 		"powers":
 			for id in db.powers:
 				var p = db.powers[id]
-				if p.get("token", false):
+				if p.get("token", false) or str(id).contains("^"):   # prestige tier versions ("<id>^<tier>")
 					continue
 				out.append(_entry(kind, id, p.get("name", id), _power_caption(p), p.get("text", ""), "", str(p.get("rarity", ""))))
 		"bosses":

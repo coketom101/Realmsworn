@@ -341,7 +341,7 @@ func _economy(e, extra):
 		_err("default_rewards must be an object")
 	else:
 		_outcomes(d, "default", extra)
-	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback", "curses"]:
+	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback", "curses", "prestige"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
 	# What curse heat pays (RunExtras.DEFAULT_PAY) and the duo partner's XP share.
@@ -412,7 +412,8 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
-				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses"]:
+				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses",
+				"prestige"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

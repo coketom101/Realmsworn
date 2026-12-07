@@ -7,6 +7,7 @@ const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const Prestige = preload("res://src/progression/prestige.gd")
 var db
 var profile
 
@@ -14,6 +15,7 @@ func _init(card_db, profile_data):
 	db = card_db
 	profile = profile_data
 	sync_relic_rules()
+	sync_prestige_rules()
 
 # ---------- champion records ----------
 func record(champ_id):
@@ -115,7 +117,8 @@ func start_bonuses(champ_id, fixed = {}):
 	# A bound Champion Mark (src/progression/marks.gd) adds its power; trials with fixed stars leave marks out.
 	var marks = Marks.new(db, self).powers_for(champ_id) if not fixed.has("stars") else []
 	if not marks.is_empty():
-		sources.append({"powers": marks})
+		# Champion Marks power up with the champion's prestige tier like its stars do
+		sources.append(Prestige.tier_effect(db, {"powers": marks}, prestige_tier(champ_id)))
 	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
@@ -201,8 +204,21 @@ func const_node(const_id, node_id) -> Variant:
 func all_stars_free():
 	return profile.get("sandbox", false) or profile.get("settings", {}).get("all_stars", false)
 
+# Whether a star is lit at the champion's current prestige tier (at Normal: the plain unlock). After a prestige, the
+# tier's main and bonus stars start unlit and are bought again (their earlier versions stay on, see node_tier);
+# other node kinds (regional, custom) keep their Normal unlock.
 func node_unlocked(const_id, node_id):
-	return all_stars_free() or profile["constellations"].get(const_id, []).has(node_id)
+	if all_stars_free():
+		return true
+	var champ = db.constellations[const_id]["champion"] if db.constellations.has(const_id) else ""
+	var tier = prestige_tier(champ) if champ != "" else 0
+	if tier > 0 and _prestige_node(const_id, node_id):
+		return prestige_record(champ)["lit"].has(node_id)
+	return profile["constellations"].get(const_id, []).has(node_id)
+
+func _prestige_node(const_id, node_id) -> bool:
+	var n = const_node(const_id, node_id)
+	return n != null and str(n.get("kind", "")) in ["star", "bonus"]
 
 func why_cannot_unlock(const_id, node_id):
 	var n = const_node(const_id, node_id)
@@ -214,7 +230,7 @@ func why_cannot_unlock(const_id, node_id):
 		if not node_unlocked(const_id, req):
 			return "Unlock %s first." % const_node(const_id, req)["name"]
 	var champ = db.constellations[const_id]["champion"]
-	var cost = n.get("cost", {})
+	var cost = node_cost(const_id, node_id)
 	for name in cost:
 		var need = int(cost[name])
 		var have = currency(currency_key(champ, name))
@@ -228,7 +244,7 @@ func unlock_node(const_id, node_id):
 	if why_cannot_unlock(const_id, node_id) != "":
 		return false
 	var champ = db.constellations[const_id]["champion"]
-	var cost = const_node(const_id, node_id).get("cost", {})
+	var cost = node_cost(const_id, node_id)
 	for name in cost:
 		var need = int(cost[name])
 		var key = currency_key(champ, name)
@@ -236,10 +252,25 @@ func unlock_node(const_id, node_id):
 		add_currency(key, -own)
 		if need > own:
 			add_currency("wild_fragments", -(need - own))
+	if prestige_tier(champ) > 0 and _prestige_node(const_id, node_id):
+		var rec = prestige_record(champ)
+		rec["lit"].append(node_id)
+		return true
 	var list = profile["constellations"].get(const_id, [])
 	list.append(node_id)
 	profile["constellations"][const_id] = list
 	return true
+
+# A node's price at the champion's prestige tier (its normal price times the tier's cost multiplier).
+func node_cost(const_id, node_id) -> Dictionary:
+	var n = const_node(const_id, node_id)
+	if n == null:
+		return {}
+	var champ = db.constellations[const_id]["champion"]
+	var tier = prestige_tier(champ)
+	if tier > 0 and _prestige_node(const_id, node_id):
+		return Prestige.tier_cost(n.get("cost", {}), tier, prestige_rules())
+	return n.get("cost", {})
 
 # Effects of the unlocked stars in the champion's active constellation.
 # A star that `replaces` another (e.g. 3-star power replacing the 1-star) hides the replaced star's effect.
@@ -247,14 +278,20 @@ func constellation_effects(champ_id):
 	var const_id = active_constellation(champ_id)
 	if const_id == "":
 		return []
+	var tier = prestige_tier(champ_id)
+	var on = {}
+	for n in db.constellations[const_id]["nodes"]:
+		# after a prestige every main and bonus star stays on (at its tier, see node_tier)
+		if node_unlocked(const_id, n["id"]) or (tier > 0 and _prestige_node(const_id, n["id"])):
+			on[n["id"]] = true
 	var replaced = {}
 	for n in db.constellations[const_id]["nodes"]:
-		if n.has("replaces") and node_unlocked(const_id, n["id"]):
+		if n.has("replaces") and on.has(n["id"]):
 			replaced[n["replaces"]] = true
 	var out = []
 	for n in db.constellations[const_id]["nodes"]:
-		if node_unlocked(const_id, n["id"]) and not replaced.has(n["id"]):
-			out.append(n.get("effect", {}))
+		if on.has(n["id"]) and not replaced.has(n["id"]):
+			out.append(Prestige.tier_effect(db, n.get("effect", {}), node_tier(champ_id, const_id, n["id"])))
 	return out
 
 # The effects of the active constellation with every star up to `star_count` (and, if asked, every bonus node),
@@ -285,10 +322,110 @@ func stars(champ_id):
 	var count = 0
 	if const_id == "":
 		return 0
+	if prestige_tier(champ_id) > 0:
+		return 6   # a prestiged champion keeps every star power (and what needs stars, such as Mark slots)
 	for n in db.constellations[const_id]["nodes"]:
 		if n["kind"] == "star" and node_unlocked(const_id, n["id"]):
 			count = max(count, int(n.get("star", 0)))
 	return count
+
+# ---------- prestige (src/progression/prestige.gd) ----------
+# profile["prestige"][champion] = {"tier": 0-4, "lit": [main and bonus star node ids bought at that tier]}.
+func prestige_rules():
+	return Prestige.rules_from(economy())
+
+# Puts the active economy's prestige rules on the content db; tier versions built with other rules are rebuilt.
+func sync_prestige_rules():
+	var rules = prestige_rules()
+	if JSON.stringify(rules) == JSON.stringify(db.prestige_rules):
+		return
+	db.prestige_rules = rules
+	for kind in [db.powers, db.items]:
+		for id in kind.keys():
+			if str(id).contains(Prestige.SEP):
+				kind.erase(id)
+
+func prestige_record(champ_id) -> Dictionary:
+	if typeof(profile.get("prestige")) != TYPE_DICTIONARY:
+		profile["prestige"] = {}
+	var all = profile["prestige"]
+	if typeof(all.get(champ_id)) != TYPE_DICTIONARY:
+		all[champ_id] = {"tier": 0, "lit": []}
+	var r = all[champ_id]
+	r["tier"] = clamp(int(r.get("tier", 0)), 0, Prestige.MAX_TIER)
+	if typeof(r.get("lit")) != TYPE_ARRAY:
+		r["lit"] = []
+	return r
+
+# The champion's prestige tier (0 Normal .. 4 Diamond). With every star free (sandbox, "all stars" setting) the
+# setting "prestige_test_tier" picks the tier to test.
+func prestige_tier(champ_id) -> int:
+	if all_stars_free():
+		var t = int(profile.get("settings", {}).get("prestige_test_tier", 0))
+		if t > 0:
+			return clamp(t, 0, Prestige.MAX_TIER)
+	var all = profile.get("prestige", {})
+	if typeof(all) != TYPE_DICTIONARY or typeof(all.get(champ_id)) != TYPE_DICTIONARY:
+		return 0
+	return clamp(int(all[champ_id].get("tier", 0)), 0, Prestige.MAX_TIER)
+
+# The tier a node's effect plays at: the champion's tier when the node is lit there, else the tier below (every
+# main and bonus star was lit at the tier below before the prestige). Normal for other node kinds.
+func node_tier(champ_id, const_id, node_id) -> int:
+	var tier = prestige_tier(champ_id)
+	if tier <= 0 or not _prestige_node(const_id, node_id):
+		return 0
+	return tier if node_unlocked(const_id, node_id) else tier - 1
+
+# Main stars lit at the current tier (0-6), for the star row after a prestige.
+func prestige_stars(champ_id) -> int:
+	var const_id = active_constellation(champ_id)
+	if const_id == "":
+		return 0
+	var count = 0
+	for n in db.constellations[const_id]["nodes"]:
+		if n["kind"] == "star" and node_unlocked(const_id, n["id"]):
+			count = max(count, int(n.get("star", 0)))
+	return count
+
+# "" when the champion can prestige now: every main and bonus star of its active constellation lit at its tier.
+func why_cannot_prestige(champ_id) -> String:
+	if not db.champions.has(champ_id):
+		return "No such champion."
+	var tier = prestige_tier(champ_id)
+	if tier >= Prestige.MAX_TIER:
+		return "Already at Diamond, the highest tier."
+	if all_stars_free():
+		return "Prestige is for real progress: turn off free stars (sandbox or the all-stars setting) first."
+	var const_id = active_constellation(champ_id)
+	if const_id == "":
+		return "This champion has no constellation."
+	var missing = 0
+	for n in db.constellations[const_id]["nodes"]:
+		if str(n.get("kind", "")) in ["star", "bonus"] and not node_unlocked(const_id, n["id"]):
+			missing += 1
+	if missing > 0:
+		return "Light every star and bonus star first (%d to go)." % missing
+	return ""
+
+# "" when a run with this champion may start at that prestige adventure tier (up to the champion's own tier).
+func why_no_prestige_run(champ_id, tier) -> String:
+	if int(tier) <= 0:
+		return ""
+	if int(tier) > Prestige.MAX_TIER:
+		return "No such tier."
+	if int(tier) > prestige_tier(champ_id):
+		return "%s adventures open when this champion reaches %s." % [Prestige.tier_name(tier), Prestige.tier_name(tier)]
+	return ""
+
+# Moves the champion to the next tier: the tier's star count starts at 0, every power earned stays on.
+func prestige(champ_id) -> bool:
+	if why_cannot_prestige(champ_id) != "":
+		return false
+	var rec = prestige_record(champ_id)
+	rec["tier"] = int(rec["tier"]) + 1
+	rec["lit"] = []
+	return true
 
 # ---------- unlocks ----------
 func why_locked(champ_id):
@@ -709,6 +846,9 @@ func apply_run(run_state):
 	# Curses: the run's heat adds a percentage to the XP and currencies it pays (economy "curses").
 	var bonus = RunExtras.reward_percent(int(run_state.get("heat", 0)), eco.get("curses", {}))
 	var result = {"xp": int(run_state.get("xp", 0)) * (100 + bonus) / 100, "levels": [], "currencies": {}, "converted": {}}
+	var xtier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
+	if xtier > 0:   # prestige adventures pay more XP too
+		result["xp"] = int(round(float(result["xp"]) * float(Prestige.pick(prestige_rules(), "reward_mult", xtier))))
 	if bonus > 0:
 		result["curse_bonus"] = bonus
 	for relic_id in run_state.get("relics_found", []):
@@ -734,8 +874,15 @@ func apply_run(run_state):
 				_note_conversion(result, grant_relic(relic_id))
 				result["relics"] = result.get("relics", []) + [relic_id]
 		gains.erase("relics")
+		# Prestige adventures pay more (economy "prestige" reward_mult) and a won prestige Nightmare adds nova crystals.
+		var ptier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
+		var pmult = float(Prestige.pick(prestige_rules(), "reward_mult", ptier))
+		if ptier > 0:
+			result["prestige"] = ptier
+			if won and db.adventures.get(run_state["adventure"], {}).get("nightmare", false):
+				gains["nova_crystals"] = int(gains.get("nova_crystals", 0)) + int(Prestige.pick(prestige_rules(), "nightmare_nova", ptier))
 		for name in gains:
-			var amount = int(gains[name]) * int(eco.get("multiplier", 1)) * (100 + bonus) / 100
+			var amount = int(round(float(int(gains[name]) * int(eco.get("multiplier", 1)) * (100 + bonus) / 100) * pmult))
 			if amount <= 0:
 				continue
 			var paid = gain(champ, name, amount)

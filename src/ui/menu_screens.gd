@@ -38,6 +38,9 @@ const TouchInput = preload("res://src/ui/touch_input.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const ChampionStats = preload("res://src/progression/champion_stats.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const Prestige = preload("res://src/progression/prestige.gd")
+const PrestigeLook = preload("res://src/ui/prestige_look.gd")
+const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -1008,6 +1011,7 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 		go = open_setup.bind(adv_id, mode_id, first, champ)
 	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
+	prestige_portrait(w, champ)
 	w.name = "Portrait_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])
 	w.pressed.connect(go)
@@ -1143,6 +1147,7 @@ func _duo_text(duo):
 class StarRow extends Control:
 	var filled = 0
 	var total = 6
+	var tier = 0   # prestige: stars lit at this tier take its colour, the rest the tier below's
 	static func make(f, t):
 		var r = StarRow.new()
 		r.filled = f
@@ -1150,14 +1155,25 @@ class StarRow extends Control:
 		r.custom_minimum_size = Vector2(t * 22, 20)
 		r.tooltip_text = "%d of %d" % [f, t]
 		return r
+	# A champion's star row: after a prestige, the stars lit again at its tier in the tier's colour.
+	static func for_champion(prog, champ_id):
+		var t = prog.prestige_tier(champ_id)
+		if t <= 0:
+			return make(prog.stars(champ_id), 6)
+		var r = make(prog.prestige_stars(champ_id), 6)
+		r.tier = t
+		r.name = "PrestigeStars"
+		r.tooltip_text = "%s prestige: %d of 6 stars lit again" % [PrestigeLook.Prestige.tier_name(t), r.filled]
+		return r
 	func _draw():
 		for i in range(total):
 			var c = Vector2(10 + i * 22, 10)
-			var pts = PackedVector2Array()
-			for k in range(11):
-				var rad = 9.0 if k % 2 == 0 else 3.8
-				var ang = -PI / 2 + TAU * k / 10.0
-				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
+			var pts = PrestigeLook.star_points(c, 9.0, 0.42)
+			if tier > 0:
+				var col = PrestigeLook.colour(tier if i < filled else tier - 1)
+				draw_colored_polygon(pts, col if i < filled else col.darkened(0.35))
+				draw_polyline(pts, Color(1, 1, 1, 0.6) if i < filled and tier >= 2 else col, 1.2, true)
+				continue
 			if i < filled:
 				draw_colored_polygon(pts, Color("#e2b85a"))
 			draw_polyline(pts, Color("#e2b85a") if i < filled else Color("#4a5280"), 1.2, true)
@@ -1490,7 +1506,10 @@ func _champion_detail(box, id):
 	var srow = HBoxContainer.new()
 	srow.add_theme_constant_override("separation", 14)
 	info.add_child(srow)
-	srow.add_child(StarRow.make(prog().stars(id), 6))
+	var badge = prestige_badge(id, 30.0)
+	if badge != null:
+		srow.add_child(badge)
+	srow.add_child(StarRow.for_champion(prog(), id))
 	_stat_chip(srow, "shard", str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
 	var rec = ChampionStats.short_text(champion_stats(id))
 	if rec != "":
@@ -3282,13 +3301,25 @@ func show_constellation(champ_id, back_to = null):
 		if open and n.get("kind", "") == "star":
 			lit = max(lit, int(n.get("star", 0)))
 	var chart = StarChart.new().setup(nodes, states, db().art_file(c["card"]), c["name"], lit)
+	var ptier = prog().prestige_tier(champ_id)
+	if ptier > 0:   # prestige: each star wears the ring of the tier its power plays at
+		var node_tiers = {}
+		for n in nodes:
+			node_tiers[n["id"]] = prog().node_tier(champ_id, const_id, n["id"])
+		chart.set_prestige(node_tiers, ptier)
 	cols.add_child(chart)
 	# the star details: picture, words, cost and the unlock button
 	var detail_panel = PanelContainer.new()
 	detail_panel.name = "StarDetails"
 	detail_panel.custom_minimum_size = Vector2(330, 0)
 	detail_panel.add_theme_stylebox_override("panel", UITheme.glass())
-	cols.add_child(detail_panel)
+	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var side = VBoxContainer.new()   # the Prestige button (when there is one) sits over the star details
+	side.name = "StarSide"
+	side.add_theme_constant_override("separation", 8)
+	cols.add_child(side)
+	_prestige_button(side, champ_id)
+	side.add_child(detail_panel)
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	detail_panel.add_child(box)
@@ -3392,16 +3423,147 @@ func _currency_line(champ_id):
 		parts.append("%s %d" % [CURRENCY_NAMES[name], prog().currency(prog().currency_key(champ_id, name))])
 	return "   |   ".join(PackedStringArray(parts))
 
+# A champion's prestige badge (its region crest in the tier colour), or null before its first prestige.
+func prestige_badge(champ_id, px = 28.0) -> Variant:
+	var tier = prog().prestige_tier(champ_id)
+	if tier <= 0 or not db().champions.has(champ_id):
+		return null
+	return PrestigeBadge.make(tier, str(db().champions[champ_id].get("region", "")), px)
+
+# Puts a champion's prestige look on a ChampionPortrait (nothing before its first prestige).
+func prestige_portrait(w, champ_id):
+	var tier = prog().prestige_tier(champ_id)
+	if tier > 0:
+		w.set_prestige(tier, prog().prestige_stars(champ_id), str(db().champions[champ_id].get("region", "")))
+
+# The champion a constellation belongs to ("" when none).
+func _const_champion(const_id) -> String:
+	var con = db().constellations.get(const_id, {})
+	var champ = str(con.get("champion", ""))
+	if champ != "" and db().champions.has(champ):
+		return champ
+	if selected_champion != null and db().champions.has(str(selected_champion)):
+		return str(selected_champion)
+	return ""
+
+# Prestige on the constellation page: a PRESTIGE button once every star and bonus star is lit (it asks first),
+# and after the first prestige a disabled tier badge that tells you what is still to light.
+func _prestige_button(row, champ_id):
+	var tier = prog().prestige_tier(champ_id)
+	var why = prog().why_cannot_prestige(champ_id)
+	if tier <= 0 and why != "":
+		return
+	var text = "PRESTIGE" if why == "" else "%s PRESTIGE" % PrestigeLook.label(tier)
+	var b = ui._add_button(row, text, open_prestige_confirm.bind(champ_id))
+	b.name = "PrestigeButton"
+	b.custom_minimum_size = Vector2(0, 48 if UITheme.touch else 42)
+	var col = PrestigeLook.colour(tier + 1 if why == "" else tier)
+	b.add_theme_color_override("font_color", col)
+	b.add_theme_color_override("font_disabled_color", col)
+	b.add_theme_stylebox_override("normal", UITheme.glow_box(Color(0.04, 0.05, 0.12, 0.95), col, Color(PrestigeLook.glow(tier + 1 if why == "" else tier), 0.35), 2, 10, 8))
+	b.disabled = why != ""
+	b.tooltip_text = why if why != "" else "Start %s: your stars start again at 0 and every power you have stays on." % Prestige.tier_name(tier + 1)
+
+# Asks before a prestige: what the next tier gives and that every power stays on.
+func open_prestige_confirm(champ_id):
+	if prog().why_cannot_prestige(champ_id) != "":
+		return
+	var old = ui.screen_root.find_child("PrestigeConfirm", true, false)
+	if old != null and old.visible:
+		return
+	var next = prog().prestige_tier(champ_id) + 1
+	var col = PrestigeLook.colour(next)
+	var shade = ColorRect.new()
+	shade.name = "PrestigeConfirm"
+	shade.color = Color(0.0, 0.0, 0.02, 0.7)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in [SIDE_LEFT, SIDE_TOP]:
+		shade.set_offset(side, -60.0)
+	for side in [SIDE_RIGHT, SIDE_BOTTOM]:
+		shade.set_offset(side, 60.0)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	shade.z_index = 50
+	ui.screen_root.add_child(shade)
+	var centre = CenterContainer.new()
+	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(centre)
+	var box = PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.04, 0.12, 0.98), col, Color(PrestigeLook.glow(next), 0.35), 2, 12, 22))
+	centre.add_child(box)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	v.custom_minimum_size.x = 440
+	box.add_child(v)
+	var h = ui._add_label(v, "%s PRESTIGE" % PrestigeLook.label(next), 20)
+	UITheme.heading(h, 20, col, 4, 700)
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var rules = prog().prestige_rules()
+	var lines = [
+		"%s starts again at 0 stars. Every power you have stays on." % db().champions[champ_id]["name"],
+		"Light each star and bonus star again to make it %s: numbers x%s, and its powers fire %s." % [Prestige.tier_name(next),
+			_plain_number(Prestige.pick(rules, "scale", next)), "twice" if int(Prestige.pick(rules, "fires", next)) == 2 else ("three times" if int(Prestige.pick(rules, "fires", next)) >= 3 else "once")],
+		"Stars cost x%s. %s adventures open for this champion." % [_plain_number(Prestige.pick(rules, "cost_mult", next)), Prestige.tier_name(next)],
+	]
+	for line in lines:
+		var t = ui._add_label(v, line, 14, UITheme.DIM if line != lines[0] else UITheme.TEXT)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	v.add_child(row)
+	var stay = ui._add_button(row, "NOT YET", func():
+		shade.queue_free()
+		shade.visible = false)
+	stay.name = "PrestigeCancel"
+	stay.set_meta("back", true)
+	stay.custom_minimum_size = Vector2(140, 44)
+	var go = ui._add_button(row, "PRESTIGE", func():
+		shade.queue_free()
+		shade.visible = false
+		_do_prestige(champ_id))
+	go.name = "PrestigeGo"
+	UITheme.primary(go)
+	go.custom_minimum_size = Vector2(160, 44)
+	ui._click()
+
+# 3 for 3.0, 1.5 for 1.5.
+static func _plain_number(v) -> String:
+	return str(int(v)) if float(v) == float(int(v)) else str(snappedf(float(v), 0.01))
+
+func _do_prestige(champ_id):
+	if not prog().prestige(champ_id):
+		ui.message = prog().why_cannot_prestige(champ_id)
+		ui.sfx("deny")
+	else:
+		ui.saves.save(ui.PROFILE, ui.profile)
+		ui.sfx("star")
+		ui.message = "%s reached %s prestige." % [db().champions[champ_id]["name"], Prestige.tier_name(prog().prestige_tier(champ_id))]
+		star_selected.erase(champ_id)
+	show_constellation(champ_id)
+
 func _star_text(const_id, n, with_state = true):
 	var lines = [n["name"]]
 	if str(n.get("text", "")) != "":
 		lines.append(str(n["text"]))
-	lines.append_array(StarEffects.describe(db(), n.get("effect", {})))
+	var champ_id = _const_champion(const_id)
+	var ptier = prog().prestige_tier(champ_id) if champ_id != "" else 0
+	var effect = n.get("effect", {})
+	if ptier > 0 and str(n.get("kind", "")) in ["star", "bonus"]:
+		# after a prestige the words are the tier's version; until lit again the star plays at the tier below
+		effect = Prestige.tier_effect(db(), effect, ptier)
+		var now = prog().node_tier(champ_id, const_id, n["id"])
+		if now < ptier:
+			lines.append("Below: its %s version. Until you light it again at %s, it plays at %s." % [Prestige.tier_name(ptier), Prestige.tier_name(ptier), Prestige.tier_name(now)])
+		else:
+			lines.append("Lit at %s." % Prestige.tier_name(ptier))
+	lines.append_array(StarEffects.describe(db(), effect))
 	if n.has("replaces"):
 		lines.append("Replaces the power of %s." % prog().const_node(const_id, n["replaces"])["name"])
 	var cost = []
-	for k in n.get("cost", {}):
-		cost.append("%d %s" % [int(n["cost"][k]), CURRENCY_NAMES.get(k, k).to_lower()])
+	var price = prog().node_cost(const_id, n["id"])
+	for k in price:
+		cost.append("%d %s" % [int(price[k]), CURRENCY_NAMES.get(k, k).to_lower()])
 	lines.append("Cost: " + (", ".join(PackedStringArray(cost)) if not cost.is_empty() else "free"))
 	var why = prog().why_cannot_unlock(const_id, n["id"])
 	if with_state:

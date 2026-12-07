@@ -635,11 +635,13 @@
               "enum": [
                 "spells",
                 "frostbite",
-                "stun"
+                "stun",
+                "buffs",
+                "nexus"
               ]
             }
           ],
-          "description": "A keyword; keyword_rule also takes spells, frostbite and stun (vocabulary.gd KEYWORD_RULES)."
+          "description": "A keyword; keyword_rule also takes spells, frostbite, stun, buffs and nexus (vocabulary.gd KEYWORD_RULES)."
         },
         "card": {
           "$ref": "#/$defs/id"

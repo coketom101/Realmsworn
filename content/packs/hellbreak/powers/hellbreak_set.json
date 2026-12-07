@@ -10,10 +10,10 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Round Start: Grant your strongest ally +1|+0.",
+   "text": "When an ally kills a unit, grant your strongest ally +1|+0.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_kills",
      "effects": [
       {
        "op": "buff",
@@ -35,16 +35,26 @@
    "synergies": [
     "base:syn_evasion"
    ],
-   "text": "Round Start: Grant your weakest ally Elusive this round.",
+   "text": "Round End: Grant your weakest ally Elusive.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "weakest_ally",
        "keyword": "elusive",
-       "duration": "round"
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -59,7 +69,7 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "Game Start: Conjure a Hellforged Arm.",
+   "text": "Game Start: Conjure a Hellforged Arm. When you equip an ally, Forge it 1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -68,6 +78,16 @@
        "op": "conjure",
        "card_type": "equipment",
        "subtype": "arm"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "event_unit",
+       "amount": 1
       }
      ]
     }
@@ -82,11 +102,17 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "When you equip an ally, grant it +0|+1.",
+   "text": "When you equip an ally, grant it Quick Attack this round and +0|+1.",
    "abilities": [
     {
      "trigger": "ally_equipped",
      "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "round"
+      },
       {
        "op": "buff",
        "target": "event_unit",
@@ -137,10 +163,10 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "text": "When an ally kills a unit, deal 1 to the strongest enemy.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_kills",
      "effects": [
       {
        "op": "damage",

@@ -85,27 +85,16 @@
     "base:syn_assault",
     "base:syn_empower"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Conviction.",
+   "text": "When you heal an ally, grant it Conviction.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "you_heal",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "astra_elight:conviction_keyword",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": "<=",
-       "right": 2
       }
      ]
     }
@@ -162,21 +151,16 @@
     "base:syn_assault",
     "base:syn_bulwark"
    ],
-   "text": "When you summon a champion, grant it Valor.",
+   "text": "When your champion levels up, grant all allies Valor.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "champion_levels_up",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "all_allies",
        "keyword": "astra_elight:valor",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_unit_is_champion"
       }
      ]
     }
@@ -235,15 +219,15 @@
    "synergies": [
     "base:syn_healing"
    ],
-   "text": "Round Start: Heal your Nexus 2.",
+   "text": "When you summon an ally, heal your Nexus 1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 2
+       "amount": 1
       }
      ]
     }
@@ -263,16 +247,16 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
+   "text": "When you cast a spell, grant the costliest unit in your hand +2|+2.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "buff_hand",
        "cards": "costliest_hand_unit",
-       "power": 1,
-       "health": 1
+       "power": 2,
+       "health": 2
       }
      ]
     }
@@ -318,11 +302,16 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When an ally's Barrier breaks, grant it +1|+1.",
+   "text": "When an ally's Barrier breaks, deal 1 to the strongest enemy and grant the ally +1|+1.",
    "abilities": [
     {
      "trigger": "ally_barrier_breaks",
      "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      },
       {
        "op": "buff",
        "target": "event_unit",
@@ -469,7 +458,7 @@
     "base:syn_empower",
     "base:syn_healing"
    ],
-   "text": "When you heal your Nexus past full, grant all allies +1|+0.",
+   "text": "When you heal your Nexus past full, grant all allies +1|+0 and gain 1 spell mana.",
    "abilities": [
     {
      "trigger": "nexus_overheals",
@@ -480,6 +469,10 @@
        "power": 1,
        "health": 0,
        "duration": "permanent"
+      },
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
       }
      ]
     }
@@ -495,7 +488,7 @@
     "base:syn_death",
     "base:syn_healing"
    ],
-   "text": "When an ally dies, heal your Nexus 2.",
+   "text": "When an ally dies, heal your Nexus 2 and grant your champions +1|+0.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -504,6 +497,13 @@
        "op": "heal",
        "target": "own_nexus",
        "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -518,16 +518,15 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When an ally blocks, grant it +1|+0 this round.",
+   "text": "When an ally blocks, grant the allies beside it Barrier this round.",
    "abilities": [
     {
      "trigger": "ally_blocks",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 0,
+       "op": "grant_keyword",
+       "target": "event_neighbours",
+       "keyword": "barrier",
        "duration": "round"
       }
      ]

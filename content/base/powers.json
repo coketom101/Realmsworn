@@ -64,17 +64,24 @@
       "id": "base:power_tempered_steel",
       "name": "Tempered Steel",
       "rarity": "rare",
-      "text": "When you equip an ally, grant it +2|+2.",
+      "text": "When you equip an ally, grant it +1|+1 and all equipped allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
           "effects": [
             {
               "op": "buff",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent",
-              "target": "event_unit"
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -101,15 +108,26 @@
       "id": "base:power_deep_roots",
       "name": "Deep Roots",
       "rarity": "common",
-      "text": "Round Start: Heal your Nexus 2.",
+      "text": "When you summon an ally with 4 or more Health, heal your Nexus 2.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "heal",
-              "amount": 2,
-              "target": "own_nexus"
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 4
             }
           ]
         }
@@ -174,7 +192,7 @@
       "id": "base:power_mana_well",
       "name": "Mana Well",
       "rarity": "epic",
-      "text": "Game Start: Gain 1 mana gem.",
+      "text": "Game Start: Gain 1 mana gem and Foresee 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,6 +200,10 @@
             {
               "op": "gain_gem",
               "amount": 1
+            },
+            {
+              "op": "foresee",
+              "amount": 2
             }
           ]
         }

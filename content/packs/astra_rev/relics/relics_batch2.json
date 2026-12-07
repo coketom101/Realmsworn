@@ -326,16 +326,22 @@
       "rarity": "epic",
       "archetype": "gestate",
       "universal": true,
-      "text": "Round Start: Grant the units in your hand +1|+1.",
+      "text": "When you play a unit, grant the units still in your hand +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "buff_hand",
               "cards": "hand_units",
               "power": 1,
               "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
             }
           ]
         }

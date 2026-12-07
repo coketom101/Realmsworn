@@ -100,14 +100,43 @@
    "rarity": "common",
    "archetype": "draw",
    "universal": true,
-   "text": "Round Start: Draw 1.",
+   "text": "Round End: Draw 1, or 2 if your hand is empty.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "draw",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": "==",
+       "right": 0
       }
      ]
     }
@@ -162,11 +191,16 @@
    "rarity": "common",
    "archetype": "self_damage",
    "universal": true,
-   "text": "When an ally survives damage, grant it +0|+2.",
+   "text": "When an ally survives damage, heal it to full and grant it +0|+2.",
    "abilities": [
     {
      "trigger": "ally_survives_damage",
      "effects": [
+      {
+       "op": "heal",
+       "target": "event_unit",
+       "amount": 99
+      },
       {
        "op": "buff",
        "target": "event_unit",
@@ -272,10 +306,10 @@
    "rarity": "common",
    "archetype": "swarm",
    "universal": true,
-   "text": "When you summon an ally that costs 1 or less, grant it +2|+0.",
+   "text": "When you play a unit that costs 1 or less, grant it +2|+0 and Quick Attack.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "buff",
@@ -283,14 +317,23 @@
        "power": 2,
        "health": 0,
        "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "permanent"
       }
      ],
      "conditions": [
       {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "event_cost": true
        },
        "op": "<=",
        "right": 1
@@ -310,7 +353,7 @@
    "rarity": "common",
    "archetype": "elusive",
    "universal": true,
-   "text": "When you summon an ally with Elusive, grant it +2|+2.",
+   "text": "When you summon an ally with Elusive, grant it +2|+2 and your Elusive allies +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -321,6 +364,14 @@
        "power": 2,
        "health": 2,
        "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "elusive"
       }
      ],
      "conditions": [
@@ -648,10 +699,54 @@
    "rarity": "common",
    "archetype": "overwhelm",
    "universal": true,
-   "text": "When you summon an ally with 5 or more Power, grant it Overwhelm.",
+   "text": "Allies with 5 or more Power have Overwhelm.",
    "abilities": [
     {
      "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
      "effects": [
       {
        "op": "grant_keyword",
@@ -767,7 +862,7 @@
    "rarity": "rare",
    "archetype": "brood",
    "universal": true,
-   "text": "When you summon an ally that costs 3 or more, give it 1 Brood.",
+   "text": "When you summon a follower, give it 1 Brood.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -781,13 +876,10 @@
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 3
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
       }
      ]
     }
@@ -799,16 +891,26 @@
    "rarity": "rare",
    "archetype": "wither",
    "universal": true,
-   "text": "Round Start: Give the strongest enemy 1 Wither.",
+   "text": "When you cast a spell, give the strongest enemy 1 Wither.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "add_stacks",
        "target": "strongest_enemy",
        "keyword": "wither",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1060,16 +1162,16 @@
    "rarity": "rare",
    "archetype": "swarm",
    "universal": true,
-   "text": "Round Start: If you have 4 or more allies, grant them +2|+0 this round.",
+   "text": "When an ally attacks alongside 3 or more others, grant it +2|+1 this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
-       "target": "all_allies",
+       "target": "event_unit",
        "power": 2,
-       "health": 0,
+       "health": 1,
        "duration": "round"
       }
      ],
@@ -1077,7 +1179,7 @@
       {
        "type": "compare",
        "left": {
-        "count": "allies"
+        "count": "attackers"
        },
        "op": ">=",
        "right": 4
@@ -1152,17 +1254,16 @@
    "rarity": "rare",
    "archetype": "discard",
    "universal": true,
-   "text": "When you discard a card, grant your weakest ally +2|+2.",
+   "text": "When you discard a card, grant the units in your hand +1|+1.",
    "abilities": [
     {
      "trigger": "card_discarded",
      "effects": [
       {
-       "op": "buff",
-       "target": "weakest_ally",
-       "power": 2,
-       "health": 2,
-       "duration": "permanent"
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
       }
      ]
     }
@@ -1272,15 +1373,20 @@
    "rarity": "rare",
    "archetype": "created",
    "universal": true,
-   "text": "When you create a card, grant your weakest ally +2|+0.",
+   "text": "When you create a card, it costs 1 less and your weakest ally gets +1|+0.",
    "abilities": [
     {
      "trigger": "card_created",
      "effects": [
       {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      },
+      {
        "op": "buff",
        "target": "weakest_ally",
-       "power": 2,
+       "power": 1,
        "health": 0,
        "duration": "permanent"
       }
@@ -1331,17 +1437,21 @@
    "rarity": "rare",
    "archetype": "last_breath",
    "universal": true,
-   "text": "When an ally dies, grant your strongest ally +2|+0.",
+   "text": "When an ally dies, the costliest unit in your hand costs 1 less and gets +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 2,
-       "health": 0,
-       "duration": "permanent"
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 1
+      },
+      {
+       "op": "buff_hand",
+       "cards": "costliest_hand_unit",
+       "power": 1,
+       "health": 1
       }
      ]
     }
@@ -1451,13 +1561,34 @@
    "rarity": "epic",
    "archetype": "spells",
    "universal": true,
-   "text": "The first spell you cast each round is cast again.",
+   "text": "The first spell you cast each round is cast again, and a third time if it costs 3 or more.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
        "op": "copy_spell"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "copy_spell"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": ">=",
+       "right": 3
       }
      ],
      "restriction": {
@@ -1777,15 +1908,22 @@
    "rarity": "epic",
    "archetype": "muster",
    "universal": true,
-   "text": "Round Start: Recruit 1 (summon the first unit in your deck that costs 3 or less).",
+   "text": "Round End: Recruit 1 and grant it +1|+1 (the first unit in your deck that costs 3 or less).",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "recruit",
        "count": 1,
        "max_cost": 3
+      },
+      {
+       "op": "buff",
+       "target": "summoned",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -2094,8 +2232,20 @@
    "rarity": "legendary",
    "archetype": "revive",
    "universal": true,
-   "text": "Round End: Revive your most recently dead ally.",
+   "text": "The first ally to die each round comes straight back. Round End: Revive your most recently dead ally.",
    "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    },
     {
      "trigger": "round_end",
      "effects": [
@@ -2369,14 +2519,14 @@
    "rarity": "rare",
    "archetype": "grudge",
    "universal": true,
-   "text": "When you summon an ally that costs 3 or more, grant it Grudge.",
+   "text": "When an ally dies, grant your strongest ally Grudge.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_dies",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "strongest_ally",
        "keyword": "grudge",
        "duration": "permanent"
       }
@@ -2385,11 +2535,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "count": "allies"
        },
        "op": ">=",
-       "right": 3
+       "right": 1
       }
      ]
     }
@@ -2641,7 +2790,7 @@
    "rarity": "rare",
    "archetype": "undertow",
    "universal": true,
-   "text": "When you summon an ally with 4 or more Health, grant it Undertow.",
+   "text": "When you summon an ally with Tough, grant it Undertow.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2655,13 +2804,8 @@
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "health",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 4
+       "type": "event_unit_has_keyword",
+       "keyword": "tough"
       }
      ]
     }

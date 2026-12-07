@@ -144,11 +144,16 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When your opponent draws a card, deal 1 to their Nexus.",
+   "text": "When your opponent draws a card, deal 1 to the weakest enemy and their Nexus.",
    "abilities": [
     {
      "trigger": "enemy_draws",
      "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
       {
        "op": "damage",
        "target": "enemy_nexus",
@@ -202,11 +207,16 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Round End: Kill each enemy with 1 Health or less.",
+   "text": "Round End: Deal 1 to the weakest enemy, then kill each enemy with 1 Health or less.",
    "abilities": [
     {
      "trigger": "round_end",
      "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
       {
        "op": "execute",
        "amount": 1
@@ -229,10 +239,10 @@
    "synergies": [
     "base:syn_lockdown"
    ],
-   "text": "Round Start: A random card in the enemy's hand costs 1 more.",
+   "text": "When your opponent plays a card, a random card in their hand costs 1 more.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "tax",
@@ -252,7 +262,7 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When an enemy dies, deal 1 to the enemy Nexus.",
+   "text": "When an enemy dies, deal 1 to the enemy Nexus and grant your strongest ally +1|+0.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -261,6 +271,13 @@
        "op": "damage",
        "target": "enemy_nexus",
        "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -275,11 +292,16 @@
    "synergies": [
     "base:syn_thievery"
    ],
-   "text": "When you steal a card or unit, deal 2 to the enemy Nexus.",
+   "text": "When you steal a card or unit, deal 2 to the strongest enemy and the enemy Nexus.",
    "abilities": [
     {
      "trigger": "you_steal",
      "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      },
       {
        "op": "damage",
        "target": "enemy_nexus",
@@ -305,7 +327,7 @@
     "base:syn_bulwark",
     "base:syn_removal"
    ],
-   "text": "When an ally blocks, deal 1 to the strongest enemy.",
+   "text": "When an ally blocks, deal 1 to the strongest enemy and 1 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "ally_blocks",
@@ -313,6 +335,11 @@
       {
        "op": "damage",
        "target": "strongest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
        "amount": 1
       }
      ]
@@ -405,14 +432,14 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When your Nexus takes damage, deal 1 to the strongest enemy.",
+   "text": "When your Nexus takes damage, deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "nexus_damaged",
      "effects": [
       {
        "op": "damage",
-       "target": "strongest_enemy",
+       "target": "all_enemies",
        "amount": 1
       }
      ]
@@ -541,14 +568,23 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Round End: Kill each enemy with 3 Health or less.",
+   "text": "Round End: Kill each enemy with 3 Health or less. Each kill grants your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
      "effects": [
       {
        "op": "execute",
-       "amount": 3
+       "amount": 3,
+       "per_kill": [
+        {
+         "op": "buff",
+         "target": "strongest_ally",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent"
+        }
+       ]
       }
      ]
     }

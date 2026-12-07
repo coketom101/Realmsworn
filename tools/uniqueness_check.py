@@ -13,6 +13,8 @@ Pools:
   relic    every relic (signature relics included)
   item     every card item except shop upgrade versions and burdens (their whole point is to be alike)
   mark     the power of every Champion Mark
+  power    every adventure power a player can be offered (not stars, Marks, enemy powers, set/duo bonuses or tier
+           versions)
 
 Pairs that existed when the checker came in and are still waiting for their rewrite are listed in
 tools/uniqueness_baseline.json; the test (tests/test_uniqueness.py) fails on any repeat that is not listed there, so
@@ -28,6 +30,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uncap_pass  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONTENT = os.path.join(ROOT, "content")
@@ -108,11 +113,28 @@ def entries():
         if not it.get("abilities") and not it.get("effects"):
             key = json.dumps({k: v for k, v in it.items() if k not in ITEM_LABEL_FIELDS}, sort_keys=True)
         out.append(("item", it["id"], it.get("name", ""), it.get("text", ""), key))
+    offered = offered_powers(powers)
     for m in load("marks").values():
         p = powers.get(m.get("power"))
-        if p:
+        if p and m.get("power") not in offered:  # the 12 old shared Marks use an adventure power: checked as one
             out.append(("mark", m["id"], m.get("name", ""), p.get("text", ""), None))
+    for pid in sorted(offered):
+        p = powers[pid]
+        out.append(("power", pid, p.get("name", ""), p.get("text", ""), None))
     return [(pool, eid, label, text, key, grams(normalise(text, names))) for pool, eid, label, text, key in out]
+
+
+def offered_powers(powers):
+    """Ids of the adventure powers a player can be offered: universal ones, champion powers and every power an
+    adventure's pools name (AdventureRun._pool); never stars, Marks, enemy powers or prestige tier versions."""
+    ids = {i for i, p in powers.items() if p.get("universal") or p.get("champion") or p.get("champions")}
+    for a in load("adventures").values():
+        for k, v in a.get("pools", {}).items():
+            if "power" in k:
+                ids.update(v)
+    return {i for i in ids if i in powers and not powers[i].get("kind") and "^" not in i and powers[i].get("weight") != 0
+            and not powers[i]["id"].split(":", 1)[-1].startswith(uncap_pass.ENEMY_PREFIXES)
+            and not str(powers[i].get("text", "")).startswith(uncap_pass.ENEMY_TEXT)}
 
 
 def jaccard(a, b):

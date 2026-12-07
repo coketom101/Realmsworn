@@ -1765,27 +1765,16 @@
     "base:syn_giants",
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally that costs 4 or more, grant it Dormant.",
+   "text": "When an ally blocks, grant it Dormant.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_blocks",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "beyond:dormant",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 4
       }
      ]
     }
@@ -1806,7 +1795,7 @@
     "base:syn_assault",
     "base:syn_removal"
    ],
-   "text": "When you summon a Titan, grant it Footfall.",
+   "text": "When you summon a Titan, grant it and the allies beside it Footfall.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1814,6 +1803,12 @@
       {
        "op": "grant_keyword",
        "target": "event_unit",
+       "keyword": "beyond:footfall",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_neighbours",
        "keyword": "beyond:footfall",
        "duration": "permanent"
       }
@@ -1920,23 +1915,24 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When you summon an ally with Engulf, grant it +2|+2.",
+   "text": "When one of your units captures, grant all allies +1|+1 and the captor +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "you_capture",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
-       "power": 2,
-       "health": 2,
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
+      },
       {
-       "type": "event_unit_has_keyword",
-       "keyword": "beyond:engulf"
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -2182,10 +2178,10 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally that costs 5 or more, grant it +0|+3.",
+   "text": "When an ally blocks, if it costs 5 or more, grant it +0|+3.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_blocks",
      "effects": [
       {
        "op": "buff",
@@ -2265,16 +2261,23 @@
     "base:syn_giants",
     "base:syn_bulwark"
    ],
-   "text": "When you summon a Titan, grant it +2|+2.",
+   "text": "When you summon a Titan, grant it +2|+2 and your other allies +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
        "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
        "target": "event_unit",
-       "power": 2,
-       "health": 2,
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
       }
      ],
@@ -2301,14 +2304,14 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "text": "When you summon an ally with 5 or more Power, deal 1 to all enemies.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "damage",
-       "target": "strongest_enemy",
+       "target": "all_enemies",
        "amount": 1
       }
      ],
@@ -2316,10 +2319,11 @@
       {
        "type": "compare",
        "left": {
-        "count": "enemies"
+        "stat": "power",
+        "of": "event_unit"
        },
        "op": ">=",
-       "right": 1
+       "right": 5
       }
      ]
     }

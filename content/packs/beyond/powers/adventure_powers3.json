@@ -41,7 +41,7 @@
     "base:syn_swarm",
     "base:syn_death"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Hive.",
+   "text": "When you summon an Alien or a Drone, grant it Hive.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -55,13 +55,17 @@
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": "<=",
-       "right": 2
+       "type": "any",
+       "conditions": [
+        {
+         "type": "event_card_subtype",
+         "subtype": "alien"
+        },
+        {
+         "type": "event_card_subtype",
+         "subtype": "drone"
+        }
+       ]
       }
      ]
     }
@@ -83,10 +87,10 @@
     "base:syn_removal",
     "base:syn_lockdown"
    ],
-   "text": "Round Start: The strongest enemy loses 1 Power for good.",
+   "text": "When you cast a spell, the strongest enemy loses 1 Power for good.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "buff",
@@ -94,6 +98,16 @@
        "power": -1,
        "health": 0,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -219,20 +233,20 @@
     "base:syn_evasion",
     "base:syn_empower"
    ],
-   "text": "Round End: If your strongest ally has 6 or more Power, grant it Elusive and +0|+2.",
+   "text": "When an ally with 6 or more Power attacks, grant it Elusive and +0|+2.",
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "strongest_ally",
+       "target": "event_unit",
        "keyword": "elusive",
        "duration": "permanent"
       },
       {
        "op": "buff",
-       "target": "strongest_ally",
+       "target": "event_unit",
        "power": 0,
        "health": 2,
        "duration": "permanent"
@@ -243,7 +257,7 @@
        "type": "compare",
        "left": {
         "stat": "power",
-        "of": "strongest_ally"
+        "of": "event_unit"
        },
        "op": ">=",
        "right": 6
@@ -448,10 +462,10 @@
    "synergies": [
     "base:syn_evasion"
    ],
-   "text": "When you summon an ally with Elusive, grant it +1|+1.",
+   "text": "When an ally with Elusive attacks, grant it +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
@@ -678,27 +692,17 @@
    "synergies": [
     "base:syn_death"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Blossom.",
+   "text": "Round End: Grant your allies with 2 or less Power Blossom.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "all_allies",
        "keyword": "beyond:blossom",
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": "<=",
-       "right": 2
+       "duration": "permanent",
+       "max_power": 2
       }
      ]
     }
@@ -719,7 +723,7 @@
     "base:syn_removal",
     "base:syn_assault"
    ],
-   "text": "When you summon an ally with 4 or more Power, grant it Duel.",
+   "text": "When you summon a champion, grant it Duel. When an ally wins a duel, grant it +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -733,13 +737,19 @@
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "power",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 4
+       "type": "event_unit_is_champion"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_wins_duel",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -760,16 +770,26 @@
     "base:syn_spells",
     "base:syn_empower"
    ],
-   "text": "When you cast a spell, grant your weakest ally Inked.",
+   "text": "When you summon an ally after casting a spell this round, grant it Inked.",
    "abilities": [
     {
-     "trigger": "spell_cast",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "weakest_ally",
+       "target": "event_unit",
        "keyword": "beyond:inked",
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -873,15 +893,22 @@
     "base:syn_bulwark",
     "base:syn_healing"
    ],
-   "text": "When you summon an ally with more Health than Power, grant it Serenity.",
+   "text": "Round End: If you didn't attack this round, grant your weakest ally Serenity and +0|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally",
        "keyword": "beyond:serenity",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ],
@@ -889,14 +916,18 @@
       {
        "type": "compare",
        "left": {
-        "stat": "health",
-        "of": "event_unit"
+        "counter": "attacks_round"
        },
-       "op": ">",
-       "right": {
-        "stat": "power",
-        "of": "event_unit"
-       }
+       "op": "==",
+       "right": 0
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -916,10 +947,10 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Round Start: Deal 1 to your weakest ally, then grant it +1|+2.",
+   "text": "When you cast a spell, deal 1 to your weakest ally, then grant it +1|+2.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "damage",
@@ -932,6 +963,16 @@
        "power": 1,
        "health": 2,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1014,11 +1055,16 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When an ally blocks, grant it +0|+2 this round.",
+   "text": "When an ally blocks, deal 1 to the weakest enemy and grant the blocker +0|+2 this round.",
    "abilities": [
     {
      "trigger": "ally_blocks",
      "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
       {
        "op": "buff",
        "target": "event_unit",
@@ -1214,7 +1260,7 @@
     "base:syn_death",
     "base:syn_removal"
    ],
-   "text": "When an ally dies, deal 2 to the enemy Nexus and 1 to all enemies.",
+   "text": "When an ally dies, the enemy Nexus and every enemy take 2 damage.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -1227,7 +1273,7 @@
       {
        "op": "damage",
        "target": "all_enemies",
-       "amount": 1
+       "amount": 2
       }
      ]
     }
@@ -1304,33 +1350,30 @@
     "base:syn_death",
     "base:syn_engine"
    ],
-   "text": "When you summon a follower that costs 3 or more, grant it Rewind.",
+   "text": "When a follower dies, if it costs 3 or more, create a copy of it in hand.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_dies",
      "effects": [
       {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "beyond:rewind",
-       "duration": "permanent"
+       "op": "copy_to_hand",
+       "count": 1
       }
      ],
      "conditions": [
       {
+       "type": "not",
+       "condition": {
+        "type": "event_card_is_champion"
+       }
+      },
+      {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "event_cost": true
        },
        "op": ">=",
        "right": 3
-      },
-      {
-       "type": "not",
-       "condition": {
-        "type": "event_unit_is_champion"
-       }
       }
      ]
     }
@@ -1351,7 +1394,7 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Council.",
+   "text": "When you summon a Student, grant it Council.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1365,13 +1408,8 @@
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": "<=",
-       "right": 2
+       "type": "event_card_subtype",
+       "subtype": "student"
       }
      ]
     }
@@ -1456,7 +1494,7 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "When you equip an ally, grant it +1|+1.",
+   "text": "When you equip an ally, grant it +1|+1 and Elusive this round.",
    "abilities": [
     {
      "trigger": "ally_equipped",
@@ -1467,6 +1505,12 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "elusive",
+       "duration": "round"
       }
      ]
     }
@@ -1689,15 +1733,15 @@
    "synergies": [
     "base:syn_healing"
    ],
-   "text": "Round Start: Heal your weakest ally 2 and your Nexus 1.",
+   "text": "When you cast a spell, heal all allies 1 and your Nexus 1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "heal",
-       "target": "weakest_ally",
-       "amount": 2
+       "target": "all_allies",
+       "amount": 1
       },
       {
        "op": "heal",
@@ -1789,17 +1833,18 @@
    "synergies": [
     "base:syn_swarm"
    ],
-   "text": "When you summon a Council ally, grant it +1|+1.",
+   "text": "When you summon a Council ally, grant all your Council allies +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_keyword": "beyond:council"
       }
      ],
      "conditions": [
@@ -1956,27 +2001,16 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "When you summon an ally with 3 or more Power, grant it Stampede.",
+   "text": "When you summon an ally, grant your strongest ally Stampede.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "strongest_ally",
        "keyword": "beyond:stampede",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "stat": "power",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 3
       }
      ]
     }
@@ -2288,15 +2322,14 @@
     "base:syn_giants",
     "base:syn_engine"
    ],
-   "text": "Round Start: Create a Fleeting Gold Nugget in hand.",
+   "text": "Round End: Create a Gold Nugget in hand.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "create",
-       "card": "beyond:gold_nugget",
-       "fleeting": true
+       "card": "beyond:gold_nugget"
       }
      ]
     }
@@ -2348,7 +2381,7 @@
    "synergies": [
     "base:syn_evasion"
    ],
-   "text": "When an ally strikes the enemy Nexus, grant it +1|+0.",
+   "text": "When an ally strikes the enemy Nexus, grant it +1|+0 and the units in your hand +1|+0.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2359,6 +2392,12 @@
        "power": 1,
        "health": 0,
        "duration": "permanent"
+      },
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 0
       }
      ]
     }
@@ -2373,7 +2412,7 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When an ally with Fuse dies, deal 2 to all enemies.",
+   "text": "When an ally with Fuse dies, deal 2 to all enemies, then 2 more to the strongest.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -2381,6 +2420,11 @@
       {
        "op": "damage",
        "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
        "amount": 2
       }
      ],
@@ -2595,14 +2639,14 @@
     "base:syn_death",
     "base:syn_removal"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Wail.",
+   "text": "When an ally dies, grant your weakest ally Wail.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_dies",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally",
        "keyword": "beyond:wail",
        "duration": "permanent"
       }
@@ -2611,11 +2655,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "count": "allies"
        },
-       "op": "<=",
-       "right": 2
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -2756,14 +2799,14 @@
    "synergies": [
     "base:syn_death"
    ],
-   "text": "Round End: Revive your most recently dead ally as Ephemeral.",
+   "text": "Round End: Revive your 2 most recently dead allies as Ephemeral.",
    "abilities": [
     {
      "trigger": "round_end",
      "effects": [
       {
        "op": "revive",
-       "count": 1,
+       "count": 2,
        "ephemeral": true
       }
      ],
@@ -2795,7 +2838,7 @@
     "base:syn_death",
     "base:syn_empower"
    ],
-   "text": "When an ally dies, grant your strongest ally +1|+0.",
+   "text": "When an ally dies, grant your strongest and weakest allies +1|+0.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -2803,6 +2846,13 @@
       {
        "op": "buff",
        "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
        "power": 1,
        "health": 0,
        "duration": "permanent"
@@ -2860,16 +2910,22 @@
    "synergies": [
     "base:syn_evasion"
    ],
-   "text": "Round Start: Grant your weakest ally Elusive this round.",
+   "text": "When your opponent plays a spell, grant your weakest ally Elusive.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "weakest_ally",
        "keyword": "elusive",
-       "duration": "round"
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "spell"
       }
      ]
     }
@@ -2995,27 +3051,16 @@
    "synergies": [
     "base:syn_healing"
    ],
-   "text": "When you summon an ally with 3 or more Power, grant it Lifesteal.",
+   "text": "When an ally kills a unit, grant it Lifesteal.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_kills",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "lifesteal",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "stat": "power",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 3
       }
      ]
     }
@@ -3030,7 +3075,7 @@
    "synergies": [
     "base:syn_death"
    ],
-   "text": "When an ally dies, heal your Nexus 1.",
+   "text": "When an ally dies, heal your Nexus 1 and all allies 1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -3038,6 +3083,11 @@
       {
        "op": "heal",
        "target": "own_nexus",
+       "amount": 1
+      },
+      {
+       "op": "heal",
+       "target": "all_allies",
        "amount": 1
       }
      ]
@@ -3308,17 +3358,23 @@
     "base:syn_lockdown",
     "base:syn_bulwark"
    ],
-   "text": "Round Start: The strongest enemy gets -2|-0 this round.",
+   "text": "When your opponent plays a unit, it gets -1|-0 for good.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "buff",
-       "target": "strongest_enemy",
-       "power": -2,
+       "target": "event_unit",
+       "power": -1,
        "health": 0,
-       "duration": "round"
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
       }
      ]
     }
@@ -3339,14 +3395,14 @@
     "base:syn_death",
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally that costs 4 or more, grant it Deathless.",
+   "text": "Round End: Grant your strongest ally Deathless.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "strongest_ally",
        "keyword": "deathless",
        "duration": "permanent"
       }
@@ -3355,11 +3411,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "count": "allies"
        },
        "op": ">=",
-       "right": 4
+       "right": 1
       }
      ]
     }
@@ -3420,15 +3475,25 @@
    "synergies": [
     "base:syn_lockdown"
    ],
-   "text": "Round Start: The costliest card in the enemy's hand costs 1 more.",
+   "text": "When your opponent plays a card that costs 4 or more, the costliest card in their hand costs 2 more.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "tax",
        "cards": "costliest_hand_card",
-       "amount": 1
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": ">=",
+       "right": 4
       }
      ]
     }
@@ -3628,7 +3693,7 @@
     "base:syn_death",
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally, grant it Deathless.",
+   "text": "When you summon an ally, grant it Deathless. When an ally refuses death, grant it +2|+2.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -3637,6 +3702,18 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "deathless",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_refuses_death",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ]

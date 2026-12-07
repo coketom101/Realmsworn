@@ -1,0 +1,1755 @@
+{
+ "version": 1,
+ "note": "ElevenLabs sound effects made for Realmsworn (tools/audio/import_elevenlabs.py). Sound name -> files (takes rotate). Names without files keep their CC0 or made-in-code sound.",
+ "sounds": {
+  "attack": [
+   "ai/attack_1.ogg",
+   "ai/attack_2.ogg",
+   "ai/attack_3.ogg"
+  ],
+  "back": [
+   "ai/back.ogg"
+  ],
+  "block": [
+   "ai/block_1.ogg",
+   "ai/block_2.ogg"
+  ],
+  "book": [
+   "ai/book.ogg"
+  ],
+  "buff": [
+   "ai/buff.ogg"
+  ],
+  "buy": [
+   "ai/buy.ogg"
+  ],
+  "card_add": [
+   "ai/card_add.ogg"
+  ],
+  "card_remove": [
+   "ai/card_remove.ogg"
+  ],
+  "chains": [
+   "ai/chains.ogg"
+  ],
+  "champ:astra_elight:aldwin": [
+   "ai/champ_astra_elight_aldwin.ogg"
+  ],
+  "champ:astra_elight:benedikt": [
+   "ai/champ_astra_elight_benedikt.ogg"
+  ],
+  "champ:astra_elight:celestine": [
+   "ai/champ_astra_elight_celestine.ogg"
+  ],
+  "champ:astra_elight:elight_aurelian": [
+   "ai/champ_astra_elight_elight_aurelian.ogg"
+  ],
+  "champ:astra_elight:halvard": [
+   "ai/champ_astra_elight_halvard.ogg"
+  ],
+  "champ:astra_elight:lumen": [
+   "ai/champ_astra_elight_lumen.ogg"
+  ],
+  "champ:astra_elight:mirabel": [
+   "ai/champ_astra_elight_mirabel.ogg"
+  ],
+  "champ:astra_elight:odile": [
+   "ai/champ_astra_elight_odile.ogg"
+  ],
+  "champ:astra_elight:seraphine": [
+   "ai/champ_astra_elight_seraphine.ogg"
+  ],
+  "champ:astra_elight:ysmeine": [
+   "ai/champ_astra_elight_ysmeine.ogg"
+  ],
+  "champ:astra_rev:azrakel": [
+   "ai/champ_astra_rev_azrakel.ogg"
+  ],
+  "champ:astra_rev:ilyth": [
+   "ai/champ_astra_rev_ilyth.ogg"
+  ],
+  "champ:astra_rev:kethra": [
+   "ai/champ_astra_rev_kethra.ogg"
+  ],
+  "champ:astra_rev:morvath": [
+   "ai/champ_astra_rev_morvath.ogg"
+  ],
+  "champ:astra_rev:null": [
+   "ai/champ_astra_rev_null.ogg"
+  ],
+  "champ:astra_rev:orvanne": [
+   "ai/champ_astra_rev_orvanne.ogg"
+  ],
+  "champ:astra_rev:rev_eternus": [
+   "ai/champ_astra_rev_rev_eternus.ogg"
+  ],
+  "champ:astra_rev:thessilune": [
+   "ai/champ_astra_rev_thessilune.ogg"
+  ],
+  "champ:astra_rev:unburdened": [
+   "ai/champ_astra_rev_unburdened.ogg"
+  ],
+  "champ:astra_rev:vaeth": [
+   "ai/champ_astra_rev_vaeth.ogg"
+  ],
+  "champ:astra_torment:brask": [
+   "ai/champ_astra_torment_brask.ogg"
+  ],
+  "champ:astra_torment:casimir": [
+   "ai/champ_astra_torment_casimir.ogg"
+  ],
+  "champ:astra_torment:dreadmaw": [
+   "ai/champ_astra_torment_dreadmaw.ogg"
+  ],
+  "champ:astra_torment:grizelda": [
+   "ai/champ_astra_torment_grizelda.ogg"
+  ],
+  "champ:astra_torment:hollowmaw": [
+   "ai/champ_astra_torment_hollowmaw.ogg"
+  ],
+  "champ:astra_torment:seratha": [
+   "ai/champ_astra_torment_seratha.ogg"
+  ],
+  "champ:astra_torment:sorrowyn": [
+   "ai/champ_astra_torment_sorrowyn.ogg"
+  ],
+  "champ:astra_torment:torment_king": [
+   "ai/champ_astra_torment_torment_king.ogg"
+  ],
+  "champ:astra_torment:vexis": [
+   "ai/champ_astra_torment_vexis.ogg"
+  ],
+  "champ:astra_torment:ysgarde": [
+   "ai/champ_astra_torment_ysgarde.ogg"
+  ],
+  "champ:base:aldous": [
+   "ai/champ_base_aldous.ogg"
+  ],
+  "champ:base:anselm": [
+   "ai/champ_base_anselm.ogg"
+  ],
+  "champ:base:brisa": [
+   "ai/champ_base_brisa.ogg"
+  ],
+  "champ:base:caius": [
+   "ai/champ_base_caius.ogg"
+  ],
+  "champ:base:corra": [
+   "ai/champ_base_corra.ogg"
+  ],
+  "champ:base:corvin": [
+   "ai/champ_base_corvin.ogg"
+  ],
+  "champ:base:garrow": [
+   "ai/champ_base_garrow.ogg"
+  ],
+  "champ:base:gorm": [
+   "ai/champ_base_gorm.ogg"
+  ],
+  "champ:base:grask": [
+   "ai/champ_base_grask.ogg"
+  ],
+  "champ:base:hesper": [
+   "ai/champ_base_hesper.ogg"
+  ],
+  "champ:base:hessa": [
+   "ai/champ_base_hessa.ogg"
+  ],
+  "champ:base:hollis": [
+   "ai/champ_base_hollis.ogg"
+  ],
+  "champ:base:idris": [
+   "ai/champ_base_idris.ogg"
+  ],
+  "champ:base:ilse": [
+   "ai/champ_base_ilse.ogg"
+  ],
+  "champ:base:kael": [
+   "ai/champ_base_kael.ogg"
+  ],
+  "champ:base:kaito": [
+   "ai/champ_base_kaito.ogg"
+  ],
+  "champ:base:kettu": [
+   "ai/champ_base_kettu.ogg"
+  ],
+  "champ:base:liesl": [
+   "ai/champ_base_liesl.ogg"
+  ],
+  "champ:base:lio": [
+   "ai/champ_base_lio.ogg"
+  ],
+  "champ:base:maren": [
+   "ai/champ_base_maren.ogg"
+  ],
+  "champ:base:mirela": [
+   "ai/champ_base_mirela.ogg"
+  ],
+  "champ:base:mordaunt": [
+   "ai/champ_base_mordaunt.ogg"
+  ],
+  "champ:base:nerra": [
+   "ai/champ_base_nerra.ogg"
+  ],
+  "champ:base:oren": [
+   "ai/champ_base_oren.ogg"
+  ],
+  "champ:base:orla": [
+   "ai/champ_base_orla.ogg"
+  ],
+  "champ:base:oswin": [
+   "ai/champ_base_oswin.ogg"
+  ],
+  "champ:base:rhoswen": [
+   "ai/champ_base_rhoswen.ogg"
+  ],
+  "champ:base:rosalind": [
+   "ai/champ_base_rosalind.ogg"
+  ],
+  "champ:base:sefa": [
+   "ai/champ_base_sefa.ogg"
+  ],
+  "champ:base:skarn": [
+   "ai/champ_base_skarn.ogg"
+  ],
+  "champ:base:sorvane": [
+   "ai/champ_base_sorvane.ogg"
+  ],
+  "champ:base:specimen_v": [
+   "ai/champ_base_specimen_v.ogg"
+  ],
+  "champ:base:tamsin": [
+   "ai/champ_base_tamsin.ogg"
+  ],
+  "champ:base:tibbet": [
+   "ai/champ_base_tibbet.ogg"
+  ],
+  "champ:base:tova": [
+   "ai/champ_base_tova.ogg"
+  ],
+  "champ:base:varek": [
+   "ai/champ_base_varek.ogg"
+  ],
+  "champ:base:velzhar": [
+   "ai/champ_base_velzhar.ogg"
+  ],
+  "champ:base:vesna": [
+   "ai/champ_base_vesna.ogg"
+  ],
+  "champ:base:veyra": [
+   "ai/champ_base_veyra.ogg"
+  ],
+  "champ:base:ysolde": [
+   "ai/champ_base_ysolde.ogg"
+  ],
+  "champ:beyond:abaket": [
+   "ai/champ_beyond_abaket.ogg"
+  ],
+  "champ:beyond:ada": [
+   "ai/champ_beyond_ada.ogg"
+  ],
+  "champ:beyond:aisling": [
+   "ai/champ_beyond_aisling.ogg"
+  ],
+  "champ:beyond:ashenti": [
+   "ai/champ_beyond_ashenti.ogg"
+  ],
+  "champ:beyond:aunee": [
+   "ai/champ_beyond_aunee.ogg"
+  ],
+  "champ:beyond:ayame": [
+   "ai/champ_beyond_ayame.ogg"
+  ],
+  "champ:beyond:barnaby": [
+   "ai/champ_beyond_barnaby.ogg"
+  ],
+  "champ:beyond:brakka": [
+   "ai/champ_beyond_brakka.ogg"
+  ],
+  "champ:beyond:brunhar": [
+   "ai/champ_beyond_brunhar.ogg"
+  ],
+  "champ:beyond:calliope": [
+   "ai/champ_beyond_calliope.ogg"
+  ],
+  "champ:beyond:chiyo": [
+   "ai/champ_beyond_chiyo.ogg"
+  ],
+  "champ:beyond:corvo": [
+   "ai/champ_beyond_corvo.ogg"
+  ],
+  "champ:beyond:daigo": [
+   "ai/champ_beyond_daigo.ogg"
+  ],
+  "champ:beyond:durga": [
+   "ai/champ_beyond_durga.ogg"
+  ],
+  "champ:beyond:edmund": [
+   "ai/champ_beyond_edmund.ogg"
+  ],
+  "champ:beyond:ezra": [
+   "ai/champ_beyond_ezra.ogg"
+  ],
+  "champ:beyond:gaurok": [
+   "ai/champ_beyond_gaurok.ogg"
+  ],
+  "champ:beyond:glimmerscale": [
+   "ai/champ_beyond_glimmerscale.ogg"
+  ],
+  "champ:beyond:grady": [
+   "ai/champ_beyond_grady.ogg"
+  ],
+  "champ:beyond:grenna": [
+   "ai/champ_beyond_grenna.ogg"
+  ],
+  "champ:beyond:grimwald": [
+   "ai/champ_beyond_grimwald.ogg"
+  ],
+  "champ:beyond:gutterlamp": [
+   "ai/champ_beyond_gutterlamp.ogg"
+  ],
+  "champ:beyond:halden": [
+   "ai/champ_beyond_halden.ogg"
+  ],
+  "champ:beyond:hanae": [
+   "ai/champ_beyond_hanae.ogg"
+  ],
+  "champ:beyond:haru": [
+   "ai/champ_beyond_haru.ogg"
+  ],
+  "champ:beyond:hayato": [
+   "ai/champ_beyond_hayato.ogg"
+  ],
+  "champ:beyond:hekau": [
+   "ai/champ_beyond_hekau.ogg"
+  ],
+  "champ:beyond:hettie": [
+   "ai/champ_beyond_hettie.ogg"
+  ],
+  "champ:beyond:hisoka": [
+   "ai/champ_beyond_hisoka.ogg"
+  ],
+  "champ:beyond:hosea": [
+   "ai/champ_beyond_hosea.ogg"
+  ],
+  "champ:beyond:hoshi": [
+   "ai/champ_beyond_hoshi.ogg"
+  ],
+  "champ:beyond:hrafa": [
+   "ai/champ_beyond_hrafa.ogg"
+  ],
+  "champ:beyond:ines": [
+   "ai/champ_beyond_ines.ogg"
+  ],
+  "champ:beyond:ixa": [
+   "ai/champ_beyond_ixa.ogg"
+  ],
+  "champ:beyond:jed": [
+   "ai/champ_beyond_jed.ogg"
+  ],
+  "champ:beyond:juno": [
+   "ai/champ_beyond_juno.ogg"
+  ],
+  "champ:beyond:kaiden": [
+   "ai/champ_beyond_kaiden.ogg"
+  ],
+  "champ:beyond:kaz": [
+   "ai/champ_beyond_kaz.ogg"
+  ],
+  "champ:beyond:kenzo": [
+   "ai/champ_beyond_kenzo.ogg"
+  ],
+  "champ:beyond:kessa": [
+   "ai/champ_beyond_kessa.ogg"
+  ],
+  "champ:beyond:kestrel": [
+   "ai/champ_beyond_kestrel.ogg"
+  ],
+  "champ:beyond:kethra": [
+   "ai/champ_beyond_kethra.ogg"
+  ],
+  "champ:beyond:koharu": [
+   "ai/champ_beyond_koharu.ogg"
+  ],
+  "champ:beyond:kuroha": [
+   "ai/champ_beyond_kuroha.ogg"
+  ],
+  "champ:beyond:kyo": [
+   "ai/champ_beyond_kyo.ogg"
+  ],
+  "champ:beyond:linnet": [
+   "ai/champ_beyond_linnet.ogg"
+  ],
+  "champ:beyond:lucan": [
+   "ai/champ_beyond_lucan.ogg"
+  ],
+  "champ:beyond:lumen": [
+   "ai/champ_beyond_lumen.ogg"
+  ],
+  "champ:beyond:mae": [
+   "ai/champ_beyond_mae.ogg"
+  ],
+  "champ:beyond:mereku": [
+   "ai/champ_beyond_mereku.ogg"
+  ],
+  "champ:beyond:mirthmaker": [
+   "ai/champ_beyond_mirthmaker.ogg"
+  ],
+  "champ:beyond:morwen": [
+   "ai/champ_beyond_morwen.ogg"
+  ],
+  "champ:beyond:moxie": [
+   "ai/champ_beyond_moxie.ogg"
+  ],
+  "champ:beyond:nebkhet": [
+   "ai/champ_beyond_nebkhet.ogg"
+  ],
+  "champ:beyond:nefrekka": [
+   "ai/champ_beyond_nefrekka.ogg"
+  ],
+  "champ:beyond:nell": [
+   "ai/champ_beyond_nell.ogg"
+  ],
+  "champ:beyond:nnel": [
+   "ai/champ_beyond_nnel.ogg"
+  ],
+  "champ:beyond:nyx": [
+   "ai/champ_beyond_nyx.ogg"
+  ],
+  "champ:beyond:odessa": [
+   "ai/champ_beyond_odessa.ogg"
+  ],
+  "champ:beyond:ommu": [
+   "ai/champ_beyond_ommu.ogg"
+  ],
+  "champ:beyond:ottilie": [
+   "ai/champ_beyond_ottilie.ogg"
+  ],
+  "champ:beyond:otto": [
+   "ai/champ_beyond_otto.ogg"
+  ],
+  "champ:beyond:ourin": [
+   "ai/champ_beyond_ourin.ogg"
+  ],
+  "champ:beyond:oxx": [
+   "ai/champ_beyond_oxx.ogg"
+  ],
+  "champ:beyond:ozzie": [
+   "ai/champ_beyond_ozzie.ogg"
+  ],
+  "champ:beyond:pike": [
+   "ai/champ_beyond_pike.ogg"
+  ],
+  "champ:beyond:pip_and_cinder": [
+   "ai/champ_beyond_pip_and_cinder.ogg"
+  ],
+  "champ:beyond:quorra": [
+   "ai/champ_beyond_quorra.ogg"
+  ],
+  "champ:beyond:ragna": [
+   "ai/champ_beyond_ragna.ogg"
+  ],
+  "champ:beyond:rangva": [
+   "ai/champ_beyond_rangva.ogg"
+  ],
+  "champ:beyond:reiko": [
+   "ai/champ_beyond_reiko.ogg"
+  ],
+  "champ:beyond:rin": [
+   "ai/champ_beyond_rin.ogg"
+  ],
+  "champ:beyond:saphiri": [
+   "ai/champ_beyond_saphiri.ogg"
+  ],
+  "champ:beyond:seskra": [
+   "ai/champ_beyond_seskra.ogg"
+  ],
+  "champ:beyond:sev": [
+   "ai/champ_beyond_sev.ogg"
+  ],
+  "champ:beyond:silas": [
+   "ai/champ_beyond_silas.ogg"
+  ],
+  "champ:beyond:sumi": [
+   "ai/champ_beyond_sumi.ogg"
+  ],
+  "champ:beyond:takharu": [
+   "ai/champ_beyond_takharu.ogg"
+  ],
+  "champ:beyond:takumi": [
+   "ai/champ_beyond_takumi.ogg"
+  ],
+  "champ:beyond:tavi": [
+   "ai/champ_beyond_tavi.ogg"
+  ],
+  "champ:beyond:teremun": [
+   "ai/champ_beyond_teremun.ogg"
+  ],
+  "champ:beyond:thale": [
+   "ai/champ_beyond_thale.ogg"
+  ],
+  "champ:beyond:thorvaxis": [
+   "ai/champ_beyond_thorvaxis.ogg"
+  ],
+  "champ:beyond:tiko": [
+   "ai/champ_beyond_tiko.ogg"
+  ],
+  "champ:beyond:tilda": [
+   "ai/champ_beyond_tilda.ogg"
+  ],
+  "champ:beyond:tokiko": [
+   "ai/champ_beyond_tokiko.ogg"
+  ],
+  "champ:beyond:tomoe": [
+   "ai/champ_beyond_tomoe.ogg"
+  ],
+  "champ:beyond:tsubaki": [
+   "ai/champ_beyond_tsubaki.ogg"
+  ],
+  "champ:beyond:ulshen": [
+   "ai/champ_beyond_ulshen.ogg"
+  ],
+  "champ:beyond:uvvu": [
+   "ai/champ_beyond_uvvu.ogg"
+  ],
+  "champ:beyond:vashka": [
+   "ai/champ_beyond_vashka.ogg"
+  ],
+  "champ:beyond:vellka": [
+   "ai/champ_beyond_vellka.ogg"
+  ],
+  "champ:beyond:velorrun": [
+   "ai/champ_beyond_velorrun.ogg"
+  ],
+  "champ:beyond:vesper": [
+   "ai/champ_beyond_vesper.ogg"
+  ],
+  "champ:beyond:vrell": [
+   "ai/champ_beyond_vrell.ogg"
+  ],
+  "champ:beyond:vyrrith": [
+   "ai/champ_beyond_vyrrith.ogg"
+  ],
+  "champ:beyond:warden": [
+   "ai/champ_beyond_warden.ogg"
+  ],
+  "champ:beyond:wren": [
+   "ai/champ_beyond_wren.ogg"
+  ],
+  "champ:beyond:ysra": [
+   "ai/champ_beyond_ysra.ogg"
+  ],
+  "champ:beyond:zell": [
+   "ai/champ_beyond_zell.ogg"
+  ],
+  "champ:expansion1:agathe": [
+   "ai/champ_expansion1_agathe.ogg"
+  ],
+  "champ:expansion1:aldric": [
+   "ai/champ_expansion1_aldric.ogg"
+  ],
+  "champ:expansion1:almer": [
+   "ai/champ_expansion1_almer.ogg"
+  ],
+  "champ:expansion1:ambrel": [
+   "ai/champ_expansion1_ambrel.ogg"
+  ],
+  "champ:expansion1:brannoc": [
+   "ai/champ_expansion1_brannoc.ogg"
+  ],
+  "champ:expansion1:brynja": [
+   "ai/champ_expansion1_brynja.ogg"
+  ],
+  "champ:expansion1:caldera": [
+   "ai/champ_expansion1_caldera.ogg"
+  ],
+  "champ:expansion1:corisande": [
+   "ai/champ_expansion1_corisande.ogg"
+  ],
+  "champ:expansion1:corwen": [
+   "ai/champ_expansion1_corwen.ogg"
+  ],
+  "champ:expansion1:dagny": [
+   "ai/champ_expansion1_dagny.ogg"
+  ],
+  "champ:expansion1:dain": [
+   "ai/champ_expansion1_dain.ogg"
+  ],
+  "champ:expansion1:dorrit": [
+   "ai/champ_expansion1_dorrit.ogg"
+  ],
+  "champ:expansion1:ebba": [
+   "ai/champ_expansion1_ebba.ogg"
+  ],
+  "champ:expansion1:fen": [
+   "ai/champ_expansion1_fen.ogg"
+  ],
+  "champ:expansion1:garn": [
+   "ai/champ_expansion1_garn.ogg"
+  ],
+  "champ:expansion1:gilda": [
+   "ai/champ_expansion1_gilda.ogg"
+  ],
+  "champ:expansion1:grenna": [
+   "ai/champ_expansion1_grenna.ogg"
+  ],
+  "champ:expansion1:hadda": [
+   "ai/champ_expansion1_hadda.ogg"
+  ],
+  "champ:expansion1:hallam": [
+   "ai/champ_expansion1_hallam.ogg"
+  ],
+  "champ:expansion1:hask": [
+   "ai/champ_expansion1_hask.ogg"
+  ],
+  "champ:expansion1:hrodna": [
+   "ai/champ_expansion1_hrodna.ogg"
+  ],
+  "champ:expansion1:hulda": [
+   "ai/champ_expansion1_hulda.ogg"
+  ],
+  "champ:expansion1:ignatia": [
+   "ai/champ_expansion1_ignatia.ogg"
+  ],
+  "champ:expansion1:ilvane": [
+   "ai/champ_expansion1_ilvane.ogg"
+  ],
+  "champ:expansion1:isveig": [
+   "ai/champ_expansion1_isveig.ogg"
+  ],
+  "champ:expansion1:juniper": [
+   "ai/champ_expansion1_juniper.ogg"
+  ],
+  "champ:expansion1:kesh": [
+   "ai/champ_expansion1_kesh.ogg"
+  ],
+  "champ:expansion1:livia": [
+   "ai/champ_expansion1_livia.ogg"
+  ],
+  "champ:expansion1:marisol": [
+   "ai/champ_expansion1_marisol.ogg"
+  ],
+  "champ:expansion1:mordecai": [
+   "ai/champ_expansion1_mordecai.ogg"
+  ],
+  "champ:expansion1:morel": [
+   "ai/champ_expansion1_morel.ogg"
+  ],
+  "champ:expansion1:nim": [
+   "ai/champ_expansion1_nim.ogg"
+  ],
+  "champ:expansion1:oriel": [
+   "ai/champ_expansion1_oriel.ogg"
+  ],
+  "champ:expansion1:orrin": [
+   "ai/champ_expansion1_orrin.ogg"
+  ],
+  "champ:expansion1:ottavia": [
+   "ai/champ_expansion1_ottavia.ogg"
+  ],
+  "champ:expansion1:pell": [
+   "ai/champ_expansion1_pell.ogg"
+  ],
+  "champ:expansion1:peregrine": [
+   "ai/champ_expansion1_peregrine.ogg"
+  ],
+  "champ:expansion1:quenna": [
+   "ai/champ_expansion1_quenna.ogg"
+  ],
+  "champ:expansion1:ruska": [
+   "ai/champ_expansion1_ruska.ogg"
+  ],
+  "champ:expansion1:sabeth": [
+   "ai/champ_expansion1_sabeth.ogg"
+  ],
+  "champ:expansion1:sabine": [
+   "ai/champ_expansion1_sabine.ogg"
+  ],
+  "champ:expansion1:selka": [
+   "ai/champ_expansion1_selka.ogg"
+  ],
+  "champ:expansion1:seren": [
+   "ai/champ_expansion1_seren.ogg"
+  ],
+  "champ:expansion1:severine": [
+   "ai/champ_expansion1_severine.ogg"
+  ],
+  "champ:expansion1:sigrun": [
+   "ai/champ_expansion1_sigrun.ogg"
+  ],
+  "champ:expansion1:sola": [
+   "ai/champ_expansion1_sola.ogg"
+  ],
+  "champ:expansion1:tansy": [
+   "ai/champ_expansion1_tansy.ogg"
+  ],
+  "champ:expansion1:teodric": [
+   "ai/champ_expansion1_teodric.ogg"
+  ],
+  "champ:expansion1:tessaly": [
+   "ai/champ_expansion1_tessaly.ogg"
+  ],
+  "champ:expansion1:tharald": [
+   "ai/champ_expansion1_tharald.ogg"
+  ],
+  "champ:expansion1:ulfra": [
+   "ai/champ_expansion1_ulfra.ogg"
+  ],
+  "champ:expansion1:ulla": [
+   "ai/champ_expansion1_ulla.ogg"
+  ],
+  "champ:expansion1:vessa": [
+   "ai/champ_expansion1_vessa.ogg"
+  ],
+  "champ:expansion1:vexa": [
+   "ai/champ_expansion1_vexa.ogg"
+  ],
+  "champ:expansion1:vosk": [
+   "ai/champ_expansion1_vosk.ogg"
+  ],
+  "champ:expansion1:wenna": [
+   "ai/champ_expansion1_wenna.ogg"
+  ],
+  "champ:expansion1:wrack": [
+   "ai/champ_expansion1_wrack.ogg"
+  ],
+  "champ:expansion1:wynn": [
+   "ai/champ_expansion1_wynn.ogg"
+  ],
+  "chest": [
+   "ai/chest.ogg"
+  ],
+  "clash": [
+   "ai/clash_1.ogg",
+   "ai/clash_2.ogg"
+  ],
+  "click": [
+   "ai/click_1.ogg",
+   "ai/click_2.ogg"
+  ],
+  "cloth": [
+   "ai/cloth.ogg"
+  ],
+  "coins": [
+   "ai/coins_1.ogg",
+   "ai/coins_2.ogg"
+  ],
+  "confirm": [
+   "ai/confirm.ogg"
+  ],
+  "curse": [
+   "ai/curse.ogg"
+  ],
+  "death": [
+   "ai/death_1.ogg",
+   "ai/death_2.ogg"
+  ],
+  "debuff": [
+   "ai/debuff.ogg"
+  ],
+  "defeat": [
+   "ai/defeat.ogg"
+  ],
+  "defeat_drum": [
+   "ai/defeat_drum.ogg"
+  ],
+  "deny": [
+   "ai/deny.ogg"
+  ],
+  "dial": [
+   "ai/dial.ogg"
+  ],
+  "dice": [
+   "ai/dice.ogg"
+  ],
+  "door": [
+   "ai/door.ogg"
+  ],
+  "draw": [
+   "ai/draw_1.ogg",
+   "ai/draw_2.ogg",
+   "ai/draw_3.ogg"
+  ],
+  "equip": [
+   "ai/equip.ogg"
+  ],
+  "explode": [
+   "ai/explode.ogg"
+  ],
+  "fanfare": [
+   "ai/fanfare.ogg"
+  ],
+  "fanfare_soft": [
+   "ai/fanfare_soft.ogg"
+  ],
+  "flex": [
+   "ai/flex.ogg"
+  ],
+  "flip": [
+   "ai/flip_1.ogg",
+   "ai/flip_2.ogg"
+  ],
+  "gem": [
+   "ai/gem.ogg"
+  ],
+  "gong": [
+   "ai/gong.ogg"
+  ],
+  "heal": [
+   "ai/heal.ogg"
+  ],
+  "heal_arrive": [
+   "ai/heal_arrive.ogg"
+  ],
+  "hit": [
+   "ai/hit_1.ogg",
+   "ai/hit_2.ogg",
+   "ai/hit_3.ogg"
+  ],
+  "hover": [
+   "ai/hover.ogg"
+  ],
+  "keyword": [
+   "ai/keyword.ogg"
+  ],
+  "kw:afterimage": [
+   "ai/kw_afterimage.ogg"
+  ],
+  "kw:ascendant": [
+   "ai/kw_ascendant.ogg"
+  ],
+  "kw:astra_elight:aegis": [
+   "ai/kw_astra_elight_aegis.ogg"
+  ],
+  "kw:astra_elight:anoint": [
+   "ai/kw_astra_elight_anoint.ogg"
+  ],
+  "kw:astra_elight:bellsong": [
+   "ai/kw_astra_elight_bellsong.ogg"
+  ],
+  "kw:astra_elight:blessed_keyword": [
+   "ai/kw_astra_elight_blessed_keyword.ogg"
+  ],
+  "kw:astra_elight:conviction_keyword": [
+   "ai/kw_astra_elight_conviction_keyword.ogg"
+  ],
+  "kw:astra_elight:hymn": [
+   "ai/kw_astra_elight_hymn.ogg"
+  ],
+  "kw:astra_elight:judgement_keyword": [
+   "ai/kw_astra_elight_judgement_keyword.ogg"
+  ],
+  "kw:astra_elight:lightwatch": [
+   "ai/kw_astra_elight_lightwatch.ogg"
+  ],
+  "kw:astra_elight:radiance": [
+   "ai/kw_astra_elight_radiance.ogg"
+  ],
+  "kw:astra_elight:reliquary": [
+   "ai/kw_astra_elight_reliquary.ogg"
+  ],
+  "kw:astra_elight:valor": [
+   "ai/kw_astra_elight_valor.ogg"
+  ],
+  "kw:astra_elight:vow": [
+   "ai/kw_astra_elight_vow.ogg"
+  ],
+  "kw:astra_rev:doom": [
+   "ai/kw_astra_rev_doom.ogg"
+  ],
+  "kw:astra_rev:endure": [
+   "ai/kw_astra_rev_endure.ogg"
+  ],
+  "kw:astra_rev:equivalence": [
+   "ai/kw_astra_rev_equivalence.ogg"
+  ],
+  "kw:astra_rev:gestate": [
+   "ai/kw_astra_rev_gestate.ogg"
+  ],
+  "kw:astra_rev:invert": [
+   "ai/kw_astra_rev_invert.ogg"
+  ],
+  "kw:astra_rev:petrify": [
+   "ai/kw_astra_rev_petrify.ogg"
+  ],
+  "kw:astra_rev:recur": [
+   "ai/kw_astra_rev_recur.ogg"
+  ],
+  "kw:astra_rev:rev_awakening": [
+   "ai/kw_astra_rev_rev_awakening.ogg"
+  ],
+  "kw:astra_rev:rev_devotion": [
+   "ai/kw_astra_rev_rev_devotion.ogg"
+  ],
+  "kw:astra_rev:rev_meditation": [
+   "ai/kw_astra_rev_rev_meditation.ogg"
+  ],
+  "kw:astra_rev:rev_preservation": [
+   "ai/kw_astra_rev_rev_preservation.ogg"
+  ],
+  "kw:astra_rev:rev_sacrifice": [
+   "ai/kw_astra_rev_rev_sacrifice.ogg"
+  ],
+  "kw:astra_rev:unburden": [
+   "ai/kw_astra_rev_unburden.ogg"
+  ],
+  "kw:astra_rev:unmake": [
+   "ai/kw_astra_rev_unmake.ogg"
+  ],
+  "kw:astra_rev:upturned": [
+   "ai/kw_astra_rev_upturned.ogg"
+  ],
+  "kw:astra_torment:contagion": [
+   "ai/kw_astra_torment_contagion.ogg"
+  ],
+  "kw:astra_torment:despair": [
+   "ai/kw_astra_torment_despair.ogg"
+  ],
+  "kw:astra_torment:execute": [
+   "ai/kw_astra_torment_execute.ogg"
+  ],
+  "kw:astra_torment:hexcraft": [
+   "ai/kw_astra_torment_hexcraft.ogg"
+  ],
+  "kw:astra_torment:offering": [
+   "ai/kw_astra_torment_offering.ogg"
+  ],
+  "kw:astra_torment:puppet": [
+   "ai/kw_astra_torment_puppet.ogg"
+  ],
+  "kw:astra_torment:shackle": [
+   "ai/kw_astra_torment_shackle.ogg"
+  ],
+  "kw:astra_torment:spite": [
+   "ai/kw_astra_torment_spite.ogg"
+  ],
+  "kw:astra_torment:strings": [
+   "ai/kw_astra_torment_strings.ogg"
+  ],
+  "kw:astra_torment:terror": [
+   "ai/kw_astra_torment_terror.ogg"
+  ],
+  "kw:astra_torment:torment_keyword": [
+   "ai/kw_astra_torment_torment_keyword.ogg"
+  ],
+  "kw:attune": [
+   "ai/kw_attune.ogg"
+  ],
+  "kw:augment": [
+   "ai/kw_augment.ogg"
+  ],
+  "kw:beyond:abduct": [
+   "ai/kw_beyond_abduct.ogg"
+  ],
+  "kw:beyond:ambush": [
+   "ai/kw_beyond_ambush.ogg"
+  ],
+  "kw:beyond:ascended": [
+   "ai/kw_beyond_ascended.ogg"
+  ],
+  "kw:beyond:asleep": [
+   "ai/kw_beyond_asleep.ogg"
+  ],
+  "kw:beyond:assemble": [
+   "ai/kw_beyond_assemble.ogg"
+  ],
+  "kw:beyond:backdoor": [
+   "ai/kw_beyond_backdoor.ogg"
+  ],
+  "kw:beyond:blossom": [
+   "ai/kw_beyond_blossom.ogg"
+  ],
+  "kw:beyond:bonded": [
+   "ai/kw_beyond_bonded.ogg"
+  ],
+  "kw:beyond:bounty": [
+   "ai/kw_beyond_bounty.ogg"
+  ],
+  "kw:beyond:breath": [
+   "ai/kw_beyond_breath.ogg"
+  ],
+  "kw:beyond:brew": [
+   "ai/kw_beyond_brew.ogg"
+  ],
+  "kw:beyond:caged": [
+   "ai/kw_beyond_caged.ogg"
+  ],
+  "kw:beyond:canopic": [
+   "ai/kw_beyond_canopic.ogg"
+  ],
+  "kw:beyond:carrion": [
+   "ai/kw_beyond_carrion.ogg"
+  ],
+  "kw:beyond:clanbond": [
+   "ai/kw_beyond_clanbond.ogg"
+  ],
+  "kw:beyond:clockwork": [
+   "ai/kw_beyond_clockwork.ogg"
+  ],
+  "kw:beyond:clone": [
+   "ai/kw_beyond_clone.ogg"
+  ],
+  "kw:beyond:clue": [
+   "ai/kw_beyond_clue.ogg"
+  ],
+  "kw:beyond:council": [
+   "ai/kw_beyond_council.ogg"
+  ],
+  "kw:beyond:crush": [
+   "ai/kw_beyond_crush.ogg"
+  ],
+  "kw:beyond:cursed": [
+   "ai/kw_beyond_cursed.ogg"
+  ],
+  "kw:beyond:detention": [
+   "ai/kw_beyond_detention.ogg"
+  ],
+  "kw:beyond:dormant": [
+   "ai/kw_beyond_dormant.ogg"
+  ],
+  "kw:beyond:drumbeat": [
+   "ai/kw_beyond_drumbeat.ogg"
+  ],
+  "kw:beyond:duel": [
+   "ai/kw_beyond_duel.ogg"
+  ],
+  "kw:beyond:eggbound": [
+   "ai/kw_beyond_eggbound.ogg"
+  ],
+  "kw:beyond:embalm": [
+   "ai/kw_beyond_embalm.ogg"
+  ],
+  "kw:beyond:embrace": [
+   "ai/kw_beyond_embrace.ogg"
+  ],
+  "kw:beyond:engulf": [
+   "ai/kw_beyond_engulf.ogg"
+  ],
+  "kw:beyond:feral": [
+   "ai/kw_beyond_feral.ogg"
+  ],
+  "kw:beyond:footfall": [
+   "ai/kw_beyond_footfall.ogg"
+  ],
+  "kw:beyond:foxfire": [
+   "ai/kw_beyond_foxfire.ogg"
+  ],
+  "kw:beyond:fuse": [
+   "ai/kw_beyond_fuse.ogg"
+  ],
+  "kw:beyond:getaway": [
+   "ai/kw_beyond_getaway.ogg"
+  ],
+  "kw:beyond:gift": [
+   "ai/kw_beyond_gift.ogg"
+  ],
+  "kw:beyond:glint": [
+   "ai/kw_beyond_glint.ogg"
+  ],
+  "kw:beyond:growth_spurt": [
+   "ai/kw_beyond_growth_spurt.ogg"
+  ],
+  "kw:beyond:gust": [
+   "ai/kw_beyond_gust.ogg"
+  ],
+  "kw:beyond:hacked": [
+   "ai/kw_beyond_hacked.ogg"
+  ],
+  "kw:beyond:hive": [
+   "ai/kw_beyond_hive.ogg"
+  ],
+  "kw:beyond:hunger": [
+   "ai/kw_beyond_hunger.ogg"
+  ],
+  "kw:beyond:hurl": [
+   "ai/kw_beyond_hurl.ogg"
+  ],
+  "kw:beyond:hype": [
+   "ai/kw_beyond_hype.ogg"
+  ],
+  "kw:beyond:iai": [
+   "ai/kw_beyond_iai.ogg"
+  ],
+  "kw:beyond:imprint": [
+   "ai/kw_beyond_imprint.ogg"
+  ],
+  "kw:beyond:infest": [
+   "ai/kw_beyond_infest.ogg"
+  ],
+  "kw:beyond:inked": [
+   "ai/kw_beyond_inked.ogg"
+  ],
+  "kw:beyond:install": [
+   "ai/kw_beyond_install.ogg"
+  ],
+  "kw:beyond:kindle": [
+   "ai/kw_beyond_kindle.ogg"
+  ],
+  "kw:beyond:knives": [
+   "ai/kw_beyond_knives.ogg"
+  ],
+  "kw:beyond:launch": [
+   "ai/kw_beyond_launch.ogg"
+  ],
+  "kw:beyond:leap": [
+   "ai/kw_beyond_leap.ogg"
+  ],
+  "kw:beyond:lockup": [
+   "ai/kw_beyond_lockup.ogg"
+  ],
+  "kw:beyond:lullaby": [
+   "ai/kw_beyond_lullaby.ogg"
+  ],
+  "kw:beyond:molt": [
+   "ai/kw_beyond_molt.ogg"
+  ],
+  "kw:beyond:momentum": [
+   "ai/kw_beyond_momentum.ogg"
+  ],
+  "kw:beyond:monument": [
+   "ai/kw_beyond_monument.ogg"
+  ],
+  "kw:beyond:mount": [
+   "ai/kw_beyond_mount.ogg"
+  ],
+  "kw:beyond:mutagen": [
+   "ai/kw_beyond_mutagen.ogg"
+  ],
+  "kw:beyond:overclock": [
+   "ai/kw_beyond_overclock.ogg"
+  ],
+  "kw:beyond:patch": [
+   "ai/kw_beyond_patch.ogg"
+  ],
+  "kw:beyond:payload": [
+   "ai/kw_beyond_payload.ogg"
+  ],
+  "kw:beyond:pilot": [
+   "ai/kw_beyond_pilot.ogg"
+  ],
+  "kw:beyond:pop": [
+   "ai/kw_beyond_pop.ogg"
+  ],
+  "kw:beyond:pounce": [
+   "ai/kw_beyond_pounce.ogg"
+  ],
+  "kw:beyond:promote": [
+   "ai/kw_beyond_promote.ogg"
+  ],
+  "kw:beyond:prospect": [
+   "ai/kw_beyond_prospect.ogg"
+  ],
+  "kw:beyond:prune": [
+   "ai/kw_beyond_prune.ogg"
+  ],
+  "kw:beyond:psi": [
+   "ai/kw_beyond_psi.ogg"
+  ],
+  "kw:beyond:quickdraw": [
+   "ai/kw_beyond_quickdraw.ogg"
+  ],
+  "kw:beyond:rails": [
+   "ai/kw_beyond_rails.ogg"
+  ],
+  "kw:beyond:rebirth": [
+   "ai/kw_beyond_rebirth.ogg"
+  ],
+  "kw:beyond:rewind": [
+   "ai/kw_beyond_rewind.ogg"
+  ],
+  "kw:beyond:riddle": [
+   "ai/kw_beyond_riddle.ogg"
+  ],
+  "kw:beyond:roar": [
+   "ai/kw_beyond_roar.ogg"
+  ],
+  "kw:beyond:rounds": [
+   "ai/kw_beyond_rounds.ogg"
+  ],
+  "kw:beyond:salvage": [
+   "ai/kw_beyond_salvage.ogg"
+  ],
+  "kw:beyond:sanctify": [
+   "ai/kw_beyond_sanctify.ogg"
+  ],
+  "kw:beyond:sandglass": [
+   "ai/kw_beyond_sandglass.ogg"
+  ],
+  "kw:beyond:scaled": [
+   "ai/kw_beyond_scaled.ogg"
+  ],
+  "kw:beyond:seal": [
+   "ai/kw_beyond_seal.ogg"
+  ],
+  "kw:beyond:seance": [
+   "ai/kw_beyond_seance.ogg"
+  ],
+  "kw:beyond:sentry": [
+   "ai/kw_beyond_sentry.ogg"
+  ],
+  "kw:beyond:serenity": [
+   "ai/kw_beyond_serenity.ogg"
+  ],
+  "kw:beyond:shroud": [
+   "ai/kw_beyond_shroud.ogg"
+  ],
+  "kw:beyond:signal": [
+   "ai/kw_beyond_signal.ogg"
+  ],
+  "kw:beyond:solar": [
+   "ai/kw_beyond_solar.ogg"
+  ],
+  "kw:beyond:splinter": [
+   "ai/kw_beyond_splinter.ogg"
+  ],
+  "kw:beyond:spotlight": [
+   "ai/kw_beyond_spotlight.ogg"
+  ],
+  "kw:beyond:stampede": [
+   "ai/kw_beyond_stampede.ogg"
+  ],
+  "kw:beyond:strongman": [
+   "ai/kw_beyond_strongman.ogg"
+  ],
+  "kw:beyond:study": [
+   "ai/kw_beyond_study.ogg"
+  ],
+  "kw:beyond:swallow": [
+   "ai/kw_beyond_swallow.ogg"
+  ],
+  "kw:beyond:sync": [
+   "ai/kw_beyond_sync.ogg"
+  ],
+  "kw:beyond:tamer": [
+   "ai/kw_beyond_tamer.ogg"
+  ],
+  "kw:beyond:tarot": [
+   "ai/kw_beyond_tarot.ogg"
+  ],
+  "kw:beyond:titanborn": [
+   "ai/kw_beyond_titanborn.ogg"
+  ],
+  "kw:beyond:tithe": [
+   "ai/kw_beyond_tithe.ogg"
+  ],
+  "kw:beyond:trample": [
+   "ai/kw_beyond_trample.ogg"
+  ],
+  "kw:beyond:uplink": [
+   "ai/kw_beyond_uplink.ogg"
+  ],
+  "kw:beyond:venom": [
+   "ai/kw_beyond_venom.ogg"
+  ],
+  "kw:beyond:vigil": [
+   "ai/kw_beyond_vigil.ogg"
+  ],
+  "kw:beyond:virus": [
+   "ai/kw_beyond_virus.ogg"
+  ],
+  "kw:beyond:wail": [
+   "ai/kw_beyond_wail.ogg"
+  ],
+  "kw:beyond:wingborne": [
+   "ai/kw_beyond_wingborne.ogg"
+  ],
+  "kw:beyond:wyrmcall": [
+   "ai/kw_beyond_wyrmcall.ogg"
+  ],
+  "kw:bloom": [
+   "ai/kw_bloom.ogg"
+  ],
+  "kw:brash": [
+   "ai/kw_brash.ogg"
+  ],
+  "kw:brimming": [
+   "ai/kw_brimming.ogg"
+  ],
+  "kw:brood": [
+   "ai/kw_brood.ogg"
+  ],
+  "kw:cant_block": [
+   "ai/kw_cant_block.ogg"
+  ],
+  "kw:challenger": [
+   "ai/kw_challenger.ogg"
+  ],
+  "kw:clamour": [
+   "ai/kw_clamour.ogg"
+  ],
+  "kw:corrupted": [
+   "ai/kw_corrupted.ogg"
+  ],
+  "kw:deathless": [
+   "ai/kw_deathless.ogg"
+  ],
+  "kw:deep": [
+   "ai/kw_deep.ogg"
+  ],
+  "kw:double_attack": [
+   "ai/kw_double_attack.ogg"
+  ],
+  "kw:echo_of_legend": [
+   "ai/kw_echo_of_legend.ogg"
+  ],
+  "kw:elusive": [
+   "ai/kw_elusive.ogg"
+  ],
+  "kw:ember": [
+   "ai/kw_ember.ogg"
+  ],
+  "kw:ephemeral": [
+   "ai/kw_ephemeral.ogg"
+  ],
+  "kw:evolve": [
+   "ai/kw_evolve.ogg"
+  ],
+  "kw:expansion1:allegiance": [
+   "ai/kw_expansion1_allegiance.ogg"
+  ],
+  "kw:expansion1:augury": [
+   "ai/kw_expansion1_augury.ogg"
+  ],
+  "kw:expansion1:blaze": [
+   "ai/kw_expansion1_blaze.ogg"
+  ],
+  "kw:expansion1:bloodrush": [
+   "ai/kw_expansion1_bloodrush.ogg"
+  ],
+  "kw:expansion1:companion": [
+   "ai/kw_expansion1_companion.ogg"
+  ],
+  "kw:expansion1:constellate": [
+   "ai/kw_expansion1_constellate.ogg"
+  ],
+  "kw:expansion1:drill": [
+   "ai/kw_expansion1_drill.ogg"
+  ],
+  "kw:expansion1:exhibit": [
+   "ai/kw_expansion1_exhibit.ogg"
+  ],
+  "kw:expansion1:fireproof": [
+   "ai/kw_expansion1_fireproof.ogg"
+  ],
+  "kw:expansion1:flank": [
+   "ai/kw_expansion1_flank.ogg"
+  ],
+  "kw:expansion1:flotsam": [
+   "ai/kw_expansion1_flotsam.ogg"
+  ],
+  "kw:expansion1:kiln": [
+   "ai/kw_expansion1_kiln.ogg"
+  ],
+  "kw:expansion1:levy": [
+   "ai/kw_expansion1_levy.ogg"
+  ],
+  "kw:expansion1:mighty": [
+   "ai/kw_expansion1_mighty.ogg"
+  ],
+  "kw:expansion1:prototype": [
+   "ai/kw_expansion1_prototype.ogg"
+  ],
+  "kw:expansion1:quenchfire": [
+   "ai/kw_expansion1_quenchfire.ogg"
+  ],
+  "kw:expansion1:rebuke": [
+   "ai/kw_expansion1_rebuke.ogg"
+  ],
+  "kw:expansion1:redact": [
+   "ai/kw_expansion1_redact.ogg"
+  ],
+  "kw:expansion1:redline": [
+   "ai/kw_expansion1_redline.ogg"
+  ],
+  "kw:expansion1:rime": [
+   "ai/kw_expansion1_rime.ogg"
+  ],
+  "kw:expansion1:rings": [
+   "ai/kw_expansion1_rings.ogg"
+  ],
+  "kw:expansion1:rite": [
+   "ai/kw_expansion1_rite.ogg"
+  ],
+  "kw:expansion1:rune": [
+   "ai/kw_expansion1_rune.ogg"
+  ],
+  "kw:expansion1:saga": [
+   "ai/kw_expansion1_saga.ogg"
+  ],
+  "kw:expansion1:slumber": [
+   "ai/kw_expansion1_slumber.ogg"
+  ],
+  "kw:expansion1:smelt": [
+   "ai/kw_expansion1_smelt.ogg"
+  ],
+  "kw:expansion1:spectacle": [
+   "ai/kw_expansion1_spectacle.ogg"
+  ],
+  "kw:expansion1:sporeburst": [
+   "ai/kw_expansion1_sporeburst.ogg"
+  ],
+  "kw:expansion1:storm": [
+   "ai/kw_expansion1_storm.ogg"
+  ],
+  "kw:expansion1:swell": [
+   "ai/kw_expansion1_swell.ogg"
+  ],
+  "kw:fated": [
+   "ai/kw_fated.ogg"
+  ],
+  "kw:fearsome": [
+   "ai/kw_fearsome.ogg"
+  ],
+  "kw:fickle": [
+   "ai/kw_fickle.ogg"
+  ],
+  "kw:fleeting": [
+   "ai/kw_fleeting.ogg"
+  ],
+  "kw:formidable": [
+   "ai/kw_formidable.ogg"
+  ],
+  "kw:gloom": [
+   "ai/kw_gloom.ogg"
+  ],
+  "kw:grudge": [
+   "ai/kw_grudge.ogg"
+  ],
+  "kw:hallowed": [
+   "ai/kw_hallowed.ogg"
+  ],
+  "kw:herald": [
+   "ai/kw_herald.ogg"
+  ],
+  "kw:hushed": [
+   "ai/kw_hushed.ogg"
+  ],
+  "kw:immobile": [
+   "ai/kw_immobile.ogg"
+  ],
+  "kw:impact": [
+   "ai/kw_impact.ogg"
+  ],
+  "kw:inspire": [
+   "ai/kw_inspire.ogg"
+  ],
+  "kw:legacy": [
+   "ai/kw_legacy.ogg"
+  ],
+  "kw:lurk": [
+   "ai/kw_lurk.ogg"
+  ],
+  "kw:mantle": [
+   "ai/kw_mantle.ogg"
+  ],
+  "kw:martyr": [
+   "ai/kw_martyr.ogg"
+  ],
+  "kw:mask": [
+   "ai/kw_mask.ogg"
+  ],
+  "kw:masquerade": [
+   "ai/kw_masquerade.ogg"
+  ],
+  "kw:momentum": [
+   "ai/kw_momentum.ogg"
+  ],
+  "kw:muster": [
+   "ai/kw_muster.ogg"
+  ],
+  "kw:oathbound": [
+   "ai/kw_oathbound.ogg"
+  ],
+  "kw:omen": [
+   "ai/kw_omen.ogg"
+  ],
+  "kw:pickpocket": [
+   "ai/kw_pickpocket.ogg"
+  ],
+  "kw:rampage": [
+   "ai/kw_rampage.ogg"
+  ],
+  "kw:reflect": [
+   "ai/kw_reflect.ogg"
+  ],
+  "kw:rivalry": [
+   "ai/kw_rivalry.ogg"
+  ],
+  "kw:scavenger": [
+   "ai/kw_scavenger.ogg"
+  ],
+  "kw:scout": [
+   "ai/kw_scout.ogg"
+  ],
+  "kw:siege": [
+   "ai/kw_siege.ogg"
+  ],
+  "kw:spellbound": [
+   "ai/kw_spellbound.ogg"
+  ],
+  "kw:spirit": [
+   "ai/kw_spirit.ogg"
+  ],
+  "kw:sunder": [
+   "ai/kw_sunder.ogg"
+  ],
+  "kw:support": [
+   "ai/kw_support.ogg"
+  ],
+  "kw:thorns": [
+   "ai/kw_thorns.ogg"
+  ],
+  "kw:titanic": [
+   "ai/kw_titanic.ogg"
+  ],
+  "kw:undertow": [
+   "ai/kw_undertow.ogg"
+  ],
+  "kw:vulnerable": [
+   "ai/kw_vulnerable.ogg"
+  ],
+  "kw:warcry": [
+   "ai/kw_warcry.ogg"
+  ],
+  "kw:wither": [
+   "ai/kw_wither.ogg"
+  ],
+  "kw_boom": [
+   "ai/kw_boom.ogg"
+  ],
+  "kw_clang": [
+   "ai/kw_clang.ogg"
+  ],
+  "kw_drain": [
+   "ai/kw_drain.ogg"
+  ],
+  "kw_frost": [
+   "ai/kw_frost.ogg"
+  ],
+  "kw_glass": [
+   "ai/kw_glass.ogg"
+  ],
+  "kw_heal": [
+   "ai/kw_heal.ogg"
+  ],
+  "kw_pop": [
+   "ai/kw_pop.ogg"
+  ],
+  "kw_roar": [
+   "ai/kw_roar.ogg"
+  ],
+  "kw_rune": [
+   "ai/kw_rune.ogg"
+  ],
+  "kw_soul": [
+   "ai/kw_soul.ogg"
+  ],
+  "kw_stun": [
+   "ai/kw_stun.ogg"
+  ],
+  "kw_whoosh": [
+   "ai/kw_whoosh.ogg"
+  ],
+  "land_0": [
+   "ai/land_0.ogg"
+  ],
+  "land_1": [
+   "ai/land_1.ogg"
+  ],
+  "land_2": [
+   "ai/land_2.ogg"
+  ],
+  "land_3": [
+   "ai/land_3.ogg"
+  ],
+  "level_up": [
+   "ai/level_up.ogg"
+  ],
+  "map_move": [
+   "ai/map_move_1.ogg",
+   "ai/map_move_2.ogg"
+  ],
+  "nexus": [
+   "ai/nexus_1.ogg",
+   "ai/nexus_2.ogg"
+  ],
+  "open": [
+   "ai/open.ogg"
+  ],
+  "overkill": [
+   "ai/overkill.ogg"
+  ],
+  "page": [
+   "ai/page_1.ogg",
+   "ai/page_2.ogg"
+  ],
+  "pass": [
+   "ai/pass.ogg"
+  ],
+  "pick": [
+   "ai/pick.ogg"
+  ],
+  "play": [
+   "ai/play_1.ogg",
+   "ai/play_2.ogg"
+  ],
+  "resolve": [
+   "ai/resolve.ogg"
+  ],
+  "reward": [
+   "ai/reward.ogg"
+  ],
+  "rise": [
+   "ai/rise.ogg"
+  ],
+  "round": [
+   "ai/round.ogg"
+  ],
+  "screen": [
+   "ai/screen.ogg"
+  ],
+  "shop_bell": [
+   "ai/shop_bell.ogg"
+  ],
+  "spell": [
+   "ai/spell_1.ogg",
+   "ai/spell_2.ogg"
+  ],
+  "spell_burst": [
+   "ai/spell_burst.ogg"
+  ],
+  "spell_fast": [
+   "ai/spell_fast.ogg"
+  ],
+  "spell_slow": [
+   "ai/spell_slow.ogg"
+  ],
+  "star": [
+   "ai/star.ogg"
+  ],
+  "summon": [
+   "ai/summon_1.ogg",
+   "ai/summon_2.ogg"
+  ],
+  "sweat": [
+   "ai/sweat.ogg"
+  ],
+  "tab": [
+   "ai/tab.ogg"
+  ],
+  "tear": [
+   "ai/tear.ogg"
+  ],
+  "theme:cinderforge": [
+   "ai/theme_cinderforge.ogg"
+  ],
+  "theme:cinderholt": [
+   "ai/theme_cinderholt.ogg"
+  ],
+  "theme:crimson reach": [
+   "ai/theme_crimson_reach.ogg"
+  ],
+  "theme:frostmere": [
+   "ai/theme_frostmere.ogg"
+  ],
+  "theme:gallowmere": [
+   "ai/theme_gallowmere.ogg"
+  ],
+  "theme:gearhaven": [
+   "ai/theme_gearhaven.ogg"
+  ],
+  "theme:greywall": [
+   "ai/theme_greywall.ogg"
+  ],
+  "theme:hikari academy": [
+   "ai/theme_hikari_academy.ogg"
+  ],
+  "theme:hollowfen": [
+   "ai/theme_hollowfen.ogg"
+  ],
+  "theme:iron dominion": [
+   "ai/theme_iron_dominion.ogg"
+  ],
+  "theme:mirelight fens": [
+   "ai/theme_mirelight_fens.ogg"
+  ],
+  "theme:neon verge": [
+   "ai/theme_neon_verge.ogg"
+  ],
+  "theme:oakhallow": [
+   "ai/theme_oakhallow.ogg"
+  ],
+  "theme:order of the eternal light": [
+   "ai/theme_order_of_the_eternal_light.ogg"
+  ],
+  "theme:reign of torment": [
+   "ai/theme_reign_of_torment.ogg"
+  ],
+  "theme:saltspire": [
+   "ai/theme_saltspire.ogg"
+  ],
+  "theme:starweald": [
+   "ai/theme_starweald.ogg"
+  ],
+  "theme:the ashfall frontier": [
+   "ai/theme_the_ashfall_frontier.ogg"
+  ],
+  "theme:the drake clans": [
+   "ai/theme_the_drake_clans.ogg"
+  ],
+  "theme:the final revelation": [
+   "ai/theme_the_final_revelation.ogg"
+  ],
+  "theme:the gaslit veil": [
+   "ai/theme_the_gaslit_veil.ogg"
+  ],
+  "theme:the gilded necropolis": [
+   "ai/theme_the_gilded_necropolis.ogg"
+  ],
+  "theme:the hollow carnival": [
+   "ai/theme_the_hollow_carnival.ogg"
+  ],
+  "theme:the moonward isles": [
+   "ai/theme_the_moonward_isles.ogg"
+  ],
+  "theme:the starfall": [
+   "ai/theme_the_starfall.ogg"
+  ],
+  "theme:the titanfall steppe": [
+   "ai/theme_the_titanfall_steppe.ogg"
+  ],
+  "theme:the worldspine": [
+   "ai/theme_the_worldspine.ogg"
+  ],
+  "theme:thornhollow": [
+   "ai/theme_thornhollow.ogg"
+  ],
+  "theme:thornwild": [
+   "ai/theme_thornwild.ogg"
+  ],
+  "theme:varrow marches": [
+   "ai/theme_varrow_marches.ogg"
+  ],
+  "theme:veilspire": [
+   "ai/theme_veilspire.ogg"
+  ],
+  "toggle": [
+   "ai/toggle.ogg"
+  ],
+  "token": [
+   "ai/token.ogg"
+  ],
+  "victory": [
+   "ai/victory.ogg"
+  ],
+  "vs_impact": [
+   "ai/vs_impact.ogg"
+  ],
+  "vs_whoosh": [
+   "ai/vs_whoosh.ogg"
+  ],
+  "xp_tick": [
+   "ai/xp_tick.ogg"
+  ]
+ }
+}

@@ -452,3 +452,14 @@
   softer. The PC build keeps the full pictures (its zip grows with every art batch).
 - Still open from 2.0: on a phone with Settings > Display > Screen edge space at Medium or Large the battle page is
   10 to 26 px taller than the screen (the default fits).
+
+## ElevenLabs music terms (2026-12-07)
+
+- The music made with ElevenLabs is fine in Realmsworn as it is: free, no ads, no sales. ElevenLabs' self-serve
+  plans exclude "Studio Games" (games that are sold, show ads or make money another way AND are on more than one
+  platform). If the game is ever sold or funded by ads, ask ElevenLabs for written approval or move to their
+  Enterprise plan first, or switch back to the CC0 music (remove content/base/music/ai_music.json). The sound effects
+  have no such limit. (Read from search summaries of their terms; elevenlabs.io is not reachable from the cloud.)
+- Phone music grows from about 25 MB to about 43 MB (mono 32 kbps; lower settings save almost nothing), so the APK
+  grows by about 18 MB. If it ever needs to shrink, the music could move into a download like the phone art pack.
+- Sounds and music were chosen from briefs and checked by ear only on the listening page, not on Thomas's devices.

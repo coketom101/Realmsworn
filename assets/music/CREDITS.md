@@ -85,3 +85,13 @@ Same processing as batch 1; every piece is **CC0 1.0** on OpenGameArt (checked 2
 | `regions/rift_battle.ogg` | The Rift, battle | Dark Bishop | ARoachIFoundOnMyPillow | https://opengameart.org/content/dark-bishop |
 
 Loop points (2026-12-06): `tools/music/loop_points.py` stores where each track's sound starts and ends (`start`, `loop_end` in the music JSON); the game skips the silence and crossfades its loops. The files themselves are unchanged.
+
+## Music made for Realmsworn (2026-12-07)
+
+The 97 tracks in `ai/` were made for this game with ElevenLabs (music_v1) on Thomas's paid plan, from original
+briefs in `tools/audio/music_jobs.py` (instruments, moods and tempos only; no other work is named). Every region,
+Worlds Beyond set and Astralab pack has four: a map track, two battle tracks that take turns, and a boss track, plus a
+second main theme, two final boss tracks, merchant, sanctuary, mystery, victory and defeat. They are listed in
+`content/base/music/ai_music.json` (licence "ElevenLabs") and replace the CC0 region tracks of the same places, which
+stay here for the record but no longer play. ElevenLabs' music terms allow this in a free game with no ads; a sold or
+ad-funded version would need their written approval or Enterprise plan (KNOWN_ISSUES.md).

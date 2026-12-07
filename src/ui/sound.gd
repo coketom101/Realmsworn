@@ -48,6 +48,9 @@ var enabled = false         # set in _ready: only in the running game (not headl
 var played = []             # names of effects asked for, newest last (tests read it)
 var _cache = {}
 var _files = null           # name -> [file names] from sfx.json (loaded on first use)
+var _ai_files = null        # name -> [file names] from ai/ai_sfx.json: the ElevenLabs sounds (2026-12-07)
+var classic = false         # settings "sound_style" classic: skip the AI sounds (the CC0 files and made-in-code
+                            # sounds are always the fallback for a name without AI files)
 var _streams = {}           # file name -> AudioStream
 var _turn = {}              # name -> how many times it played (picks the next file)
 var _players = []
@@ -122,7 +125,23 @@ static func manifest() -> Dictionary:
 func files_for(name) -> Array:
 	if _files == null:
 		_files = manifest().get("sounds", {})
+	if not classic:
+		var ai = ai_files_for(name)
+		if not ai.is_empty():
+			return ai
 	return _files.get(name, [])
+
+# The ElevenLabs sounds (assets/sfx/ai/ai_sfx.json, written by tools/audio/import_elevenlabs.py): file names
+# relative to the sfx folder, for any sound name (core names, "kw:", "theme:", "champ:").
+func ai_files_for(name) -> Array:
+	if _ai_files == null:
+		_ai_files = {}
+		var path = SFX_DIR + "/ai/ai_sfx.json"
+		if FileAccess.file_exists(path):
+			var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if typeof(data) == TYPE_DICTIONARY and typeof(data.get("sounds")) == TYPE_DICTIONARY:
+				_ai_files = data["sounds"]
+	return _ai_files.get(name, [])
 
 # The stream to play for a sound: its files in turn, else the generated clip (or a borrowed one); null if unknown.
 func stream_for(name) -> Variant:
@@ -195,6 +214,8 @@ func _exit_tree():
 var _warm = []
 func warm(names):
 	for n in names:
+		if not classic and not ai_files_for(n).is_empty():
+			continue   # an ElevenLabs file plays instead: nothing to make
 		if SoundMap.is_made(n) and not _cache.has(n) and not _warm.has(n):
 			_warm.append(n)
 		if str(n).begins_with("champ:"):

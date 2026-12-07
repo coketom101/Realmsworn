@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make sound effects and music with the ElevenLabs API (ELEVENLABS_API_KEY).
 
-Usage: python tools/audio/elevenlabs_gen.py <jobs.json> [--out DIR] [--cap CREDITS] [--dry]
+Usage: python tools/audio/elevenlabs_gen.py <jobs.json> [--out DIR] [--cap CREDITS] [--only a,b] [--shard i/n] [--dry]
 
 jobs.json: {"jobs": [{"id": "land_3", "kind": "sfx"|"music", "prompt": "...",
              "seconds": 1.5, "loop": false, "mode": "track"|"loop"|"ambience", "model": "..."}]}
@@ -33,7 +33,7 @@ def _req(method, path, body=None, query=""):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(API + path + query, data=data, method=method,
                                  headers={"xi-api-key": key, "Content-Type": "application/json"})
-    for attempt in range(4):
+    for attempt in range(30):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 body = r.read()
@@ -41,11 +41,11 @@ def _req(method, path, body=None, query=""):
                 return body
         except urllib.error.HTTPError as e:
             msg = e.read()[:400].decode("utf-8", "replace")
-            if e.code in (429, 500, 502, 503) and attempt < 3:
-                time.sleep(5 * (attempt + 1)); continue
+            if e.code in (429, 500, 502, 503) and attempt < 29:
+                time.sleep(10); continue  # 429: the plan allows two requests at once
             raise SystemExit(f"HTTP {e.code} on {path}: {msg}")
-        except urllib.error.URLError as e:
-            if attempt < 3:
+        except (urllib.error.URLError, OSError) as e:
+            if attempt < 5:
                 time.sleep(5 * (attempt + 1)); continue
             raise
 
@@ -70,7 +70,7 @@ def make(job):
         body = {"text": job["prompt"], "model_id": job.get("model", "eleven_text_to_sound_v2"),
                 "prompt_influence": job.get("influence", 0.5), "loop": bool(job.get("loop", False))}
         if job.get("seconds"):
-            body["duration_seconds"] = job["seconds"]
+            body["duration_seconds"] = max(0.5, job["seconds"])  # the API's shortest; import trims shorter sounds
         return _req("POST", "/v1/sound-generation", body, "?output_format=mp3_44100_128")
     body = {"prompt": job["prompt"], "model_id": job.get("model", "music_v1"),
             "music_length_ms": int(job["seconds"] * 1000), "force_instrumental": True}
@@ -85,6 +85,9 @@ def main():
     out = args[args.index("--out") + 1] if "--out" in args else "/mnt/project-files/audio/elevenlabs/raw/"
     cap = int(args[args.index("--cap") + 1]) if "--cap" in args else 120000
     only = set(args[args.index("--only") + 1].split(",")) if "--only" in args else None
+    if "--shard" in args:  # --shard i/n: every n-th job from i, so several processes can run side by side
+        i, n = map(int, args[args.index("--shard") + 1].split("/"))
+        jobs = jobs[i::n]
     for j in jobs:
         if BANNED.search(j["prompt"]):
             sys.exit(f"{j['id']}: prompt names someone else's work: {j['prompt']}")

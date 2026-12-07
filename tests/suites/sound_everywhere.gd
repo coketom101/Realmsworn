@@ -82,6 +82,7 @@ func test_champion_stings_and_forms():
 
 func test_made_sounds_resolve():
 	var snd = Sound.new()
+	snd.classic = true   # these are the made-in-code sounds; the ElevenLabs files come first otherwise (ai_audio.gd)
 	check(snd.stream_for("kw:barrier") == snd.stream_for("kw_glass"), "Barrier's keyword sound is its glass clip")
 	var a = snd.stream_for("kw:beyond:infest")
 	check(a is AudioStreamWAV and snd.stream_for("kw:beyond:infest") == a, "a pack keyword's sound is made once and kept")

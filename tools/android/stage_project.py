@@ -23,6 +23,7 @@ tools/android/make_art_pack.gd and writes res://art_pack.json for src/content/ar
 
 Usage: python tools/android/stage_project.py <stage dir> [project dir] [--full-art] [--split-art]
 """
+import json
 import os
 import shutil
 import sys
@@ -96,7 +97,45 @@ def shrink_pack_imports(stage_dir):
     return count
 
 # Mono 32 kbps Vorbis: about 4 kB a second, against about 8 kB for the stereo quality 0-1 files in the repository.
+# (Lower settings save almost nothing: libvorbis at 44.1 kHz will not go under about 32 kbps, 2026-12-07.)
 PHONE_MUSIC_KBPS = 32
+
+
+def drop_replaced_music(stage_dir):
+    """Leaves out the music tracks another track "replaces" (the CC0 region tracks the ElevenLabs music of 2026-12-07
+    took over): their entries go from the staged music lists and their files from assets/music. Returns (tracks, bytes)."""
+    lists = [os.path.join(stage_dir, "content", "base", "music.json")]
+    folder = os.path.join(stage_dir, "content", "base", "music")
+    if os.path.isdir(folder):
+        lists += [os.path.join(folder, f) for f in sorted(os.listdir(folder)) if f.endswith(".json")]
+    lists = [f for f in lists if os.path.exists(f)]
+    data = {}
+    for f in lists:
+        with open(f, encoding="utf-8") as fh:
+            data[f] = json.load(fh)
+    gone = set()
+    for d in data.values():
+        for t in d.get("music", []):
+            gone.update(t.get("replaces", []))
+    count, freed = 0, 0
+    for f, d in data.items():
+        keep = []
+        for t in d.get("music", []):
+            if t.get("id") not in gone:
+                keep.append(t)
+                continue
+            path = os.path.join(stage_dir, "assets", "music", t.get("file", ""))
+            for p in (path, path + ".import"):
+                if t.get("file") and os.path.exists(p):
+                    freed += os.path.getsize(p)
+                    os.remove(p)
+            count += 1
+        if len(keep) != len(d.get("music", [])):
+            d["music"] = keep
+            with open(f, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(d, fh, indent=1)
+                fh.write("\n")
+    return count, freed
 
 
 def shrink_music(stage_dir):
@@ -208,6 +247,9 @@ def stage(stage_dir, project_dir, shrink=False):
                     pictures += 1
     if shrink:
         shrink_pack_imports(stage_dir)
+        gone, freed = drop_replaced_music(stage_dir)
+        if gone:
+            print("Phone music: left out %d replaced tracks (%.1f MB)" % (gone, freed / 1e6))
         n, before, after = shrink_music(stage_dir)
         if n:
             print("Phone music: %d tracks, %.1f MB -> %.1f MB" % (n, before / 1e6, after / 1e6))

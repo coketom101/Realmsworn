@@ -857,6 +857,7 @@ func apply_settings():
 	if sound != null:
 		sound.pad_enabled = music_lib == null or not music_lib.has_music()
 		sound.set_volumes(vol[0], vol[1])
+		sound.classic = SettingsModel.value(settings, "sound_style") == "classic"
 	if music != null:
 		music.set_volume(vol[1])
 	UITheme.text_scale = SettingsModel.card_text_scale(settings)

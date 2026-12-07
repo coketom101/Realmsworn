@@ -1620,6 +1620,11 @@
         "hex": {
           "type": "boolean"
         },
+        "chime_pull": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A drawn Chime pulls this many more Chimes from anywhere in the deck, and they ring too"
+        },
         "chime": {
           "type": "boolean",
           "description": "A Chime (Celandine): rings the moment it is drawn (its effects run for the drawer, counters chimes_rung/chimes_rung_round, trigger chime_rung), then the drawer draws again; op ring takes Chimes from the deck"

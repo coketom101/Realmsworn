@@ -104,11 +104,11 @@ B.form("celandine_3", "Celandine, Voice of the High Wind", 3, 6, 8, [RESONANT, "
 
 # The Chime itself (never in hand: it rings when drawn)
 B.spell("chime", "Chime", 0, "burst",
-        "Rings when drawn, then you draw again. One at random: strongest ally +2|+2; all allies +0|+1; a random ally "
+        "Rings when drawn and pulls another Chime from your deck to ring too, then you draw again. One at random: strongest ally +2|+2; all allies +0|+1; a random ally "
         "gets a random keyword; heal your Nexus 2 and refill 1 mana; deal 2 to a random enemy; or a card in hand "
         "costs 1 less.",
         [blessings()], "common", "a single starglass wind chime ringing in the mountain wind, sparks of light falling",
-        token=True, chime=True)
+        token=True, chime=True, chime_pull=1)
 
 # own cards
 B.unit("choir_novice", "Choir Novice", 1, 1, 2, [RESONANT], "", [], "common",

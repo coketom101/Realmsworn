@@ -287,8 +287,9 @@
           ]
         }
       ],
-      "text": "Rings when drawn, then you draw again. One at random: strongest ally +2|+2; all allies +0|+1; a random ally gets a random keyword; heal your Nexus 2 and refill 1 mana; deal 2 to a random enemy; or a card in hand costs 1 less.",
+      "text": "Rings when drawn and pulls another Chime from your deck to ring too, then you draw again. One at random: strongest ally +2|+2; all allies +0|+1; a random ally gets a random keyword; heal your Nexus 2 and refill 1 mana; deal 2 to a random enemy; or a card in hand costs 1 less.",
       "chime": true,
+      "chime_pull": 1,
       "rarity": "common",
       "region": "Starweald",
       "token": true,

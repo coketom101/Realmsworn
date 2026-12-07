@@ -1595,6 +1595,15 @@ func draw_card(p, quiet = false, wanted = ""):
 				draw_card(p, quiet, wanted)
 			return
 		ring_chime(p, id)
+		# chime_pull N: a drawn Chime pulls N more Chimes from anywhere in the deck, and they ring too (they pull none).
+		for i in range(int(card(id).get("chime_pull", 0))):
+			var others = []
+			for j in range(pl["deck"].size()):
+				if card(pl["deck"][j]).get("chime", false):
+					others.append(j)
+			if others.is_empty():
+				break
+			ring_chime(p, pl["deck"].pop_at(others[rng.next_int(others.size())]))
 		if pl["deck"].any(func(x): return not card(x).get("chime", false)):
 			draw_card(p, quiet)   # a wanted Chime was this one; the replacement is the top card
 		return

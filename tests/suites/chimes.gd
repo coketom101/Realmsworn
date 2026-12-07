@@ -68,9 +68,9 @@ func test_a_deck_of_chimes_never_decks_you():
 	gm.players[0]["deck"] = [CHIME, CHIME, CHIME]
 	gm.draw_card(0)
 	gm._resolve_events()
-	check(ctr(gm, "chimes_rung") == 1, "one draw rings one Chime (%d)" % ctr(gm, "chimes_rung"))
+	check(ctr(gm, "chimes_rung") == 2, "one draw rings the Chime and the one it pulls (%d)" % ctr(gm, "chimes_rung"))
 	check(not gm.players[0].get("decked", false), "not decked")
-	check(gm.players[0]["deck"].size() == 2, "the other Chimes wait")
+	check(gm.players[0]["deck"].size() == 1, "the last Chime waits")
 	completed = true
 
 func test_opening_hand_sends_chimes_to_the_bottom():
@@ -179,4 +179,20 @@ func test_chimes_go_in_as_a_stack_and_ring_together():
 	check(ctr(gm, "chimes_rung") == 4, "one draw rang the whole stack (%d)" % ctr(gm, "chimes_rung"))
 	check(gm.players[0]["hand"].size() == 1 and gm.players[0]["hand"][0] != CHIME, "then a real card")
 	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
+	completed = true
+
+func test_a_drawn_chime_pulls_another_from_anywhere():
+	var gm = game(bdb())
+	var deck = gm.players[0]["deck"]
+	deck.insert(0, CHIME)
+	deck.insert(deck.size() - 2, CHIME)
+	deck.insert(deck.size() - 6, CHIME)
+	gm.draw_card(0)
+	gm._resolve_events()
+	check(ctr(gm, "chimes_rung") == 2, "the drawn Chime pulled one more (%d)" % ctr(gm, "chimes_rung"))
+	check(chimes_in_deck(gm) == 1, "one Chime still waits in the deck")
+	check(gm.players[0]["hand"].size() == 1 and gm.players[0]["hand"][0] != CHIME, "then a real card")
+	Effects.run_list(gm, [{"op": "ring", "count": 1}], {"player": 0, "source": -1})
+	gm._resolve_events()
+	check(ctr(gm, "chimes_rung") == 3, "op ring does not pull (%d)" % ctr(gm, "chimes_rung"))
 	completed = true

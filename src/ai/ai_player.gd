@@ -1576,6 +1576,13 @@ func _score_op(c, p, e, target, depth, source):
 				if c.db.cards.has(own_id) and c.card(own_id).get("chime", false):
 					return 0.7 * max(1, _amount(c, p, e, target, "count"))
 				return 0.3
+			var planted = 0.8
+			# Fortunes (hex cards): their effect goes off for you when the enemy draws them, sooner from near the top.
+			var hex_id = str(e.get("card", ""))
+			if c.db.cards.has(hex_id) and c.card(hex_id).get("hex", false) and depth < 3:
+				var soon = 1.0 if int(e.get("within", 99)) <= 3 else 0.6
+				planted += soon * 0.25 * max(0.0, _score_list(c, p, c.card(hex_id).get("effects", []), -1))
+			return planted * max(1, _amount(c, p, e, target, "count"))
 		"ring":
 			# Rings Chimes from your own deck now: each is a blessing (scored as about one small buff).
 			var chimes = 0
@@ -1584,13 +1591,6 @@ func _score_op(c, p, e, target, depth, source):
 					chimes += 1
 			var rung = chimes if e.get("all", false) else min(chimes, max(1, _amount(c, p, e, target, "count")))
 			return 1.2 * rung
-			var planted = 0.8
-			# Fortunes (hex cards): their effect goes off for you when the enemy draws them, sooner from near the top.
-			var hex_id = str(e.get("card", ""))
-			if c.db.cards.has(hex_id) and c.card(hex_id).get("hex", false) and depth < 3:
-				var soon = 1.0 if int(e.get("within", 99)) <= 3 else 0.6
-				planted += soon * 0.25 * max(0.0, _score_list(c, p, c.card(hex_id).get("effects", []), -1))
-			return planted * max(1, _amount(c, p, e, target, "count"))
 		"reduce_cost", "buff_hand", "give_item":
 			var n2 = Effects.hand_indices_preview(c, e.get("cards", "hand"), p)
 			if op == "reduce_cost":

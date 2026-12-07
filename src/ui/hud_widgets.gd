@@ -294,6 +294,10 @@ func _draw_nexus_shape(c, r):
 			for i in range(0, 6, 2):
 				draw_line(c, pts[i], Color(1, 1, 1, 0.22), 1.0, true)
 			draw_colored_polygon(PackedVector2Array([c, pts[0], pts[1]]), Color(1, 1, 1, 0.10))
+		"heart":   # Girlfriend mode's Heartlight: little hearts circling the orb
+			for i in range(6):
+				var ang = TAU * i / 6.0 + pop * 0.8
+				draw_heart(self, c + Vector2(cos(ang), sin(ang)) * (r + 9), 5.0 + 2.0 * pop, Color(tint.lightened(0.35), 0.9))
 		"ring":
 			var pts = PackedVector2Array()
 			for i in range(49):
@@ -321,3 +325,14 @@ func _draw_planet(c, r):
 	var frac = clamp(float(value) / max(1, max_value), 0.0, 1.0)
 	draw_arc(c, r + 5, -PI / 2, -PI / 2 + TAU, 64, Color(0, 0, 0, 0.45), 3.0, true)
 	draw_arc(c, r + 5, -PI / 2, -PI / 2 + TAU * frac, 64, Color(tint.lightened(0.2), 0.9), 3.0, true)
+
+# A small filled heart centred on `c` (Girlfriend mode: the Heartlight Nexus, Posy's hearts).
+static func draw_heart(ci: CanvasItem, c: Vector2, r: float, col: Color):
+	var pts = PackedVector2Array()
+	for i in range(32):
+		var t = TAU * i / 32.0
+		# the classic heart curve, scaled so its width is about 2r
+		var x = 16.0 * pow(sin(t), 3)
+		var y = -(13.0 * cos(t) - 5.0 * cos(2.0 * t) - 2.0 * cos(3.0 * t) - cos(4.0 * t))
+		pts.append(c + Vector2(x, y) * (r / 16.0))
+	ci.draw_colored_polygon(pts, col)

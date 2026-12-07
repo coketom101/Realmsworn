@@ -116,7 +116,7 @@ func setup(config):
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")),
-			"persist": _persist(s.get("persist", {}))})
+			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
 	# Power Fantasy keyword rules (rules 4): a level can make one side's keywords stronger (power_levels.json).
@@ -2388,6 +2388,14 @@ func damage_unit(u, amount, noncombat):
 
 func damage_nexus(p, amount):
 	var dealt = min(max(0, amount), players[p]["nexus"])
+	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
+	# blow that would take this Nexus to 0 leaves it at 1 instead, once per shield.
+	if dealt > 0 and dealt >= players[p]["nexus"] and int(players[p].get("heart_shield", 0)) > 0:
+		players[p]["heart_shield"] -= 1
+		players[p]["heart_shield_used"] = int(players[p].get("heart_shield_used", 0)) + 1
+		dealt = players[p]["nexus"] - 1
+		_log("P%d: Heart Shield! The Nexus holds at 1" % p)
+		fx.append({"t": "heart_shield", "p": p})
 	players[p]["nexus"] -= dealt
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])

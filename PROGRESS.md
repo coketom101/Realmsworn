@@ -3560,3 +3560,26 @@ turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 fr
 - Gold tier numbers grow x5 (was x4) so Gold is a real step over Silver; Silver and Gold prestige enemies are a
   little stronger (AdventureRun.PRESTIGE_ENEMY). Sims and numbers: docs/designs/champion_prestige.md
   "Re-tune on the unique stars".
+
+
+## Ottoline Tickwell, the Clocksapper (Expansion 1, Gearhaven, 2026-12-07)
+Thomas asked for a champion whose charges count down on the board, go off for damage, force a draw, and plant the next
+charge when one is drawn, so a deck full of them chains explosions; then "make her an explosives expert" with many
+kinds of charge. Original character and words (no time mage, no "Time Bomb" card name).
+- Kit: tools/champions63/ottoline.py (Batch tag "ottoline"; run tools/champions63/run_chain.sh). Forms: Ottoline
+  (shuffles 2 Clockwork Charges near the top; level at 4 countdowns), Chain-Wright (a countdown ending advances your
+  landmarks 1: real chain reactions; level at 10), the Grand Detonator (also adds 1 Blast per countdown).
+- Charges (subtype `charge`, keyword expansion1:armed): Clockwork, Shrapnel, Flash, Twin-Cog, Thunder Keg, Frost,
+  Smoke, Firework Rocket, Sticky, Mining, Confetti, Mortar Shell, plus support Echo Charge/Rigged Crate and the
+  general Pocket Charge. Most "draw a charge" (draw subtype charge) when they go off: a plain draw on every charge
+  decked her out (26% win rate in the matchup sim); drawing only charges keeps the chain and never empties the deck.
+  Blast (counter) adds +1 to charge damage. Grab Bag and the 1-star shuffle random charges from the arsenal.
+- Engine (EFFECT_ENGINE.md "Armed bombs"): keyword field plant_when_drawn, counter bombs_go_off_when_jammed (4-star
+  No Duds), counters countdowns_round/bombs_planted, op copy_landmark, ally_countdown_completes carries event_card.
+  core.py: a Champion with alone3 = True keeps a standalone 3-star (no "replaces").
+- Stars: Packed Satchel, Spare Springs, Morning Delivery (standalone 3-star: plants a Shrapnel Charge each Round
+  Start), No Duds, Demolition Crew (+ Sapper's Goggles), The Last Tick (3 countdowns in a round set off the rest).
+- Sims: tools/champion_matchups.gd games=4: 74% vs the 40 base champions. Tests tests/suites/ottoline_bombs.gd.
+- Art 48 pictures $1.58 (ledger /mnt/project-files/art/openai_run/ottoline_ledger.jsonl). OpenAI's filter refused
+  four bomb prompts; at Thomas's request they got new scenes without bombs. New charge looks should show what the
+  charge does, not the charge itself.

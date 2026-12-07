@@ -134,7 +134,7 @@ OWN = {"self", "own_nexus", "chosen_ally", "all_allies", "other_allies", "weakes
 FLAT = {
     "frostbite": 2.5, "stun": 3.0, "silence": 3.0, "recall": 3.0, "kill": 6.0, "capture": 5.0,
     "steal_unit": 8.0, "rally": 3.0, "gain_gem": 3.0, "conjure": 2.5, "copy_spell": 3.0, "saga": 3.0, "copy_to_hand": 2.5, "iterate": 3.0,
-    "create_copy": 4.0, "destroy_landmark": 3.0, "cleanse": 1.0, "duel": 3.0, "graft": 3.0,
+    "create_copy": 4.0, "destroy_landmark": 3.0, "copy_landmark": 3.0, "cleanse": 1.0, "duel": 3.0, "graft": 3.0,
     "outfit": 2.0, "talisman": 2.0, "reflect": 3.0, "knot": 2.0, "masquerade": 2.0, "gambit": 2.0,
     "transform": 3.0, "win_game": 3.0, "gain_power": 3.0, "shuffle_into_deck": 1.0, "set_stats": 3.0,
      "din": 0.5, "lose_power": 0.0, "discard": 0.0,

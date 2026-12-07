@@ -2664,6 +2664,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:armed": {
+   "v": "bell",
+   "root": 82,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "expansion1:augury": {
    "v": "bell",
    "root": 72,
@@ -5563,6 +5574,15 @@
     22
    ]
   },
+  "expansion1:ottoline": {
+   "theme": "gearhaven",
+   "notes": [
+    0,
+    9,
+    12,
+    17
+   ]
+  },
   "expansion1:pell": {
    "theme": "gearhaven",
    "notes": [
@@ -6302,6 +6322,8 @@
   "expansion1:orrin_3": "expansion1:orrin",
   "expansion1:ottavia_2": "expansion1:ottavia",
   "expansion1:ottavia_3": "expansion1:ottavia",
+  "expansion1:ottoline_2": "expansion1:ottoline",
+  "expansion1:ottoline_3": "expansion1:ottoline",
   "expansion1:pell_2": "expansion1:pell",
   "expansion1:pell_3": "expansion1:pell",
   "expansion1:peregrine_2": "expansion1:peregrine",

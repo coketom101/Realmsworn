@@ -472,5 +472,7 @@ def constellation_entry(ch):
         {"id": "b_wonder", "name": "Wonder Star", "kind": "bonus", "x": 4, "y": 2, "requires": ["s5"], "cost": {"gemstones": 100}, "effect": {"max_nexus": 2}},
         {"id": "b_legends", "name": "Legend Star", "kind": "bonus", "x": 5, "y": 0, "requires": ["s6"], "cost": {"gemstones": 150}, "effect": {"max_nexus": 3}},
     ]
+    if getattr(ch, "alone3", False):   # a standalone 3-star stands beside the 1-star (Ottoline; star_rewrite alone3)
+        nodes[2].pop("replaces")
     return {"id": "%s:const_%s" % (ch.pack, ch.key), "name": ch.title + " Path", "champion": ch.cid, "default": True,
             "nodes": nodes}

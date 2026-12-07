@@ -400,7 +400,7 @@ static func _extreme(c, ids, highest):
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
-	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats", "unequip"]
+	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats", "unequip", "copy_landmark"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -1038,6 +1038,14 @@ static func _on_target(c, effect, t, ctx, amount):
 		return
 	if effect["op"] == "destroy_landmark":
 		c.destroy_landmark(c.find_landmark(t))
+		return
+	if effect["op"] == "copy_landmark":
+		# Plant a copy of that landmark on your side, with the same countdown left (Blueprint Copy).
+		var src = c.find_landmark(t)
+		if src != null:
+			var nl = c.place_landmark(p, src["card"])
+			if nl != null and int(src["countdown"]) > 0:
+				nl["countdown"] = src["countdown"]
 		return
 	var u = c.find_unit(t)
 	if u == null:

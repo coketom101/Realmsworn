@@ -1079,6 +1079,36 @@
       ]
     },
     {
+      "id": "expansion1:sig_ottoline",
+      "name": "Sapper's Goggles",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ottoline",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough. When one of your countdowns ends: Grant me +1|+0.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_pell",
       "name": "Pell's Goggles",
       "rarity": "legendary",

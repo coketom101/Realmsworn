@@ -1062,6 +1062,8 @@ func _score_landmark_effect(c, p, e, target):
 		var mine = l["owner"] == p
 		if e["op"] == "destroy_landmark":
 			total += -(3.0 + _landmark_value(c, l)) if mine else 2.0 + _landmark_value(c, l)
+		elif e["op"] == "copy_landmark":
+			total += (1.5 + _landmark_value(c, l)) if c.has_room(p) else 0.0
 		elif l["countdown"] > 0:
 			total += 2.5 if mine else -2.5
 	return total * (float(_w["landmark"]) if total > 0 else 1.0) if total != 0.0 else -1.0
@@ -1338,7 +1340,7 @@ func _score_op(c, p, e, target, depth, source):
 			return 0.5
 		"add_counter":
 			return (1.5 if _goal_counter(c, p, e.get("counter", "")) else 0.4) * max(1, _amount(c, p, e, target))
-		"advance_countdown", "destroy_landmark":
+		"advance_countdown", "destroy_landmark", "copy_landmark":
 			return _score_landmark_effect(c, p, e, target)
 		"heal":
 			var spec2 = e.get("target", "chosen")

@@ -1482,6 +1482,16 @@ func unequip(u, into = "hand", taker = -1) -> bool:
 			_log("%s's %s goes back to hand" % [card(u["card"])["name"], card(gear)["name"]])
 	return true
 
+# Armed: the card prints a keyword whose definition has "plant_when_drawn": true and is a landmark.
+func _armed(id) -> bool:
+	var c = card(id)
+	if c.get("type", "") != "landmark":
+		return false
+	for kw in c.get("keywords", []):
+		if db.keywords.get(kw, {}).get("plant_when_drawn", false):
+			return true
+	return false
+
 # Recur: a follower with a keyword whose definition has "recur": true (astra_rev:recur). Champions never recur.
 func _recurs(u) -> bool:
 	if card(u["card"]).get("champion", false):
@@ -1539,8 +1549,9 @@ func advance_countdown(l, amount):
 	var p = l["owner"]
 	_log("P%d: %s finished its countdown" % [p, card(l["card"])["name"]])
 	_count(p, "countdowns_completed", 1)
+	_count(p, "countdowns_round", 1)
 	_queue_landmark(l, "on_countdown", {})
-	_broadcast(p, "ally_countdown_completes", {})
+	_broadcast(p, "ally_countdown_completes", {"event_card": l["card"]})
 	destroy_landmark(l)
 
 func destroy_landmark(l):
@@ -1621,6 +1632,26 @@ func draw_card(p, quiet = false, wanted = ""):
 		_broadcast(1 - p, "hex_bursts", {"event_card": id})
 		draw_card(p, quiet, wanted)
 		return
+	# Armed (a keyword whose definition has "plant_when_drawn", expansion1:armed): a landmark that plants itself on the
+	# board the moment it is drawn. With no room it goes to hand, unless the counter "bombs_go_off_when_jammed" is set:
+	# then it goes off at once (its When my countdown ends effects run and it counts as a countdown that ended).
+	if not quiet and _armed(id):
+		if has_room(p):
+			var al = place_landmark(p, id)
+			_count(p, "bombs_planted", 1)
+			fx.append({"t": "keyword", "uid": al["uid"], "kw": "armed"})   # UI only
+			_log("P%d: %s is drawn and plants itself" % [p, card(id)["name"]])
+			_broadcast(p, "card_drawn", {"event_card": id})
+			_broadcast(1 - p, "enemy_draws", {})
+			return
+		if int(pl["counters"].get("bombs_go_off_when_jammed", 0)) > 0:
+			_log("P%d: no room for %s; it goes off at once" % [p, card(id)["name"]])
+			_count(p, "countdowns_completed", 1)
+			_count(p, "countdowns_round", 1)
+			_queue_abilities(id, "on_countdown", {}, p, -1, "jam%d" % next_uid)
+			next_uid += 1
+			_broadcast(p, "ally_countdown_completes", {"event_card": id})
+			return
 	# Recur: a follower that went back to the top of the deck on death comes straight back into play when drawn.
 	if not quiet and pl.get("recurring", []).has(id) and has_room(p):
 		pl["recurring"].erase(id)
@@ -3111,7 +3142,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round", "countdowns_round"]:
 			pl["counters"].erase(key)
 		pl.erase("saga")
 		pl["song_last"] = pl.get("song", [])

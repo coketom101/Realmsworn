@@ -1,0 +1,1358 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:ottoline",
+      "name": "Ottoline Tickwell",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 6,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Clockwork Charges into the top 6 cards of your deck. Level up: 4 of your countdowns end.",
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 4,
+        "into": "expansion1:ottoline_2"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ottoline_2",
+      "name": "Ottoline, Chain-Wright",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:clockwork_charge"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I level up: Plant a Clockwork Charge. When one of your countdowns ends: Advance your landmarks 1. Level up: 10 of your countdowns end.",
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 10,
+        "into": "expansion1:ottoline_3"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ottoline_3",
+      "name": "Ottoline, the Grand Detonator",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "blast",
+              "amount": 1
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When one of your countdowns ends: Add 1 Blast and advance your landmarks 1.",
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:clockwork_charge",
+      "name": "Clockwork Charge",
+      "type": "landmark",
+      "cost": 1,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Deal 2 to the enemy Nexus, plus 1 for each Blast. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:shrapnel_charge",
+      "name": "Shrapnel Charge",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "add": [
+                  1,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Deal 1 to all enemies, plus 1 for each Blast. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:flash_charge",
+      "name": "Flash Charge",
+      "type": "landmark",
+      "cost": 1,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 1: Stun the strongest enemy. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:twincog_charge",
+      "name": "Twin-Cog Charge",
+      "type": "landmark",
+      "cost": 1,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 6,
+              "count": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3: Deal 1 to the enemy Nexus. Shuffle 2 Clockwork Charges into the top 6 cards of your deck. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:thunder_keg",
+      "name": "Thunder Keg",
+      "type": "landmark",
+      "cost": 5,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "add": [
+                  4,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3: Deal 4 to the enemy Nexus and 2 to all enemies, plus 1 each for each Blast. Draw 2.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:frost_charge",
+      "name": "Frost Charge",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Frostbite all enemies. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:smoke_charge",
+      "name": "Smoke Charge",
+      "type": "landmark",
+      "cost": 1,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 1: Grant your allies Elusive this round. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:firework_rocket",
+      "name": "Firework Rocket",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 3,
+              "effects": [
+                {
+                  "op": "damage",
+                  "target": "random_enemy",
+                  "amount": {
+                    "add": [
+                      1,
+                      {
+                        "counter": "blast"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Three times, deal 1 to a random enemy, plus 1 for each Blast. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:sticky_charge",
+      "name": "Sticky Charge",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "add": [
+                  3,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Deal 3 to the strongest enemy, plus 1 for each Blast. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:mining_charge",
+      "name": "Mining Charge",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Draw 2.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:confetti_charge",
+      "name": "Confetti Charge",
+      "type": "landmark",
+      "cost": 1,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 1: Grant your allies +1|+1.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:mortar_shell",
+      "name": "Mortar Shell",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "add": [
+                  3,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3: Deal 3 to the enemy Nexus and 2 to the weakest enemy, plus 1 each for each Blast. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:grab_bag",
+      "name": "Grab Bag",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 3,
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:clockwork_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:shrapnel_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:flash_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:frost_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:smoke_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:firework_rocket",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:sticky_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:mining_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:confetti_charge",
+                    "within": 8
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "card": "expansion1:mortar_shell",
+                    "within": 8
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Shuffle 3 random charges from Ottoline's arsenal into the top 8 cards of your deck. Draw 1.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:sapper_apprentice",
+      "name": "Sapper Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle a Clockwork Charge into the top 4 cards of your deck.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:powder_mole",
+      "name": "Powder Mole",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "expansion1:clockwork_charge"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Clockwork Charge.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:blast_warden",
+      "name": "Blast Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When one of your countdowns ends: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:clocktower_gunner",
+      "name": "Clocktower Gunner",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:short_wick",
+      "name": "Short Wick",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your landmarks 1. Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:stockpile",
+      "name": "Stockpile",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:clockwork_charge",
+          "within": 8,
+          "count": 3
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Shuffle 3 Clockwork Charges into the top 8 cards of your deck. Draw 2.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:blueprint_copy",
+      "name": "Blueprint Copy",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_landmark",
+      "effects": [
+        {
+          "op": "copy_landmark",
+          "target": "chosen"
+        }
+      ],
+      "text": "Plant a copy of one of your landmarks, with the same countdown left.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ticking_workshop",
+      "name": "Ticking Workshop",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 4,
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Shuffle 2 Clockwork Charges into the top 4 cards of your deck.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:blast_primer",
+      "name": "Blast Primer",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "blast",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Add 1 Blast. Draw 2.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:detonate",
+      "name": "Detonate",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_countdown",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "chosen",
+          "amount": 9
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Your chosen landmark's countdown ends now. Draw 1.",
+      "champion_spell_of": "expansion1:ottoline",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:wick_runner",
+      "name": "Wick Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:powder_carrier",
+      "name": "Powder Carrier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:flash_charge"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Plant a Flash Charge.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:brass_satchel",
+      "name": "Brass Satchel",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:shrapnel_charge",
+          "within": 6,
+          "count": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Shuffle 2 Shrapnel Charges into the top 6 cards of your deck. Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:blast_shield_bearer",
+      "name": "Blast-Shield Bearer",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When one of your countdowns ends: Heal your Nexus 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:echo_charge",
+      "name": "Echo Charge",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "counter": "blast"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:clockwork_charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Deal 2 to the strongest enemy, plus 1 for each Blast. Plant a Clockwork Charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:overwound",
+      "name": "Overwound",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "blast",
+          "amount": 1
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Add 1 Blast and advance your landmarks 2. Draw 1.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:chief_demolitionist",
+      "name": "Chief Demolitionist",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "blast",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Add 1 Blast and draw 1.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:rigged_crate",
+      "name": "Rigged Crate",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 6,
+              "count": 3
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "charge"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 1: Shuffle 3 Clockwork Charges into the top 6 cards of your deck. Draw a charge.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ottoline",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:gearhaven_sapper",
+      "name": "Gearhaven Sapper",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:pocket_charge",
+      "name": "Pocket Charge",
+      "type": "landmark",
+      "cost": 1,
+      "keywords": [
+        "expansion1:armed"
+      ],
+      "countdown": 1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 1: Deal 1 to all enemies.",
+      "subtypes": [
+        "charge"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      },
+      "reward_pool": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ottoline",
+      "name": "Clocksapper (starter)",
+      "champion": "expansion1:ottoline",
+      "format": "starter",
+      "cards": {
+        "expansion1:ottoline": 2,
+        "expansion1:detonate": 2,
+        "expansion1:clockwork_charge": 2,
+        "expansion1:shrapnel_charge": 2,
+        "expansion1:firework_rocket": 2,
+        "expansion1:sticky_charge": 2,
+        "expansion1:twincog_charge": 2,
+        "expansion1:sapper_apprentice": 2,
+        "expansion1:short_wick": 2,
+        "expansion1:blast_warden": 2
+      }
+    }
+  ]
+}

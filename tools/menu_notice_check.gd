@@ -1,6 +1,7 @@
 extends SceneTree
 # Main menu notices with a made-up newer release (no network): the update offer, the tutorial offer with it, and
-# the phone card art offer. Every panel and button must end on the screen (2.0 and 2.1 put Update now below it).
+# the phone card art offer. Every panel and button must end on the screen (2.0 and 2.1 put Update now below it),
+# and the update and card art panels must not cover the card fan (Thomas, 2026-12-07).
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_notice_check.gd -- <out dir> <w> <h> [phone]
 # Prints "NOTICE problems 0" when all fit; screenshots <pc|phone>_<w>x<h>_<update|tutorial_update|art>.png.
 const UpdateService = preload("res://src/update/update_service.gd")
@@ -51,9 +52,19 @@ func inside(name):
 		return
 	var r = n.get_global_rect()
 	var ok = r.position.y >= 0 and r.end.y <= view.y - 4 and r.position.x >= 0 and r.end.x <= view.x
-	if not ok:
+	var over = ""
+	var fan = ui.find_child("CardFan", true, false)
+	if fan != null and name.ends_with("Offer"):
+		for c in fan.get_children():
+			var t = c.get_global_transform()
+			var box = Rect2(t * Vector2.ZERO, Vector2.ZERO)
+			for p in [Vector2(c.size.x, 0), Vector2(0, c.size.y), c.size]:
+				box = box.expand(t * p)
+			if box.intersects(r):
+				over = " COVERS A CARD (%s)" % box
+	if not ok or over != "":
 		problems += 1
-	say("%s %s %s" % [name, r, "ok" if ok else "OFF SCREEN"])
+	say("%s %s %s%s" % [name, r, "ok" if ok else "OFF SCREEN", over])
 
 func _process(_delta):
 	frame += 1
@@ -75,7 +86,7 @@ func _process(_delta):
 			ui.profile["tutorial_prompted"] = false
 			ui.menus.show_menu()
 		2:
-			inside("TutorialOffer"); inside("StartTutorial"); inside("UpdateNow")
+			inside("StartTutorial"); inside("UpdateNow")   # a new player's two notices may reach the cards
 			root.get_texture().get_image().save_png(out.path_join("%s_%dx%d_tutorial_update.png" % [tag, view.x, view.y]))
 			ui.profile["tutorial_prompted"] = true
 			ui.update_offer_hidden = true

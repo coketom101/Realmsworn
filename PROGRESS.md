@@ -2958,8 +2958,10 @@ everywhere.
   800 px page, so Update now could not be pressed on the menu (Settings > Updates could).
 - The home notices (tutorial offer, update offer, phone card art offer) now share one column pinned to the bottom
   right corner above Credits (MenuScreens._corner, CORNER_RIGHT/CORNER_BOTTOM) that grows upwards.
-- Updater.notes_preview joins the hard-wrapped lines of the release notes into their paragraph or list item; the
-  menu shows two lines of notes (Settings eight).
+- Updater.notes_preview joins the hard-wrapped lines of the release notes into their paragraph or list item.
+  Thomas then asked for the panel not to cover the cards: the menu panel shows no notes (Settings > Updates shows
+  eight lines), so it is about 100 px high and sits under the card fan; menu_notice_check.gd reports COVERS A CARD
+  when the update or card art panel meets a fan card.
 - Check: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_notice_check.gd -- <out dir> <w> <h> [phone]`
   (a made-up newer release, no network; must print "NOTICE problems 0"). Run at 1280x800, 1422x800, 1778x800 phone
   and 1934x1080 phone: 0 problems.

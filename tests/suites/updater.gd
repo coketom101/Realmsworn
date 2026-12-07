@@ -261,14 +261,16 @@ func test_menu_and_settings_show_the_update():
 	ui.updater = _service("windows_zip")   # not in the tree: nothing here needs frames
 	ui.show_menu()
 	check(_has(ui, "UpdateOffer") and _has(ui, "UpdateNow") and _has(ui, "UpdateLater") and _has(ui, "UpdateSkip"), "main menu offers 0.39")
-	var notes = _live(ui, "UpdateNotes")
-	check(notes != null and notes.text.contains("Updater"), "release notes shown")
+	# the menu panel stays short so it sits under the card fan; Settings shows the notes
+	check(_live(ui, "UpdateNotes") == null, "no release notes on the menu")
 	_live(ui, "UpdateLater").pressed.emit()
 	check(not _has(ui, "UpdateOffer"), "Later hides it until the next start")
 	ui.menus.settings_screen = null
 	ui.menus.show_settings()
 	ui.menus.settings_screen.set_tab("updates")
 	check(_has(ui, "UpdateNow") and _has(ui, "UpdateCheck") and _has(ui, "UpdateReleases"), "Settings > Updates offers it too, with Check now")
+	var notes = _live(ui, "UpdateNotes")
+	check(notes != null and notes.text.contains("Updater"), "release notes shown in Settings")
 	ui.updater.skip("0.39")
 	ui.update_offer_hidden = false
 	ui.show_menu()

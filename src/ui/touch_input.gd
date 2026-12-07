@@ -52,6 +52,7 @@ var _last_usec = 0
 var _gliding = false
 var test_under = null        # tests (outside the scene tree): the control a press lands on
 var card_view_at = Callable()   # main.zoom_at: letting go of a long-press on a card opens the full card view
+var ref_peek = Callable()       # main.ref_peek.long_press: the cards and keywords a held power or relic names
 var _armed = false           # a long-press fired and the finger has not moved away since
 var _blocked = ""            # "h" or "v": the control under the finger drags along that axis itself (sliders, text boxes)
 
@@ -374,6 +375,8 @@ static func control_at(n, pos) -> Variant:
 # Returns the control that took it (null when nothing under the finger reacts to hovering).
 func long_press(c, pos = Vector2.ZERO) -> Variant:
 	hide_tip()
+	if ref_peek.is_valid():
+		ref_peek.call(c)
 	var n = c
 	while n != null:
 		if n is BaseButton:

@@ -21,6 +21,9 @@ const CardWeight = preload("res://src/ui/card_weight.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
+const RefPeek = preload("res://src/ui/ref_peek.gd")
+const CardForms = preload("res://src/content/card_forms.gd")
+const CardRefs = preload("res://src/ui/card_refs.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
@@ -185,6 +188,7 @@ var art_offer_hidden = false   # "Later" on the main menu's card art panel (unti
 var music_download = null   # ArtDownload for the phone music (src/content/music_pack.gd), made on first use
 var music_offer_hidden = false   # "Later" on the main menu's music panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
+var ref_peek = null      # the cards and keywords a hovered power, relic, item or Mark names (ref_peek.gd)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
 var updater = null       # UpdateService (src/update/update_service.gd): in-game updates, only in the real game
 var update_offer_hidden = false   # "Later" on the main menu's update panel (until the next start)
@@ -209,6 +213,9 @@ func _ready():
 	touch_input = TouchInput.new()
 	touch_input.card_view_at = zoom_at
 	add_child(touch_input)
+	ref_peek = RefPeek.new(self)
+	add_child(ref_peek)
+	touch_input.ref_peek = ref_peek.long_press
 	sound = Sound.new()
 	add_child(sound)
 	music = MusicPlayer.new()
@@ -1194,6 +1201,8 @@ func open_card_zoom(info, action = {}) -> Variant:
 		return null
 	close_card_zoom()
 	_hide_inspect()
+	if ref_peek != null:
+		ref_peek.hide_peek()
 	var layer = CanvasLayer.new()
 	layer.name = "CardZoomLayer"
 	layer.layer = 100
@@ -2483,6 +2492,7 @@ func _effect_chip(bar) -> Variant:
 	chip.mouse_entered.connect(_on_inspect.bind(text))
 	chip.pressed.connect(_on_inspect.bind(text))
 	chip.name = "EffectChip"
+	chip.set_meta("ref_source", battle_effect)   # the cards and keywords it names beside it (ref_peek.gd)
 	bar.add_child(chip)
 	return chip
 
@@ -3276,6 +3286,22 @@ func _show_inspect(text, w, info = {}):
 	var item_list = ItemIcons.group(info.get("items", []), db.items)
 	for e in item_list:
 		col.add_child(_item_box(e))
+	# Cards it (or one of its items) creates, summons or transforms into, small, so the hover shows what it makes.
+	var rel = related_cards(info)
+	if not rel.is_empty():
+		var flow = HFlowContainer.new()
+		flow.name = "InspectRelated"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(flow)
+		for rid in rel.slice(0, INSPECT_RELATED_MAX):
+			var rw = CardWidget.new()
+			rw.custom_minimum_size = INSPECT_RELATED
+			rw.size = INSPECT_RELATED
+			rw.setup(_card_info(rid), "none", false)
+			rw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			flow.add_child(rw)
 	# The keyword and item boxes already explain these, so the details leave them out.
 	var parts = []
 	for para in text.split("\n\n"):
@@ -3320,6 +3346,23 @@ func _show_inspect(text, w, info = {}):
 	inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
 	inspect_panel.visible = true
 	_fit_inspect.call_deferred(row)
+
+const INSPECT_RELATED = Vector2(132, 185)   # a card the hovered card makes, in the hover panel
+const INSPECT_RELATED_MAX = 2   # the panel must stay inside the window under the card's keyword boxes
+
+# The cards a card's info makes: from its own effects (not its forms) and from the items it wears (card_refs.gd).
+func related_cards(info) -> Array:
+	var id = CardForms.plain_id(db, str(info.get("id", "")))
+	if info.get("back", false) or not db.cards.has(id):
+		return []
+	var forms = CardForms.chain(db, id).map(func(f): return f["id"])
+	var out = CardRefs.cards(db, id, forms)
+	for e in info.get("items", []):
+		var iid = str(e.get("id", "")) if typeof(e) == TYPE_DICTIONARY else str(e)
+		for rid in CardRefs.cards(db, iid, forms):
+			if not out.has(rid):
+				out.append(rid)
+	return out
 
 # A hand card that lifts and grows when hovered (not the opening hand's small lift).
 func _lifts_in_hand(w) -> bool:

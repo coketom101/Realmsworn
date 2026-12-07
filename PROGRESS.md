@@ -3046,3 +3046,21 @@ Champions does (small item icons on the card, details on hover). Pattern only: o
   items by their numbers). tools/uniqueness_baseline.json holds the repeats still allowed (mostly signature
   items and star twins for step 4). tests/test_uniqueness.py fails on a new repeat, and also when a listed one
   was fixed (then run `python tools/uniqueness_check.py --baseline`). `--near <id>` lists what an entry is close to.
+
+## Champion-fit power offers (2026-12-07, Thomas: powers grouped around each champion, still with some random)
+- Every power offer leans its first slot towards a power that fits the champion's own plan (its tokens, counters,
+  subtypes, special keywords, triggers: tools/power_fit.py writes assets/power_fit.json from kit_audit's plan, leaving
+  out hooks that over 8% of powers share, median 15 plan powers per champion) and its second slot towards the run's
+  synergy buckets; the third slot is an open roll, so off-plan powers still show up. Champions with fewer than 3 plan
+  powers on offer (and studio champions) use main-bucket powers for the plan slot.
+- Settings > Gameplay > Power offers: More random (25%/25%), Balanced (default, 50%/50%), More focused (85%/70%).
+- Tests: tests/suites/power_offer_fit.gd, tests/test_power_fit.py.
+
+## General power strength sims (2026-12-07, Thomas: "do we know if any of these general powers are strong")
+- tools/power_sim.gd takes packs, universal, shard=i/n, csv= and fit=<json> (each power with its own champions).
+  472 offered universal powers x 16 champions x 8 battles (median change: legendary +15, epic +4, rare +1, common +2
+  points of win rate), then the ~240 that did nothing for random champions with champions whose decks fit them.
+- Raised (never nerfed): Infinite Reflections and Shatterglass (they hurt: the enemy got a full-Power copy; now
+  Reflections have 1 Power), Saint's Radiance (Round Start heal 2: +1 -> +26), Rewound Clock (+1|+1: 0 -> +20), Endless
+  Horde (+1|+1 to the strongest ally: +2 -> +12), Inverted Sky (then 1 damage: -2 -> +9), Danse Macabre (revived
+  allies stay in the graveyard), Crown of Edges (two steps). Strong powers were left alone.

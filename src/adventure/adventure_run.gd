@@ -1777,12 +1777,19 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		# Rarity weights let rarer powers and relics appear less often.
 		var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 		candidates = candidates.filter(func(id): return power_weight(id, weights) > 0)
+		var leans = power_leans(candidates, count) if kind == "power" else []
 		while out.size() < count and not candidates.is_empty():
+			var pool = candidates
+			if out.size() < leans.size() and leans[out.size()] != "":
+				var lean = leans[out.size()]
+				var narrowed = candidates.filter(func(id): return power_fits(id, lean))
+				if not narrowed.is_empty():
+					pool = narrowed
 			var total = 0
-			for id in candidates:
+			for id in pool:
 				total += _offer_weight(kind, id, weights)
 			var roll = rng.next_int(max(1, total))
-			for id in candidates:
+			for id in pool:
 				roll -= _offer_weight(kind, id, weights)
 				if roll < 0:
 					out.append(id)
@@ -1942,6 +1949,73 @@ func _favour_support_synergy(shuffled, count):
 		if not out.has(id):
 			out.append(id)
 	return out
+
+# ---------- champion-fit power offers ----------
+# Thomas (2026-12-07): powers sorted around each champion, with a random chance of "rubbish" ones, and a setting
+# for the odds. Each power offer leans its first slot towards a "plan" power (one that names the champion's own
+# tokens, counters, subtypes, special keywords or triggers: tools/power_fit.py -> assets/power_fit.json), its
+# second slot towards a "style" power (one of the run's synergy buckets), and leaves the rest to the normal weighted
+# roll. A lean that finds nothing falls back to the roll. Setting power_offers (main sets offer_style):
+# "wild" leans rarely, "mixed" (default) half the time, "focused" mostly.
+const OFFER_STYLES = {"wild": [25, 25], "mixed": [50, 50], "focused": [85, 70]}
+const PLAN_MIN = 3        # fewer plan powers than this on offer: the plan slot takes main-bucket powers too
+const POWER_FIT_FILE = "res://assets/power_fit.json"
+static var _power_fit = null
+var offer_style = "mixed"
+
+# The lean of each slot of a power offer ("plan", "style" or "" for an open roll); rolls use the run's rng.
+func power_leans(candidates, count) -> Array:
+	var odds = OFFER_STYLES.get(offer_style, OFFER_STYLES["mixed"])
+	var out = []
+	for i in range(count):
+		if i < odds.size():
+			var lean = ["plan", "style"][i]
+			out.append(lean if rng.next_int(100) < int(odds[i]) else "")
+		else:
+			out.append("")
+	if out.has("plan") and candidates.filter(func(id): return plan_powers().has(id)).size() < PLAN_MIN:
+		out[out.find("plan")] = "plan+"
+	return out
+
+func power_fits(id, lean) -> bool:
+	if lean == "plan":
+		return plan_powers().has(id)
+	if lean == "plan+":
+		return plan_powers().has(id) or _power_in(id, run_main_synergies())
+	if lean == "style":
+		return _power_in(id, run_synergies()) or _power_synergy_met(id)
+	return true
+
+func _power_in(id, buckets) -> bool:
+	var own = db.ability_source(id).get("synergies", [])
+	return typeof(own) == TYPE_ARRAY and own.any(func(b): return buckets.has(b))
+
+func _power_synergy_met(id) -> bool:
+	var syn = db.ability_source(id).get("synergy", {})
+	return not syn.is_empty() and deck_tag_count(syn.get("deck", "")) >= int(syn.get("at_least", 1))
+
+# Universal powers that fit the plan of the run's champions (main, double-mode second and supports).
+var _plan_cache = {}
+func plan_powers() -> Dictionary:
+	var key = ",".join(PackedStringArray(run_champions()))
+	if not _plan_cache.has(key):
+		var table = power_fit_table()
+		var out = {}
+		for cid in run_champions():
+			for pid in table.get(cid, []):
+				out[pid] = true
+		_plan_cache = {key: out}
+	return _plan_cache[key]
+
+static func power_fit_table() -> Dictionary:
+	if _power_fit == null:
+		_power_fit = {}
+		var f = FileAccess.open(POWER_FIT_FILE, FileAccess.READ)
+		if f != null:
+			var data = JSON.parse_string(f.get_as_text())
+			if typeof(data) == TYPE_DICTIONARY and typeof(data.get("plan")) == TYPE_DICTIONARY:
+				_power_fit = data["plan"]
+	return _power_fit
 
 # Relics keep plain rarity weights; powers add their own weight and synergy (scaled the same way).
 func _offer_weight(kind, id, weights):

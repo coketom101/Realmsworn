@@ -2625,7 +2625,7 @@
     "base:syn_assault",
     "base:syn_bulwark"
    ],
-   "text": "Your Impact, Tough, Lifesteal, Fury, Barrier and Overwhelm are each one step stronger.",
+   "text": "Your Impact, Tough, Lifesteal, Fury, Barrier and Overwhelm are each two steps stronger.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2634,43 +2634,43 @@
        "op": "keyword_rule",
        "keyword": "impact",
        "rule": "damage",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "keyword_rule",
        "keyword": "tough",
        "rule": "amount",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "keyword_rule",
        "keyword": "lifesteal",
        "rule": "extra",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "keyword_rule",
        "keyword": "fury",
        "rule": "power",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "keyword_rule",
        "keyword": "fury",
        "rule": "health",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "keyword_rule",
        "keyword": "barrier",
        "rule": "power",
-       "amount": 2
+       "amount": 4
       },
       {
        "op": "keyword_rule",
        "keyword": "overwhelm",
        "rule": "extra",
-       "amount": 2
+       "amount": 4
       }
      ]
     }
@@ -2862,7 +2862,7 @@
     "base:syn_death",
     "base:syn_swarm"
    ],
-   "text": "When an ally that isn't a Wisp dies, summon a Wisp.",
+   "text": "When an ally that isn't a Wisp dies, summon a Wisp and grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -2870,6 +2870,13 @@
       {
        "op": "summon",
        "card": "base:wisp"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ],
      "conditions": [

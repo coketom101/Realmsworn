@@ -22,6 +22,7 @@ const CHOICES = {
 	"card_motion": [["all", "Every card"], ["special", "Champions and rare cards"], ["off", "Off"]],
 	"hand_tap": [["details", "Show the full card"], ["play", "Play the card"]],
 	"sound_style": [["new", "New"], ["classic", "Classic"]],
+	"power_offers": [["wild", "More random"], ["mixed", "Balanced"], ["focused", "More focused"]],
 }
 
 const DEFAULTS = {
@@ -33,7 +34,7 @@ const DEFAULTS = {
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special",
 	"update_check": true, "hand_tap": "details", "stop_preview": false,
-	"sound_style": "new",
+	"sound_style": "new", "power_offers": "mixed",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -57,7 +58,7 @@ const TAB_KEYS = {
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "power_offers"],
 }
 
 static func default_of(key) -> Variant:

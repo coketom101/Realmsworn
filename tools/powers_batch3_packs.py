@@ -147,8 +147,9 @@ xa("hall_of_mirrors", "Gallery of Glass", "rare", "reflect", ["removal"],
    [ab("reflection_shatters", [dmg("enemy_nexus", 1)])],
    "a corridor of tall gilded mirrors reflecting into infinity", requires=[deck("reflect", 2)])
 xa("shatterglass", "Shatterglass", "epic", "reflect", ["removal", "empower"],
-   "Round Start: Your strongest ally casts a Reflection onto the enemy's board.",
-   [ab("round_start", [op("reflect", target="strongest_ally")])],
+   "Round Start: Your strongest ally casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
+   [ab("game_start", [op("add_counter", counter="small_reflections", amount=1)]),
+    ab("round_start", [op("reflect", target="strongest_ally")])],
    "a hand mirror cracked into a star pattern, shards floating free", requires=[deck("reflect", 2)])
 xa("wyrm_bell", "Wyrm-Waking Bell", "rare", "din", ["bulwark", "engine"],
    "When the Wyrm wakes on your opponent, grant your allies +2|+2.",
@@ -242,8 +243,9 @@ xa("grand_masquerade", "Grand Masquerade", "legendary", "masquerade", ["evasion"
    [ab("ally_summoned", [op("masquerade", target="event_unit", count=1)], [not_(is_champ())])],
    "a ballroom full of floating masks circling a single golden mask")
 xa("infinite_reflections", "Infinite Reflections", "legendary", "reflect", ["removal", "empower"],
-   "When you summon an ally, it casts a Reflection onto the enemy's board.",
-   [ab("ally_summoned", [op("reflect", target="event_unit")])],
+   "When you summon an ally, it casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
+   [ab("game_start", [op("add_counter", counter="small_reflections", amount=1)]),
+    ab("ally_summoned", [op("reflect", target="event_unit")])],
    "two great mirrors facing each other with an endless tunnel of light between them")
 xa("wheel_of_ages", "Wheel of Ages", "legendary", "season", ["swarm", "empower"],
    "Game Start: Start the Wheel of seasons. When it turns, grant your allies +2|+2.",
@@ -498,8 +500,8 @@ ha("final_form_festival", "Final Form Festival", "legendary", "champion", ["empo
    [ab("champion_levels_up", [perm("all_allies", 2, 2), kw("all_allies", "barrier", "round")])],
    "fireworks over a school festival with a giant glowing silhouette on stage")
 ha("rewound_clock", "Rewound Clock", "legendary", "rewind", ["death", "engine"],
-   "When you summon an ally, grant it Rewind.",
-   [ab("ally_summoned", [kw("event_unit", "beyond:rewind")])],
+   "When you summon an ally, grant it Rewind and +1|+1.",
+   [ab("ally_summoned", [kw("event_unit", "beyond:rewind"), perm("event_unit", 1, 1)])],
    "a great clock tower with its hands spinning backwards in golden light")
 
 # ---------------------------------------------------------------- The Ashfall Frontier (17)
@@ -641,8 +643,8 @@ ga("haunted_manor", "Haunted Manor", "common", "gaslit", ["death"],
    [ab("ally_dies", [heal("own_nexus", 1)])],
    "a crooked manor house on a hill with one lit window")
 ga("danse_macabre", "Danse Macabre", "legendary", "seance", ["death", "swarm"],
-   "Round End: Revive your 2 most recently dead allies as Ephemeral.",
-   [ab("round_end", [op("revive", count=2, ephemeral=True)])],
+   "Round End: Revive your 2 most recently dead allies as Ephemeral. They stay in your graveyard, so they can return again.",
+   [ab("round_end", [op("revive", count=2, ephemeral=True, keep=True)])],
    "skeletons dancing in a ring around a gas lamp in a graveyard")
 ga("doll_house", "Doll House", "legendary", "cursed", ["lockdown", "removal"],
    "Round Start: Curse every enemy (each deals 1 to its own Nexus each Round Start).",
@@ -811,8 +813,8 @@ ea("host_of_heaven", "Host of Heaven", "legendary", "valor", ["assault", "empowe
    [ab("ally_summoned", [kw("event_unit", EL + "valor"), kw("event_unit", EL + "judgement_keyword")])],
    "a sky full of winged golden shields in formation")
 ea("saints_radiance", "Saint's Radiance", "legendary", "radiance", ["healing", "removal"],
-   "When you heal your Nexus past full, deal 2 to all enemies.",
-   [ab("nexus_overheals", [dmg("all_enemies", 2)])],
+   "Round Start: Heal your Nexus 2. When you heal your Nexus past full, deal 2 to all enemies.",
+   [ab("round_start", [heal("own_nexus", 2)]), ab("nexus_overheals", [dmg("all_enemies", 2)])],
    "a saint's reliquary bursting with blinding white light")
 
 # ---------------------------------------------------------------- The Final Revelation (20)
@@ -835,8 +837,8 @@ ra("doomsday_clock", "Doomsday Clock", "rare", "doom", ["giants", "assault"],
    [ab("ally_summoned", [kw("event_unit", RV + "doom")], [cmp(stat("cost"), ">=", 5)])],
    "a golden clock face with its hands at one minute to midnight", synergy=kw_syn(RV + "doom"))
 ra("inverted_sky", "Inverted Sky", "rare", "invert", ["lockdown"],
-   "Round Start: Invert the strongest enemy (swap its Power and Health).",
-   [ab("round_start", [op("swap_stats", target="strongest_enemy")])],
+   "Round Start: Invert the strongest enemy (swap its Power and Health), then deal 1 to the strongest enemy.",
+   [ab("round_start", [op("swap_stats", target="strongest_enemy"), dmg("strongest_enemy", 1)])],
    "a sky turned upside down with stars falling upward", synergy=kw_syn(RV + "invert"))
 ra("endless_vigil", "Undimmed Lantern", "common", "preservation", ["healing", "bulwark"],
    "When you summon a champion, grant it Preservation (it heals your Nexus 1 each Round Start).",

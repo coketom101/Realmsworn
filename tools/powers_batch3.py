@@ -352,10 +352,10 @@ add("undying_ember", "Undying Ember", "legendary", "defence", ["healing", "bulwa
     [ab("nexus_half", [heal("own_nexus", 15), op("stun", target="all_enemies")])],
     "a phoenix feather burning in a glass reliquary, flames that never go out")
 add("crown_of_edges", "Crown of Edges", "legendary", "keywords", ["assault", "bulwark"],
-    "Your Impact, Tough, Lifesteal, Fury, Barrier and Overwhelm are each one step stronger.",
-    [ab("game_start", [rule("impact", "damage", 1), rule("tough", "amount", 1), rule("lifesteal", "extra", 1),
-                       rule("fury", "power", 1), rule("fury", "health", 1), rule("barrier", "power", 2),
-                       rule("overwhelm", "extra", 2)])],
+    "Your Impact, Tough, Lifesteal, Fury, Barrier and Overwhelm are each two steps stronger.",
+    [ab("game_start", [rule("impact", "damage", 2), rule("tough", "amount", 2), rule("lifesteal", "extra", 2),
+                       rule("fury", "power", 2), rule("fury", "health", 2), rule("barrier", "power", 4),
+                       rule("overwhelm", "extra", 4)])],
     "a crown of six different blades, each glowing a different colour")
 add("echoing_choir", "Echoing Choir", "legendary", "spells", ["spells", "engine"],
     "When you cast a spell, create a copy of it in hand that costs 1 less. Once per round.",
@@ -382,8 +382,8 @@ add("gilded_ascension", "Gilded Ascension", "legendary", "champion", ["empower",
     [ab("champion_levels_up", [perm("all_allies", 3, 3), draw(2)], restriction=once_round())],
     "a golden stairway of light climbing into the clouds, a crown at the top")
 add("endless_horde", "Endless Horde", "legendary", "death", ["death", "swarm"],
-    "When an ally that isn't a Wisp dies, summon a Wisp.",
-    [ab("ally_dies", [summon("base:wisp")], [not_(card_is("base:wisp"))])],
+    "When an ally that isn't a Wisp dies, summon a Wisp and grant your strongest ally +1|+1.",
+    [ab("ally_dies", [summon("base:wisp"), perm("strongest_ally", 1, 1)], [not_(card_is("base:wisp"))])],
     "a graveyard gate swinging open with countless pale wisps pouring through")
 add("colossus_engine", "Colossus Engine", "legendary", "ramp", ["giants"],
     "Round Start: Units in your hand cost 1 less.",

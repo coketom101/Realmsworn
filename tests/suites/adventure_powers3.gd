@@ -179,13 +179,13 @@ func test_some_batch3_powers_do_what_they_say():
 	var deck = []
 	for i in range(30):
 		deck.append("base:recruit")
-	# Crown of Edges: Impact deals 2 instead of 1 (keyword rule set at Game Start).
+	# Crown of Edges: two steps stronger since the power sims (2026-12-07): Impact deals 3 instead of 1.
 	var g = Combat.new(db, 3)
 	g.setup({"player": {"cards": deck, "powers": ["base:power_crown_of_edges", "base:power_colossus_engine"]}, "enemy": {"cards": deck}})
 	g.apply({"type": "mulligan", "player": 0, "indices": []})
 	g.apply({"type": "mulligan", "player": 1, "indices": []})
-	check(int(g.players[0].get("kw_rules", {}).get("allies", {}).get("impact.damage", 0)) == 1, "Crown of Edges twists Impact")
-	check(int(g.players[0]["kw_rules"]["allies"].get("overwhelm.extra", 0)) == 2, "and Overwhelm")
+	check(int(g.players[0].get("kw_rules", {}).get("allies", {}).get("impact.damage", 0)) == 2, "Crown of Edges twists Impact")
+	check(int(g.players[0]["kw_rules"]["allies"].get("overwhelm.extra", 0)) == 4, "and Overwhelm")
 	# Sundial of Ruin: Round Start deals the round number to the enemy Nexus.
 	var g2 = Combat.new(db, 4)
 	g2.setup({"player": {"cards": deck, "powers": ["base:power_sundial_of_ruin"]}, "enemy": {"cards": deck}})

@@ -1888,7 +1888,7 @@
     "base:syn_death",
     "base:syn_engine"
    ],
-   "text": "When you summon an ally, grant it Rewind.",
+   "text": "When you summon an ally, grant it Rewind and +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1897,6 +1897,13 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "beyond:rewind",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -3046,7 +3053,7 @@
     "base:syn_death",
     "base:syn_swarm"
    ],
-   "text": "Round End: Revive your 2 most recently dead allies as Ephemeral.",
+   "text": "Round End: Revive your 2 most recently dead allies as Ephemeral. They stay in your graveyard, so they can return again.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -3054,7 +3061,8 @@
       {
        "op": "revive",
        "count": 2,
-       "ephemeral": true
+       "ephemeral": true,
+       "keep": true
       }
      ]
     }

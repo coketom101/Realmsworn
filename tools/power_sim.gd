@@ -7,6 +7,12 @@ extends SceneTree
 #   only: just the powers whose id contains one of these parts
 #   combos: also run the combo list (COMBOS below and every pair of legendary powers)
 #   out: also write the report as Markdown to this path
+#   packs: load the bundled packs too (their universal powers, and champions from every pack)
+#   universal: only universal powers (the general pool every run draws from)
+#   shard=i/n: only every n-th power from the i-th (1-based), to run several processes side by side
+#   fit=path: a JSON {power id: [champion ids]}: play only those powers, each with its own champions (synergy powers
+#     measured where they fit)
+#   csv=path: also write one row per power (id, rarity, win, delta, rounds, games, errors) for merging shards
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -43,7 +49,17 @@ func _initialize():
 	var champ_count = 8
 	var only = []
 	var out_path = ""
+	var csv_path = ""
+	var fit = {}
+	var shard = [1, 1]
 	for a in args:
+		if a.begins_with("shard="):
+			var sp = a.substr(6).split("/")
+			shard = [int(sp[0]), int(sp[1])]
+		elif a.begins_with("csv="):
+			csv_path = a.substr(4)
+		elif a.begins_with("fit="):
+			fit = JSON.parse_string(FileAccess.get_file_as_string(a.substr(4)))
 		if a.begins_with("battles="):
 			battles = int(a.substr(8))
 		elif a.begins_with("champs="):
@@ -54,12 +70,16 @@ func _initialize():
 			out_path = a.substr(4)
 	db = CardDB.new()
 	db.load_pack("res://content/base")
+	if args.has("packs"):
+		var problems = preload("res://src/packs/pack_manager.gd").new("user://power_sim_packs", "res://content/packs").load_into(db)
+		if not problems.is_empty():
+			print("PACK PROBLEMS ", problems.slice(0, 3))
 	_collect_foes(["base:adv_ashen_road", "base:adv_frostmere", "base:adv_undercity", "base:adv_rift_below", "base:adv_crown_of_ash"])
 	var roster = db.champions.keys()
 	roster.sort()
 	var champs = []
 	for i in range(champ_count):
-		champs.append(roster[(i * 5) % roster.size()])
+		champs.append(roster[(i * roster.size()) / champ_count])
 	var ids = []
 	for id in db.powers:
 		var p = db.powers[id]
@@ -67,17 +87,25 @@ func _initialize():
 			continue
 		if not only.is_empty() and not only.any(func(o): return id.contains(o)):
 			continue
+		if args.has("universal") and not p.get("universal", false):
+			continue
+		if not fit.is_empty() and not fit.has(id):
+			continue
 		ids.append(id)
 	ids.sort()
+	ids = ids.filter(func(i): return (ids.find(i) % shard[1]) == shard[0] - 1)
 	var lines = ["# Adventure power sim", "", "Bot battles (AI on both sides) against the foes of %d adventure battles; %d battles per champion per power." % [foes.size(), battles], ""]
 	# Baselines per champion
 	var base = {}
-	for c in champs:
-		base[c] = _play(c, [], battles)
+	if fit.is_empty():
+		for c in champs:
+			base[c] = _play(c, [], battles)
 	var rows = []
 	for id in ids:
 		var p = db.powers[id]
 		var who = [p["champion"]] if p.has("champion") else champs
+		if fit.has(id) and not fit[id].is_empty():
+			who = fit[id].filter(func(c): return db.champions.has(c))
 		var wins = 0
 		var games = 0
 		var rounds = 0
@@ -98,6 +126,12 @@ func _initialize():
 		rows.append({"id": id, "name": p["name"], "rarity": p.get("rarity", "common"), "delta": delta,
 			"win": 100.0 * wins / max(1, games), "rounds": float(rounds) / max(1, games) - float(brounds) / max(1, games), "errors": errors})
 	rows.sort_custom(func(a, b): return a["delta"] > b["delta"])
+	if csv_path != "":
+		var cf = FileAccess.open(csv_path, FileAccess.WRITE)
+		cf.store_line("id,rarity,win,delta,rounds,errors")
+		for r in rows:
+			cf.store_line("%s,%s,%.2f,%.2f,%.3f,%d" % [r["id"], r["rarity"], r["win"], r["delta"], r["rounds"], r["errors"].size()])
+		cf.close()
 	lines.append("## Single powers (win rate change against the same battles without the power)")
 	lines.append("")
 	lines.append("| Power | Rarity | Win % | Change | Rounds change | Flag |")
@@ -172,7 +206,7 @@ func _play(champ, powers, battles):
 	for i in range(battles):
 		var foe = foes[(i * 7 + champ.length()) % foes.size()].duplicate(true)
 		var g = Combat.new(db, 1000 + i * 31)
-		g.setup({"player": {"deck": deck, "nexus": 20, "powers": powers.duplicate()}, "enemy": foe})
+		g.setup({"player": {"deck": deck, "nexus": 20, "powers": powers.duplicate()}, "enemy": foe, "rules": Combat.RULES})
 		var bots = [AIPlayer.new("midrange"), AIPlayer.new(foe.get("personality", "midrange"), foe.get("ai_level", "normal"))]
 		var steps = 0
 		while g.phase != "over" and g.error == "" and steps < 3000:

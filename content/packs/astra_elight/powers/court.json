@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_celestine",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant the costliest unit in your hand +1|+0.",
+      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant the costliest unit in your hand +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "anoints",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -26,7 +26,7 @@
               "op": "buff_hand",
               "cards": "costliest_hand_unit",
               "power": 1,
-              "health": 0
+              "health": 1
             }
           ]
         }
@@ -57,30 +57,25 @@
     },
     {
       "id": "astra_elight:star_celestine_3",
-      "name": "Holy Oil III",
+      "name": "Vigil Oils",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_celestine",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant the costliest unit in your hand +1|+1.",
+      "text": "Round End: Grant the units in your hand +0|+1 and add 1 Anoint.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "anoints",
-              "amount": 3
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff_hand",
-              "cards": "costliest_hand_unit",
-              "power": 1,
+              "cards": "hand_units",
+              "power": 0,
               "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
             }
           ]
         }
@@ -199,7 +194,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_aldwin",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest other ally Barrier.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally Barrier and +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -207,7 +202,7 @@
             {
               "op": "add_counter",
               "counter": "barriers_broken",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -219,6 +214,13 @@
               "target": "strongest_other_ally",
               "keyword": "barrier",
               "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
@@ -261,37 +263,21 @@
     },
     {
       "id": "astra_elight:star_aldwin_3",
-      "name": "Shieldwall III",
+      "name": "Shield Bash",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_aldwin",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally Barrier and +1|+0 this round.",
+      "text": "When an ally's Barrier breaks, grant it +2|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_barrier_breaks",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "barriers_broken",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "strongest_other_ally",
-              "keyword": "barrier",
-              "duration": "permanent"
-            },
             {
               "op": "buff",
-              "target": "strongest_other_ally",
-              "power": 1,
+              "target": "event_unit",
+              "power": 2,
               "health": 0,
-              "duration": "round"
+              "duration": "permanent"
             }
           ]
         }
@@ -371,7 +357,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "Game Start: Count 1 toward my level-up. When you play your last card in hand, grant your allies +1|+0 this round.",
+      "text": "Game Start: Count 2 toward my level-up. When you play your last card in hand, grant your allies +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -379,7 +365,7 @@
             {
               "op": "add_counter",
               "counter": "vows_kept",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -390,7 +376,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ],
@@ -444,31 +430,18 @@
     },
     {
       "id": "astra_elight:star_mirabel_3",
-      "name": "Empty Satchel III",
+      "name": "Light Pack",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "Game Start: Count 2 toward my level-up. When you play your last card in hand, grant your allies +1|+1 this round.",
+      "text": "Round End: If you have 1 card or none in hand, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "vows_kept",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "round"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -477,8 +450,8 @@
               "left": {
                 "count": "hand"
               },
-              "op": "==",
-              "right": 0
+              "op": "<=",
+              "right": 1
             }
           ]
         }
@@ -568,7 +541,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_seraphine",
-      "text": "Game Start: Store 2 Radiance. Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Store 3 Radiance. Round Start: Heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -576,7 +549,7 @@
             {
               "op": "add_counter",
               "counter": "nexus_overhealed",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -586,7 +559,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -629,29 +602,34 @@
     },
     {
       "id": "astra_elight:star_seraphine_3",
-      "name": "Morning Light III",
+      "name": "Choir of Wings",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_seraphine",
-      "text": "Game Start: Store 3 Radiance. Round Start: Heal your Nexus 2.",
+      "text": "Round End: If your Nexus is at full health, grant your Celestial allies +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "nexus_overhealed",
-              "amount": 3
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "celestial"
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": ">=",
+              "right": {
+                "nexus_max": "own"
+              }
             }
           ]
         }
@@ -744,7 +722,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_halvard",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: If your Nexus is at half health or less, grant your allies +1|+0 this round.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: If your Nexus is at half health or less, grant your allies +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -752,7 +730,7 @@
             {
               "op": "add_counter",
               "counter": "valor",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -763,7 +741,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ],
@@ -824,48 +802,25 @@
     },
     {
       "id": "astra_elight:star_halvard_3",
-      "name": "Last Stand III",
+      "name": "Rally the Wounded",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_halvard",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: If your Nexus is at half health or less, grant your allies +1|+1 this round.",
+      "text": "When your Nexus takes damage, grant your strongest ally Valor.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "nexus_damaged",
           "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "astra_elight:valor",
+              "duration": "permanent"
+            },
             {
               "op": "add_counter",
               "counter": "valor",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "mul": [
-                  {
-                    "nexus": "own"
-                  },
-                  2
-                ]
-              },
-              "op": "<=",
-              "right": {
-                "nexus_max": "own"
-              }
+              "amount": 1
             }
           ]
         }

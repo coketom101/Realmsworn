@@ -2,10 +2,6 @@
  "note": "Repeats waiting for their rewrite (tools/uniqueness_check.py). Only ever shrink this.",
  "pairs": [
   [
-   "astra_elight:sig_aldwin",
-   "astra_rev:sig_vaeth"
-  ],
-  [
    "astra_elight:sig_benedikt",
    "astra_rev:sig_orvanne"
   ],
@@ -14,112 +10,8 @@
    "expansion1:sig_aldric"
   ],
   [
-   "astra_elight:sig_celestine",
-   "astra_rev:sig_thessilune"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "astra_rev:sig_unburdened"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "astra_torment:sig_grizelda"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_lumen"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_nyx"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "astra_elight:sig_mirabel"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "astra_rev:sig_rev_eternus"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "astra_torment:sig_seratha"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "astra_torment:sig_torment_king"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "astra_torment:sig_brask"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "astra_torment:sig_casimir"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_rangva"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_tavi"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "expansion1:sig_hask"
-  ],
-  [
    "astra_elight:sig_lumen",
    "astra_elight:sig_ysmeine"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "astra_rev:sig_rev_eternus"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "astra_torment:sig_seratha"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "astra_torment:sig_torment_king"
   ],
   [
    "astra_elight:sig_odile",
@@ -127,10 +19,6 @@
   ],
   [
    "astra_elight:sig_odile",
-   "astra_rev:sig_morvath"
-  ],
-  [
-   "astra_elight:sig_odile",
    "astra_torment:sig_vexis"
   ],
   [
@@ -174,70 +62,18 @@
    "expansion1:sig_pell"
   ],
   [
-   "astra_elight:sig_seraphine",
-   "astra_torment:sig_sorrowyn"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "beyond:sig_sev"
-  ],
-  [
-   "astra_elight:star_celestine_1",
-   "astra_elight:star_celestine_3"
-  ],
-  [
    "astra_elight:star_celestine_1",
    "beyond:star_ines_1"
   ],
   [
    "astra_elight:star_celestine_1",
    "beyond:star_ines_3"
-  ],
-  [
-   "astra_elight:star_celestine_3",
-   "beyond:star_ines_1"
-  ],
-  [
-   "astra_elight:star_celestine_3",
-   "beyond:star_ines_3"
-  ],
-  [
-   "astra_elight:star_halvard_1",
-   "astra_elight:star_halvard_3"
-  ],
-  [
-   "astra_elight:star_mirabel_1",
-   "astra_elight:star_mirabel_3"
-  ],
-  [
-   "astra_elight:star_seraphine_1",
-   "astra_elight:star_seraphine_3"
   ],
   [
    "astra_elight:star_ysmeine_1",
    "astra_elight:star_ysmeine_3"
   ],
   [
-   "astra_rev:sig_ilyth",
-   "astra_torment:sig_ysgarde"
-  ],
-  [
-   "astra_rev:sig_ilyth",
-   "beyond:sig_vyrrith"
-  ],
-  [
-   "astra_rev:sig_ilyth",
-   "expansion1:sig_morel"
-  ],
-  [
-   "astra_rev:sig_ilyth",
-   "expansion1:sig_ulla"
-  ],
-  [
-   "astra_rev:sig_kethra",
-   "astra_rev:sig_morvath"
-  ],
-  [
    "astra_rev:sig_kethra",
    "astra_torment:sig_vexis"
   ],
@@ -279,50 +115,6 @@
   ],
   [
    "astra_rev:sig_kethra",
-   "expansion1:sig_pell"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "astra_torment:sig_vexis"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_barnaby"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_glimmerscale"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_grenna"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_halden"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_kethra"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_vashka"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_vellka"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "expansion1:sig_hadda"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "expansion1:sig_ottavia"
-  ],
-  [
-   "astra_rev:sig_morvath",
    "expansion1:sig_pell"
   ],
   [
@@ -338,66 +130,6 @@
    "expansion1:sig_aldric"
   ],
   [
-   "astra_rev:sig_rev_eternus",
-   "astra_torment:sig_seratha"
-  ],
-  [
-   "astra_rev:sig_rev_eternus",
-   "astra_torment:sig_torment_king"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "astra_rev:sig_unburdened"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "astra_torment:sig_grizelda"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_lumen"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_nyx"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "astra_torment:sig_grizelda"
-  ],
-  [
    "astra_rev:sig_unburdened",
    "beyond:sig_lumen"
   ],
@@ -436,62 +168,10 @@
   [
    "astra_rev:sig_unburdened",
    "expansion1:sig_tharald"
-  ],
-  [
-   "astra_rev:star_azrakel_1",
-   "astra_rev:star_azrakel_3"
-  ],
-  [
-   "astra_rev:star_eternus_1",
-   "astra_rev:star_eternus_3"
-  ],
-  [
-   "astra_rev:star_ilyth_1",
-   "astra_rev:star_ilyth_3"
-  ],
-  [
-   "astra_rev:star_thessilune_1",
-   "astra_rev:star_thessilune_3"
   ],
   [
    "astra_rev:star_unburdened_1",
    "astra_rev:star_unburdened_3"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "astra_torment:sig_casimir"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_rangva"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_tavi"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "expansion1:sig_hask"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_rangva"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_tavi"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "expansion1:sig_hask"
   ],
   [
    "astra_torment:sig_dreadmaw",
@@ -510,54 +190,6 @@
    "expansion1:sig_hulda"
   ],
   [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_lumen"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_nyx"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "astra_torment:sig_seratha",
-   "astra_torment:sig_torment_king"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_sev"
-  ],
-  [
    "astra_torment:sig_vexis",
    "beyond:sig_barnaby"
   ],
@@ -596,42 +228,6 @@
   [
    "astra_torment:sig_vexis",
    "expansion1:sig_pell"
-  ],
-  [
-   "astra_torment:sig_ysgarde",
-   "beyond:sig_vyrrith"
-  ],
-  [
-   "astra_torment:sig_ysgarde",
-   "expansion1:sig_morel"
-  ],
-  [
-   "astra_torment:sig_ysgarde",
-   "expansion1:sig_ulla"
-  ],
-  [
-   "astra_torment:star_brask_1",
-   "beyond:star_hrafa_1"
-  ],
-  [
-   "astra_torment:star_brask_1",
-   "beyond:star_ragna_1"
-  ],
-  [
-   "astra_torment:star_brask_1",
-   "beyond:star_ragna_3"
-  ],
-  [
-   "astra_torment:star_brask_3",
-   "beyond:star_hrafa_3"
-  ],
-  [
-   "astra_torment:star_sorrowyn_1",
-   "astra_torment:star_sorrowyn_3"
-  ],
-  [
-   "astra_torment:star_ysgarde_1",
-   "astra_torment:star_ysgarde_3"
   ],
   [
    "base:item_champions_crest",
@@ -1274,10 +870,6 @@
    "expansion1:star_vexa_3"
   ],
   [
-   "astra_torment:star_malachar_1",
-   "astra_torment:star_malachar_3"
-  ],
-  [
    "astra_rev:star_morvath_2",
    "expansion1:star_corisande_2"
   ],
@@ -1318,14 +910,6 @@
    "beyond:star_nyx_3"
   ],
   [
-   "astra_rev:star_morvath_1",
-   "beyond:star_brakka_1"
-  ],
-  [
-   "astra_rev:star_morvath_1",
-   "beyond:star_warden_1"
-  ],
-  [
    "base:star_mirela_2",
    "expansion1:star_ambrel_2"
   ],
@@ -1344,10 +928,6 @@
   [
    "beyond:star_vashka_1",
    "beyond:star_vashka_3"
-  ],
-  [
-   "astra_torment:star_casimir_1",
-   "astra_torment:star_casimir_3"
   ],
   [
    "astra_torment:star_hollowmaw_1",

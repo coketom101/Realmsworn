@@ -98,7 +98,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Count 2 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +1|+0 this round.",
+      "text": "Game Start: Count 3 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -106,7 +106,7 @@
             {
               "op": "add_counter",
               "counter": "enemy_cards_played",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -118,7 +118,7 @@
               "target": "strongest_ally",
               "power": 1,
               "health": 0,
-              "duration": "round"
+              "duration": "permanent"
             }
           ]
         }
@@ -149,31 +149,36 @@
     },
     {
       "id": "astra_torment:star_malachar_3",
-      "name": "Cruel Tithe III",
+      "name": "Iron Grip",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Count 3 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +1|+0.",
+      "text": "When your opponent plays their second card in a round, Stun their strongest unit.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "enemy_cards_played",
-              "amount": 3
-            }
-          ]
-        },
         {
           "trigger": "enemy_plays",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "enemy_cards_played_round"
+              },
+              "op": "==",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

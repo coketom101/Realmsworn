@@ -3319,5 +3319,8 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   gives it words of its own with the same abilities (Abaket, Aisling, Chiyo, Mereku, Morwen, Ottilie, Ada).
 - tools/star_rewrite.py now writes tests/star_unique_done.json (every champion with a standalone 3-star); the Godot suite
   tests/suites/star_unique.gd reads it instead of a pack list, because the 2.1 champions share the expansion1/beyond
-  packs. Uniqueness baseline 1,140 -> 387 pairs.
+  packs.
+- tools/star_unique_astra.py: the 18 Astralab champions (game only, no .astrapack export), e.g. Malachar's Iron Grip
+  (their second card each round Stuns their strongest unit), Grizelda's Hex Harvest, Thessilune's Mirror Strike.
+- Uniqueness baseline 1,140 -> 282 pairs.
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.

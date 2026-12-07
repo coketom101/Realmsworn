@@ -454,8 +454,8 @@ B.spell("cradle_song", "Cradle Song", 3, "slow", "Put an enemy to Sleep. Grant a
 B.unit("pillow_fighter", "Pillow Guard", 2, 2, 4, [], "When I block: Stun the attacker.",
        [ab("on_block", stun("event_unit"))], "common", "a burly guard holding a great feather pillow as a shield",
        support=True)
-B.unit("snuffing_lamplighter", "Snuffing Lamplighter", 2, 2, 2, [], "When summoned: Grant a Stunned enemy Vulnerable.",
-       [ab("on_summon", grant("stunned_enemies", "vulnerable", "round"))], "common",
+B.unit("snuffing_lamplighter", "Snuffing Lamplighter", 2, 2, 2, [], "When summoned: Stunned enemies get -1|-0 and Vulnerable this round.",
+       [ab("on_summon", temp("stunned_enemies", -1, 0), grant("stunned_enemies", "vulnerable", "round"))], "common",
        "a lamplighter snuffing out gas lamps one by one with a brass cap", support=True)
 B.landmark("music_box_stall", "Music Box Stall", 2, "Round Start: Put the weakest enemy with 1 or less Power to Sleep.",
            [rs(*[max_p(e, 1) if e["op"] != "add_counter" else e for e in sleep("weakest_enemy")], cond=HAS_ENEMY)], "rare", "a market stall crowded with open music boxes, each playing",

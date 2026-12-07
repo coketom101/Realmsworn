@@ -21,8 +21,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:longship_captain",
-        "expansion1:red_harvest"
+        "expansion1:red_mane_huscarl",
+        "expansion1:sack_the_town"
       ],
       "level_rewards": [
         {
@@ -146,8 +146,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:arena_lanista",
-        "expansion1:bloodsand_pit"
+        "expansion1:lion_tamer",
+        "expansion1:grand_melee"
       ],
       "level_rewards": [
         {
@@ -271,7 +271,7 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:bonepit_matron",
+        "expansion1:bonepit_titan",
         "expansion1:trophy_wall"
       ],
       "level_rewards": [
@@ -396,8 +396,8 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:flanking_cavalry",
-        "expansion1:testudo"
+        "expansion1:eagle_tribune",
+        "expansion1:unbreakable"
       ],
       "level_rewards": [
         {
@@ -521,7 +521,7 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "expansion1:citadel_marshal",
+        "expansion1:dominion_marshal",
         "expansion1:iron_citadel"
       ],
       "level_rewards": [
@@ -647,7 +647,7 @@
       },
       "support_cards": [
         "expansion1:mint_warden",
-        "expansion1:dominion_bank"
+        "expansion1:royal_mint"
       ],
       "level_rewards": [
         {
@@ -772,7 +772,7 @@
       },
       "support_cards": [
         "expansion1:veteran_sergeant",
-        "expansion1:drill_yard"
+        "expansion1:full_muster"
       ],
       "level_rewards": [
         {
@@ -897,7 +897,7 @@
       },
       "support_cards": [
         "expansion1:warband_smith",
-        "expansion1:proving_grounds"
+        "expansion1:giants_banquet"
       ],
       "level_rewards": [
         {

@@ -2149,12 +2149,14 @@ func _scroll_to(sc, target):
 func _on_relic_set(id, slot, rid):
 	var why = prog().why_cannot_equip(id, slot, rid)
 	ui.message = why
+	if why != "":
+		ui.sfx("deny")
 	if why == "":
 		prog().equip_relic(id, slot, rid)
 		ui.saves.save(ui.PROFILE, ui.profile)
 		relic_pick_slot = -1
 		if rid != "":
-			ui.sfx("buy")
+			ui.sfx("equip")
 	refresh_champion(id)
 
 # The signature slot: holds only this champion's signature relic, fills itself once the relic is owned, and can
@@ -2267,7 +2269,7 @@ func _on_upgrade_relic(champ_id, relic_id):
 	ui.message = prog().why_cannot_upgrade_relic(relic_id)
 	if ui.message == "":
 		prog().upgrade_relic(relic_id)
-		ui.sfx("buy")
+		ui.sfx("gem")
 		ui.message = "%s upgraded." % db().relics[relic_id]["name"]
 		ui.save_profile()
 	refresh_champion(champ_id)
@@ -2516,7 +2518,7 @@ func _on_achievement_champion(champ):
 
 func _on_claim(id):
 	var levels = ui.goals.claim(id)
-	ui.sfx("reward")
+	ui.sfx("fanfare" if not levels.is_empty() else "coins")
 	ui.message = "Claimed %s." % ui.goals.quest(id)["name"]
 	if not levels.is_empty():
 		ui.message += "  Legend level %d!" % int(levels[-1])
@@ -2526,7 +2528,7 @@ func _on_claim(id):
 func _on_claim_all():
 	var out = ui.goals.claim_all()
 	if not out["claimed"].is_empty():
-		ui.sfx("reward")
+		ui.sfx("fanfare" if not out["legend_levels"].is_empty() else "coins")
 		ui.message = "Claimed %d reward%s." % [out["claimed"].size(), "" if out["claimed"].size() == 1 else "s"]
 		if not out["legend_levels"].is_empty():
 			ui.message += "  Legend level %d!" % int(out["legend_levels"][-1])
@@ -2536,7 +2538,7 @@ func _on_claim_all():
 func _on_reroll(id):
 	var new_id = ui.goals.reroll(id, ui.local_now())
 	if new_id != "":
-		ui.sfx("click")
+		ui.sfx("dice")
 		ui.message = "Swapped for %s." % ui.goals.quest(new_id)["name"]
 		ui.saves.save(ui.PROFILE, ui.profile)
 	show_quests()
@@ -3095,9 +3097,12 @@ func _star_text(const_id, n):
 func _on_star(champ_id, const_id, node_id):
 	var why = prog().why_cannot_unlock(const_id, node_id)
 	ui.message = why
+	if why != "":
+		ui.sfx("deny")
 	if why == "":
 		prog().unlock_node(const_id, node_id)
 		ui.saves.save(ui.PROFILE, ui.profile)
+		ui.sfx("star")
 		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
 	show_constellation(champ_id)
 

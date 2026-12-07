@@ -1,0 +1,4248 @@
+{
+ "version": 1,
+ "note": "Made by tools/sfx/sound_map.py. Recipes are played by src/ui/sound_synth.gd (all made in code).",
+ "themes": {
+  "crimson reach": {
+   "name": "Crimson Reach",
+   "voice": "dark",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "root": 50,
+   "accent": {
+    "v": "drain",
+    "root": 62,
+    "notes": [
+     0
+    ],
+    "len": 0.35,
+    "gain": 0.28
+   }
+  },
+  "iron dominion": {
+   "name": "Iron Dominion",
+   "voice": "brass",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 48,
+   "accent": {
+    "v": "drum",
+    "root": 43,
+    "notes": [
+     0,
+     0
+    ],
+    "gap": 0.11,
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "frostmere": {
+   "name": "Frostmere",
+   "voice": "glass",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "root": 69,
+   "accent": {
+    "v": "ice",
+    "root": 79,
+    "notes": [
+     0
+    ],
+    "len": 0.4,
+    "gain": 0.28
+   }
+  },
+  "gearhaven": {
+   "name": "Gearhaven",
+   "voice": "pluck",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+   ],
+   "root": 60,
+   "accent": {
+    "v": "wood",
+    "root": 84,
+    "notes": [
+     0,
+     7,
+     0
+    ],
+    "gap": 0.07,
+    "len": 0.12,
+    "gain": 0.28
+   }
+  },
+  "cinderholt": {
+   "name": "Cinderholt",
+   "voice": "brass",
+   "scale": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 52,
+   "accent": {
+    "v": "crackle",
+    "root": 52,
+    "notes": [
+     0
+    ],
+    "len": 0.45,
+    "gain": 0.28
+   }
+  },
+  "hollowfen": {
+   "name": "Hollowfen",
+   "voice": "dark",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 47,
+   "accent": {
+    "v": "bubble",
+    "root": 55,
+    "notes": [
+     0
+    ],
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "saltspire": {
+   "name": "Saltspire",
+   "voice": "chime",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "root": 62,
+   "accent": {
+    "v": "drip",
+    "root": 74,
+    "notes": [
+     0,
+     5
+    ],
+    "gap": 0.09,
+    "len": 0.2,
+    "gain": 0.28
+   }
+  },
+  "starweald": {
+   "name": "Starweald",
+   "voice": "glass",
+   "scale": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+   ],
+   "root": 72,
+   "accent": {
+    "v": "chime",
+    "root": 84,
+    "notes": [
+     0,
+     7,
+     12
+    ],
+    "gap": 0.05,
+    "len": 0.4,
+    "gain": 0.28
+   }
+  },
+  "thornwild": {
+   "name": "Thornwild",
+   "voice": "reed",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "root": 57,
+   "accent": {
+    "v": "pluck",
+    "root": 57,
+    "notes": [
+     0,
+     7
+    ],
+    "gap": 0.08,
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "cinderforge": {
+   "name": "Cinderforge",
+   "voice": "metal",
+   "scale": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 50,
+   "accent": {
+    "v": "crackle",
+    "root": 45,
+    "notes": [
+     0
+    ],
+    "len": 0.4,
+    "gain": 0.28
+   }
+  },
+  "gallowmere": {
+   "name": "Gallowmere",
+   "voice": "dark",
+   "scale": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 45,
+   "accent": {
+    "v": "metal",
+    "root": 40,
+    "notes": [
+     0
+    ],
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "greywall": {
+   "name": "Greywall",
+   "voice": "brass",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "root": 46,
+   "accent": {
+    "v": "drum",
+    "root": 38,
+    "notes": [
+     0
+    ],
+    "len": 0.35,
+    "gain": 0.28
+   }
+  },
+  "mirelight fens": {
+   "name": "Mirelight Fens",
+   "voice": "reed",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "root": 55,
+   "accent": {
+    "v": "bubble",
+    "root": 62,
+    "notes": [
+     0,
+     3
+    ],
+    "gap": 0.08,
+    "len": 0.2,
+    "gain": 0.28
+   }
+  },
+  "oakhallow": {
+   "name": "Oakhallow",
+   "voice": "pluck",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+   ],
+   "root": 55,
+   "accent": {
+    "v": "wood",
+    "root": 67,
+    "notes": [
+     0,
+     5
+    ],
+    "gap": 0.09,
+    "len": 0.15,
+    "gain": 0.28
+   }
+  },
+  "thornhollow": {
+   "name": "Thornhollow",
+   "voice": "reed",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 59,
+   "accent": {
+    "v": "pluck",
+    "root": 59,
+    "notes": [
+     0,
+     3
+    ],
+    "gap": 0.09,
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "varrow marches": {
+   "name": "Varrow Marches",
+   "voice": "brass",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+   ],
+   "root": 50,
+   "accent": {
+    "v": "whoosh",
+    "root": 60,
+    "notes": [
+     0
+    ],
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "veilspire": {
+   "name": "Veilspire",
+   "voice": "choir",
+   "scale": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+   ],
+   "root": 60,
+   "accent": {
+    "v": "glass",
+    "root": 79,
+    "notes": [
+     0,
+     6
+    ],
+    "gap": 0.07,
+    "len": 0.35,
+    "gain": 0.28
+   }
+  },
+  "the starfall": {
+   "name": "The Starfall",
+   "voice": "synth",
+   "scale": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "root": 57,
+   "accent": {
+    "v": "zap",
+    "root": 69,
+    "notes": [
+     0
+    ],
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "the moonward isles": {
+   "name": "The Moonward Isles",
+   "voice": "pluck",
+   "scale": [
+    0,
+    1,
+    5,
+    7,
+    8
+   ],
+   "root": 62,
+   "accent": {
+    "v": "wood",
+    "root": 50,
+    "notes": [
+     0,
+     0
+    ],
+    "gap": 0.13,
+    "len": 0.2,
+    "gain": 0.28
+   }
+  },
+  "hikari academy": {
+   "name": "Hikari Academy",
+   "voice": "chime",
+   "scale": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "root": 72,
+   "accent": {
+    "v": "glass",
+    "root": 88,
+    "notes": [
+     0,
+     4,
+     7
+    ],
+    "gap": 0.04,
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "the ashfall frontier": {
+   "name": "The Ashfall Frontier",
+   "voice": "pluck",
+   "scale": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "root": 52,
+   "accent": {
+    "v": "coin",
+    "root": 64,
+    "notes": [
+     0
+    ],
+    "len": 0.3,
+    "gain": 0.28
+   }
+  },
+  "the gaslit veil": {
+   "name": "The Gaslit Veil",
+   "voice": "choir",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    11
+   ],
+   "root": 53,
+   "accent": {
+    "v": "dark",
+    "root": 41,
+    "notes": [
+     0
+    ],
+    "len": 0.5,
+    "gain": 0.28
+   }
+  },
+  "the gilded necropolis": {
+   "name": "The Gilded Necropolis",
+   "voice": "reed",
+   "scale": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 57,
+   "accent": {
+    "v": "metal",
+    "root": 81,
+    "notes": [
+     0,
+     1
+    ],
+    "gap": 0.06,
+    "len": 0.25,
+    "gain": 0.28
+   }
+  },
+  "the drake clans": {
+   "name": "The Drake Clans",
+   "voice": "brass",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 43,
+   "accent": {
+    "v": "growl",
+    "root": 40,
+    "notes": [
+     0
+    ],
+    "len": 0.45,
+    "gain": 0.28
+   }
+  },
+  "the hollow carnival": {
+   "name": "The Hollow Carnival",
+   "voice": "reed",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "root": 64,
+   "accent": {
+    "v": "bubble",
+    "root": 72,
+    "notes": [
+     0,
+     4
+    ],
+    "gap": 0.07,
+    "len": 0.2,
+    "gain": 0.28
+   }
+  },
+  "neon verge": {
+   "name": "Neon Verge",
+   "voice": "synth",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 52,
+   "accent": {
+    "v": "zap",
+    "root": 76,
+    "notes": [
+     0,
+     7
+    ],
+    "gap": 0.05,
+    "len": 0.2,
+    "gain": 0.28
+   }
+  },
+  "the titanfall steppe": {
+   "name": "The Titanfall Steppe",
+   "voice": "drum",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "root": 40,
+   "accent": {
+    "v": "thunder",
+    "root": 36,
+    "notes": [
+     0
+    ],
+    "len": 0.6,
+    "gain": 0.28
+   }
+  },
+  "the worldspine": {
+   "name": "The Worldspine",
+   "voice": "drum",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "root": 38,
+   "accent": {
+    "v": "thunder",
+    "root": 34,
+    "notes": [
+     0
+    ],
+    "len": 0.6,
+    "gain": 0.28
+   }
+  },
+  "reign of torment": {
+   "name": "Reign of Torment",
+   "voice": "dark",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "root": 44,
+   "accent": {
+    "v": "dark",
+    "root": 38,
+    "notes": [
+     0,
+     1
+    ],
+    "gap": 0.1,
+    "len": 0.4,
+    "gain": 0.28
+   }
+  },
+  "order of the eternal light": {
+   "name": "Order of the Eternal Light",
+   "voice": "choir",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+   ],
+   "root": 60,
+   "accent": {
+    "v": "chime",
+    "root": 79,
+    "notes": [
+     0,
+     4,
+     7
+    ],
+    "gap": 0.06,
+    "len": 0.4,
+    "gain": 0.28
+   }
+  },
+  "the final revelation": {
+   "name": "The Final Revelation",
+   "voice": "glass",
+   "scale": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+   ],
+   "root": 64,
+   "accent": {
+    "v": "bell",
+    "root": 76,
+    "notes": [
+     0,
+     6
+    ],
+    "gap": 0.08,
+    "len": 0.5,
+    "gain": 0.28
+   }
+  }
+ },
+ "keywords": {
+  "afterimage": {
+   "v": "whoosh",
+   "root": 66,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "ascendant": {
+   "v": "choir",
+   "root": 71,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:aegis": {
+   "v": "metal",
+   "root": 70,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_elight:anoint": {
+   "v": "choir",
+   "root": 62,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:blessed_keyword": {
+   "v": "choir",
+   "root": 69,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:conviction_keyword": {
+   "v": "choir",
+   "root": 65,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:judgement_keyword": {
+   "v": "choir",
+   "root": 55,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:radiance": {
+   "v": "choir",
+   "root": 64,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_elight:valor": {
+   "v": "pluck",
+   "root": 84,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_elight:vow": {
+   "v": "choir",
+   "root": 58,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_rev:doom": {
+   "v": "dark",
+   "root": 50,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_rev:endure": {
+   "v": "glass",
+   "root": 78,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:gestate": {
+   "v": "bubble",
+   "root": 67,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:invert": {
+   "v": "pluck",
+   "root": 76,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:petrify": {
+   "v": "metal",
+   "root": 70,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:rev_awakening": {
+   "v": "choir",
+   "root": 55,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_rev:rev_devotion": {
+   "v": "choir",
+   "root": 57,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_rev:rev_meditation": {
+   "v": "choir",
+   "root": 58,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "astra_rev:rev_preservation": {
+   "v": "chime",
+   "root": 76,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:rev_sacrifice": {
+   "v": "ice",
+   "root": 77,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_rev:upturned": {
+   "v": "glass",
+   "root": 82,
+   "notes": [
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_torment:despair": {
+   "v": "dark",
+   "root": 50,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_torment:execute": {
+   "v": "blade",
+   "root": 83,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_torment:hexcraft": {
+   "v": "bell",
+   "root": 69,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "astra_torment:puppet": {
+   "v": "dark",
+   "root": 56,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_torment:spite": {
+   "v": "dark",
+   "root": 41,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_torment:strings": {
+   "v": "dark",
+   "root": 43,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "astra_torment:torment_keyword": {
+   "v": "dark",
+   "root": 57,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "attune": {
+   "v": "glass",
+   "root": 76,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "augment": {
+   "v": "glass",
+   "root": 74,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "barrier": {
+   "clip": "kw_glass"
+  },
+  "beyond:abduct": {
+   "v": "synth",
+   "root": 57,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:ambush": {
+   "v": "bell",
+   "root": 78,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:ascended": {
+   "v": "choir",
+   "root": 64,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "beyond:blossom": {
+   "v": "pluck",
+   "root": 56,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:bonded": {
+   "v": "chime",
+   "root": 77,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:bounty": {
+   "v": "coin",
+   "root": 83,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:brew": {
+   "v": "bubble",
+   "root": 65,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:canopic": {
+   "v": "dark",
+   "root": 44,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:carrion": {
+   "v": "bubble",
+   "root": 67,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:clone": {
+   "v": "synth",
+   "root": 64,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:clue": {
+   "v": "glass",
+   "root": 87,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:council": {
+   "v": "drum",
+   "root": 52,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:crush": {
+   "v": "synth",
+   "root": 64,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:cursed": {
+   "v": "dark",
+   "root": 42,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:detention": {
+   "v": "pluck",
+   "root": 68,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:drumbeat": {
+   "v": "drum",
+   "root": 58,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:duel": {
+   "v": "drum",
+   "root": 53,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:embalm": {
+   "v": "dark",
+   "root": 56,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:embrace": {
+   "v": "dark",
+   "root": 58,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:feral": {
+   "v": "growl",
+   "root": 49,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "beyond:foxfire": {
+   "v": "crackle",
+   "root": 65,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "beyond:fuse": {
+   "v": "crackle",
+   "root": 69,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "beyond:gift": {
+   "v": "coin",
+   "root": 83,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:gust": {
+   "v": "whoosh",
+   "root": 70,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "beyond:hive": {
+   "v": "synth",
+   "root": 75,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:hunger": {
+   "v": "growl",
+   "root": 40,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "beyond:iai": {
+   "v": "blade",
+   "root": 75,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:infest": {
+   "v": "bubble",
+   "root": 66,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:inked": {
+   "v": "glass",
+   "root": 72,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:kindle": {
+   "v": "crackle",
+   "root": 50,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "beyond:lockup": {
+   "v": "metal",
+   "root": 58,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:momentum": {
+   "v": "whoosh",
+   "root": 72,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "beyond:monument": {
+   "v": "metal",
+   "root": 63,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:mutagen": {
+   "v": "bubble",
+   "root": 70,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:pilot": {
+   "v": "synth",
+   "root": 65,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:pounce": {
+   "v": "whoosh",
+   "root": 77,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "beyond:promote": {
+   "v": "drum",
+   "root": 59,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:prospect": {
+   "v": "coin",
+   "root": 75,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:prune": {
+   "v": "glass",
+   "root": 80,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:psi": {
+   "v": "glass",
+   "root": 70,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:quickdraw": {
+   "v": "whoosh",
+   "root": 88,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "beyond:rails": {
+   "v": "synth",
+   "root": 56,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:rebirth": {
+   "v": "dark",
+   "root": 57,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:rewind": {
+   "v": "whoosh",
+   "root": 82,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "beyond:riddle": {
+   "v": "glass",
+   "root": 72,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:rounds": {
+   "v": "wood",
+   "root": 72,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.15,
+   "gain": 0.4
+  },
+  "beyond:salvage": {
+   "v": "synth",
+   "root": 75,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:sanctify": {
+   "v": "choir",
+   "root": 64,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "beyond:sandglass": {
+   "v": "wood",
+   "root": 78,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.15,
+   "gain": 0.4
+  },
+  "beyond:seal": {
+   "v": "drip",
+   "root": 62,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.25,
+   "gain": 0.4
+  },
+  "beyond:seance": {
+   "v": "dark",
+   "root": 58,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:serenity": {
+   "v": "choir",
+   "root": 55,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "beyond:shroud": {
+   "v": "dark",
+   "root": 46,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "beyond:signal": {
+   "v": "synth",
+   "root": 60,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:solar": {
+   "v": "crackle",
+   "root": 45,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "beyond:stampede": {
+   "v": "growl",
+   "root": 57,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "beyond:study": {
+   "v": "glass",
+   "root": 82,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:tithe": {
+   "v": "coin",
+   "root": 82,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "beyond:venom": {
+   "v": "bubble",
+   "root": 69,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "beyond:vigil": {
+   "v": "choir",
+   "root": 64,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "beyond:wail": {
+   "v": "dark",
+   "root": 45,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "bloom": {
+   "v": "pluck",
+   "root": 59,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "brash": {
+   "v": "crackle",
+   "root": 56,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "brimming": {
+   "v": "glass",
+   "root": 85,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "brood": {
+   "v": "growl",
+   "root": 55,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "cant_block": {
+   "v": "blade",
+   "root": 82,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "challenger": {
+   "v": "drum",
+   "root": 41,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "clamour": {
+   "v": "drum",
+   "root": 47,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "corrupted": {
+   "v": "dark",
+   "root": 54,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "deathless": {
+   "v": "dark",
+   "root": 50,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "deep": {
+   "v": "drip",
+   "root": 83,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.06,
+   "len": 0.25,
+   "gain": 0.4
+  },
+  "double_attack": {
+   "v": "blade",
+   "root": 87,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "echo_of_legend": {
+   "v": "choir",
+   "root": 67,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "elusive": {
+   "v": "whoosh",
+   "root": 73,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "ember": {
+   "v": "crackle",
+   "root": 48,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "ephemeral": {
+   "v": "dark",
+   "root": 56,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "evolve": {
+   "v": "pluck",
+   "root": 56,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:allegiance": {
+   "v": "glass",
+   "root": 82,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:bloodrush": {
+   "v": "drain",
+   "root": 69,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:drill": {
+   "v": "drum",
+   "root": 43,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "expansion1:flank": {
+   "v": "glass",
+   "root": 72,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:levy": {
+   "v": "chime",
+   "root": 68,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:mighty": {
+   "v": "chime",
+   "root": 69,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:spectacle": {
+   "v": "pluck",
+   "root": 81,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "fated": {
+   "v": "choir",
+   "root": 58,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "fearsome": {
+   "v": "dark",
+   "root": 48,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "fickle": {
+   "v": "pluck",
+   "root": 75,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "fleeting": {
+   "v": "whoosh",
+   "root": 69,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "formidable": {
+   "v": "metal",
+   "root": 51,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "fury": {
+   "clip": "kw_roar"
+  },
+  "gloom": {
+   "v": "dark",
+   "root": 43,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "grudge": {
+   "v": "growl",
+   "root": 44,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "hallowed": {
+   "v": "choir",
+   "root": 55,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "herald": {
+   "v": "drum",
+   "root": 48,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "hushed": {
+   "v": "drum",
+   "root": 54,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "immobile": {
+   "v": "metal",
+   "root": 55,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "impact": {
+   "v": "thunder",
+   "root": 40,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "inspire": {
+   "v": "drum",
+   "root": 59,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "last_breath": {
+   "clip": "kw_soul"
+  },
+  "legacy": {
+   "v": "choir",
+   "root": 66,
+   "notes": [
+    0,
+    3,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "lifesteal": {
+   "clip": "kw_drain"
+  },
+  "lurk": {
+   "v": "whoosh",
+   "root": 65,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "mantle": {
+   "v": "metal",
+   "root": 51,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "martyr": {
+   "v": "choir",
+   "root": 69,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "mask": {
+   "v": "metal",
+   "root": 58,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "masquerade": {
+   "v": "metal",
+   "root": 54,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "momentum": {
+   "v": "whoosh",
+   "root": 89,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "muster": {
+   "v": "drum",
+   "root": 47,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "oathbound": {
+   "v": "choir",
+   "root": 67,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.7,
+   "gain": 0.4
+  },
+  "omen": {
+   "v": "glass",
+   "root": 79,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "overwhelm": {
+   "clip": "kw_boom"
+  },
+  "pickpocket": {
+   "v": "coin",
+   "root": 69,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "quick_attack": {
+   "clip": "kw_whoosh"
+  },
+  "rampage": {
+   "v": "pluck",
+   "root": 70,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "reflect": {
+   "v": "metal",
+   "root": 49,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "regeneration": {
+   "clip": "kw_heal"
+  },
+  "rivalry": {
+   "v": "growl",
+   "root": 59,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "scavenger": {
+   "v": "growl",
+   "root": 49,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.09,
+   "len": 0.55,
+   "gain": 0.4
+  },
+  "scout": {
+   "v": "whoosh",
+   "root": 87,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "siege": {
+   "v": "metal",
+   "root": 64,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "spellbound": {
+   "v": "glass",
+   "root": 82,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "spellshield": {
+   "clip": "kw_rune"
+  },
+  "spirit": {
+   "v": "dark",
+   "root": 41,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
+  "sunder": {
+   "v": "crackle",
+   "root": 59,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "support": {
+   "v": "pluck",
+   "root": 72,
+   "notes": [
+    0,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "thorns": {
+   "v": "pluck",
+   "root": 74,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "titanic": {
+   "v": "metal",
+   "root": 69,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "tough": {
+   "clip": "kw_clang"
+  },
+  "undertow": {
+   "v": "drip",
+   "root": 67,
+   "notes": [
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.25,
+   "gain": 0.4
+  },
+  "vulnerable": {
+   "v": "blade",
+   "root": 86,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "warcry": {
+   "v": "drum",
+   "root": 47,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.09,
+   "len": 0.35,
+   "gain": 0.4
+  },
+  "wither": {
+   "v": "bubble",
+   "root": 63,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  }
+ },
+ "champions": {
+  "astra_elight:aldwin": {
+   "theme": "order of the eternal light",
+   "notes": [
+    2,
+    7,
+    12,
+    17
+   ]
+  },
+  "astra_elight:celestine": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    7,
+    17,
+    14
+   ]
+  },
+  "astra_elight:elight_aurelian": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    9,
+    19,
+    16
+   ]
+  },
+  "astra_elight:halvard": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    11,
+    17,
+    22
+   ]
+  },
+  "astra_elight:mirabel": {
+   "theme": "order of the eternal light",
+   "notes": [
+    0,
+    9,
+    11,
+    23
+   ]
+  },
+  "astra_elight:seraphine": {
+   "theme": "order of the eternal light",
+   "notes": [
+    2,
+    2,
+    12,
+    19
+   ]
+  },
+  "astra_rev:azrakel": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    7,
+    14,
+    12
+   ]
+  },
+  "astra_rev:ilyth": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    11,
+    18,
+    12
+   ]
+  },
+  "astra_rev:morvath": {
+   "theme": "the final revelation",
+   "notes": [
+    7,
+    18,
+    18,
+    25
+   ]
+  },
+  "astra_rev:rev_eternus": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    7,
+    12,
+    18
+   ]
+  },
+  "astra_rev:thessilune": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    2,
+    6,
+    18
+   ]
+  },
+  "astra_rev:vaeth": {
+   "theme": "the final revelation",
+   "notes": [
+    0,
+    11,
+    21,
+    14
+   ]
+  },
+  "astra_torment:brask": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    0,
+    20,
+    27
+   ]
+  },
+  "astra_torment:casimir": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    11,
+    14,
+    21
+   ]
+  },
+  "astra_torment:grizelda": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    2,
+    2,
+    23
+   ]
+  },
+  "astra_torment:sorrowyn": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    3,
+    5,
+    19
+   ]
+  },
+  "astra_torment:torment_king": {
+   "theme": "reign of torment",
+   "notes": [
+    0,
+    3,
+    12,
+    17
+   ]
+  },
+  "astra_torment:ysgarde": {
+   "theme": "reign of torment",
+   "notes": [
+    11,
+    11,
+    19,
+    24
+   ]
+  },
+  "base:aldous": {
+   "theme": "crimson reach",
+   "notes": [
+    7,
+    15,
+    23,
+    30
+   ]
+  },
+  "base:anselm": {
+   "theme": "saltspire",
+   "notes": [
+    3,
+    3,
+    17,
+    22
+   ]
+  },
+  "base:brisa": {
+   "theme": "thornwild",
+   "notes": [
+    9,
+    15,
+    22,
+    27
+   ]
+  },
+  "base:caius": {
+   "theme": "starweald",
+   "notes": [
+    2,
+    7,
+    12,
+    17
+   ]
+  },
+  "base:corra": {
+   "theme": "saltspire",
+   "notes": [
+    0,
+    7,
+    7,
+    22
+   ]
+  },
+  "base:corvin": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    7,
+    12,
+    15
+   ]
+  },
+  "base:garrow": {
+   "theme": "frostmere",
+   "notes": [
+    7,
+    10,
+    12,
+    17
+   ]
+  },
+  "base:gorm": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    8,
+    10,
+    17
+   ]
+  },
+  "base:grask": {
+   "theme": "crimson reach",
+   "notes": [
+    0,
+    5,
+    8,
+    20
+   ]
+  },
+  "base:hesper": {
+   "theme": "saltspire",
+   "notes": [
+    0,
+    10,
+    15,
+    15
+   ]
+  },
+  "base:hessa": {
+   "theme": "cinderholt",
+   "notes": [
+    0,
+    10,
+    15,
+    20
+   ]
+  },
+  "base:hollis": {
+   "theme": "thornwild",
+   "notes": [
+    2,
+    3,
+    22,
+    27
+   ]
+  },
+  "base:idris": {
+   "theme": "gearhaven",
+   "notes": [
+    0,
+    2,
+    12,
+    17
+   ]
+  },
+  "base:ilse": {
+   "theme": "starweald",
+   "notes": [
+    9,
+    11,
+    23,
+    30
+   ]
+  },
+  "base:kael": {
+   "theme": "crimson reach",
+   "notes": [
+    0,
+    3,
+    3,
+    15
+   ]
+  },
+  "base:kaito": {
+   "theme": "starweald",
+   "notes": [
+    11,
+    11,
+    23,
+    30
+   ]
+  },
+  "base:kettu": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    0,
+    10,
+    15
+   ]
+  },
+  "base:liesl": {
+   "theme": "gearhaven",
+   "notes": [
+    10,
+    17,
+    16,
+    23
+   ]
+  },
+  "base:lio": {
+   "theme": "starweald",
+   "notes": [
+    4,
+    6,
+    21,
+    26
+   ]
+  },
+  "base:maren": {
+   "theme": "thornwild",
+   "notes": [
+    3,
+    7,
+    19,
+    24
+   ]
+  },
+  "base:mirela": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    6,
+    7,
+    21
+   ]
+  },
+  "base:mordaunt": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    0,
+    3,
+    19
+   ]
+  },
+  "base:nerra": {
+   "theme": "saltspire",
+   "notes": [
+    0,
+    2,
+    12,
+    21
+   ]
+  },
+  "base:oren": {
+   "theme": "thornwild",
+   "notes": [
+    0,
+    10,
+    17,
+    21
+   ]
+  },
+  "base:orla": {
+   "theme": "cinderholt",
+   "notes": [
+    0,
+    3,
+    7,
+    22
+   ]
+  },
+  "base:oswin": {
+   "theme": "saltspire",
+   "notes": [
+    7,
+    12,
+    22,
+    29
+   ]
+  },
+  "base:rhoswen": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    10,
+    19,
+    15
+   ]
+  },
+  "base:rosalind": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    2,
+    8,
+    22
+   ]
+  },
+  "base:sefa": {
+   "theme": "cinderholt",
+   "notes": [
+    7,
+    15,
+    19,
+    24
+   ]
+  },
+  "base:skarn": {
+   "theme": "gearhaven",
+   "notes": [
+    0,
+    7,
+    16,
+    14
+   ]
+  },
+  "base:sorvane": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    10,
+    20,
+    15
+   ]
+  },
+  "base:specimen_v": {
+   "theme": "gearhaven",
+   "notes": [
+    2,
+    7,
+    16,
+    23
+   ]
+  },
+  "base:tamsin": {
+   "theme": "gearhaven",
+   "notes": [
+    0,
+    0,
+    9,
+    12
+   ]
+  },
+  "base:tibbet": {
+   "theme": "thornwild",
+   "notes": [
+    0,
+    5,
+    7,
+    22
+   ]
+  },
+  "base:tova": {
+   "theme": "iron dominion",
+   "notes": [
+    5,
+    7,
+    12,
+    19
+   ]
+  },
+  "base:varek": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    8,
+    14,
+    17
+   ]
+  },
+  "base:velzhar": {
+   "theme": "hollowfen",
+   "notes": [
+    2,
+    7,
+    15,
+    20
+   ]
+  },
+  "base:vesna": {
+   "theme": "cinderholt",
+   "notes": [
+    0,
+    3,
+    8,
+    20
+   ]
+  },
+  "base:veyra": {
+   "theme": "crimson reach",
+   "notes": [
+    11,
+    12,
+    17,
+    22
+   ]
+  },
+  "base:ysolde": {
+   "theme": "frostmere",
+   "notes": [
+    7,
+    17,
+    17,
+    22
+   ]
+  },
+  "beyond:abaket": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    4,
+    8,
+    17
+   ]
+  },
+  "beyond:ada": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    10,
+    10,
+    15,
+    20
+   ]
+  },
+  "beyond:aisling": {
+   "theme": "the gaslit veil",
+   "notes": [
+    0,
+    2,
+    8,
+    12
+   ]
+  },
+  "beyond:ashenti": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    1,
+    8,
+    22
+   ]
+  },
+  "beyond:aunee": {
+   "theme": "the starfall",
+   "notes": [
+    10,
+    14,
+    16,
+    21
+   ]
+  },
+  "beyond:ayame": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    0,
+    0,
+    16
+   ]
+  },
+  "beyond:chiyo": {
+   "theme": "the moonward isles",
+   "notes": [
+    0,
+    0,
+    1,
+    12
+   ]
+  },
+  "beyond:daigo": {
+   "theme": "the moonward isles",
+   "notes": [
+    0,
+    1,
+    8,
+    20
+   ]
+  },
+  "beyond:edmund": {
+   "theme": "the gaslit veil",
+   "notes": [
+    0,
+    9,
+    12,
+    21
+   ]
+  },
+  "beyond:ezra": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    0,
+    5,
+    5,
+    17
+   ]
+  },
+  "beyond:grady": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    6,
+    10,
+    15,
+    22
+   ]
+  },
+  "beyond:grimwald": {
+   "theme": "the gaslit veil",
+   "notes": [
+    3,
+    3,
+    20,
+    25
+   ]
+  },
+  "beyond:hanae": {
+   "theme": "the moonward isles",
+   "notes": [
+    5,
+    5,
+    19,
+    26
+   ]
+  },
+  "beyond:haru": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    0,
+    7,
+    19
+   ]
+  },
+  "beyond:hayato": {
+   "theme": "the moonward isles",
+   "notes": [
+    1,
+    1,
+    17,
+    24
+   ]
+  },
+  "beyond:hekau": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    5,
+    12,
+    19
+   ]
+  },
+  "beyond:hettie": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    0,
+    10,
+    18,
+    17
+   ]
+  },
+  "beyond:hisoka": {
+   "theme": "the moonward isles",
+   "notes": [
+    8,
+    12,
+    12,
+    17
+   ]
+  },
+  "beyond:hosea": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    3,
+    12,
+    15,
+    22
+   ]
+  },
+  "beyond:hoshi": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    9,
+    16,
+    19
+   ]
+  },
+  "beyond:ixa": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    10,
+    22,
+    27
+   ]
+  },
+  "beyond:jed": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    0,
+    6,
+    15,
+    22
+   ]
+  },
+  "beyond:kaiden": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    9,
+    14,
+    21
+   ]
+  },
+  "beyond:kenzo": {
+   "theme": "the moonward isles",
+   "notes": [
+    0,
+    5,
+    19,
+    26
+   ]
+  },
+  "beyond:kessa": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    8,
+    16,
+    21
+   ]
+  },
+  "beyond:koharu": {
+   "theme": "hikari academy",
+   "notes": [
+    2,
+    12,
+    12,
+    17
+   ]
+  },
+  "beyond:kuroha": {
+   "theme": "the moonward isles",
+   "notes": [
+    0,
+    5,
+    12,
+    19
+   ]
+  },
+  "beyond:kyo": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    7,
+    16,
+    21
+   ]
+  },
+  "beyond:linnet": {
+   "theme": "the gaslit veil",
+   "notes": [
+    11,
+    15,
+    14,
+    21
+   ]
+  },
+  "beyond:lucan": {
+   "theme": "the gaslit veil",
+   "notes": [
+    5,
+    5,
+    14,
+    19
+   ]
+  },
+  "beyond:mae": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    10,
+    19,
+    12,
+    17
+   ]
+  },
+  "beyond:mereku": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    4,
+    4,
+    20,
+    25
+   ]
+  },
+  "beyond:morwen": {
+   "theme": "the gaslit veil",
+   "notes": [
+    0,
+    0,
+    21,
+    26
+   ]
+  },
+  "beyond:nebkhet": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    8,
+    13,
+    13
+   ]
+  },
+  "beyond:nefrekka": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    1,
+    1,
+    20
+   ]
+  },
+  "beyond:nell": {
+   "theme": "the gaslit veil",
+   "notes": [
+    0,
+    0,
+    6,
+    18
+   ]
+  },
+  "beyond:nnel": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    0,
+    20,
+    27
+   ]
+  },
+  "beyond:odessa": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    0,
+    7,
+    17,
+    15
+   ]
+  },
+  "beyond:ottilie": {
+   "theme": "the gaslit veil",
+   "notes": [
+    5,
+    9,
+    17,
+    24
+   ]
+  },
+  "beyond:ourin": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    5,
+    10,
+    20
+   ]
+  },
+  "beyond:oxx": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    0,
+    8,
+    22
+   ]
+  },
+  "beyond:pike": {
+   "theme": "the gaslit veil",
+   "notes": [
+    5,
+    9,
+    17,
+    22
+   ]
+  },
+  "beyond:quorra": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    10,
+    12,
+    18
+   ]
+  },
+  "beyond:reiko": {
+   "theme": "hikari academy",
+   "notes": [
+    4,
+    4,
+    21,
+    28
+   ]
+  },
+  "beyond:rin": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    2,
+    2,
+    19
+   ]
+  },
+  "beyond:saphiri": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    10,
+    12,
+    12,
+    17
+   ]
+  },
+  "beyond:seskra": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    8,
+    18,
+    18
+   ]
+  },
+  "beyond:silas": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    10,
+    17,
+    19,
+    24
+   ]
+  },
+  "beyond:sumi": {
+   "theme": "the moonward isles",
+   "notes": [
+    0,
+    7,
+    8,
+    19
+   ]
+  },
+  "beyond:takharu": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    5,
+    5,
+    16
+   ]
+  },
+  "beyond:takumi": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    9,
+    9,
+    12
+   ]
+  },
+  "beyond:teremun": {
+   "theme": "the gilded necropolis",
+   "notes": [
+    0,
+    1,
+    4,
+    12
+   ]
+  },
+  "beyond:thale": {
+   "theme": "the gaslit veil",
+   "notes": [
+    2,
+    2,
+    14,
+    21
+   ]
+  },
+  "beyond:tokiko": {
+   "theme": "hikari academy",
+   "notes": [
+    0,
+    0,
+    7,
+    14
+   ]
+  },
+  "beyond:tomoe": {
+   "theme": "the moonward isles",
+   "notes": [
+    0,
+    0,
+    7,
+    12
+   ]
+  },
+  "beyond:tsubaki": {
+   "theme": "the moonward isles",
+   "notes": [
+    8,
+    17,
+    17,
+    22
+   ]
+  },
+  "beyond:ulshen": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    4,
+    4,
+    22
+   ]
+  },
+  "beyond:velorrun": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    10,
+    14,
+    14
+   ]
+  },
+  "beyond:vrell": {
+   "theme": "the starfall",
+   "notes": [
+    0,
+    4,
+    14,
+    18
+   ]
+  },
+  "beyond:wren": {
+   "theme": "the ashfall frontier",
+   "notes": [
+    10,
+    19,
+    15,
+    20
+   ]
+  },
+  "expansion1:agathe": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    8,
+    8,
+    12
+   ]
+  },
+  "expansion1:aldric": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    2,
+    8,
+    20
+   ]
+  },
+  "expansion1:almer": {
+   "theme": "thornwild",
+   "notes": [
+    0,
+    7,
+    14,
+    22
+   ]
+  },
+  "expansion1:brannoc": {
+   "theme": "cinderforge",
+   "notes": [
+    8,
+    17,
+    20,
+    27
+   ]
+  },
+  "expansion1:corisande": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    3,
+    7,
+    19
+   ]
+  },
+  "expansion1:dagny": {
+   "theme": "crimson reach",
+   "notes": [
+    7,
+    8,
+    23,
+    28
+   ]
+  },
+  "expansion1:dain": {
+   "theme": "varrow marches",
+   "notes": [
+    7,
+    16,
+    17,
+    24
+   ]
+  },
+  "expansion1:dorrit": {
+   "theme": "saltspire",
+   "notes": [
+    0,
+    9,
+    19,
+    17
+   ]
+  },
+  "expansion1:ebba": {
+   "theme": "greywall",
+   "notes": [
+    0,
+    7,
+    9,
+    12
+   ]
+  },
+  "expansion1:gilda": {
+   "theme": "gearhaven",
+   "notes": [
+    2,
+    10,
+    17,
+    22
+   ]
+  },
+  "expansion1:hallam": {
+   "theme": "oakhallow",
+   "notes": [
+    2,
+    12,
+    14,
+    19
+   ]
+  },
+  "expansion1:hask": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    8,
+    19,
+    22
+   ]
+  },
+  "expansion1:hrodna": {
+   "theme": "crimson reach",
+   "notes": [
+    8,
+    15,
+    12,
+    17
+   ]
+  },
+  "expansion1:juniper": {
+   "theme": "gearhaven",
+   "notes": [
+    0,
+    0,
+    5,
+    17
+   ]
+  },
+  "expansion1:kesh": {
+   "theme": "crimson reach",
+   "notes": [
+    5,
+    12,
+    14,
+    19
+   ]
+  },
+  "expansion1:livia": {
+   "theme": "iron dominion",
+   "notes": [
+    8,
+    8,
+    15,
+    22
+   ]
+  },
+  "expansion1:nim": {
+   "theme": "cinderholt",
+   "notes": [
+    10,
+    10,
+    12,
+    17
+   ]
+  },
+  "expansion1:oriel": {
+   "theme": "thornhollow",
+   "notes": [
+    0,
+    0,
+    8,
+    19
+   ]
+  },
+  "expansion1:orrin": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    9,
+    14,
+    12
+   ]
+  },
+  "expansion1:ottavia": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    7,
+    10,
+    22
+   ]
+  },
+  "expansion1:peregrine": {
+   "theme": "hollowfen",
+   "notes": [
+    3,
+    5,
+    20,
+    27
+   ]
+  },
+  "expansion1:quenna": {
+   "theme": "saltspire",
+   "notes": [
+    7,
+    15,
+    21,
+    28
+   ]
+  },
+  "expansion1:ruska": {
+   "theme": "crimson reach",
+   "notes": [
+    8,
+    19,
+    17,
+    22
+   ]
+  },
+  "expansion1:sabine": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    11,
+    16,
+    23
+   ]
+  },
+  "expansion1:seren": {
+   "theme": "veilspire",
+   "notes": [
+    4,
+    6,
+    23,
+    30
+   ]
+  },
+  "expansion1:severine": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    5,
+    15,
+    14
+   ]
+  },
+  "expansion1:sola": {
+   "theme": "thornwild",
+   "notes": [
+    9,
+    15,
+    15,
+    20
+   ]
+  },
+  "expansion1:tansy": {
+   "theme": "gallowmere",
+   "notes": [
+    5,
+    8,
+    15,
+    20
+   ]
+  },
+  "expansion1:tessaly": {
+   "theme": "saltspire",
+   "notes": [
+    0,
+    3,
+    14,
+    12
+   ]
+  },
+  "expansion1:corwen": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    2,
+    7,
+    15
+   ]
+  },
+  "expansion1:ulfra": {
+   "theme": "iron dominion",
+   "notes": [
+    3,
+    12,
+    19,
+    24
+   ]
+  },
+  "expansion1:vessa": {
+   "theme": "mirelight fens",
+   "notes": [
+    11,
+    15,
+    15,
+    22
+   ]
+  },
+  "expansion1:vexa": {
+   "theme": "crimson reach",
+   "notes": [
+    7,
+    15,
+    14,
+    21
+   ]
+  },
+  "expansion1:wenna": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    10,
+    15,
+    19
+   ]
+  },
+  "expansion1:wynn": {
+   "theme": "crimson reach",
+   "notes": [
+    0,
+    11,
+    15,
+    23
+   ]
+  }
+ },
+ "forms": {
+  "astra_elight:aldwin_2": "astra_elight:aldwin",
+  "astra_elight:aldwin_3": "astra_elight:aldwin",
+  "astra_elight:celestine_2": "astra_elight:celestine",
+  "astra_elight:celestine_3": "astra_elight:celestine",
+  "astra_elight:elight_aurelian_l2": "astra_elight:elight_aurelian",
+  "astra_elight:elight_aurelian_l3": "astra_elight:elight_aurelian",
+  "astra_elight:halvard_2": "astra_elight:halvard",
+  "astra_elight:halvard_3": "astra_elight:halvard",
+  "astra_elight:mirabel_2": "astra_elight:mirabel",
+  "astra_elight:mirabel_3": "astra_elight:mirabel",
+  "astra_elight:seraphine_2": "astra_elight:seraphine",
+  "astra_elight:seraphine_3": "astra_elight:seraphine",
+  "astra_rev:azrakel_2": "astra_rev:azrakel",
+  "astra_rev:azrakel_3": "astra_rev:azrakel",
+  "astra_rev:ilyth_2": "astra_rev:ilyth",
+  "astra_rev:ilyth_3": "astra_rev:ilyth",
+  "astra_rev:morvath_2": "astra_rev:morvath",
+  "astra_rev:morvath_3": "astra_rev:morvath",
+  "astra_rev:thessilune_2": "astra_rev:thessilune",
+  "astra_rev:thessilune_3": "astra_rev:thessilune",
+  "astra_rev:vaeth_2": "astra_rev:vaeth",
+  "astra_rev:vaeth_3": "astra_rev:vaeth",
+  "astra_torment:brask_2": "astra_torment:brask",
+  "astra_torment:brask_3": "astra_torment:brask",
+  "astra_torment:casimir_2": "astra_torment:casimir",
+  "astra_torment:casimir_3": "astra_torment:casimir",
+  "astra_torment:grizelda_2": "astra_torment:grizelda",
+  "astra_torment:grizelda_3": "astra_torment:grizelda",
+  "astra_torment:sorrowyn_2": "astra_torment:sorrowyn",
+  "astra_torment:sorrowyn_3": "astra_torment:sorrowyn",
+  "astra_torment:torment_king_l2": "astra_torment:torment_king",
+  "astra_torment:torment_king_l3": "astra_torment:torment_king",
+  "astra_torment:ysgarde_2": "astra_torment:ysgarde",
+  "astra_torment:ysgarde_3": "astra_torment:ysgarde",
+  "base:aldous_2": "base:aldous",
+  "base:aldous_3": "base:aldous",
+  "base:anselm_2": "base:anselm",
+  "base:anselm_3": "base:anselm",
+  "base:brisa_2": "base:brisa",
+  "base:brisa_3": "base:brisa",
+  "base:caius_2": "base:caius",
+  "base:caius_3": "base:caius",
+  "base:corra_2": "base:corra",
+  "base:corra_3": "base:corra",
+  "base:corvin_2": "base:corvin",
+  "base:corvin_3": "base:corvin",
+  "base:corvin_ferryman": "base:corvin",
+  "base:corvin_ferryman_3": "base:corvin",
+  "base:garrow_2": "base:garrow",
+  "base:garrow_3": "base:garrow",
+  "base:gorm_2": "base:gorm",
+  "base:gorm_3": "base:gorm",
+  "base:grask_2": "base:grask",
+  "base:grask_3": "base:grask",
+  "base:hesper_2": "base:hesper",
+  "base:hesper_3": "base:hesper",
+  "base:hessa_2": "base:hessa",
+  "base:hessa_3": "base:hessa",
+  "base:hollis_2": "base:hollis",
+  "base:hollis_3": "base:hollis",
+  "base:idris_2": "base:idris",
+  "base:idris_3": "base:idris",
+  "base:ilse_2": "base:ilse",
+  "base:ilse_3": "base:ilse",
+  "base:kael_2": "base:kael",
+  "base:kael_3": "base:kael",
+  "base:kael_warlord": "base:kael",
+  "base:kael_warlord_3": "base:kael",
+  "base:kaito_2": "base:kaito",
+  "base:kaito_3": "base:kaito",
+  "base:kaito_4": "base:kaito",
+  "base:kettu_2": "base:kettu",
+  "base:kettu_3": "base:kettu",
+  "base:liesl_2": "base:liesl",
+  "base:liesl_3": "base:liesl",
+  "base:lio_2": "base:lio",
+  "base:lio_3": "base:lio",
+  "base:maren_2": "base:maren",
+  "base:maren_3": "base:maren",
+  "base:mirela_2": "base:mirela",
+  "base:mirela_3": "base:mirela",
+  "base:mordaunt_2": "base:mordaunt",
+  "base:mordaunt_3": "base:mordaunt",
+  "base:nerra_2": "base:nerra",
+  "base:nerra_3": "base:nerra",
+  "base:oren_2": "base:oren",
+  "base:oren_3": "base:oren",
+  "base:orla_2": "base:orla",
+  "base:orla_3": "base:orla",
+  "base:oswin_2": "base:oswin",
+  "base:oswin_3": "base:oswin",
+  "base:rhoswen_2": "base:rhoswen",
+  "base:rhoswen_dawn": "base:rhoswen",
+  "base:rhoswen_saint": "base:rhoswen",
+  "base:rosalind_2": "base:rosalind",
+  "base:rosalind_3": "base:rosalind",
+  "base:sefa_2": "base:sefa",
+  "base:sefa_3": "base:sefa",
+  "base:skarn_2": "base:skarn",
+  "base:skarn_3": "base:skarn",
+  "base:sorvane_2": "base:sorvane",
+  "base:sorvane_3": "base:sorvane",
+  "base:specimen_v_2": "base:specimen_v",
+  "base:specimen_v_3": "base:specimen_v",
+  "base:tamsin_2": "base:tamsin",
+  "base:tamsin_3": "base:tamsin",
+  "base:tibbet_2": "base:tibbet",
+  "base:tibbet_3": "base:tibbet",
+  "base:tova_2": "base:tova",
+  "base:tova_3": "base:tova",
+  "base:varek_2": "base:varek",
+  "base:varek_3": "base:varek",
+  "base:velzhar_2": "base:velzhar",
+  "base:velzhar_3": "base:velzhar",
+  "base:vesna_2": "base:vesna",
+  "base:vesna_3": "base:vesna",
+  "base:veyra_2": "base:veyra",
+  "base:veyra_3": "base:veyra",
+  "base:ysolde_2": "base:ysolde",
+  "base:ysolde_3": "base:ysolde",
+  "beyond:abaket_2": "beyond:abaket",
+  "beyond:abaket_3": "beyond:abaket",
+  "beyond:ada_2": "beyond:ada",
+  "beyond:ada_3": "beyond:ada",
+  "beyond:aisling_2": "beyond:aisling",
+  "beyond:aisling_3": "beyond:aisling",
+  "beyond:ashenti_2": "beyond:ashenti",
+  "beyond:ashenti_3": "beyond:ashenti",
+  "beyond:aunee_2": "beyond:aunee",
+  "beyond:aunee_3": "beyond:aunee",
+  "beyond:ayame_2": "beyond:ayame",
+  "beyond:ayame_3": "beyond:ayame",
+  "beyond:chiyo_2": "beyond:chiyo",
+  "beyond:chiyo_3": "beyond:chiyo",
+  "beyond:daigo_2": "beyond:daigo",
+  "beyond:daigo_3": "beyond:daigo",
+  "beyond:edmund_2": "beyond:edmund",
+  "beyond:edmund_3": "beyond:edmund",
+  "beyond:ezra_2": "beyond:ezra",
+  "beyond:ezra_3": "beyond:ezra",
+  "beyond:grady_2": "beyond:grady",
+  "beyond:grady_3": "beyond:grady",
+  "beyond:grimwald_2": "beyond:grimwald",
+  "beyond:grimwald_3": "beyond:grimwald",
+  "beyond:hanae_2": "beyond:hanae",
+  "beyond:hanae_3": "beyond:hanae",
+  "beyond:haru_2": "beyond:haru",
+  "beyond:haru_3": "beyond:haru",
+  "beyond:hayato_2": "beyond:hayato",
+  "beyond:hayato_3": "beyond:hayato",
+  "beyond:hekau_2": "beyond:hekau",
+  "beyond:hekau_3": "beyond:hekau",
+  "beyond:hettie_2": "beyond:hettie",
+  "beyond:hettie_3": "beyond:hettie",
+  "beyond:hisoka_2": "beyond:hisoka",
+  "beyond:hisoka_3": "beyond:hisoka",
+  "beyond:hosea_2": "beyond:hosea",
+  "beyond:hosea_3": "beyond:hosea",
+  "beyond:hoshi_2": "beyond:hoshi",
+  "beyond:hoshi_3": "beyond:hoshi",
+  "beyond:ixa_2": "beyond:ixa",
+  "beyond:ixa_3": "beyond:ixa",
+  "beyond:jed_2": "beyond:jed",
+  "beyond:jed_3": "beyond:jed",
+  "beyond:kaiden_2": "beyond:kaiden",
+  "beyond:kaiden_3": "beyond:kaiden",
+  "beyond:kenzo_2": "beyond:kenzo",
+  "beyond:kenzo_3": "beyond:kenzo",
+  "beyond:kessa_2": "beyond:kessa",
+  "beyond:kessa_3": "beyond:kessa",
+  "beyond:koharu_2": "beyond:koharu",
+  "beyond:koharu_3": "beyond:koharu",
+  "beyond:kuroha_2": "beyond:kuroha",
+  "beyond:kuroha_3": "beyond:kuroha",
+  "beyond:kyo_2": "beyond:kyo",
+  "beyond:kyo_3": "beyond:kyo",
+  "beyond:linnet_2": "beyond:linnet",
+  "beyond:linnet_3": "beyond:linnet",
+  "beyond:lucan_2": "beyond:lucan",
+  "beyond:lucan_3": "beyond:lucan",
+  "beyond:mae_2": "beyond:mae",
+  "beyond:mae_3": "beyond:mae",
+  "beyond:mereku_2": "beyond:mereku",
+  "beyond:mereku_3": "beyond:mereku",
+  "beyond:morwen_2": "beyond:morwen",
+  "beyond:morwen_3": "beyond:morwen",
+  "beyond:nebkhet_2": "beyond:nebkhet",
+  "beyond:nebkhet_3": "beyond:nebkhet",
+  "beyond:nefrekka_2": "beyond:nefrekka",
+  "beyond:nefrekka_3": "beyond:nefrekka",
+  "beyond:nell_2": "beyond:nell",
+  "beyond:nell_3": "beyond:nell",
+  "beyond:nnel_2": "beyond:nnel",
+  "beyond:nnel_3": "beyond:nnel",
+  "beyond:odessa_2": "beyond:odessa",
+  "beyond:odessa_3": "beyond:odessa",
+  "beyond:ottilie_2": "beyond:ottilie",
+  "beyond:ottilie_3": "beyond:ottilie",
+  "beyond:ourin_2": "beyond:ourin",
+  "beyond:ourin_3": "beyond:ourin",
+  "beyond:oxx_2": "beyond:oxx",
+  "beyond:oxx_3": "beyond:oxx",
+  "beyond:pike_2": "beyond:pike",
+  "beyond:pike_3": "beyond:pike",
+  "beyond:quorra_2": "beyond:quorra",
+  "beyond:quorra_3": "beyond:quorra",
+  "beyond:reiko_2": "beyond:reiko",
+  "beyond:reiko_3": "beyond:reiko",
+  "beyond:rin_2": "beyond:rin",
+  "beyond:rin_3": "beyond:rin",
+  "beyond:saphiri_2": "beyond:saphiri",
+  "beyond:saphiri_3": "beyond:saphiri",
+  "beyond:seskra_2": "beyond:seskra",
+  "beyond:seskra_3": "beyond:seskra",
+  "beyond:silas_2": "beyond:silas",
+  "beyond:silas_3": "beyond:silas",
+  "beyond:sumi_2": "beyond:sumi",
+  "beyond:sumi_3": "beyond:sumi",
+  "beyond:takharu_2": "beyond:takharu",
+  "beyond:takharu_3": "beyond:takharu",
+  "beyond:takumi_2": "beyond:takumi",
+  "beyond:takumi_3": "beyond:takumi",
+  "beyond:teremun_2": "beyond:teremun",
+  "beyond:teremun_3": "beyond:teremun",
+  "beyond:thale_2": "beyond:thale",
+  "beyond:thale_3": "beyond:thale",
+  "beyond:tokiko_2": "beyond:tokiko",
+  "beyond:tokiko_3": "beyond:tokiko",
+  "beyond:tomoe_2": "beyond:tomoe",
+  "beyond:tomoe_3": "beyond:tomoe",
+  "beyond:tsubaki_2": "beyond:tsubaki",
+  "beyond:tsubaki_3": "beyond:tsubaki",
+  "beyond:ulshen_2": "beyond:ulshen",
+  "beyond:ulshen_3": "beyond:ulshen",
+  "beyond:velorrun_2": "beyond:velorrun",
+  "beyond:velorrun_3": "beyond:velorrun",
+  "beyond:vrell_2": "beyond:vrell",
+  "beyond:vrell_3": "beyond:vrell",
+  "beyond:wren_2": "beyond:wren",
+  "beyond:wren_3": "beyond:wren",
+  "expansion1:agathe_2": "expansion1:agathe",
+  "expansion1:agathe_3": "expansion1:agathe",
+  "expansion1:aldric_2": "expansion1:aldric",
+  "expansion1:aldric_3": "expansion1:aldric",
+  "expansion1:almer_2": "expansion1:almer",
+  "expansion1:almer_3": "expansion1:almer",
+  "expansion1:brannoc_2": "expansion1:brannoc",
+  "expansion1:brannoc_3": "expansion1:brannoc",
+  "expansion1:corisande_2": "expansion1:corisande",
+  "expansion1:corisande_3": "expansion1:corisande",
+  "expansion1:corwen_2": "expansion1:corwen",
+  "expansion1:corwen_3": "expansion1:corwen",
+  "expansion1:dagny_2": "expansion1:dagny",
+  "expansion1:dagny_3": "expansion1:dagny",
+  "expansion1:dain_2": "expansion1:dain",
+  "expansion1:dain_3": "expansion1:dain",
+  "expansion1:dorrit_2": "expansion1:dorrit",
+  "expansion1:dorrit_3": "expansion1:dorrit",
+  "expansion1:ebba_2": "expansion1:ebba",
+  "expansion1:ebba_3": "expansion1:ebba",
+  "expansion1:gilda_2": "expansion1:gilda",
+  "expansion1:gilda_3": "expansion1:gilda",
+  "expansion1:hallam_2": "expansion1:hallam",
+  "expansion1:hallam_3": "expansion1:hallam",
+  "expansion1:hask_2": "expansion1:hask",
+  "expansion1:hask_3": "expansion1:hask",
+  "expansion1:hrodna_2": "expansion1:hrodna",
+  "expansion1:hrodna_3": "expansion1:hrodna",
+  "expansion1:juniper_2": "expansion1:juniper",
+  "expansion1:juniper_3": "expansion1:juniper",
+  "expansion1:kesh_2": "expansion1:kesh",
+  "expansion1:kesh_3": "expansion1:kesh",
+  "expansion1:livia_2": "expansion1:livia",
+  "expansion1:livia_3": "expansion1:livia",
+  "expansion1:nim_2": "expansion1:nim",
+  "expansion1:nim_3": "expansion1:nim",
+  "expansion1:oriel_2": "expansion1:oriel",
+  "expansion1:oriel_3": "expansion1:oriel",
+  "expansion1:orrin_2": "expansion1:orrin",
+  "expansion1:orrin_3": "expansion1:orrin",
+  "expansion1:ottavia_2": "expansion1:ottavia",
+  "expansion1:ottavia_3": "expansion1:ottavia",
+  "expansion1:peregrine_2": "expansion1:peregrine",
+  "expansion1:peregrine_3": "expansion1:peregrine",
+  "expansion1:quenna_2": "expansion1:quenna",
+  "expansion1:quenna_3": "expansion1:quenna",
+  "expansion1:ruska_2": "expansion1:ruska",
+  "expansion1:ruska_3": "expansion1:ruska",
+  "expansion1:sabine_2": "expansion1:sabine",
+  "expansion1:sabine_3": "expansion1:sabine",
+  "expansion1:seren_2": "expansion1:seren",
+  "expansion1:seren_3": "expansion1:seren",
+  "expansion1:severine_2": "expansion1:severine",
+  "expansion1:severine_3": "expansion1:severine",
+  "expansion1:sola_2": "expansion1:sola",
+  "expansion1:sola_3": "expansion1:sola",
+  "expansion1:tansy_2": "expansion1:tansy",
+  "expansion1:tansy_3": "expansion1:tansy",
+  "expansion1:tessaly_2": "expansion1:tessaly",
+  "expansion1:tessaly_3": "expansion1:tessaly",
+  "expansion1:ulfra_2": "expansion1:ulfra",
+  "expansion1:ulfra_3": "expansion1:ulfra",
+  "expansion1:vessa_2": "expansion1:vessa",
+  "expansion1:vessa_3": "expansion1:vessa",
+  "expansion1:vexa_2": "expansion1:vexa",
+  "expansion1:vexa_3": "expansion1:vexa",
+  "expansion1:wenna_2": "expansion1:wenna",
+  "expansion1:wenna_3": "expansion1:wenna",
+  "expansion1:wynn_2": "expansion1:wynn",
+  "expansion1:wynn_3": "expansion1:wynn"
+ },
+ "arrive": {
+  "shop": "shop_bell",
+  "trader": "door",
+  "healer": "heal_arrive",
+  "event": "book",
+  "removal": "page",
+  "chapter": "fanfare",
+  "draft": "flip",
+  "defeated": "defeat_drum",
+  "combat:boss": "gong",
+  "reward:treasure": "chest",
+  "reward:relic": "gem",
+  "reward:gold": "coins",
+  "reward:power": "rise",
+  "reward:card": "flip",
+  "reward:item": "equip",
+  "reward:champion": "fanfare",
+  "reward:upgrade": "equip"
+ },
+ "screens": {
+  "constellation": "star",
+  "quests": "page",
+  "codex": "book",
+  "cache": "chest",
+  "credits": "page",
+  "champions": "open",
+  "adventures": "page",
+  "choose_adventure": "page",
+  "cards": "flip",
+  "cosmetics": "open",
+  "tutorials": "book",
+  "high_scores": "fanfare_soft"
+ }
+}

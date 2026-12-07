@@ -113,8 +113,8 @@ ch.sig = ("Odile's Bell Rope", 1, 2, ["tough"])
 ch.relic = ("Bronze Clapper", "When a Hallowed ally dies, deal 1 to the enemy Nexus.",
             [ab("ally_dies", dmg("enemy_nexus", 1), cond=HAL)])
 ch.mark3 = ("Mark of the Belfry", "The bell remembers every name.",
-            "When you summon an ally that costs 2 or less, grant it Hallowed.",
-            [ab("ally_summoned", grant("event_unit", "hallowed"), cond=cmp({"event_cost": True}, "<=", 2))])
+            "Round Start: Grant your weakest ally Hallowed.",
+            [{'trigger': 'round_start', 'effects': [{'op': 'grant_keyword', 'target': 'weakest_ally', 'keyword': 'hallowed', 'duration': 'permanent'}], 'conditions': [{'type': 'compare', 'left': {'count': 'allies'}, 'op': '>=', 'right': 1}]}])
 ch.mark6 = ("Mark of the Dawn Bell", "When the great bell rings, the dead stand guard.",
             "When a Hallowed ally dies, grant all allies +1|+1.",
             [ab("ally_dies", perm("all_allies", 1, 1), cond=HAL)])
@@ -245,8 +245,8 @@ ch.mark3 = ("Mark of the Lightforge", "Good iron remembers the hand that held it
             "When you summon an ally, if you have an equipped ally, grant the new ally +1|+0.",
             [ab("ally_summoned", perm("event_unit", 1, 0), cond=EQ)])
 ch.mark6 = ("Mark of the Abbot", "No blade of the order is ever laid in a grave.",
-            "Round Start: Grant your equipped allies +2|+1.",
-            [rs(perm("all_equipped_allies", 2, 1))])
+            "When you equip an ally, grant it Barrier this round and +2|+1.",
+            [{'trigger': 'ally_equipped', 'effects': [{'op': 'grant_keyword', 'target': 'event_unit', 'keyword': 'barrier', 'duration': 'round'}, {'op': 'buff', 'target': 'event_unit', 'power': 2, 'health': 1, 'duration': 'permanent'}]}])
 ch.item = dict(slug="relic_rivets", name="Relic Rivets", rarity="rare", slots=["equipment"],
                text="+1|+1. When my bearer dies, I pass to your strongest ally, and it gets +1|+1.",
                look="a handful of gold rivets stamped with tiny saints", arch="equipment", power=1, health=1,

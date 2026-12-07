@@ -173,17 +173,15 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.",
+   "text": "When an ally strikes the enemy Nexus, summon a Horn-Bearer.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "round"
+       "op": "summon",
+       "card": "expansion1:horn_bearer",
+       "count": 1
       }
      ]
     }
@@ -280,23 +278,25 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When a Talisman lands on an ally, grant it +1|+1 and Tough.",
+   "text": "When a Talisman lands on an ally, deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "talisman_rolled",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      },
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
       {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "tough",
-       "duration": "permanent"
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -693,17 +693,14 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally that costs 2 or less, grant it +1|+1.",
+   "text": "When you summon an ally that costs 2 or less, draw 1. Once a round.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "draw",
+       "amount": 1
       }
      ],
      "conditions": [
@@ -716,7 +713,10 @@
        "op": "<=",
        "right": 2
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -795,33 +795,26 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon a follower with 4 or more Power, grant it Rampage.",
+   "text": "Round Start: Grant your strongest ally Rampage.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "strongest_ally",
        "keyword": "rampage",
        "duration": "permanent"
       }
      ],
      "conditions": [
       {
-       "type": "not",
-       "condition": {
-        "type": "event_unit_is_champion"
-       }
-      },
-      {
        "type": "compare",
        "left": {
-        "stat": "power",
-        "of": "event_unit"
+        "count": "allies"
        },
        "op": ">=",
-       "right": 4
+       "right": 1
       }
      ]
     }
@@ -1169,16 +1162,22 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Game Start: Grant the units in your hand +1|+1.",
+   "text": "When you draw a Construct, grant it +2|+1.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "card_drawn",
      "effects": [
       {
        "op": "buff_hand",
-       "cards": "hand_units",
-       "power": 1,
+       "cards": "newest_hand_card",
+       "power": 2,
        "health": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
       }
      ]
     }
@@ -1517,17 +1516,15 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, grant your champions +1|+0.",
+   "text": "When an ally dies, summon a Spore.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "ally_champions",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "summon",
+       "card": "expansion1:spore",
+       "count": 1
       }
      ]
     }
@@ -1703,17 +1700,25 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally blocks, grant all allies +1|+1.",
+   "text": "When an ally blocks, deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_blocks",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -3299,23 +3304,29 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an Ephemeral ally, grant it +1|+1.",
+   "text": "When an Ephemeral ally dies, deal 1 to the weakest enemy.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
       }
      ],
      "conditions": [
       {
        "type": "event_unit_has_keyword",
        "keyword": "ephemeral"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

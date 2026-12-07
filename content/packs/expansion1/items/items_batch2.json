@@ -1024,14 +1024,14 @@
         "champion"
       ],
       "archetype": "empower",
-      "text": "When summoned: Graft your weakest other ally into me.",
+      "text": "When summoned: Graft your strongest other ally into me.",
       "abilities": [
         {
           "trigger": "on_summon",
           "effects": [
             {
               "op": "graft",
-              "target": "weakest_other_ally",
+              "target": "strongest_other_ally",
               "into": "self"
             }
           ]
@@ -1380,17 +1380,25 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Deal 1 to the enemy Nexus for each allied Pirate.",
+      "text": "When I attack: Grant your other Pirates +1|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "on_attack",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": {
-                "subtype_count": "pirate"
-              }
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "pirate"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "overwhelm",
+              "duration": "round",
+              "with_subtype": "pirate"
             }
           ]
         }
@@ -1489,17 +1497,17 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Heal your Nexus 1 for each allied Celestial.",
+      "text": "When summoned: Grant your Celestial allies Barrier this round.",
       "abilities": [
         {
           "trigger": "on_summon",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": {
-                "subtype_count": "celestial"
-              }
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round",
+              "with_subtype": "celestial"
             }
           ]
         }
@@ -2218,7 +2226,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: Grant me +2|+0 this round.",
+      "text": "When I attack: Grant me +2|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -2228,6 +2236,12 @@
               "target": "self",
               "power": 2,
               "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
               "duration": "round"
             }
           ]
@@ -2412,7 +2426,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Advance your landmarks 1.",
+      "text": "When summoned: Advance your landmarks 1 for each other ally you have.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2420,7 +2434,14 @@
             {
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
-              "amount": 1
+              "amount": {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              }
             },
             {
               "op": "add_counter",
@@ -2472,15 +2493,20 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "When summoned: Heal your Nexus 2.",
+      "text": "When summoned: Heal all your allies 2 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "on_summon",
           "effects": [
             {
               "op": "heal",
-              "target": "own_nexus",
+              "target": "all_allies",
               "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }

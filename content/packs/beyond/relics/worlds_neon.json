@@ -102,16 +102,21 @@
    "name": "Chrome Bone Saw",
    "rarity": "epic",
    "champion": "beyond:champ_ines",
-   "text": "Ines only. When you summon an ally that costs 3 or more, grant it +1|+1.",
+   "text": "Ines only. When you summon an ally that costs 3 or more, heal it 2 and grant your champions +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
+       "op": "heal",
        "target": "event_unit",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
        "power": 1,
-       "health": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],
@@ -357,22 +362,14 @@
    "rarity": "common",
    "archetype": "empower",
    "universal": true,
-   "text": "When you summon a champion, grant it +1|+1.",
+   "text": "When your champion levels up, refill 3 mana.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "champion_levels_up",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_card_is_champion"
+       "op": "refill_mana",
+       "amount": 3
       }
      ]
     }
@@ -562,17 +559,15 @@
    "rarity": "rare",
    "archetype": "removal",
    "universal": true,
-   "text": "Round End: Enemies with Virus get -1|-0 for good.",
+   "text": "Round End: Deal 1 to each enemy with Virus.",
    "abilities": [
     {
      "trigger": "round_end",
      "effects": [
       {
-       "op": "buff",
+       "op": "damage",
        "target": "all_enemies",
-       "power": -1,
-       "health": 0,
-       "duration": "permanent",
+       "amount": 1,
        "with_keyword": "beyond:virus"
       }
      ]
@@ -688,16 +683,23 @@
    "rarity": "common",
    "archetype": "assault",
    "universal": true,
-   "text": "When you summon a champion, grant it Quick Attack.",
+   "text": "When you summon a champion, grant your other allies +1|+0 and Quick Attack this round.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      },
+      {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "other_allies",
        "keyword": "quick_attack",
-       "duration": "permanent"
+       "duration": "round"
       }
      ],
      "conditions": [

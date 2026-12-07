@@ -142,16 +142,22 @@
       "rarity": "rare",
       "archetype": "gestate",
       "universal": true,
-      "text": "Round Start: Grant the units in your hand +0|+1.",
+      "text": "When you draw a unit, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_drawn",
           "effects": [
             {
               "op": "buff_hand",
-              "cards": "hand_units",
-              "power": 0,
+              "cards": "newest_hand_card",
+              "power": 1,
               "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
             }
           ]
         }

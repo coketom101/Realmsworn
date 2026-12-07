@@ -7,27 +7,16 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When your opponent draws a card, grant your strongest ally +1|+0.",
+   "text": "When your opponent draws a card, grant the units in your hand +1|+0.",
    "abilities": [
     {
      "trigger": "enemy_draws",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
+       "op": "buff_hand",
+       "cards": "hand_units",
        "power": 1,
-       "health": 0,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "count": "allies"
-       },
-       "op": ">=",
-       "right": 1
+       "health": 0
       }
      ]
     }
@@ -266,15 +255,22 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally with 5 or more Power, grant it Terror.",
+   "text": "Round Start: Grant your strongest ally Terror and +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "strongest_ally",
        "keyword": "astra_torment:terror",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
       }
      ],
@@ -282,11 +278,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "power",
-        "of": "event_unit"
+        "count": "allies"
        },
        "op": ">=",
-       "right": 5
+       "right": 1
       }
      ]
     }
@@ -567,17 +562,16 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally strikes the enemy Nexus, grant it +2|+0.",
+   "text": "When an ally strikes the enemy Nexus, grant all allies Terror this round.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 2,
-       "health": 0,
-       "duration": "permanent"
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "astra_torment:terror",
+       "duration": "round"
       }
      ]
     }

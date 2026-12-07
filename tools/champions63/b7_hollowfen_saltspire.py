@@ -469,8 +469,8 @@ ch.mark3 = ("Mark of the Drowned Captain", "The sea gives back what it takes, to
             "Round End: If 3 or more units washed up, grant your champions +1|+1.",
             [re_(perm("ally_champions", 1, 1), cond=cmp(C("washed_up"), ">=", 3))])
 ch.mark6 = ("Mark of the Bell-Ringer", "Every bell rings for the drowned.",
-            "When you summon an Ephemeral ally, grant it +1|+1.",
-            [ab("ally_summoned", perm("event_unit", 1, 1), cond=has_kw("ephemeral"))])
+            "When an Ephemeral ally dies, deal 1 to the weakest enemy.",
+            [{'trigger': 'ally_dies', 'effects': [{'op': 'damage', 'target': 'weakest_enemy', 'amount': 1}], 'conditions': [{'type': 'event_unit_has_keyword', 'keyword': 'ephemeral'}, {'type': 'compare', 'left': {'count': 'enemies'}, 'op': '>=', 'right': 1}]}])
 ch.item = dict(slug="drowned_doubloon", name="Drowned Doubloon", rarity="rare", slots=["unit"],
                text="When summoned: The enemy discards the top card of their deck (units wash up).",
                look="a green barnacled gold coin", arch="lockdown", abilities=[ab("on_summon", wash(1))])

@@ -261,17 +261,24 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon a Construct, grant it Tough.",
+   "text": "When you summon a Construct, grant your other Constructs +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "tough",
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
        "duration": "permanent",
        "with_subtype": "construct"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
       }
      ]
     }
@@ -381,18 +388,18 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "The first spell you cast each round is cast again.",
+   "text": "When you cast a spell, create a Fleeting Spark in hand.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
-       "op": "copy_spell"
+       "op": "create",
+       "card": "base:spark",
+       "count": 1,
+       "fleeting": true
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
     }
    ]
   },
@@ -665,27 +672,29 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell, deal 1 to the weakest enemy.",
+   "text": "When you cast a spell that costs 3 or more, create a Fleeting copy of it in hand. Once a round.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
-       "op": "damage",
-       "target": "weakest_enemy",
-       "amount": 1
+       "op": "copy_to_hand",
+       "fleeting": true
       }
      ],
      "conditions": [
       {
        "type": "compare",
        "left": {
-        "count": "enemies"
+        "event_cost": true
        },
        "op": ">=",
-       "right": 1
+       "right": 3
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -1326,27 +1335,22 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, grant your strongest ally +2|+2.",
+   "text": "When an ally dies, summon a Morsel and grant your champions +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 2,
-       "health": 2,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
+       "op": "summon",
+       "card": "base:morsel",
+       "count": 1
+      },
       {
-       "type": "compare",
-       "left": {
-        "count": "allies"
-       },
-       "op": ">=",
-       "right": 1
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }

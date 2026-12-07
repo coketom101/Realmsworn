@@ -457,17 +457,25 @@
    "rarity": "common",
    "archetype": "death",
    "universal": true,
-   "text": "When an ally dies, grant your strongest ally +0|+2.",
+   "text": "When an ally dies, deal 1 to a random enemy.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 0,
-       "health": 2,
-       "duration": "permanent"
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

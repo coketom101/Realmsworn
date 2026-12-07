@@ -117,7 +117,7 @@
         "unit"
       ],
       "archetype": "healing",
-      "text": "When summoned: Heal your Nexus 4.",
+      "text": "When summoned: Heal your Nexus 4. Round End: Heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -126,6 +126,16 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
@@ -263,15 +273,20 @@
         "spell"
       ],
       "archetype": "siege",
-      "text": "Siege. Also heal your Nexus 2.",
+      "text": "Siege. Also heal your allies 2 and your Nexus 1.",
       "keywords": [
         "siege"
       ],
       "effects": [
         {
           "op": "heal",
-          "target": "own_nexus",
+          "target": "all_allies",
           "amount": 2
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 1
         }
       ],
       "fits": [

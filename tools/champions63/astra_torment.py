@@ -538,11 +538,11 @@ ch.sig = ("Dreadmaw's Black Fang", 2, 1, ["overwhelm"])
 ch.relic = ("Collar of Bad Dreams", "Round Start: Grant your champions +1|+0 and your strongest ally Terror this round.",
             [rs(perm("ally_champions", 1, 0), grant("strongest_ally", TR, "round"))])
 ch.mark3 = ("Mark of the Night Kennels", "Feed it fear, and it never stops growing.",
-            "When you summon an ally with 5 or more Power, grant it Terror.",
-            [ab("ally_summoned", grant("event_unit", TR), cond=cmp({"stat": "power", "of": "event_unit"}, ">=", 5))])
+            "Round Start: Grant your strongest ally Terror and +1|+1.",
+            [{'trigger': 'round_start', 'effects': [{'op': 'grant_keyword', 'target': 'strongest_ally', 'keyword': 'astra_torment:terror', 'duration': 'permanent'}, {'op': 'buff', 'target': 'strongest_ally', 'power': 1, 'health': 1, 'duration': 'permanent'}], 'conditions': [{'type': 'compare', 'left': {'count': 'allies'}, 'op': '>=', 'right': 1}]}])
 ch.mark6 = ("Mark of the Devourer", "The dream ends when it is done eating.",
-            "When an ally strikes the enemy Nexus, grant it +2|+0.",
-            [ab("ally_strikes_nexus", perm("event_unit", 2, 0))])
+            "When an ally strikes the enemy Nexus, grant all allies Terror this round.",
+            [{'trigger': 'ally_strikes_nexus', 'effects': [{'op': 'grant_keyword', 'target': 'all_allies', 'keyword': 'astra_torment:terror', 'duration': 'round'}]}])
 ch.item = dict(slug="nightmare_fang", name="Nightmare Fang", rarity="rare", slots=["unit"],
                text="+2|+0. When I strike the enemy Nexus: Grant your strongest ally +1|+1.",
                look="a long black fang wrapped in violet thread", arch="assault", power=2,

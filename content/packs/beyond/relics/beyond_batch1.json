@@ -211,16 +211,33 @@
       "id": "beyond:relic_moonless_kunai",
       "name": "Moonless Kunai",
       "rarity": "epic",
-      "text": "Kuroha only. Round Start: Grant the costliest unit in your hand +2|+1.",
+      "text": "Kuroha only. Round Start: Grant your weakest ally Elusive this round and +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff_hand",
-              "cards": "costliest_hand_unit",
-              "power": 2,
-              "health": 1
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

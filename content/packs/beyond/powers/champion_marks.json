@@ -214,25 +214,15 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you create a card, deal 1 to the weakest enemy.",
+   "text": "When you create a card, it costs 1 less.",
    "abilities": [
     {
      "trigger": "card_created",
      "effects": [
       {
-       "op": "damage",
-       "target": "weakest_enemy",
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
        "amount": 1
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
       }
      ]
     }
@@ -588,19 +578,19 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally survives damage, grant it +0|+2.",
+   "text": "When an ally survives damage, draw 1. Once a round.",
    "abilities": [
     {
      "trigger": "ally_survives_damage",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 0,
-       "health": 2,
-       "duration": "permanent"
+       "op": "draw",
+       "amount": 1
       }
-     ]
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ]
   },
@@ -610,23 +600,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally kills a unit, grant it +1|+1 and Seal.",
+   "text": "When an ally with Seal kills a unit, grant all allies +1|+0.",
    "abilities": [
     {
      "trigger": "ally_kills",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
-       "health": 1,
+       "health": 0,
        "duration": "permanent"
-      },
+      }
+     ],
+     "conditions": [
       {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "beyond:seal",
-       "duration": "permanent"
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:seal"
       }
      ]
     }
@@ -751,17 +741,16 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, grant your champions +1|+1.",
+   "text": "When an ally dies, grant the units in your hand +1|+0.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
-       "op": "buff",
-       "target": "ally_champions",
+       "op": "buff_hand",
+       "cards": "hand_units",
        "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "health": 0
       }
      ]
     }
@@ -1460,7 +1449,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally refuses to die, grant it +2|+2.",
+   "text": "When an ally refuses to die, grant it +2|+2 and deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "ally_refuses_death",
@@ -1471,6 +1460,11 @@
        "power": 2,
        "health": 2,
        "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
       }
      ]
     }
@@ -1605,7 +1599,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Foresee, grant your weakest ally +1|+2.",
+   "text": "When you Foresee, grant your weakest ally +1|+1 and Barrier this round.",
    "abilities": [
     {
      "trigger": "foreseen",
@@ -1614,8 +1608,14 @@
        "op": "buff",
        "target": "weakest_ally",
        "power": 1,
-       "health": 2,
+       "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "barrier",
+       "duration": "round"
       }
      ],
      "conditions": [
@@ -1784,7 +1784,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally blocks, grant it +0|+1.",
+   "text": "When an ally with Strongman blocks, grant it +1|+2.",
    "abilities": [
     {
      "trigger": "ally_blocks",
@@ -1792,9 +1792,15 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 0,
-       "health": 1,
+       "power": 1,
+       "health": 2,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:strongman"
       }
      ]
     }
@@ -2321,15 +2327,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally with Overclock attacks, heal it 2.",
+   "text": "When an ally with Overclock attacks, grant it +1|+0 and Tough this round.",
    "abilities": [
     {
      "trigger": "ally_attacks",
      "effects": [
       {
-       "op": "heal",
+       "op": "buff",
        "target": "event_unit",
-       "amount": 2
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "round"
       }
      ],
      "conditions": [
@@ -2429,23 +2443,24 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon a Construct, grant it +1|+0.",
+   "text": "Round End: Heal your Constructs 2 and grant them +0|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2,
+       "with_subtype": "construct"
+      },
       {
-       "type": "event_card_subtype",
-       "subtype": "construct"
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct"
       }
      ]
     }
@@ -2815,23 +2830,23 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon a Titan, grant it +0|+2.",
+   "text": "When an ally with Growth Spurt attacks, grant it +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 0,
-       "health": 2,
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
       }
      ],
      "conditions": [
       {
-       "type": "event_card_subtype",
-       "subtype": "titan"
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:growth_spurt"
       }
      ]
     }
@@ -3175,11 +3190,18 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant all allies +1|+0.",
+   "text": "Round Start: Grant your strongest ally +2|+0 and your other allies +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
      "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
       {
        "op": "buff",
        "target": "all_allies",
@@ -3327,16 +3349,15 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell, grant all allies +1|+0.",
+   "text": "Round Start: Grant all allies Inked.",
    "abilities": [
     {
-     "trigger": "spell_cast",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "buff",
+       "op": "grant_keyword",
        "target": "all_allies",
-       "power": 1,
-       "health": 0,
+       "keyword": "beyond:inked",
        "duration": "permanent"
       }
      ]
@@ -3440,7 +3461,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you didn't attack this round, grant all allies +1|+1.",
+   "text": "Round End: If you didn't attack this round, grant all allies +1|+1 and deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -3451,6 +3472,11 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
       }
      ],
      "conditions": [
@@ -3633,23 +3659,16 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you equip an ally, grant all equipped allies +1|+1 and Tough.",
+   "text": "When you equip an ally, create a Fleeting Training Frame in hand.",
    "abilities": [
     {
      "trigger": "ally_equipped",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_equipped_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      },
-      {
-       "op": "grant_keyword",
-       "target": "all_equipped_allies",
-       "keyword": "tough",
-       "duration": "permanent"
+       "op": "create",
+       "card": "beyond:training_frame",
+       "count": 1,
+       "fleeting": true
       }
      ]
     }
@@ -3820,15 +3839,15 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally dies, deal 2 to the strongest enemy and 2 to the enemy Nexus.",
+   "text": "When an ally dies, deal 1 to all enemies and 2 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
        "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 2
+       "target": "all_enemies",
+       "amount": 1
       },
       {
        "op": "damage",
@@ -4288,7 +4307,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Silence the strongest enemy follower.",
+   "text": "Round Start: Silence the strongest enemy follower and grant your allies with Sanctify +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4296,16 +4315,14 @@
       {
        "op": "silence",
        "target": "strongest_enemy_follower"
-      }
-     ],
-     "conditions": [
+      },
       {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sanctify"
       }
      ]
     }
@@ -4399,15 +4416,22 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, the strongest enemy loses 2 Power for good.",
+   "text": "Round End: The strongest enemy loses 2 Power for good. The others lose 1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
        "target": "strongest_enemy",
-       "power": -2,
+       "power": -1,
        "health": 0,
        "duration": "permanent"
       }
@@ -4431,7 +4455,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant all allies +1|+1.",
+   "text": "Round Start: Grant your allies with Monument +2|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4439,19 +4463,10 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "count": "allies"
-       },
-       "op": ">=",
-       "right": 1
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:monument"
       }
      ]
     }
@@ -4463,30 +4478,23 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell, deal 2 to the strongest enemy and heal your Nexus 2.",
+   "text": "When you cast a spell, grant your allies with Solar +1|+1 and heal your Nexus 1.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 2
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:solar"
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 2
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
+       "amount": 1
       }
      ]
     }
@@ -4498,25 +4506,20 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you Foresee, deal 2 to the strongest enemy.",
+   "text": "When you Foresee, deal 1 to all enemies and heal your Nexus 1.",
    "abilities": [
     {
      "trigger": "foreseen",
      "effects": [
       {
        "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 2
-      }
-     ],
-     "conditions": [
+       "target": "all_enemies",
+       "amount": 1
+      },
       {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
       }
      ]
     }
@@ -4722,17 +4725,17 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally with Strongman attacks, grant it +1|+1.",
+   "text": "When an ally with Strongman attacks, grant all allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "health": 0,
+       "duration": "round"
       }
      ],
      "conditions": [
@@ -4969,28 +4972,24 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: If you have 3 or more drakes, grant them +1|+1.",
+   "text": "When a Drake ally attacks, grant your other Drakes +1|+0 this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
-       "target": "all_allies",
+       "target": "other_allies",
        "power": 1,
-       "health": 1,
-       "duration": "permanent",
+       "health": 0,
+       "duration": "round",
        "with_subtype": "drake"
       }
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "subtype_count": "drake"
-       },
-       "op": ">=",
-       "right": 3
+       "type": "event_card_subtype",
+       "subtype": "drake"
       }
      ]
     }
@@ -5724,18 +5723,17 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon a Titan, grant your other Titans +1|+1.",
+   "text": "When you summon a Titan, grant all allies +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
        "op": "buff",
-       "target": "other_allies",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
-       "duration": "permanent",
-       "with_subtype": "titan"
+       "duration": "permanent"
       }
      ],
      "conditions": [
@@ -5824,10 +5822,10 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally with Roar, grant your allies +1|+1 this round.",
+   "text": "When an ally with Roar attacks, grant your allies +1|+1 this round.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",

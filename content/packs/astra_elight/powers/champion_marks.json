@@ -97,15 +97,33 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you heal your Nexus past full, deal 1 to all enemies.",
+   "text": "When you heal your Nexus past full, grant your weakest ally Barrier this round and +1|+1.",
    "abilities": [
     {
      "trigger": "nexus_overheals",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -139,14 +157,14 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally that costs 2 or less, grant it Hallowed.",
+   "text": "Round Start: Grant your weakest ally Hallowed.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally",
        "keyword": "hallowed",
        "duration": "permanent"
       }
@@ -155,10 +173,10 @@
       {
        "type": "compare",
        "left": {
-        "event_cost": true
+        "count": "allies"
        },
-       "op": "<=",
-       "right": 2
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -283,16 +301,22 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant the units in your hand +2|+1.",
+   "text": "When you play a unit, grant the units in your hand +1|+1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "buff_hand",
        "cards": "hand_units",
-       "power": 2,
+       "power": 1,
        "health": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
       }
      ]
     }
@@ -464,14 +488,20 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your equipped allies +2|+1.",
+   "text": "When you equip an ally, grant it Barrier this round and +2|+1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_equipped",
      "effects": [
       {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
        "op": "buff",
-       "target": "all_equipped_allies",
+       "target": "event_unit",
        "power": 2,
        "health": 1,
        "duration": "permanent"

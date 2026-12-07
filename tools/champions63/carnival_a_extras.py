@@ -469,11 +469,11 @@ ch.stars = {
 }
 ch.sig = ("Otto's Iron Belt", 0, 3, ["regeneration"])
 ch.relic = ("Iron Dumbbell", "Round Start: Grant your champions +0|+2.", [rs(perm("ally_champions", 0, 2))])
-ch.mark3 = ("Mark of the Iron Bar", "Bend, never break.", "When an ally blocks, grant it +0|+1.",
-            [ab("ally_blocks", perm("event_unit", 0, 1))])
+ch.mark3 = ("Mark of the Iron Bar", "Bend, never break.", "When an ally with Strongman blocks, grant it +1|+2.",
+            [{'trigger': 'ally_blocks', 'effects': [{'op': 'buff', 'target': 'event_unit', 'power': 1, 'health': 2, 'duration': 'permanent'}], 'conditions': [{'type': 'event_unit_has_keyword', 'keyword': 'beyond:strongman'}]}])
 ch.mark6 = ("Mark of the Unbent", "He has never once been hurt.",
-            "When an ally with Strongman attacks, grant it +1|+1.",
-            [ab("ally_attacks", perm("event_unit", 1, 1), cond=cond("event_unit_has_keyword", keyword=STRONG))])
+            "When an ally with Strongman attacks, grant all allies +1|+0 this round.",
+            [{'trigger': 'ally_attacks', 'effects': [{'op': 'buff', 'target': 'all_allies', 'power': 1, 'health': 0, 'duration': 'round'}], 'conditions': [{'type': 'event_unit_has_keyword', 'keyword': 'beyond:strongman'}]}])
 ch.item = dict(slug="iron_belt_buckle", name="Iron Belt Buckle", rarity="rare", slots=["unit"],
                text="+0|+2. When I attack or block: My Power rises to my Health this round.",
                look="a heavy iron belt buckle stamped with a barbell", arch="bulwark", health=2,

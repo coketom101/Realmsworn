@@ -3034,3 +3034,15 @@ Champions does (small item icons on the card, details on hover). Pattern only: o
   (ItemIcons.roll_offset/draw_rolling_column; CardWidget.item_column_rolls turns processing on only for those
   cards; still "+n" with Reduce motion or effects off). The full card view's big card shows every item at once
   (ITEM_R_MIN_HERO) and lists the item boxes right under the rules text. Shots: item_icons_shot.gd roll, zoom kael.
+
+## Uniqueness pass, step 1 (2026-12-07, Thomas: "make each of these star powers and relic unique as possable")
+- Research report (Claude Doc) measured repeats in stars, relics, items and Marks against design patterns only
+  (no Riot text). Step 1 removes the repeats outside star powers; stars follow in step 4 after the buff thread.
+- tools/uniqueness_pass.py rewrites 70 relics and card items that were near-twins of another entry (REWRITES,
+  by id; relics_batch2.py and make_items_batch2.py apply it when they run, so re-running them keeps the fix).
+  48 Marks and signature relics were rewritten in their kit sources (tools/kits, tools/champions63, tools/worlds2).
+  Nothing got weaker: rewrites trade a twin effect for a different one of at least the same size.
+- tools/uniqueness_check.py is the repeat checker (word-bigram Jaccard of normalised text >= 0.8, and stat-only
+  items by their numbers). tools/uniqueness_baseline.json holds the repeats still allowed (mostly signature
+  items and star twins for step 4). tests/test_uniqueness.py fails on a new repeat, and also when a listed one
+  was fixed (then run `python tools/uniqueness_check.py --baseline`). `--near <id>` lists what an entry is close to.

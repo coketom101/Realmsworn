@@ -2416,11 +2416,15 @@
         "spell"
       ],
       "archetype": "siege",
-      "text": "Siege. Also deal 1 to the enemy Nexus.",
+      "text": "Siege. Also Stun the weakest enemy and deal 1 to the enemy Nexus.",
       "keywords": [
         "siege"
       ],
       "effects": [
+        {
+          "op": "stun",
+          "target": "weakest_enemy"
+        },
         {
           "op": "damage",
           "target": "enemy_nexus",
@@ -2458,11 +2462,11 @@
         "spell"
       ],
       "archetype": "spells",
-      "text": "Also deal 1 to the strongest enemy.",
+      "text": "Also deal 1 to all enemies.",
       "effects": [
         {
           "op": "damage",
-          "target": "strongest_enemy",
+          "target": "all_enemies",
           "amount": 1
         }
       ],
@@ -2592,11 +2596,12 @@
         "spell"
       ],
       "archetype": "swarm",
-      "text": "Also summon a Wisp.",
+      "text": "Also summon 2 Wisps.",
       "effects": [
         {
           "op": "summon",
-          "card": "base:wisp"
+          "card": "base:wisp",
+          "count": 2
         }
       ]
     },
@@ -2646,8 +2651,8 @@
         "equipment"
       ],
       "archetype": "equipment",
-      "text": "+1|+1. Costs 1 less.",
-      "power": 1,
+      "text": "+2|+1. Costs 1 less.",
+      "power": 2,
       "health": 1,
       "cost": -1
     },
@@ -2723,8 +2728,22 @@
         "landmark"
       ],
       "archetype": "landmarks",
-      "text": "Countdown -1.",
-      "countdown": -1
+      "text": "Countdown -1. When my countdown ends, draw 1. Once a round.",
+      "countdown": -1,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
     },
     {
       "id": "base:item_beacon_oil",
@@ -2758,7 +2777,7 @@
         "landmark"
       ],
       "archetype": "landmarks",
-      "text": "Round Start: Heal your Nexus 1.",
+      "text": "Round Start: Heal your Nexus 1 and advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2766,6 +2785,11 @@
             {
               "op": "heal",
               "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
               "amount": 1
             }
           ]
@@ -2877,7 +2901,7 @@
         "champion"
       ],
       "archetype": "empower",
-      "text": "When summoned: Grant your other allies +1|+0 this round.",
+      "text": "When summoned: Grant your other allies +1|+0 and Quick Attack this round.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2887,6 +2911,12 @@
               "target": "other_allies",
               "power": 1,
               "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "quick_attack",
               "duration": "round"
             }
           ]
@@ -2933,7 +2963,7 @@
         "champion"
       ],
       "archetype": "bulwark",
-      "text": "+1|+2. When I survive damage, grant me +1|+0.",
+      "text": "+1|+2. When I survive damage, deal 1 to the strongest enemy.",
       "power": 1,
       "health": 2,
       "abilities": [
@@ -2941,11 +2971,19 @@
           "trigger": "on_survive_damage",
           "effects": [
             {
-              "op": "buff",
-              "target": "self",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -2959,7 +2997,7 @@
         "champion"
       ],
       "archetype": "empower",
-      "text": "Round Start: Grant your weakest ally +1|+1.",
+      "text": "Round Start: Grant your weakest ally +1|+1 and Challenger this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2970,6 +3008,12 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "challenger",
+              "duration": "round"
             }
           ]
         }
@@ -3537,14 +3581,14 @@
         "unit"
       ],
       "archetype": "lockdown",
-      "text": "When summoned: Frostbite the strongest enemy.",
+      "text": "When I block: Frostbite the attacker.",
       "abilities": [
         {
-          "trigger": "on_summon",
+          "trigger": "on_block",
           "effects": [
             {
               "op": "frostbite",
-              "target": "strongest_enemy"
+              "target": "event_unit"
             }
           ]
         }
@@ -3698,7 +3742,7 @@
         "champion"
       ],
       "archetype": "empower",
-      "text": "When summoned: Give me Bloom 2.",
+      "text": "When summoned: Give me Bloom 2 and give your other allies Bloom 1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3708,6 +3752,12 @@
               "target": "self",
               "keyword": "bloom",
               "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "bloom",
+              "amount": 1
             }
           ]
         }
@@ -4358,7 +4408,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When you cast a spell, grant your Mages +1|+0 this round.",
+      "text": "When you cast a spell, grant your Mages +1|+0 and SpellShield this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -4368,6 +4418,13 @@
               "target": "all_allies",
               "power": 1,
               "health": 0,
+              "duration": "round",
+              "with_subtype": "mage"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "spellshield",
               "duration": "round",
               "with_subtype": "mage"
             }

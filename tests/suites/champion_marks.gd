@@ -142,17 +142,17 @@ func test_mark_teremun_and_linnet_hit_the_enemy_side():
 	check(taxed == gm.players[1]["hand"].size() and taxed >= 1, "Teremun's 6-star mark: every enemy card costs more: %d" % taxed)
 	completed = true
 
-func test_mark_lio_echoes_from_round_three():
-	# overhaul: no round gate any more, but the echo stays once a round (a copy would echo itself)
+func test_mark_lio_makes_a_spark_for_each_spell():
+	# uniqueness pass: the Mark no longer echoes the spell (crown_of_echoes does); every spell makes a Fleeting Spark
 	var d = bdb()
 	var gm = game(d, [mark_power(d, "base:champ_lio")])
 	var foe = runner.put(gm, 1, "base:duelist")
-	var hp = gm.health_of(foe)
 	check(play(gm, "base:spark", foe["uid"]), "Spark in round 1")
 	gm._settle()
-	check(gm.health_of(foe) <= hp - 2 or gm.find_unit(foe["uid"]) == null, "round 1: cast again")
+	var hand = gm.players[0]["hand"]
+	check(hand.size() == 1 and str(hand[0]).begins_with("base:spark"), "the cast Spark leaves a new Spark in hand: %s" % [hand])
 	var foe2 = runner.put(gm, 1, "base:duelist")
 	check(play(gm, "base:spark", foe2["uid"]), "a second Spark")
 	gm._settle()
-	check(gm.health_of(foe2) == hp - 1, "the second spell that round is not echoed")
+	check(gm.players[0]["hand"].size() == 1, "the second spell makes one too")
 	completed = true

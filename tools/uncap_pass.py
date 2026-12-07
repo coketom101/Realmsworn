@@ -62,14 +62,12 @@ TEXT_FIXES = {
     "base:power_ink_bound": "When you cast a spell, grant your strongest ally Spellbound.",
     "base:power_misers_lockbox": "When you summon an ally, grant it Brimming.",
     "base:power_mark_ysolde": "When you Frostbite an enemy, deal 1 to it and advance your landmarks 1.",
-    "base:power_mark_lio": "The first spell you cast each round is cast again.",
     "base:duo_clockwork_echo": "Duo. When you cast a spell, deal 1 to the enemy Nexus.",
     "base:duo_scrapfire": "Duo. When you discard a card, deal 1 to the enemy Nexus.",
     "astra_torment:torment_keyword": "Each card your opponent draws or overdraws deals 1 to their Nexus.",
     "beyond:kessa": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
     "beyond:embrace": "When an enemy follower dies, raise it on your side as an Ephemeral thrall.",
     "beyond:power_mark_nnel": "When you summon an ally, it mutates: Quick Attack, Tough, Overwhelm or Lifesteal.",
-    "expansion1:power_mark_dagny": "When an ally hits the enemy Nexus, allies get +1|+0 this round. The first time each battle, also Rally.",
 }
 
 

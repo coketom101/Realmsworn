@@ -112,17 +112,17 @@
       "id": "base:relic_war_horn",
       "name": "War Horn",
       "rarity": "rare",
-      "text": "When an ally survives damage, grant it +2|+0.",
+      "text": "When an ally survives damage, grant your other allies +1|+1 this round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
           "effects": [
             {
               "op": "buff",
-              "power": 2,
-              "health": 0,
-              "duration": "permanent",
-              "target": "event_unit"
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
             }
           ]
         }
@@ -916,17 +916,15 @@
       "name": "Scar Salve",
       "rarity": "common",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, grant it +1|+0 and heal your Nexus 1.",
+      "text": "When an ally survives damage, heal it 2 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
           "effects": [
             {
-              "op": "buff",
+              "op": "heal",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "amount": 2
             },
             {
               "op": "heal",
@@ -961,17 +959,22 @@
       "name": "Martyr's Brand",
       "rarity": "epic",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, grant it +2|+2.",
+      "text": "Round Start: Grant all allies +1|+1, then deal 1 to them.",
       "abilities": [
         {
-          "trigger": "ally_survives_damage",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 1
             }
           ]
         }
@@ -1198,7 +1201,7 @@
       "name": "Rally Whistle",
       "rarity": "common",
       "archetype": "swarm",
-      "text": "When you summon an ally, grant it +2|+0 this round.",
+      "text": "When you summon an ally, grant it +1|+0 and Quick Attack this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1206,8 +1209,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 1,
               "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
               "duration": "round"
             }
           ]
@@ -1465,15 +1474,15 @@
       "name": "Tinderbox",
       "rarity": "epic",
       "archetype": "discard",
-      "text": "When you discard a card, deal 2 to the enemy Nexus.",
+      "text": "When you discard a card, deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "card_discarded",
           "effects": [
             {
               "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 2
+              "target": "all_enemies",
+              "amount": 1
             }
           ]
         }

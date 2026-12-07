@@ -2992,3 +2992,21 @@ docs/designs/card_feel_gap_list.md).
   - Fixes for stars that decked them out or fed the enemy.
   - Level-18 deck units for champions that deck out.
 - Same 47 champions: Nightmare Ashen Road at max stars went from 35% to 45%, and fresh Ashen Road from 38% to 49%. Report: docs/balance/champion_buffs_2026-12-07.md. Tests: tests/test_champion_buffs.py.
+
+## 2.2 release sweep (2026-12-07, polish thread)
+- Release checks on main 0a6372b8 (champion buffs, ElevenLabs music and sounds, card weight, constellation and map
+  layout, sandbox lab, item icons, menu notices): adventure start taps at 4 sizes, battle fit, scroll_check at four
+  sizes plus the "rich" profile, shop, drags, boss HUD, touch, window shapes, full-screen clicks, menu notices
+  (tools/menu_notice_check.gd, PC and phone), music_check, playtest PC and phone, studio_drive (597 steps), eight
+  monkey seeds of 3,000 steps, and six 2.1 saves (four rich saves with runs, two monkey saves; one had no run, so
+  its "run did not load" is expected): all clean apart from the two finds below.
+- Fixed: the DECK & POWERS button of the adventure title bar was sized for its current text, and toggle_drawer only
+  swaps the text, so a bar fitted while it said HIDE DECK grew 61 px past a 1280-wide window when the drawer closed
+  (since PR 119; monkey seed 928 found it as a page wider than the window). The button now takes the width of its
+  longer text (AdventureScreens.button_text_w measures the font directly, so it also works outside the scene tree;
+  test in tests/suites/title_bar_fits.gd).
+- Seen, not fixed: with Screen edge space Large the 1280x800 PC layout runs out of height too (battle 826, Battles
+  822, Tutorial 807 px; the Tutorial page's fixed 1214 px width is also too wide there). Same known issue as on
+  phones (KNOWN_ISSUES.md).
+- Sizes from CI on 0a6372b8: APK 89 MiB (about 93 MB; phone music 43.9 MB, sound effects 5.5 MB), phone art pack
+  90 MiB (8,327 pictures). Both under 100 MB; the next lever for the APK is moving music into a download.

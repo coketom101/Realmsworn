@@ -474,3 +474,10 @@
 ## Champion buffs (2026-12-07)
 - Dorrit, Garrow, Ottilie, Sigrun and Tessaly still win under 35% of sims after the buff pass. Dorrit's Reflections and Garrow's single-ally plan work against them at Nightmare, and fixing that needs a mechanic change (docs/balance/champion_buffs_2026-12-07.md).
 - Card stat changes are not gated by a rules version, so a battle left half way may replay a little differently.
+
+## 2.2 release (2026-12-07)
+- Screen edge space Medium/Large also overflows on a 1280x800 PC window (the battle page, Battles and Tutorial; the
+  Tutorial page's lesson grid is 1214 px wide whatever the margins). The default setting fits.
+- The APK is about 93 MB (89 MiB) with the new music. One more large audio batch would take it past 100 MB: move
+  music into a download like the phone art pack first.
+- The new music, sounds, card weight and the constellation page by touch are not yet seen or heard on real hardware.

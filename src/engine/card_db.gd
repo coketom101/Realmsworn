@@ -52,9 +52,10 @@ func invalidate_champion_index():
 	_roots = {}
 	_champion_spells = {}
 
+const PACK_KINDS = ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]
 func load_pack(dir_path):
 	invalidate_champion_index()
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]:
+	for kind in PACK_KINDS:
 		for path in content_files(dir_path, kind):
 			_load_file(path, kind)
 	return errors.is_empty()

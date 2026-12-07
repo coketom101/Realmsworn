@@ -30,6 +30,7 @@ const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
+const ContentCache = preload("res://src/content/content_cache.gd")
 const Sound = preload("res://src/ui/sound.gd")
 const MusicPlayer = preload("res://src/ui/music_player.gd")
 const MusicLibrary = preload("res://src/content/music_library.gd")
@@ -297,11 +298,13 @@ func set_mood(mood):
 # validation are left out and reported. Returns the problem list, or null if base content is broken.
 func reload_content() -> Variant:
 	var fresh = CardDB.new()
-	if not fresh.load_pack("res://content/base"):
+	packs = PackManager.new(packs_root, bundled_packs_root)
+	# base content and the bundled packs come from user://content_cache when nothing changed (src/content/content_cache.gd)
+	var head = ContentCache.load_base(fresh, packs)
+	if not head["ok"]:
 		db = fresh
 		return null
-	packs = PackManager.new(packs_root, bundled_packs_root)
-	content_problems = packs.load_into(fresh)
+	content_problems = packs.load_into(fresh, head["packs"], head["problems"])
 	db = fresh
 	_base_db = null
 	CardWidget.keyword_names = _all_keyword_names()

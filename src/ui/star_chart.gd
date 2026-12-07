@@ -130,7 +130,7 @@ static func layout(node_list, room: Vector2) -> Dictionary:
 
 func _picture():
 	if _tex == null and art_file != "":
-		_tex = CardWidget.card_texture(art_file, 704, false)
+		_tex = CardWidget.texture_for(self, art_file, 704)
 	return _tex
 
 func _lit(id):

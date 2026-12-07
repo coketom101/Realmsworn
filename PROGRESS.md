@@ -3105,6 +3105,7 @@ layout exists. The PC layout is unchanged.
 - Long card rules text: the text panel climbs higher on the card (CardWidget LONG_TEXT_TOP/_WIN) instead of cutting
   the last line (the library at size 200 showed this on PC too).
 - Tests: tests/suites/phone_layout.gd.
+
 ## Region crests on cards, filters and big screens (2026-12-07, thread "Add region icons to filters and cards")
 Thomas asked whether regions had icons (cards only had a hexagon with the region's first letter) and to add them to
 filters and cards. Every region, Worlds Beyond set and Astralab pack (30) now has an original crest:
@@ -3124,3 +3125,35 @@ filters and cards. Every region, Worlds Beyond set and Astralab pack (30) now ha
   openai_batch.py for the painting and `--cut` (tests/test_region_icons.py, tests/suites/region_icons.gd).
 - Screenshots: tools/screenshot.gd scenarios library_regions, codex_region (and roster2, deckbuilder_edit,
   setup_adventures, journey_pick); sheets in /mnt/project-files/screenshots/region-icons/.
+
+## Performance pass (2026-12-07, thread "Test and improve game performance")
+Measured the whole game, found the hot spots with Godot's own script profiler, fixed the worst ones without changing
+how anything looks or plays. Numbers are on the cloud machine's CPU (no GPU), medians of 3 runs; "one core" pins the
+run to one CPU core (`taskset -c 0`) as a rough weak phone with the phone layout (1778x800, touch).
+- Content cache (src/content/content_cache.gd, used by main.reload_content; CardDB.PACK_KINDS, PackManager.load_into
+  `skip`): the base content and the bundled packs at the head of the load order load from one zstd file in
+  user://content_cache instead of parsing 11 MB of JSON, converting numbers and validating every pack entry. The file
+  is named after an MD5 of every content file (paths and bytes, pack.json too), the game version and the loader
+  scripts (when readable), so any change makes a new one; a damaged file is ignored; base content with errors is
+  never cached; player packs load and validate as before; the newest 3 files are kept. Tests:
+  tests/suites/content_cache.gd (cached load is byte-identical to the plain load, changes and damage miss it).
+  reload_content 1,053 -> 225 ms (one core 1,194 -> 278 ms); exported build start-up 3.28 -> 2.45 s.
+- Pictures off the main thread: CardWidget.texture_for(node, path, width) decodes on a worker thread and redraws the
+  node when the picture arrives (the node keeps its own reference to it). Used by ArtTile (Adventures page, home
+  tiles, picker), StarChart, ArtBanner, MarkMedallion and the item hexagons (ItemIcons.picture(id, canvas)).
+  Adventures page 489 -> 63 ms; battle start (first frames) 482 -> 153 ms.
+- LazyList: the watcher's slot list is a dictionary. Freeing a list of 4,459 slots erased each from an array
+  (quadratic): 350 -> 67 ms when leaving the Cards library, Codex cards or Studio lists. Studio items 423 -> 173 ms,
+  Codex cards (second visit) 576 -> 296 ms, Studio cards 1,298 -> 1,008 ms.
+- Home: home_fan_cards no longer builds the whole home tile plan again (it scanned every quest a second time):
+  home 89 -> 58 ms, home again 132 -> 97 ms.
+- Unchanged within run-to-run noise (about +-20%): battle moves (median 18 ms with the redraw), idle battle and hover
+  tilt frames, champions list, quests, scrolling, saves (2-3 ms), music and sound loading, memory (373 MB static
+  after visiting every screen; three walks through the same screens grow it by about 1.5 MB, no leak found).
+- Tools: tools/perf_report.gd (every area in one run; `phone`, `only=`, `out=<json>`; under xvfb it adds GL draw
+  calls and texture memory), tools/perf_compare.py (two reports side by side, `--md`), tools/perf_profiler.gd (the
+  editor's script profiler without the editor, through --remote-debug). Exported start-up: `godot --export-pack
+  "Windows Desktop" x.pck` then `godot --headless --main-pack x.pck --quit-after 3` (no export templates needed).
+- Found, not changed (KNOWN_ISSUES.md): script compiling is now most of start-up; every battle move rebuilds the
+  battle screen; the Codex reference index; one node per entry in 4,459-card lists; card backs draw in about 36 GL
+  draw calls each.

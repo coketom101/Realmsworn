@@ -486,3 +486,20 @@
   hold a card for the full view). The right column's small buttons (Select all, Clear, Pass instead) are about
   27 dp tall. Sandbox battles keep the PC table (its tools drawer). Not yet seen on a real phone.
 - The studio, sandbox and packs pages keep the PC layout on phones (dense making tools).
+
+## Performance (2026-12-07, perf thread)
+- Start-up is now mostly script compiling: about 1.5 s of the exported build's 2.45 s on the cloud CPU (main.gd
+  preloads about 66 scripts; adventure_screens and its preloads alone take about 0.7 s from source). Loading the
+  adventure screens on first use, or compiling them on a thread after the menu shows, is the next step.
+- Every battle move rebuilds the whole battle screen (main._refresh, median 18 ms on a desktop CPU, likely 50+ ms on
+  a phone). A partial redraw is the next big battle win.
+- The Codex builds a reference index of all content when it opens (about 0.6 s of its 1.1-1.4 s first open).
+- Long lists (Cards library 4,459 cards, Studio cards) still make one placeholder node per entry: about 0.2 s to
+  build and free on a desktop. A row-based virtual list would remove most of it.
+- GL draw calls (Mesa software GL under xvfb, so counts only): about 1,100 per idle battle frame, ~320 on the home
+  screen. A card back is about 36 draw calls (anti-aliased lines, circles and polygons are not batched); the two deck
+  piles and the enemy hand are about 400 of the battle's. Not measured on a phone GPU.
+- Loaded content takes about 86 MB of RAM per CardDB; peak RAM after visiting every screen is about 470 MB (desktop,
+  pictures in VRAM not counted: about 186 MB of textures in a battle with the caches full).
+- Nothing in this pass was timed on a real phone. One-core runs (taskset) stand in for a weak phone; there, pictures
+  decoding on worker threads share the one core with the main thread.

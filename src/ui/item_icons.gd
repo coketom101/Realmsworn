@@ -47,11 +47,15 @@ static func column_plan(n: int, room: float, r: float, r_min: float, gap: float)
 	return {"r": use_r, "shown": places - 1, "more": n - (places - 1), "step": step}
 
 # The item's picture (a small copy), or null when it has none.
-static func picture(id) -> Variant:
+# With `canvas` (the control drawing it) a picture not decoded yet comes from a worker thread and the canvas is
+# redrawn when it arrives, instead of the frame waiting for it.
+static func picture(id, canvas: CanvasItem = null) -> Variant:
 	var path = ArtFolder.find("items", str(id))
 	if path == "":
 		return null
 	var CardWidget = load("res://src/ui/card_widget.gd")
+	if canvas != null:
+		return CardWidget.texture_for(canvas, path, 64)
 	return CardWidget.card_texture(path, 64, false)
 
 # A hexagon's corners (pointy top) around c, r from the centre to a corner.
@@ -74,7 +78,7 @@ static func draw_icon(canvas: CanvasItem, c: Vector2, r: float, entry: Dictionar
 	canvas.draw_colored_polygon(hexagon(c + Vector2(0, r * 0.12), r * 1.08), Color(0, 0, 0, 0.55 * alpha))
 	canvas.draw_colored_polygon(hexagon(c, r), col.darkened(0.35) * fade)
 	canvas.draw_colored_polygon(hexagon(c, r * 0.86), Color(DARK, alpha))
-	var tex = picture(entry.get("id", ""))
+	var tex = picture(entry.get("id", ""), canvas)
 	var inner = r * 0.8
 	if tex != null:
 		var pts = hexagon(c, inner)

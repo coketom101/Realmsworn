@@ -531,7 +531,6 @@ func home_tiles_plan() -> Array:
 # middle, its champion spell tilted on the left and its levelled form tilted on the right, each drifting slowly
 # (9 s loops, 3 s apart). Pure looks: the cards take no clicks.
 func home_fan_cards() -> Array:
-	var plan = home_tiles_plan()
 	var champ = ""
 	var saved = ui.saves.load_run(ui.PROFILE)
 	if saved != null and db().cards.has(str(saved.get("champion", ""))):

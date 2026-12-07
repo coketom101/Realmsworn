@@ -1643,10 +1643,52 @@ static func _poll():
 				w._shown_tex = tex
 				w.queue_redraw()
 		_waiting.erase(key)
+		for ref in _redraws.get(key, []):
+			var n = ref.get_ref()
+			if n != null and is_instance_valid(n):
+				_hold(n, key, tex)
+				n.queue_redraw()
+		_redraws.erase(key)
 	if _jobs.is_empty() and _polling:
 		_polling = false
 		if Engine.get_main_loop().process_frame.is_connected(_poll):
 			Engine.get_main_loop().process_frame.disconnect(_poll)
+
+# A picture for any control that draws one itself (picture tiles, banners, the star chart, Mark medallions, item
+# icons): card_texture on screen, so it decodes on a worker thread instead of holding up the frame, and `node` is
+# redrawn when it arrives (null until then; the node draws its no-picture look meanwhile). The node keeps its own
+# reference to the pictures it was given, so the shared cache dropping one never makes it decode again.
+static var _redraws = {}   # key -> [WeakRef to controls waiting for that picture]
+static func texture_for(node: CanvasItem, path, width) -> Variant:
+	if str(path) == "":
+		return null
+	var key = art_tier(width) + "|" + str(path)
+	pending_art = false
+	var tex = card_texture(str(path), width, node.is_inside_tree())
+	if tex != null:
+		_hold(node, key, tex)
+		return tex
+	var held = node.get_meta(&"_held_art", {})
+	if held.has(key):
+		pending_art = false
+		return held[key]
+	if pending_art and node.is_inside_tree():
+		if _jobs.has(key):
+			var list = _redraws.get(key, [])
+			for ref in list:
+				if ref.get_ref() == node:
+					return null
+			list.append(weakref(node))
+			_redraws[key] = list
+		elif not node.get_tree().process_frame.is_connected(node.queue_redraw):
+			node.get_tree().process_frame.connect(node.queue_redraw, CONNECT_ONE_SHOT)
+	return null
+
+static func _hold(node, key, tex):
+	var held = node.get_meta(&"_held_art", {})
+	if held.get(key) != tex:
+		held[key] = tex
+		node.set_meta(&"_held_art", held)
 
 # Waits for every picture being decoded and hands them to their cards (tests, screenshots).
 static func finish_art():

@@ -15,7 +15,7 @@ func setup(picture) -> Control:
 	return self
 
 func _draw():
-	var tex = CardWidget.card_texture(art_file, 704, false) if art_file != "" else null
+	var tex = CardWidget.texture_for(self, art_file, 704) if art_file != "" else null
 	if tex == null:
 		return
 	var area = Rect2(Vector2(size.x * (1.0 - cover), 0), Vector2(size.x * cover, size.y))

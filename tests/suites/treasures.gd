@@ -141,6 +141,10 @@ func test_level_ten_echo_puts_a_copy_in_hand():
 func test_ui_slot_picker_and_vault():
 	var ui = make_ui(5)
 	var prog = ui.progression
+	# the shared test profile may hold treasures from earlier tests: start this one from an empty Vault
+	ui.profile["treasury"] = []
+	ui.profile["treasure_levels"] = {}
+	ui.profile["treasure_pick"] = {}
 	prog.win_treasure(UNIT)
 	prog.win_treasure(SPELL)
 	_rich(prog)
@@ -159,6 +163,7 @@ func test_ui_slot_picker_and_vault():
 	var up = ui.screen_root.find_child("UpgradeTreasure_" + UNIT.replace(":", "_"), true, false)
 	check(up != null and not up.disabled, "level up from the slot")
 	var before = prog.treasure_level(UNIT)
+	check(before == 1, "a new treasure starts at level 1")
 	up.pressed.emit()
 	check(prog.treasure_level(UNIT) == before + 1, "levelled up")
 	ui.menus.show_treasures()

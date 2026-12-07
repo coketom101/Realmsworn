@@ -25,7 +25,7 @@ func test_levels_scale_to_ten_and_ascend():
 	var top = d.ability_source("base:relic_ember_coal+10")
 	check(top.get("ascended", false) and top["name"].begins_with("Ascended"), "level 10 is Ascended")
 	check(top["abilities"][0]["effects"].size() == 2 * base["abilities"][0]["effects"].size(), "Ascended runs its effects twice")
-	check(str(top["text"]).contains("happens twice"), "and says so")
+	check(str(top["text"]).contains("happen twice"), "and says so")
 	check(not d.ability_source("base:relic_ember_coal+9").get("ascended", false), "level 9 is not Ascended")
 	check(d.ability_source("base:relic_ember_coal+11") == null, "nothing past 10")
 	# old ranks keep their numbers (nothing gets weaker)
@@ -103,4 +103,20 @@ func test_level_mark_on_relic_pictures():
 	var icon3 = ui.menus._relic_icon(holder, rid, 64)
 	check(icon3.get_node_or_null("LevelRim") == null and icon3.get_node("LevelBadge").text == "III", "level III: badge, no rim")
 	holder.free()
+	completed = true
+
+# Ascended doubles damage and buffs but never draws or made cards (the prestige tiers' rule, RelicRanks.ASCEND_ONCE).
+func test_ascended_keeps_draws_single():
+	var rules = RelicRanks.DEFAULT_RULES
+	var drawer = {"id": "test:drawer", "name": "Drawer", "rarity": "common", "text": "Round Start: Draw 1.",
+		"abilities": [{"trigger": "round_start", "effects": [{"op": "draw", "amount": 1}]}]}
+	var top = RelicRanks.build(drawer, 10, rules)
+	check(top["abilities"][0]["effects"].size() == 1, "a draw stays single at level 10")
+	check(not str(top["text"]).contains("twice"), "and the text does not promise twice")
+	var hitter = {"id": "test:hitter", "name": "Hitter", "rarity": "common", "text": "Round Start: Deal 1 to the enemy Nexus. Draw 1.",
+		"abilities": [{"trigger": "round_start", "effects": [{"op": "damage", "target": "enemy_nexus", "amount": 1}]},
+			{"trigger": "round_end", "effects": [{"op": "draw", "amount": 1}]}]}
+	var both = RelicRanks.build(hitter, 10, rules)
+	check(both["abilities"][0]["effects"].size() == 2 and both["abilities"][1]["effects"].size() == 1, "damage twice, draw once")
+	check(str(both["text"]).contains("Deal 6") and str(both["text"]).contains("Draw 1"), "level 10 text: " + str(both["text"]))
 	completed = true

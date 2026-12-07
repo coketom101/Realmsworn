@@ -3249,7 +3249,8 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
 categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.
 - Relic levels 1-10 (src/progression/relic_ranks.gd, economy relic_upgrades): numbers x1 .. x6 (scale list), level 10
-  is Ascended (each ability's effects run twice, name "Ascended ...", gold rim from level 5 on the relic picture).
+  is Ascended (each ability's effects run twice, except abilities that draw, make cards or other one-off ops, the
+  same list as the prestige tiers' NO_REPEAT; name "Ascended ...", gold rim from level 5 on the relic picture).
   Duplicates give a free level up to level 5 (free_levels_to), after that they convert as before. Prices per level
   (common): 40/60 .. 250/375 gems/stardust plus star crystals at 4 and 7 and a Nova Crystal at 9 and 10; rare x1.5,
   epic x2.25, legendary x3. Validator, studio form and economy fast profile follow (1-10).

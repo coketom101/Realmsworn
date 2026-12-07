@@ -27,6 +27,7 @@ const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Modes = preload("res://src/adventure/modes.gd")
+const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -180,6 +181,18 @@ func _initialize():
 						partner = "base:champ_" + partner
 					if partner != deck:
 						gen_opts["second"] = partner
+			# treasure=fit carries the champion's best-fitting treasure (its region first, then its playstyle), treasure=<id>
+			# a given one; treasure_level=N plays it at that level (default 1).
+			for a in args:
+				if a.begins_with("treasure=") and db.champions.has(deck):
+					var t = _sim_treasure(db, deck, a.substr(9))
+					var lv = 1
+					for b in args:
+						if b.begins_with("treasure_level="):
+							lv = int(b.substr(15))
+					if t != "":
+						var tid = TreasureLevels.level_id(t, lv)
+						bonuses["treasure"] = tid if db.materialize(tid) else t
 			var relics = []
 			for a in args:
 				if a.begins_with("relics="):
@@ -288,3 +301,30 @@ func _initialize():
 			var rs = round_stats[k]
 			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0)])
 	quit()
+
+
+# The treasure a champion would carry in a sim: a given id, or ("fit") one of its region that fits its playstyle,
+# else one of its playstyle, else one of its region.
+func _sim_treasure(db, champ, want) -> String:
+	if want != "fit":
+		return want if want.contains(":") else "base:loot_" + want
+	var ids = []
+	for id in db.cards:
+		if db.cards[id].get("loot", false) and not str(id).contains("^") and not str(id).contains("@"):
+			ids.append(id)
+	ids.sort()
+	var region = str(db.champions[champ].get("region", ""))
+	var buckets = db.champions[champ].get("synergies", [])
+	var styles = []
+	for st in TreasureLevels.STYLES:
+		for b in TreasureLevels.STYLES[st]["buckets"]:
+			if buckets.has(b) and not styles.has(st):
+				styles.append(st)
+	for pass_no in range(3):
+		for id in ids:
+			var c = db.cards[id]
+			var same_region = str(c.get("region", "")) == region
+			var fits = styles.has(str(c.get("treasure_style", "")))
+			if (pass_no == 0 and same_region and fits) or (pass_no == 1 and fits) or (pass_no == 2 and same_region):
+				return id
+	return ""

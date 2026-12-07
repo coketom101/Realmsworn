@@ -135,11 +135,38 @@ static func build(relic, rank, rules) -> Dictionary:
 	if is_ascended(rules, rank):
 		r["ascended"] = true
 		r["name"] = "Ascended " + relic["name"]
+		var twice = 0
 		for a in r["abilities"]:
-			if typeof(a) == TYPE_DICTIONARY and typeof(a.get("effects")) == TYPE_ARRAY and not a["effects"].is_empty():
+			if typeof(a) == TYPE_DICTIONARY and typeof(a.get("effects")) == TYPE_ARRAY and not a["effects"].is_empty() \
+					and not _has_op(a["effects"], ASCEND_ONCE):
 				a["effects"] = a["effects"] + a["effects"].duplicate(true)
-		r["text"] = str(r["text"]) + "\nAscended: each effect happens twice."
+				twice += 1
+		if twice > 0:
+			r["text"] = str(r["text"]) + "\nAscended: its effects happen twice."
 	return r
+
+# Abilities with any of these ops stay single when Ascended: draws, cards made in hand and other one-off or
+# chain-prone effects (the same list as the prestige tiers' NO_REPEAT, src/progression/prestige.gd, so both rules
+# agree; Thomas's draw rule keeps draws to once).
+const ASCEND_ONCE = ["draw", "create", "create_copy", "copy_to_hand", "conjure", "foresee", "win_game", "transform",
+	"echo", "gain_power", "lose_power", "discard", "steal_card", "knot", "gambit", "masquerade", "talisman", "outfit",
+	"hone", "graft", "recruit", "mill", "shuffle_into_deck", "summon_copy", "toss", "saga", "iterate", "reflect",
+	"duel", "capture", "steal_unit", "season", "din", "balloon", "inherit", "pass_equipment", "swap_stats", "set_stats"]
+
+static func _has_op(x, ops) -> bool:
+	if typeof(x) == TYPE_ARRAY:
+		for v in x:
+			if _has_op(v, ops):
+				return true
+		return false
+	if typeof(x) != TYPE_DICTIONARY:
+		return false
+	if ops.has(str(x.get("op", ""))):
+		return true
+	for k in x:
+		if typeof(x[k]) in [TYPE_ARRAY, TYPE_DICTIONARY] and _has_op(x[k], ops):
+			return true
+	return false
 
 static func is_ascended(rules, rank) -> bool:
 	var at = int(rules.get("ascend_rank", DEFAULT_RULES["ascend_rank"]))

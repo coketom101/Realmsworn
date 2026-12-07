@@ -137,7 +137,8 @@ func test_constellation_trials_fix_level_and_stars():
 	ui.abandon_run()
 	ui.start_mode("base:mode_starfall", champ, 4)
 	check(ui.run != null and ui.run.state["powers"].has("base:star_veyra_6"), "Starfall Trial: six-star power in the run")
-	check(ui.run.state["relics"].has(relic), "Starfall keeps relics")
+	# (a relic owned twice is levelled up: the run holds its levelled id "<relic>+<level>")
+	check(ui.run.state["relics"].any(func(r): return str(r).get_slice("+", 0) == relic), "Starfall keeps relics: %s" % str(ui.run.state["relics"]))
 	ui.abandon_run()
 	ui.clock_override = -1
 	completed = true

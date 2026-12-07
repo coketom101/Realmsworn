@@ -9,10 +9,21 @@
       "power": 1,
       "health": 1,
       "keywords": [
-        "vulnerable"
+        "vulnerable",
+        "immobile"
       ],
-      "abilities": [],
-      "text": "Glass copy of an enemy: its Power, 1 Health. When I die: It gains its stats from when I was cast; its owner draws 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "text": "Glass copy. Can't attack or block. Round End: I shatter. When I die: My original gains its stats again; owner draws 1.",
       "token": true,
       "art": {
         "motif": "mirror",

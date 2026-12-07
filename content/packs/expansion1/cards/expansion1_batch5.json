@@ -567,32 +567,15 @@
       "keywords": [],
       "abilities": [
         {
-          "trigger": "champion_levels_up",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "small_reflections",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_is_other"
-              }
-            }
-          ],
-          "restriction": {
-            "per_game": 1
-          }
-        },
-        {
           "trigger": "round_start",
           "effects": [
             {
               "op": "reflect",
               "target": "weakest_ally"
+            },
+            {
+              "op": "reflect",
+              "target": "strongest_ally"
             }
           ]
         },
@@ -607,7 +590,7 @@
           ]
         }
       ],
-      "text": "Your Reflections are cast as 1|1 but pay out full stats. Round Start: Your weakest ally casts its Reflection. When your Reflection shatters, deal 1 to the enemy Nexus.",
+      "text": "Round Start: Your weakest and strongest allies cast their Reflections. When one of your Reflections shatters, deal 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {

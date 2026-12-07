@@ -2816,9 +2816,29 @@
               "card_type": "unit"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:glimpse",
+              "count": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 5
+            }
+          ]
         }
       ],
-      "text": "Round Start: Foresee 2. If the top card is a unit, grant me +1|+1 and add 1 Augury. Level up: 6 Auguries.",
+      "text": "Round Start: Foresee 2. If the top card is a unit, grant me +1|+1 and add 1 Augury. With 5 or fewer cards left, shuffle 3 Glimpses into your deck. Level up: 6 Auguries.",
       "level_up": {
         "counter": "auguries",
         "at_least": 6,
@@ -2884,7 +2904,11 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
             },
             {
               "op": "add_counter",
@@ -2898,9 +2922,29 @@
               "card_type": "spell"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:glimpse",
+              "count": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 5
+            }
+          ]
         }
       ],
-      "text": "Round Start: Foresee 2. If the top card is a unit, grant all allies +1|+0. If it is a spell, deal 1 to the strongest enemy. Level up: 14 Auguries.",
+      "text": "Round Start: Foresee 2. Unit on top: allies get +1|+0. Spell on top: deal 2 to the strongest enemy, Frostbite it. Low deck: shuffle in 3 Glimpses. Level up: 14 Auguries.",
       "level_up": {
         "counter": "auguries",
         "at_least": 14,
@@ -2962,7 +3006,11 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
+            },
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
             }
           ],
           "conditions": [
@@ -2971,9 +3019,29 @@
               "card_type": "spell"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:glimpse",
+              "count": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 5
+            }
+          ]
         }
       ],
-      "text": "Round Start: Foresee 3. If the top card is a unit, grant all allies +1|+1. If it is a spell, deal 2 to the strongest enemy.",
+      "text": "Round Start: Foresee 3. Unit on top: allies get +1|+1. Spell on top: deal 3 to the strongest enemy and Frostbite it. Low deck: shuffle in 3 Glimpses.",
       "subtypes": [
         "rimeborn"
       ],
@@ -3114,9 +3182,29 @@
               "card_type": "unit"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:glimpse",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 5
+            }
+          ]
         }
       ],
-      "text": "Round Start: If the top card of your deck is a unit, grant me +1|+1.",
+      "text": "Round Start: If the top card of your deck is a unit, grant me +1|+1. Low deck: shuffle in 2 Glimpses.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [

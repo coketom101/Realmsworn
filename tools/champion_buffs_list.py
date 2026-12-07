@@ -470,3 +470,4 @@ text("expansion1:teodric", "When you cast a spell: Grant me +0|+1.", "When you c
 # ---- third pass (2026-12-07): Rhoswen's Dawnwarden path levelled in 9% of Nightmare battles
 val("base:rhoswen_2", "level_paths.0.at_least", 7, 5)
 text("base:rhoswen_2", "Level up: 7 ally blocks", "Level up: 5 ally blocks")
+text("expansion1:tessaly", "Level up: play 1 Knots.", "Level up: play 1 Knot.")

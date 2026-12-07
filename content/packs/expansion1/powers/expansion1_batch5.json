@@ -297,20 +297,35 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Your Reflections are cast with 1 Power but still pay out in full. Your \"when a Reflection shatters\" effects go off twice.",
+      "text": "Your \"when a Reflection shatters\" effects go off twice. When one of your Reflections shatters, deal 1 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "small_reflections",
-              "amount": 1
-            },
-            {
               "op": "echo",
               "trigger": "reflection_shatters",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

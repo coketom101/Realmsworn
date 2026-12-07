@@ -55,6 +55,9 @@ PLAIN_FIXES = [
 ]
 # Texts allowed past their length limit, with the reason (a person decided they cannot get shorter).
 LONG_OK = {
+    "base:garrow": "lone-ally clauses for Round Start and block (Avalanche rework, 2026-12-07)",
+    "base:garrow_2": "lone-ally clauses for Round Start, attack and block (Avalanche rework, 2026-12-07)",
+    "base:garrow_3": "lone-ally clauses for Round Start, attack and block (Avalanche rework, 2026-12-07)",
     "expansion1:almer": "names what each of the four seasons does",
     "expansion1:almer_3": "names what each of the four seasons does",
     "expansion1:talisman": "the rarity roll is the whole card",

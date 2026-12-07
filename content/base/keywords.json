@@ -982,7 +982,7 @@
       "id": "reflect",
       "name": "Reflect",
       "ai_value": 0.6,
-      "text": "When summoned, I cast my Reflection onto the enemy's board: a glass copy with my Power, 1 Health, no abilities and Vulnerable. When it dies, I gain my own Power and Health again and you draw 1.",
+      "text": "When summoned, I cast my Reflection onto the enemy's board: a glass copy with my Power and 1 Health that can't attack or block and shatters at Round End. When it shatters, I gain my own Power and Health again and you draw 1.",
       "abilities": [
         {
           "trigger": "on_summon",

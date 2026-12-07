@@ -522,26 +522,31 @@ TOP_SPELL = cond("top_card_type", card_type="spell")
 B.keyword("augury", "Augury", "My Augury clause pays out when the top card of your deck is the type it names.",
           glyph="an eye reflected in a disc of clear ice", look="halo", ai_value=0.5)
 AU = X + "augury"
+# Sigrun rework (2026-12-07): the lake never runs dry, and a spell on top freezes the strongest enemy.
+LOW_DECK = cmp({"count": "deck"}, "<=", 5)
+REFILL = rs(op("shuffle_into_deck", card=X + "glimpse", count=3), cond=LOW_DECK)
 ch = B.champion("sigrun", "Sigrun Ice-Reader", "Ice-Reader", FM, "the Mirror Lake",
                 "Sigrun reads the future in the ice of the Mirror Lake. She does not see everything, only what is "
                 "coming next, but she has never once been wrong about that.",
                 "tempo", ["engine", "spells"], "intermediate", ["engine", "spells"], "rimeborn", "eye")
 B.form("sigrun", "Sigrun Ice-Reader", 3, 2, 4, [AU],
-       "Round Start: Foresee 2. If the top card is a unit, grant me +1|+1 and add 1 Augury. Level up: 6 Auguries.",
-       [rs(foresee(2)), rs(perm("self", 1, 1), ctr("auguries"), cond=TOP_UNIT)],
+       "Round Start: Foresee 2. If the top card is a unit, grant me +1|+1 and add 1 Augury. With 5 or fewer cards left, "
+       "shuffle 3 Glimpses into your deck. Level up: 6 Auguries.",
+       [rs(foresee(2)), rs(perm("self", 1, 1), ctr("auguries"), cond=TOP_UNIT), REFILL],
        "a young seer with silver hair kneeling on a frozen lake, reading shapes in the ice",
        level_up=lu("auguries", 6, "sigrun_2"))
 B.form("sigrun_2", "Sigrun, Reader of Ice", 3, 3, 5, [AU],
-       "Round Start: Foresee 2. If the top card is a unit, grant all allies +1|+0. If it is a spell, deal 1 to the "
-       "strongest enemy. Level up: 14 Auguries.",
+       "Round Start: Foresee 2. Unit on top: allies get +1|+0. Spell on top: deal 2 to the strongest enemy, "
+       "Frostbite it. Low deck: shuffle in 3 Glimpses. Level up: 14 Auguries.",
        [rs(foresee(2)), rs(perm("all_allies", 1, 0), ctr("auguries"), cond=TOP_UNIT),
-        rs(dmg("strongest_enemy", 1), ctr("auguries"), cond=TOP_SPELL)],
+        rs(dmg("strongest_enemy", 2), frost("strongest_enemy"), ctr("auguries"), cond=TOP_SPELL), REFILL],
        "the seer standing on the lake as images of what is coming rise from the ice around her",
        level_up=lu("auguries", 14, "sigrun_3"))
 B.form("sigrun_3", "Sigrun, Who Sees the Thaw", 3, 5, 6, [AU, "spellshield"],
-       "Round Start: Foresee 3. If the top card is a unit, grant all allies +1|+1. If it is a spell, deal 2 to the "
-       "strongest enemy.",
-       [rs(foresee(3)), rs(perm("all_allies", 1, 1), cond=TOP_UNIT), rs(dmg("strongest_enemy", 2), cond=TOP_SPELL)],
+       "Round Start: Foresee 3. Unit on top: allies get +1|+1. Spell on top: deal 3 to the strongest enemy and "
+       "Frostbite it. Low deck: shuffle in 3 Glimpses.",
+       [rs(foresee(3)), rs(perm("all_allies", 1, 1), cond=TOP_UNIT),
+        rs(dmg("strongest_enemy", 3), frost("strongest_enemy"), cond=TOP_SPELL), REFILL],
        "the seer with eyes of clear ice over a frozen lake that shows the whole battlefield")
 B.unit("lake_watcher", "Lake Watcher", 1, 1, 2, [AU], "When summoned: If the top card of your deck is a unit, grant me +2|+1.",
        [ab("on_summon", perm("self", 2, 1), ctr("auguries"), cond=TOP_UNIT)], "common",
@@ -551,8 +556,10 @@ B.unit("ice_reader_novice", "Ice-Reader Novice", 2, 2, 3, [AU],
        [ab("on_summon", foresee(2)), ab("on_summon", draw(1), ctr("auguries"), cond=TOP_SPELL)], "common",
        "a novice seer in a white hood tracing patterns on a frozen pond")
 B.unit("mirror_lake_guard", "Mirror Lake Guard", 3, 3, 4, [AU],
-       "Round Start: If the top card of your deck is a unit, grant me +1|+1.",
-       [rs(perm("self", 1, 1), ctr("auguries"), cond=TOP_UNIT)], "common", "a guard whose shield is polished like ice")
+       "Round Start: If the top card of your deck is a unit, grant me +1|+1. Low deck: shuffle in 2 Glimpses.",
+       [rs(perm("self", 1, 1), ctr("auguries"), cond=TOP_UNIT),
+        rs(op("shuffle_into_deck", card=X + "glimpse", count=2), cond=LOW_DECK)], "common",
+       "a guard whose shield is polished like ice")
 B.spell("glimpse", "Glimpse", 1, "burst", "Foresee 3. If the top card is a spell, draw 1.",
         [foresee(3), when(op("sequence", effects=[draw(1), ctr("auguries")]), TOP_SPELL)], "common",
         "a face reflected in a shard of ice, showing a different face")

@@ -88,7 +88,21 @@ The roster averages 62% and 63% on these two runs. Each champion's numbers below
 | Ysolde | 7/12 -> 11/16 | 3/10 -> 3/10 | level-ups 2->1, 4->3 |
 | Ysra | 2/12 -> 3/16 | 7/10 -> 8/10 | forms and own deck units +1\|+1; level-ups 5->3, 12->8 |
 
-## Still weak
+## Reworks of the five weakest (second PR, same day)
+
+Thomas asked for Dorrit, Garrow, Ottilie, Sigrun and Tessaly to be reworked so that their plans work. Battle traces (a per-round print of both boards, Nexus and deck size) showed why each one lost:
+
+| Champion | Why the plan failed | Rework | Nightmare (16 runs) | Fresh (10 runs) |
+|---|---|---|---|---|
+| Dorrit | Reflections were real units on the enemy's side. They took the enemy's Nightmare buffs and attacked her: 4 or 5 of them by round 2. | Reflections are glass. They can't attack or block, and they shatter at Round End, so every Reflection pays out. Level 3 reflects both her weakest and strongest ally. The 4-star now also deals 1 to the strongest enemy on each shatter (1-Power Reflections are no longer needed). | 1 -> 10 | 3 -> 4 |
+| Garrow | A lone giant gets swarmed. The bots rarely attack with their only unit, so his "when I attack" payoffs never fired. | Avalanche: while he is alone, Round Start deals 1 (level 1) or 2 (levels 2 and 3) to all enemies, and at level 3 also 2 to the enemy Nexus. The 5-star moves from "when your only ally attacks" to Round End. | 2 -> 5 | 3 -> 4 |
+| Ottilie | Seances need dead allies, so she had nothing until the board traded. In stalls she drew out her deck. | If no ally has died yet, a Seance calls Weeping Wisps instead. At level 2 an Ephemeral ally's death deals 1 to the enemy Nexus (2 at level 3), so ghosts close out games. | 5 -> 8 | 1 -> 5 |
+| Sigrun | She stalled against growing walls and decked out, often after she had died. | With 5 or fewer cards left, Round Start shuffles 3 Glimpses into the deck (her forms), and her Mirror Lake Guards shuffle 2 more. A spell on top now deals 2 (level 2) or 3 (level 3) to the strongest enemy and Frostbites it. | 2 -> 6 | 4 -> 5 |
+| Tessaly | Her cheap Knot units died at once, and her draws decked her in stalls. | A Knot's unit gets Tough at every level (and +1\|+1 at level 2). A Knot also deals 1 (level 2) or 2 (level 3) to the enemy Nexus. | 5 -> 6 | 2 -> 4 |
+
+The base:reflection card (Immobile, shatters at Round End) and the Reflect keyword text changed with Dorrit. Only Dorrit's kit uses Reflect.
+
+## Still weak (before the reworks)
 
 - **Dorrit**: Her Reflections put units on the enemy's board. At Nightmare the enemy uses them to block and attack instead of killing them.
 - **Garrow**: His plan is a single ally, and at Nightmare that one ally gets swarmed.

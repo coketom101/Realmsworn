@@ -472,7 +472,7 @@
 
 
 ## Champion buffs (2026-12-07)
-- Dorrit, Garrow, Ottilie, Sigrun and Tessaly still win under 35% of sims after the buff pass. Dorrit's Reflections and Garrow's single-ally plan work against them at Nightmare, and fixing that needs a mechanic change (docs/balance/champion_buffs_2026-12-07.md).
+- Dorrit, Garrow, Ottilie, Sigrun and Tessaly were reworked after the buff pass. Garrow (5 of 16 Nightmare runs) and Tessaly (6 of 16) are still below the roster. Reflections no longer act on the enemy's side (Immobile, shatter at Round End), so a battle with Reflections that was left half way replays differently (docs/balance/champion_buffs_2026-12-07.md).
 - Card stat changes are not gated by a rules version, so a battle left half way may replay a little differently.
 
 ## 2.2 release (2026-12-07)

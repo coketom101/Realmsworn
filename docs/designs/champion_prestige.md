@@ -60,5 +60,10 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
   +1|+0") is never rewritten; a line lists what grows instead.
 - Screens: tools/prestige_shot.gd <stars|confirm|champion|choice> <out.png> tier=N lit=N [phone 2400 1080].
 
+## Badges in runs (built)
+- Adventure title bar: a badge beside Back in the run's prestige difficulty (else the champion's tier), and the
+  adventure line starts with "<TIER> PRESTIGE". Battle name plates: YOU wears the champion's tier, ENEMY the run's
+  difficulty (drawn shield, no crest). Screens: `tools/prestige_shot.gd -- map|battle <out.png> tier=N wait=400`.
+
 ## Still to build
-- Badges on the adventure title bar and the battle name plate.
+- Full roster tier sims and enemy tuning.

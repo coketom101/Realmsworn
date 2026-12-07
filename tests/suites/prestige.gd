@@ -349,3 +349,48 @@ func test_repeats_never_hurt_your_own_side_again():
 				buffs += 1
 	check(hits == 1 and buffs == 3, "allies are hit once and buffed three times: %d hits, %d buffs" % [hits, buffs])
 	completed = true
+
+# Badges on the adventure title bar and the battle name plates: the run's prestige difficulty (else the champion's
+# tier) beside Back with the tier named in the adventure line, YOU shows the champion's tier, ENEMY the difficulty.
+func test_title_bar_and_name_plates_show_prestige():
+	var ui = make_ui(63)
+	ui.saves.save("prestige_bar", ui.saves.new_profile("prestige_bar"))
+	ui.use_profile("prestige_bar")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.menus.chosen_curses = []
+	ui.menus.duo_on = false
+	ui.start_adventure(ADV, VEYRA)
+	ui.show_run()
+	check(_named(ui.screen_root, "TitlePrestige") == null, "a Normal champion's run shows no badge")
+	var row = HBoxContainer.new()
+	ui.run.state["status"] = "combat"
+	ui._plate_prestige(row, 0)
+	ui._plate_prestige(row, 1)
+	check(row.get_child_count() == 0, "and no plate badges")
+	ui.run.state["status"] = "map"
+	ui.abandon_run()
+	ui.profile["prestige"] = {VEYRA: {"tier": 3, "lit": []}}
+	ui.start_adventure(ADV, VEYRA, -1, "", [], 2)
+	check(ui.run != null and ui.run.prestige_tier() == 2, "a Gold champion starts a Silver prestige run")
+	ui.show_run()
+	var bar = _named(ui.screen_root, "TitleBar")
+	var badge = _named(bar, "TitlePrestige") if bar != null else null
+	check(badge != null and badge.tier == 2, "the title bar shows the run's Silver difficulty")
+	check(badge != null and badge.tooltip_text.contains("Silver prestige adventure") and badge.tooltip_text.contains("Gold"), "its tooltip names both tiers: " + (badge.tooltip_text if badge != null else ""))
+	var caption_ok = false
+	for l in bar.find_children("*", "Label", true, false):
+		if l.text.contains("SILVER PRESTIGE"):
+			caption_ok = true
+	check(caption_ok, "the adventure line says SILVER PRESTIGE")
+	ui.run.state["status"] = "combat"
+	ui._plate_prestige(row, 0)
+	ui._plate_prestige(row, 1)
+	var you = row.get_node_or_null("PlatePrestige0")
+	var foe = row.get_node_or_null("PlatePrestige1")
+	check(you != null and you.tier == 3, "YOU wears the champion's Gold badge")
+	check(foe != null and foe.tier == 2 and not foe.has_crest(), "ENEMY shows the Silver difficulty without a crest")
+	row.free()
+	ui.run.state["status"] = "map"
+	ui.abandon_run()
+	ui.free()
+	completed = true

@@ -1,0 +1,1863 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_vashka_1",
+      "name": "Warm Nest",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vashka",
+      "text": "Game Start: Add 1 hatched Egg toward my level-up and lay a Drake Egg. When you summon a drake, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eggs_hatched",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vashka_2",
+      "name": "Gathered Clutch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vashka",
+      "text": "Game Start: Gain 1 mana gem and create a Clutch of Eggs in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:clutch_of_eggs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vashka_3",
+      "name": "Brood of Plenty",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vashka",
+      "text": "Game Start: Add 2 hatched Eggs toward my level-up and lay a Drake Egg. When you summon a drake, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eggs_hatched",
+              "amount": 2
+            },
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vashka_4",
+      "name": "Quick Hatch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vashka",
+      "text": "Round Start: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vashka_5",
+      "name": "Born of the Brood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vashka",
+      "text": "Vashka carries Brood Crown (+1|+2, Tough). Your drakes have Eggbound.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:eggbound",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vashka_6",
+      "name": "Twin Yolks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vashka",
+      "text": "When an allied countdown ends, summon an Ember Whelp and grant your drakes +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ember_whelp"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kestrel_1",
+      "name": "First Flight",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kestrel",
+      "text": "Game Start: Add 1 mount toward my level-up. When you mount an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kestrel_2",
+      "name": "Spare Saddle",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kestrel",
+      "text": "Game Start: Gain 1 mana gem and create a Fledgling Rider in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:fledgling_rider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kestrel_3",
+      "name": "Sky Bond",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kestrel",
+      "text": "Game Start: Add 2 mounts toward my level-up. When you mount an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kestrel_4",
+      "name": "Bail Out",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kestrel",
+      "text": "When a mounted ally dies, summon a Fledgling Rider.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:fledgling_rider"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kestrel_5",
+      "name": "Riders of the Clans",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kestrel",
+      "text": "Kestrel carries Ashwing Harness (+1|+1, Overwhelm). Your riders have Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_kestrel_6",
+      "name": "A Thousand Saddles",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_kestrel",
+      "text": "Round Start: Summon a Fledgling Rider. When a mounted ally attacks, grant all attackers +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:fledgling_rider"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:mount"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_thorvaxis_1",
+      "name": "Old Bones Stir",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_thorvaxis",
+      "text": "Game Start: Add 1 Wyrmcall toward my level-up. The costliest unit in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wyrmcalls",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_thorvaxis_2",
+      "name": "Mountain Hoard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_thorvaxis",
+      "text": "Game Start: Gain 1 mana gem and create a Wake the Ancients in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:wake_the_ancients"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_thorvaxis_3",
+      "name": "The Peaks Tremble",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_thorvaxis",
+      "text": "Game Start: Add 2 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wyrmcalls",
+              "amount": 2
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_thorvaxis_4",
+      "name": "Echoing Call",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_thorvaxis",
+      "text": "When you summon an ally with Wyrmcall, the costliest unit in your hand costs 1 less again.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wyrmcall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_thorvaxis_5",
+      "name": "Giants of the Clans",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_thorvaxis",
+      "text": "Thorvaxis carries Elder Crown (+2|+2, Tough). When you summon a drake costing 6 or more, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_thorvaxis_6",
+      "name": "The Sky Darkens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_thorvaxis",
+      "text": "When you summon a drake costing 7 or more, deal 3 to all enemies and grant your other drakes +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rangva_1",
+      "name": "Kin Gathered",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rangva",
+      "text": "Game Start: Add 1 drake toward my level-up. When you summon a drake, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "drakes_summoned",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rangva_2",
+      "name": "Young Blood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rangva",
+      "text": "Game Start: Gain 1 mana gem and create a Clan Whelp in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:clan_whelp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rangva_3",
+      "name": "Kin United",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rangva",
+      "text": "Game Start: Add 2 drakes toward my level-up. When you summon a drake, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "drakes_summoned",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rangva_4",
+      "name": "Roar of the Clan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rangva",
+      "text": "When you summon a drake, grant your other drakes +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rangva_5",
+      "name": "One Clan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rangva",
+      "text": "Rangva carries Chieftain's Torc (+1|+1, Quick Attack). When you summon a drake without Clanbond, grant it +1|+1 for each other drake you have (up to +2).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "min": [
+                  {
+                    "sub": [
+                      {
+                        "subtype_count": "drake"
+                      },
+                      1
+                    ]
+                  },
+                  2
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "sub": [
+                      {
+                        "subtype_count": "drake"
+                      },
+                      1
+                    ]
+                  },
+                  2
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:clanbond"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_rangva_6",
+      "name": "Moot of All Clans",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_rangva",
+      "text": "Round Start: If you have 4 or more drakes, grant them +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "drake"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_glimmerscale_1",
+      "name": "Nest Egg",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_glimmerscale",
+      "text": "Game Start: Add 1 spent coin toward my level-up and create a Hoard Coin in hand. When you spend a Hoard Coin, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "coins_spent",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hoard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_glimmerscale_2",
+      "name": "Golden Morning",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_glimmerscale",
+      "text": "Game Start: Gain 1 mana gem and create a Gold Rush in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:gold_rush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_glimmerscale_3",
+      "name": "Hoard of Ages",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_glimmerscale",
+      "text": "Game Start: Add 2 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "coins_spent",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hoard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_glimmerscale_4",
+      "name": "Compound Interest",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_glimmerscale",
+      "text": "Your Hoard Coins refill 1 more mana.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hoard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_glimmerscale_5",
+      "name": "Gilded Clan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_glimmerscale",
+      "text": "Glimmerscale carries Glimmering Scales (+1|+2, Tough). Your drakes have Glint.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:glint",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_glimmerscale_6",
+      "name": "Dragon's Ransom",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_glimmerscale",
+      "text": "Round Start: Grant your drakes +1|+1 for each 2 Hoard Coins in your hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "subtype_count": "hoard",
+                    "in": "hand"
+                  },
+                  2
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "subtype_count": "hoard",
+                    "in": "hand"
+                  },
+                  2
+                ]
+              },
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "hoard",
+                "in": "hand"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ysra_1",
+      "name": "Smouldering",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ysra",
+      "text": "Game Start: Add 1 Breath toward my level-up. When an ally with Breath attacks, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "breaths",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:breath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ysra_2",
+      "name": "Spare Spark",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ysra",
+      "text": "Game Start: Gain 1 mana gem and create a Kindle the Flame in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:kindle_the_flame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ysra_3",
+      "name": "Burning Bright",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ysra",
+      "text": "Game Start: Add 2 Breaths toward my level-up. When an ally with Breath attacks, grant it +2|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "breaths",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:breath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ysra_4",
+      "name": "Scorched Earth",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ysra",
+      "text": "Round Start: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ysra_5",
+      "name": "Clan of Flame",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ysra",
+      "text": "Ysra carries Flamecaller's Brand (+1|+1, Overwhelm). Your drakes have Breath.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:breath",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_ysra_6",
+      "name": "Inferno",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_ysra",
+      "text": "When an ally with Breath attacks, deal 1 more to all enemies.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:breath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tavi_1",
+      "name": "First Gust",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tavi",
+      "text": "Game Start: Add 1 Wingborne toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wingborne",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tavi_2",
+      "name": "Light Packing",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tavi",
+      "text": "Game Start: Gain 1 mana gem and create a Sky Lift in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:sky_lift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tavi_3",
+      "name": "Second Wind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tavi",
+      "text": "Game Start: Add 2 Wingbornes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wingborne",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tavi_4",
+      "name": "Light as Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tavi",
+      "text": "When you summon an ally that costs 1 or less, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tavi_5",
+      "name": "Sky Clan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tavi",
+      "text": "Tavi carries Skyclaw Feathers (+1|+1, Quick Attack). Your drakes have Elusive.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_tavi_6",
+      "name": "Endless Sky",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_tavi",
+      "text": "Round Start: Your units in hand cost 1 less and your Elusive allies get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_units",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "elusive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_durga_1",
+      "name": "Warm Forge",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_durga",
+      "text": "Game Start: Add 1 equip toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "allies_equipped",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_durga_2",
+      "name": "Spare Fang",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_durga",
+      "text": "Game Start: Gain 1 mana gem and create a Wyrmfang Spear in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:wyrmfang_spear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_durga_3",
+      "name": "Hot Forge",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_durga",
+      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "allies_equipped",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_durga_4",
+      "name": "Nothing Wasted",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_durga",
+      "text": "Your drakes have Scaled.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:scaled",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_durga_5",
+      "name": "Clad in Kin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_durga",
+      "text": "Durga carries Scale-Smith's Hammer (+2|+1, Overwhelm). When you equip an ally, grant it Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_durga_6",
+      "name": "Drakeplate Legion",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_durga",
+      "text": "Round Start: Grant your equipped allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_pip_and_cinder_1",
+      "name": "Little Footsteps",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_pip_and_cinder",
+      "text": "Game Start: Add 1 Imprint toward my level-up. Round End: Grant your weakest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "imprints",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_pip_and_cinder_2",
+      "name": "Egg in the Bed",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_pip_and_cinder",
+      "text": "Game Start: Gain 1 mana gem and create a Mimic Hatchling in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:mimic_hatchling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_pip_and_cinder_3",
+      "name": "Growing Fast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_pip_and_cinder",
+      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "imprints",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_pip_and_cinder_4",
+      "name": "Big Kids",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_pip_and_cinder",
+      "text": "When you summon a drake, grant your Imprint allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:imprint"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_pip_and_cinder_5",
+      "name": "Family Resemblance",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_pip_and_cinder",
+      "text": "Cinder carries Cinder's Little Crown (+1|+2, Quick Attack). When you summon a drake costing 2 or less, it copies the Power, Health and keywords of your strongest other drake.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "mirror_strongest",
+              "target": "event_unit",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_pip_and_cinder_6",
+      "name": "All Grown Up",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_pip_and_cinder",
+      "text": "Round Start: Your drakes copy the Power, Health and keywords of your strongest drake.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mirror_strongest",
+              "target": "all_allies",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vyrrith_1",
+      "name": "First Shed",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vyrrith",
+      "text": "Game Start: Add 1 Molt toward my level-up. When you summon a drake costing 5 or more, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "molts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vyrrith_2",
+      "name": "Old Skin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vyrrith",
+      "text": "Game Start: Gain 1 mana gem and create a Shed the Skin in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:shed_the_skin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vyrrith_3",
+      "name": "New Skin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vyrrith",
+      "text": "Game Start: Add 2 Molts toward my level-up. When you summon a drake costing 5 or more, grant it +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "molts",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vyrrith_4",
+      "name": "Twice-Shed",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vyrrith",
+      "text": "Game Start: Your Last Breath effects go off twice for the rest of the battle.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "echo",
+              "trigger": "on_death",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vyrrith_5",
+      "name": "Skin of the Clan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vyrrith",
+      "text": "Vyrrith carries Shed Crown (+1|+2, Regeneration). Your drakes have Molt.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:molt",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_vyrrith_6",
+      "name": "The Endless Molt",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_vyrrith",
+      "text": "Round Start: Summon a drake costing 4 or less from your deck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "max_cost": 4,
+              "subtype": "drake"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_ember_egg_charm",
+      "name": "Ember Egg Charm",
+      "rarity": "epic",
+      "text": "Vashka only. When an allied countdown ends, grant your drakes +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_vashka"
+    },
+    {
+      "id": "beyond:relic_ashwing_spur",
+      "name": "Ashwing Spur",
+      "rarity": "epic",
+      "text": "Kestrel only. When you mount an ally, grant it Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_kestrel"
+    },
+    {
+      "id": "beyond:relic_wyrmheart_ember",
+      "name": "Wyrmheart Ember",
+      "rarity": "epic",
+      "text": "Thorvaxis only. When you summon a drake costing 7 or more, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_thorvaxis"
+    },
+    {
+      "id": "beyond:relic_scalebreaker_torc",
+      "name": "Scalebreaker Torc",
+      "rarity": "epic",
+      "text": "Rangva only. Round End: Grant your drakes +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_rangva"
+    },
+    {
+      "id": "beyond:relic_glimmer_pouch",
+      "name": "Glimmer Pouch",
+      "rarity": "epic",
+      "text": "Glimmerscale only. Game Start: Create 2 Hoard Coins in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_glimmerscale"
+    },
+    {
+      "id": "beyond:relic_ember_torc",
+      "name": "Ember Torc",
+      "rarity": "epic",
+      "text": "Ysra only. When an ally with Breath attacks, grant it Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:breath"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_ysra"
+    },
+    {
+      "id": "beyond:relic_windcatcher_charm",
+      "name": "Windcatcher Charm",
+      "rarity": "epic",
+      "text": "Tavi only. The first time an ally strikes the enemy Nexus each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_tavi"
+    },
+    {
+      "id": "beyond:relic_smiths_tongs",
+      "name": "Smith's Tongs",
+      "rarity": "epic",
+      "text": "Durga only. Game Start: Create a Drakescale Mail and a Wyrmfang Spear in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            },
+            {
+              "op": "create",
+              "card": "beyond:wyrmfang_spear"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_durga"
+    },
+    {
+      "id": "beyond:relic_pips_wooden_drake",
+      "name": "Pip's Wooden Drake",
+      "rarity": "epic",
+      "text": "Cinder only. Round End: Grant your Imprint allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "beyond:imprint"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_pip_and_cinder"
+    },
+    {
+      "id": "beyond:relic_shed_skin_talisman",
+      "name": "Shed-Skin Talisman",
+      "rarity": "epic",
+      "text": "Vyrrith only. When an allied drake dies, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_vyrrith"
+    }
+  ]
+}

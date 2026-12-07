@@ -99,3 +99,32 @@ def card_looks():
     for b in batches():
         out.update(b.looks)
     return out
+
+
+def pack_subtypes():
+    """{pack: [(id, name, plural, regions, text)]}: new pack subtypes a batch declares (Batch attribute pack_subtypes)."""
+    out = {}
+    for b in batches():
+        for row in getattr(b, "pack_subtypes", []):
+            out.setdefault(b.pack, []).append(tuple(row))
+    return out
+
+
+# ---------------------------------------------------------------- set extras (whole new Worlds Beyond sets)
+def extras_modules():
+    """Every tools/champions63/*_extras.py, in name order (a new set's relics, powers, foes, adventure, art, music)."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(HERE, "*_extras.py"))):
+        name = os.path.splitext(os.path.basename(path))[0]
+        out.append(importlib.import_module("champions63." + name))
+    return out
+
+
+def run_extras(hook, *args):
+    """Lets each extras module add its rows to a shared tool: calls <module>.<hook>(*args) where it exists.
+    Hooks: relics(SETS), powers(tool module), subtype_items(out), foe_groups(GROUPS),
+    pack_adventure(BOSS_POWERS, ADVENTURES, power), region_art(REGIONS, STYLE), region_music(TRACKS)."""
+    for m in extras_modules():
+        fn = getattr(m, hook, None)
+        if fn is not None:
+            fn(*args)

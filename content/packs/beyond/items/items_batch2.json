@@ -2873,6 +2873,210 @@
         "at_least": 6,
         "times": 2
       }
+    },
+    {
+      "id": "beyond:item_nest_warmstone",
+      "name": "Nest Warmstone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Last Breath: Lay a Drake Egg.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_vashka"
+      ]
+    },
+    {
+      "id": "beyond:item_riders_pennant",
+      "name": "Rider's Pennant",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "When summoned: Create a Fledgling Rider in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:fledgling_rider"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_kestrel"
+      ]
+    },
+    {
+      "id": "beyond:item_wyrmbone_horn",
+      "name": "Wyrmbone Horn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "Wyrmcall.",
+      "keywords": [
+        "beyond:wyrmcall"
+      ],
+      "champions": [
+        "beyond:champ_thorvaxis"
+      ]
+    },
+    {
+      "id": "beyond:item_clan_warpaint",
+      "name": "Clan Warpaint",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Clanbond.",
+      "keywords": [
+        "beyond:clanbond"
+      ],
+      "champions": [
+        "beyond:champ_rangva"
+      ]
+    },
+    {
+      "id": "beyond:item_coin_studded_collar",
+      "name": "Coin-Studded Collar",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Create a Hoard Coin in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_glimmerscale"
+      ]
+    },
+    {
+      "id": "beyond:item_flame_etched_scale",
+      "name": "Flame-Etched Scale",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Breath.",
+      "keywords": [
+        "beyond:breath"
+      ],
+      "champions": [
+        "beyond:champ_ysra"
+      ]
+    },
+    {
+      "id": "beyond:item_sky_feather_charm",
+      "name": "Sky-Feather Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "Elusive and Wingborne.",
+      "keywords": [
+        "elusive",
+        "beyond:wingborne"
+      ],
+      "champions": [
+        "beyond:champ_tavi"
+      ]
+    },
+    {
+      "id": "beyond:item_drakescale_rivets",
+      "name": "Drakescale Rivets",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "Scaled.",
+      "keywords": [
+        "beyond:scaled"
+      ],
+      "champions": [
+        "beyond:champ_durga"
+      ]
+    },
+    {
+      "id": "beyond:item_hatchlings_ribbon",
+      "name": "Hatchling's Ribbon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Round End: Grant me +1|+1 and your Imprint allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "beyond:imprint"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "beyond:champ_pip_and_cinder"
+      ]
+    },
+    {
+      "id": "beyond:item_cast_off_scale",
+      "name": "Cast-Off Scale",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Molt.",
+      "keywords": [
+        "beyond:molt"
+      ],
+      "champions": [
+        "beyond:champ_vyrrith"
+      ]
     }
   ]
 }

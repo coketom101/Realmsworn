@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_vashka",
+      "name": "Broodmother (starter)",
+      "champion": "beyond:vashka",
+      "format": "starter",
+      "cards": {
+        "beyond:vashka": 2,
+        "beyond:hatching_song": 2,
+        "beyond:clutch_drakeling": 2,
+        "beyond:brood_guard": 2,
+        "beyond:nest_warden": 2,
+        "beyond:clutch_of_eggs": 2,
+        "beyond:warm_the_clutch": 2,
+        "beyond:brood_matriarch": 2,
+        "beyond:egg_gatherer": 2,
+        "beyond:ember_nursemaid": 2
+      }
+    },
+    {
+      "id": "beyond:starter_kestrel",
+      "name": "Drake-Rider (starter)",
+      "champion": "beyond:kestrel",
+      "format": "starter",
+      "cards": {
+        "beyond:kestrel": 2,
+        "beyond:wing_and_saddle": 2,
+        "beyond:fledgling_rider": 2,
+        "beyond:clan_lancer": 2,
+        "beyond:shield_rider": 2,
+        "beyond:veteran_skyrider": 2,
+        "beyond:saddled_drake": 2,
+        "beyond:saddle_up": 2,
+        "beyond:sky_squire": 2,
+        "beyond:ashwing_broodling": 2
+      }
+    },
+    {
+      "id": "beyond:starter_thorvaxis",
+      "name": "the Elder Wyrm (starter)",
+      "champion": "beyond:thorvaxis",
+      "format": "starter",
+      "cards": {
+        "beyond:thorvaxis": 2,
+        "beyond:elders_roar": 2,
+        "beyond:cinder_drakeling": 2,
+        "beyond:ridge_drake": 2,
+        "beyond:cliff_drake": 2,
+        "beyond:old_bone_drake": 2,
+        "beyond:ash_wyrm": 2,
+        "beyond:wake_the_ancients": 2,
+        "beyond:ridge_whelp": 2,
+        "beyond:burning_ascent": 2
+      }
+    },
+    {
+      "id": "beyond:starter_rangva",
+      "name": "Clan-Chief (starter)",
+      "champion": "beyond:rangva",
+      "format": "starter",
+      "cards": {
+        "beyond:rangva": 2,
+        "beyond:blood_of_the_clans": 2,
+        "beyond:clan_whelp": 2,
+        "beyond:clan_skirmisher": 2,
+        "beyond:clan_drake": 2,
+        "beyond:scarred_warwing": 2,
+        "beyond:warhorn_of_the_clans": 2,
+        "beyond:call_the_clans": 2,
+        "beyond:clan_runner": 2,
+        "beyond:war_drum_drake": 2
+      }
+    },
+    {
+      "id": "beyond:starter_glimmerscale",
+      "name": "the Hoard-Keeper (starter)",
+      "champion": "beyond:glimmerscale",
+      "format": "starter",
+      "cards": {
+        "beyond:glimmerscale": 2,
+        "beyond:glittering_breath": 2,
+        "beyond:coin_snatcher": 2,
+        "beyond:gilded_drakeling": 2,
+        "beyond:hoard_sentry": 2,
+        "beyond:count_the_hoard": 2,
+        "beyond:gold_rush": 2,
+        "beyond:treasure_drake": 2,
+        "beyond:clan_merchant": 2,
+        "beyond:coinscale_drake": 2
+      }
+    },
+    {
+      "id": "beyond:starter_ysra",
+      "name": "Flamecaller (starter)",
+      "champion": "beyond:ysra",
+      "format": "starter",
+      "cards": {
+        "beyond:ysra": 2,
+        "beyond:flamecallers_rite": 2,
+        "beyond:ember_acolyte": 2,
+        "beyond:smoke_drake": 2,
+        "beyond:firebreath_drake": 2,
+        "beyond:pyre_drake": 2,
+        "beyond:kindle_the_flame": 2,
+        "beyond:searing_gust": 2,
+        "beyond:spark_drake": 2,
+        "beyond:ember_drake": 2
+      }
+    },
+    {
+      "id": "beyond:starter_tavi",
+      "name": "Sky-Raider (starter)",
+      "champion": "beyond:tavi",
+      "format": "starter",
+      "cards": {
+        "beyond:tavi": 2,
+        "beyond:skyclaw_dive": 2,
+        "beyond:gust_drakeling": 2,
+        "beyond:cloud_courier": 2,
+        "beyond:talon_diver": 2,
+        "beyond:stormwing": 2,
+        "beyond:sky_lift": 2,
+        "beyond:fly_home": 2,
+        "beyond:wind_pup": 2,
+        "beyond:following_wind": 2
+      }
+    },
+    {
+      "id": "beyond:starter_durga",
+      "name": "Scale-Smith (starter)",
+      "champion": "beyond:durga",
+      "format": "starter",
+      "cards": {
+        "beyond:durga": 2,
+        "beyond:scale_smiths_masterwork": 2,
+        "beyond:forge_apprentice": 2,
+        "beyond:scalecoat_drake": 2,
+        "beyond:anvil_drake": 2,
+        "beyond:armoured_wyrm": 2,
+        "beyond:wyrmfang_spear": 2,
+        "beyond:hammer_and_scale": 2,
+        "beyond:bellows_hand": 2,
+        "beyond:scale_buckler": 2
+      }
+    },
+    {
+      "id": "beyond:starter_pip_and_cinder",
+      "name": "the Hatchling and the Herd-Girl (starter)",
+      "champion": "beyond:pip_and_cinder",
+      "format": "starter",
+      "cards": {
+        "beyond:pip_and_cinder": 2,
+        "beyond:pips_promise": 2,
+        "beyond:playful_whelp": 2,
+        "beyond:nursery_drake": 2,
+        "beyond:mimic_hatchling": 2,
+        "beyond:imprinted_youngling": 2,
+        "beyond:big_sister_drake": 2,
+        "beyond:follow_the_leader": 2,
+        "beyond:village_kid": 2,
+        "beyond:eldest_brother": 2
+      }
+    },
+    {
+      "id": "beyond:starter_vyrrith",
+      "name": "the Molting (starter)",
+      "champion": "beyond:vyrrith",
+      "format": "starter",
+      "cards": {
+        "beyond:vyrrith": 2,
+        "beyond:the_long_molt": 2,
+        "beyond:brittle_hatchling": 2,
+        "beyond:shedding_drake": 2,
+        "beyond:husk_drake": 2,
+        "beyond:moult_elder": 2,
+        "beyond:great_shedder": 2,
+        "beyond:shed_the_skin": 2,
+        "beyond:carrion_whelp": 2,
+        "beyond:cast_off_husk": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,1255 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_vashka",
+      "name": "Broodmother Vashka",
+      "card": "beyond:vashka",
+      "region": "The Drake Clans",
+      "homeland": "the Ember Aerie",
+      "description": "Vashka is the oldest drake in the Ember Aerie and mother of half its clans. She lays her eggs in the hot rock of the mountain, and when the sky over the Aerie is full of her children, nothing can stand against them.",
+      "playstyle": "combo",
+      "themes": [
+        "swarm",
+        "engine",
+        "alt_win"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_vashka",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_ember_egg_charm",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:mother_of_flames",
+        "beyond:brooding_ground"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clutch_drakeling",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Clutch Drakelings start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:aerie_hearth"
+            ]
+          },
+          "text": "Add a Aerie Hearth to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:warm_the_clutch",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Warm the Clutches start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_ember_egg_charm"
+            ]
+          },
+          "text": "Unlock the Ember Egg Charm relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brood_guard",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Brood Guards start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:vashka",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clutch_of_eggs",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Clutches of Eggs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brood_matriarch",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Brood Matriarchs start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_landmarks"
+      ],
+      "reward_cards": [
+        "beyond:aerie_hearth",
+        "beyond:brooding_ground",
+        "beyond:mother_of_flames"
+      ]
+    },
+    {
+      "id": "beyond:champ_kestrel",
+      "name": "Kestrel Ashwing",
+      "card": "beyond:kestrel",
+      "region": "The Drake Clans",
+      "homeland": "the Ashwing Roost",
+      "description": "Kestrel and her drake Ashwing have flown together since she was nine. She trains the clan's riders, and her rule is simple: a rider on the ground is half a rider. Every lancer she sends up makes the drake beneath them deadlier.",
+      "playstyle": "tempo",
+      "themes": [
+        "equipment",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_kestrel",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_ashwing_spur",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:elder_rider",
+        "beyond:rising_thermals"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:fledgling_rider",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Fledgling Riders start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:riders_charge"
+            ]
+          },
+          "text": "Add a Riders' Charge to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:saddle_up",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Saddle Ups start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_ashwing_spur"
+            ]
+          },
+          "text": "Unlock the Ashwing Spur relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:shield_rider",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shield Riders start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kestrel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clan_lancer",
+                "item": "base:item_ram_plating"
+              }
+            ]
+          },
+          "text": "Your Clan Lancers start with Ram Plating (Overwhelm)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:saddled_drake",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Saddled Drakes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:riders_charge",
+        "beyond:harness_maker",
+        "beyond:elder_rider"
+      ]
+    },
+    {
+      "id": "beyond:champ_thorvaxis",
+      "name": "Thorvaxis",
+      "card": "beyond:thorvaxis",
+      "region": "The Drake Clans",
+      "homeland": "the Sleeping Peaks",
+      "description": "Thorvaxis has slept under the Sleeping Peaks for a thousand years. When the young drakes call loudly enough, the mountain shakes, the snow slides away, and the oldest wyrm of all opens his eyes.",
+      "playstyle": "ramp",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_thorvaxis",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_wyrmheart_ember",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:primeval_drake",
+        "beyond:ancient_awakening"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:cinder_drakeling",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Cinder Drakelings start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:aerie_feast"
+            ]
+          },
+          "text": "Add a Aerie Feast to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wake_the_ancients",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Wake the Ancients start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_wyrmheart_ember"
+            ]
+          },
+          "text": "Unlock the Wyrmheart Ember relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ridge_drake",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ridge Drakes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:thorvaxis",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:cliff_drake",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Cliff Drakes start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:old_bone_drake",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Old Bone Drakes start with Lean Build (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:aerie_feast",
+        "beyond:wyrm_hollow",
+        "beyond:primeval_drake"
+      ]
+    },
+    {
+      "id": "beyond:champ_rangva",
+      "name": "Rangva Scalebreaker",
+      "card": "beyond:rangva",
+      "region": "The Drake Clans",
+      "homeland": "the Iron Crag",
+      "description": "Rangva broke the scales of three rival chiefs to unite the clans of the Iron Crag. She is a scarred war-drake with a voice like a rockslide, and every drake that flies beside her fights like two.",
+      "playstyle": "aggro",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_rangva",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_scalebreaker_torc",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:the_great_moot",
+        "beyond:clan_reunion"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clan_whelp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Clan Whelps start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:clan_elder"
+            ]
+          },
+          "text": "Add a Clan Elder to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:warhorn_of_the_clans",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Warhorns of the Clans start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_scalebreaker_torc"
+            ]
+          },
+          "text": "Unlock the Scalebreaker Torc relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clan_drake",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Clan Drakes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rangva",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clan_skirmisher",
+                "item": "base:item_duelists_ribbon"
+              }
+            ]
+          },
+          "text": "Your Clan Skirmishers start with Duelist's Ribbon (Challenger)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:scarred_warwing",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Scarred Warwings start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:clan_elder",
+        "beyond:clanhold",
+        "beyond:the_great_moot"
+      ]
+    },
+    {
+      "id": "beyond:champ_glimmerscale",
+      "name": "Glimmerscale",
+      "card": "beyond:glimmerscale",
+      "region": "The Drake Clans",
+      "homeland": "the Gilded Deep",
+      "description": "Glimmerscale sleeps on the greatest hoard in the Clans and knows every coin in it by name. Her scales shine brighter the richer she is, and she is very, very rich. She lends coins to the clans, and always, always gets them back.",
+      "playstyle": "midrange",
+      "themes": [
+        "engine",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_glimmerscale",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_glimmer_pouch",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:ancient_hoardwyrm",
+        "beyond:hoard_vault"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:gilded_drakeling",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gilded Drakelings start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:vault_of_glimmer"
+            ]
+          },
+          "text": "Add a Vault of Glimmer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:gold_rush",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Gold Rushes start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_glimmer_pouch"
+            ]
+          },
+          "text": "Unlock the Glimmer Pouch relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hoard_sentry",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hoard Sentries start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:glimmerscale",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:count_the_hoard",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Count the Hoards start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:treasure_drake",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Treasure Drakes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:vault_of_glimmer",
+        "beyond:big_spender",
+        "beyond:ancient_hoardwyrm"
+      ]
+    },
+    {
+      "id": "beyond:champ_ysra",
+      "name": "Ysra Flamecaller",
+      "card": "beyond:ysra",
+      "region": "The Drake Clans",
+      "homeland": "the Burning Steps",
+      "description": "Ysra is the flamecaller of the clans: she sings to drakes and they breathe fire on her word. In battle she rides in the middle of the wing, calling the flames down on whoever stands below.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ysra",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_ember_torc",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:scorchwing",
+        "beyond:firestorm"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:smoke_drake",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Smoke Drakes start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:ash_choked_sky"
+            ]
+          },
+          "text": "Add a Ash-Choked Sky to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kindle_the_flame",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Kindle the Flames start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_ember_torc"
+            ]
+          },
+          "text": "Unlock the Ember Torc relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ember_acolyte",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ember Acolytes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ysra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:searing_gust",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Searing Gusts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:firebreath_drake",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Firebreath Drakes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:ash_choked_sky",
+        "beyond:scorchwing",
+        "beyond:firestorm"
+      ]
+    },
+    {
+      "id": "beyond:champ_tavi",
+      "name": "Tavi Skyclaw",
+      "card": "beyond:tavi",
+      "region": "The Drake Clans",
+      "homeland": "the High Winds",
+      "description": "Tavi is the fastest drake in the Clans and she knows it. She leads a flight of sky-raiders that hit an enemy where it hurts and are home before supper. They are back the next morning, faster still.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "engine"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_tavi",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_windcatcher_charm",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:squall_drake",
+        "beyond:high_wind"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:gust_drakeling",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gust Drakelings start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:eyrie_perch"
+            ]
+          },
+          "text": "Add a Eyrie Perch to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sky_lift",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Sky Lifts start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_windcatcher_charm"
+            ]
+          },
+          "text": "Unlock the Windcatcher Charm relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:talon_diver",
+                "item": "base:item_blood_thorn"
+              }
+            ]
+          },
+          "text": "Your Talon Divers start with Blood Thorn (Lifesteal)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tavi",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:fly_home",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Fly Homes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:stormwing",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Stormwings start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:eyrie_perch",
+        "beyond:squall_drake",
+        "beyond:high_wind"
+      ]
+    },
+    {
+      "id": "beyond:champ_durga",
+      "name": "Durga Scale-Smith",
+      "card": "beyond:durga",
+      "region": "The Drake Clans",
+      "homeland": "the Anvil Caves",
+      "description": "Durga is the clans' master smith. No drake's scales are ever wasted: when a drake falls she gathers what it left behind and hammers it into armour, so the drake goes on fighting beside its kin.",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_durga",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_smiths_tongs",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:master_armourer",
+        "beyond:dragonplate"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:forge_apprentice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Forge Apprentices start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:scale_forge"
+            ]
+          },
+          "text": "Add a Scale Forge to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hammer_and_scale",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hammer and Scales start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_smiths_tongs"
+            ]
+          },
+          "text": "Unlock the Smith's Tongs relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:scalecoat_drake",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Scalecoat Drakes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:durga",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wyrmfang_spear",
+                "item": "base:item_masterwork"
+              }
+            ]
+          },
+          "text": "Your Wyrmfang Spears start with Masterwork (+2|+2)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:anvil_drake",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Anvil Drakes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_equipment",
+        "base:syn_death"
+      ],
+      "reward_cards": [
+        "beyond:scale_forge",
+        "beyond:molten_temper",
+        "beyond:dragonplate"
+      ]
+    },
+    {
+      "id": "beyond:champ_pip_and_cinder",
+      "name": "Pip and Cinder",
+      "card": "beyond:pip_and_cinder",
+      "region": "The Drake Clans",
+      "homeland": "the Little Aerie",
+      "description": "Pip is a clan girl of ten and Cinder is the drake she hatched in her own bed. Cinder copies whatever the biggest drake around is doing, and Pip copies Cinder. Together they are growing up much faster than anyone expected.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_pip_and_cinder",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_pips_wooden_drake",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:proud_parent",
+        "beyond:hatchling_pack"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:playful_whelp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Playful Whelps start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:hatchery_playground"
+            ]
+          },
+          "text": "Add a Hatchery Playground to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:follow_the_leader",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Follow the Leaders start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_pips_wooden_drake"
+            ]
+          },
+          "text": "Unlock the Pip's Wooden Drake relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nursery_drake",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Nursery Drakes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pip_and_cinder",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mimic_hatchling",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Mimic Hatchlings start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:big_sister_drake",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Big Sister Drakes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "beyond:hatchery_playground",
+        "beyond:flying_lesson",
+        "beyond:hatchling_pack"
+      ]
+    },
+    {
+      "id": "beyond:champ_vyrrith",
+      "name": "Vyrrith",
+      "card": "beyond:vyrrith",
+      "region": "The Drake Clans",
+      "homeland": "the Shedding Hollow",
+      "description": "Vyrrith is a long, pale drake who has shed her skin more times than anyone can count. Each time she climbs out larger. She teaches the clans that a fall is only a molt, and the drake who rises after is always bigger.",
+      "playstyle": "combo",
+      "themes": [
+        "death",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_vyrrith",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_shed_skin_talisman",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:renewed_wyrm",
+        "beyond:offering_to_flame"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brittle_hatchling",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Brittle Hatchlings start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:skin_and_bone"
+            ]
+          },
+          "text": "Add a Skin and Bone to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:shed_the_skin",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Shed the Skins start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_shed_skin_talisman"
+            ]
+          },
+          "text": "Unlock the Shed-Skin Talisman relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:shedding_drake",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shedding Drakes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:vyrrith",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:husk_drake",
+                "item": "base:item_last_gift"
+              }
+            ]
+          },
+          "text": "Your Husk Drakes start with Last Gift (Last Breath: Draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:moult_elder",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Moult Elders start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "beyond:skin_and_bone",
+        "beyond:molting_grounds",
+        "beyond:renewed_wyrm"
+      ]
+    }
+  ]
+}

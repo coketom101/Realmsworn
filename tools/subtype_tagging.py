@@ -149,6 +149,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import champions63  # noqa: E402
 
 CHAMPION_SUBTYPE.update(champions63.subtype_rows())
+for _pack, _rows in champions63.pack_subtypes().items():
+    PACK_SUBTYPES.setdefault(_pack, []).extend(r for r in _rows if r[0] not in {x[0] for x in PACK_SUBTYPES.get(_pack, [])})
 
 # Words in a card's id or name -> subtype. Checked in order; the first two different hits are kept.
 SHARED_WORDS = [

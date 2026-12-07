@@ -144,24 +144,37 @@ static func parse_sums(text) -> Dictionary:
 
 # The release notes as a few short lines for the offer (Markdown headings, bullets and links tidied).
 static func notes_preview(notes, max_lines = 8) -> String:
-	var lines = []
+	# Release notes are written wrapped at about 118 characters; a line that is not a heading or a list item
+	# carries on the one above it (2.1 showed "...and more of the new" and "look in battles." as two lines).
+	var items = []
+	var joinable = false
 	for raw in str(notes).split("\n"):
 		var l = raw.strip_edges()
 		if l == "":
+			joinable = false
+			continue
+		var heading = l.begins_with("#")
+		var bullet = l.begins_with("- ") or l.begins_with("* ")
+		if joinable and not heading and not bullet:
+			items[-1] += " " + l
 			continue
 		while l.begins_with("#"):
 			l = l.substr(1)
 		l = l.strip_edges()
-		if l.begins_with("- ") or l.begins_with("* "):
+		if bullet:
 			l = "• " + l.substr(2)
-		l = l.replace("**", "").replace("`", "")
-		var re = RegEx.create_from_string("\\[([^\\]]+)\\]\\([^)]+\\)")
-		l = re.sub(l, "$1", true)
+		items.append(l)
+		joinable = not heading
+	var lines = []
+	var re = RegEx.create_from_string("\\[([^\\]]+)\\]\\([^)]+\\)")
+	for item in items:
+		var l = re.sub(item.replace("**", "").replace("`", ""), "$1", true)
 		if l.length() > 160:
 			l = l.left(157).strip_edges() + "…"
 		lines.append(l)
 		if lines.size() >= max_lines:
-			lines.append("…")
+			if items.size() > max_lines:
+				lines.append("…")
 			break
 	return "\n".join(lines)
 

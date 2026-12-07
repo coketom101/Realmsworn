@@ -2943,3 +2943,17 @@ everywhere.
 - Credits: about 115,800 of 131,000 used (test batch 1,438; music about 104,700; sound effects about 9,700).
 - Prices measured: sound effects about 11.4 credits a second, music about 13.6 a second (820 a minute).
 - Tests: tests/suites/ai_audio.gd, region_music.gd, run_tests music tests, tests/test_content.py music checks.
+
+
+## Main menu notices fit the screen (2026-12-07, polish thread)
+- Thomas asked to check the update offer on the main menu. Run against the live 2.1 release, 2.0 found it, showed
+  "Realmsworn 2.1 is out (you have 2.0).", Update now (1233 MB on Windows, 68 MB on Android), and the download
+  and "Restart and update" steps worked; but the panel hung under the menu list and ended about 100 px below an
+  800 px page, so Update now could not be pressed on the menu (Settings > Updates could).
+- The home notices (tutorial offer, update offer, phone card art offer) now share one column pinned to the bottom
+  right corner above Credits (MenuScreens._corner, CORNER_RIGHT/CORNER_BOTTOM) that grows upwards.
+- Updater.notes_preview joins the hard-wrapped lines of the release notes into their paragraph or list item; the
+  menu shows two lines of notes (Settings eight).
+- Check: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_notice_check.gd -- <out dir> <w> <h> [phone]`
+  (a made-up newer release, no network; must print "NOTICE problems 0"). Run at 1280x800, 1422x800, 1778x800 phone
+  and 1934x1080 phone: 0 problems.

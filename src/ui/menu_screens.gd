@@ -225,9 +225,9 @@ func show_menu():
 	var art_busy = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
 	_update_sig = update_signature()
 	if wants_update_offer() and not art_busy:
-		_update_offer(left)
+		_update_offer(page)
 	elif wants_art_offer():
-		_art_offer(left)
+		_art_offer(page)
 	if saved != null:
 		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
 		ab.name = "AbandonRun"
@@ -2670,10 +2670,7 @@ func _tutorial_offer(page):
 	var panel = PanelContainer.new()
 	panel.name = "TutorialOffer"
 	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
-	panel.position = Vector2(680, 590)
-	panel.custom_minimum_size.x = 540
-	panel.z_index = 5
-	page.add_child(panel)
+	_corner(page).add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
@@ -2758,20 +2755,24 @@ func _pick_art_file():
 	dialog.popup_centered()
 
 # ---------- in-game updates (src/update/) ----------
-# Notices on the home screen (updates; one column so several never overlap). They sit under the menu list in the
-# left column, so they push nothing and cover no picture tile.
-func _corner(parent) -> VBoxContainer:
-	var col = parent.get_node_or_null("CornerOffers")
+# Notices on the home screen (tutorial, update, card art; one column so several never overlap). The column sits in
+# the bottom right corner above Credits and grows upwards, so it always ends on the screen: 2.0 and 2.1 put it under
+# the menu list, which already reaches the bottom of an 800 px high page, and the Update now button was below the
+# screen on PC and phone (found 2026-12-07 with 2.0 against the live 2.1 release).
+const CORNER_RIGHT = 40
+const CORNER_BOTTOM = 44
+func _corner(page) -> VBoxContainer:
+	var col = page.get_node_or_null("CornerOffers")
 	if col == null:
 		col = VBoxContainer.new()
 		col.name = "CornerOffers"
-		col.custom_minimum_size.x = 500
-		col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		col.custom_minimum_size.x = 520
+		col.z_index = 5
 		col.add_theme_constant_override("separation", 10)
-		var gap = Control.new()
-		gap.custom_minimum_size.y = 14
-		col.add_child(gap)
-		parent.add_child(col)
+		page.add_child(col)
+		_pin_bottom_right(col, CORNER_RIGHT)
+		col.offset_top = -CORNER_BOTTOM
+		col.offset_bottom = -CORNER_BOTTOM
 	return col
 
 # What the main menu shows about updates. The menu is only rebuilt when this changes, so the quiet check that runs
@@ -2878,7 +2879,7 @@ func update_box(parent, in_settings):
 		var asset = Updater.asset_name(rel, u.kind)
 		_wrapped(v, "Realmsworn %s is out (you have %s).%s" % [rel["version"], ui.VERSION,
 			" You skipped it earlier." if in_settings and str(u.state().get("skipped", "")) == str(rel["version"]) else ""])
-		var notes = Updater.notes_preview(rel.get("notes", ""), 8 if in_settings else 3)
+		var notes = Updater.notes_preview(rel.get("notes", ""), 8 if in_settings else 2)
 		if notes != "":
 			_wrapped(v, notes, UITheme.DIM, 12).name = "UpdateNotes"
 		v.add_child(row)

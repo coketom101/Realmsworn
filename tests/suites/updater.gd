@@ -79,6 +79,11 @@ func test_release_parsing_assets_and_checksums():
 	check(sums.size() == 2 and sums["realmsworn-0.39-windows.zip"] == a and sums["realmsworn-0.39-android.apk"] == "b".repeat(64), "sha256sum lines (text and binary mode)")
 	var preview = Updater.notes_preview(rel["notes"])
 	check(preview == "New\n• Updater docs\n• More", "notes preview tidies Markdown: " + preview)
+	# 2.1's notes are wrapped at about 118 characters: wrapped lines join their paragraph or list item
+	var wrapped = "# Realmsworn 2.1: new\n\nEighty-three new champions, four new sets, a sound\nfor everything.\n\n## How\n- From 2.0: the menu\n  offers it.\n  - Phone: one more download.\n"
+	var joined = Updater.notes_preview(wrapped)
+	check(joined == "Realmsworn 2.1: new\nEighty-three new champions, four new sets, a sound for everything.\nHow\n• From 2.0: the menu offers it.\n• Phone: one more download.", "wrapped lines join: " + joined)
+	check(Updater.notes_preview(wrapped, 2) == "Realmsworn 2.1: new\nEighty-three new champions, four new sets, a sound for everything.\n…", "cut to two lines with a mark")
 	completed = true
 
 func test_offer_skip_and_check_timing():
@@ -307,7 +312,12 @@ func test_one_home_notice_at_a_time():
 	ArtPack.reread()
 	ui.show_menu()
 	check(_has(ui, "ArtOffer") and not _has(ui, "UpdateOffer"), "art offer alone")
-	check(_live(ui, "ArtOffer").get_parent().name == "CornerOffers", "it sits in the notice column under the list")
+	var col = _live(ui, "ArtOffer").get_parent()
+	check(col.name == "CornerOffers", "it sits in the notice column")
+	# the column hangs from the bottom edge and grows upwards, so its buttons never go below the screen
+	# (2.0/2.1 put it under the home list and Update now ended 60 px below an 800 px page)
+	check(col.anchor_top == 1.0 and col.anchor_bottom == 1.0 and col.grow_vertical == Control.GROW_DIRECTION_BEGIN and col.offset_bottom < 0,
+		"the notice column is pinned above the bottom edge")
 	ui.updater = _service("android")
 	ui.show_menu()
 	check(_has(ui, "UpdateOffer") and not _has(ui, "ArtOffer"), "a new version is offered first (it brings its own art)")

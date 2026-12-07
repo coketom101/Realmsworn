@@ -321,7 +321,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 2 Rebukes toward my level-up. Create a Mirror Novice in hand.",
+      "text": "Game Start: Add 2 Rebukes toward my level-up. Create a Mirror Novice in hand. When you cast a spell, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -334,6 +334,18 @@
             {
               "op": "create",
               "card": "expansion1:mirror_novice"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -368,7 +380,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand.",
+      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -384,6 +396,18 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -393,14 +417,14 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "When the enemy casts a spell, grant your champions +1|+1.",
+      "text": "When the enemy casts a spell, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_plays",
           "effects": [
             {
               "op": "buff",
-              "target": "ally_champions",
+              "target": "all_allies",
               "power": 1,
               "health": 1,
               "duration": "permanent"

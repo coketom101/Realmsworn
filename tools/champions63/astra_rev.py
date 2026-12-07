@@ -237,8 +237,8 @@ ch.stars = {
          gs(ctr("unmade", 1), ctr("void", 2)), rs(ctr("void"))),
     2: S("A Quiet Start", "Game Start: Gain 1 mana gem and create a Fade in hand.", gs(gem(), create(V + "fade"))),
     3: S("Empty Places III", "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant "
-                             "your strongest ally +1|+0.",
-         gs(ctr("unmade", 2), ctr("void", 4)), rs(ctr("void"), perm("strongest_ally", 1, 0))),
+                             "your allies +1|+0.",
+         gs(ctr("unmade", 2), ctr("void", 4)), rs(ctr("void"), perm("all_allies", 1, 0))),
     4: S("Nothing Returns", "When an enemy dies, add 1 Void and grant your champions +1|+0.",
          ab("enemy_dies", ctr("void"), perm("ally_champions", 1, 0))),
     5: S("Children of the Void", "When you summon a Voidborn, grant it +1|+1 for each 5 Void.",

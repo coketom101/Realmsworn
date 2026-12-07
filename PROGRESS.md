@@ -2981,3 +2981,14 @@ docs/designs/card_feel_gap_list.md).
   the way it is pulled and carries a high shadow (aim_layer.gd _swing).
 - Tests: tests/suites/card_weight.gd. Clips: tools/anim_frames.gd -- <dir> full weight; tools/card_feel_shot.gd.
 - Batch 3 (Thomas: "look into the games and begin polishing more"): cast spells swell and brighten away once seen (BattleFx._release, full effects), a chosen reward flies from the reward page to the DECK & POWERS button (RewardFeel.take_away before the page changes, fly_home after), big cards anywhere get the 3D hover (CardWidget._hover, TILT_MIN_W). Demo: tools/anim_frames.gd -- <dir> full reward_take.
+
+
+## Champion buffs across the roster (2026-12-07, thread "Buff weaker champions across the roster")
+- Thomas asked to look at every champion and buff where possible, never nerfing. All 228 champions were simmed (balance_sweep `forms` flag for level-up rates). 34 weak champions and 13 slow levellers were buffed through `tools/champion_buffs.py` and the star modules:
+  - Form stats.
+  - Their own deck units.
+  - Level-up thresholds and their text.
+  - Team-wide star effects.
+  - Fixes for stars that decked them out or fed the enemy.
+  - Level-18 deck units for champions that deck out.
+- Same 47 champions: Nightmare Ashen Road at max stars went from 35% to 45%, and fresh Ashen Road from 38% to 49%. Report: docs/balance/champion_buffs_2026-12-07.md. Tests: tests/test_champion_buffs.py.

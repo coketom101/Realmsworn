@@ -343,14 +343,14 @@ ch.deck = {X + "teodric": 2, X + "mirror_rite": 2, X + "mirror_novice": 2, X + "
            X + "silver_acolyte": 2, X + "turn_aside": 2}
 ch.reward_cards = [X + "mirror_abbot", X + "great_reflection", X + "mirror_burst"]
 ch.stars = {
-    1: S("Polished Silver", "Game Start: Add 2 Rebukes toward my level-up. Create a Mirror Novice in hand.",
-         gs(ctr("rebukes", 2), create(X + "mirror_novice"))),
+    1: S("Polished Silver", "Game Start: Add 2 Rebukes toward my level-up. Create a Mirror Novice in hand. When you cast a spell, grant your weakest ally +1|+1.",
+         gs(ctr("rebukes", 2), create(X + "mirror_novice")), ab("spell_cast", perm("weakest_ally", 1, 1))),
     2: S("Morning Vigil", "Game Start: Gain 1 mana gem and create a Silver Glimpse in hand.",
          gs(gem(), create(X + "silver_glimpse"))),
-    3: S("Hall of Mirrors", "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand.",
-         gs(ctr("rebukes", 3), create(X + "mirror_novice", 2))),
-    4: S("Answer in Kind", "When the enemy casts a spell, grant your champions +1|+1.",
-         ab("enemy_plays", perm("ally_champions", 1, 1), cond=IS_SPELL)),
+    3: S("Hall of Mirrors", "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +1|+0.",
+         gs(ctr("rebukes", 3), create(X + "mirror_novice", 2)), ab("spell_cast", perm("all_allies", 1, 0))),
+    4: S("Answer in Kind", "When the enemy casts a spell, grant your allies +1|+1.",
+         ab("enemy_plays", perm("all_allies", 1, 1), cond=IS_SPELL)),
     5: S("Brothers in Silver", "When you summon an ally with Rebuke, grant it Spellshield.",
          ab("ally_summoned", grant("event_unit", "spellshield"), cond=has_kw(RB))),
     6: S("Nothing Is Lost", "When the enemy casts a spell, create a copy of it in hand that costs 2 less.",

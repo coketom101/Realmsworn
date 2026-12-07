@@ -248,7 +248,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant your strongest ally +1|+0.",
+      "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -275,7 +275,7 @@
             },
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
               "duration": "permanent"

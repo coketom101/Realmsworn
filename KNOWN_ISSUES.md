@@ -469,3 +469,8 @@
   effects (stage_project.shrink_sfx, 8.3 MB -> about 5.5 MB). If the APK needs to shrink further, the music could
   move into a download like the phone art pack.
 - Sounds and music were chosen from briefs and checked by ear only on the listening page, not on Thomas's devices.
+
+
+## Champion buffs (2026-12-07)
+- Dorrit, Garrow, Ottilie, Sigrun and Tessaly still win under 35% of sims after the buff pass. Dorrit's Reflections and Garrow's single-ally plan work against them at Nightmare, and fixing that needs a mechanic change (docs/balance/champion_buffs_2026-12-07.md).
+- Card stat changes are not gated by a rules version, so a battle left half way may replay a little differently.

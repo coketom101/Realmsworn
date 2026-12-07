@@ -1240,6 +1240,16 @@
             ]
           },
           "text": "Your Moult Elders start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "beyond:moult_elder",
+              "beyond:moult_elder"
+            ]
+          },
+          "text": "Add 2 Moult Elders to the starting deck"
         }
       ],
       "synergies": [

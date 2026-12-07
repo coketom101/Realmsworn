@@ -102,7 +102,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "When an allied countdown ends, advance your other landmarks 1 (up to 3 times a round).",
+      "text": "When an allied countdown ends, advance your other landmarks 1 (up to 3 times a round) and grant your allies +0|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -116,6 +116,18 @@
           "restriction": {
             "per_round": 3
           }
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -125,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Ixa carries Signal Antenna (+1|+1, SpellShield). When an allied countdown ends, grant your Alien allies +1|+1.",
+      "text": "Ixa carries Signal Antenna (+1|+1, SpellShield). When an allied countdown ends, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -135,8 +147,7 @@
               "target": "all_allies",
               "power": 1,
               "health": 1,
-              "duration": "permanent",
-              "with_subtype": "alien"
+              "duration": "permanent"
             }
           ]
         }

@@ -518,8 +518,8 @@
       "name": "Madame Ottilie Grisewood",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "keywords": [
         "beyond:seance"
       ],
@@ -571,8 +571,8 @@
       "name": "Ottilie, Voice of the Departed",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 6,
+      "power": 4,
+      "health": 7,
       "keywords": [
         "beyond:seance"
       ],
@@ -625,8 +625,8 @@
       "name": "Ottilie, the Open Door",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "keywords": [
         "beyond:seance"
       ],
@@ -884,8 +884,8 @@
       "name": "Dr. Ignatius Pike",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "beyond:salvage"
       ],
@@ -963,11 +963,11 @@
           ]
         }
       ],
-      "text": "When a unit dies, add a Spare Part. At 2 Spare Parts, spend them to create a Patchwork Horror in hand. Level up: you've stitched 2 Horrors.",
+      "text": "When a unit dies, add a Spare Part. At 2 Spare Parts, spend them to create a Patchwork Horror in hand. Level up: you've stitched 1 Horrors.",
       "champion": true,
       "level_up": {
         "counter": "horrors",
-        "at_least": 2,
+        "at_least": 1,
         "into": "beyond:pike_2"
       },
       "art": {
@@ -983,8 +983,8 @@
       "name": "Pike, Master of the Slab",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "beyond:salvage"
       ],
@@ -1064,12 +1064,12 @@
           ]
         }
       ],
-      "text": "When a unit dies, add a Spare Part. At 3 Spare Parts, spend them to summon a Patchwork Horror. Level up: you've stitched 5 Horrors.",
+      "text": "When a unit dies, add a Spare Part. At 3 Spare Parts, spend them to summon a Patchwork Horror. Level up: you've stitched 3 Horrors.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "horrors",
-        "at_least": 5,
+        "at_least": 3,
         "into": "beyond:pike_3"
       },
       "art": {
@@ -1085,8 +1085,8 @@
       "name": "Pike, Who Defied the Grave",
       "type": "unit",
       "cost": 2,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "keywords": [
         "beyond:salvage"
       ],

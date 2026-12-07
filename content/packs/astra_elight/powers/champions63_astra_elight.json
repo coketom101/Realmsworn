@@ -195,7 +195,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 1 pass toward my level-up. When you equip an ally, grant it +1|+0.",
+      "text": "Game Start: Add 1 pass toward my level-up. When you equip an ally, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -214,7 +214,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -250,7 +250,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +1|+1.",
+      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -268,8 +268,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -282,7 +282,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "When you equip an ally, grant it Reliquary.",
+      "text": "When you equip an ally, grant it Reliquary and grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -291,6 +291,13 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "astra_elight:reliquary",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]

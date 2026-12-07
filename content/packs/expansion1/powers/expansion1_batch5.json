@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Count 1 crossing toward my level-up. When a unit crosses over to you, grant your champions +1|+0.",
+      "text": "Game Start: Count 1 crossing toward my level-up. When a unit crosses over to you, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -24,7 +24,7 @@
           "effects": [
             {
               "op": "buff",
-              "target": "ally_champions",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
               "duration": "permanent"
@@ -62,7 +62,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Count 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your champions +1|+1.",
+      "text": "Game Start: Count 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -83,7 +83,7 @@
           "effects": [
             {
               "op": "buff",
-              "target": "ally_champions",
+              "target": "all_allies",
               "power": 1,
               "health": 1,
               "duration": "permanent"
@@ -98,8 +98,29 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Round Start: Enemies with Fickle are Vulnerable this round.",
+      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy_follower",
+              "keyword": "fickle",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -181,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Create a Silvered Footman in hand and count 1 shattered Reflection toward my level-up. When one of your Reflections shatters, grant your weakest ally +1|+1.",
+      "text": "Game Start: Create a Silvered Footman in hand and count 1 shattered Reflection toward my level-up. When one of your Reflections shatters, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -202,9 +223,9 @@
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
+              "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -240,7 +261,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Create a Silvered Footman in hand and count 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your weakest ally +2|+2.",
+      "text": "Game Start: Create a Silvered Footman in hand and count 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -261,9 +282,9 @@
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 2,
-              "health": 2,
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -276,11 +297,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Your \"when a Reflection shatters\" effects go off twice.",
+      "text": "Your Reflections are cast with 1 Power but still pay out in full. Your \"when a Reflection shatters\" effects go off twice.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "small_reflections",
+              "amount": 1
+            },
             {
               "op": "echo",
               "trigger": "reflection_shatters",
@@ -321,7 +347,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Round Start: Every ally casts its Reflection.",
+      "text": "Round Start: Every ally casts its Reflection. When one of your Reflections shatters, shuffle a Silvered Footman into your deck.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -329,6 +355,15 @@
             {
               "op": "reflect",
               "target": "all_allies"
+            }
+          ]
+        },
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:silvered_footman"
             }
           ]
         }

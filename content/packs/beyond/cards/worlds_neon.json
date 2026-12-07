@@ -316,8 +316,8 @@
    "name": "Juno Kessler",
    "type": "unit",
    "cost": 3,
-   "power": 3,
-   "health": 4,
+   "power": 4,
+   "health": 5,
    "keywords": [
     "beyond:backdoor",
     "elusive"
@@ -378,8 +378,8 @@
    "name": "Juno, Root Access",
    "type": "unit",
    "cost": 3,
-   "power": 5,
-   "health": 5,
+   "power": 6,
+   "health": 6,
    "keywords": [
     "beyond:backdoor",
     "elusive"
@@ -441,8 +441,8 @@
    "name": "Juno, Ghost in Every Machine",
    "type": "unit",
    "cost": 3,
-   "power": 6,
-   "health": 6,
+   "power": 7,
+   "health": 7,
    "keywords": [
     "beyond:backdoor",
     "elusive"
@@ -2467,7 +2467,7 @@
      ]
     }
    ],
-   "text": "When summoned: Summon a Scout Drone. Level up: you've summoned 6 Drones.",
+   "text": "When summoned: Summon a Scout Drone. Level up: you've summoned 4 Drones.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
@@ -2480,7 +2480,7 @@
    "champion": true,
    "level_up": {
     "counter": "drones",
-    "at_least": 6,
+    "at_least": 4,
     "into": "beyond:ozzie_2"
    }
   },
@@ -2521,7 +2521,7 @@
      ]
     }
    ],
-   "text": "Round Start: Summon a Scout Drone. Level up: you've summoned 15 Drones.",
+   "text": "Round Start: Summon a Scout Drone. Level up: you've summoned 8 Drones.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
@@ -2535,7 +2535,7 @@
    "champion": true,
    "level_up": {
     "counter": "drones",
-    "at_least": 15,
+    "at_least": 8,
     "into": "beyond:ozzie_3"
    }
   },

@@ -6,8 +6,8 @@
    "name": "Beacon Tech",
    "type": "unit",
    "cost": 2,
-   "power": 2,
-   "health": 3,
+   "power": 3,
+   "health": 4,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -63,8 +63,8 @@
    "name": "Spire Warden",
    "type": "unit",
    "cost": 4,
-   "power": 4,
-   "health": 5,
+   "power": 5,
+   "health": 6,
    "abilities": [
     {
      "trigger": "ally_countdown_completes",
@@ -935,8 +935,8 @@
    "name": "Vat Attendant",
    "type": "unit",
    "cost": 2,
-   "power": 2,
-   "health": 3,
+   "power": 3,
+   "health": 4,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -1001,8 +1001,8 @@
    "name": "Stable Clone",
    "type": "unit",
    "cost": 3,
-   "power": 4,
-   "health": 3,
+   "power": 5,
+   "health": 4,
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -1040,8 +1040,8 @@
    "name": "Vat Matron",
    "type": "unit",
    "cost": 5,
-   "power": 4,
-   "health": 6,
+   "power": 5,
+   "health": 7,
    "abilities": [
     {
      "trigger": "card_played",
@@ -1087,8 +1087,8 @@
    "name": "Field Xenologist",
    "type": "unit",
    "cost": 3,
-   "power": 2,
-   "health": 4,
+   "power": 3,
+   "health": 5,
    "keywords": [
     "beyond:study"
    ],
@@ -1134,8 +1134,8 @@
    "name": "Archive Curator",
    "type": "unit",
    "cost": 4,
-   "power": 3,
-   "health": 5,
+   "power": 4,
+   "health": 6,
    "abilities": [
     {
      "trigger": "round_start",
@@ -1799,8 +1799,8 @@
    "name": "Crane Student",
    "type": "unit",
    "cost": 2,
-   "power": 3,
-   "health": 2,
+   "power": 4,
+   "health": 3,
    "keywords": [
     "beyond:duel"
    ],
@@ -1842,8 +1842,8 @@
    "name": "Duel Master",
    "type": "unit",
    "cost": 4,
-   "power": 4,
-   "health": 5,
+   "power": 5,
+   "health": 6,
    "keywords": [
     "beyond:duel"
    ],
@@ -3236,8 +3236,8 @@
    "name": "Loop Student",
    "type": "unit",
    "cost": 2,
-   "power": 3,
-   "health": 2,
+   "power": 4,
+   "health": 3,
    "keywords": [
     "beyond:rewind"
    ],
@@ -3288,8 +3288,8 @@
    "name": "Tower Timekeeper",
    "type": "unit",
    "cost": 4,
-   "power": 3,
-   "health": 5,
+   "power": 4,
+   "health": 6,
    "keywords": [
     "beyond:rewind"
    ],
@@ -3755,8 +3755,8 @@
    "name": "Pawn Runner",
    "type": "unit",
    "cost": 1,
-   "power": 2,
-   "health": 1,
+   "power": 3,
+   "health": 2,
    "keywords": [
     "beyond:promote"
    ],
@@ -3806,8 +3806,8 @@
    "name": "Silver Lancer",
    "type": "unit",
    "cost": 3,
-   "power": 3,
-   "health": 3,
+   "power": 4,
+   "health": 4,
    "keywords": [
     "beyond:promote",
     "elusive"
@@ -4775,8 +4775,8 @@
    "name": "Poster Boy",
    "type": "unit",
    "cost": 1,
-   "power": 2,
-   "health": 1,
+   "power": 3,
+   "health": 2,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -4851,8 +4851,8 @@
    "name": "Bounty Tracker",
    "type": "unit",
    "cost": 3,
-   "power": 4,
-   "health": 3,
+   "power": 5,
+   "health": 4,
    "keywords": [
     "challenger"
    ],
@@ -6127,8 +6127,8 @@
    "name": "Spirit Medium",
    "type": "unit",
    "cost": 2,
-   "power": 2,
-   "health": 3,
+   "power": 3,
+   "health": 4,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -6202,8 +6202,8 @@
    "name": "Ghost Butler",
    "type": "unit",
    "cost": 3,
-   "power": 3,
-   "health": 4,
+   "power": 4,
+   "health": 5,
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -6269,8 +6269,8 @@
    "name": "Bone Collector",
    "type": "unit",
    "cost": 2,
-   "power": 2,
-   "health": 3,
+   "power": 3,
+   "health": 4,
    "keywords": [
     "beyond:salvage"
    ],
@@ -6334,8 +6334,8 @@
    "name": "Stitched Brute",
    "type": "unit",
    "cost": 4,
-   "power": 5,
-   "health": 5,
+   "power": 6,
+   "health": 6,
    "keywords": [
     "tough"
    ],
@@ -7309,8 +7309,8 @@
    "name": "Shabti Guard",
    "type": "unit",
    "cost": 2,
-   "power": 2,
-   "health": 3,
+   "power": 3,
+   "health": 4,
    "keywords": [
     "deathless"
    ],
@@ -7361,8 +7361,8 @@
    "name": "Royal Mummy Guard",
    "type": "unit",
    "cost": 4,
-   "power": 4,
-   "health": 4,
+   "power": 5,
+   "health": 5,
    "keywords": [
     "deathless"
    ],

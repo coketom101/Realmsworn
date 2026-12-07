@@ -224,8 +224,8 @@
       "name": "Garrow Thane",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "keywords": [],
       "abilities": [
         {
@@ -303,8 +303,8 @@
       "name": "Garrow, the Pass Unbroken",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 9,
+      "power": 8,
+      "health": 10,
       "keywords": [
         "tough",
         "overwhelm"

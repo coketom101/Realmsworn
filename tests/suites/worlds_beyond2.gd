@@ -123,7 +123,7 @@ func test_beyond2_promote_once_then_again():
 	var gm = game(d)
 	var pawn = put(gm, 0, "beyond:lance_runner")
 	fight(gm, pawn, null)
-	check(gm.power_of(pawn) == 4 and gm.health_of(pawn) == 4, "it promotes on the Nexus strike: %d|%d" % [gm.power_of(pawn), gm.health_of(pawn)])
+	check(gm.power_of(pawn) == 5 and gm.health_of(pawn) == 5, "it promotes on the Nexus strike: %d|%d" % [gm.power_of(pawn), gm.health_of(pawn)])
 	check(not gm.has_kw(pawn, "beyond:promote"), "and loses Promote")
 	check(gm.players[0]["counters"].get("promotions", 0) == 1, "promotion counted")
 	var rin = put(gm, 0, "beyond:rin")

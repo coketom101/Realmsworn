@@ -119,6 +119,16 @@
             ]
           },
           "text": "Your Ashen Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:high_roller",
+              "expansion1:high_roller"
+            ]
+          },
+          "text": "Add 2 High Rollers to the starting deck"
         }
       ],
       "homeland": "Knucklebone Crossing",

@@ -722,11 +722,11 @@
         "astra_elight:vow"
       ],
       "abilities": [],
-      "text": "Level up: you have kept your Vow 4 times.",
+      "text": "Level up: you have kept your Vow 3 times.",
       "champion": true,
       "level_up": {
         "counter": "vows_kept",
-        "at_least": 4,
+        "at_least": 3,
         "into": "astra_elight:mirabel_2"
       },
       "art": {
@@ -776,12 +776,12 @@
           ]
         }
       ],
-      "text": "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round and your hand costs 1 less. Level up: you have kept your Vow 12 times.",
+      "text": "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round and your hand costs 1 less. Level up: you have kept your Vow 8 times.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "vows_kept",
-        "at_least": 12,
+        "at_least": 8,
         "into": "astra_elight:mirabel_3"
       },
       "art": {
@@ -1554,11 +1554,11 @@
         "astra_elight:valor"
       ],
       "abilities": [],
-      "text": "Level up: you have attacked 3 times with your Nexus at half health or less.",
+      "text": "Level up: you have attacked 2 times with your Nexus at half health or less.",
       "champion": true,
       "level_up": {
         "counter": "valor",
-        "at_least": 3,
+        "at_least": 2,
         "into": "astra_elight:halvard_2"
       },
       "art": {
@@ -1620,12 +1620,12 @@
           ]
         }
       ],
-      "text": "When another ally attacks while your Nexus is at half health or less, grant it +1|+0 and Lifesteal this round. Level up: 8 attacks at half health or less.",
+      "text": "When another ally attacks while your Nexus is at half health or less, grant it +1|+0 and Lifesteal this round. Level up: 5 attacks at half health or less.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "valor",
-        "at_least": 8,
+        "at_least": 5,
         "into": "astra_elight:halvard_3"
       },
       "art": {

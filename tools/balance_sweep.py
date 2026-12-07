@@ -2,7 +2,8 @@
 
 python tools/balance_sweep.py <adventure_id> [runs] [jobs=4] [dump=<file.json>] [any simulate_adventure.gd args ...]
 
-dump= writes each champion's wins and runs as JSON (for comparing groups of champions).
+dump= writes each champion's wins and runs as JSON (for comparing groups of champions); add "forms" to also dump
+how often each champion levelled up (battles with a first level-up, battles played, battles with a second).
 
 Prints won/played over all champions, the champions that lost most, and the "rounds" lines summed over every part
 (battles won, average round, share of battles over by round 3 and lasting 8+ rounds). Each part gets its own
@@ -20,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GODOT = os.environ.get("GODOT", "godot")
 CHAMP = re.compile(r"^(\S+:\S+).*: won (\d+)/(\d+)")
 DECKED = re.compile(r"^battles lost (\d+), by running out of cards (\d+)")
+FORMS = re.compile(r"^\s+(\S+:\S+) level-ups: first in (\d+) of (\d+) battles, second in (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
@@ -50,6 +52,7 @@ def main():
         outs = list(pool.map(lambda p: run_part(adv, runs, extra, p, jobs), range(1, jobs + 1)))
     won = played = 0
     champs = []
+    forms = {}
     rounds = {}
     lost = decked = 0
     for out in outs:
@@ -58,6 +61,9 @@ def main():
             if m:
                 lost += int(m.group(1))
                 decked += int(m.group(2))
+            m = FORMS.match(line)
+            if m:
+                forms[m.group(1)] = [int(m.group(2)), int(m.group(3)), int(m.group(4))]
             m = CHAMP.match(line)
             if m:
                 champs.append((int(m.group(2)), int(m.group(3)), m.group(1)))
@@ -84,7 +90,8 @@ def main():
     champs.sort()
     if dump:
         with open(dump, "w", encoding="utf-8") as f:
-            json.dump({c[2]: [c[0], c[1]] for c in champs}, f, indent=1, sort_keys=True)
+            # [wins, runs] plus, with the "forms" argument, [battles with a first level-up, battles, with a second]
+            json.dump({c[2]: [c[0], c[1]] + forms.get(c[2], []) for c in champs}, f, indent=1, sort_keys=True)
     weakest = [c for c in champs if c[0] < c[1]][:8]
     if weakest:
         print("  most losses: " + ", ".join("%s %d/%d" % (c[2].split(":")[1], c[0], c[1]) for c in weakest))

@@ -244,8 +244,8 @@
       "name": "Ixa Thrumm",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "beyond:signal"
       ],
@@ -287,11 +287,11 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Signal Spire, advance your landmarks 1. Round Start: Advance your landmarks 1. When your countdown ends, I get +2|+2. Level up: 2 countdowns end.",
+      "text": "When summoned: Create a Signal Spire, advance your landmarks 1. Round Start: Advance your landmarks 1. When your countdown ends, I get +2|+2. Level up: 1 countdowns end.",
       "champion": true,
       "level_up": {
         "counter": "countdowns_completed",
-        "at_least": 2,
+        "at_least": 1,
         "into": "beyond:ixa_2"
       },
       "art": {
@@ -308,8 +308,8 @@
       "name": "Ixa, Voice of the Ark",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "keywords": [
         "beyond:signal"
       ],
@@ -337,12 +337,12 @@
           ]
         }
       ],
-      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +1|+1. Level up: 5 allied countdowns end.",
+      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +1|+1. Level up: 3 allied countdowns end.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "countdowns_completed",
-        "at_least": 5,
+        "at_least": 3,
         "into": "beyond:ixa_3"
       },
       "art": {
@@ -359,8 +359,8 @@
       "name": "Ixa, the Ark Made Flesh",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "keywords": [
         "beyond:signal"
       ],
@@ -3693,11 +3693,11 @@
           ]
         }
       ],
-      "text": "Gain 1 Light when summoned, per spell, ally death and first summon each round. Round Start: Spend 2 Light to become an 8|8 giant until Round End. Level up: grow twice.",
+      "text": "Gain 1 Light when summoned, per spell, ally death and first summon each round. Round Start: Spend 2 Light to become an 8|8 giant until Round End. Level up: grow once.",
       "champion": true,
       "level_up": {
         "counter": "giant_forms",
-        "at_least": 2,
+        "at_least": 1,
         "into": "beyond:kaiden_2"
       },
       "art": {
@@ -3777,12 +3777,12 @@
           ]
         }
       ],
-      "text": "Gain 1 Light per spell, ally death and first summon each round. Round Start: Spend 2 Light to become a 10|10 giant until Round End. Level up: grow 4 times.",
+      "text": "Gain 1 Light per spell, ally death and first summon each round. Round Start: Spend 2 Light to become a 10|10 giant until Round End. Level up: grow 3 times.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "giant_forms",
-        "at_least": 4,
+        "at_least": 3,
         "into": "beyond:kaiden_3"
       },
       "art": {

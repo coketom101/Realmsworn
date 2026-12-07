@@ -1306,60 +1306,7 @@
       "name": "Kessa-9",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
-      "keywords": [
-        "beyond:clone"
-      ],
-      "abilities": [
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "summon_copy",
-              "ephemeral": true
-            },
-            {
-              "op": "add_counter",
-              "counter": "clones",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_type",
-              "card_type": "unit"
-            },
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_card_is_champion"
-              }
-            }
-          ]
-        }
-      ],
-      "text": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
-      "champion": true,
-      "level_up": {
-        "counter": "clones",
-        "at_least": 4,
-        "into": "beyond:kessa_2"
-      },
-      "art": {
-        "motif": "gear",
-        "hue": 190
-      },
-      "subtypes": [
-        "alien"
-      ]
-    },
-    {
-      "id": "beyond:kessa_2",
-      "name": "Kessa-9, Mother of Multitudes",
-      "type": "unit",
-      "cost": 3,
-      "power": 5,
+      "power": 4,
       "health": 5,
       "keywords": [
         "beyond:clone"
@@ -1392,12 +1339,65 @@
           ]
         }
       ],
-      "text": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 12 clones.",
+      "text": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 3 clones.",
+      "champion": true,
+      "level_up": {
+        "counter": "clones",
+        "at_least": 3,
+        "into": "beyond:kessa_2"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      },
+      "subtypes": [
+        "alien"
+      ]
+    },
+    {
+      "id": "beyond:kessa_2",
+      "name": "Kessa-9, Mother of Multitudes",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:clone"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "clones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When you play a follower, summon an Ephemeral clone of it. Level up: you've made 8 clones.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "clones",
-        "at_least": 12,
+        "at_least": 8,
         "into": "beyond:kessa_3"
       },
       "art": {
@@ -1413,8 +1413,8 @@
       "name": "Kessa-9, the Thousandth",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [
         "beyond:clone"
       ],

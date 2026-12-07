@@ -237,6 +237,16 @@
             ]
           },
           "text": "Your Shabti Servants start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "beyond:royal_guard_mummy",
+              "beyond:royal_guard_mummy"
+            ]
+          },
+          "text": "Add 2 Royal Guard Mummies to the starting deck"
         }
       ],
       "synergies": [

@@ -364,6 +364,16 @@
             ]
           },
           "text": "Your Brothers of the Gate start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:gatekeeper_monk",
+              "expansion1:gatekeeper_monk"
+            ]
+          },
+          "text": "Add 2 Gatekeeper Monks to the starting deck"
         }
       ],
       "synergies": [

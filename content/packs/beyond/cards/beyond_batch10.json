@@ -564,8 +564,8 @@
       "name": "Déjà-Vu Girl",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "beyond:rewind"
       ],
@@ -826,8 +826,8 @@
       "name": "Tokiko Minase",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "beyond:rewind"
       ],
@@ -875,11 +875,11 @@
           ]
         }
       ],
-      "text": "When an ally Rewinds, grant your strongest ally +1|+1. Level up: you've Rewound 3 times.",
+      "text": "When an ally Rewinds, grant your strongest ally +1|+1. Level up: you've Rewound 2 times.",
       "champion": true,
       "level_up": {
         "counter": "rewinds",
-        "at_least": 3,
+        "at_least": 2,
         "into": "beyond:tokiko_2"
       },
       "art": {
@@ -895,8 +895,8 @@
       "name": "Tokiko, Twice-Lived",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "beyond:rewind"
       ],
@@ -944,12 +944,12 @@
           ]
         }
       ],
-      "text": "When a Rewind ally dies, grant your allies +1|+0. Level up: you've Rewound 6 times.",
+      "text": "When a Rewind ally dies, grant your allies +1|+0. Level up: you've Rewound 4 times.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "rewinds",
-        "at_least": 6,
+        "at_least": 4,
         "into": "beyond:tokiko_3"
       },
       "art": {
@@ -965,8 +965,8 @@
       "name": "Tokiko, Mistress of the Hour",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [
         "beyond:rewind"
       ],

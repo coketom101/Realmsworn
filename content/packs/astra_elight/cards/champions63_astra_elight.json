@@ -6,8 +6,8 @@
       "name": "Saint Odile",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "astra_elight:bellsong"
@@ -25,10 +25,10 @@
           ]
         }
       ],
-      "text": "When summoned: Grant your other allies Hallowed. Level up: The bell has tolled 3 times.",
+      "text": "When summoned: Grant your other allies Hallowed. Level up: The bell has tolled 2 times.",
       "level_up": {
         "counter": "tolls",
-        "at_least": 3,
+        "at_least": 2,
         "into": "astra_elight:odile_2"
       },
       "subtypes": [
@@ -44,8 +44,8 @@
       "name": "Odile, Voice of the Bell",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -71,10 +71,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest ally Hallowed and +1|+1. Level up: The bell has tolled 8 times.",
+      "text": "Round Start: Grant your weakest ally Hallowed and +1|+1. Level up: The bell has tolled 5 times.",
       "level_up": {
         "counter": "tolls",
-        "at_least": 8,
+        "at_least": 5,
         "into": "astra_elight:odile_3"
       },
       "subtypes": [
@@ -90,8 +90,8 @@
       "name": "Odile, the Dawn Bell",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -147,8 +147,8 @@
       "name": "Bell Novice",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "hallowed"
       ],
@@ -166,8 +166,8 @@
       "name": "Vigil Templar",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "hallowed"
       ],
@@ -229,8 +229,8 @@
       "name": "Knight of the Knell",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "hallowed",
         "tough"
@@ -320,8 +320,8 @@
       "name": "Bell-Choir Martyr",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "hallowed",
         "last_breath"
@@ -381,8 +381,8 @@
       "name": "Candle Bearer",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "hallowed"
       ],
@@ -667,8 +667,8 @@
       "name": "Brother Benedikt",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "astra_elight:reliquary"
@@ -684,10 +684,10 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Lightforged Mace in hand. Level up: Equipment has passed on 3 times.",
+      "text": "When summoned: Create a Lightforged Mace in hand. Level up: Equipment has passed on 2 times.",
       "level_up": {
         "counter": "equipment_passed",
-        "at_least": 3,
+        "at_least": 2,
         "into": "astra_elight:benedikt_2"
       },
       "subtypes": [
@@ -703,8 +703,8 @@
       "name": "Benedikt, Keeper of Relics",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -730,10 +730,10 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant it Reliquary and +1|+0. Level up: Equipment has passed on 7 times.",
+      "text": "When you equip an ally, grant it Reliquary and +1|+0. Level up: Equipment has passed on 4 times.",
       "level_up": {
         "counter": "equipment_passed",
-        "at_least": 7,
+        "at_least": 4,
         "into": "astra_elight:benedikt_3"
       },
       "subtypes": [
@@ -749,8 +749,8 @@
       "name": "Benedikt, Abbot of the Lightforge",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -848,8 +848,8 @@
       "name": "Forge Novice",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "astra_elight:reliquary"
       ],
@@ -879,8 +879,8 @@
       "name": "Lightforge Templar",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "astra_elight:reliquary"
       ],
@@ -1002,8 +1002,8 @@
       "name": "Abbey Squire",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "astra_elight:reliquary"
       ],
@@ -1310,8 +1310,8 @@
       "name": "Lady Ysmeine",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "keywords": [
         "astra_elight:hymn"
@@ -1446,8 +1446,8 @@
       "name": "Ysmeine, Voice of the Choir",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1491,8 +1491,8 @@
       "name": "Ysmeine, the Last Chorus",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1764,8 +1764,8 @@
       "name": "Choir Novice",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -1885,8 +1885,8 @@
       "name": "Cantor of the Order",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -2018,8 +2018,8 @@
       "name": "Chorister Knight",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 4,
+      "power": 6,
+      "health": 5,
       "keywords": [
         "astra_elight:hymn"
       ],
@@ -2273,8 +2273,8 @@
       "name": "Organ Master",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 5,
+      "power": 7,
+      "health": 6,
       "keywords": [
         "astra_elight:hymn"
       ],

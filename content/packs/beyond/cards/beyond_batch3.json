@@ -503,8 +503,8 @@
       "name": "Ada Vance",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "challenger"
       ],
@@ -569,8 +569,8 @@
       "name": "Ada, Law of the Plains",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "keywords": [
         "challenger"
       ],
@@ -636,8 +636,8 @@
       "name": "Ada, the Last Marshal",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 8,
+      "power": 8,
+      "health": 9,
       "keywords": [
         "challenger",
         "tough"

@@ -159,13 +159,13 @@
         "image": "images/rev_disciple.webp"
       },
       "cost": 1,
-      "health": 3,
+      "health": 4,
       "id": "astra_rev:rev_disciple",
       "keywords": [
         "astra_rev:rev_meditation"
       ],
       "name": "Disciple of Eternity",
-      "power": 1,
+      "power": 2,
       "rarity": "rare",
       "text": "When summoned: Awakening 2.",
       "type": "unit",
@@ -439,13 +439,13 @@
         "image": "images/rev_keeper.webp"
       },
       "cost": 3,
-      "health": 5,
+      "health": 6,
       "id": "astra_rev:rev_keeper",
       "keywords": [
         "astra_rev:rev_meditation"
       ],
       "name": "Keeper of Time",
-      "power": 2,
+      "power": 3,
       "rarity": "rare",
       "text": "When summoned: Draw 1. Round Start: Gain 1 spell mana.",
       "type": "unit",
@@ -503,13 +503,13 @@
         "image": "images/rev_prophet.webp"
       },
       "cost": 3,
-      "health": 5,
+      "health": 6,
       "id": "astra_rev:rev_prophet",
       "keywords": [
         "astra_rev:rev_preservation"
       ],
       "name": "Prophet of Revelation",
-      "power": 3,
+      "power": 4,
       "rarity": "rare",
       "text": "When summoned: Awakening 5, then draw an Eternus from your deck.",
       "type": "unit",

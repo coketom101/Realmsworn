@@ -13,5 +13,6 @@ python3 tools/signature_relics.py
 python3 tools/champion_marks.py > /dev/null
 python3 tools/uncap_pass.py
 python3 tools/card_wording.py --fix > /dev/null
+python3 tools/champion_buffs.py
 python3 tools/star_rewrite.py
 python3 tools/sfx/sound_map.py

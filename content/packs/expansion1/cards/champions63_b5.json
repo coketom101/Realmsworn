@@ -1300,8 +1300,8 @@
       "name": "Brother Teodric",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:rebuke"
@@ -1313,14 +1313,14 @@
             {
               "op": "buff",
               "target": "self",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +0|+1. Level up: Rebuke 4 times.",
+      "text": "When you cast a spell: Grant me +1|+1. Level up: Rebuke 4 times.",
       "level_up": {
         "counter": "rebukes",
         "at_least": 4,
@@ -1340,8 +1340,8 @@
       "name": "Teodric, Silver Hand",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1382,8 +1382,8 @@
       "name": "Teodric, the Mirror Gate",
       "type": "unit",
       "cost": 5,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1439,8 +1439,8 @@
       "name": "Mirror Novice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "expansion1:rebuke"
       ],
@@ -1459,8 +1459,8 @@
       "name": "Gatekeeper Monk",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 5,
+      "power": 3,
+      "health": 6,
       "keywords": [
         "expansion1:rebuke",
         "tough"
@@ -1564,8 +1564,8 @@
       "name": "Brother of the Gate",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1686,8 +1686,8 @@
       "name": "Silver Acolyte",
       "type": "unit",
       "cost": 2,
-      "power": 1,
-      "health": 4,
+      "power": 2,
+      "health": 5,
       "keywords": [
         "expansion1:rebuke"
       ],

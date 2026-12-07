@@ -144,8 +144,8 @@
       "name": "High Roller",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -191,8 +191,8 @@
       "name": "Wynn Ashgrave",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -280,8 +280,8 @@
       "name": "Wynn, the House Always Wins",
       "type": "unit",
       "cost": 2,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [],
       "abilities": [
         {

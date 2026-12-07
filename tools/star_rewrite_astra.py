@@ -236,12 +236,12 @@ CHAMPIONS = [
     }),
     # ================================================================ The Final Revelation
     Champ(R + "champ_rev_eternus", ("Seal of Ending", 1, 1, ["lifesteal"]), short="Eternus", sub="herald", stars={
-        1: S("Revelation Dawns", "Game Start: Awakening 6. Round Start: Awakening 1.",
-             GS(awaken(6)), RS(awaken(1))),
+        1: S("Revelation Dawns", "Game Start: Awakening 6. Round Start: Awakening 2.",
+             GS(awaken(6)), RS(awaken(2))),
         2: S("Ancient Prayer", "Game Start: Gain 1 mana gem and create an Ancient Prayer in hand.",
              GS(gem(), create(R + "rev_prayer"))),
-        3: S("Revelation Dawns III", "Game Start: Awakening 12. Round Start: Awakening 2.",
-             GS(awaken(12)), RS(awaken(2))),
+        3: S("Revelation Dawns III", "Game Start: Awakening 12. Round Start: Awakening 4.",
+             GS(awaken(12)), RS(awaken(4))),
         4: S("The Faithful Fall", "When an ally dies, Awakening 2.",
              A("ally_dies", awaken(2))),
         5: S("Heralds of the End", "When you summon a Herald ally, Awakening 2.",

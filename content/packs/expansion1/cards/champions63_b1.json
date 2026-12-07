@@ -1826,8 +1826,8 @@
       "name": "Marshal Ottavia",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 5,
+      "power": 3,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:flank"
@@ -1871,8 +1871,8 @@
       "name": "Ottavia, Mistress of the Line",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 6,
+      "power": 4,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1929,8 +1929,8 @@
       "name": "Ottavia, the Unbroken Line",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 8,
+      "power": 6,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1989,8 +1989,8 @@
       "name": "Line Recruit",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "expansion1:flank"
       ],
@@ -2009,8 +2009,8 @@
       "name": "Shieldwall Veteran",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:flank",
         "tough"
@@ -2030,8 +2030,8 @@
       "name": "Eagle Standard-Bearer",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "keywords": [
         "expansion1:flank"
       ],
@@ -2065,8 +2065,8 @@
       "name": "Phalanx Captain",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "expansion1:flank"
       ],
@@ -2100,8 +2100,8 @@
       "name": "Anchor of the Line",
       "type": "unit",
       "cost": 5,
-      "power": 3,
-      "health": 7,
+      "power": 4,
+      "health": 8,
       "keywords": [
         "expansion1:flank",
         "formidable"
@@ -2242,8 +2242,8 @@
       "name": "Legion Drummer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "round_start",
@@ -2422,10 +2422,10 @@
           ]
         }
       ],
-      "text": "When you play an Iron Dominion card, grant me +1|+0. Round Start: Allegiance grants all allies +1|+0 this round. Level up: Play 8 Iron Dominion cards.",
+      "text": "When you play an Iron Dominion card, grant me +1|+0. Round Start: Allegiance grants all allies +1|+0 this round. Level up: Play 5 Iron Dominion cards.",
       "level_up": {
         "counter": "played_iron_dominion",
-        "at_least": 8,
+        "at_least": 5,
         "into": "expansion1:aldric_2"
       },
       "subtypes": [
@@ -2491,10 +2491,10 @@
           ]
         }
       ],
-      "text": "When you play an Iron Dominion card, grant all allies +1|+0 this round. Round Start: Allegiance grants all allies +1|+1 this round. Level up: Play 20 Iron Dominion cards.",
+      "text": "When you play an Iron Dominion card, grant all allies +1|+0 this round. Round Start: Allegiance grants all allies +1|+1 this round. Level up: Play 13 Iron Dominion cards.",
       "level_up": {
         "counter": "played_iron_dominion",
-        "at_least": 20,
+        "at_least": 13,
         "into": "expansion1:aldric_3"
       },
       "subtypes": [
@@ -4004,8 +4004,8 @@
       "name": "Sergeant Hask",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "champion": true,
       "keywords": [
         "expansion1:drill"
@@ -4024,10 +4024,10 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: 3 Drills.",
+      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: 2 Drills.",
       "level_up": {
         "counter": "drills",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:hask_2"
       },
       "subtypes": [
@@ -4044,8 +4044,8 @@
       "name": "Hask, Master of the Yard",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -4074,10 +4074,10 @@
           ]
         }
       ],
-      "text": "When I attack: Grant attackers +1|+1 this round. Round Start: Summon a Yard Recruit. Level up: 8 Drills.",
+      "text": "When I attack: Grant attackers +1|+1 this round. Round Start: Summon a Yard Recruit. Level up: 5 Drills.",
       "level_up": {
         "counter": "drills",
-        "at_least": 8,
+        "at_least": 5,
         "into": "expansion1:hask_3"
       },
       "subtypes": [
@@ -4094,8 +4094,8 @@
       "name": "Hask, the Endless March",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -4161,8 +4161,8 @@
       "name": "Drill Cadet",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 3,
+      "health": 2,
       "keywords": [
         "expansion1:drill"
       ],
@@ -4181,8 +4181,8 @@
       "name": "Double-Time Runner",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "expansion1:drill",
         "quick_attack"
@@ -4202,8 +4202,8 @@
       "name": "Squad Leader",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "expansion1:drill"
       ],
@@ -4234,8 +4234,8 @@
       "name": "Shock Trooper",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "expansion1:drill",
         "overwhelm"
@@ -4385,8 +4385,8 @@
       "name": "Yard Drummer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "ally_attacks",

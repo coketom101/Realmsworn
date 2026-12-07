@@ -1,0 +1,158 @@
+"""Champion buffs (2026-12-07, Thomas: "have a look at all champions and see where they can be buffed").
+
+Every champion played whole adventures in tools/balance_sweep.py (Nightmare Ashen Road at max stars, Ashen Road at
+level 1). The champions far below the roster were buffed here, and so were the ones that rarely reach their second
+level-up. Buffs only: nothing gets weaker (Thomas's standing rule). Report: docs/balance/champion_buffs_2026-12-07.md.
+
+Cards (every champion form, champion spells, starting-deck cards), champion entries (level rewards) and decks are
+edited in place by id, in whichever content file holds them, keeping each file's layout. Star powers are not changed here: tools/star_rewrite.py owns them, so star buffs are in
+its design modules (tools/star_rewrite_<pack>.py, tools/champions63/*.py, tools/worlds2/*.py).
+
+Each patch names a value before and after the buff. A card that still has the old value gets the new one; a card that
+has neither means someone changed it since, and the script stops so the buff can be looked at again.
+
+Re-run it after any script that rewrites champion cards (tools/champions63/build.py via run_chain.sh,
+tools/worlds2_build.py, beyond_batchN.py, expansion1_batchN.py, roster_batchN.py, level3_forms.py, astralab_court.py,
+import_astralab.gd + balance_astralab.py) and after tools/card_wording.py --fix.
+    python tools/champion_buffs.py           apply
+    python tools/champion_buffs.py --check   exit 1 if any buff is missing (tests run it)
+    python tools/champion_buffs.py --list    print every patch
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+from champion_buffs_list import PATCHES  # noqa: E402  (the buffs; this file is the machinery)
+
+
+# ------------------------------------------------------------------------------------------------------- machinery
+KINDS = ("cards", "champions", "decks")
+
+
+def content_files():
+    out = []
+    for kind in KINDS:
+        for pat in ("content/**/%s.json" % kind, "content/**/%s/*.json" % kind):
+            out += glob.glob(os.path.join(ROOT, pat), recursive=True)
+    return sorted(set(out))
+
+
+def _walk(card, path):
+    """Returns (container, key) for a dotted path; numbers index lists."""
+    parts = path.split(".")
+    cur = card
+    for p in parts[:-1]:
+        cur = cur[int(p)] if isinstance(cur, list) else cur.setdefault(p, {})
+    last = parts[-1]
+    return cur, (int(last) if isinstance(cur, list) else last)
+
+
+LEVEL_RE = re.compile(r"(Level up:[^.]*?)\b(\d+)\b")
+
+
+def _level_text(t, n):
+    m = LEVEL_RE.search(t)
+    return int(m.group(2)) == n if m else False
+
+
+def state(card, path, before, after):
+    """'done', 'todo' or 'drift'."""
+    if path == "text":
+        t = card.get("text", "")
+        if after in t and before not in t:
+            return "done"
+        return "todo" if before in t else "drift"
+    if path == "level_text":
+        t = card.get("text", "")
+        return "done" if _level_text(t, after) else ("todo" if _level_text(t, before) else "drift")
+    if path.endswith(".+"):
+        try:
+            box, key = _walk(card, path[:-2])
+        except (IndexError, KeyError, ValueError):
+            return "drift"
+        return "done" if after in box.get(key, []) else "todo"
+    try:
+        box, key = _walk(card, path)
+        cur = box[key]
+    except (IndexError, KeyError, ValueError, TypeError):
+        return "drift"
+    return "done" if cur == after else ("todo" if cur == before else "drift")
+
+
+def apply_one(card, path, before, after):
+    if path == "text":
+        card["text"] = card["text"].replace(before, after)
+    elif path == "level_text":
+        card["text"] = LEVEL_RE.sub(lambda m: m.group(1) + str(after), card["text"], count=1)
+    elif path.endswith(".+"):
+        box, key = _walk(card, path[:-2])
+        box.setdefault(key, []).append(after)
+    else:
+        box, key = _walk(card, path)
+        box[key] = after
+
+
+def run(write):
+    by_id = {}
+    for cid, path, before, after in PATCHES:
+        by_id.setdefault(cid, []).append((path, before, after))
+    found, todo, drift = set(), [], []
+    for f in content_files():
+        raw = open(f, encoding="utf-8").read()
+        data = json.loads(raw)
+        style = layout_of(raw, data)
+        changed = False
+        for card in [e for kind in KINDS for e in data.get(kind, [])]:
+            for path, before, after in by_id.get(card.get("id"), []):
+                found.add(card["id"])
+                s = state(card, path, before, after)
+                if s == "drift":
+                    drift.append("%s %s: expected %r or %r" % (card["id"], path, before, after))
+                elif s == "todo":
+                    todo.append("%s %s" % (card["id"], path))
+                    if write:
+                        apply_one(card, path, before, after)
+                        changed = True
+        if changed:
+            with open(f, "w", encoding="utf-8", newline="\n") as out:
+                out.write(json.dumps(data, **style) + ("\n" if raw.endswith("\n") else ""))
+    missing = sorted(set(by_id) - found)
+    return todo, drift, missing
+
+
+def layout_of(raw, data):
+    """The json.dumps settings that give back this file's own text, so a patched file only shows its real changes."""
+    text = raw.rstrip("\n")
+    for indent in (1, 2, "\t", 4, None):
+        for ascii_only in (False, True):
+            style = {"indent": indent, "ensure_ascii": ascii_only}
+            if json.dumps(data, **style) == text:
+                return style
+    return {"indent": 1 if "\n \"" in raw else 2, "ensure_ascii": False}
+
+
+def main():
+    if "--list" in sys.argv:
+        for p in PATCHES:
+            print("%-40s %-28s %r -> %r" % p)
+        return 0
+    check = "--check" in sys.argv
+    todo, drift, missing = run(not check)
+    for m in missing:
+        print("unknown card: " + m)
+    for d in drift:
+        print("changed since the buff: " + d)
+    if check:
+        for t in todo:
+            print("not buffed yet: " + t)
+        return 1 if todo or drift or missing else 0
+    print("%d patches, %d applied now, %d drifted, %d unknown cards" % (len(PATCHES), len(todo), len(drift), len(missing)))
+    return 1 if drift or missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

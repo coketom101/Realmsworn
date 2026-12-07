@@ -6,7 +6,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Awakening 6. Round Start: Awakening 1.",
+      "text": "Game Start: Awakening 6. Round Start: Awakening 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -28,7 +28,7 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -63,7 +63,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Awakening 12. Round Start: Awakening 2.",
+      "text": "Game Start: Awakening 12. Round Start: Awakening 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -85,7 +85,7 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 2
+              "amount": 4
             }
           ]
         }

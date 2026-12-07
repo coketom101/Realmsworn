@@ -1,0 +1,1230 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "hellbreak:const_vaultmaw",
+      "name": "The Debt Emperor Path",
+      "champion": "hellbreak:champ_vaultmaw",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: First Entry",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_vaultmaw_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Fine Margins",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_vaultmaw_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Standing Order",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_vaultmaw_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Everyone Pays",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:vaultmaw",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_vaultmaw_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Golden Handshake",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_vaultmaw_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:vaultmaw",
+                "item": "hellbreak:sig_vaultmaw"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Debt Emperor",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_vaultmaw_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:call_in_the_debt",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_death",
+                "item": "base:bonus_item_death_unit"
+              },
+              {
+                "bucket": "base:syn_death",
+                "item": "base:bonus_item_death_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_removal"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:vaultmaw",
+                "item": "base:bonus_legend_control"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_cressida",
+      "name": "Director of Bloodwork Path",
+      "champion": "hellbreak:champ_cressida",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Consent Form",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_cressida_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Cold Storage",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_cressida_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Mass Trial",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_cressida_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Controlled Dose",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:cressida",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_cressida_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Clinical Precision",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_cressida_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:cressida",
+                "item": "hellbreak:sig_cressida"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Perfect Specimen",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_cressida_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:overdose",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_healing",
+                "item": "base:bonus_item_healing_unit"
+              },
+              {
+                "bucket": "base:syn_healing",
+                "item": "base:bonus_item_healing_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_empower"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_combo"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:cressida",
+                "item": "base:bonus_legend_combo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_harrow",
+      "name": "The Hunter Who Turned Path",
+      "champion": "hellbreak:champ_harrow",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Old Habits",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_harrow_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Hunting Season",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_harrow_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Forty Years",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_harrow_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: No Escape",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:harrow",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_harrow_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Stag Run",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_harrow_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:harrow",
+                "item": "hellbreak:sig_harrow"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Wild Hunt Rides",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_harrow_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:call_the_hunt",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_assault"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:harrow",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_velvetine",
+      "name": "Queen of the Red Smoke Path",
+      "champion": "hellbreak:champ_velvetine",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Opening Number",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_velvetine_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: VIP Table",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_velvetine_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Packed Dance Floor",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_velvetine_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Nobody Leaves Early",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:velvetine",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_velvetine_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Velvet Touch",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_velvetine_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:velvetine",
+                "item": "hellbreak:sig_velvetine"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Song Never Ends",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_velvetine_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:velvet_kiss",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_swarm",
+                "item": "base:bonus_item_swarm_unit"
+              },
+              {
+                "bucket": "base:syn_swarm",
+                "item": "base:bonus_item_swarm_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_thievery"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:velvetine",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:const_gorrow",
+      "name": "The Last Train Path",
+      "champion": "hellbreak:champ_gorrow",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: First Stop",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_gorrow_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Timetable",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "hellbreak:star_gorrow_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Express Service",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_gorrow_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: All Aboard",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:gorrow",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "hellbreak:star_gorrow_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Through Train",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_gorrow_5"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:gorrow",
+                "item": "hellbreak:sig_gorrow"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: End of the Line",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "hellbreak:star_gorrow_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "hellbreak:mind_the_gap",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "shop_discount": 25
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_swarm",
+                "item": "base:bonus_item_swarm_unit"
+              },
+              {
+                "bucket": "base:syn_swarm",
+                "item": "base:bonus_item_swarm_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_giants"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_ramp"
+            ],
+            "items": [
+              {
+                "card": "hellbreak:gorrow",
+                "item": "base:bonus_legend_ramp"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -101,6 +101,10 @@
    "icon": "hollow_carnival",
    "colour": "#c060e0"
   },
+  "The Hellbreak": {
+   "icon": "hellbreak",
+   "colour": "#a040ff"
+  },
   "Neon Verge": {
    "icon": "neon_verge",
    "colour": "#30e8ff"

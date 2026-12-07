@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "hellbreak:relic_lucky_bottle_cap",
+      "name": "Lucky Bottle Cap",
+      "rarity": "epic",
+      "text": "Sol only. When an ally kills a unit, if you have no Arm in hand, Conjure a Hellforged Arm.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "equipment",
+              "subtype": "arm"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "arm",
+                "in": "hand"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_sol"
+    },
+    {
+      "id": "hellbreak:relic_silver_hourglass",
+      "name": "Silver Hourglass",
+      "rarity": "epic",
+      "text": "Ambrose only. When you Foresee for the first time each round, gain 1 Hour.",
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hour",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_ambrose"
+    },
+    {
+      "id": "hellbreak:relic_grease_stained_toolbelt",
+      "name": "Grease-Stained Toolbelt",
+      "rarity": "epic",
+      "text": "Teo only. When you swap equipment, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "equip_swaps"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "hellbreak:champ_teo"
+    },
+    {
+      "id": "hellbreak:relic_cast_iron_bullet_mould",
+      "name": "Cast-Iron Bullet Mould",
+      "rarity": "epic",
+      "text": "Bridget only. When you equip a gun, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gun"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_bridget"
+    },
+    {
+      "id": "hellbreak:relic_copper_lightning_rod",
+      "name": "Copper Lightning Rod",
+      "rarity": "epic",
+      "text": "Rhea only. When an ally throws, deal 1 to the weakest enemy and Pin it.",
+      "abilities": [
+        {
+          "trigger": "ally_throws",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:pinned",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_rhea"
+    }
+  ]
+}

@@ -1415,6 +1415,37 @@ func _score_op(c, p, e, target, depth, source):
 				if c.health_of(xu) <= _amount(c, p, e, target):
 					ex += _value(c, xu)
 			return ex
+		"throw_equipment":
+			# Hellbreak: the thrower's equipment hits for its Power (+bonus) and usually leaves it for the round.
+			var tctx = {"player": p, "source": source, "event_unit": source, "target": target}
+			var tv = 0.0
+			for th in Effects.targets(c, e.get("thrower", "self"), tctx):
+				var tu = c.find_unit(th) if typeof(th) == TYPE_INT else null
+				if tu == null or tu["equip"] == "":
+					continue
+				var hit = c.equip_bonus(tu, "power") + _amount(c, p, e, target, "bonus")
+				for t in Effects.targets(c, e.get("target", "strongest_enemy"), tctx):
+					var hu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+					if hu == null or hu["owner"] == p:
+						continue
+					tv += _damage_delta(c, p, hu, hit, e.get("target", "") == "chosen2" or e.get("target", "") == "chosen")
+					for sub in e.get("then", []):
+						tv += 0.6 * _score_effect(c, p, sub, hu["uid"], depth + 1, source)
+				if not e.get("keep", false):
+					tv -= 0.3 * _equip_worth(c.card(tu["equip"]))
+			return tv if tv != 0.0 else -1.0
+		"equip_from_hand":
+			# Hot Swap: a free equipment play from hand (its on_equip effects fire again).
+			var best = -1.0
+			for t in Effects.targets(c, e.get("target", "self"), {"player": p, "source": source, "event_unit": source, "target": target}):
+				var eu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+				if eu == null or eu["owner"] != p:
+					continue
+				var at = c.pick_hand_equipment(p, e.get("pick", "costliest"), e.get("subtype", ""), eu["equip"])
+				if at >= 0:
+					var info = c.card(c.players[p]["hand"][at])
+					best = max(best, _equip_worth(info) + 0.8 * float(info.get("cost", 0)))
+			return best
 		"duel":
 			# The fighter strikes first; a target it cannot kill strikes back.
 			var fl = Effects.targets(c, e.get("fighter", "self"), {"player": p, "source": source, "event_unit": source})

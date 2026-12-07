@@ -76,6 +76,10 @@ func _plays_all(d, field, what):
 		var need = str(d.cards[id].get("target_subtype", ""))
 		if need != "":
 			gm.summon(0, _unit_with_subtype(d, need))
+		# cards aimed at an equipped ally (Hellbreak Arms) get one: the plain board has no equipment
+		var aims = [str(d.cards[id].get("target", ""))] + Array(d.cards[id].get("targets", [])).map(func(t): return str(t))
+		if aims.has("ally_equipped_unit"):
+			gm.equip(gm.players[0]["board"][0], "base:iron_edge")
 		gm.events.clear()
 		gm.players[0]["hand"] = [id, "base:spark", "base:recruit"]
 		gm.players[1]["hand"] = ["base:spark", "base:recruit", "base:recruit"]

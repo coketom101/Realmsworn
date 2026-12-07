@@ -3357,6 +3357,28 @@ Thomas asked for a playful "Girlfriend mode" as one box to tick (Settings > Game
 - Tests: tests/suites/girlfriend_mode.gd. Screens: tools/girlfriend_shot.gd -- battle|hint|reward|settings_gameplay.
 - Posy's animations (Thomas: "give her couple of animations"): idle sway, breathing and blinks; cheer (hop, pom-poms thrown up, wink, floating hearts); think for hints (head tilt, one pom-pom waving, a gold "!"); sad when you are hurt or lose (droop, closed eyes, a tear); Heart Shield rings; a twirl when you win; her mouth moves while she talks. All off with Reduce motion. Record a clip with tools/posy_frames.gd -- <dir>.
 
+
+## The Hellbreak pack (2026-12-07, thread "Build an original demon-hunter weapon pack")
+Thomas asked for a demon-hunter region in its own pack with its own weapon card type. Everything is original: no names,
+looks, weapons, familiars, lines or systems from any existing game (agreed boundary; only broad playstyles).
+- Pack `content/packs/hellbreak` (region "The Hellbreak"), built on the champions63 framework: hunters in
+  tools/champions63/hellbreak.py, demon villains in hellbreak_villains.py, set rows (adventure, foes, relics, powers,
+  Arm items, lore, region pictures) in hellbreak_set_extras.py (`--content`, `--lore`), looks in hellbreak_looks_extras.py.
+- Card type: Hellforged Arms = equipment with pack subtype `arm` (Hellforged: Forge 1 when the wielder kills).
+- Hunters: Sol Gallagher (kills conjure Arms), Ambrose Holt (Hour counter -> Severance), Teo Brannick (Rigs, Hot Swap,
+  Flair execute), Bridget Kane (guns, launcher), Rhea Brandt (throws Arms: Stun + Pinned).
+- Villains (playable and the pack adventure's bosses): Vaultmaw (Debt -> Souls, wins at 20 Souls at 6 stars),
+  Cressida Lune (Infused), Harrow Crane (Quarry -> trophies), Velvetine (Bewitched: borrows enemies until Round End),
+  Gorrow, the Last Train (Carriage: grafts into the strongest ally).
+- Engine: Combat.note_throw (trigger ally_throws), value {"stat": "equipped", "of": target}. Tests
+  tests/suites/hellbreak_engine.gd, hellbreak_pack.gd.
+- Adventure hellbreak:adv_midnight_on_the_break (difficulty 7): mid-bosses Gorrow, Velvetine, Harrow; final boss Vaultmaw;
+  secret boss Cressida.
+- Own ElevenLabs music (map, two battles, boss) and sound effects; art $11.03 (ledger art/openai_run/hellbreak_ledger.jsonl).
+- New-pack hooks touched: card_curve ID_RE/STACKS/KEYWORDS, foe_power_looks pack list, pack_adventures place_art,
+  journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
+- Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
+  a deck rule ({"deck": "arm", "at_least": 3}) instead.
 ## Pets (2026-12-07, thread "Add animated pets to the game")
 Thomas asked for about ten animated pets like Posy, a penguin and an otter among them, then Harry the hamster; cute, in the game's look, and each with a small bonus (he picked "Small bonus each" over cosmetic only). All drawn in code, no art spend.
 - Eleven original pets in src/ui/pet_art.gd (pure drawing, 100 x 100 space, three-tone shading, rim light, big glinting eyes, blushes, a glow on the ground): Pebble the penguin, Ripple the otter, Fen the fox kit, Mochi the bunny, Bramble the hedgehog, Hoot the owl, Clank the clockwork pup, Bloop the jelly slime, Wisp the star sprite, Cinder the dragon hatchling, Harry the hamster. Moods: idle (breathing, blinks and each pet's own trick: belly slide, pebble toss, smoke puff, head turn, curl and roll, ear flick, twirl, steam, tail swish, big bounce, hamster wheel), happy, sad, sleep, pet (hearts). Reduce motion freezes them.

@@ -2737,6 +2737,114 @@
    "note": "keyword hallowed"
   },
   {
+   "id": "kw_hellbreak_bewitched",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:bewitched",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Bewitched: a sultry red-smoke whoosh and fluttering moth wings, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:bewitched"
+  },
+  {
+   "id": "kw_hellbreak_carriage",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:carriage",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Carriage: a heavy train coupling clank and a hiss of brakes, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:carriage"
+  },
+  {
+   "id": "kw_hellbreak_debt",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:debt",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Debt: gold coins clinking into a heavy iron vault, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:debt"
+  },
+  {
+   "id": "kw_hellbreak_flourish",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:flourish",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Flourish: a quick blade twirl whoosh ending in a bright sparkle, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:flourish"
+  },
+  {
+   "id": "kw_hellbreak_foretold",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:foretold",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Foretold: a single clock tick and a soft glassy chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:foretold"
+  },
+  {
+   "id": "kw_hellbreak_hellforged",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:hellforged",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Hellforged: a hammer ringing on white-hot steel with a hiss of hellfire, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:hellforged"
+  },
+  {
+   "id": "kw_hellbreak_homing",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:homing",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Homing: a spinning blade whirring away and snapping back into a hand, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:homing"
+  },
+  {
+   "id": "kw_hellbreak_hotblood",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:hotblood",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Hotblood: a heartbeat thump into a roaring flame, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:hotblood"
+  },
+  {
+   "id": "kw_hellbreak_infused",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:infused",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Infused: a syringe plunger and a thick bubbling liquid, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:infused"
+  },
+  {
+   "id": "kw_hellbreak_pinned",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:pinned",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Pinned: a throwing knife thudding into wood with an electric crackle, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:pinned"
+  },
+  {
+   "id": "kw_hellbreak_quarry",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:quarry",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Quarry: a hunting horn note and an arrow thunk, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:quarry"
+  },
+  {
+   "id": "kw_hellbreak_sharpshot",
+   "kind": "sfx",
+   "sound": "kw:hellbreak:sharpshot",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Sharpshot: a suppressed rifle shot and a shell casing tinkling on concrete, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword hellbreak:sharpshot"
+  },
+  {
    "id": "kw_herald",
    "kind": "sfx",
    "sound": "kw:herald",
@@ -3221,6 +3329,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Very short accent as a card from the gilded necropolis is played: desert wind, rattling scarabs and a golden sistrum shake. Under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "region accent the gilded necropolis"
+  },
+  {
+   "id": "theme_the_hellbreak",
+   "kind": "sfx",
+   "sound": "theme:the hellbreak",
+   "seconds": 0.8,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Very short accent as a card from the hellbreak is played: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. Under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "region accent the hellbreak"
   },
   {
    "id": "theme_the_hollow_carnival",
@@ -5354,6 +5471,96 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Wynn Ashgrave. Character: Wynn reads the future in thrown knucklebones and has never been wrong about the odds. Sound palette: war drums, low brass and a harsh blood-red arena feel. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:wynn"
+  },
+  {
+   "id": "champ_hellbreak_ambrose",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:ambrose",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Ambrose Holt. Character: Ambrose never takes a step he hasn't planned three moves ahead. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:ambrose"
+  },
+  {
+   "id": "champ_hellbreak_bridget",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:bridget",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Bridget Kane. Character: Bridget is human, and she's fine with that. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:bridget"
+  },
+  {
+   "id": "champ_hellbreak_cressida",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:cressida",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Cressida Lune. Character: Cressida runs the city's biggest research lab, and the cracks under the city are her supply line. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:cressida"
+  },
+  {
+   "id": "champ_hellbreak_gorrow",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:gorrow",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Gorrow, the Last Train. Character: Nobody takes the last train home any more. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:gorrow"
+  },
+  {
+   "id": "champ_hellbreak_harrow",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:harrow",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Harrow Crane. Character: Harrow hunted demons for forty years. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:harrow"
+  },
+  {
+   "id": "champ_hellbreak_rhea",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:rhea",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Rhea Brandt. Character: Rhea doesn't hold on to her weapons for long. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:rhea"
+  },
+  {
+   "id": "champ_hellbreak_sol",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:sol",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Sol Gallagher. Character: Sol takes any demon job that pays and most that don't. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:sol"
+  },
+  {
+   "id": "champ_hellbreak_teo",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:teo",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Teo Brannick. Character: Teo lost his right arm to a demon at fourteen and built a better one. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:teo"
+  },
+  {
+   "id": "champ_hellbreak_vaultmaw",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:vaultmaw",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Vaultmaw, the Debt Emperor. Character: Every demon in the Hellbreak owes Vaultmaw something, and most humans do too. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:vaultmaw"
+  },
+  {
+   "id": "champ_hellbreak_velvetine",
+   "kind": "sfx",
+   "sound": "champ:hellbreak:velvetine",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Velvetine. Character: Velvetine owns the best club in the Hellbreak, and nobody remembers how they got in. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion hellbreak:velvetine"
   }
  ]
 }

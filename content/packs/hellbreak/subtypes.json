@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "fiend",
+      "name": "Fiend",
+      "plural": "Fiends",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "text": "Demons that crawled up through the cracks of the Hellbreak."
+    },
+    {
+      "id": "familiar",
+      "name": "Familiar",
+      "plural": "Familiars",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "text": "Demons bound to serve a hunter."
+    },
+    {
+      "id": "arm",
+      "name": "Hellforged Arm",
+      "plural": "Hellforged Arms",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "text": "Weapons tempered in hellfire, found only in the Hellbreak."
+    },
+    {
+      "id": "gun",
+      "name": "Gun",
+      "plural": "Guns",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "text": "Firearms loaded with infernal rounds."
+    },
+    {
+      "id": "rig",
+      "name": "Rig",
+      "plural": "Rigs",
+      "regions": [
+        "The Hellbreak"
+      ],
+      "text": "Tool attachments for a robotic arm."
+    }
+  ]
+}

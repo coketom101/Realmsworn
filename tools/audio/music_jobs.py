@@ -136,6 +136,13 @@ PLACES = {
         "battle on the slopes, heavy stone percussion and brass, 126 bpm",
         "rockslide charge, thundering drums and surging strings, 134 bpm",
         "titan awakens boss, colossal choir, deepest brass and earthquake drums, 104 bpm"),
+    "The Hellbreak": ("the_hellbreak",
+        "a modern city split open by hell at night; heavy distorted electric guitars, gothic pipe organ, industrial "
+        "drums, dark choir pads, rain and neon hum",
+        "rain-soaked streets above the cracks at night, slow brooding guitar arpeggios over organ drones, 76 bpm",
+        "demon hunt in the streets, fast driving riff rock with industrial drums and stabbing organ, 150 bpm",
+        "rooftop duel in a thunderstorm, aggressive syncopated guitar riffs, double-kick drums and choir hits, 160 bpm",
+        "demon lord boss, crushing down-tuned guitars, full pipe organ and huge dark choir, menacing and grand, 120 bpm"),
     # ---- Astralab packs ----
     "Reign of Torment": ("reign_of_torment",
         "cruel tyrant's black iron realm; low choir, organ, distorted cellos, chains and metal percussion, violet darkness",

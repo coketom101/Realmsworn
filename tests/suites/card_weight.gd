@@ -199,3 +199,23 @@ func test_resting_units_breathe():
 	check(slot.scale == Vector2.ONE, "outside the tree nothing moves")
 	slot.free()
 	completed = true
+
+# A cast spell swells away once it has been seen (full effects): the move lasts long enough for it.
+func test_spell_release_time():
+	var BattleFx = load("res://src/ui/battle_fx.gd")
+	var before = {"units": {}, "nexus": [20, 20], "round": 1, "token": [true, false]}
+	var events = [{"t": "cast", "p": 0, "card": "base:spark", "target": -1}]
+	var full = BattleFx.plan(before, before, events, "full")
+	var reduced = BattleFx.plan(before, before, events, "reduced")
+	check(full[0]["anim"] == "cast" and full[0]["full"], "a full cast step says so")
+	check(not reduced[0]["full"], "a reduced one does not swell")
+	check(BattleFx.duration(full) >= 0.72 + BattleFx.RELEASE, "the move waits for the release")
+	completed = true
+
+# Taking a reward lifts the chosen card off the page only inside the running game; tests take it the plain way.
+func test_reward_take_away_outside_tree():
+	var RewardFeel = load("res://src/ui/reward_feel.gd")
+	var w = Control.new()
+	check(RewardFeel.take_away(null, w) == null, "nothing to fly outside the tree")
+	w.free()
+	completed = true

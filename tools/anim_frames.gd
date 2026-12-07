@@ -54,6 +54,11 @@ func _initialize():
 		# card weight: a 1-mana, a 5-mana and a 9-mana unit land, then the enemy's 8-mana unit (card_weight.gd)
 		triggers = {12: 20, 50: 21, 100: 22, 175: 23, 290: 24}
 		last = 350
+	if args.size() > 2 and args[2] == "reward_take":
+		# taking a card reward: the chosen card lifts off and flies into the run as the map comes in
+		scenario = "reward"
+		triggers = {60: 25}
+		last = 130
 	DirAccess.make_dir_recursive_absolute(out)
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://shot_profiles"

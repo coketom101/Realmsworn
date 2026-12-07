@@ -4910,6 +4910,9 @@ func fx_demo_step(n):
 			else:
 				game.apply({"type": "play", "player": FOE, "index": 0})
 				_refresh()
+		25:
+			# taking the first offered reward (reward_feel.gd take_away/fly_home)
+			adventure_ui._on_reward(0)
 		24:
 			# drawing a champion: the deck gives as the card leaves, a gold flare as it lands in the hand
 			game.players[ME]["deck"].push_front("base:kael")

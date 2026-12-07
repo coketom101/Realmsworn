@@ -7,38 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Game Start: Add 2 Toll. When you pay from your Nexus, grant your strongest ally +1|+0.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "toll",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "nexus_damaged",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_aldous_3",
-      "name": "Old Debts III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_aldous",
       "text": "Game Start: Add 4 Toll. When your Nexus takes damage, grant your strongest ally +1|+1.",
       "abilities": [
         {
@@ -60,6 +28,38 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_aldous_3",
+      "name": "Collateral",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_aldous",
+      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 2 from it.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<",
+              "right": {
+                "nexus": "enemy"
+              }
             }
           ]
         }
@@ -105,39 +105,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Game Start: Add 1 Dread and create a Fog Lullaby in hand. Round Start: Stun the strongest enemy.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "dread",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "base:fog_lullaby"
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "stun",
-              "target": "strongest_enemy"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_mordaunt_3",
-      "name": "Fog Shepherd III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_mordaunt",
       "text": "Game Start: Add 2 Dread and create a Fog Lullaby in hand. Round Start: Stun the strongest enemy and Corrupt a random enemy.",
       "abilities": [
         {
@@ -166,6 +133,26 @@
               "target": "random_enemy",
               "keyword": "corrupted",
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_mordaunt_3",
+      "name": "Night Terrors",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt",
+      "text": "Round End: Deal 2 to every Stunned enemy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "stunned_enemies",
+              "amount": 2
             }
           ]
         }
@@ -201,59 +188,6 @@
     {
       "id": "base:star_corra_1",
       "name": "Treasure Sense",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_corra",
-      "text": "Game Start: Add 1 Hoard and draw 1. Round Start: Grant your strongest ally +1|+0 for every 3 cards in your hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "hoard",
-              "amount": 1
-            },
-            {
-              "op": "draw",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": {
-                "div": [
-                  {
-                    "count": "hand"
-                  },
-                  3
-                ]
-              },
-              "health": 0,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": ">=",
-              "right": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_corra_3",
-      "name": "Treasure Sense III",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
@@ -312,6 +246,28 @@
       ]
     },
     {
+      "id": "base:star_corra_3",
+      "name": "Hoarder's Scales",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corra",
+      "text": "When you draw a card, grant your champions +0|+1.",
+      "abilities": [
+        {
+          "trigger": "card_drawn",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "base:star_corra_6",
       "name": "A Dragon's Hoard",
       "rarity": "legendary",
@@ -355,42 +311,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Game Start: Count 2 cards created toward my level-up and create a Loose Thread. When you create a card, grant your strongest ally +1|+0.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "cards_created",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "base:loose_thread"
-            }
-          ]
-        },
-        {
-          "trigger": "card_created",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_liesl_3",
-      "name": "First Thread III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_liesl",
       "text": "Game Start: Count 3 cards created toward my level-up and Conjure a spell that costs 2 or less. When you create a card, grant your strongest ally +1|+1.",
       "abilities": [
         {
@@ -417,6 +337,33 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_liesl_3",
+      "name": "Patchwork",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_liesl",
+      "text": "When you create a card, grant it +1|+1 if it is a unit.",
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "newest_hand_card",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
             }
           ]
         }

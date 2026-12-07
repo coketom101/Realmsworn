@@ -417,11 +417,11 @@
     },
     {
       "id": "base:star_corvin_2",
-      "name": "Mourning Bell",
+      "name": "Ferry Toll",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -433,12 +433,14 @@
           ]
         },
         {
-          "trigger": "ally_dies",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -2131,11 +2133,11 @@
     },
     {
       "id": "base:star_caius_2",
-      "name": "Polished Lens",
+      "name": "Prism Bloom",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Game Start: Gain 1 mana gem and 2 spell mana.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2143,10 +2145,15 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "gain_spell_mana",
-              "amount": 2
+              "amount": 1
             }
           ]
         }
@@ -2158,7 +2165,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Cards you create cost 1 less.",
+      "text": "Spells you create cost 2 less.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -2166,7 +2173,13 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
             }
           ]
         }

@@ -3,7 +3,10 @@ champion, in one shape (the spec doc "Realmsworn gameplay overhaul: spec and cos
 
   1-star  a head start on the level-up and an engine that runs every round for the champion's plan
   2-star  Game Start: gain 1 mana gem, plus a small themed perk
-  3-star  replaces the 1-star with a bigger version (the constellation node "replaces" s1)
+  3-star  replaces the 1-star with a bigger version (the constellation node "replaces" s1); for the champions listed in
+          tools/star_unique_<pack>.py (Thomas, 2026-12-07: "each of the star powers unique to the champion and very
+          powerful", the 3-star "not tied in to the first one") the 1-star takes the bigger numbers and the 3-star is
+          a power of its own that stands beside it (the node loses "replaces"); the signature item gains a rule there
   4-star  changes how the champion's mechanic works, or spreads it to the whole team
   5-star  a signature card item on the champion card in the starting deck (the champion's keyword plus stats, put
           there by the star node's "items") and an ongoing team effect, often for the champion's subtype
@@ -38,6 +41,9 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONTENT = os.path.join(ROOT, "content")
 MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra", "star_rewrite_new63", "star_rewrite_worlds2"]
+# Step 4 of the uniqueness work: standalone 3-stars, signature item rules and star fixes per pack (see unique()).
+UNIQUE_MODULES = ["star_unique_base", "star_unique_exp1", "star_unique_beyond", "star_unique_astra", "star_unique_new63",
+                  "star_unique_worlds2"]
 ITEM_FILE = "items/star_items.json"
 ARCHETYPE = "star_signature"
 
@@ -252,7 +258,30 @@ class Champ:
         self.item = {"name": item[0], "power": item[1], "health": item[2], "keywords": list(item[3])}
         self.item_text = item_text
         self.item_abilities = item_abilities or []
+        self.item_rule = None     # text of the item's own rule (star_unique_<pack>.py), after its stats and keywords
+        self.alone3 = False       # the 3-star stands beside the 1-star (its node does not replace s1)
         self.short = short
+
+
+class U:
+    """A standalone 3-star plus the signature item's rule (tools/star_unique_<pack>.py). fix: {star: S} for other stars
+    that read like another champion's."""
+
+    def __init__(self, star3, rule, *abilities, fix=None):
+        self.star3, self.rule, self.abilities, self.fix = star3, rule, list(abilities), fix or {}
+
+
+def unique(c, u):
+    """The 1-star takes the old 3-star's bigger numbers under its own name (never weaker than before at any star
+    count), the new 3-star stands beside it, and the signature item gains its rule."""
+    old3 = c.stars[3]
+    c.stars[1] = S(c.stars[1].name, old3.text, *old3.abilities)
+    c.stars[3] = u.star3
+    for n, s in u.fix.items():
+        c.stars[n] = s
+    c.item_rule = u.rule
+    c.item_abilities = list(u.abilities)
+    c.alone3 = True
 
 
 # ------------------------------------------------------------------------------------------- content access
@@ -310,6 +339,16 @@ def designs():
         for c in mod.CHAMPIONS:
             assert c.cid not in out, "two designs for " + c.cid
             out[c.cid] = c
+    for m in UNIQUE_MODULES:
+        try:
+            mod = importlib.import_module(m)
+        except ModuleNotFoundError as e:
+            if e.name == m:
+                continue
+            raise
+        for cid, u in mod.UNIQUE.items():
+            assert cid in out, "%s: no star design for %s" % (m, cid)
+            unique(out[cid], u)
     return out
 
 
@@ -330,6 +369,8 @@ def item_entry(c, champs, names):
     parts = [stat_text(it["power"], it["health"])] if (it["power"] or it["health"]) else []
     kws = [names.get(k, k) for k in it["keywords"]]
     text = c.item_text or (" and ".join([", ".join(parts + kws[:-1]), kws[-1]] if kws and parts + kws[:-1] else parts + kws) + ".")
+    if c.item_rule:
+        text = (text + " " if parts or kws else "") + c.item_rule
     e = {"id": item_id(c), "name": it["name"], "rarity": "legendary", "applies_to": ["champion"], "champion": c.cid,
          "archetype": ARCHETYPE, "text": text}
     if it["power"]:
@@ -400,7 +441,7 @@ def apply(check=False):
                 problems.append("%s has no %d-star node" % (cid, n))
             else:
                 want_powers[ids[n]] = power_entry(c, n, ids[n], champs, names)
-                want_nodes[ids[n]] = (n, c.stars[n].name, c if n == 5 else None)
+                want_nodes[ids[n]] = (n, c.stars[n].name, c if n == 5 else None, c.alone3)
         for k in c.item["keywords"]:
             if ":" in k:
                 problems.append("%s: signature item keyword %s must be a base keyword (packs refuse pack keywords on items)" % (cid, k))
@@ -428,8 +469,11 @@ def apply(check=False):
                 pw = node.get("effect", {}).get("powers", [])
                 if node.get("kind") != "star" or len(pw) != 1 or pw[0] not in want_nodes:
                     continue
-                n, name, c5 = want_nodes[pw[0]]
+                n, name, c5, alone3 = want_nodes[pw[0]]
                 touched = False
+                if n == 3 and alone3 and "replaces" in node:
+                    node.pop("replaces")
+                    touched = True
                 if node.get("name") != node_name(n, name):
                     node["name"] = node_name(n, name)
                     touched = True

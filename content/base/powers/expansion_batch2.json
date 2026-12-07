@@ -7,48 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Game Start: Create a Waymarker Stone in hand and add 1 Cornerstone. When you play a landmark, grant all allies +0|+1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:waymarker_stone"
-            },
-            {
-              "op": "add_counter",
-              "counter": "cornerstones",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_type",
-              "card_type": "landmark"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_hollis_3",
-      "name": "First Stone III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_hollis",
       "text": "Game Start: Create 2 Waymarker Stones in hand and add 1 Cornerstone. When you play a landmark, heal your Nexus 1 and draw 1 (draw once a round).",
       "abilities": [
         {
@@ -94,6 +52,40 @@
             {
               "type": "event_card_type",
               "card_type": "landmark"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_hollis_3",
+      "name": "Foundations",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "When your landmark is destroyed, grant all allies +1|+1. The first time each round, also draw 1.",
+      "abilities": [
+        {
+          "trigger": "landmark_destroyed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "landmark_destroyed",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
             }
           ],
           "restriction": {
@@ -175,40 +167,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Game Start: Count 1 discard toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "cards_discarded",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "base:burn_the_notes"
-            }
-          ]
-        },
-        {
-          "trigger": "card_discarded",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_vesna_3",
-      "name": "Kindling III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_vesna",
       "text": "Game Start: Count 2 discards toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy and the enemy Nexus.",
       "abilities": [
         {
@@ -237,6 +195,32 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_vesna_3",
+      "name": "Paper Storm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "When you discard a spell, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
             }
           ]
         }
@@ -275,40 +259,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Game Start: Add 1 Refraction and create a Glint Dart in hand. When you cast a spell, deal 1 to the weakest enemy.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "refractions",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "base:glint_dart"
-            }
-          ]
-        },
-        {
-          "trigger": "spell_cast",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_caius_3",
-      "name": "Facets III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_caius",
       "text": "Game Start: Add 2 Refractions and create 2 Glint Darts in hand. When you cast a spell, deal 1 to the weakest enemy.",
       "abilities": [
         {
@@ -333,6 +283,36 @@
               "op": "damage",
               "target": "weakest_enemy",
               "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_caius_3",
+      "name": "Splinter",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "When you cast a spell that costs 3 or more, deal 2 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -388,30 +368,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "Game Start: Summon a Thistling and count 1 toward my level-up.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "summon",
-              "card": "base:thistling"
-            },
-            {
-              "op": "add_counter",
-              "counter": "thistlings_called",
-              "amount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base:star_tibbet_3",
-      "name": "Burrow Call III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "base:champ_tibbet",
       "text": "Game Start: Summon 2 Thistlings and count 2 toward my level-up. When you summon a Thistling, grant it +1|+0.",
       "abilities": [
         {
@@ -439,6 +395,35 @@
               "health": 0,
               "duration": "permanent",
               "with_subtype": "thistling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tibbet_3",
+      "name": "Warren Wardens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "When a Thistling dies, grant your Thistlings +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "thistling"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "thistling"
             }
           ]
         }

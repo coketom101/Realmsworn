@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Opening Bar III",
+          "name": "3 Stars: Chorus Line",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "base:star_rosalind_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -292,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Stored Spark III",
+          "name": "3 Stars: Spark Gap",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -308,8 +307,7 @@
             "powers": [
               "base:star_hesper_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

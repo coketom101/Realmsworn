@@ -30,7 +30,8 @@ func test_every_star_has_a_power():
 			check(own.size() == 1, "%s: star %d has its own star power" % [champ["id"], s])
 			for id in own:
 				check(str(d.powers[id].get("text", "")) != "" and not d.powers[id].get("abilities", []).is_empty(), "%s has text and abilities" % id)
-		check(stars.get(3, {}).get("replaces", "") == "s1", "%s: the 3-star power replaces the 1-star one" % champ["id"])
+		# The 3-star either replaces the 1-star or (uniqueness rewrite, tools/star_unique_<pack>.py) stands beside it.
+		check(stars.get(3, {}).get("replaces", "s1") == "s1", "%s: the 3-star power replaces the 1-star one or stands alone" % champ["id"])
 	check(champs >= 60, "every champion checked (%d)" % champs)
 	completed = true
 
@@ -54,7 +55,8 @@ func test_two_star_gives_a_mana_gem():
 
 func test_head_starts_count_toward_level_ups():
 	var d = bundled_db()
-	var g = _game(d, ["base:star_veyra_3", "base:star_varek_3", "expansion1:star_dain_3"])
+	# Veyra's and Varek's 1-stars carry the bigger head start since their 3-stars became powers of their own (2026-12-07).
+	var g = _game(d, ["base:star_veyra_1", "base:star_varek_1", "expansion1:star_dain_3"])
 	var c = g.players[0]["counters"]
 	check(int(c.get("allies_survived_damage", 0)) == 2, "Veyra: 2 survivals counted")
 	check(int(c.get("pride", 0)) == 2, "Varek: 2 Pride")
@@ -75,13 +77,13 @@ func test_four_star_rules():
 	g.apply({"type": "pass", "player": 1})
 	g._settle()
 	check(g.players[0]["gems"] == 9, "Kettu's 4-star: a 9-cost unit gains a mana gem (%d)" % g.players[0]["gems"])
-	# Caius: cards you create cost 1 less.
-	var h = _game(d, ["base:star_caius_4"])
+	# Liesl: cards you create cost 1 less (Caius's 4-star now makes created spells 2 cheaper).
+	var h = _game(d, ["base:star_liesl_4"])
 	h.players[0]["hand"] = []
 	Effects.run(h, {"op": "create", "card": "base:barrowback_titan"}, {"player": 0, "source": -1})
 	h._resolve_events()
 	var made = h.players[0]["hand"].filter(func(id): return d.base_of(id) == "base:barrowback_titan")
-	check(made.size() == 1 and h.card(made[0])["cost"] == d.cards["base:barrowback_titan"]["cost"] - 1, "Caius's 4-star: a created card costs 1 less")
+	check(made.size() == 1 and h.card(made[0])["cost"] == d.cards["base:barrowback_titan"]["cost"] - 1, "Liesl's 4-star: a created card costs 1 less")
 	completed = true
 
 func _bot_game(d, champ, seed_value):

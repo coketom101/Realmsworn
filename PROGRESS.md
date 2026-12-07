@@ -3297,3 +3297,17 @@ mid-bosses), all original names and text:
   level 30 with every star: Wyrm Moot 39%, Last Show 46%, System Crash 51%, Mountains Walk 58% (Burning Aeries 6-star
   98%, Thorned Throne 17%). First passes were much harder at 3 stars (15-60%): the mid-boss powers of Juno, Tiko, Pip
   and the Broodmother were toned down, not the player.
+## Unique 3-stars and signature item rules, base game (2026-12-07, thread "Make star powers and relics unique", step 4)
+Thomas: "each of the star powers unique to the champion and very powerful", without the 3-star being tied to the 1-star.
+- tools/star_unique_base.py: all 40 base champions get a new 3-star that stands beside the 1-star (the constellation
+  node lost `replaces: s1`). The 1-star keeps its name but takes the old "III" numbers, so no champion is weaker at any
+  star count. Examples: Veyra's Red Reprisal (an ally surviving damage hits the weakest enemy), Varek's Ashen Duel
+  (Round Start duel), Gorm's Second Helping (eats every Morsel at Round End), Mordaunt's Night Terrors (2 to Stunned
+  enemies), Kettu's Mountain Quake (6+ cost units hit all enemies).
+- Every base signature item (5-star) has a rule of its own after its stats and keyword ("When I block: Heal all allies
+  2."), so they no longer read alike (about 540 repeat pairs left the uniqueness baseline).
+- Star twins fixed with `fix`: Caius 2 (Round Start spell mana, was Tamsin's text) and 4 (created spells cost 2 less, was
+  Liesl's), Corvin 2 (enemy deaths grow your weakest ally, was Gorm's text).
+- Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
+  card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
+- Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.

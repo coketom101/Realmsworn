@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Red Oath III",
+          "name": "3 Stars: Red Reprisal",
           "kind": "star",
           "x": 2,
           "y": 1,
@@ -62,8 +62,7 @@
               "base:star_veyra_3"
             ]
           },
-          "star": 3,
-          "replaces": "s1"
+          "star": 3
         },
         {
           "id": "s4",
@@ -525,7 +524,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Anvil Song III",
+          "name": "3 Stars: Hand-Me-Down",
           "kind": "star",
           "x": 2,
           "y": 1,
@@ -541,8 +540,7 @@
               "base:star_orla_3"
             ]
           },
-          "star": 3,
-          "replaces": "s1"
+          "star": 3
         },
         {
           "id": "s4",
@@ -765,7 +763,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Blood Sport III",
+          "name": "3 Stars: Thrown to the Crowd",
           "kind": "star",
           "x": 2,
           "y": 1,
@@ -781,8 +779,7 @@
               "base:star_kael_3"
             ]
           },
-          "star": 3,
-          "replaces": "s1"
+          "star": 3
         },
         {
           "id": "s4",
@@ -1005,7 +1002,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hoarfrost III",
+          "name": "3 Stars: Rime Lance",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1021,8 +1018,7 @@
             "powers": [
               "base:star_ysolde_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1249,7 +1245,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Wind-Up III",
+          "name": "3 Stars: Clock Strikes Three",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1265,8 +1261,7 @@
             "powers": [
               "base:star_tamsin_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1469,7 +1464,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Mourning Bell",
+          "name": "2 Stars: Ferry Toll",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1489,7 +1484,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Restless Dead III",
+          "name": "3 Stars: Pale Ferry",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1505,8 +1500,7 @@
             "powers": [
               "base:star_corvin_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1730,7 +1724,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Undertow III",
+          "name": "3 Stars: Riptide Haul",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1746,8 +1740,7 @@
             "powers": [
               "base:star_nerra_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1970,7 +1963,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Inner Peace III",
+          "name": "3 Stars: Disciples",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1986,8 +1979,7 @@
             "powers": [
               "base:star_kaito_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2210,7 +2202,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Proud Blade III",
+          "name": "3 Stars: Ashen Duel",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2226,8 +2218,7 @@
             "powers": [
               "base:star_varek_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2450,7 +2441,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Full Larder III",
+          "name": "3 Stars: Second Helping",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2466,8 +2457,7 @@
             "powers": [
               "base:star_gorm_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2691,7 +2681,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Iron Ranks III",
+          "name": "3 Stars: Iron Reprisal",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2707,8 +2697,7 @@
             "powers": [
               "base:star_sorvane_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2932,7 +2921,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Recycler III",
+          "name": "3 Stars: Graft Harvest",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2948,8 +2937,7 @@
             "powers": [
               "base:star_specimen_v_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -3173,7 +3161,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Battle Scars III",
+          "name": "3 Stars: Wrath Unleashed",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3189,8 +3177,7 @@
             "powers": [
               "base:star_grask_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -3413,7 +3400,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Rift Whisper III",
+          "name": "3 Stars: Hollow Gaze",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3429,8 +3416,7 @@
             "powers": [
               "base:star_velzhar_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -3653,7 +3639,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bright Anvil III",
+          "name": "3 Stars: Sparks Fly",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3669,8 +3655,7 @@
             "powers": [
               "base:star_hessa_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -3893,7 +3878,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Starlit Sight III",
+          "name": "3 Stars: Star Chart",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3909,8 +3894,7 @@
             "powers": [
               "base:star_mirela_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -4133,7 +4117,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Echo III",
+          "name": "3 Stars: Refrain",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4149,8 +4133,7 @@
             "powers": [
               "base:star_lio_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -4373,7 +4356,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Night Vigil III",
+          "name": "3 Stars: Watch Fires",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4389,8 +4372,7 @@
             "powers": [
               "base:star_rhoswen_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -4613,7 +4595,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Rally Cry III",
+          "name": "3 Stars: Line Breakers",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4629,8 +4611,7 @@
             "powers": [
               "base:star_tova_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -4853,7 +4834,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Pick Through III",
+          "name": "3 Stars: Treasure in the Heap",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4869,8 +4850,7 @@
             "powers": [
               "base:star_skarn_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -5093,7 +5073,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Many Faces III",
+          "name": "3 Stars: Spirit Kin",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -5109,8 +5089,7 @@
             "powers": [
               "base:star_oren_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -5333,7 +5312,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hearthlight III",
+          "name": "3 Stars: Shared Hearth",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -5349,8 +5328,7 @@
             "powers": [
               "base:star_brisa_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -5574,7 +5552,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Torn Pages III",
+          "name": "3 Stars: Burned Index",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -5590,8 +5568,7 @@
             "powers": [
               "base:star_idris_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -5814,7 +5791,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Kindled Wick III",
+          "name": "3 Stars: Dawn Kindling",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -5830,8 +5807,7 @@
             "powers": [
               "base:star_sefa_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

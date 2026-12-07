@@ -1222,7 +1222,8 @@ func test_constellation_unlocks_and_replaces():
 	check(pr.currency("fragments:" + c) == 0 and pr.currency("wild_fragments") == 95, "wild fragments cover the shortfall")
 	check(pr.unlock_node(con, "s3"), "s3 unlocked")
 	var b = pr.start_bonuses(c)
-	check(b["powers"].has("base:star_veyra_3") and not b["powers"].has("base:star_veyra_1"), "3-star replaces 1-star instead of stacking")
+	# Since the uniqueness rewrite (2026-12-07) Veyra's 3-star is a power of its own beside the 1-star.
+	check(b["powers"].has("base:star_veyra_3") and b["powers"].has("base:star_veyra_1"), "3-star stands beside the 1-star")
 	check(b["powers"].has("base:star_veyra_2"), "2-star power applies")
 	check(b["max_nexus"] == 2, "2-star bonus applies")
 	check(pr.stars(c) == 3, "3 stars")
@@ -2041,7 +2042,7 @@ func test_studio_adventure_map_editor():
 
 # ---------- roster batch 1 ----------
 func test_roster_ysolde_frost_and_countdowns():
-	var g = make_game(["base:star_ysolde_3"])
+	var g = make_game(["base:star_ysolde_1"])
 	var cd0 = g.players[0]["counters"].get("countdowns_completed", 0)
 	var y = put(g, 0, "base:ysolde")
 	var big = put(g, 1, "base:troll")
@@ -2105,7 +2106,7 @@ func test_roster_corvin_deaths_and_revive():
 	completed = true
 
 func test_roster_nerra_nexus_strikes():
-	var g = make_game(["base:star_nerra_3"])
+	var g = make_game(["base:star_nerra_1"])
 	var n = put(g, 0, "base:nerra")
 	var imp = put(g, 0, "base:powder_imp")
 	var nexus = g.players[1]["nexus"]
@@ -2148,7 +2149,7 @@ func test_engine_custom_counter_climbs_several_forms():
 	completed = true
 
 func test_roster_kaito_ascension_and_healing():
-	var g = make_game(["base:star_kaito_3"])
+	var g = make_game(["base:star_kaito_1"])
 	var k = put(g, 0, "base:kaito")
 	g.players[0]["nexus"] = 10
 	var asc = g.players[0]["counters"].get("ascension", 0)
@@ -5711,7 +5712,7 @@ func test_astralab_champions_have_stars_and_relics():
 			if n.get("kind", "") == "star":
 				given.append_array(n["effect"].get("powers", []))
 		check(given.size() == 6 and stars.all(func(p): return given.has(p["id"])), champ + ": each of the six stars gives one of its star powers")
-		check(cons["nodes"].filter(func(n): return n["id"] == "s3")[0].get("replaces", "") == "s1", champ + ": 3 stars replaces the 1-star power")
+		check(cons["nodes"].filter(func(n): return n["id"] == "s3")[0].get("replaces", "s1") == "s1", champ + ": 3 stars replaces the 1-star power or stands beside it")
 		check(c["level_rewards"].any(func(r): return r["reward"].get("relics", []).has(relic)), champ + ": a level unlocks the relic")
 	completed = true
 

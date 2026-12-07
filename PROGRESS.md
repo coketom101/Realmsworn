@@ -3328,3 +3328,16 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
 - Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
 - Next: Hellbreak (10) and the Frostmere pair Thyra and Odran once their PRs are in main.
+
+## No round-only powers, items keep no once-a-round caps (2026-12-07, uniqueness thread)
+- Thomas: no player power, relic, star, Mark or item works only on some rounds, and once-a-round limits stay only on
+  card draw. tools/uncap_pass.py now also removes round-number gates written as a compare on the round ("in round 4",
+  "rounds 3 and 5", "on even rounds", `any` of those; `is_round_gate`) and covers card items. 16 base adventure powers
+  (Late Bloom, Legion Muster, Fog Cloak, Royal Summons...), Rival's Mark, Apocalypse Scroll and Vaeth's Mark now work
+  every Round Start from round 1; texts in TEXT_FIXES. Vaeth's stars lost their odd/even and "from round 5" gates in
+  star_rewrite_astra.py / star_unique_astra.py. Four items lost their caps (Star Atlas, Hangar Key, Fire-Eater's
+  Torch, Slag Gauntlet; also in their sources). Kept: 126 draw caps and 23 caps on effects that would fire
+  themselves again (uncap_pass.LOOP). Round-number scaling ("+1|+0 for every 3 rounds") is not a gate and stays.
+  Vaeth's support cards Sand Seer, Dusk Bell and The Long Night lost theirs too (astralab_court.py + GATED_CARDS). Left on
+  purpose: Vaeth's own level-up clock (counts rounds from 6) and three imported Revelation cards (Revelation Scribe,
+  Hourless Monk, the Doom keyword), which are built around the round number. Tests tests/suites/no_round_gates.gd.

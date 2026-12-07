@@ -372,16 +372,6 @@
        "health": 0,
        "duration": "permanent"
       }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "round": true
-       },
-       "op": ">=",
-       "right": 3
-      }
      ]
     }
    ]

@@ -96,8 +96,8 @@ UNIQUE = {
         "When I attack: Stun the strongest enemy.",
         A("on_attack", stun("strongest_enemy"), cond=ENEMY_UP)),
     R + "champ_vaeth": U(
-        S("Late Hour", "Round Start: From round 5 on, draw 1.",
-          RS(draw(1), cond=cmp({"round": True}, ">=", 5))),
+        S("Late Hour", "Round Start: Draw 1 and grant your strongest Herald ally +1|+1.",
+          RS(draw(1), buff("strongest_ally", 1, 1, with_subtype="herald"))),
         "When I attack: Deal 1 to all enemies for every 4 rounds played.",
         A("on_attack", dmg("all_enemies", {"div": [{"round": True}, 4]}))),
     R + "champ_thessilune": U(

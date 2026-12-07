@@ -386,35 +386,8 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: Grant your strongest ally +1|+1. On even rounds, grant all your allies +1|+1 instead.",
+      "text": "Round Start: Grant all your allies +1|+1 and your allies with Doom +1|+0 more.",
       "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 1
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
@@ -424,21 +397,14 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
+            },
             {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 0
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:doom"
             }
           ]
         }
@@ -473,7 +439,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: From round 5 on, draw 1.",
+      "text": "Round Start: Draw 1 and grant your strongest Herald ally +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -481,16 +447,14 @@
             {
               "op": "draw",
               "amount": 1
-            }
-          ],
-          "conditions": [
+            },
             {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": ">=",
-              "right": 5
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "herald"
             }
           ]
         }
@@ -502,7 +466,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Doom ticks every round: Round Start: On odd rounds, your allies with Doom get +1|+0.",
+      "text": "Doom ticks every round: Round Start: Your allies with Doom get +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -514,21 +478,6 @@
               "health": 0,
               "duration": "permanent",
               "with_keyword": "astra_rev:doom"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "mod": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "op": "==",
-              "right": 1
             }
           ]
         }

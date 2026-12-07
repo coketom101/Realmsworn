@@ -2145,7 +2145,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "+1|+0. When an enemy dies: Grant me +1|+1 (once a round).",
+      "text": "+1|+0. When an enemy dies, the slag hardens: grant me +1|+1.",
       "power": 1,
       "abilities": [
         {
@@ -2158,10 +2158,7 @@
               "health": 1,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champions": [

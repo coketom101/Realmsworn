@@ -3456,6 +3456,24 @@ powers that have keywords on them". Like the associated cards a card game shows 
   Full card view: its RELATED CARDS now include cards its items make.
 - Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
   tests/suites/ref_peek.gd.
+## Hinako Sorano, the Girl Who Became the Sky (2026-12-07, thread "Build an ascending goddess transformation champion")
+Thomas asked for a transforming champion "like Goku but not Goku": an original schoolgirl who rises into an eternal
+goddess, her hair turning weightless and ethereal (a silver-grey braid at Thomas's pick, never spiky or gold), a broken goddess form that stacks
+keywords every round, a deck built around her and her as the only win condition. She is a Hikari Academy champion in
+Worlds Beyond (tools/champions63/hinako.py, pack beyond, tag "hinako"; art looks tools/champions63/hinako_looks_extras.py).
+- Five forms, each reached by either of two Trials (level_paths that share the next form): survive damage twice or block
+  once; kill a unit or strike the enemy Nexus; receive 3 Devotions or cast 2 spells; be on the board at a Round End or
+  strike with 12+ Power. Godspark (her keyword) heals her fully on every rise; she keeps every buff and keyword.
+- Goddess of the Open Sky (12|12): Round Start 3 Divine Gifts (a random keyword, +2|+2 when she has it, stacking
+  keywords get 2 stacks); Round End 1 Worship; 3 Worship wins. 6-star Eternal Sky: 2 more Gifts and 1 more Worship.
+- Devotions (pack subtype "devotion"): every card that buffs her adds 1 Devotion while she is on the board. Her 8
+  support cards each buff her a different way (heal, Power on attack, SpellShield + Tough, Trial steps, revive in her
+  highest form, draw her, shared keywords, Round End growth).
+- New champion field `unit_items` (AdventureRun.roll_unit_item): units picked up in her runs arrive with a Devotee's
+  Charm (When summoned: Grant Hinako +1|+1, counts as a Devotion).
+- Tests: tests/suites/hinako_ascent.gd. Sim (tools/champion_matchups.gd games=4, no stars): 74% vs the 40 base
+  champions (41% before the Trials were made quicker and she got Tough). Art: 37 OpenAI pictures plus 8 repaints of her forms, $1.17.
+
 
 
 ## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")
@@ -3492,6 +3510,28 @@ turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 fr
 - Engine: conjure `tokens: true` (only with a subtype), remove_keyword takes with_keyword/without_keyword. New pack
   subtype expansion1:spirit_call (Batch.pack_subtypes). Tests tests/suites/odran_spirits.gd.
 - Sim (champion_matchups games=4 vs the 40 base champions): 86%.
+## Celandine Galefair, the Chime-Keeper (2026-12-07, Thomas: a chime deck)
+- Expansion 1, Starweald (mountain monastery: a patient build-up deck; wind chimes, not bells, because Saint Odile in
+  Eternal Light is the bell champion). Kit in tools/champions63/celandine.py (tag celandine; run
+  tools/champions63/run_chain.sh). Original character; only the "collect chimes to scale" playstyle is borrowed.
+- Engine: card field `chime` (Combat.ring_chime: a Chime rings when drawn, its effects run for the drawer, counters
+  chimes_rung / chimes_rung_round, trigger chime_rung, then a replacement draw only while a non-Chime card is left,
+  so a deck of Chimes never decks you; opening hands send Chimes to the bottom), `chime_pull` (a drawn Chime pulls
+  that many more Chimes from random places in the deck and rings them), op `ring` {count, all} (from the deck, no
+  replacement draw), shuffle_into_deck `together` (one stack; not used by Celandine: Thomas wanted Chimes scattered).
+- Her engine is a level-1 reward power (expansion1:power_wind_through_the_chimes): every summoned ally shuffles
+  1 + (Power + Health) / 6 Chimes, doubled after 8 have rung. Level rewards may now start at level 1 (validator.gd,
+  validate_content.py): use level 1 only for a champion's own always-on engine. core.py Champion.innate holds such
+  powers. Play local and champion_matchups have no level rewards, so she plays there without it: sim her with
+  balance_sweep.py (adventures).
+- Forms: 8 rung -> Wind-Singer (rings 1 on summon and Round Start), 20 rung -> Voice of the High Wind (rings 2,
+  every Chime deals 1 to the enemy Nexus). Keyword Resonant (+1|+0 per Chime). Stars push generation (1/3-star extra
+  Chime per summon, 3-star doubles at 5, 6-star triples) and blessings (4-star two blessings, 5-star team +1|+0).
+- AI: shuffle of own Chimes scores 0.7 each, op ring 1.2 per Chime in deck. card_curve values a Chime shuffle 1.0 and
+  a ring 2.0 each. Tests tests/suites/chimes.gd. Art 37 pictures $0.85 (ledger
+  /mnt/project-files/art/openai_run/celandine_ledger.jsonl), sheet /mnt/project-files/art/new_champions/celandine_galefair.jpg;
+  ElevenLabs champion + Resonant sounds (33 credits).
+
 
 ## Prestige re-tune on the unique stars (2026-12-07, thread "Add champion prestige tiers")
 - Gold tier numbers grow x5 (was x4) so Gold is a real step over Silver; Silver and Gold prestige enemies are a

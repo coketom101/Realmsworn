@@ -2569,6 +2569,31 @@
       ]
     },
     {
+      "id": "expansion1:item_starglass_chime_charm",
+      "name": "Starglass Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Shuffle 2 Chimes into your deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_celandine"
+      ]
+    },
+    {
       "id": "expansion1:item_bone_charm",
       "name": "Bone Charm",
       "rarity": "rare",

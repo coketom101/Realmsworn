@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:godspark",
+      "name": "Godspark",
+      "text": "I rise to my next form when I finish one of my Trials, keeping every buff and keyword. When I rise: I heal fully.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "add_counter",
+              "counter": "hinako_rises",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "runes"
+    }
+  ]
+}

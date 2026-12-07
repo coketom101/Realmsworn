@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_celandine",
+      "name": "Celandine Galefair",
+      "card": "expansion1:celandine",
+      "region": "Starweald",
+      "homeland": "the Windward Stair",
+      "description": "Celandine hangs starglass wind chimes along the cliff stairs of the Starweald, one for every pilgrim who climbs them. When the mountain wind finds them, the whole stair sings, and everyone on it stands a little taller.",
+      "playstyle": "combo",
+      "themes": [
+        "growth",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_celandine",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_wind_pole_of_the_stair",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:peak_warden",
+        "expansion1:chorus_of_glass"
+      ],
+      "level_rewards": [
+        {
+          "level": 1,
+          "reward": {
+            "powers": [
+              "expansion1:power_wind_through_the_chimes"
+            ]
+          },
+          "text": "When you summon an ally: Shuffle 1 Chime, +1 per 6 Power and Health, into your deck. Doubled after 8 ring."
+        },
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:choir_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Choir Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:updraft"
+            ]
+          },
+          "text": "Add a Updraft to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:toll_the_hour",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Tolls the Hour start with Insight Rune"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_wind_pole_of_the_stair"
+            ]
+          },
+          "text": "Unlock the Wind-Pole of the Stair relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:stair_pilgrim",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Stair Pilgrims start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:celandine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gust_ward",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Gust Wards start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glasswind_sentinel",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Glasswind Sentinels start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "expansion1:updraft",
+        "expansion1:wind_tower",
+        "expansion1:starglass_colossus"
+      ]
+    }
+  ]
+}

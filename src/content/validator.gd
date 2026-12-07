@@ -883,8 +883,9 @@ func _champion(c, extra):
 			_err("each level reward needs a level and a reward")
 			continue
 		var w = "level %s reward" % str(r.get("level", "?"))
-		if not _int_range(r.get("level", 0), 2, 50):
-			_err(w + ": level must be 2 to 50")
+		# Level 1 is the champion's own engine, held from the start (Celandine's Chimes); others start at 2.
+		if not _int_range(r.get("level", 0), 1, 50):
+			_err(w + ": level must be 1 to 50")
 		_star_effect(r["reward"], w, extra)
 
 func _is_power(id, extra):

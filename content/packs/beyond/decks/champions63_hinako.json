@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_hinako",
+      "name": "Girl Who Became the Sky (starter)",
+      "champion": "beyond:hinako",
+      "format": "starter",
+      "cards": {
+        "beyond:hinako": 2,
+        "beyond:halo_vow": 2,
+        "beyond:shrine_sweeper": 2,
+        "beyond:sparring_partner": 2,
+        "beyond:morning_kata": 2,
+        "beyond:prayer_ribbon": 2,
+        "beyond:old_shrine_keeper": 2,
+        "beyond:hilltop_shrine": 2,
+        "beyond:bento_for_two": 2,
+        "beyond:cheer_squad": 2
+      }
+    }
+  ]
+}

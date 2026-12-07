@@ -2276,6 +2276,34 @@
    ]
   },
   {
+   "id": "beyond:power_mark_hinako",
+   "name": "Mark of the Shrine Steps",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a Devotion: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "devotion"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "beyond:power_mark_juno",
    "name": "Mark of the Ghostwire",
    "rarity": "epic",
@@ -5237,6 +5265,38 @@
       {
        "type": "event_card_subtype",
        "subtype": "drake"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_hinako_6",
+   "name": "Mark of the Open Sky",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When Hinako rises: Draw 1 and grant her +2|+2.",
+   "abilities": [
+    {
+     "trigger": "champion_levels_up",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:godspark"
       }
      ]
     }

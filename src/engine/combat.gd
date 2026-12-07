@@ -349,6 +349,16 @@ func honed(u, r):
 	_count(u["owner"], "hones", 1)
 	_broadcast(u["owner"], "ally_honed", {"event_unit": u["uid"], "rarity": r})
 
+# A Chime rings (drawn, or taken from the deck by op ring): its effects run for p, counters chimes_rung and
+# chimes_rung_round, trigger chime_rung (event_card = the Chime).
+func ring_chime(p, id):
+	_count(p, "chimes_rung", 1)
+	_count(p, "chimes_rung_round", 1)
+	_log("P%d: a Chime rings" % p)
+	fx.append({"t": "cards", "how": "chime", "p": p, "card": id})   # UI only
+	Effects.run_list(self, card(id).get("effects", []), {"player": p, "source": -1, "event_card": id}, 1)
+	_broadcast(p, "chime_rung", {"event_card": id})
+
 # A Talisman (ItemRarity.use_talisman) landed on a unit with rarity r (0 common .. 3 legendary).
 func talisman_landed(p, u, r):
 	_count(p, "talismans", 1)
@@ -1574,6 +1584,28 @@ func draw_card(p, quiet = false, wanted = ""):
 		_log("P%d draws a Talisman" % p)
 		Effects.run_list(self, card(id).get("effects", []), {"player": p, "source": -1, "event_card": id}, 1)
 		draw_card(p, quiet, wanted)
+		return
+	# Chimes (card field "chime", Celandine's deck) ring the moment they are drawn: their effects run for the drawer,
+	# then the drawer draws again (only while a card that is not a Chime is left, so a deck of Chimes never decks
+	# you). Opening hands put them at the bottom.
+	if card(id).get("chime", false):
+		if quiet:
+			pl["deck"].append(id)
+			if pl["deck"].any(func(x): return not card(x).get("chime", false)):
+				draw_card(p, quiet, wanted)
+			return
+		ring_chime(p, id)
+		# chime_pull N: a drawn Chime pulls N more Chimes from anywhere in the deck, and they ring too (they pull none).
+		for i in range(int(card(id).get("chime_pull", 0))):
+			var others = []
+			for j in range(pl["deck"].size()):
+				if card(pl["deck"][j]).get("chime", false):
+					others.append(j)
+			if others.is_empty():
+				break
+			ring_chime(p, pl["deck"].pop_at(others[rng.next_int(others.size())]))
+		if pl["deck"].any(func(x): return not card(x).get("chime", false)):
+			draw_card(p, quiet)   # a wanted Chime was this one; the replacement is the top card
 		return
 	# Hex cards (card field "hex") planted by the opponent go off when drawn: their effects run for the player who
 	# planted them (the opponent of the drawer), then the drawer draws again. Opening hands put them at the bottom.
@@ -3075,7 +3107,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round"]:
 			pl["counters"].erase(key)
 		pl.erase("saga")
 		pl["song_last"] = pl.get("song", [])

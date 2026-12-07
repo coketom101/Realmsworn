@@ -1657,6 +1657,17 @@
    "len": 0.35,
    "gain": 0.4
   },
+  "beyond:godspark": {
+   "v": "glass",
+   "root": 83,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "beyond:growth_spurt": {
    "v": "pluck",
    "root": 72,
@@ -2885,6 +2896,17 @@
     10
    ],
    "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:resonant": {
+   "v": "bell",
+   "root": 69,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
    "len": 0.45,
    "gain": 0.4
   },
@@ -4560,6 +4582,15 @@
     17
    ]
   },
+  "beyond:hinako": {
+   "theme": "hikari academy",
+   "notes": [
+    2,
+    12,
+    14,
+    19
+   ]
+  },
   "beyond:hisoka": {
    "theme": "the moonward isles",
    "notes": [
@@ -5269,6 +5300,15 @@
     3,
     7,
     20
+   ]
+  },
+  "expansion1:celandine": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    9,
+    11,
+    18
    ]
   },
   "expansion1:corisande": {
@@ -6040,6 +6080,10 @@
   "beyond:hekau_3": "beyond:hekau",
   "beyond:hettie_2": "beyond:hettie",
   "beyond:hettie_3": "beyond:hettie",
+  "beyond:hinako_2": "beyond:hinako",
+  "beyond:hinako_3": "beyond:hinako",
+  "beyond:hinako_4": "beyond:hinako",
+  "beyond:hinako_5": "beyond:hinako",
   "beyond:hisoka_2": "beyond:hisoka",
   "beyond:hisoka_3": "beyond:hisoka",
   "beyond:hosea_2": "beyond:hosea",
@@ -6198,6 +6242,8 @@
   "expansion1:brynja_3": "expansion1:brynja",
   "expansion1:caldera_2": "expansion1:caldera",
   "expansion1:caldera_3": "expansion1:caldera",
+  "expansion1:celandine_2": "expansion1:celandine",
+  "expansion1:celandine_3": "expansion1:celandine",
   "expansion1:corisande_2": "expansion1:corisande",
   "expansion1:corisande_3": "expansion1:corisande",
   "expansion1:corwen_2": "expansion1:corwen",

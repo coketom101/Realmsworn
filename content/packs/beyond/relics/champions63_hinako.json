@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_temple_prayer_bell",
+      "name": "Temple Prayer Bell",
+      "rarity": "epic",
+      "text": "Hinako only. Game Start: Create a Halo Vow in hand. When she rises: Grant her +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:halo_vow"
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:godspark"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hinako"
+    }
+  ]
+}

@@ -187,6 +187,15 @@
         "The Hollow Carnival"
       ],
       "text": "Tin and porcelain wind-up toys from the Mirthmaker's tent."
+    },
+    {
+      "id": "devotion",
+      "name": "Devotion",
+      "plural": "Devotions",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "text": "Cards that lift Hinako Sorano toward the sky: every Devotion buffs her and counts toward her Trials while she is on the board."
     }
   ]
 }

@@ -3157,3 +3157,19 @@ run to one CPU core (`taskset -c 0`) as a rough weak phone with the phone layout
 - Found, not changed (KNOWN_ISSUES.md): script compiling is now most of start-up; every battle move rebuilds the
   battle screen; the Codex reference index; one node per entry in 4,459-card lists; card backs draw in about 36 GL
   draw calls each.
+
+## 2.3 release sweep (2026-12-07, polish thread)
+- Release checks on main 68872d2 (phone layout, item pictures on cards, region crests, five champion reworks,
+  uniqueness pass and champion-fit power offers, heavy deaths, Studio CONTENT tab, performance pass): the usual PC
+  and touch round (40 runs: adventure start taps at 4 sizes, battle fit, scroll_check at four sizes plus rich,
+  shop, drags, boss HUD, touch, window shapes, full-screen clicks, menu notices, music_check, playtest PC and
+  phone, studio_drive 597 steps, eight monkey seeds of 3,000 steps, four rich 2.2 saves plus one monkey save):
+  all clean.
+- New for this release, a round in the phone layout (what Android players now get by default): scratch copies of
+  tools/monkey.gd and tools/playtest.gd with TouchInput.force_phone, base_height PHONE_HEIGHT and a 2400x1080
+  window (content scale = TouchInput.layout_size): four monkey seeds of 3,000 steps, the playtest route and a 2.2
+  save, all 0 errors; scroll_check 2400x1080 and 1600x720 `touch phone heavy` (1 problem: heavy_upgrade OVER, the
+  known three-choice upgrade page that scrolls as a whole), battle_fit_check phone (plain and edge=large),
+  drag_check and touch_check phone, menu_notice_check phone_layout: 0 failures; phone_audit median text 10.3 sp.
+  Worth turning into a `phone_layout` option of monkey.gd and playtest.gd.
+- Sizes from CI on 68872d2: APK 89 MiB (about 93 MB), phone art pack 94.0 MB (8,357 pictures).

@@ -190,9 +190,8 @@ B.landmark("ticking_workshop", "Ticking Workshop", 3,
            "a cluttered clockmaker's workshop with hundreds of clocks and gears ticking on the shelves")
 B.spell("blast_primer", "Blast Primer", 2, "burst", "Add 1 Blast. Draw 2.", [ctr("blast", 1), draw(2)], "rare",
         "a tinker pouring glittering black powder into a funnel")
-B.champion_spell("detonate", "Detonate", 2, "fast", "Your chosen landmark's countdown ends now. Draw 1.",
-                 [op("advance_countdown", target="chosen", amount=9), draw(1)],
-                 "a gloved thumb pressing a big red brass button", target="ally_countdown")
+B.champion_spell("detonate", "Detonate", 2, "fast", "Advance your landmarks 2. Then plant a Clockwork Charge.",
+                 [tick(2), summon(CC)], "a gloved thumb pressing a big red brass button")
 
 # Support cards (Ottoline's runs only): eight.
 B.unit("wick_runner", "Wick Runner", 1, 2, 2, [], "When summoned: Advance your landmarks 1.",

@@ -998,19 +998,18 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
-      "target": "ally_countdown",
       "effects": [
         {
           "op": "advance_countdown",
-          "target": "chosen",
-          "amount": 9
+          "target": "all_ally_landmarks",
+          "amount": 2
         },
         {
-          "op": "draw",
-          "amount": 1
+          "op": "summon",
+          "card": "expansion1:clockwork_charge"
         }
       ],
-      "text": "Your chosen landmark's countdown ends now. Draw 1.",
+      "text": "Advance your landmarks 2. Then plant a Clockwork Charge.",
       "champion_spell_of": "expansion1:ottoline",
       "rarity": "epic",
       "region": "Gearhaven",

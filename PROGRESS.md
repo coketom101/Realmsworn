@@ -3579,7 +3579,7 @@ kinds of charge. Original character and words (no time mage, no "Time Bomb" card
   core.py: a Champion with alone3 = True keeps a standalone 3-star (no "replaces").
 - Stars: Packed Satchel, Spare Springs, Morning Delivery (standalone 3-star: plants a Shrapnel Charge each Round
   Start), No Duds, Demolition Crew (+ Sapper's Goggles), The Last Tick (3 countdowns in a round set off the rest).
-- Sims: tools/champion_matchups.gd games=4: 74% vs the 40 base champions. Tests tests/suites/ottoline_bombs.gd.
+- Sims: tools/champion_matchups.gd games=4: 89% vs the 40 base champions (74% before Detonate became untargeted; Pell 89, Wrack 92). Tests tests/suites/ottoline_bombs.gd.
 - Art 48 pictures $1.58 (ledger /mnt/project-files/art/openai_run/ottoline_ledger.jsonl). OpenAI's filter refused
   four bomb prompts; at Thomas's request they got new scenes without bombs. New charge looks should show what the
   charge does, not the charge itself.

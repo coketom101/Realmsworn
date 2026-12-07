@@ -789,6 +789,55 @@ static func run(c, effect, ctx, depth = 0):
 			if not heirs.is_empty():
 				c.pass_equipment(p, str(ctx.get("event_equip", "")), c.find_unit(heirs[0]),
 					value(c, effect.get("power", 0), ctx), value(c, effect.get("health", 0), ctx))
+		"throw_equipment":
+			# Hellbreak: each thrower (default self: an equipped ally) throws its equipment at the target (default the
+			# strongest enemy) for the equipment's Power (+Forge) + bonus. `then` runs on every unit hit (event_unit).
+			# The equipment then leaves the thrower (into "hand", the default, or "destroy") unless keep is true or
+			# one of its keywords is defined with "return_on_throw" (it flies back). Counts "throws"; ally_throws.
+			for th in targets(c, effect.get("thrower", "self"), ctx):
+				var tu = c.find_unit(th) if typeof(th) == TYPE_INT else null
+				if tu == null or tu["owner"] != p or tu["equip"] == "":
+					continue
+				var gear = tu["equip"]
+				var hit = c.effect_amount(p, c.equip_bonus(tu, "power") + value(c, effect.get("bonus", 0), ctx), ctx)
+				var sub = ctx.duplicate()
+				sub["source"] = tu["uid"]
+				for t in targets(c, effect.get("target", "strongest_enemy"), sub):
+					var hu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+					if hu == null:
+						continue
+					c.fx.append({"t": "zap", "p": p, "src": tu["uid"], "dst": hu["uid"], "amount": hit, "kind": "hurt"})   # UI only
+					if hit > 0:
+						c.damage_unit(hu, hit, true)
+					var then = sub.duplicate()
+					then["event_unit"] = hu["uid"]
+					then["event_card"] = gear
+					run_list(c, effect.get("then", []), then, depth + 1)
+				c._count(p, "throws", 1)
+				c._broadcast(p, "ally_throws", {"event_unit": tu["uid"], "event_card": gear})
+				var keep = effect.get("keep", false)
+				for kw in c.card(gear).get("keywords", []):
+					if c.db.keywords.get(kw, {}).get("return_on_throw", false):
+						keep = true
+				if not keep and c.find_unit(th) != null:
+					c.unequip(tu, str(effect.get("into", "hand")), p)
+		"equip_from_hand":
+			# Hellbreak (Hot Swap): equips an equipment card from your hand onto each target ally for free (pick
+			# costliest|cheapest|newest|random, subtype narrows it). Equipment it replaces goes back to your hand;
+			# each replacement counts "equip_swaps". Copies already played this round are skipped.
+			for t in targets(c, effect.get("target", "self"), ctx):
+				var eu = c.find_unit(t) if typeof(t) == TYPE_INT else null
+				if eu == null or eu["owner"] != p:
+					continue
+				var at = c.pick_hand_equipment(p, effect.get("pick", "costliest"), effect.get("subtype", ""), eu["equip"])
+				if at < 0:
+					continue
+				var gear_id = c.players[p]["hand"][at]
+				c.players[p]["hand"].remove_at(at)
+				var swapped = eu["equip"] != ""
+				c.equip(eu, gear_id)
+				if swapped:
+					c._count(p, "equip_swaps", 1)
 		"din":
 			# Stirs the Wyrm (Wenna): the Din starts (at least `at_least`) and moves by amount (effects never wake it).
 			c.stir_din(value(c, effect.get("amount", 0), ctx), value(c, effect.get("at_least", 0), ctx))

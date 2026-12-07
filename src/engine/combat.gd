@@ -1392,8 +1392,39 @@ func equip(u, equip_id):
 		u["damage"] = min(u["damage"], max(0, max_health - 1))
 	_log("P%d: equipped %s on %s" % [p, card(equip_id)["name"], card(u["card"])["name"]])
 	_count(p, "allies_equipped", 1)
-	_queue_unit(u, "on_equip", {})
-	_broadcast(p, "ally_equipped", {"event_unit": u["uid"]})
+	_queue_unit(u, "on_equip", {"event_card": equip_id})
+	_broadcast(p, "ally_equipped", {"event_unit": u["uid"], "event_card": equip_id})
+
+# The hand index of an equipment card op equip_from_hand may put on a unit (-1 for none): pick costliest|cheapest|
+# newest|random, subtype narrows it, `worn` (the unit's own equipment) is skipped, and so are copies already played
+# this round (equip_locked).
+func pick_hand_equipment(p, pick, subtype, worn) -> int:
+	var hand = players[p]["hand"]
+	var ok = []
+	for i in range(hand.size()):
+		var c = card(hand[i])
+		var clean = db.strip_mods(hand[i])
+		if c.get("type", "") != "equipment" or (worn != "" and clean == db.strip_mods(worn)):
+			continue
+		if subtype != "" and not c.get("subtypes", []).has(subtype):
+			continue
+		if _hand_count(p, clean) <= int(players[p]["equip_locked"].get(clean, 0)):
+			continue
+		ok.append(i)
+	if ok.is_empty():
+		return -1
+	match pick:
+		"random":
+			return ok[rng.next_int(ok.size())]
+		"newest":
+			return ok[ok.size() - 1]
+	var best = ok[0]
+	for i in ok:
+		var cost = int(card(hand[i]).get("cost", 0))
+		var best_cost = int(card(hand[best]).get("cost", 0))
+		if (pick == "cheapest" and cost < best_cost) or (pick != "cheapest" and cost > best_cost):
+			best = i
+	return best
 
 # Takes a unit's equipment off (op unequip). into: "hand" (back to its owner's hand), "destroy" (gone for good) or
 # "steal" (into the hand of `taker`). The unit loses what the equipment gave it, so it can die of lost Health.

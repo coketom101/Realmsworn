@@ -353,3 +353,18 @@ Side config `treasure` (a card id, level ids like `base:loot_x^5` included) mark
 At the start of Round 3 (Combat.TREASURE_CALL_ROUND), once per game, if that card is neither in hand nor already
 played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an Echo effect: a `create` of the
 "^10c" copy when played.
+
+## Hellforged Arms (Hellbreak pack, 2026-12-07)
+- Op `throw_equipment {thrower (default self), target (default strongest_enemy), bonus?, into? (hand|destroy), keep?, then?}`:
+  each thrower (one of your units carrying equipment) throws it at the target for the equipment's Power (+Forge) +
+  bonus (Power Fantasy scales it). `then` runs once per unit hit with `event_unit` = that unit and `event_card` = the
+  equipment. The equipment then leaves the thrower (`into`, default back to hand, where the usual once-a-round lock
+  applies) unless `keep` is true or one of its keywords is defined with `"return_on_throw": true` (it flies back).
+  Counter `throws`, side trigger `ally_throws` (event_unit = the thrower, event_card = the equipment). In a spell use
+  `targets: ["ally_equipped_unit", "enemy_unit"]` with thrower `chosen` and target `chosen2`.
+- Op `equip_from_hand {target (default self), pick costliest|cheapest|random, subtype?}`: puts an equipment card from
+  your hand on each target ally for free (never the same card it already wears, never a copy already played this
+  round). The equipment it replaces goes back to your hand; each replacement counts `equip_swaps`. The new
+  equipment's `on_equip` abilities and `ally_equipped` fire as for a normal play.
+- `on_equip` and `ally_equipped` now carry `event_card` = the equipment, so `event_card_subtype` can tell guns from
+  blades. Tests: tests/suites/hellbreak_engine.gd.

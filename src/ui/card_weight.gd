@@ -163,6 +163,27 @@ static func heavy_cast(fx, layer, card, t, at, sfx = Callable()):
 			if sfx.is_valid():
 				sfx.call("vs_impact"))
 
+# Units resting in a back row breathe: their slot swells and settles very slightly, each on its own beat, the
+# heavier ones slower and deeper. It runs from the clock, so a redraw after a move does not restart the breath, and
+# it only moves the slot's transform (no card redraws), so it costs almost nothing per frame.
+const BREATH_PERIOD = 3.4   # seconds for a light unit; + 0.5 s for each weight tier
+const BREATH_DEPTH = 0.008  # scale swing for a light unit; + 0.003 for each tier
+
+static func breath_at(time: float, uid: int, t: int) -> float:
+	var period = BREATH_PERIOD + 0.5 * t
+	var phase = fmod(float(uid) * 0.618, 1.0)
+	return 1.0 + (BREATH_DEPTH + 0.003 * t) * (0.5 - 0.5 * cos(TAU * (time / period + phase)))
+
+static func breathe(slot, uid: int, t: int):
+	if not is_instance_valid(slot) or not slot.is_inside_tree():
+		return
+	slot.pivot_offset = slot.size / 2
+	var tw = slot.create_tween().set_loops()
+	tw.tween_method(func(_k):
+		if is_instance_valid(slot):
+			slot.pivot_offset = slot.size / 2
+			slot.scale = Vector2.ONE * breath_at(Time.get_ticks_msec() / 1000.0, uid, t), 0.0, 1.0, 1.0)
+
 # Everything that happens the moment it hits the table.
 static func _impact(fx, layer, w, side, t, neighbours, champion):
 	var p = profile(t)

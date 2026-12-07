@@ -178,3 +178,23 @@ func test_drag_leaves_a_gap():
 	aim.free()
 	hand.free()
 	completed = true
+
+# Units resting on the board breathe on their own beat, the heavy ones slower and deeper; it stays tiny.
+func test_resting_units_breathe():
+	var lo = 9.0
+	var hi = 0.0
+	for i in range(200):
+		var k = Weight.breath_at(i * 0.05, 3, 0)
+		lo = min(lo, k)
+		hi = max(hi, k)
+	check(lo >= 1.0 and hi <= 1.0 + Weight.BREATH_DEPTH + 0.0001 and hi > 1.004, "a light unit swells less than 1%")
+	var big_hi = 0.0
+	for i in range(300):
+		big_hi = max(big_hi, Weight.breath_at(i * 0.05, 3, 3))
+	check(big_hi > hi and big_hi < 1.03, "a colossal one breathes deeper, still under 3%")
+	check(Weight.breath_at(1.0, 3, 0) != Weight.breath_at(1.0, 4, 0), "neighbours do not breathe in step")
+	var slot = Control.new()
+	Weight.breathe(slot, 1, 2)
+	check(slot.scale == Vector2.ONE, "outside the tree nothing moves")
+	slot.free()
+	completed = true

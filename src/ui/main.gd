@@ -17,6 +17,7 @@ const Modes = preload("res://src/adventure/modes.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const CardWeight = preload("res://src/ui/card_weight.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
@@ -3760,6 +3761,9 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false):
 	target_widgets[u["uid"]] = w
 	if side == ME:
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
+	if not lane and effects_level() == "full" and not UITheme.reduced_motion and is_inside_tree():
+		var data = db.cards.get(db.base_of(u["card"]), {})
+		CardWeight.breathe(slot, int(u["uid"]), CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))
 	return slot
 
 # Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the

@@ -366,12 +366,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When an allied countdown ends, grant your drakes +1|+1.",
+      "text": "When an allied countdown ends, grant your drakes Everywhere +1|+1.",
       "rarity": "epic",
       "art": {
         "motif": "flame",
@@ -396,10 +397,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Advance your landmarks 2. Grant your drakes +1|+1.",
+      "text": "Advance your landmarks 2. Grant your drakes Everywhere +1|+1.",
       "champion_spell_of": "beyond:vashka",
       "rarity": "epic",
       "art": {
@@ -485,10 +487,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Lay a Drake Egg. Grant your drakes +1|+1.",
+      "text": "Lay a Drake Egg. Grant your drakes Everywhere +1|+1.",
       "rarity": "rare",
       "support_of": "beyond:champ_vashka",
       "art": {
@@ -1239,12 +1242,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +1|+1. Level up: Wyrmcall has gone off 6 times.",
+      "text": "When summoned: Grant your other drakes Everywhere +1|+1. Level up: Wyrmcall has gone off 6 times.",
       "level_up": {
         "counter": "wyrmcalls",
         "at_least": 6,
@@ -1580,7 +1584,8 @@
           "power": 2,
           "health": 2,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         },
         {
           "op": "reduce_cost",
@@ -1588,7 +1593,7 @@
           "amount": 2
         }
       ],
-      "text": "Grant your drakes +2|+2. The costliest unit in your hand costs 2 less.",
+      "text": "Grant your drakes Everywhere +2|+2. The costliest unit in your hand costs 2 less.",
       "champion_spell_of": "beyond:thorvaxis",
       "rarity": "epic",
       "art": {
@@ -1806,12 +1811,13 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +2|+2.",
+      "text": "When summoned: Grant your other drakes Everywhere +2|+2.",
       "rarity": "epic",
       "subtypes": [
         "drake"
@@ -1924,12 +1930,13 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When you summon another drake, grant it +1|+1. Round Start: Grant your drakes +1|+0. Level up: You've summoned 8 other drakes.",
+      "text": "When you summon another drake, grant it +1|+1. Round Start: Grant your drakes Everywhere +1|+0. Level up: You've summoned 8 other drakes.",
       "level_up": {
         "counter": "drakes_summoned",
         "at_least": 8,
@@ -2151,12 +2158,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +1|+1.",
+      "text": "When summoned: Grant your other drakes Everywhere +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -2215,10 +2223,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Summon a Clan Whelp. Grant your drakes +1|+1.",
+      "text": "Summon a Clan Whelp. Grant your drakes Everywhere +1|+1.",
       "champion_spell_of": "beyond:rangva",
       "rarity": "epic",
       "art": {
@@ -2426,10 +2435,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Summon 2 Clan Runners. Grant your drakes +1|+1.",
+      "text": "Summon 2 Clan Runners. Grant your drakes Everywhere +1|+1.",
       "rarity": "rare",
       "support_of": "beyond:champ_rangva",
       "art": {
@@ -2458,12 +2468,13 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +2|+2.",
+      "text": "When summoned: Grant your other drakes Everywhere +2|+2.",
       "rarity": "epic",
       "subtypes": [
         "drake"
@@ -3002,7 +3013,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -3018,7 +3030,7 @@
           ]
         }
       ],
-      "text": "Round End: If you have 3 or more Hoard Coins in hand, grant your drakes +1|+1.",
+      "text": "Round End: If you have 3 or more Hoard Coins in hand, grant your drakes Everywhere +1|+1.",
       "rarity": "rare",
       "support_of": "beyond:champ_glimmerscale",
       "art": {
@@ -3191,7 +3203,8 @@
               "target": "all_allies",
               "keyword": "beyond:breath",
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         },
@@ -3212,7 +3225,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your drakes Breath. When an ally with Breath attacks, deal 1 to the enemy Nexus.",
+      "text": "Round Start: Grant your drakes Everywhere Breath. When an ally with Breath attacks, deal 1 to the enemy Nexus.",
       "subtypes": [
         "rider"
       ],
@@ -3426,7 +3439,8 @@
           "target": "all_allies",
           "keyword": "beyond:breath",
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         },
         {
           "op": "buff",
@@ -3434,10 +3448,11 @@
           "power": 1,
           "health": 0,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Grant your drakes Breath and +1|+0.",
+      "text": "Grant your drakes Everywhere Breath and +1|+0.",
       "champion_spell_of": "beyond:ysra",
       "rarity": "epic",
       "art": {
@@ -4241,12 +4256,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "elusive"
+              "with_keyword": "elusive",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other Elusive allies +1|+1.",
+      "text": "When summoned: Grant your other Elusive allies Everywhere +1|+1.",
       "rarity": "epic",
       "subtypes": [
         "drake"
@@ -4887,12 +4903,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:imprint"
+              "with_keyword": "beyond:imprint",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round End: Grant me and your Imprint allies +1|+1. Level up: Imprint has gone off 5 times.",
+      "text": "Round End: Grant me and your Imprint allies Everywhere +1|+1. Level up: Imprint has gone off 5 times.",
       "level_up": {
         "counter": "imprints",
         "at_least": 5,
@@ -4929,12 +4946,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round End: Grant your drakes +1|+1.",
+      "text": "Round End: Grant your drakes Everywhere +1|+1.",
       "subtypes": [
         "drake"
       ],
@@ -5075,12 +5093,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +1|+1.",
+      "text": "When summoned: Grant your other drakes Everywhere +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -5183,10 +5202,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Summon a Mimic Hatchling. Grant your drakes +1|+1.",
+      "text": "Summon a Mimic Hatchling. Grant your drakes Everywhere +1|+1.",
       "champion_spell_of": "beyond:pip_and_cinder",
       "rarity": "epic",
       "art": {
@@ -5239,14 +5259,15 @@
           "power": 0,
           "health": 2,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         },
         {
           "op": "draw",
           "amount": 1
         }
       ],
-      "text": "Grant your drakes +0|+2. Draw 1.",
+      "text": "Grant your drakes Everywhere +0|+2. Draw 1.",
       "rarity": "common",
       "support_of": "beyond:champ_pip_and_cinder",
       "art": {
@@ -5295,12 +5316,13 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round End: Grant your other drakes +1|+0.",
+      "text": "Round End: Grant your other drakes Everywhere +1|+0.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -5653,12 +5675,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +1|+1.",
+      "text": "When summoned: Grant your other drakes Everywhere +1|+1.",
       "rarity": "epic",
       "subtypes": [
         "drake"
@@ -5769,10 +5792,11 @@
           "power": 2,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Summon a drake costing 3 or less from your deck. Grant your drakes +2|+1.",
+      "text": "Summon a drake costing 3 or less from your deck. Grant your drakes Everywhere +2|+1.",
       "champion_spell_of": "beyond:vyrrith",
       "rarity": "epic",
       "art": {
@@ -5825,14 +5849,15 @@
           "power": 1,
           "health": 0,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         },
         {
           "op": "summon",
           "card": "beyond:brittle_hatchling"
         }
       ],
-      "text": "Grant your drakes +1|+0. Summon a Brittle Hatchling.",
+      "text": "Grant your drakes Everywhere +1|+0. Summon a Brittle Hatchling.",
       "rarity": "common",
       "support_of": "beyond:champ_vyrrith",
       "art": {
@@ -5972,12 +5997,13 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +2|+2.",
+      "text": "When summoned: Grant your other drakes Everywhere +2|+2.",
       "rarity": "epic",
       "subtypes": [
         "drake"
@@ -6008,12 +6034,13 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "drake"
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other drakes +1|+0.",
+      "text": "When summoned: Grant your other drakes Everywhere +1|+0.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -6211,10 +6238,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_subtype": "drake"
+          "with_subtype": "drake",
+          "everywhere": true
         }
       ],
-      "text": "Grant your drakes +1|+1.",
+      "text": "Grant your drakes Everywhere +1|+1.",
       "reward_pool": true,
       "rarity": "common",
       "art": {

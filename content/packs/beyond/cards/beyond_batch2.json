@@ -799,7 +799,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant your allies with Promote +1|+1. Draw 1.",
+      "text": "Grant your allies with Promote Everywhere +1|+1. Draw 1.",
       "effects": [
         {
           "op": "buff",
@@ -807,7 +807,8 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "beyond:promote"
+          "with_keyword": "beyond:promote",
+          "everywhere": true
         },
         {
           "op": "draw",

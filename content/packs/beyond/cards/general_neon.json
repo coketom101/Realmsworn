@@ -84,12 +84,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:sync"
+       "with_keyword": "beyond:sync",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Sync allies +1|+1.",
+   "text": "When summoned: Grant your other Sync allies Everywhere +1|+1.",
    "rarity": "common",
    "region": "Neon Verge",
    "subtypes": [
@@ -172,12 +173,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "drone"
+       "with_subtype": "drone",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Drones +1|+0.",
+   "text": "When summoned: Grant your other Drones Everywhere +1|+0.",
    "rarity": "common",
    "region": "Neon Verge",
    "subtypes": [
@@ -208,12 +210,13 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 1,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Give your other allies with Hype 1 Hype.",
+   "text": "When summoned: Give your other allies with Hype Everywhere 1 Hype.",
    "rarity": "common",
    "region": "Neon Verge",
    "subtypes": [

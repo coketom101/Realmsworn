@@ -568,7 +568,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Wrack carries Drowned Bell Clapper (+2|+1, Tough). Round End: Grant your Ephemeral allies +1|+0.",
+      "text": "Wrack carries Drowned Bell Clapper (+2|+1, Tough). Round End: Grant your Ephemeral allies Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -579,7 +579,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "ephemeral"
+              "with_keyword": "ephemeral",
+              "everywhere": true
             }
           ]
         }

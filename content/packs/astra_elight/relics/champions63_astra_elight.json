@@ -70,7 +70,7 @@
       "id": "astra_elight:relic_everburning_wick",
       "name": "Everburning Wick",
       "rarity": "epic",
-      "text": "Lumen only. When a Beacon is lit, grant your champions +1|+1.",
+      "text": "Lumen only. When a Beacon is lit, grant your champions Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -80,7 +80,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

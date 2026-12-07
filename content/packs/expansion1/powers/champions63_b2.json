@@ -614,7 +614,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Round Start: Grant your allies with Slumber +1|+1.",
+      "text": "Round Start: Grant your allies with Slumber Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -625,7 +625,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "expansion1:slumber"
+              "with_keyword": "expansion1:slumber",
+              "everywhere": true
             }
           ]
         }

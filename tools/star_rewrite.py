@@ -38,6 +38,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import everywhere_pass  # noqa: E402  (Everywhere buffs: star texts and effects stay converted)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONTENT = os.path.join(ROOT, "content")
 MODULES = ["star_rewrite_base", "star_rewrite_exp1", "star_rewrite_beyond", "star_rewrite_astra", "star_rewrite_new63", "star_rewrite_worlds2"]
@@ -440,12 +443,12 @@ def apply(check=False):
             elif n not in ids:
                 problems.append("%s has no %d-star node" % (cid, n))
             else:
-                want_powers[ids[n]] = power_entry(c, n, ids[n], champs, names)
+                want_powers[ids[n]] = everywhere_pass.convert(power_entry(c, n, ids[n], champs, names), "powers")
                 want_nodes[ids[n]] = (n, c.stars[n].name, c if n == 5 else None, c.alone3)
         for k in c.item["keywords"]:
             if ":" in k:
                 problems.append("%s: signature item keyword %s must be a base keyword (packs refuse pack keywords on items)" % (cid, k))
-        want_items.setdefault(pack_of(cid), []).append(item_entry(c, champs, names))
+        want_items.setdefault(pack_of(cid), []).append(everywhere_pass.convert(item_entry(c, champs, names), "items"))
     # star powers, in place
     for path in _files("powers"):
         raw = open(path, encoding="utf-8").read()

@@ -29,6 +29,7 @@ COST6 = {"stardust": 500, "gemstones": 150}
 # ---------- tiny effect helpers ----------
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uncap_pass  # noqa: E402
+import everywhere_pass  # noqa: E402  (Everywhere buffs stay converted: tools/everywhere_pass.py)
 
 
 def ab(trigger, *effects, cond=None, per_round=None, per_game=None):
@@ -650,6 +651,7 @@ def build():
         # no round gates or per-round caps (overhaul Phase 1, tools/uncap_pass.py)
         power["abilities"] = json.loads(json.dumps(power["abilities"]))
         uncap_pass.process(power, "powers")
+        everywhere_pass.convert(power, "powers")
         by_pack.setdefault(d, ([], []))
         by_pack[d][0].append(entry)
         by_pack[d][1].append(power)

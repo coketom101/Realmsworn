@@ -500,7 +500,7 @@
    "rarity": "rare",
    "archetype": "empower",
    "universal": true,
-   "text": "Round Start: Give your allies with Hype 1 Hype.",
+   "text": "Round Start: Give your allies with Hype Everywhere 1 Hype.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -510,7 +510,8 @@
        "target": "all_allies",
        "keyword": "beyond:hype",
        "amount": 1,
-       "with_keyword": "beyond:hype"
+       "with_keyword": "beyond:hype",
+       "everywhere": true
       }
      ]
     }
@@ -750,7 +751,7 @@
    "rarity": "rare",
    "archetype": "empower",
    "universal": true,
-   "text": "Round Start: Grant your Sync allies +0|+1. Then they copy your strongest Sync ally.",
+   "text": "Round Start: Grant your Sync allies Everywhere +0|+1. Then they copy your strongest Sync ally.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -761,7 +762,8 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:sync"
+       "with_keyword": "beyond:sync",
+       "everywhere": true
       },
       {
        "op": "mirror_strongest",

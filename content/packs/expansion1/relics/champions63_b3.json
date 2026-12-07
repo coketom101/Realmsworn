@@ -59,7 +59,7 @@
       "id": "expansion1:relic_heart_of_obsidian",
       "name": "Heart of Obsidian",
       "rarity": "epic",
-      "text": "Caldera only. Round Start: Grant your champions Fireproof and +0|+1.",
+      "text": "Caldera only. Round Start: Grant your champions Everywhere Fireproof and +0|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -68,14 +68,16 @@
               "op": "grant_keyword",
               "target": "ally_champions",
               "keyword": "expansion1:fireproof",
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "buff",
               "target": "ally_champions",
               "power": 0,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

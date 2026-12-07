@@ -298,7 +298,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Round Start: Grant all your Constructs +1|+1 for each Construct you have, up to +3|+3.",
+      "text": "Round Start: Grant all your Constructs Everywhere +1|+1 for each Construct you have, up to +3|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -323,7 +323,8 @@
                 ]
               },
               "duration": "permanent",
-              "with_subtype": "construct"
+              "with_subtype": "construct",
+              "everywhere": true
             }
           ]
         }

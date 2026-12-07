@@ -1150,10 +1150,11 @@
      "target": "ally_champions",
      "power": 1,
      "health": 1,
-     "duration": "permanent"
+     "duration": "permanent",
+     "everywhere": true
     }
    ],
-   "text": "Summon two Morsels. Grant your champions +1|+1.",
+   "text": "Summon two Morsels. Grant your champions Everywhere +1|+1.",
    "rarity": "common",
    "region": "Hollowfen",
    "support_of": "base:champ_gorm",
@@ -1442,12 +1443,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your Constructs +1|+0.",
+   "text": "Round Start: Grant your Constructs Everywhere +1|+0.",
    "rarity": "rare",
    "region": "Gearhaven",
    "support_of": "base:champ_specimen_v",
@@ -3437,12 +3439,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "thistling"
+       "with_subtype": "thistling",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Thistlings +1|+1.",
+   "text": "When summoned: Grant your Thistlings Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Thornwild",
    "subtypes": [

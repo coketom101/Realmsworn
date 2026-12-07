@@ -2478,7 +2478,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "add_counter",
@@ -2497,7 +2498,7 @@
           ]
         }
       ],
-      "text": "Round End: If you have a champion, grant your champions +1|+1, add 1 Morsel Eaten and kill me.",
+      "text": "Round End: If you have a champion, grant your champions Everywhere +1|+1, add 1 Morsel Eaten and kill me.",
       "subtypes": [
         "morsel"
       ],
@@ -2942,7 +2943,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "slow",
-      "text": "Kill an ally. Grant your champions +2|+2.",
+      "text": "Kill an ally. Grant your champions Everywhere +2|+2.",
       "effects": [
         {
           "op": "kill",
@@ -2953,7 +2954,8 @@
           "target": "ally_champions",
           "power": 2,
           "health": 2,
-          "duration": "permanent"
+          "duration": "permanent",
+          "everywhere": true
         }
       ],
       "target": "ally_unit"

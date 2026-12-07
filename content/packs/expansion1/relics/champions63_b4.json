@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_catalogue_of_wonders",
+      "name": "Catalogue of Wonders",
+      "rarity": "epic",
+      "text": "Ambrel only. When you play your 5th different card, draw 2.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "different_cards"
+              },
+              "op": "==",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_ambrel"
+    },
+    {
+      "id": "expansion1:relic_patent_ledger",
+      "name": "Patent Ledger",
+      "rarity": "epic",
+      "text": "Pell only. When you play a Prototype that costs 3 or more, Iterate.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_pell"
+    },
+    {
+      "id": "expansion1:relic_cracked_pressure_gauge",
+      "name": "Cracked Pressure Gauge",
+      "rarity": "epic",
+      "text": "Vosk only. When an ally kills a unit: Draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "expansion1:champ_vosk"
+    }
+  ]
+}

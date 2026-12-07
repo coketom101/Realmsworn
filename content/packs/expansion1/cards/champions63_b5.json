@@ -1,0 +1,2361 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:ilvane",
+      "name": "Ilvane Stormvigil",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When you cast your 2nd spell each round: Create a Storm Spark in hand. Level up: Cast 3 spells in one round.",
+      "level_up": {
+        "counter": "spells_cast_round",
+        "at_least": 3,
+        "into": "expansion1:ilvane_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:ilvane_2",
+      "name": "Ilvane, Eye of the Storm",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Tempest breaks"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ]
+        }
+      ],
+      "text": "When you cast your 2nd or 4th spell each round: Create a Storm Spark. When you cast your 7th spell in a round, you win. Level up: Cast 15 spells.",
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 15,
+        "into": "expansion1:ilvane_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:ilvane_3",
+      "name": "Ilvane, the Tempest",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Tempest breaks"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 3 spell mana. When you cast your 2nd or 4th spell each round: Create a Storm Spark. When you cast your 7th spell in a round, you win.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:storm_spark",
+      "name": "Storm Spark",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy.",
+      "rarity": "common",
+      "region": "Starweald",
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:static_charge",
+      "name": "Static Charge",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:gale_step",
+      "name": "Gale Step",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "target": "chosen",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +1|+0 this round.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:thunderclap",
+      "name": "Thunderclap",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to all enemies.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:sky_reading",
+      "name": "Sky Reading",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. If you cast 2 or more spells this round, draw 1 more.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:storm_acolyte",
+      "name": "Storm Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:cloud_herald",
+      "name": "Cloud Herald",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Storm Spark in hand.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:eye_of_the_storm",
+      "name": "Eye of the Storm",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to all enemies.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:tempest_drake",
+      "name": "Tempest Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Deal 1 to a random enemy.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:call_the_storm",
+      "name": "Call the Storm",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy. Draw 1.",
+      "champion_spell_of": "expansion1:ilvane",
+      "rarity": "epic",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:rain_dancer",
+      "name": "Rain Dancer",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0 this round.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:squall",
+      "name": "Squall",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "target": "chosen",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +1|+1 this round.",
+      "rarity": "common",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:lightning_rod",
+      "name": "Lightning Rod",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Deal 1 to the weakest enemy.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:chain_lightning",
+      "name": "Chain Lightning",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:selka",
+      "name": "Selka Starwright",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "celestials",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a Celestial. When you play a Celestial: Grant me +1|+1. Level up: Play 3 Celestials.",
+      "level_up": {
+        "counter": "celestials",
+        "at_least": 3,
+        "into": "expansion1:selka_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:selka_2",
+      "name": "Selka, Weaver of Stars",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "celestials",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a Celestial: Grant me +1|+1 and the Celestials in your hand cost 1 less. Level up: Play 7 Celestials.",
+      "level_up": {
+        "counter": "celestials",
+        "at_least": 7,
+        "into": "expansion1:selka_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:selka_3",
+      "name": "Selka, the Star Loom",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "celestials",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a Celestial: Grant all allies +1|+1 and the Celestials in your hand cost 1 less. Round End: Conjure a Celestial.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:star_whelp",
+      "name": "Star Whelp",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:constellate"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:comet_hound",
+      "name": "Comet Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:constellate"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:nebula_serpent",
+      "name": "Nebula Serpent",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:constellate",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:stargazer",
+      "name": "Stargazer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a Celestial.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:star_chart",
+      "name": "Star Chart",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "hand_subtype:celestial",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "The Celestials in your hand cost 1 less. Draw 1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:falling_star",
+      "name": "Falling Star",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              3,
+              {
+                "subtype_count": "celestial"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 3 to an enemy, plus 1 for each Celestial ally.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:sky_leviathan",
+      "name": "Sky Leviathan",
+      "type": "unit",
+      "cost": 8,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "expansion1:constellate",
+        "overwhelm"
+      ],
+      "rarity": "epic",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:starwright_map",
+      "name": "Starwright's Map",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "subtype": "celestial"
+        },
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "subtype": "celestial"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_subtype:celestial",
+          "amount": 1
+        }
+      ],
+      "text": "Conjure 2 Celestials. The Celestials in your hand cost 1 less.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:starwrights_thread",
+      "name": "Starwright's Thread",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "subtype": "celestial"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_subtype:celestial",
+          "amount": 1
+        }
+      ],
+      "text": "Conjure a Celestial. The Celestials in your hand cost 1 less.",
+      "champion_spell_of": "expansion1:selka",
+      "rarity": "epic",
+      "region": "Starweald",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:moon_moth",
+      "name": "Moon Moth",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:constellate",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:astral_guide",
+      "name": "Astral Guide",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The Celestials in your hand cost 1 less.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:star_shower",
+      "name": "Star Shower",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "subtype": "celestial"
+        }
+      ],
+      "text": "Deal 1 to all enemies. Conjure a Celestial.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:zodiac_lion",
+      "name": "Zodiac Lion",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:constellate"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other Celestial allies +1|+1.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:teodric",
+      "name": "Brother Teodric",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:rebuke"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +0|+1. Level up: Rebuke 4 times.",
+      "level_up": {
+        "counter": "rebukes",
+        "at_least": 4,
+        "into": "expansion1:teodric_2"
+      },
+      "subtypes": [
+        "monk"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:teodric_2",
+      "name": "Teodric, Silver Hand",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rebuke",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+1. Level up: Rebuke 8 times.",
+      "level_up": {
+        "counter": "rebukes",
+        "at_least": 8,
+        "into": "expansion1:teodric_3"
+      },
+      "subtypes": [
+        "monk"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:teodric_3",
+      "name": "Teodric, the Mirror Gate",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rebuke",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rebukes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant all allies +1|+1. When the enemy casts a spell: Create a copy of it that costs 1 less.",
+      "subtypes": [
+        "monk"
+      ],
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:mirror_novice",
+      "name": "Mirror Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:rebuke"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:gatekeeper_monk",
+      "name": "Gatekeeper Monk",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "expansion1:rebuke",
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:reflecting_ward",
+      "name": "Reflecting Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Spellshield and +1|+1 this round.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:returned_blow",
+      "name": "Returned Blow",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:silver_glimpse",
+      "name": "Silver Glimpse",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Draw 1. Grant an ally +0|+2.",
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:brother_of_the_gate",
+      "name": "Brother of the Gate",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:mirror_abbot",
+      "name": "Mirror Abbot",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:rebuke",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 2.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:great_reflection",
+      "name": "Great Reflection",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies Spellshield and +2|+2.",
+      "rarity": "epic",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:mirror_rite",
+      "name": "Mirror Rite",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Spellshield. Draw 1.",
+      "champion_spell_of": "expansion1:teodric",
+      "rarity": "epic",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:silver_acolyte",
+      "name": "Silver Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "expansion1:rebuke"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:turn_aside",
+      "name": "Turn Aside",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +0|+3 this round. Draw 1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:gate_warden",
+      "name": "Gate Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:rebuke"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Spellshield.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:mirror_burst",
+      "name": "Mirror Burst",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:rebuke"
+        }
+      ],
+      "text": "Deal 3 to an enemy. Grant your allies with Rebuke +1|+1.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:lightning_lance",
+      "name": "Lightning Lance",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:thunder_squire",
+      "name": "Thunder Squire",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0 this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:dusk_owl",
+      "name": "Dusk Owl",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "celestial"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1 if you have a Celestial.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:star_calf",
+      "name": "Star Calf",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:constellate"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:reprimand",
+      "name": "Reprimand",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an enemy -2|-0 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:quiet_brother",
+      "name": "Quiet Brother",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "spellshield"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:storm_crow",
+      "name": "Storm Crow",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Storm Spark in hand.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:crackle",
+      "name": "Crackle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy. Draw 1 if you cast 2 or more spells this round.",
+      "rarity": "common",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:thunder_priest",
+      "name": "Thunder Priest",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 2 spell mana. Create a Storm Spark.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:downpour",
+      "name": "Downpour",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+0 this round.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_ilvane",
+      "art": {
+        "motif": "spiral",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:comet_rider",
+      "name": "Comet Rider",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a Celestial.",
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:starfall_blessing",
+      "name": "Starfall Blessing",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant a Celestial ally +2|+2.",
+      "rarity": "common",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:great_bear_of_stars",
+      "name": "Great Bear of Stars",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "expansion1:constellate"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +1|+1.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "celestial"
+      ],
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:weave_the_sky",
+      "name": "Weave the Sky",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "subtype": "celestial"
+        },
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "subtype": "celestial"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_subtype:celestial",
+          "amount": 2
+        }
+      ],
+      "text": "Conjure 2 Celestials. They cost 2 less.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_selka",
+      "art": {
+        "motif": "moon",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:mirror_initiate",
+      "name": "Mirror Initiate",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:rebuke"
+      ],
+      "rarity": "common",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:silver_word",
+      "name": "Silver Word",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Spellshield this round. Draw 1.",
+      "rarity": "common",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:abbot_of_echoes",
+      "name": "Abbot of Echoes",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:rebuke"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+1.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "subtypes": [
+        "monk"
+      ],
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    },
+    {
+      "id": "expansion1:judgement_returned",
+      "name": "Judgement Returned",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "permanent",
+          "with_keyword": "expansion1:rebuke"
+        }
+      ],
+      "text": "Deal 4 to an enemy. Grant your allies with Rebuke Spellshield.",
+      "rarity": "rare",
+      "region": "Starweald",
+      "support_of": "expansion1:champ_teodric",
+      "art": {
+        "motif": "mirror",
+        "hue": 245
+      }
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_grenna_1",
+      "name": "Seed of the Root",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_grenna",
+      "text": "Game Start: Add 1 mana gem toward my level-up. Create a World-Root Shoot in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gems_gained",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:world_root_shoot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_grenna_2",
+      "name": "Rich Soil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_grenna",
+      "text": "Game Start: Gain 1 mana gem and create a Bark Wall in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:bark_wall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_grenna_3",
+      "name": "Ancient Growth",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_grenna",
+      "text": "Game Start: Add 2 mana gems toward my level-up. Create 2 World-Root Shoots in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gems_gained",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:world_root_shoot",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_grenna_4",
+      "name": "Year Upon Year",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_grenna",
+      "text": "Round Start: If you have 10 mana gems, gain a Ring.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_grenna_5",
+      "name": "Shade of the Root",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_grenna",
+      "text": "Rowanne carries Root-Mother's Staff (+0|+3, Regeneration). Round Start: If you have 10 mana gems, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_grenna_6",
+      "name": "Three Rings",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_grenna",
+      "text": "With 3 Rings, you win.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "Three Rings"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "Three Rings"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_fen_1",
+      "name": "Pocket Snacks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_fen",
+      "text": "Game Start: Add 1 feeding toward my level-up. Create a Badger Treat in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:badger_treat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_fen_2",
+      "name": "Well Fed",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_fen",
+      "text": "Game Start: Gain 1 mana gem and create a Honeycomb in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:honeycomb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_fen_3",
+      "name": "Picnic Basket",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_fen",
+      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:badger_treat",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_fen_4",
+      "name": "Dig In",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_fen",
+      "text": "When an ally with Companion attacks, Feed Bramble.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:companion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_fen_5",
+      "name": "Old Friends",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_fen",
+      "text": "Fen carries Fen's Walking Stick (+1|+1, Challenger). Round Start: Grant all allies +1|+1 this round for every 5 times Bramble was fed this adventure.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "counter": "bramble_growth",
+                    "scope": "adventure"
+                  },
+                  5
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "bramble_growth",
+                    "scope": "adventure"
+                  },
+                  5
+                ]
+              },
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_fen_6",
+      "name": "Best Friends Forever",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_fen",
+      "text": "When you summon an ally with Companion, it gets its Companion growth again, and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "counter": "bramble_growth",
+                "scope": "adventure"
+              },
+              "health": {
+                "counter": "bramble_growth",
+                "scope": "adventure"
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:companion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_morel_1",
+      "name": "Damp Earth",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_morel",
+      "text": "Game Start: Add 2 Spores toward my level-up. Create a Spore Cloud in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:spore_cloud"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_morel_2",
+      "name": "Mushroom Basket",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_morel",
+      "text": "Game Start: Gain 1 mana gem and create a Puffball in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:puffball"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_morel_3",
+      "name": "Fairy Ring",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_morel",
+      "text": "Game Start: Add 3 Spores toward my level-up. Create 2 Spore Clouds in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:spore_cloud",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_morel_4",
+      "name": "Nothing Wasted",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_morel",
+      "text": "When an ally dies, grant a random ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_morel_5",
+      "name": "Spore Swarm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_morel",
+      "text": "Morel carries Mushroom Cap Hat (+1|+2, Regeneration). When you summon a Spore, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:spore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_morel_6",
+      "name": "The Rotwood Rises",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_morel",
+      "text": "Round Start: Grant all allies Sporeburst. When you summon an ally, grant it Sporeburst.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:sporeburst",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:sporeburst",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

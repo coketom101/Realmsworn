@@ -316,6 +316,20 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   - Targets `frostbitten_allies`, `stunned_allies` (your own Frostbitten / Stunned allies; Slumber).
   - Condition `source_has_status {status: frostbitten|stunned}`: the source unit is Frostbitten / Stunned now.
   - Condition `top_card_type {card_type}`: the top card of your deck is that type (Augury; false on an empty deck).
+- Batch 3 (Gearhaven, Starweald, Thornwild, Hollowfen, Saltspire; tests/suites/champions63_engine3.gd):
+  - Counter `different_cards`: +1 the first time each card (by base id) is played this battle (Exhibit;
+    Combat._recap_play).
+  - Op `gain_gem` now counts `gems_gained` (real gems only) and turns gems past 10 into the counter `rings` (Rings).
+  - Op `swell {amount}`: raises your Nexus and its maximum by the amount (Swell, usually with `{"event_amount": true}`
+    on `nexus_overheals`). Counters `swells` (times) and `swelled` (total).
+  - Op `iterate {keyword, power, health}`: every unit with that keyword (printed) in your hand and deck gets
+    +power|+health (Prototype; deck cards become derived ids through CardDB.with_mods). Counter `iterations`.
+  - Op `copy_to_hand` takes `fleeting: true` (Rebuke: a Fleeting copy of the enemy's spell).
+  - Op `mill` takes `wash_up: true`: each milled unit is summoned on your side as an Ephemeral copy (Flotsam).
+    Counter `washed_up`. card_curve values it at 1.6 per card; `side` defaults to "enemy" in the engine, but write it
+    out, because card_curve reads a mill without `side: enemy` as milling yourself.
+  - Storm needs no op: a Storm spell's effects are followed by `repeat {times: min(spells_cast_round, 3)}` of the
+    same effects (the spell's own cast is counted after its effects, so spells_cast_round is the other spells).
 
 ## Words for the new Astralab champions (2026-12-07, tools/champions63/astra_*.py)
 - Trigger `on_damaged` now carries `event_amount`: the damage the unit really took (up to its Health). Shackle

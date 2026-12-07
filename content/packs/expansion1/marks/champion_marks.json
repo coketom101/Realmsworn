@@ -542,6 +542,162 @@
    "text": "Nothing that falls in battle is wasted."
   },
   {
+   "id": "expansion1:mark_ambrel",
+   "name": "Mark of the Curator",
+   "champion": "expansion1:champ_ambrel",
+   "power": "expansion1:power_mark_ambrel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She labels everything, even the guards."
+  },
+  {
+   "id": "expansion1:mark_pell",
+   "name": "Mark of the Tinker",
+   "champion": "expansion1:champ_pell",
+   "power": "expansion1:power_mark_pell",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Never the same robot twice."
+  },
+  {
+   "id": "expansion1:mark_vosk",
+   "name": "Mark of the Overclocker",
+   "champion": "expansion1:champ_vosk",
+   "power": "expansion1:power_mark_vosk",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The red line is just a suggestion."
+  },
+  {
+   "id": "expansion1:mark_ilvane",
+   "name": "Mark of the Tempest",
+   "champion": "expansion1:champ_ilvane",
+   "power": "expansion1:power_mark_ilvane",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The storm listens when she speaks."
+  },
+  {
+   "id": "expansion1:mark_selka",
+   "name": "Mark of the Starwright",
+   "champion": "expansion1:champ_selka",
+   "power": "expansion1:power_mark_selka",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every star is a beast waiting to wake."
+  },
+  {
+   "id": "expansion1:mark_teodric",
+   "name": "Mark of the Mirror Gate",
+   "champion": "expansion1:champ_teodric",
+   "power": "expansion1:power_mark_teodric",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What is given is returned."
+  },
+  {
+   "id": "expansion1:mark_grenna",
+   "name": "Mark of the World-Root",
+   "champion": "expansion1:champ_grenna",
+   "power": "expansion1:power_mark_grenna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every ring is a year, and every year is a victory."
+  },
+  {
+   "id": "expansion1:mark_fen",
+   "name": "Mark of the Hedge",
+   "champion": "expansion1:champ_fen",
+   "power": "expansion1:power_mark_fen",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every hedge in the Thornwild knows his whistle."
+  },
+  {
+   "id": "expansion1:mark_morel",
+   "name": "Mark of the Rotwood",
+   "champion": "expansion1:champ_morel",
+   "power": "expansion1:power_mark_morel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing in the Rotwood stays dead."
+  },
+  {
+   "id": "expansion1:mark_sabeth",
+   "name": "Mark of Nine Candles",
+   "champion": "expansion1:champ_sabeth",
+   "power": "expansion1:power_mark_sabeth",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Seven are lit. Two to go."
+  },
+  {
+   "id": "expansion1:mark_mordecai",
+   "name": "Mark of the Clerk",
+   "champion": "expansion1:champ_mordecai",
+   "power": "expansion1:power_mark_mordecai",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every name is written so it can be crossed out."
+  },
+  {
+   "id": "expansion1:mark_marisol",
+   "name": "Mark of the Tidewarden",
+   "champion": "expansion1:champ_marisol",
+   "power": "expansion1:power_mark_marisol",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The sea always comes back."
+  },
+  {
+   "id": "expansion1:mark_wrack",
+   "name": "Mark of the Drowned Captain",
+   "champion": "expansion1:champ_wrack",
+   "power": "expansion1:power_mark_wrack",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The sea gives back what it takes, to him."
+  },
+  {
    "id": "expansion1:mark_wynn_6",
    "name": "Mark of the House Edge",
    "champion": "expansion1:champ_wynn",
@@ -1080,6 +1236,162 @@
     "gemstones": 150
    },
    "text": "Everything melts in the end."
+  },
+  {
+   "id": "expansion1:mark_ambrel_6",
+   "name": "Mark of the Grand Collection",
+   "champion": "expansion1:champ_ambrel",
+   "power": "expansion1:power_mark_ambrel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "No two exhibits alike, ever."
+  },
+  {
+   "id": "expansion1:mark_pell_6",
+   "name": "Mark of the Final Model",
+   "champion": "expansion1:champ_pell",
+   "power": "expansion1:power_mark_pell_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every model is the best yet."
+  },
+  {
+   "id": "expansion1:mark_vosk_6",
+   "name": "Mark of the Boiler Yards",
+   "champion": "expansion1:champ_vosk",
+   "power": "expansion1:power_mark_vosk_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing in the yards runs cool any more."
+  },
+  {
+   "id": "expansion1:mark_ilvane_6",
+   "name": "Mark of the Thunder Spire",
+   "champion": "expansion1:champ_ilvane",
+   "power": "expansion1:power_mark_ilvane_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every storm is born on her spire."
+  },
+  {
+   "id": "expansion1:mark_selka_6",
+   "name": "Mark of the Star Loom",
+   "champion": "expansion1:champ_selka",
+   "power": "expansion1:power_mark_selka_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The loom never stops."
+  },
+  {
+   "id": "expansion1:mark_teodric_6",
+   "name": "Mark of the Silver Hand",
+   "champion": "expansion1:champ_teodric",
+   "power": "expansion1:power_mark_teodric_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every spell bends toward him."
+  },
+  {
+   "id": "expansion1:mark_grenna_6",
+   "name": "Mark of the Last Ring",
+   "champion": "expansion1:champ_grenna",
+   "power": "expansion1:power_mark_grenna_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The forest remembers every year."
+  },
+  {
+   "id": "expansion1:mark_fen_6",
+   "name": "Mark of the Badger",
+   "champion": "expansion1:champ_fen",
+   "power": "expansion1:power_mark_fen_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Bramble always gets the biggest share."
+  },
+  {
+   "id": "expansion1:mark_morel_6",
+   "name": "Mark of the Fairy Ring",
+   "champion": "expansion1:champ_morel",
+   "power": "expansion1:power_mark_morel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The ring grows wider every night."
+  },
+  {
+   "id": "expansion1:mark_sabeth_6",
+   "name": "Mark of the Drowned Chapel",
+   "champion": "expansion1:champ_sabeth",
+   "power": "expansion1:power_mark_sabeth_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The water is rising, candle by candle."
+  },
+  {
+   "id": "expansion1:mark_mordecai_6",
+   "name": "Mark of Oblivion",
+   "champion": "expansion1:champ_mordecai",
+   "power": "expansion1:power_mark_mordecai_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "What is struck from the ledger is gone."
+  },
+  {
+   "id": "expansion1:mark_marisol_6",
+   "name": "Mark of the Highwater",
+   "champion": "expansion1:champ_marisol",
+   "power": "expansion1:power_mark_marisol_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Higher every tide."
+  },
+  {
+   "id": "expansion1:mark_wrack_6",
+   "name": "Mark of the Bell-Ringer",
+   "champion": "expansion1:champ_wrack",
+   "power": "expansion1:power_mark_wrack_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every bell rings for the drowned."
   }
  ]
 }

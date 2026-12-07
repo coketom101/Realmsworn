@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:rings",
+      "name": "Rings",
+      "text": "Mana gems you gain past 10 become Rings.",
+      "ai_value": 0.4,
+      "board_fx": "regrowth"
+    },
+    {
+      "id": "expansion1:companion",
+      "name": "Companion",
+      "text": "When summoned: Grant me +1|+1 for each time Bramble has been fed this adventure.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "counter": "bramble_growth",
+                "scope": "adventure"
+              },
+              "health": {
+                "counter": "bramble_growth",
+                "scope": "adventure"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "regrowth"
+    },
+    {
+      "id": "expansion1:sporeburst",
+      "name": "Sporeburst",
+      "text": "When I die: Summon 2 Spores.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "decay"
+    }
+  ]
+}

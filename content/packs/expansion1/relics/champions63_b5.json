@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_thunder_bell",
+      "name": "Thunder Bell",
+      "rarity": "epic",
+      "text": "Ilvane only. Round Start: If you cast 3 or more spells last round, create a Storm Spark.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_ilvane"
+    },
+    {
+      "id": "expansion1:relic_star_loom_shuttle",
+      "name": "Star Loom Shuttle",
+      "rarity": "epic",
+      "text": "Selka only. When you play your first Celestial each round, the Celestials in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_selka"
+    },
+    {
+      "id": "expansion1:relic_mirror_of_returning",
+      "name": "Mirror of Returning",
+      "rarity": "epic",
+      "text": "Teodric only. When you cast a spell that costs 3 or more, grant your allies with Rebuke +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:rebuke"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_teodric"
+    }
+  ]
+}

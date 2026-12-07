@@ -50,6 +50,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_ambrel",
+      "name": "Curator's Lens",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ambrel",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
       "id": "expansion1:sig_brannoc",
       "name": "Coal Gauntlet",
       "rarity": "legendary",
@@ -178,6 +194,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_fen",
+      "name": "Fen's Walking Stick",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_fen",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Challenger.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "challenger"
+      ]
+    },
+    {
       "id": "expansion1:sig_garn",
       "name": "Quenching Tongs",
       "rarity": "legendary",
@@ -207,6 +239,21 @@
       "health": 1,
       "keywords": [
         "overwhelm"
+      ]
+    },
+    {
+      "id": "expansion1:sig_grenna",
+      "name": "Root-Mother's Staff",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_grenna",
+      "archetype": "star_signature",
+      "text": "+0|+3 and Regeneration.",
+      "health": 3,
+      "keywords": [
+        "regeneration"
       ]
     },
     {
@@ -306,6 +353,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_ilvane",
+      "name": "Stormvigil Staff",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ilvane",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
       "id": "expansion1:sig_isveig",
       "name": "Black Ice Crown",
       "rarity": "legendary",
@@ -367,6 +430,54 @@
       "health": 2,
       "keywords": [
         "spellshield"
+      ]
+    },
+    {
+      "id": "expansion1:sig_marisol",
+      "name": "Tidewarden's Trident",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_marisol",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Lifesteal.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "expansion1:sig_mordecai",
+      "name": "Oblivion Quill",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_mordecai",
+      "archetype": "star_signature",
+      "text": "+1|+1 and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "expansion1:sig_morel",
+      "name": "Mushroom Cap Hat",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_morel",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
       ]
     },
     {
@@ -434,6 +545,22 @@
       ]
     },
     {
+      "id": "expansion1:sig_pell",
+      "name": "Pell's Goggles",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_pell",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
       "id": "expansion1:sig_peregrine",
       "name": "Lucky Thread",
       "rarity": "legendary",
@@ -482,6 +609,21 @@
       ]
     },
     {
+      "id": "expansion1:sig_sabeth",
+      "name": "Nine-Candle Candelabra",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_sabeth",
+      "archetype": "star_signature",
+      "text": "+0|+2 and SpellShield.",
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
       "id": "expansion1:sig_sabine",
       "name": "Star-Court Fan",
       "rarity": "legendary",
@@ -493,6 +635,22 @@
       "text": "+1|+1 and Elusive.",
       "power": 1,
       "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "expansion1:sig_selka",
+      "name": "Starwright's Shawl",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_selka",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Elusive.",
+      "power": 1,
+      "health": 2,
       "keywords": [
         "elusive"
       ]
@@ -575,6 +733,21 @@
       "health": 1,
       "keywords": [
         "quick_attack"
+      ]
+    },
+    {
+      "id": "expansion1:sig_teodric",
+      "name": "Silver Hand Mirror",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_teodric",
+      "archetype": "star_signature",
+      "text": "+0|+2 and SpellShield.",
+      "health": 2,
+      "keywords": [
+        "spellshield"
       ]
     },
     {
@@ -690,6 +863,21 @@
       ]
     },
     {
+      "id": "expansion1:sig_vosk",
+      "name": "Overclock Gauntlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_vosk",
+      "archetype": "star_signature",
+      "text": "+2|+0 and Quick Attack.",
+      "power": 2,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
       "id": "expansion1:sig_wenna",
       "name": "Wyrmscale Cloak",
       "rarity": "legendary",
@@ -703,6 +891,22 @@
       "health": 1,
       "keywords": [
         "regeneration"
+      ]
+    },
+    {
+      "id": "expansion1:sig_wrack",
+      "name": "Drowned Bell Clapper",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_wrack",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Tough.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "tough"
       ]
     },
     {

@@ -894,6 +894,8 @@ func _recap_play(p, id):
 	var base = db.base_of(str(id))
 	if not players[p].has("plays"):
 		players[p]["plays"] = {}
+	if not players[p]["plays"].has(base):
+		_count(p, "different_cards", 1)   # Exhibit (63 new champions batch 3): different cards played this battle
 	players[p]["plays"][base] = int(players[p]["plays"].get(base, 0)) + 1
 
 func _cast(item):

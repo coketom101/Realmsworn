@@ -129,7 +129,7 @@ OWN = {"self", "own_nexus", "chosen_ally", "all_allies", "other_allies", "weakes
 # Flat values for ops (per use; *amt = per point of amount).
 FLAT = {
     "frostbite": 2.5, "stun": 3.0, "silence": 3.0, "recall": 3.0, "kill": 6.0, "capture": 5.0,
-    "steal_unit": 8.0, "rally": 3.0, "gain_gem": 3.0, "conjure": 2.5, "copy_spell": 3.0, "saga": 3.0, "copy_to_hand": 2.5,
+    "steal_unit": 8.0, "rally": 3.0, "gain_gem": 3.0, "conjure": 2.5, "copy_spell": 3.0, "saga": 3.0, "copy_to_hand": 2.5, "iterate": 3.0,
     "create_copy": 4.0, "destroy_landmark": 3.0, "cleanse": 1.0, "duel": 3.0, "graft": 3.0,
     "outfit": 2.0, "talisman": 2.0, "reflect": 3.0, "knot": 2.0, "masquerade": 2.0, "gambit": 2.0,
     "transform": 3.0, "win_game": 3.0, "gain_power": 3.0, "shuffle_into_deck": 1.0, "set_stats": 3.0,
@@ -138,7 +138,7 @@ FLAT = {
 PER_AMOUNT = {
     "draw": 2.0, "recruit": 4.5, "refill_mana": 1.0, "gain_spell_mana": 1.0, "reduce_cost": 1.0, "foresee": 0.6,
     "advance_countdown": 1.0, "mill": 1.0, "steal_card": 2.0, "toss": 0.2, "gain_gold": 0.5, "hone": 1.5,
-    "forge": 1.5, "volley": 1.5,
+    "forge": 1.5, "volley": 1.5, "swell": 1.0,
 }
 HARMFUL = {"damage", "kill", "stun", "frostbite", "silence", "capture", "toss"}
 UNRATED_OPS = {"win_game", "gain_power", "gambit", "masquerade", "knot", "din", "set_stats", "talisman", "outfit"}
@@ -354,6 +354,8 @@ class Scorer:
                 a = self.amount(e.get("count", 1), notes) * self.amount(e.get("power", 1), notes)
             if op == "mill" and e.get("side") != "enemy":
                 return 0.0
+            if op == "mill" and e.get("wash_up"):
+                a *= 1.6     # Flotsam: milled units wash up on your side as Ephemeral copies
             return PER_AMOUNT[op] * a * self.target_mult(t) * cond
         if op in FLAT:
             return FLAT[op] * (self.target_mult(t) if t in MANY else 1.0) * cond

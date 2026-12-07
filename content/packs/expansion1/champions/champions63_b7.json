@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_sabeth",
+      "name": "Sabeth Nine-Candles",
+      "card": "expansion1:sabeth",
+      "region": "Hollowfen",
+      "homeland": "the Drowned Chapel",
+      "description": "Sabeth lights a candle in the Drowned Chapel every year, and every year the Hollowfen gets a little darker. When the ninth candle is lit, she says, something will be undone. She will not say what.",
+      "playstyle": "control",
+      "themes": [
+        "alt_win",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_sabeth",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_book_of_unmaking",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:chapel_warden",
+        "expansion1:midnight_vigil"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:candle_acolyte",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Candle Acolytes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:grand_coven"
+            ]
+          },
+          "text": "Add a Grand Coven to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:black_candle",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Black Candles start with Insight Rune"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_book_of_unmaking"
+            ]
+          },
+          "text": "Unlock the Book of Unmaking relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:chanting_witch",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Chanting Witches start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sabeth",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ninefold_chant",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Ninefold Chants start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bog_hag",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bog Hags start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_landmarks",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "expansion1:grand_coven",
+        "expansion1:the_unmaking_hour",
+        "expansion1:chapel_warden"
+      ]
+    },
+    {
+      "id": "expansion1:champ_mordecai",
+      "name": "Mordecai Inkwell, Oblivion Clerk",
+      "card": "expansion1:mordecai",
+      "region": "Hollowfen",
+      "homeland": "the Office of Oblivion",
+      "description": "Mordecai keeps the records of the Office of Oblivion, where things are written down so that they can be crossed out. When he strikes a name from the ledger, it is gone from the world.",
+      "playstyle": "control",
+      "themes": [
+        "spells",
+        "alt_win"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_mordecai",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_bottomless_inkwell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:ledger_keeper",
+        "expansion1:struck_from_record"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:blot",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Blots start with Insight Rune"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:oblivion_ledger"
+            ]
+          },
+          "text": "Add a Oblivion Ledger to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ink_familiar",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Ink Familiars start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_bottomless_inkwell"
+            ]
+          },
+          "text": "Unlock the Bottomless Inkwell relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:strike_through",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Strike Throughs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:mordecai",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:archive_clerk",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Archive Clerks start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:erasure",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Erasures start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:oblivion_ledger",
+        "expansion1:ink_leviathan",
+        "expansion1:struck_from_record"
+      ]
+    },
+    {
+      "id": "expansion1:champ_marisol",
+      "name": "Marisol Tidewarden, the Highwater",
+      "card": "expansion1:marisol",
+      "region": "Saltspire",
+      "homeland": "the Highwater Wall",
+      "description": "Marisol keeps the Highwater Wall that holds the sea back from Saltspire. When the tide rises, she rises with it, and the wall gets taller.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "alt_win"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_marisol",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_highwater_shell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:reef_colossus",
+        "expansion1:king_tide"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tide_pool",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Tide Pools start with Insight Rune"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:tidal_surge"
+            ]
+          },
+          "text": "Add a Tidal Surge to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:shell_priestess",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shell Priestesses start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_highwater_shell"
+            ]
+          },
+          "text": "Unlock the Highwater Shell relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:high_tide",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your High Tides start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:marisol",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:salt_warden",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Salt Wardens start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:coral_guardian",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Coral Guardians start with Lean Build (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_healing"
+      ],
+      "reward_cards": [
+        "expansion1:tidal_surge",
+        "expansion1:leviathan_mother",
+        "expansion1:spring_tide"
+      ]
+    },
+    {
+      "id": "expansion1:champ_wrack",
+      "name": "Captain Wrack of the Drowned Bell",
+      "card": "expansion1:wrack",
+      "region": "Saltspire",
+      "homeland": "the Drowned Bell",
+      "description": "Captain Wrack's ship sank a hundred years ago, and he is still its captain. Whatever the sea takes, the Drowned Bell brings back, and it all belongs to Wrack now.",
+      "playstyle": "control",
+      "themes": [
+        "death",
+        "alt_win"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_wrack",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_barnacled_spyglass",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:sea_hag",
+        "expansion1:all_hands_lost"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:salvage",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Salvages start with Insight Rune"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:ghost_ship"
+            ]
+          },
+          "text": "Add a Ghost Ship to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:drowned_deckhand",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Drowned Deckhands start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_barnacled_spyglass"
+            ]
+          },
+          "text": "Unlock the Barnacled Spyglass relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bell_ringer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bell Ringers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wrack",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:undertow",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Undertows start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tidal_haul",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Tidal Hauls start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:ghost_ship",
+        "expansion1:deep_trawl",
+        "expansion1:sea_hag"
+      ]
+    }
+  ]
+}

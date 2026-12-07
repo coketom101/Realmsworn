@@ -49,21 +49,27 @@ def problems(outs):
         except (ValueError, OSError):
             continue
         if isinstance(data, dict):
-            for v in data.values():
+            for kind, v in data.items():
                 for e in v if isinstance(v, list) else []:
                     if isinstance(e, dict) and isinstance(e.get("id"), str):
-                        seen.setdefault(e["id"], path)
+                        seen.setdefault((kind, e["id"]), path)
     filters = open(os.path.join(os.path.dirname(CONTENT), "src", "content", "champion_filters.gd"), encoding="utf-8").read()
     block = filters[filters.find("const THEMES"):]
     themes = set(re.findall(r'^\t\["([a-z_]+)"', block[:block.find("\n]")], re.M))
     out = []
+    mine = {}
     for path, data in outs.items():
-        for v in data.values():
+        for kind, v in data.items():
             for e in v if isinstance(v, list) else []:
                 if not isinstance(e, dict):
                     continue
-                if e.get("id") in seen:
-                    out.append("%s: id already used in %s" % (e["id"], os.path.relpath(seen[e["id"]], CONTENT)))
+                if (kind, e.get("id")) in seen:
+                    out.append("%s: id already used in %s" % (e["id"], os.path.relpath(seen[(kind, e["id"])], CONTENT)))
+                elif isinstance(e.get("id"), str) and (kind, e["id"]) in mine and mine[(kind, e["id"])] != path:
+                    out.append("%s: id used by two batches (%s and %s)" % (e["id"], os.path.relpath(mine[(kind, e["id"])], CONTENT),
+                                                                         os.path.relpath(path, CONTENT)))
+                if isinstance(e.get("id"), str):
+                    mine.setdefault((kind, e["id"]), path)
                 for t in e.get("themes", []):
                     if t not in themes:
                         out.append("%s: unknown theme %s (champion_filters.gd THEMES)" % (e.get("id"), t))

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_grenna",
+      "name": "World-Root (starter)",
+      "champion": "expansion1:grenna",
+      "format": "starter",
+      "cards": {
+        "expansion1:grenna": 2,
+        "expansion1:root_song": 2,
+        "expansion1:root_tender": 2,
+        "expansion1:seedling_druid": 2,
+        "expansion1:world_root_shoot": 2,
+        "expansion1:ancient_oak": 2,
+        "expansion1:bark_wall": 2,
+        "expansion1:ringwood_ent": 2,
+        "expansion1:sprout": 2,
+        "expansion1:thorn_ring_druid": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_fen",
+      "name": "Barrowby (starter)",
+      "champion": "expansion1:fen",
+      "format": "starter",
+      "cards": {
+        "expansion1:fen": 2,
+        "expansion1:fens_satchel": 2,
+        "expansion1:badger_treat": 2,
+        "expansion1:hedge_hare": 2,
+        "expansion1:honeycomb": 2,
+        "expansion1:village_dog": 2,
+        "expansion1:thicket_guard": 2,
+        "expansion1:hedge_path": 2,
+        "expansion1:burrow_kit": 2,
+        "expansion1:acorn_cache": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_morel",
+      "name": "Mother (starter)",
+      "champion": "expansion1:morel",
+      "format": "starter",
+      "cards": {
+        "expansion1:morel": 2,
+        "expansion1:morels_blessing": 2,
+        "expansion1:puffball": 2,
+        "expansion1:mycelium_crawler": 2,
+        "expansion1:toadstool_guard": 2,
+        "expansion1:rot_feeder": 2,
+        "expansion1:spore_cloud": 2,
+        "expansion1:shelf_fungus_knight": 2,
+        "expansion1:gloom_cap": 2,
+        "expansion1:rich_compost": 2
+      }
+    }
+  ]
+}

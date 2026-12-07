@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ilvane_1",
+      "name": "First Rumble",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilvane",
+      "text": "Game Start: Add 3 spells cast toward my level-up. Create a Storm Spark in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spells_cast",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilvane_2",
+      "name": "Charged Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilvane",
+      "text": "Game Start: Gain 1 mana gem and 2 spell mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilvane_3",
+      "name": "Gathering Clouds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilvane",
+      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spells_cast",
+              "amount": 6
+            },
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilvane_4",
+      "name": "Rolling Thunder",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilvane",
+      "text": "When you cast your 3rd spell each round, gain 2 spell mana.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilvane_5",
+      "name": "Storm Front",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilvane",
+      "text": "Ilvane carries Stormvigil Staff (+1|+1, SpellShield). When you cast your 2nd or later spell each round, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilvane_6",
+      "name": "Seven Storms",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilvane",
+      "text": "When you cast your 5th spell in a round, you win.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "Seven Storms"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_selka_1",
+      "name": "First Thread",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_selka",
+      "text": "Game Start: Add 1 Celestial toward my level-up. Conjure a Celestial.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "celestials",
+              "amount": 1
+            },
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_selka_2",
+      "name": "Night Sky",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_selka",
+      "text": "Game Start: Gain 1 mana gem. The Celestials in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_selka_3",
+      "name": "Woven Herd",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_selka",
+      "text": "Game Start: Add 2 Celestials toward my level-up. Conjure 2 Celestials.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "celestials",
+              "amount": 2
+            },
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            },
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_selka_4",
+      "name": "Rising Stars",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_selka",
+      "text": "Round Start: The Celestials in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_selka_5",
+      "name": "Starlit Host",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_selka",
+      "text": "Selka carries Starwright's Shawl (+1|+2, Elusive). When you play a Celestial, grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_selka_6",
+      "name": "Twin Stars",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_selka",
+      "text": "When you play a Celestial, summon an Ephemeral copy of it.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_teodric_1",
+      "name": "Polished Silver",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_teodric",
+      "text": "Game Start: Add 2 Rebukes toward my level-up. Create a Mirror Novice in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rebukes",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:mirror_novice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_teodric_2",
+      "name": "Morning Vigil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_teodric",
+      "text": "Game Start: Gain 1 mana gem and create a Silver Glimpse in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:silver_glimpse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_teodric_3",
+      "name": "Hall of Mirrors",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_teodric",
+      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rebukes",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:mirror_novice",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_teodric_4",
+      "name": "Answer in Kind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_teodric",
+      "text": "When the enemy casts a spell, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_teodric_5",
+      "name": "Brothers in Silver",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_teodric",
+      "text": "Teodric carries Silver Hand Mirror (+0|+2, SpellShield). When you summon an ally with Rebuke, grant it Spellshield.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:rebuke"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_teodric_6",
+      "name": "Nothing Is Lost",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_teodric",
+      "text": "When the enemy casts a spell, create a copy of it in hand that costs 2 less.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

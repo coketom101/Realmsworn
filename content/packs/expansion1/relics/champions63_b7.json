@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_book_of_unmaking",
+      "name": "Book of Unmaking",
+      "rarity": "epic",
+      "text": "Sabeth only. Round End: If you have a landmark, grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_sabeth"
+    },
+    {
+      "id": "expansion1:relic_bottomless_inkwell",
+      "name": "Bottomless Inkwell",
+      "rarity": "epic",
+      "text": "Mordecai only. When you cast a spell that costs 3 or more, add 1 Ink.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_mordecai"
+    },
+    {
+      "id": "expansion1:relic_highwater_shell",
+      "name": "Highwater Shell",
+      "rarity": "epic",
+      "text": "Marisol only. Round Start: Heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_marisol"
+    },
+    {
+      "id": "expansion1:relic_barnacled_spyglass",
+      "name": "Barnacled Spyglass",
+      "rarity": "epic",
+      "text": "Wrack only. When summoned: Allies with Flotsam make the enemy discard the top card of their deck.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:flotsam"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_wrack"
+    }
+  ]
+}

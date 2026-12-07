@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ilvane",
+      "name": "Tempest-Caller (starter)",
+      "champion": "expansion1:ilvane",
+      "format": "starter",
+      "cards": {
+        "expansion1:ilvane": 2,
+        "expansion1:call_the_storm": 2,
+        "expansion1:static_charge": 2,
+        "expansion1:gale_step": 2,
+        "expansion1:thunderclap": 2,
+        "expansion1:sky_reading": 2,
+        "expansion1:storm_acolyte": 2,
+        "expansion1:cloud_herald": 2,
+        "expansion1:rain_dancer": 2,
+        "expansion1:squall": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_selka",
+      "name": "Starwright (starter)",
+      "champion": "expansion1:selka",
+      "format": "starter",
+      "cards": {
+        "expansion1:selka": 2,
+        "expansion1:starwrights_thread": 2,
+        "expansion1:star_whelp": 2,
+        "expansion1:comet_hound": 2,
+        "expansion1:nebula_serpent": 2,
+        "expansion1:stargazer": 2,
+        "expansion1:star_chart": 2,
+        "expansion1:falling_star": 2,
+        "expansion1:moon_moth": 2,
+        "expansion1:astral_guide": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_teodric",
+      "name": "Brother (starter)",
+      "champion": "expansion1:teodric",
+      "format": "starter",
+      "cards": {
+        "expansion1:teodric": 2,
+        "expansion1:mirror_rite": 2,
+        "expansion1:mirror_novice": 2,
+        "expansion1:gatekeeper_monk": 2,
+        "expansion1:reflecting_ward": 2,
+        "expansion1:returned_blow": 2,
+        "expansion1:silver_glimpse": 2,
+        "expansion1:brother_of_the_gate": 2,
+        "expansion1:silver_acolyte": 2,
+        "expansion1:turn_aside": 2
+      }
+    }
+  ]
+}

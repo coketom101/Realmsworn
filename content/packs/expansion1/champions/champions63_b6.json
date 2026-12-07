@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_grenna",
+      "name": "Rowanne of the World-Root",
+      "card": "expansion1:grenna",
+      "region": "Thornwild",
+      "homeland": "the World-Root",
+      "description": "Rowanne tends the World-Root, the oldest tree in the Thornwild, whose roots hold the whole forest together. Every year it grows another ring, and so does she.",
+      "playstyle": "ramp",
+      "themes": [
+        "growth",
+        "alt_win"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_grenna",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_amber_seed",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:forest_colossus",
+        "expansion1:deep_roots"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:root_tender",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Root Tenders start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:heartwood_titan"
+            ]
+          },
+          "text": "Add a Heartwood Titan to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:world_root_shoot",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your World-Root Shoots start with Insight Rune"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_amber_seed"
+            ]
+          },
+          "text": "Unlock the Amber Seed relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ancient_oak",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Ancient Oaks start with Lean Build (cost 1 less)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:grenna",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:seedling_druid",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Seedling Druids start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ringwood_ent",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Ringwood Ents start with Lean Build (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_giants",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:heartwood_titan",
+        "expansion1:grove_awakening",
+        "expansion1:moss_giant"
+      ]
+    },
+    {
+      "id": "expansion1:champ_fen",
+      "name": "Fen Barrowby and Bramble",
+      "card": "expansion1:fen",
+      "region": "Thornwild",
+      "homeland": "Barrowby Hedge",
+      "description": "Fen is a hedge-warden of the Thornwild, and Bramble is his badger. Fen is small and Bramble is not, and Bramble gets a little bigger after every adventure.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "engine"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_fen",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_brambles_collar",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:hedge_warden",
+        "expansion1:hedge_feast"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hedge_hare",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hedge Hares start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:old_brock"
+            ]
+          },
+          "text": "Add a Old Brock to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:badger_treat",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Badger Treats start with Insight Rune"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_brambles_collar"
+            ]
+          },
+          "text": "Unlock the Bramble's Collar relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:village_dog",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Village Dogs start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fen",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:honeycomb",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Honeycombs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:thicket_guard",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Thicket Guards start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "expansion1:old_brock",
+        "expansion1:feast_of_acorns",
+        "expansion1:hedge_warden"
+      ]
+    },
+    {
+      "id": "expansion1:champ_morel",
+      "name": "Mother Morel",
+      "card": "expansion1:morel",
+      "region": "Thornwild",
+      "homeland": "the Rotwood",
+      "description": "Mother Morel lives where the Thornwild rots, and she likes it there. Nothing that dies in the Rotwood stays dead. It comes back as mushrooms, which is better.",
+      "playstyle": "midrange",
+      "themes": [
+        "death",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_morel",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_spore_lantern",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:shelf_fungus_knight",
+        "expansion1:mycelial_web"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:puffball",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Puffballs start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:great_fungus"
+            ]
+          },
+          "text": "Add a Great Fungus to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spore_cloud",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spore Clouds start with Insight Rune"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_spore_lantern"
+            ]
+          },
+          "text": "Unlock the Spore Lantern relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:mycelium_crawler",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Mycelium Crawlers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:morel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:decompose",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Decomposes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:toadstool_guard",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Toadstool Guards start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "expansion1:great_fungus",
+        "expansion1:bloom_of_rot",
+        "expansion1:decompose"
+      ]
+    }
+  ]
+}

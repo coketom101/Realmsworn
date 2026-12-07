@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:exhibit",
+      "name": "Exhibit",
+      "text": "When summoned: Grant me +1|+1 for every 4 different cards you have played.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "div": [
+                  {
+                    "counter": "different_cards"
+                  },
+                  4
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "different_cards"
+                  },
+                  4
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "gilded"
+    },
+    {
+      "id": "expansion1:prototype",
+      "name": "Prototype",
+      "text": "When played: Every Prototype in your hand and deck gets +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "expansion1:redline",
+      "name": "Redline",
+      "text": "Round Start: I'm Stunned, then Redline ends. It ends early if I kill a unit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "self"
+            },
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline"
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -0.5,
+      "board_fx": "heat"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_sabeth_1",
+      "name": "First Candle",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabeth",
+      "text": "Game Start: Add 2 Rite steps toward my level-up. Create a Black Candle in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:black_candle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabeth_2",
+      "name": "Salt and Ash",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabeth",
+      "text": "Game Start: Gain 1 mana gem and create a Circle of Salt in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:circle_of_salt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabeth_3",
+      "name": "Three Candles Lit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabeth",
+      "text": "Game Start: Add 3 Rite steps toward my level-up. Create 2 Black Candles in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:black_candle",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabeth_4",
+      "name": "Deeper Chant",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabeth",
+      "text": "When you play an ally with Rite, advance your landmarks 1 more.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:rite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabeth_5",
+      "name": "The Coven Gathers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabeth",
+      "text": "Sabeth carries Nine-Candle Candelabra (+0|+2, SpellShield). When you summon an ally with Rite, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:rite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sabeth_6",
+      "name": "A Shorter Rite",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sabeth",
+      "text": "Game Start: Place a Lesser Rite (Countdown 7: you win). Round Start: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:lesser_rite"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mordecai_1",
+      "name": "Fresh Ink",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mordecai",
+      "text": "Game Start: Add 2 Ink. Create a Blot in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:blot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mordecai_2",
+      "name": "Office Hours",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mordecai",
+      "text": "Game Start: Gain 1 mana gem and create a Marginalia in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:marginalia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mordecai_3",
+      "name": "Full Inkwell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mordecai",
+      "text": "Game Start: Add 4 Ink. Create 2 Blots in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 4
+            },
+            {
+              "op": "create",
+              "card": "expansion1:blot",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mordecai_4",
+      "name": "Double Entry",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mordecai",
+      "text": "When you cast a spell, add 1 more Ink.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mordecai_5",
+      "name": "Clerks of Oblivion",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mordecai",
+      "text": "Mordecai carries Oblivion Quill (+1|+1, SpellShield). When you cast a spell, grant your allies with Redact +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:redact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mordecai_6",
+      "name": "Struck Out",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mordecai",
+      "text": "Round Start: The enemy discards the top card of their deck for every 2 Ink you have.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "ink"
+                  },
+                  2
+                ]
+              },
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_marisol_1",
+      "name": "Morning Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_marisol",
+      "text": "Game Start: Add 1 Swell toward my level-up. Create a Tide Pool in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "swells",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:tide_pool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_marisol_2",
+      "name": "Sea Wall",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_marisol",
+      "text": "Game Start: Gain 1 mana gem. Raise your Nexus and its maximum by 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "swell",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_marisol_3",
+      "name": "Flood Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_marisol",
+      "text": "Game Start: Add 2 Swells toward my level-up. Create 2 Tide Pools in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "swells",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:tide_pool",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_marisol_4",
+      "name": "The Wall Holds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_marisol",
+      "text": "When your Nexus is healed past full, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_marisol_5",
+      "name": "Salt in the Blood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_marisol",
+      "text": "Marisol carries Tidewarden's Trident (+1|+2, Lifesteal). When you heal, grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_marisol_6",
+      "name": "Highwater Rising",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_marisol",
+      "text": "Round End: If your Nexus has Swelled 12 in total, you win.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "Highwater Rising"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "swelled"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wrack_1",
+      "name": "Wreckage",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wrack",
+      "text": "Game Start: Add 1 washed-up unit toward my level-up. Create a Salvage in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "washed_up",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:salvage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wrack_2",
+      "name": "Low Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wrack",
+      "text": "Game Start: Gain 1 mana gem. The enemy discards the top 2 cards of their deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wrack_3",
+      "name": "Shipwreck Coast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wrack",
+      "text": "Game Start: Add 2 washed-up units toward my level-up. Create 2 Salvages in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "washed_up",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:salvage",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wrack_4",
+      "name": "Everything Floats",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wrack",
+      "text": "Round Start: The enemy discards the top card of their deck (units wash up).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wrack_5",
+      "name": "Crew of the Drowned",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wrack",
+      "text": "Wrack carries Drowned Bell Clapper (+2|+1, Tough). Round End: Grant your Ephemeral allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "ephemeral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wrack_6",
+      "name": "The Bell Tolls for All",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wrack",
+      "text": "Round Start: The enemy discards the top card of their deck for each ally you have (units wash up).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": {
+                "count": "allies"
+              },
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

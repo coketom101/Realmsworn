@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ambrel",
+      "name": "Curator (starter)",
+      "champion": "expansion1:ambrel",
+      "format": "starter",
+      "cards": {
+        "expansion1:ambrel": 2,
+        "expansion1:acquisition": 2,
+        "expansion1:curio_seeker": 2,
+        "expansion1:clockwork_docent": 2,
+        "expansion1:catalogue": 2,
+        "expansion1:gallery_guard": 2,
+        "expansion1:travelling_exhibit": 2,
+        "expansion1:museum_automaton": 2,
+        "expansion1:velvet_rope_usher": 2,
+        "expansion1:appraisal": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_pell",
+      "name": "Tinker (starter)",
+      "champion": "expansion1:pell",
+      "format": "starter",
+      "cards": {
+        "expansion1:pell": 2,
+        "expansion1:pells_workbench": 2,
+        "expansion1:sprocket_mk1": 2,
+        "expansion1:gear_hound": 2,
+        "expansion1:steam_walker": 2,
+        "expansion1:iron_tinker": 2,
+        "expansion1:blueprint": 2,
+        "expansion1:test_run": 2,
+        "expansion1:cog_squire": 2,
+        "expansion1:scrap_collector": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_vosk",
+      "name": "Overclocker (starter)",
+      "champion": "expansion1:vosk",
+      "format": "starter",
+      "cards": {
+        "expansion1:vosk": 2,
+        "expansion1:overdrive": 2,
+        "expansion1:overclock_lever": 2,
+        "expansion1:spark_jockey": 2,
+        "expansion1:boiler_brute": 2,
+        "expansion1:turbine_knight": 2,
+        "expansion1:pressure_gauge": 2,
+        "expansion1:piston_titan": 2,
+        "expansion1:steam_runner": 2,
+        "expansion1:coolant_flask": 2
+      }
+    }
+  ]
+}

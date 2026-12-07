@@ -565,7 +565,12 @@ static func run(c, effect, ctx, depth = 0):
 			for i in range(amount):
 				if c.players[side]["deck"].is_empty():
 					break
-				c.fx.append({"t": "cards", "how": "mill", "p": side, "card": c.db.strip_mods(c.players[side]["deck"].pop_front())})   # UI only
+				var milled = c.players[side]["deck"].pop_front()
+				c.fx.append({"t": "cards", "how": "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				# wash_up (Flotsam): a milled unit washes up on your side as an Ephemeral copy (counter washed_up).
+				if effect.get("wash_up", false) and c.db.materialize(milled) and c.card(milled)["type"] == "unit":
+					if c.summon_copy(p, milled, true, "") != null:
+						c._count(p, "washed_up", 1)
 		"gain_gold":
 			# Adventure gold, paid after the battle if you win it (AdventureRun.finish_combat); counts gold_gained.
 			var store = c.players[p]["persist"]["counters"]
@@ -576,7 +581,37 @@ static func run(c, effect, ctx, depth = 0):
 		"refill_mana":
 			c.players[p]["mana"] = min(c.players[p]["gems"], c.players[p]["mana"] + amount)
 		"gain_gem":
-			c.players[p]["gems"] = min(10, c.players[p]["gems"] + amount)
+			# Counts gems_gained; gems past 10 become Rings (counter rings, 63 new champions batch 3).
+			var before = c.players[p]["gems"]
+			c.players[p]["gems"] = min(10, before + amount)
+			c._count(p, "gems_gained", c.players[p]["gems"] - before)
+			if before + amount > 10:
+				c._count(p, "rings", before + amount - max(10, before))
+		"swell":
+			# Swell: raises your Nexus and its maximum by the amount (counters swells: times, swelled: total).
+			if amount > 0:
+				c.players[p]["max_nexus"] += amount
+				c.players[p]["nexus"] += amount
+				c._count(p, "swells", 1)
+				c._count(p, "swelled", amount)
+		"iterate":
+			# Prototype: every unit with the keyword in your hand and deck gets +power|+health (counter iterations).
+			var kw = str(effect.get("keyword", ""))
+			var ip = value(c, effect.get("power", 1), ctx)
+			var ih = value(c, effect.get("health", 1), ctx)
+			var hand = c.players[p]["hand"]
+			for i in range(hand.size()):
+				var hc = c.card(hand[i])
+				if hc["type"] == "unit" and hc.get("keywords", []).has(kw):
+					c.change_hand_card(p, i, 0, ip, ih)
+			var deck = c.players[p]["deck"]
+			for i in range(deck.size()):
+				var dc = c.card(deck[i])
+				if dc["type"] == "unit" and dc.get("keywords", []).has(kw):
+					var nid = c.db.with_mods(deck[i], 0, ip, ih)
+					if nid != "":
+						deck[i] = nid
+			c._count(p, "iterations", 1)
 		"tax":
 			# Raises the cost of cards in the enemy's hand (cards: a hand selector read on the enemy side). Counter "tithed".
 			var foe = 1 - p
@@ -690,7 +725,7 @@ static func run(c, effect, ctx, depth = 0):
 			if ev != "" and c.db.materialize(ev):
 				var copy_id = ev if amount <= 0 else c.db.with_mods(ev, -amount)
 				for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-					c.create_in_hand(p, copy_id if copy_id != "" else ev)
+					c.create_in_hand(p, copy_id if copy_id != "" else ev, effect.get("fleeting", false))
 		"foresee":
 			c.foresee(p, amount)
 		"spend_stacks":

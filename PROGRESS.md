@@ -2887,3 +2887,21 @@ Thomas: "anywhere possible for everything in the game with both code and free so
   forms no longer eat an ally every Round End and his deck plays Bone Bearer and Hollow Choir) all twelve win 41% to
   60%: Vexis 60, Null 57, Orvanne 57, Dreadmaw 54, Unburdened 52, Seratha 50, Kethra 47, Benedikt 42, Ysmeine 42,
   Hollowmaw 41, Odile 41, Lumen 41 (the older Astralab champions: 34% to 92%). Nothing was lowered.
+
+## 2.1 release sweep (2026-12-07, polish thread)
+- Release of the 83 new champions (PRs 175-181), sound effects everywhere (PR 174) and 2.0 polish batches 2-4
+  (PRs 171-173). Notes: docs/releases/2.1.md.
+- Phone art pack: the new pictures took it from 80.6 to 121 MB (8,301 pictures). Thomas agreed to slightly smaller
+  phone pictures: cards 224 px (was 240), items 240 (was 288), WebP quality 0.56 (was 0.65), and the packed .import
+  files keep only their [remap] section (they were 0.75 kB a picture of import settings Godot does not read in an
+  exported game). Built locally: 93.6 MB, and every one of the 8,301 pictures loads from it in an empty project.
+  build_apk.sh now warns (a GitHub warning on the run) when the pack passes ART_PACK_WARN_MB (100).
+- tools/touch_check.gd failed now and then ("a long-press shows the enlarged card"): since batch 2 the deck sits on
+  the left, so the leftmost hand card right after the opening hand can be the card still flying in from the deck,
+  and the finger landed on it before it flew away. The check now waits until the hand's cards have landed. Version
+  2.0 passed 4 of 4, main 1 of 4 before and 5 of 5 after.
+- Checks on main a9116ebf: adventure start (4 sizes), battle fit, shop (phone and PC), drags, boss HUD, full-screen
+  clicks, window shapes: 0 failures; screen sweeps at 1280x800, 1422x800, 1934x1080 touch, 1778x800 touch and the
+  `rich` profile at PC and phone: 0 problems; playtest PC and phone: 0 errors; Studio walkthrough 597 steps,
+  0 failures; random play 3,000 steps x 8 seeds (4 phone, 4 PC): 0 errors, no page taller than the window; six
+  saves made by 2.0 (four rich profiles in a battle, two from random play) resume and play to the end: 0 errors.

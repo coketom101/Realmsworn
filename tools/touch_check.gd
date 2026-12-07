@@ -16,6 +16,7 @@ var failures = 0
 var out_dir = "user://"
 var card = null
 var hand_before = 0
+var settle_tries = 0
 var tapped = -1
 
 func _initialize():
@@ -79,6 +80,12 @@ func _process(_delta):
 			wait_until = frame + 5
 		1:
 			card = hand_card()
+			# A card drawn at Round Start flies in from the deck (on the left since 2.0 batch 2) and turns over: wait
+			# until the hand has settled, or the finger lands on a card that then flies away from under it.
+			if card != null and card.get_global_rect().size.x < card.custom_minimum_size.x * 0.95 and settle_tries < 120:
+				settle_tries += 1
+				wait_until = frame + 2
+				return false
 			check(card != null, "a hand card is on screen")
 			if card == null:
 				return _finish()

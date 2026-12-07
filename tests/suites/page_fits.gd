@@ -89,7 +89,7 @@ func test_every_adventure_page_can_scroll_as_a_whole():
 		check(not _inside(_last(ui, "RunPanel"), page) and not _inside(_last(ui, "TitleBar"), page), "%s: the title bar and the run panel stay outside it" % status)
 		var footer = _last(ui, "PageFooter")
 		check(footer != null and not _inside(footer, page) and footer.get_parent() == page.get_parent(), "%s: and so does the footer for the screen's way out" % status)
-		check(footer.visible == (status == "shop"), "%s: the footer shows only when a screen uses it" % status)
+		check(footer.visible == (status in ["shop", "map"]), "%s: the footer shows only when a screen uses it (shop: Leave, map: Abandon run)" % status)
 		seen.append(status)
 	check(seen.size() >= 5, "checked %s" % [seen])
 	completed = true

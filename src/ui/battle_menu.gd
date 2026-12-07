@@ -153,6 +153,12 @@ static func panel(host) -> Control:
 	resume.set_meta("back", true)   # the back gesture closes the menu again
 	UITheme.primary(resume)
 	_item(v, "Save & quit" if host.run != null else "Main menu", _leave(host, host.show_menu))
+	if host.run != null and not host.watching and not host.run.state.has("guided"):
+		# give up the whole adventure (asks first: main.ask_abandon_run)
+		var ab = _item(v, "Abandon run", host.ask_abandon_run)
+		ab.name = "BattleAbandonRun"
+		ab.tooltip_text = "End this adventure now. Its rewards are lost."
+		ab.add_theme_color_override("font_color", Color(1.0, 0.62, 0.55))
 	if host.run == null and host.game.phase != "over" and not host.watching:
 		_item(v, "Restart", _leave(host, host.start_config.bind(host.battle_config)))
 	if not host.watching and not host.redo_stack.is_empty():

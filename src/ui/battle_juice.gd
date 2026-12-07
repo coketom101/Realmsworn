@@ -19,6 +19,10 @@ const BOLT_COLOURS = {"hurt": Color(1.0, 0.5, 0.2), "heal": Color(0.45, 1.0, 0.5
 	"curse": Color(0.78, 0.45, 1.0), "frost": Color(0.55, 0.85, 1.0), "stun": Color(1.0, 0.95, 0.45), "magic": Color(0.6, 0.75, 1.0)}
 const STATUS_TEXT = {"frostbite": ["FROSTBITTEN", Color(0.6, 0.88, 1.0)], "stun": ["STUNNED", Color(1.0, 0.92, 0.4)],
 	"silence": ["SILENCED", Color(0.78, 0.8, 0.88)]}
+# Focus marks (battle_fx.focus_steps): the frame round a unit an effect is about to land on, by what it does.
+const FOCUS_COLOURS = {"hurt": Color(1.0, 0.42, 0.3), "heal": Color(0.45, 1.0, 0.55), "buff": Color(1.0, 0.84, 0.35),
+	"curse": Color(0.8, 0.5, 1.0), "frost": Color(0.55, 0.85, 1.0), "stun": Color(1.0, 0.95, 0.45), "magic": Color(0.6, 0.78, 1.0),
+	"source": Color(1.0, 0.92, 0.6)}
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 
@@ -100,7 +104,7 @@ static func extra(before, after, events, full, out, timing):
 			var unit = after["units"].get(t, before["units"].get(t, {}))
 			if unit.is_empty():
 				continue
-			out.append({"anim": "bolt", "at": cast_at + 0.12, "uid": t, "side": int(e.get("p", 0)),
+			out.append({"anim": "bolt", "at": cast_at + max(0.12, after_cast - BOLT_TIME), "uid": t, "side": int(e.get("p", 0)),
 				"kind": bolt_kind(out, t)})
 	# several enemies falling in one move: a callout
 	var fallen = 0
@@ -300,6 +304,63 @@ class Bolt extends Control:
 		draw_circle(head, 13.0, Color(color, 0.35))
 		draw_circle(head, 8.0, Color(color.lightened(0.4), 0.9))
 		draw_circle(head, 4.0, Color(1, 1, 1, 0.95))
+
+# A unit about to be affected: a glowing frame that follows the card (through lunges, shakes and the slide to its new
+# place), pulses while it is up, with a small arrow above it pointing down at it (not for a source, which only glows).
+static func focus(layer, w, color, at, hold, source = false):
+	var f = FocusMark.new()
+	f.target = w
+	f.color = color
+	f.arrow = not source
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	f.modulate.a = 0.0
+	f.z_index = 6
+	layer.add_child(f)
+	f.follow()
+	var t = _tw(f)
+	t.tween_interval(at)
+	t.tween_property(f, "modulate:a", 1.0, 0.1)
+	t.tween_interval(max(0.1, hold - 0.32))
+	t.tween_property(f, "modulate:a", 0.0, 0.22)
+	t.tween_callback(f.queue_free)
+
+class FocusMark extends Control:
+	var target = null
+	var color = Color.WHITE
+	var arrow = true
+	var _t = 0.0
+	const PAD = 7.0
+
+	func follow():
+		if is_instance_valid(target) and target.is_inside_tree() and is_inside_tree():
+			var r = target.get_global_rect()
+			var parent_pos = get_parent().get_global_rect().position if get_parent() is Control else Vector2.ZERO
+			position = r.position - parent_pos - Vector2(PAD, PAD + (22.0 if arrow else 0.0))
+			size = r.size + Vector2(PAD * 2, PAD * 2 + (22.0 if arrow else 0.0))
+			pivot_offset = size / 2
+
+	func _process(delta):
+		if not is_instance_valid(target):
+			queue_free()
+			return
+		_t += delta
+		follow()
+		queue_redraw()
+
+	func _draw():
+		var top = 22.0 if arrow else 0.0
+		var r = Rect2(Vector2(0, top), size - Vector2(0, top))
+		var pulse = 0.5 + 0.5 * sin(_t * 9.0)
+		# soft glow (three widening frames), then a crisp frame
+		for i in range(3):
+			var g = r.grow(2.0 + i * 3.0 + pulse * 2.0)
+			draw_rect(g, Color(color, 0.16 - i * 0.04), false, 3.0)
+		draw_rect(r, Color(color, 0.75 + 0.25 * pulse), false, 3.0)
+		if arrow:
+			var cx = size.x / 2
+			var bob = pulse * 4.0
+			draw_colored_polygon(PackedVector2Array([Vector2(cx - 11, bob), Vector2(cx + 11, bob), Vector2(cx, 15 + bob)]), Color(color, 0.95))
+			draw_polyline(PackedVector2Array([Vector2(cx - 11, bob), Vector2(cx + 11, bob), Vector2(cx, 15 + bob), Vector2(cx - 11, bob)]), Color(0, 0, 0, 0.6), 1.5, true)
 
 # A thin expanding ring (where a bolt lands, where a status takes hold).
 static func ring(layer, at_pos, color, at, mul = 1.0):

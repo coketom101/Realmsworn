@@ -247,7 +247,7 @@ func show_menu():
 	elif wants_art_offer():
 		_art_offer(page)
 	if saved != null:
-		var ab = ui._add_button(page, "Abandon this run", ui.abandon_run)
+		var ab = ui._add_button(page, "Abandon this run", ui.ask_abandon_run)
 		ab.name = "AbandonRun"
 		ab.flat = true
 		ab.position = Vector2(HOME_LEFT + 40, 0)
@@ -300,7 +300,7 @@ func _phone_home(page, left, col, go, tile_go, saved):
 		if b is Button:
 			b.custom_minimum_size = Vector2(440, 58)
 	if saved != null:
-		var ab = ui._add_button(col, "Abandon this run", ui.abandon_run)
+		var ab = ui._add_button(col, "Abandon this run", ui.ask_abandon_run)
 		ab.name = "AbandonRun"
 		ab.flat = true
 		ab.alignment = HORIZONTAL_ALIGNMENT_LEFT

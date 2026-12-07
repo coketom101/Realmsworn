@@ -42,6 +42,7 @@ const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const UndoGuard = preload("res://src/ui/undo_guard.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleMenu = preload("res://src/ui/battle_menu.gd")
+const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
 const StackView = preload("res://src/ui/stack_view.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
@@ -518,6 +519,19 @@ func missing_content(state):
 		out.append(champ)
 	return out
 
+# Abandoning asks first (Thomas, 2.2 playtest: there was no clear way to give up a run in the game). The home
+# screen, the adventure map's footer and the battle menu all open this; abandon_run() does it without asking.
+func ask_abandon_run():
+	if saves.load_run(PROFILE) == null and run == null:
+		return
+	battle_menu_open = false
+	for c in screen_root.get_children():
+		if c.name == "BattleMenu":
+			c.hide()
+			c.queue_free()
+	ConfirmPanel.open(self, "AbandonConfirm", "ABANDON THIS RUN?",
+		"The adventure ends here and its rewards are lost.\nIt still shows in Battles > Runs.", "ABANDON RUN", "KEEP PLAYING", abandon_run)
+
 func abandon_run():
 	# an abandoned run still goes in the run history (once it has fought a battle)
 	var saved = saves.load_run(PROFILE)
@@ -887,6 +901,7 @@ func apply_settings():
 	UITheme.set_colour_mode(SettingsModel.value(settings, "colour_mode"))
 	UITheme.reduced_motion = SettingsModel.value(settings, "reduced_motion")
 	BattleFx.speed = SettingsModel.anim_speed(settings) * SettingsModel.battle_speed(settings)
+	BattleFx.readable = SettingsModel.battle_speed(settings) <= 1.0   # 1x: longer holds so each play can be read
 	BattleFx.shake = SettingsModel.value(settings, "screen_shake") and not UITheme.reduced_motion
 	BattleFx.flashes = SettingsModel.value(settings, "flashes")
 	KeywordFx.level = effects_level()
@@ -1278,7 +1293,7 @@ func replay_step():
 			ai_enabled = not battle_config.get("hotseat", false)
 	_refresh()
 	if not replay_queue.is_empty() and is_inside_tree():
-		get_tree().create_timer(max(0.05, playback_delay()) if watching else step_delay).timeout.connect(replay_step)
+		get_tree().create_timer(max(0.05, enemy_wait()) if watching else step_delay).timeout.connect(replay_step)
 
 func state_text():
 	var lines = ["Round %d   phase %s   priority P%d   seed %d" % [game.round_num, game.phase, game.priority, seed_used]]
@@ -1334,6 +1349,24 @@ const ENEMY_PACES = {"instant": 0.0, "fast": 0.3, "normal": 0.6, "slow": 1.0}
 var ai_busy = false
 var ai_token = 0
 
+# The next enemy move waits for this move's animations to finish (plus a beat to read them): each move rebuilds the
+# battle screen, and that cut every animation still playing short (Thomas, 2.2: a full board's attack stopped half
+# way, and plays went by too fast to follow at 1x). fx_end_ms: when the last planned animations end (ticks msec).
+var fx_end_ms = 0
+const READ_BEAT = 0.35     # seconds after the animations before the enemy moves again (shorter at a higher battle speed)
+const FX_WAIT_MAX = 6.0    # never wait longer than this for one move's animations
+
+# Seconds until this move's animations have played out (0 outside the scene tree, so tests never wait).
+func fx_left() -> float:
+	if not is_inside_tree() or fx_end_ms <= 0 or effects_level() == "off":
+		return 0.0
+	return min(FX_WAIT_MAX, max(0.0, (fx_end_ms - Time.get_ticks_msec()) / 1000.0))
+
+# How long before the enemy's (or a replay's) next move: its pace, or the animations still playing and a beat.
+func enemy_wait() -> float:
+	var left = fx_left()
+	return max(playback_delay(), left + READ_BEAT / battle_speed()) if left > 0.0 else playback_delay()
+
 func _paced():
 	return is_inside_tree() and ai_enabled and not skip_pending and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
 
@@ -1351,6 +1384,8 @@ func _ai_step(token):
 func _advance():
 	var guard = 0
 	var paced = _paced()
+	var ai_due = false      # the enemy moves next: its timer starts once this move's animations are planned (_refresh)
+	var block_due = false   # the same for the pause after the enemy blocks
 	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
 	while guard < 120:
 		guard += 1
@@ -1360,7 +1395,7 @@ func _advance():
 					# a fresh token, so a timer left over from before a Skip does nothing
 					ai_token += 1
 					ai_busy = true
-					get_tree().create_timer(playback_delay()).timeout.connect(_ai_step.bind(ai_token))
+					ai_due = true
 				break
 			var action = ai.choose(game, FOE)
 			if not _apply_with_sound(action):
@@ -1371,7 +1406,7 @@ func _advance():
 			if paced and block_pause_due():
 				# the enemy has just blocked: hold the fight in the lanes for a beat so you see who blocks whom
 				block_pause_step = game.history.size()
-				get_tree().create_timer(BLOCK_PAUSE / battle_speed()).timeout.connect(_after_block_pause.bind(game, block_pause_step))
+				block_due = true
 				break
 			if not game.apply({"type": "pass", "player": ME}):
 				break
@@ -1399,6 +1434,10 @@ func _advance():
 		run.record_combat(game.history)
 		save_run()
 	_refresh()
+	if ai_due:
+		get_tree().create_timer(enemy_wait()).timeout.connect(_ai_step.bind(ai_token))
+	if block_due:
+		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
 	if won_run_battle:
 		_queue_auto_continue()
 
@@ -1614,7 +1653,7 @@ func watch_match(m):
 	message = ""
 	_refresh()
 	if is_inside_tree() and not replay_queue.is_empty():
-		get_tree().create_timer(max(0.05, playback_delay())).timeout.connect(replay_step)
+		get_tree().create_timer(max(0.05, enemy_wait())).timeout.connect(replay_step)
 	return true
 
 # ---------- undo, redo and auto pass ----------
@@ -3563,6 +3602,7 @@ func _plan_fx(old_rects, stale = null):
 	var events = game.fx.slice(fx_seen)
 	fx_seen = game.fx.size()
 	last_fx_plan = BattleFx.plan(fx_before, BattleFx.snapshot(game), events, effects_level())
+	fx_end_ms = Time.get_ticks_msec() + int(BattleFx.duration(last_fx_plan) / clamp(BattleFx.speed, 0.25, 8.0) * 1000.0) if not last_fx_plan.is_empty() else 0
 	if last_fx_plan.is_empty() or not is_inside_tree():
 		if stale != null:
 			stale.queue_free()

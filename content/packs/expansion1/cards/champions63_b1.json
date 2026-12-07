@@ -5663,6 +5663,1203 @@
         "motif": "anvil",
         "hue": 30
       }
+    },
+    {
+      "id": "expansion1:surf_skirmisher",
+      "name": "Surf Skirmisher",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "scout"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "support_of": "expansion1:champ_ruska",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:war_paint",
+      "name": "War Paint",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "nexus_strikes_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally Quick Attack. Bloodrush: Also +2|+2.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_ruska",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:red_mane_huscarl",
+      "name": "Red Mane Huscarl",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:bloodrush",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "nexus_strikes_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Bloodrush grants me +2|+2 this round.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "support_of": "expansion1:champ_ruska",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:sack_the_town",
+      "name": "Sack the Town",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "rally"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "nexus_strikes_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Rally. Grant all allies +2|+0 this round. Bloodrush: Draw 2.",
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_ruska",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:trident_veteran",
+      "name": "Trident Veteran",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "challenger",
+        "expansion1:spectacle"
+      ],
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_vexa",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:the_crowd_roars",
+      "name": "The Crowd Roars",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "crowd",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "text": "Add 2 Crowd. Grant an ally +2|+2 this round.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_vexa",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:lion_tamer",
+      "name": "Lion Tamer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:arena_lion"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon an Arena Lion.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_vexa",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:arena_lion",
+      "name": "Arena Lion",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:spectacle"
+      ],
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:grand_melee",
+      "name": "Grand Melee",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "challenger",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "crowd",
+          "amount": {
+            "count": "allies"
+          }
+        }
+      ],
+      "text": "Grant all allies Challenger and +1|+1. Add 1 Crowd for each ally.",
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_vexa",
+      "art": {
+        "motif": "horns",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:boar_rider",
+      "name": "Boar Rider",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 2,
+      "keywords": [
+        "rampage",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_hrodna",
+      "art": {
+        "motif": "claw",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:trample_through",
+      "name": "Trample Through",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "rampage",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "overwhelm",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+2, Rampage and Overwhelm this round.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_hrodna",
+      "art": {
+        "motif": "claw",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:skull_collector",
+      "name": "Skull Collector",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "rampage"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally with Rampage kills an enemy, grant me +1|+1.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_hrodna",
+      "art": {
+        "motif": "claw",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:bonepit_titan",
+      "name": "Bonepit Titan",
+      "type": "unit",
+      "cost": 8,
+      "power": 9,
+      "health": 8,
+      "keywords": [
+        "rampage",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +2|+0.",
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_hrodna",
+      "art": {
+        "motif": "claw",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:line_sergeant",
+      "name": "Line Sergeant",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:flank"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "neighbours",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the allies beside me Tough.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ottavia",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:wheel_the_line",
+      "name": "Wheel the Line",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "leftmost_ally",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "rightmost_ally",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant the leftmost and rightmost allies +2|+0 this round.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ottavia",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:eagle_tribune",
+      "name": "Eagle Tribune",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:flank"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "centre_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the centre ally +1|+1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ottavia",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:unbreakable",
+      "name": "Unbreakable",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies +1|+2.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ottavia",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:citadel_crossbow",
+      "name": "Citadel Crossbow",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:allegiance"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "region_count": "Iron Dominion"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Allegiance deals 2 to an enemy.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_aldric",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:oath_of_iron",
+      "name": "Oath of Iron",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "region_count": "Iron Dominion"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+1 this round. Allegiance: Also draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_aldric",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:banner_knight",
+      "name": "Banner Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:allegiance"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +1|+0.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_aldric",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:dominion_marshal",
+      "name": "Dominion High Marshal",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:allegiance"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "region_count": "Iron Dominion"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Allegiance grants all allies +1|+1.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_aldric",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:ledger_clerk",
+      "name": "Ledger Clerk",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:levy"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "banked",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Add 1 to the Treasury.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_livia",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:dividend",
+      "name": "Dividend",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": {
+            "div": [
+              {
+                "counter": "treasury"
+              },
+              3
+            ]
+          },
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies +0|+1 for each 3 Treasury.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_livia",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:bailiff_of_coin",
+      "name": "Bailiff of Coin",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:levy"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "min": [
+                  {
+                    "counter": "treasury"
+                  },
+                  4
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": {
+                "mul": [
+                  {
+                    "min": [
+                      {
+                        "counter": "treasury"
+                      },
+                      4
+                    ]
+                  },
+                  -1
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Spend up to 4 Treasury to deal that much to an enemy.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_livia",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:royal_mint",
+      "name": "Royal Mint",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "treasury",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "banked",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "treasury",
+              "value": 6
+            }
+          ]
+        }
+      ],
+      "text": "When played: Add 3 to the Treasury. Round Start: Draw 1 if the Treasury holds 6+.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_livia",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:recruit_sergeant",
+      "name": "Recruiting Sergeant",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:drill"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:yard_recruit"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Yard Recruit.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_hask",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:drill_till_dawn",
+      "name": "Drill Till Dawn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:drill"
+        }
+      ],
+      "text": "Grant your Drill allies +1|+1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_hask",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:flag_runner",
+      "name": "Flag Runner",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:drill",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant other attackers +1|+0 this round.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_hask",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:full_muster",
+      "name": "Full Muster",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:yard_recruit",
+          "count": 4
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon four Yard Recruits. Grant all allies +1|+0.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_hask",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:iron_cub",
+      "name": "Iron Cub",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:mighty"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "count": "strong_allies"
+              },
+              "health": {
+                "count": "strong_allies"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+1 for each ally with 5+ Power.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ulfra",
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:raw_strength",
+      "name": "Raw Strength",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 4,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +4|+2.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ulfra",
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:gorehelm_champion",
+      "name": "Gorehelm Champion",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:mighty"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "self"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If I have 5+ Power, grant your weakest ally +1|+1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ulfra",
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:giants_banquet",
+      "name": "Giants' Banquet",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": {
+            "min": [
+              {
+                "count": "strong_allies"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "text": "Grant all allies +2|+2. Draw 1 for each ally with 5+ Power, up to 2.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ulfra",
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
     }
   ]
 }

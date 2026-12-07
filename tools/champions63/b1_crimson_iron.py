@@ -987,3 +987,105 @@ B.unit("marches_giant", "Marches Giant", 7, 8, 8, [MI, "overwhelm"], "", [], "ra
 B.spell("feat_of_strength", "Feat of Strength", 2, "burst", "Grant an ally +3|+3 this round. If it has 5+ Power, draw 1.",
         [temp("chosen", 3, 3), when(draw(1), cmp({"stat": "power", "of": "chosen"}, ">=", 5))], "common",
         "a warrior lifting a boulder over her head", target="ally_unit", general=True)
+
+# =====================================================================================================================
+# Support cards 5-8 (Thomas 2026-12-07: eight per champion; the starting deck uses two of them).
+# =====================================================================================================================
+B.use("ruska")
+B.unit("surf_skirmisher", "Surf Skirmisher", 1, 1, 2, ["scout"], "When I strike the enemy Nexus: Grant me +1|+1.",
+       [ab("on_nexus_strike", perm("self", 1, 1))], "common", "a barefoot raider splashing through the surf with a spear",
+       support=True)
+B.spell("war_paint", "War Paint", 2, "burst", "Grant an ally Quick Attack. Bloodrush: Also +2|+2.",
+        [grant("chosen", "quick_attack"), when(perm("chosen", 2, 2), BLOOD)], "common",
+        "fingers smearing red paint across a raider's face", target="ally_unit", support=True)
+B.unit("red_mane_huscarl", "Red Mane Huscarl", 4, 4, 4, [BR, "tough"], "When I attack: Bloodrush grants me +2|+2 this round.",
+       [ab("on_attack", temp("self", 2, 2), cond=BLOOD)], "rare", "a heavily armoured raider bodyguard with a round shield",
+       support=True)
+B.spell("sack_the_town", "Sack the Town", 5, "slow", "Rally. Grant all allies +2|+0 this round. Bloodrush: Draw 2.",
+        [rally(), temp("all_allies", 2, 0), when(draw(2), BLOOD)], "epic",
+        "raiders pouring through the gate of a burning town", support=True)
+B.use("vexa")
+B.unit("trident_veteran", "Trident Veteran", 3, 3, 4, ["challenger", SP], "", [], "common",
+       "a grizzled gladiator with a trident and a net over one shoulder", support=True)
+B.spell("the_crowd_roars", "The Crowd Roars", 1, "burst", "Add 2 Crowd. Grant an ally +2|+2 this round.",
+        [ctr("crowd", 2), temp("chosen", 2, 2)], "common", "a wall of cheering faces in the arena stands",
+        target="ally_unit", support=True)
+B.unit("lion_tamer", "Lion Tamer", 4, 3, 3, ["challenger"], "When summoned: Summon an Arena Lion.",
+       [ab("on_summon", summon(X + "arena_lion"))], "rare", "a tamer cracking a whip at a huge maned lion",
+       support=True)
+B.unit("arena_lion", "Arena Lion", 2, 3, 2, [SP], "", [], "common", "a scarred arena lion roaring on the sand",
+       token=True)
+B.spell("grand_melee", "Grand Melee", 5, "slow", "Grant all allies Challenger and +1|+1. Add 1 Crowd for each ally.",
+        [grant("all_allies", "challenger"), perm("all_allies", 1, 1), ctr("crowd", N("allies"))], "epic",
+        "a chaotic arena battle with a dozen gladiators at once", support=True)
+B.use("hrodna")
+B.unit("boar_rider", "Boar Rider", 3, 4, 2, ["rampage", "quick_attack"], "", [], "common",
+       "a warrior on a charging war boar with a lance", support=True)
+B.spell("trample_through", "Trample Through", 3, "fast", "Grant an ally +2|+2, Rampage and Overwhelm this round.",
+        [temp("chosen", 2, 2), grant("chosen", "rampage", "round"), grant("chosen", "overwhelm", "round")], "rare",
+        "a giant boot crushing a broken shield into the mud", target="ally_unit", support=True)
+B.unit("skull_collector", "Skull Collector", 2, 2, 3, [], "When an ally with Rampage kills an enemy, grant me +1|+1.",
+       [ab("ally_kills", perm("self", 1, 1), cond=cond("event_unit_has_keyword", keyword="rampage"))], "common",
+       "a hunched warrior with a necklace of small skulls", support=True)
+B.unit("bonepit_titan", "Bonepit Titan", 8, 9, 8, ["rampage", "overwhelm"], "When summoned: Grant your other allies +2|+0.",
+       [ab("on_summon", perm("other_allies", 2, 0))], "epic", "a hill giant swinging an uprooted standing stone",
+       support=True)
+B.use("ottavia")
+B.unit("line_sergeant", "Line Sergeant", 3, 3, 3, [FL], "When summoned: Grant the allies beside me Tough.",
+       [ab("on_summon", grant("neighbours", "tough"))], "common", "a sergeant shoving soldiers into line", support=True)
+B.spell("wheel_the_line", "Wheel the Line", 1, "burst", "Grant the leftmost and rightmost allies +2|+0 this round.",
+        [temp("leftmost_ally", 2, 0), temp("rightmost_ally", 2, 0)], "common",
+        "a battle line pivoting on its centre like a door", support=True)
+B.unit("eagle_tribune", "Eagle Tribune", 5, 4, 6, [FL], "Round Start: Grant the centre ally +1|+1.",
+       [rs(perm("centre_ally", 1, 1))], "rare", "a plumed tribune on a white horse beneath an eagle standard",
+       support=True)
+B.spell("unbreakable", "Unbreakable", 4, "slow", "Grant all allies +1|+2.",
+        [perm("all_allies", 1, 2)], "epic", "a shield wall holding firm against a charging host", support=True)
+B.use("aldric")
+B.unit("citadel_crossbow", "Citadel Crossbow", 2, 2, 2, [AL], "When summoned: Allegiance deals 2 to an enemy.",
+       [ab("on_summon", dmg("random_enemy", 2), cond=[LOYAL3, HAS_ENEMY])], "common",
+       "a crossbowman on an iron rampart taking aim", support=True)
+B.spell("oath_of_iron", "Oath of Iron", 2, "burst", "Grant all allies +1|+1 this round. Allegiance: Also draw 1.",
+        [temp("all_allies", 1, 1), when(draw(1), LOYAL3)], "common", "soldiers raising their fists in an oath", support=True)
+B.unit("banner_knight", "Banner Knight", 4, 4, 4, [AL], "When summoned: Grant your other allies +1|+0.",
+       [ab("on_summon", perm("other_allies", 1, 0))], "rare", "a mounted knight carrying an iron-grey banner",
+       support=True)
+B.unit("dominion_marshal", "Dominion High Marshal", 6, 6, 6, [AL], "When summoned: Allegiance grants all allies +1|+1.",
+       [ab("on_summon", perm("all_allies", 1, 1), cond=LOYAL3)], "epic",
+       "an old high marshal in black iron on a war horse", support=True)
+B.use("livia")
+B.unit("ledger_clerk", "Ledger Clerk", 1, 1, 2, [LV], "When summoned: Add 1 to the Treasury.",
+       [ab("on_summon", add_t(1))], "common", "a young clerk carrying a ledger taller than she is", support=True)
+B.spell("dividend", "Dividend", 2, "slow", "Grant all allies +0|+1 for each 3 Treasury.",
+        [perm("all_allies", 0, {"div": [T, 3]})], "common", "coins split into neat piles on a counting table",
+        support=True)
+B.unit("bailiff_of_coin", "Bailiff of Coin", 4, 4, 4, [LV], "When summoned: Spend up to 4 Treasury to deal that much to an enemy.",
+       [ab("on_summon", dmg("strongest_enemy", {"min": [T, 4]}), spend(4), cond=HAS_ENEMY)], "rare",
+       "a hulking debt collector cracking his knuckles", support=True)
+B.landmark("royal_mint", "Royal Mint", 4, "When played: Add 3 to the Treasury. Round Start: Draw 1 if the Treasury holds 6+.",
+           [ab("on_play", add_t(3)), rs(draw(1), cond=at_least("treasury", 6))], "epic",
+           "a stone mint with chimneys and coin presses glowing inside", support=True)
+B.use("hask")
+B.unit("recruit_sergeant", "Recruiting Sergeant", 2, 2, 2, [DR], "When summoned: Summon a Yard Recruit.",
+       [ab("on_summon", summon(X + "yard_recruit"))], "common", "a sergeant handing a spear to a farm boy",
+       support=True)
+B.spell("drill_till_dawn", "Drill Till Dawn", 2, "slow", "Grant your Drill allies +1|+1.",
+        [with_kw(perm("all_allies", 1, 1), DR)], "common", "recruits marching on a drill yard at dawn", support=True)
+B.unit("flag_runner", "Flag Runner", 3, 3, 2, [DR, "quick_attack"], "When I attack: Grant other attackers +1|+0 this round.",
+       [ab("on_attack", temp("attacking_allies", 1, 0))], "rare", "a soldier sprinting ahead with a squad flag",
+       support=True)
+B.spell("full_muster", "Full Muster", 6, "slow", "Summon four Yard Recruits. Grant all allies +1|+0.",
+        [summon(X + "yard_recruit", 4), perm("all_allies", 1, 0)], "epic", "a whole regiment forming up on a parade ground",
+        support=True)
+B.use("ulfra")
+B.unit("iron_cub", "Iron Cub", 1, 1, 1, [MI], "When summoned: Grant me +1|+1 for each ally with 5+ Power.",
+       [ab("on_summon", perm("self", STRONG, STRONG))], "common", "a young warrior in a too-big horned helm",
+       support=True)
+B.spell("raw_strength", "Raw Strength", 3, "slow", "Grant an ally +4|+2.", [perm("chosen", 4, 2)], "common",
+        "a warrior bending an iron bar with bare hands", target="ally_unit", support=True)
+B.unit("gorehelm_champion", "Gorehelm Champion", 5, 5, 6, [MI], "Round Start: If I have 5+ Power, grant your weakest ally +1|+1.",
+       [rs(perm("weakest_ally", 1, 1), cond=cmp({"stat": "power", "of": "self"}, ">=", 5))], "rare",
+       "a champion of the warband with a horned helm and a huge axe", support=True)
+B.spell("giants_banquet", "Giants' Banquet", 5, "slow", "Grant all allies +2|+2. Draw 1 for each ally with 5+ Power, up to 2.",
+        [perm("all_allies", 2, 2), draw({"min": [STRONG, 2]})], "epic", "giants feasting at a long table in a mountain hall",
+        support=True)

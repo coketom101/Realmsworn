@@ -1028,20 +1028,24 @@ func fit_window_shape(window_size = null):
 # bigger on a phone; battles keep the 800 canvas (their table has a fixed height). Runs when the layout setting
 # changes and when the game goes in or out of a battle. Without the phone layout the canvas is left to the PC fit
 # (fit_window_shape) or to TouchInput.fit_window, at 800.
-# Screens that keep the PC canvas and sizes in the phone layout: battles (the table has a fixed height; a phone
-# battle layout comes separately) and the making tools (studio, sandbox, packs), which are dense PC tools.
+# Screens that are not phone pages: battles (the phone board instead: UITheme.phone_battle, the 600 canvas with the
+# table's own sizes, main.PHONE_TABLE) and the making tools (studio, sandbox, packs), dense PC tools on the PC canvas.
 const PC_CANVAS = ["combat", "studio", "sandbox", "packs"]
+func phone_board_wanted() -> bool:
+	return UITheme.phone and screen == "combat" and not (game != null and game.sandbox)
+
 func fit_canvas():
 	var pages = UITheme.phone and not PC_CANVAS.has(screen)
 	if pages != UITheme.phone_pages:   # into or out of a battle: its letters and buttons keep the PC sizes for now
 		UITheme.phone_pages = pages
 		TouchInput.min_button_h = SettingsModel.PHONE_BUTTON_H if pages else TouchInput.MIN_BUTTON_H
 		theme = UITheme.build()
-	var battle = UITheme.phone and screen == "combat"
+	# the phone board: a battle on the phone canvas (not the sandbox, whose tools drawer is a dense PC tool)
+	var battle = phone_board_wanted()
 	if battle != UITheme.phone_battle:
 		UITheme.phone_battle = battle
 		theme = UITheme.build()
-	var tall = SettingsModel.PHONE_HEIGHT if pages else SettingsModel.LAYOUT_SIZE.y
+	var tall = SettingsModel.PHONE_HEIGHT if pages or battle else SettingsModel.LAYOUT_SIZE.y
 	var changed = TouchInput.base_height != tall
 	TouchInput.base_height = tall
 	if not is_inside_tree() or not (UITheme.phone or changed):
@@ -2150,6 +2154,9 @@ func _refresh():
 	if stale != null:
 		screen_root.modulate.a = 0.0   # the new screen shows when the old one goes
 	set_mood("battle")
+	if phone_board_wanted() != UITheme.phone_battle:
+		fit_canvas()   # from a sandbox battle straight into a normal one (or back): the screen did not change
+	_table_dims()
 	var layout = VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 4)
 	screen_root.add_child(layout)
@@ -2165,7 +2172,7 @@ func _refresh():
 	cols.add_child(left)
 	var table = VBoxContainer.new()
 	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	table.add_theme_constant_override("separation", 4)
+	table.add_theme_constant_override("separation", TABLE_SEP)
 	cols.add_child(table)
 	var right = VBoxContainer.new()
 	right.custom_minimum_size.x = RIGHT_W
@@ -2193,7 +2200,8 @@ func _refresh():
 
 # Width inside the screen margins: 1252 on the 1280-wide layout, more on wide phones (TouchInput.layout_size).
 func _content_w():
-	var w = size.x if is_inside_tree() and size.x >= 1280 else 1280.0
+	var least = 960.0 if UITheme.phone_battle else 1280.0   # the phone board is laid out 600 tall (at least 960 wide)
+	var w = size.x if is_inside_tree() and size.x >= least else least
 	return w - edge_margins[0] - edge_margins[2]
 
 func _table_w():
@@ -2272,6 +2280,8 @@ func _top_bar(box):
 		seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		seed_label.custom_minimum_size.x = 130
 		seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if UITheme.phone_battle and ai_enabled and game.phase != "over":
+		bar.add_child(_auto_pass_toggle())   # the phone board: the right column has no room left for it
 	BattleMenu.bar_right(self, bar)
 
 # Din (Wenna): once the Wyrm has stirred, the shared meter shows in the top bar; red when one more card could wake it.
@@ -2372,19 +2382,25 @@ func _build_left(box):
 	# each name plate sits against its own Nexus (enemy above, yours below), so whose is whose reads at a glance;
 	# your deck sits low on the left (astralab), the enemy's top right
 	box.add_theme_constant_override("separation", 0)
-	_spacer(box, CENTRE_Y - 4 - 92 - 30)
+	_spacer(box, CENTRE_Y - 4 - 92 - 30 - _side_lift())
 	_side_plate(box, FOE)
 	box.add_child(_nexus_orb(FOE))
-	_spacer(box, 8)
+	_spacer(box, 4 if UITheme.phone_battle else 8)
 	box.add_child(_nexus_orb(ME))
 	_side_plate(box, ME)
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap)
 	_deck_pile(box, ME)   # astralab: your deck on the left beside your back row (the enemy's is top right)
-	_spacer(box, 6)
+	var foot = 2 if UITheme.phone_battle else 6
+	_spacer(box, foot)
 	box.add_child(ChampionTracker.new().setup(game, ME))   # your champions' level-up progress
-	_spacer(box, 6)
+	_spacer(box, foot)
+
+# The phone board with a bigger Screen edge space (Medium, Large) has no slack under the side columns: the Nexus
+# orbs and the dial sit up to 24 px above the centre line instead of pushing the page past the screen.
+func _side_lift() -> int:
+	return min(_extra_edge_height(), 24) if UITheme.phone_battle else 0
 
 func _spacer(box, h):
 	var c = Control.new()
@@ -2516,12 +2532,33 @@ func _nexus_orb(side):
 # The table has four bands, like a card table seen from above: the enemy's back row, the enemy's attack lane,
 # your attack lane and your back row, with the two lanes meeting at the centre line. Units wait in the back
 # rows; attackers and blockers step into the lanes and face each other there, one column per fight.
-const ENEMY_HAND_H = 30
-const BACK_H = 128    # small cards wait here
-const LANE_H = 160    # the wide full-art cards of the fight
-const BAND_GAP = 6
-const CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1   # the centre line, from the top of the table
-const TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
+# The sizes are per layout (main._table_dims): the PC numbers below, and the phone board (UITheme.phone_battle), which
+# lays the battle out on the 600 px phone canvas (letters, buttons, Nexus and dial a third bigger) with slimmer bands
+# that keep the cards about as big on the screen as the PC table does.
+var ENEMY_HAND_H = 30
+var BACK_H = 128    # small cards wait here
+var LANE_H = 160    # the wide full-art cards of the fight
+var BAND_GAP = 6
+var CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1   # the centre line, from the top of the table
+var TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
+var TABLE_SEP = 4   # the gap between the table's bands (and the hand strip)
+const PC_TABLE = {"enemy_hand": 30, "back": 128, "lane": 160, "gap": 6, "sep": 4,
+		"board_card": Vector2(150, 110), "lane_card": Vector2(240, 148)}
+const PHONE_TABLE = {"enemy_hand": 18, "back": 94, "lane": 116, "gap": 3, "sep": 0,
+		"board_card": Vector2(112, 82), "lane_card": Vector2(176, 108)}
+const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
+const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
+func _table_dims():
+	var d = PHONE_TABLE if UITheme.phone_battle else PC_TABLE
+	ENEMY_HAND_H = d["enemy_hand"]
+	BACK_H = d["back"]
+	LANE_H = d["lane"]
+	BAND_GAP = d["gap"]
+	TABLE_SEP = d["sep"]
+	BOARD_CARD = d["board_card"]
+	LANE_CARD = d["lane_card"]
+	CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1
+	TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
 
 func _build_table(box):
 	box.add_theme_constant_override("separation", 0)
@@ -2548,7 +2585,7 @@ func _build_table(box):
 
 func _enemy_hand(box):
 	var strip = Control.new()
-	strip.custom_minimum_size.y = 40
+	strip.custom_minimum_size.y = ENEMY_HAND_H + 10
 	strip.clip_contents = true
 	strip.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.add_child(strip)
@@ -2590,7 +2627,8 @@ func _board_zone(box, side, height, back):
 func _build_right(box):
 	box.add_theme_constant_override("separation", 0)
 	_deck_pile(box, FOE)
-	_spacer(box, CENTRE_Y - 66 - 132 / 2 - 4 - 38)
+	var ring_d = PHONE_RING if UITheme.phone_battle else 132.0
+	_spacer(box, CENTRE_Y - 66 - ring_d / 2 - 4 - 38 - _side_lift())
 	box.add_child(_mana_row(FOE))
 	_spacer(box, 4)
 	var p = _primary()
@@ -2599,6 +2637,7 @@ func _build_right(box):
 	var ring = PassRing.new()
 	pass_ring_widget = ring
 	ring.setup(p[0], p[1] != null and game.error == "", p[2], game.round_num)
+	ring.custom_minimum_size = Vector2(ring_d, ring_d)
 	if p[1] != null:
 		ring.pressed.connect(func(): sfx("dial"))
 		ring.pressed.connect(p[1])
@@ -2609,7 +2648,7 @@ func _build_right(box):
 	var prompt = _add_label(box, _prompt(), 13, PROMPT_COLOR)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.custom_minimum_size.x = RIGHT_W
-	fit_prompt(prompt, RIGHT_W)
+	fit_prompt(prompt, RIGHT_W, PHONE_PROMPT_H if UITheme.phone_battle else PROMPT_H)
 	prompt_label = prompt
 	var stack_text = _stack_line()
 	if stack_text.strip_edges() != "":
@@ -2624,27 +2663,31 @@ func _build_right(box):
 	controls.custom_minimum_size.x = RIGHT_W
 	box.add_child(controls)
 	_build_controls(controls)
-	if ai_enabled and game.phase != "over":
-		var ap = CheckButton.new()
-		ap.text = "AUTO PASS"
-		ap.button_pressed = auto_pass_on()
-		ap.focus_mode = Control.FOCUS_NONE
-		ap.tooltip_text = "Pass for me when I can't play a card or attack"
-		var apf = UITheme.display(700, 2)
-		if apf != null:
-			ap.add_theme_font_override("font", apf)
-		ap.add_theme_font_size_override("font_size", 12)
-		ap.add_theme_color_override("font_color", UITheme.GOLD if auto_pass_on() else UITheme.DIM)
-		ap.toggled.connect(set_auto_pass)
+	if ai_enabled and game.phase != "over" and not UITheme.phone_battle:   # (the phone board has it in the top bar)
 		var apc = CenterContainer.new()
 		apc.custom_minimum_size.x = RIGHT_W
-		apc.add_child(ap)
+		apc.add_child(_auto_pass_toggle())
 		controls.add_child(apc)
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(gap)
 	_spacer(box, 6)
+
+func _auto_pass_toggle():
+	var ap = CheckButton.new()
+	ap.name = "AutoPass"
+	ap.text = "AUTO PASS"
+	ap.button_pressed = auto_pass_on()
+	ap.focus_mode = Control.FOCUS_NONE
+	ap.tooltip_text = "Pass for me when I can't play a card or attack"
+	var apf = UITheme.display(700, 2)
+	if apf != null:
+		ap.add_theme_font_override("font", apf)
+	ap.add_theme_font_size_override("font_size", 12)
+	ap.add_theme_color_override("font_color", UITheme.GOLD if auto_pass_on() else UITheme.DIM)
+	ap.toggled.connect(set_auto_pass)
+	return ap
 
 # The right column has room for four lines of prompt above its buttons. A longer prompt (or bigger text from the
 # settings) gets smaller letters instead of making the battle page taller than the screen: on the phone layout
@@ -4158,8 +4201,8 @@ func _landmark_card(parent, l, side, card_size):
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
-const BOARD_CARD = Vector2(150, 110)   # a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
-const LANE_CARD = Vector2(240, 148)    # the wide full-art card a unit becomes in the battle lane
+var BOARD_CARD = Vector2(150, 110)   # (main._table_dims) a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
+var LANE_CARD = Vector2(240, 148)    # (main._table_dims) the wide full-art card a unit becomes in the battle lane
 const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole
 const LANE_GAP = 14
 
@@ -4325,6 +4368,10 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 const HAND_REST_Y = 10.0   # top of a resting hand card inside the hand strip
 const HAND_LIFT = 108.0    # how far a hovered hand card rises (far enough to show it whole)
 const HAND_LIFT_TOUCH = 118.0   # the phone hand sits lower: its lifted card rises further, to show whole
+func _hand_lift() -> float:
+	if UITheme.phone_battle:   # the phone board: just far enough to show the whole card
+		return PHONE_HAND_CARD.y - (PHONE_HAND_STRIP - HAND_REST_Y) + 8.0
+	return HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT
 const HAND_TURN_UP = 0.0   # astralab: on your move the hand sits up ready (any higher shows the names twice)...
 const HAND_TURN_DOWN = 18.0   # ...and while the enemy acts it sinks down out of the way
 const HAND_TURN_TIME = 0.3
@@ -4395,8 +4442,9 @@ func hand_turn_offset() -> float:
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
 const HAND_STRIP_MIN = 40
-const PHONE_HAND_CARD = Vector2(156, 219)
-const PHONE_MULLIGAN_CARD = Vector2(184, 258)
+const PHONE_HAND_CARD = Vector2(120, 168)       # the phone board's hand (on the 600 canvas: 160x224 on the PC scale)
+const PHONE_MULLIGAN_CARD = Vector2(140, 196)
+const PHONE_HAND_STRIP = 62
 func _extra_edge_height() -> int:
 	var plain = SettingsModel.edge_margins({"edge_margin": "auto"}, Rect2i(), Vector2i.ZERO, 1.0, UITheme.touch)
 	return max(0, edge_margins[1] + edge_margins[3] - plain[1] - plain[3])
@@ -4409,7 +4457,8 @@ func _fill_hand(box):
 	var holder = Control.new()
 	# phones: the table and bar need the height; a bigger "Screen edge space" (Medium, Large) comes out of the hand
 	# strip too, since the hand peeks out below the screen's edge anyway (since 0.50 the page was 10-26 px too tall)
-	holder.custom_minimum_size = Vector2(0, max(HAND_STRIP_MIN, (84 if UITheme.touch else 96) - _extra_edge_height()))
+	var strip_h = PHONE_HAND_STRIP if UITheme.phone_battle else (84 if UITheme.touch else 96)
+	holder.custom_minimum_size = Vector2(0, max(HAND_STRIP_MIN - (8 if UITheme.phone_battle else 0), strip_h - _extra_edge_height()))
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
@@ -4471,7 +4520,7 @@ func _fill_hand(box):
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
 		# (a lifted card ends in the same place wherever the hand rests, so it always shows whole)
-		w.lift_by = (HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT) + turn_shift - hand_peek_px if game.phase != "mulligan" else 16.0
+		w.lift_by = _hand_lift() + turn_shift - hand_peek_px if game.phase != "mulligan" else 16.0
 		w.small_lift = game.phase == "mulligan"
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		w.mouse_entered.connect(sfx.bind("hover"))

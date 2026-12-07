@@ -86,7 +86,7 @@ static func fs(size) -> int:
 static var phone = false   # the phone layout (SettingsModel.phone_on): pages on a smaller canvas, bigger letters and buttons
 static var phone_pages = false   # ...and the screen now is a page (not a battle or a making tool, which keep the PC canvas)
 static var phone_battle = false   # a battle shown with the phone layout on (PC table, bigger small print and controls)
-const PHONE_BATTLE_MIN_TEXT = 14.0
+const PHONE_BATTLE_MIN_TEXT = 12.0
 const PHONE_TEXT = 1.12    # SettingsModel.PHONE_TEXT (a test keeps them equal)
 const PHONE_MIN_TEXT = 15.0
 static var touch = false   # set by main on touch screens (TouchInput.is_touch()): taller chips, tabs and Back

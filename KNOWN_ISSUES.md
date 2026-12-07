@@ -482,7 +482,7 @@
   music into a download like the phone art pack first.
 - The new music, sounds, card weight and the constellation page by touch are not yet seen or heard on real hardware.
 ## Phone layout (2026-12-07)
-- The battle keeps the PC table on phones (800 canvas): hand cards, top icons and small print are bigger, but most
-  battle text is still about 7 sp on a 6.5 inch phone (the table has no spare height for bigger letters) and the
-  small buttons in the right column (Select all, Clear, Pass instead) are about 20 dp tall.
+- Phone board: board cards stay about as big as on the PC table (their own text about 6 sp on a 6.5 inch phone;
+  hold a card for the full view). The right column's small buttons (Select all, Clear, Pass instead) are about
+  27 dp tall. Sandbox battles keep the PC table (its tools drawer). Not yet seen on a real phone.
 - The studio, sandbox and packs pages keep the PC layout on phones (dense making tools).

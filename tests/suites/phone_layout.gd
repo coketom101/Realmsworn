@@ -1,7 +1,7 @@
 extends "res://tests/suite.gd"
 # The phone layout (Thomas, 2026-12-07: "one for PC and other for android"): Settings > Display "Layout" picks it
 # (Automatic = phones), pages are laid out on a 600 px canvas with bigger letters and buttons, the home screen has
-# its own phone version, and battles keep the PC table. tools/phone_audit.gd measures it in dp/sp; the real layout
+# its own phone version, and battles use the phone board (main.PHONE_TABLE on the same 600 canvas). tools/phone_audit.gd measures it in dp/sp; the real layout
 # of every screen is checked by tools/scroll_check.gd -- 2400 1080 touch phone heavy.
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
@@ -79,40 +79,53 @@ func test_the_phone_home_screen():
 	ui.free()
 	completed = true
 
-func test_battles_keep_the_pc_table():
+func test_battles_get_the_phone_board():
 	var ui = runner.make_adventure_ui()
 	_phone(ui, true)
 	check(UITheme.phone_pages, "pages use the phone sizes")
 	ui.start_game("base:enc_hours", 7)
 	check(ui.screen == "combat", "a battle")
-	check(not UITheme.phone_pages and UITheme.fs(25) == 25, "the battle keeps the PC letter sizes")
-	check(TouchInput.base_height == 800, "and the 800 canvas")
+	check(UITheme.phone_battle and not UITheme.phone_pages, "the phone board, not a page")
+	check(TouchInput.base_height == SettingsModel.PHONE_HEIGHT, "on the 600 phone canvas")
+	check(ui.BACK_H == ui.PHONE_TABLE["back"] and ui.LANE_H == ui.PHONE_TABLE["lane"] and ui.BOARD_CARD == ui.PHONE_TABLE["board_card"], "with the phone board's slimmer bands")
+	check(ui.CENTRE_Y == ui.ENEMY_HAND_H + ui.BACK_H + ui.BAND_GAP + ui.LANE_H + 1, "the centre line still sits between the lanes")
+	check(UITheme.fs(25) == 25 and UITheme.fs(10) > 10, "battle letters at their own sizes (small print lifted)")
 	ui.menus.show_menu()
-	check(UITheme.phone_pages and TouchInput.base_height == SettingsModel.PHONE_HEIGHT, "back on a page: the phone sizes again")
+	check(UITheme.phone_pages and not UITheme.phone_battle and TouchInput.base_height == SettingsModel.PHONE_HEIGHT, "back on a page: the phone sizes again")
+	_phone(ui, false)
+	ui.start_game("base:enc_hours", 7)
+	check(not UITheme.phone_battle and TouchInput.base_height == 800 and ui.BACK_H == ui.PC_TABLE["back"] and ui.BOARD_CARD == ui.PC_TABLE["board_card"], "the PC layout keeps the PC table")
 	_reset(ui)
 	ui.free()
 	completed = true
 
-# The phone battle: the same PC table, but bigger hand and opening-hand cards, finger-sized top icons and lifted
-# small print. tools/battle_fit_check.gd -- 2400 1080 touch phone checks it still fits the screen.
-func test_phone_battles_get_bigger_cards_icons_and_small_print():
+# The phone board's hand, opening hand, top icons and auto pass. tools/battle_fit_check.gd -- 2400 1080 touch phone
+# [edge=<space>] checks it fits the screen; tools/drag_check.gd / touch_check.gd ... phone drive it with real input.
+func test_phone_board_hand_icons_and_auto_pass():
 	var BattleMenu = load("res://src/ui/battle_menu.gd")
 	var ui = runner.make_adventure_ui()
 	_phone(ui, true)
 	ui.start_game("base:enc_hours", 7)
-	check(UITheme.phone_battle, "a battle with the phone layout on")
-	check(UITheme.fs(10) > 10 and UITheme.fs(10) <= UITheme.PHONE_BATTLE_MIN_TEXT and UITheme.fs(25) == 25, "small print lifted, big letters kept")
 	var sizes = ui.hand_widgets.filter(func(w): return is_instance_valid(w)).map(func(w): return w.custom_minimum_size)
 	check(not sizes.is_empty() and sizes.all(func(v): return v == ui.PHONE_MULLIGAN_CARD), "opening hand cards at the phone size: %s" % [sizes])
 	var icons = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.get_script() != null and b.custom_minimum_size == BattleMenu.PHONE_ICON)
-	check(not icons.is_empty(), "the top icons are finger-sized")
-	ui.menus.show_menu()
-	check(not UITheme.phone_battle, "off again on a page")
+	check(not icons.is_empty(), "the top icons are the phone board's")
+	ui.ai_enabled = true
+	ui._on_confirm_mulligan()
+	ui._refresh()
+	var bar = _last(ui, "BattleBar")
+	check(bar != null and bar.find_children("AutoPass", "", true, false).size() == 1, "AUTO PASS sits in the top bar")
+	sizes = ui.hand_widgets.filter(func(w): return is_instance_valid(w)).map(func(w): return w.custom_minimum_size)
+	check(not sizes.is_empty() and sizes.all(func(v): return v == ui.PHONE_HAND_CARD), "hand cards at the phone size")
+	check(ui._hand_lift() >= ui.PHONE_HAND_CARD.y - ui.PHONE_HAND_STRIP, "a lifted hand card rises far enough to show whole")
 	_phone(ui, false)
 	ui.start_game("base:enc_hours", 7)
-	check(not UITheme.phone_battle and UITheme.fs(10) == 10, "the PC layout keeps its battle sizes")
+	ui._on_confirm_mulligan()
+	ui._refresh()
+	bar = _last(ui, "BattleBar")
+	check(bar != null and bar.find_children("AutoPass", "", true, false).is_empty(), "the PC table keeps AUTO PASS in the right column")
 	sizes = ui.hand_widgets.filter(func(w): return is_instance_valid(w)).map(func(w): return w.custom_minimum_size)
-	check(not sizes.has(ui.PHONE_MULLIGAN_CARD), "and its own card sizes")
+	check(not sizes.has(ui.PHONE_HAND_CARD), "and its own card sizes")
 	_reset(ui)
 	ui.free()
 	completed = true

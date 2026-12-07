@@ -6,7 +6,7 @@ extends RefCounted
 # so the Android back gesture opens the menu, and inside the menu it closes it again (Resume).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
-const PHONE_ICON = Vector2(60, 44)
+const PHONE_ICON = Vector2(50, 36)   # on the phone board's 600 canvas (about 67x48 on the PC scale)
 
 # A round icon button drawn in code: "gear", "undo" or "skip".
 class IconButton extends Button:
@@ -167,7 +167,7 @@ static func _item(parent, text, callback) -> Button:
 	var b = Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(300, 46 if UITheme.touch else 38)
+	b.custom_minimum_size = Vector2(300, 40 if UITheme.phone_battle else (46 if UITheme.touch else 38))   # (phone board: 600 canvas)
 	var f = UITheme.display(700, 2)
 	if f != null:
 		b.add_theme_font_override("font", f)

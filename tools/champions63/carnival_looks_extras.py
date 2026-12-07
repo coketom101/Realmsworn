@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from champions63.bc_carnival import B  # noqa: E402
 from champions63.core import relic_entry  # noqa: E402
+from champions63 import carnival_set_extras  # noqa: E402
 
 ART = os.path.join(os.path.dirname(HERE), "art")
 LOOKS = os.path.join(ART, "themed_looks", "carnival.json")
@@ -35,8 +36,16 @@ def build():
         form_ids |= set(ch.forms)
     cards = {short(c["id"]): B.looks[c["id"]] for c in B.cards if c["id"] not in form_ids}
     relics = {short(relic_entry(ch)["id"]): ch.relic_look for ch in B.champions}
+    # the set's own relics, adventure powers and subtype items (carnival_set_extras.py); items use the relic look
+    set_looks = carnival_set_extras.looks()
+    relics.update({k: v for k, v in set_looks.items() if not k.startswith("power_")})
+    powers = {k: v for k, v in set_looks.items() if k.startswith("power_")}
+    # enemy foe power looks are added by tools/art/foe_power_looks.py: keep them
+    if os.path.exists(LOOKS):
+        for k, v in json.load(open(LOOKS, encoding="utf-8")).get("powers", {}).items():
+            powers.setdefault(k, v)
     return {"region": "The Hollow Carnival", "style": "paint", "theme": THEME, "object_theme": OBJECT_THEME,
-            "champions": champs, "cards": cards, "relics": relics, "powers": {}}
+            "champions": champs, "cards": cards, "relics": relics, "powers": powers}
 
 
 def main():

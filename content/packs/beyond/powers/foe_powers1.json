@@ -661,6 +661,113 @@
    ],
    "weight": 0,
    "archetype": "foe_bastion"
+  },
+  {
+   "id": "beyond:foe_balloon_barkers",
+   "name": "Free Balloons",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Summon a Balloon.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "balloon"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_midway_strongmen",
+   "name": "Ring the Bell",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Grant your weakest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_knife_wheel_act",
+   "name": "Thirteen Blades",
+   "rarity": "epic",
+   "text": "Enemy power. When you cast a spell, deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_ringmasters_troupe",
+   "name": "Centre Ring",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Your strongest ally gets +2|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
+  },
+  {
+   "id": "beyond:foe_sleepless_calliope",
+   "name": "Last Lullaby",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Put the strongest enemy to Sleep.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:asleep",
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_horde"
   }
  ]
 }

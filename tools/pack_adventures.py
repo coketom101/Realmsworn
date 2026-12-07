@@ -336,6 +336,11 @@ ADVENTURES = [
          "treasure": ["Fallen Star Core", "Prophet's Cache"], "relic": ["Vault of Ages", "Temple of the First Star"], "upgrade": ["Seer's Tower"],
          "removal": ["Void Rift"], "gold": ["Ash Offering"]}},
 ]
+# New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
+import champions63  # noqa: E402
+for _adv in champions63.set_rows("adventures"):
+    BOSS_POWERS[_adv["id"]] = _adv["boss_power"]
+    ADVENTURES.append({_k: _v for _k, _v in _adv.items() if _k != "boss_power"})
 
 
 class Lists:

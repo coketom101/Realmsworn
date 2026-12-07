@@ -3261,6 +3261,137 @@
       "champions": [
         "beyond:champ_gutterlamp"
       ]
+    },
+    {
+      "id": "beyond:item_greasepaint_kit",
+      "name": "Greasepaint Kit",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your other Performers +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "performer"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "performer"
+      ],
+      "requires": [
+        {
+          "deck": "performer",
+          "at_least": 4
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_ticket_roll",
+      "name": "Ticket Roll",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Draw a Performer.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "performer"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "subtypes": [
+        "performer"
+      ],
+      "requires": [
+        {
+          "deck": "performer",
+          "at_least": 5
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_extra_string",
+      "name": "Extra String",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Summon a Balloon.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "balloon"
+      ],
+      "requires": [
+        {
+          "deck": "balloon",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "beyond:item_spare_key",
+      "name": "Spare Key",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "subtype",
+      "text": "When summoned: Grant your Toys +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "toy"
+            }
+          ]
+        }
+      ],
+      "subtypes": [
+        "toy"
+      ],
+      "requires": [
+        {
+          "deck": "toy",
+          "at_least": 3
+        }
+      ]
     }
   ]
 }

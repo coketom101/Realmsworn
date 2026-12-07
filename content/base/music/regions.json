@@ -423,6 +423,34 @@
       "region_slots": [
         "battle"
       ]
+    },
+    {
+      "id": "base:music_carnival_map",
+      "name": "Spooky Waltz (Music Box)",
+      "author": "Aureolus_Omicron",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/4-music-box-tracks",
+      "file": "regions/carnival_map.ogg",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_carnival_battle",
+      "name": "Ring Master (Battle)",
+      "author": "Bobjt",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/ring-master",
+      "file": "regions/carnival_battle.ogg",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "region_slots": [
+        "battle"
+      ]
     }
   ]
 }

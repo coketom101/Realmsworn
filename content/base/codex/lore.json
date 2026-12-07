@@ -292,6 +292,18 @@
    "lore": "A market town behind a grey stone wall, where a company can be raised from a crowd before the bell stops ringing.",
    "unit": [],
    "spell": []
+  },
+  "The Hollow Carnival": {
+   "lore": "A travelling carnival that arrives with the fog and leaves before the sun. Its tents are always lit, its barkers always smiling, and every ticket costs a little more than the coin you paid for it.",
+   "unit": [
+    "Step right up. Step right in. Nobody steps out.",
+    "The music never stops. Neither do they.",
+    "Every performer here once bought a ticket."
+   ],
+   "spell": [
+    "The show must go on, whether you stay or not.",
+    "Somewhere a calliope plays three notes, and the whole midway turns to look."
+   ]
   }
  },
  "neutral": {

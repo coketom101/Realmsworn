@@ -350,6 +350,21 @@
       "adventures": [
         "astra_rev:adv_end_of_days"
       ]
+    },
+    {
+      "id": "beyond_carnival_midnight",
+      "title": "Midnight at the Hollow Carnival",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "beyond:adv_carnival_midnight"
+      ],
+      "regions": [
+        "The Hollow Carnival"
+      ]
     }
   ]
 }

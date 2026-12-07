@@ -99,3 +99,13 @@ def card_looks():
     for b in batches():
         out.update(b.looks)
     return out
+
+
+def set_rows(field):
+    """Rows a new Worlds Beyond set adds to a shared tool (region music, region pictures, foes, pack adventures,
+    lore), from every tools/champions63/*_set_extras.py that defines a list named `field` (e.g. carnival_set_extras)."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(HERE, "*_set_extras.py"))):
+        name = os.path.splitext(os.path.basename(path))[0]
+        out += list(getattr(importlib.import_module("champions63." + name), field, []))
+    return out

@@ -59,6 +59,11 @@ REGIONS = {
     "Reign of Torment": ("a cruel tyrant's realm of black iron castles, spiked walls and violet silk banners, cold purple torchlight "
                          "with crimson glints", STYLE),
 }
+# New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import champions63  # noqa: E402
+for _row in champions63.set_rows("region_art"):
+    REGIONS.update({_r: (_d, STYLE) for _r, _d in _row.items()})
 
 # One picture per Journey leg, in order (journeys.json default legs: The Call, The Proving, The Reckoning, The Legend).
 LEGS = [

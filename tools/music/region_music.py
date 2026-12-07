@@ -96,6 +96,10 @@ TRACKS = [
     ("necropolis_battle", "The Gilded Necropolis", "battle", "Hidden Temple", "Eldritch Grim",
      "hidden-temple", "hidden_temple_0.wav", None),
 ]
+# New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import champions63  # noqa: E402
+TRACKS += [tuple(t) for t in champions63.set_rows("music")]
 # Older adventure regions that share a track with one of the nine.
 EXTRA_REGIONS = {"iron_dominion_battle": ["Ashfall Keep"]}
 QUALITY = "0"       # libvorbis -q:a (the first batch used 1)

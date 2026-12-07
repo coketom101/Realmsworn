@@ -1422,6 +1422,243 @@
    "regions": [
     "The Gilded Necropolis"
    ]
+  },
+  {
+   "id": "beyond:foe_balloon_barkers",
+   "name": "Balloon Barkers",
+   "archetype": "horde",
+   "style": "Hollow Carnival: balloons that pop for more, strongmen and knife throwers",
+   "description": "One for you, one for me, one more for the road.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_balloon_barkers"
+   ],
+   "cards": [
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:tin_drummer",
+    "beyond:tin_drummer",
+    "beyond:tin_drummer",
+    "beyond:pump_house",
+    "beyond:pump_house",
+    "beyond:pump_house",
+    "beyond:safety_net",
+    "beyond:safety_net",
+    "beyond:safety_net",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "beyond:beast_feeder",
+    "beyond:beast_feeder",
+    "beyond:beast_feeder",
+    "beyond:catcher",
+    "beyond:catcher",
+    "beyond:catcher",
+    "beyond:wheel_spinner",
+    "beyond:brass_band",
+    "beyond:veiled_seer"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
+  },
+  {
+   "id": "beyond:foe_midway_strongmen",
+   "name": "Midway Strongmen",
+   "archetype": "horde",
+   "style": "Hollow Carnival: balloons that pop for more, strongmen and knife throwers",
+   "description": "Ring the bell and win a prize. Nobody rings the bell.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_midway_strongmen"
+   ],
+   "cards": [
+    "beyond:palm_reader",
+    "beyond:palm_reader",
+    "beyond:palm_reader",
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:spark_swallower",
+    "beyond:spark_swallower",
+    "beyond:spark_swallower",
+    "beyond:tin_drummer",
+    "beyond:tin_drummer",
+    "beyond:tin_drummer",
+    "base:treasure_cache",
+    "base:treasure_cache",
+    "base:treasure_cache",
+    "beyond:beast_feeder",
+    "beyond:beast_feeder",
+    "beyond:beast_feeder",
+    "beyond:sword_box_magician",
+    "beyond:the_last_card",
+    "beyond:the_last_card",
+    "beyond:veiled_seer",
+    "beyond:veiled_seer",
+    "beyond:sell_out_crowd"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
+  },
+  {
+   "id": "beyond:foe_knife_wheel_act",
+   "name": "The Knife Wheel Act",
+   "archetype": "horde",
+   "style": "Hollow Carnival: balloons that pop for more, strongmen and knife throwers",
+   "description": "The wheel spins. The knives do not miss twice.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_knife_wheel_act"
+   ],
+   "cards": [
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "base:treasure_cache",
+    "base:treasure_cache",
+    "base:treasure_cache",
+    "beyond:bead_curtain_lurker",
+    "beyond:bead_curtain_lurker",
+    "beyond:bead_curtain_lurker",
+    "beyond:sword_swallower",
+    "beyond:sword_swallower",
+    "beyond:sword_swallower",
+    "beyond:tent_peg_urchin",
+    "beyond:tent_peg_urchin",
+    "beyond:tent_peg_urchin",
+    "beyond:brimstone_barker",
+    "beyond:brimstone_barker",
+    "beyond:dancing_bear",
+    "beyond:dancing_bear",
+    "beyond:flying_finale",
+    "beyond:flying_finale",
+    "beyond:sell_out_crowd",
+    "beyond:sell_out_crowd",
+    "base:trench_behemoth"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
+  },
+  {
+   "id": "beyond:foe_ringmasters_troupe",
+   "name": "The Ringmaster's Troupe",
+   "archetype": "horde",
+   "style": "Hollow Carnival: balloons that pop for more, strongmen and knife throwers",
+   "description": "Elite. The spotlight always finds the star.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_ringmasters_troupe",
+    "beyond:foe_knife_wheel_act"
+   ],
+   "cards": [
+    "beyond:tin_drummer",
+    "beyond:tin_drummer",
+    "beyond:tin_drummer",
+    "beyond:spin_the_wheel",
+    "beyond:spin_the_wheel",
+    "beyond:spin_the_wheel",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "base:wildflower_meadow",
+    "beyond:hoop_dancer",
+    "beyond:hoop_dancer",
+    "beyond:torch_twirler",
+    "beyond:torch_twirler",
+    "beyond:torch_twirler",
+    "beyond:wheel_spinner",
+    "beyond:wheel_spinner",
+    "beyond:wheel_spinner",
+    "beyond:brimstone_barker",
+    "beyond:brimstone_barker",
+    "beyond:dancing_bear",
+    "beyond:the_last_card",
+    "beyond:the_last_card",
+    "beyond:sell_out_crowd",
+    "beyond:sell_out_crowd"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
+  },
+  {
+   "id": "beyond:foe_sleepless_calliope",
+   "name": "The Sleepless Calliope",
+   "archetype": "horde",
+   "style": "Hollow Carnival: balloons that pop for more, strongmen and knife throwers",
+   "description": "Elite. Its song puts the audience to sleep, one by one.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_sleepless_calliope",
+    "beyond:foe_knife_wheel_act"
+   ],
+   "cards": [
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:roll_up",
+    "beyond:springboard_tumbler",
+    "beyond:springboard_tumbler",
+    "beyond:springboard_tumbler",
+    "beyond:sword_swallower",
+    "beyond:sword_swallower",
+    "beyond:sword_swallower",
+    "beyond:torch_twirler",
+    "beyond:torch_twirler",
+    "beyond:wheel_spinner",
+    "beyond:wheel_spinner",
+    "beyond:wheel_spinner",
+    "beyond:brimstone_barker",
+    "beyond:brimstone_barker",
+    "beyond:dancing_bear",
+    "beyond:dancing_bear",
+    "beyond:the_last_card",
+    "beyond:the_last_card",
+    "beyond:sell_out_crowd",
+    "beyond:sell_out_crowd",
+    "base:trench_behemoth",
+    "base:trench_behemoth"
+   ],
+   "regions": [
+    "The Hollow Carnival"
+   ]
   }
  ]
 }

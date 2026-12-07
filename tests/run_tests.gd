@@ -2042,7 +2042,7 @@ func test_studio_adventure_map_editor():
 
 # ---------- roster batch 1 ----------
 func test_roster_ysolde_frost_and_countdowns():
-	var g = make_game(["base:star_ysolde_3"])
+	var g = make_game(["base:star_ysolde_1"])
 	var cd0 = g.players[0]["counters"].get("countdowns_completed", 0)
 	var y = put(g, 0, "base:ysolde")
 	var big = put(g, 1, "base:troll")
@@ -2106,7 +2106,7 @@ func test_roster_corvin_deaths_and_revive():
 	completed = true
 
 func test_roster_nerra_nexus_strikes():
-	var g = make_game(["base:star_nerra_3"])
+	var g = make_game(["base:star_nerra_1"])
 	var n = put(g, 0, "base:nerra")
 	var imp = put(g, 0, "base:powder_imp")
 	var nexus = g.players[1]["nexus"]
@@ -2149,7 +2149,7 @@ func test_engine_custom_counter_climbs_several_forms():
 	completed = true
 
 func test_roster_kaito_ascension_and_healing():
-	var g = make_game(["base:star_kaito_3"])
+	var g = make_game(["base:star_kaito_1"])
 	var k = put(g, 0, "base:kaito")
 	g.players[0]["nexus"] = 10
 	var asc = g.players[0]["counters"].get("ascension", 0)

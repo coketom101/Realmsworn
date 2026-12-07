@@ -2981,6 +2981,7 @@ docs/designs/card_feel_gap_list.md).
   the way it is pulled and carries a high shadow (aim_layer.gd _swing).
 - Tests: tests/suites/card_weight.gd. Clips: tools/anim_frames.gd -- <dir> full weight; tools/card_feel_shot.gd.
 - Batch 3 (Thomas: "look into the games and begin polishing more"): cast spells swell and brighten away once seen (BattleFx._release, full effects), a chosen reward flies from the reward page to the DECK & POWERS button (RewardFeel.take_away before the page changes, fly_home after), big cards anywhere get the 3D hover (CardWidget._hover, TILT_MIN_W). Demo: tools/anim_frames.gd -- <dir> full reward_take.
+- Batch 4: heavy and colossal units (and champions) die as heavily as they land: they shudder, slump over the edge nearest their owner and crash in dust and chips with a thud a tier lighter than their landing (CardWeight.collapse, BattleFx._collapses; death steps carry `weight`); drawn cards carry a shadow through the air; a levelling champion lifts off the table with a shadow and lands back with a gold ring. Clip: tools/anim_frames.gd -- <dir> full heavy_death (demo step 26).
 
 
 ## Champion buffs across the roster (2026-12-07, thread "Buff weaker champions across the roster")

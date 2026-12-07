@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|enemy_play|overkill]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|enemy_play|overkill|weight|reward_take|heavy_death]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 const SLOW = 0.25
@@ -54,6 +54,10 @@ func _initialize():
 		# card weight: a 1-mana, a 5-mana and a 9-mana unit land, then the enemy's 8-mana unit (card_weight.gd)
 		triggers = {12: 20, 50: 21, 100: 22, 175: 23, 290: 24}
 		last = 350
+	if args.size() > 2 and args[2] == "heavy_death":
+		# a light, a heavy and a colossal unit land, then everything on the table dies: the dear ones collapse
+		triggers = {12: 20, 50: 22, 125: 23, 230: 26}
+		last = 320
 	if args.size() > 2 and args[2] == "reward_take":
 		# taking a card reward: the chosen card lifts off and flies into the run as the map comes in
 		scenario = "reward"

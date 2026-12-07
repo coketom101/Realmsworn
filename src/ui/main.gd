@@ -4952,6 +4952,14 @@ func fx_demo_step(n):
 			else:
 				game.apply({"type": "play", "player": FOE, "index": 0})
 				_refresh()
+		26:
+			# heavy deaths: every unit on the table is killed; the dear ones shudder, slump and crash (card_weight.gd)
+			var mine = game.players[ME]["board"]
+			if mine.is_empty():
+				return
+			load("res://src/engine/effects.gd").run_list(game, [{"op": "kill", "target": "all_units"}], {"player": ME, "source": mine[0]["uid"]}, 1)
+			game._resolve_events()
+			_refresh()
 		25:
 			# taking the first offered reward (reward_feel.gd take_away/fly_home)
 			adventure_ui._on_reward(0)

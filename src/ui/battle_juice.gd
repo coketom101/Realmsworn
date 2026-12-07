@@ -649,6 +649,9 @@ static func sound_times(steps) -> Array:
 			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
 			out.append([at + Weight.impact_time(st.get("weight", 0)), Weight.sound_of(st.get("weight", 0))])
 			continue
+		if st["anim"] == "death" and st.get("fall", false) and not st.get("thrown", false) and not st.has("how") and Weight.heavy_death(st.get("weight", 0)):
+			# a dear unit's crash as it slumps onto the table (its death cry plays as usual)
+			out.append([at + Weight.collapse_hit(st.get("weight", 0)), Weight.collapse_sound(st.get("weight", 0))])
 		if name == "" or (at < 0.2 and not st["anim"] in ["finisher", "flawless", "round", "draw"]):
 			continue
 		var dup = false

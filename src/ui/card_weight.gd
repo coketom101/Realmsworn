@@ -49,6 +49,72 @@ static func land_time(t) -> float:
 static func sound_of(t) -> String:
 	return "land_%d" % clamp(int(t), 0, 3)
 
+# ---------- deaths ----------
+# A dear unit dies as heavily as it landed: it flares, shudders as it cracks, then slumps onto the table towards
+# its owner and breaks up in dust and stone chips; a colossal one shakes the table and sends a shockwave along the
+# row. Light and medium units die as before (BattleFx._fall). Full effects only.
+const SHUDDER = [0.0, 0.0, 0.14, 0.22]   # seconds it shakes before it falls, by tier
+const COLLAPSE = 0.5                      # the slump itself
+const SLUMP_HIT = 0.55                    # the part of the slump at which it hits the table (dust, chips, thud)
+
+static func heavy_death(t) -> bool:
+	return int(t) >= 2
+
+# Seconds from the death's flare to the moment the slumping unit hits the table.
+static func collapse_hit(t) -> float:
+	return 0.08 + SHUDDER[clamp(int(t), 0, 3)] + COLLAPSE * SLUMP_HIT
+
+# Seconds the whole heavy death takes.
+static func collapse_time(t) -> float:
+	return 0.08 + SHUDDER[clamp(int(t), 0, 3)] + COLLAPSE
+
+# The crash as it hits the table: a tier lighter than its landing thud.
+static func collapse_sound(t) -> String:
+	return "land_%d" % clamp(int(t) - 1, 0, 3)
+
+static func collapse(fx, layer, ghost, rect, side, t, at):
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(ghost)
+	ghost.global_position = rect.position
+	ghost.size = rect.size
+	# it falls over its edge nearest its owner (yours towards you, the enemy's away from you)
+	ghost.pivot_offset = Vector2(rect.size.x / 2, rect.size.y if side == 0 else 0.0)
+	var t2 = clamp(int(t), 0, 3)
+	var shake = SHUDDER[t2]
+	var amp = 1.6 + 1.2 * (t2 - 2)
+	var x0 = ghost.position.x
+	var lean = 7.0 if side == 0 else -7.0
+	var tw = fx._tween(ghost)
+	tw.tween_interval(at)
+	tw.tween_property(ghost, "modulate", Color(2.0, 0.6, 0.5, 1.0), 0.08)
+	tw.tween_method(func(k):
+		if is_instance_valid(ghost):
+			ghost.rotation_degrees = amp * sin(k * TAU * 5.0) * (1.0 - 0.3 * k)
+			ghost.position.x = x0 + 2.5 * sin(k * TAU * 7.0), 0.0, 1.0, shake)
+	tw.tween_callback(func():
+		if is_instance_valid(ghost):
+			ghost.position.x = x0)
+	tw.set_parallel(true)
+	tw.tween_property(ghost, "scale", Vector2(1.12, 0.12), COLLAPSE).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(ghost, "rotation_degrees", lean, COLLAPSE).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(ghost, "modulate", Color(0.35, 0.3, 0.32, 0.0), COLLAPSE).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(ghost.queue_free)
+	# the crash: a second tween on the layer, so it still goes off once the ghost is gone
+	var crash = fx._tween(layer)
+	crash.tween_interval(at + collapse_hit(t2))
+	crash.tween_callback(func():
+		if not is_instance_valid(layer):
+			return
+		var p = profile(t2 - 1)
+		var tint = Color(0.75, 0.82, 1.0) if side == 0 else Color(1.0, 0.72, 0.6)
+		var foot = Vector2(rect.get_center().x, rect.end.y if side == 0 else rect.position.y)
+		fx._burst(layer, foot, Color(0.82, 0.76, 0.68), 0.0, float(p["dust"]), fx.LAND_BURST)
+		fx._quake(layer.get_parent(), float(p["quake"]), 0.0)
+		if fx.flashes:
+			_chips(fx, layer, foot, int(p["chips"]) + 4, tint, t2, side)
+			if t2 >= 3:
+				_wave(fx, layer, foot, rect.size.x * 2.2, tint))
+
 # ---------- play side ----------
 
 # Drops widget w onto its place. side 0 = yours (it comes from below), 1 = the enemy's (from above).

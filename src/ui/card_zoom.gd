@@ -13,6 +13,7 @@ const CardText = preload("res://src/ui/card_text.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
+const ItemIcons = preload("res://src/ui/item_icons.gd")
 
 const BASE = Vector2(1280, 800)
 const SINGLE_CARD = Vector2(420, 588)
@@ -365,8 +366,19 @@ func _fill_details():
 			var box = ui._keyword_box(kw)
 			box.name = "Keyword_" + str(kw.get("id", kw.get("name", ""))).validate_node_name()
 			flow.add_child(box)
+	# The items the card wears (they ride on every form): each in a box with its picture, as in the hover panel.
+	var item_list = ItemIcons.group(live.get("items", []), db.items)
+	if not item_list.is_empty():
+		var iflow = HFlowContainer.new()
+		iflow.name = "ZoomItems"
+		iflow.add_theme_constant_override("h_separation", 8)
+		iflow.add_theme_constant_override("v_separation", 8)
+		details.add_child(iflow)
+		for e in item_list:
+			iflow.add_child(ui._item_box(e))
 	for note in notes(db, id):
-		_label(details, note, 15 if big else 13, UITheme.TEXT)
+		if item_list.is_empty() or not str(note).begins_with("Item: "):
+			_label(details, note, 15 if big else 13, UITheme.TEXT)
 	var flavor = str(data.get("flavor", ""))
 	if flavor != "":
 		var f_l = _label(details, "“%s”" % flavor, 13, UITheme.DIM)

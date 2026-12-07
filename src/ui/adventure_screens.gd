@@ -2,6 +2,7 @@ extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const CardView = preload("res://src/ui/card_view.gd")
+const ItemIcons = preload("res://src/ui/item_icons.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
@@ -436,12 +437,20 @@ func _deck_row(line):
 	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UITheme.heading(c, 12, Color.WHITE, 0, 800)
-	var name = ui._add_label(row, line["name"] + ("" if line["items"].is_empty() else "\n+ " + ", ".join(PackedStringArray(line["items"]))), 12)
+	var name = ui._add_label(row, line["name"], 12)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if not line["items"].is_empty():
+		# the card's items as their pictures (hover or tap the row for their names and texts)
+		var pips = ItemIcons.row(data.get("items", []), db().items, 16.0)
+		pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(pips)
 	var n = ui._add_label(row, "x%d" % line["copies"], 12, UITheme.GOLD_BRIGHT if line["copies"] > 1 else UITheme.DIM)
 	n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_hover(bar, "%s (%d): %s" % [line["name"], line["cost"], data.get("text", "")])
+	var hover_text = "%s (%d): %s" % [line["name"], line["cost"], data.get("text", "")]
+	for iid in data.get("items", []):
+		hover_text += "\nItem: %s - %s" % [db().items.get(iid, {}).get("name", iid), db().items.get(iid, {}).get("text", "")]
+	_hover(bar, hover_text)
 	bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	# A tap (or click) on a deck row opens the card full size (card_zoom.gd); right-click works as on any card.
 	bar.set_meta("zoom_card", line["id"])

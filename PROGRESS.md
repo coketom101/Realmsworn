@@ -3010,3 +3010,21 @@ docs/designs/card_feel_gap_list.md).
   phones (KNOWN_ISSUES.md).
 - Sizes from CI on 0a6372b8: APK 89 MiB (about 93 MB; phone music 43.9 MB, sound effects 5.5 MB), phone art pack
   90 MiB (8,327 pictures). Both under 100 MB; the next lever for the APK is moving music into a download.
+
+## Item pictures on cards (2026-12-07)
+Thomas: show the items on a card as their pictures on the card itself instead of written names, the way Path of
+Champions does (small item icons on the card, details on hover). Pattern only: our own round icons and frames.
+- src/ui/item_icons.gd: `group` (one entry per item with its count), `column_plan` (shrink to a minimum size, then
+  "+n" in the last place; pure, tested), `draw_icon` (the item's picture cut round in a ring of its rarity's colour;
+  a rarity gem when an item has no picture yet; "x2" for copies), `draw_column`, and `row()`, a small Control of pips
+  for list rows.
+- Full cards (hand, rewards, shop, deck grids, previews): a column down the left edge under the cost orb
+  (CardWidget._draw_item_column / item_column; spells and landmarks start under their type sign, equipment uses the
+  taller gap beside its Power plate). The item names line is gone from the card text, and items left the pill row
+  (CardWidget.pill_entries); board tiles keep them in their icon strip, now drawn with the same round pictures.
+- Hover and long-press panel: one box per item (main._item_box: picture, name in rarity colour, "Rare item", text);
+  "Item: ..." and "Arrives with ..." lines are left out of the text beside them (inspect_text still has them).
+- Full card view: ZoomItems boxes from the shown card's items (they ride on every form).
+- Deck rows in the run panel drawer and the battle deck view show item pips instead of names.
+- Tests tests/suites/item_icons.gd; shots tools/item_icons_shot.gd (gallery, scene=shop|battle|map, hover, zoom,
+  drawer, deckview, touch).

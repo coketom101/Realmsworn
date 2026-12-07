@@ -2700,6 +2700,33 @@
           "outro": "Every drake came out larger. Vyrrith came out shining white. Nobody has seen a drake like her since."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_hinako",
+      "name": "The Journey of Hinako Sorano",
+      "champion": "beyond:champ_hinako",
+      "story": [
+        {
+          "name": "The Hundredth Strike",
+          "intro": "Someone has been knocking over the stone lanterns on the shrine steps in {adventure}, and Hinako trains there every morning.",
+          "outro": "It was a spirit that wanted to spar. Hinako obliged. The lanterns are standing again."
+        },
+        {
+          "name": "Unbraided",
+          "intro": "Hinako's braid came loose on its own and will not stay tied. The answer is somewhere in {adventure}.",
+          "outro": "Her hair is lighter now. She has decided not to worry about it."
+        },
+        {
+          "name": "The Thousand Steps",
+          "intro": "The old shrine keeper says the steps in {adventure} go higher than the hill.",
+          "outro": "They do. Hinako climbed all of them, and the view was worth it."
+        },
+        {
+          "name": "Open Sky",
+          "intro": "Something in {adventure} wants to know if a girl can become the sky.",
+          "outro": "She can. She still came back in time for class."
+        }
+      ]
     }
   ]
 }

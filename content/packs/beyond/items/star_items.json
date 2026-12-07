@@ -889,6 +889,41 @@
       ]
     },
     {
+      "id": "beyond:sig_hinako",
+      "name": "Shrine Hair Cord",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hinako",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough. When I rise: Draw 1.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "beyond:sig_hisoka",
       "name": "Kite String",
       "rarity": "legendary",

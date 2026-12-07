@@ -1235,7 +1235,7 @@ func _support_offer_phone(parent, champ_id, copies, on_press, items, scale):
 	var title = ui._add_label(names_col, "%s  x%d" % [c["name"].to_upper(), copies], 14)
 	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.custom_minimum_size.x = 150
+	title.custom_minimum_size.x = 200
 	var shared = run().support_fit(champ_id) if run() != null else []
 	var names = []
 	for sid in Synergies.of_champion(db(), champ_id):
@@ -1244,7 +1244,11 @@ func _support_offer_phone(parent, champ_id, copies, on_press, items, scale):
 		var syn = ui._add_label(names_col, ", ".join(PackedStringArray(names)), 11, UITheme.GOLD if not shared.is_empty() else UITheme.DIM)
 		syn.name = "SupportSynergy"
 		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		syn.custom_minimum_size.x = 150
+		syn.custom_minimum_size.x = 200
+		syn.max_lines_visible = 1
+		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		syn.tooltip_text = syn.text
+		syn.mouse_filter = Control.MOUSE_FILTER_PASS
 	var pick = ui._add_button(head, "Choose", on_press)
 	UITheme.primary(pick)
 	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1262,7 +1266,7 @@ func _support_offer_phone(parent, champ_id, copies, on_press, items, scale):
 	list.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	list.add_theme_constant_override("separation", 6)
 	body.add_child(list)
-	UITheme.caption(ui._add_label(list, "JOINS WITH", 11))
+	list.tooltip_text = "These cards join your deck with the champion. Tap one to see it with its items."
 	var shown = []
 	for id in c.get("support_cards", []):
 		if not db().cards.has(id):
@@ -1283,7 +1287,8 @@ func _support_offer_phone(parent, champ_id, copies, on_press, items, scale):
 		row.text = "%d  %s" % [int(db().cards[id].get("cost", 0)), db().cards[id]["name"]]
 		row.clip_text = true
 		row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		row.custom_minimum_size.x = 150
+		row.custom_minimum_size.x = 190
+		row.add_theme_font_override("font", ThemeDB.fallback_font)   # plain letters: the names fit the row
 		row.set_meta("zoom_card", card_id)
 		row.pressed.connect(func(): ui.open_card_zoom(ui._card_info(card_id)))
 		var lines = []
